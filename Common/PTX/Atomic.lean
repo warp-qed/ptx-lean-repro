@@ -88,7 +88,7 @@ noncomputable def evalAtomic (s : MachineState) (geometry : LaunchGeometry)
   classical
   exact do
     let raw ← s.memoryPointer geometry thread spec.address
-    let old ← (requireType spec.type (oracle s.query)).mapError (fun _ => .oracleType)
+    let old ← (readOracle oracle s.query >>= requireType spec.type).mapError (fun _ => .oracleType)
     let argument ← requireType spec.type (← s.operand geometry thread spec.argument)
     let replacement ← spec.replacement.mapM (s.operand geometry thread)
     let newValue ← atomicNewValue spec old argument replacement

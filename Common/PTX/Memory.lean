@@ -27,6 +27,17 @@ structure MemoryEnvironment where
 
 namespace MachineState
 
+/-- A memory-to-memory transfer can transport symbolic bytes, including real
+fragments, without interpreting them as a scalar register or IEEE bit pattern. -/
+def readOracleBytes (oracle : Oracle) (query size : Nat) (positive : 0 < size) :
+    Except MachineFault EncodedScalar :=
+  match oracle query with
+  | .bytes actual payload =>
+      if h : actual = size then
+        .ok ⟨size, positive, fun i => payload (i.cast h.symm)⟩
+      else .error .oracleType
+  | .scalar _ => .error .oracleType
+
 def pointerBits : Scalar → Except MachineFault (BitVec 64)
   | .bits width value =>
       if 0 < width ∧ width ≤ 64 then .ok (value.setWidth 64)
@@ -76,7 +87,7 @@ noncomputable def evalLoad (s : MachineState) (geometry : LaunchGeometry)
   classical
   exact do
     let raw ← s.memoryPointer geometry thread load.address
-    let result ← (requireType load.type (oracle s.query)).mapError (fun _ => .oracleType)
+    let result ← (readOracle oracle s.query >>= requireType load.type).mapError (fun _ => .oracleType)
     let encoded ← match encodeMemoryValue load.type result with
       | some bytes => pure bytes
       | none => throw .oracleType

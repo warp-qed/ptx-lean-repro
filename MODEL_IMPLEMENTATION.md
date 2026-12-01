@@ -113,3 +113,5 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - RealFunctions 使用固定 Mathlib 的实际 Real.exp/log/sqrt 定义；ex2 精确等于 exp(log(2)*x)，并证明其恒正及 ex2(0)=1。reciprocal/sqrt/log 的全域数学 totalization 与论文未公开实现的对应仍待复核；这些定义不构成 IEEE/NaN/Inf 数值语义声明。
 - scripts/fetch_mathlib_cache.py 记录并处理官方缓存客户端已下载但未改名的 .part 文件：只处理本次已完成命令的新文件，检查 LTR3 与固定 Mathlib Git metadata 后交由官方工具解包；最终检查请求模块的 olean 实际存在。所有文件仍在当前 hina 项目的隔离目录。
 - 完整解释器、完整一致性与两个旧 kernel 的迁移状态仍为未完成；语义对应检查尚未通过，不能将本次模块编译成功视为论文完整复现。
+
+- 异步数据后端准备：Oracle 的答案区分 typed Scalar 与任意符号字节数组，普通标量读取拒绝字节数组；readOracleBytes 保留 transport 的符号实数碎片而不执行 float/bit reinterpretation。当前仍没有 cp.async 数据 opcode，复制粒度和分解顺序必须先与固定规范及论文逐项核对。

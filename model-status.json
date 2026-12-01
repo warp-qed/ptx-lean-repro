@@ -226,6 +226,15 @@
       "module": "Common/PTX/RealFunctions.lean",
       "implementation": "partial_unary_backend_form_validation_and_domain_correspondence_pending",
       "semantic_review": "pending"
+    },
+    {
+      "name": "typed scalar and symbolic-byte oracle answers",
+      "module": [
+        "Common/PTX/Value.lean",
+        "Common/PTX/Memory.lean"
+      ],
+      "implementation": "transport_value_preparation_no_copy_data_instruction",
+      "semantic_review": "pending"
     }
   ]
 }

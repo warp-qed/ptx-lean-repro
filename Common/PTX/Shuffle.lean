@@ -22,7 +22,7 @@ noncomputable def evalShuffle (s : MachineState) (geometry : LaunchGeometry)
   let offset ← bits 32 (← s.operand geometry thread spec.offset)
   let clamp ← bits 32 (← s.operand geometry thread spec.clamp)
   let members ← bits 32 (← s.operand geometry thread spec.members)
-  let output := oracle s.query
+  let output ← readOracle oracle s.query
   if !decide (shuffleWord output) then throw .oracleType
   let control : ShuffleControl := ⟨offset, clamp, members⟩
   let (_, valid) := shufflePartner spec.mode (geometry.threadId thread).lane control

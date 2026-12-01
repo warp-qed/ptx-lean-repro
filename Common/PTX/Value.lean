@@ -54,6 +54,13 @@ inductive Scalar where
   | bits (width : Nat) (value : BitVec width)
   | real (format : FloatFormat) (value : ℝ)
 
+/-- External answers include byte payloads for memory-to-memory transfers.
+Transporting symbolic real fragments is not a float-to-integer bitcast. The
+ordinary register file still contains typed Scalar values. -/
+inductive OracleValue where
+  | scalar (value : Scalar)
+  | bytes (size : Nat) (payload : Fin size → SymbolicByte)
+
 /-- Exact real arithmetic is the paper's stated floating-point semantics.
 These definitions are not IEEE implementations and make no numerical claim. -/
 def realFma (a b c : ℝ) : ℝ := a * b + c

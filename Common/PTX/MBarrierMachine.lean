@@ -72,7 +72,7 @@ noncomputable def evalMBarrier (s : MachineState) (geometry : LaunchGeometry)
           let (token, state) ← match dst with
             | none => pure (none, s)
             | some dst =>
-                let token ← (bits 64 (oracle s.query)).mapError (fun _ => .oracleType)
+                let token ← (readOracle oracle s.query >>= bits 64).mapError (fun _ => .oracleType)
                 let state := { s with query := s.query + 1 }
                 pure (some token, state.write dst (.bits 64 token))
           pure (.update (.arrive count drop txValue noComplete) token, state)
@@ -83,7 +83,7 @@ noncomputable def evalMBarrier (s : MachineState) (geometry : LaunchGeometry)
           if timeHint.isSome && !tryWait then
             throw (.memory "timeHint is only defined for mbarrier.try_wait")
           let _ ← timeHint.mapM (s.uint32Operand geometry thread)
-          let success ← match oracle s.query with
+          let success ← match ← readOracle oracle s.query with
             | .predicate value => pure value
             | _ => throw .oracleType
           let state := { s with query := s.query + 1 }
@@ -91,10 +91,10 @@ noncomputable def evalMBarrier (s : MachineState) (geometry : LaunchGeometry)
           let (payload, state) ← match report with
             | none => pure (none, state)
             | some (predicateDst, valueDst) =>
-                let predicate ← match oracle state.query with
+                let predicate ← match ← readOracle oracle state.query with
                   | .predicate value => pure value
                   | _ => throw .oracleType
-                let value ← (bits 8 (oracle (state.query+1))).mapError (fun _ => .oracleType)
+                let value ← (readOracle oracle (state.query+1) >>= bits 8).mapError (fun _ => .oracleType)
                 let next := { state with query := state.query + 2 }
                 let next := (next.write predicateDst (.predicate predicate)).write
                   valueDst (.bits 8 value)

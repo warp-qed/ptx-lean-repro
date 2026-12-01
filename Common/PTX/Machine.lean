@@ -24,9 +24,14 @@ structure MachineState where
   events : List (Event SymbolicByte) := []
   status : MachineStatus := .running
 
-abbrev Oracle := Nat → Scalar
+abbrev Oracle := Nat → OracleValue
 
 namespace MachineState
+
+def readOracle (oracle : Oracle) (query : Nat) : Except MachineFault Scalar :=
+  match oracle query with
+  | .scalar value => .ok value
+  | .bytes .. => .error .oracleType
 
 def initial (geometry : LaunchGeometry) (thread : ThreadCoord geometry) : MachineState :=
   { events := [{ origin := .program ⟨geometry.threadId thread, 0, 0, 0⟩
@@ -68,7 +73,7 @@ def chooseInteger (s : MachineState) (oracle : Oracle) {width : Nat} :
     IntegerOutcome width → Except MachineFault (BitVec width × MachineState)
   | .value value => .ok (value, s)
   | .unspecified =>
-      match bits width (oracle s.query) with
+      match readOracle oracle s.query >>= bits width with
       | .ok value => .ok (value, { s with query := s.query + 1 })
       | .error _ => .error .oracleType
 
