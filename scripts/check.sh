@@ -12,6 +12,9 @@ for kernel_dir in "$PTX_REPRO_ROOT"/Kernels/*/; do
   if test -f "$kernel_dir/test_frontend.py"; then
     python -I "$kernel_dir/test_frontend.py"
   fi
+  if test -f "$kernel_dir/audit.py"; then
+    python -I "$kernel_dir/audit.py" --check
+  fi
 done
 {
   lake build </dev/null

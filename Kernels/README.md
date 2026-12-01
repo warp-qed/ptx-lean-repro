@@ -15,8 +15,11 @@ Kernels/
     ├── Kernel.lean        # 程序、Pre/Post，以及本例特化定义
     ├── Proof.lean         # 本例全部引理、正确性与存在性证明
     ├── export_kernel.py   # 可选：本例专用解码/生成适配器
+    ├── audit.py           # 可选：本例的论文对照、独立执行或反例核验
     └── test_frontend.py   # 可选：本例适配器的接受/拒绝测试
 ```
+
+SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.json，分别保存论文对照说明、固定参考和核验结果；这些专用材料留在该 kernel 目录内。
 
 四个核心文件是 `README.md`、`kernel.ptx`、`Kernel.lean`、`Proof.lean`。专用适配器、测试及其他必要材料也归本目录；是否需要它们取决于具体 kernel，不要求为所有 kernel 创建空文件。
 
@@ -31,7 +34,7 @@ Kernels/
 | `export_kernel.py`（可选） | 只处理本例需要的 PTX 形式，生成或核对本目录 `Kernel.lean` 的程序区。无法支持的形式应报错。 |
 | `test_frontend.py`（可选） | 检查该适配器支持哪些输入、拒绝哪些输入。 |
 
-当前公共检查入口会调用已有的 `export_kernel.py --check` 和 `test_frontend.py`，随后通过 Lake 构建模型模块，再逐文件交给 Lean 检查全部 Proof.lean。证明检查覆盖全部文件，原生代码导出是独立构建任务。添加其他检查形式时，应相应更新检查入口。
+当前公共检查入口会调用已有的 `export_kernel.py --check` 和 `test_frontend.py`，如目录中有 audit.py，也会执行 audit.py --check。随后通过 Lake 构建模型模块，再逐文件交给 Lean 检查全部 Proof.lean。证明检查覆盖全部文件，原生代码导出是独立构建任务。添加其他检查形式时，应相应更新检查入口。
 
 ## 具体 kernel 的 README 怎样组织
 

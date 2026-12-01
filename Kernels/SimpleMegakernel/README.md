@@ -124,7 +124,7 @@ $$
 
 counter 被写入两次，不能使用“唯一写值”来证明结果。`CounterObservation` 要求观测 counter 的 coherence 最后一次 RMW 的实际写值；第 4.2 节已证明它为 2。因此 [kernel_correct](Proof.lean#L254) 得到全部后置条件。
 
-观察约束引用的是事件及其顺序，而不是直接假定观测值为 2。这个完成观测规则是本例对 API 同步后 causality/值一致性的单元级表达。
+观察约束引用的是事件及其顺序，而不是直接假定观测值为 2。这个完成观测规则是本例采用的单元级规格；尚未从完整 PTX 模型中的 API 同步、causality 和值一致性形式化推导它，详见 [PAPER_AUDIT.md](PAPER_AUDIT.md)。
 
 ## 5. 存在性、两种任务顺序和其他性质
 
@@ -154,3 +154,15 @@ bash scripts/check.sh
 本例采用单元级约束，独立重建了论文实例的证明依赖，未复现作者的完整字节级 PTX 内存模型，也没有证明这些局部约束与完整 PTX 之间的精化关系。对三个分离、对齐 u32 单元，采用 RMW 顺序/读来源及完成观测规则作为本例形式化的规格；它们仍需人工审核。原子性和 SC-per-location 参照 [NVIDIA Atomicity](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#axioms-atomicity) 与 [SC-per-location](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#axioms-sc-per-location) 的相关要求。
 
 Python 翻译器正确性未被 Lean 证明；本实例未进行 ptxas 汇编或 GPU 实机测试。
+
+## 7. 与论文结果的一致性核验
+
+详细的逐项对照、独立执行检查和模型缺口见 [PAPER_AUDIT.md](PAPER_AUDIT.md)，机器可复核结果见 [paper_audit.json](paper_audit.json)。
+
+本例新增 `result_set_exact` 与 `ticket_result_set_exact`，分别证明本模型下输出集合恰好为 {(1,2,2)}，ticket 次序集合恰好为 {(0,1),(1,0)}。它们结合了普遍正确性与存在性，避免只证明一个没有合法执行的模型。
+
+独立 PTX 执行器对三组具体输出初值分别遍历 309036 条顺序一致的完整指令调度，输出均为 (1,2,2)；写值错误、分支错误及故意拆分 RMW 的对照能被检出。这是有限具体启动的交叉检查，不替代完整 PTX 弱内存语义证明。
+
+`Proof.lean` 还包含 `removing_atomicity_admits_wrong_result` 和 `removing_counter_observation_admits_stale_result`：分别证明删去 NoSkipped 或 CounterObservation 后会出现错误候选执行。它们验证本模型中约束的作用，尚未验证这些约束由完整 PTX 推出。
+
+**当前结论是程序主体和功能结果与论文一致，受限单元模型下的证明已检查；尚不能声称完整复现论文的形式化语义。** 后续核心工作是定义从完整字节级执行到本例执行的投影，并证明允许执行集合的包含关系和最终观测保持。

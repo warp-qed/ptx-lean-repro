@@ -395,6 +395,188 @@ theorem duplicate_tickets_rejected (p : Params) (initial : Mem) (hp : Pre p init
   have ht := consistent_tickets p initial hp e hc he
   rcases ht with ⟨h0,h1⟩ | ⟨h0,h1⟩ <;> rw [h0,h1] <;> decide
 
+
+-- Keep concrete audit witnesses abstract until execution-trace lemmas are applied.
+attribute [local irreducible] run
+
+/-- Exact observable result set, rather than just a one-way postcondition. -/
+theorem result_set_exact (p : Params) (initial : Mem) (hp : Pre p initial)
+    (x y c : Word) :
+    (∃ e, Consistent p initial e ∧ Complete p e ∧
+      observe e p.x = x ∧ observe e p.y = y ∧ observe e p.counter = c) ↔
+    x = 1 ∧ y = 2 ∧ c = 2 := by
+  constructor
+  · rintro ⟨e, hc, he, hx, hy, hcounter⟩
+    have hpost := kernel_correct p initial hp e hc he
+    exact ⟨hx.symm.trans hpost.1, hy.symm.trans hpost.2.1,
+      hcounter.symm.trans hpost.2.2⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    obtain ⟨e, hc, he⟩ := completed_execution_exists p initial hp
+    exact ⟨e, hc, he, kernel_correct p initial hp e hc he⟩
+
+theorem ticket_result_set_exact (p : Params) (initial : Mem) (hp : Pre p initial)
+    (a b : Word) :
+    (∃ e, Consistent p initial e ∧ Complete p e ∧ ticket e 0 = a ∧ ticket e 1 = b) ↔
+    (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) := by
+  constructor
+  · rintro ⟨e, hc, he, ha, hb⟩
+    rcases consistent_tickets p initial hp e hc he with h | h
+    · exact Or.inl ⟨ha.symm.trans h.1, hb.symm.trans h.2⟩
+    · exact Or.inr ⟨ha.symm.trans h.1, hb.symm.trans h.2⟩
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+    · exact ⟨witness p initial 0, witness_consistent p initial hp 0,
+        witness_complete p initial 0, by simp [ticket, witness], by simp [ticket, witness]⟩
+    · exact ⟨witness p initial 1, witness_consistent p initial hp 1,
+        witness_complete p initial 1, by simp [ticket, witness], by simp [ticket, witness]⟩
+
+/-- Deliberately weakened: remove NoSkipped, retain every other constraint. -/
+def WithoutRMWAtomicity (p : Params) (initial : Mem) (e : Execution) : Prop :=
+  ∃ first : Tid, ∃ rf : Tid → Option Tid,
+    (∀ t r w, Event.rmw p.counter r w ∈ (history p e t).events →
+      Earlier first (rf t) t) ∧
+    AtomicValueAgreement p initial e rf ∧ CounterObservation p e first ∧
+    OutputObservation initial e.observed (allEvents p e)
+
+def lostUpdate : Execution where
+  oracle := fun _ _ => 0
+  steps := fun _ => ⟨15, by decide⟩
+  observed := fun addr =>
+    if addr = demoParams.counter then 1
+    else if addr = demoParams.x then 1 else demoInitial addr
+
+theorem lost_update_complete : Complete demoParams lostUpdate := by
+  intro t
+  exact full_exited demoParams _
+
+theorem lost_update_trace (t : Tid) :
+    (history demoParams lostUpdate t).events =
+      [.rmw 4096 0 1, .store 8192 1] := by
+  rw [complete_events demoParams lostUpdate lost_update_complete]
+  rfl
+
+theorem lost_update_writes (addr : Nat) (v : Word) :
+    WriteAt (allEvents demoParams lostUpdate) addr v ↔
+      (addr = 8192 ∧ v = 1) ∨ (addr = 4096 ∧ v = 1) := by
+  simp [WriteAt, allEvents, lost_update_trace]
+
+theorem lost_update_weakened : WithoutRMWAtomicity demoParams demoInitial lostUpdate := by
+  refine ⟨0, (fun _ => none), ?_, ?_, ?_, ?_⟩
+  · intro t r w _
+    trivial
+  · intro t r w hm
+    have hr := (atomic_values demoParams lostUpdate lost_update_complete t r w hm).1
+    change r = 0
+    simpa [ticket, lostUpdate] using hr
+  · intro t r w hm _
+    have hw := (atomic_values demoParams lostUpdate lost_update_complete t r w hm).2
+    change (1 : Word) = w
+    symm
+    simpa [ticket, lostUpdate] using hw
+  · constructor
+    · intro addr v hw _
+      rcases (lost_update_writes addr v).mp hw with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl
+    · intro addr hn
+      have hcounter : addr ≠ 4096 := by
+        intro h
+        exact hn 1 ((lost_update_writes addr 1).mpr (Or.inr ⟨h, rfl⟩))
+      have hx : addr ≠ 8192 := by
+        intro h
+        exact hn 1 ((lost_update_writes addr 1).mpr (Or.inl ⟨h, rfl⟩))
+      simp [lostUpdate, demoParams, hcounter, hx]
+
+theorem removing_atomicity_admits_wrong_result :
+    ∃ e, Pre demoParams demoInitial ∧ Complete demoParams e ∧
+      WithoutRMWAtomicity demoParams demoInitial e ∧
+      ticket e 0 = 0 ∧ ticket e 1 = 0 ∧ ¬ Post demoParams (observe e) := by
+  refine ⟨lostUpdate, demo_pre, lost_update_complete, lost_update_weakened, rfl, rfl, ?_⟩
+  intro hpost
+  have hy := hpost.2.1
+  change (0 : Word) = 2 at hy
+  exact (by decide : (0 : Word) ≠ 2) hy
+
+/-- Deliberately weakened: keep atomicity, remove only counter observation. -/
+def WithoutCounterObservation (p : Params) (initial : Mem) (e : Execution) : Prop :=
+  ∃ first : Tid, ∃ rf : Tid → Option Tid,
+    AtomicOrderOK p e first rf ∧ AtomicValueAgreement p initial e rf ∧
+    OutputObservation initial e.observed (allEvents p e)
+
+def staleCounter : Execution :=
+  { witness demoParams demoInitial 0 with
+    observed := fun addr =>
+      if addr = demoParams.counter then 1
+      else (witness demoParams demoInitial 0).observed addr }
+
+theorem stale_counter_history (t : Tid) :
+    history demoParams staleCounter t =
+      history demoParams (witness demoParams demoInitial 0) t := by rfl
+
+theorem stale_counter_events :
+    allEvents demoParams staleCounter =
+      allEvents demoParams (witness demoParams demoInitial 0) := by
+  simp only [allEvents, stale_counter_history]
+
+theorem stale_counter_complete : Complete demoParams staleCounter := by
+  intro t
+  rw [stale_counter_history]
+  exact witness_complete demoParams demoInitial 0 t
+
+theorem stale_counter_weakened :
+    WithoutCounterObservation demoParams demoInitial staleCounter := by
+  let w := witness demoParams demoInitial 0
+  have he : Complete demoParams w := witness_complete demoParams demoInitial 0
+  have ha1 : WriteAt (allEvents demoParams w) demoParams.counter 1 := by
+    apply Or.inr
+    refine ⟨0, ?_⟩
+    change Event.rmw demoParams.counter 0 1 ∈ allEvents demoParams w
+    have hm := thread_event_member demoParams w 0 _ (atomic_member demoParams w he 0)
+    simpa [w, ticket, witness] using hm
+  have ha2 : WriteAt (allEvents demoParams w) demoParams.counter 2 := by
+    apply Or.inr
+    refine ⟨1, ?_⟩
+    change Event.rmw demoParams.counter 1 2 ∈ allEvents demoParams w
+    have hm := thread_event_member demoParams w 1 _ (atomic_member demoParams w he 1)
+    simpa [w, ticket, witness] using hm
+  obtain ⟨first, rf, ho, hv, _, hobs⟩ :=
+    witness_consistent demoParams demoInitial demo_pre 0
+  have ho' : AtomicOrderOK demoParams staleCounter first rf := by
+    simpa only [AtomicOrderOK, stale_counter_history] using ho
+  have hv' : AtomicValueAgreement demoParams demoInitial staleCounter rf := by
+    simpa only [AtomicValueAgreement, stale_counter_history] using hv
+  refine ⟨first, rf, ho', hv', ?_⟩
+  rw [stale_counter_events]
+  constructor
+  · intro addr v hw hu
+    by_cases hc : addr = demoParams.counter
+    · have hv1 := hu 1 (by simpa [hc] using ha1)
+      have hv2 := hu 2 (by simpa [hc] using ha2)
+      exact False.elim ((by decide : (1 : Word) ≠ 2) (hv1.trans hv2.symm))
+    · have h := hobs.1 addr v hw hu
+      simpa [staleCounter, hc] using h
+  · intro addr hn
+    have hc : addr ≠ demoParams.counter := by
+      intro h
+      exact hn 1 (by simpa [h] using ha1)
+    have h := hobs.2 addr hn
+    simpa [staleCounter, hc] using h
+
+theorem removing_counter_observation_admits_stale_result :
+    ∃ e, Pre demoParams demoInitial ∧ Complete demoParams e ∧
+      WithoutCounterObservation demoParams demoInitial e ∧
+      ticket e 0 = 0 ∧ ticket e 1 = 1 ∧
+      observe e demoParams.counter = 1 ∧ ¬ Post demoParams (observe e) := by
+  refine ⟨staleCounter, demo_pre, stale_counter_complete, stale_counter_weakened,
+    by simp [ticket, staleCounter, witness],
+    by simp [ticket, staleCounter, witness], rfl, ?_⟩
+  intro hpost
+  have hc := hpost.2.2
+  change (1 : Word) = 2 at hc
+  exact (by decide : (1 : Word) ≠ 2) hc
+
+#print axioms result_set_exact
+#print axioms ticket_result_set_exact
+#print axioms removing_atomicity_admits_wrong_result
+#print axioms removing_counter_observation_admits_stale_result
+
 #print axioms kernel_correct
 #print axioms completed_execution_exists
 #print axioms both_orders_possible

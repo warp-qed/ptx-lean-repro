@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
+  "paper_html_sha256_at_reference_capture": "e6ca0dd4d3048546355f2fcaee13be067bb095597a75cd62c8381b51c77c85db",
+  "payload_instruction_count": 12,
+  "reconstruction_wrapper_instructions": 3,
+  "reconstruction_total_instructions": 15,
+  "payload_matches_paper_after_label_normalization": true,
+  "source_sha256": {
+    "kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be",
+    "Kernel.lean": "90f92de642fb3771e208896b1f5c7c65804372bd8b1b82d43a160ca4d66d0354",
+    "Proof.lean": "5ef8f7b6eb71010b020dc3878537485ca6cd6851bdd09f4c7598b4bdd21043c9",
+    "audit.py": "b96257bcaa1b9f0e8b6e2d61ef8ff0470952a3ddf0eae33e917cdcfd81817f4b",
+    "paper_reference.json": "228f0e63cf3e3005764b5c23f2eb08a40097afdb1178f442b317023803bb521c"
+  },
+  "parser_sha256": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
+  "schedule_count_crosscheck": {
+    "formula": "2 * sum(comb(3+k,k)*comb(17-k,6), k=0..3)",
+    "complete_instruction_schedules": 309036
+  },
+  "reference_executions": [
+    {
+      "initial_xy": [
+        0,
+        0
+      ],
+      "states": 184,
+      "transitions": 330,
+      "terminal_states": 2,
+      "complete_instruction_schedules": 309036,
+      "outcomes_x_y_counter": [
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "ticket_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "dynamic_step_pairs": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "rmw_count_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "initial_xy": [
+        4294967295,
+        305419896
+      ],
+      "states": 184,
+      "transitions": 330,
+      "terminal_states": 2,
+      "complete_instruction_schedules": 309036,
+      "outcomes_x_y_counter": [
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "ticket_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "dynamic_step_pairs": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "rmw_count_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "initial_xy": [
+        1,
+        2
+      ],
+      "states": 184,
+      "transitions": 330,
+      "terminal_states": 2,
+      "complete_instruction_schedules": 309036,
+      "outcomes_x_y_counter": [
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "ticket_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "dynamic_step_pairs": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "rmw_count_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "negative_controls": {
+    "wrong_x_value": {
+      "mutant_sha256": "941d02e52f131702875a74bbe3e7db945f49797532bfe80784280eb91cc90755",
+      "enumeration": {
+        "initial_xy": [
+          0,
+          0
+        ],
+        "states": 184,
+        "transitions": 330,
+        "terminal_states": 2,
+        "complete_instruction_schedules": 309036,
+        "outcomes_x_y_counter": [
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "ticket_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "dynamic_step_pairs": [
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            10
+          ]
+        ],
+        "rmw_count_pairs": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "wrong_second_ticket_test": {
+      "mutant_sha256": "54c79b997314b8e197a0d568669eb9110b76283184986a2d7c988458ab9f1509",
+      "enumeration": {
+        "initial_xy": [
+          0,
+          0
+        ],
+        "states": 170,
+        "transitions": 304,
+        "terminal_states": 2,
+        "complete_instruction_schedules": 184756,
+        "outcomes_x_y_counter": [
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "ticket_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "dynamic_step_pairs": [
+          [
+            10,
+            10
+          ]
+        ],
+        "rmw_count_pairs": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "intentionally_split_rmw_control": {
+      "initial_xy": [
+        0,
+        0
+      ],
+      "states": 270,
+      "transitions": 484,
+      "terminal_states": 3,
+      "complete_instruction_schedules": 991718,
+      "outcomes_x_y_counter": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "ticket_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "dynamic_step_pairs": [
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          11
+        ]
+      ],
+      "rmw_count_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "formal_evidence_in_Proof_lean": [
+    "result_set_exact",
+    "ticket_result_set_exact",
+    "removing_atomicity_admits_wrong_result",
+    "removing_counter_observation_admits_stale_result"
+  ],
+  "limits": [
+    "Python executor enumerates SC instruction interleavings for the listed concrete launches only",
+    "It shares the syntax parser, but not the Lean decoder or execution implementation",
+    "A match of observable results is not a proof of full PTX model refinement",
+    "Lean proof status is checked separately by scripts/check.sh",
+    "No original author Lean artifact or GPU execution was compared"
+  ]
+}

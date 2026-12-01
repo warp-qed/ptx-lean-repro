@@ -16,6 +16,7 @@
 - [Kernels/README.md](Kernels/README.md)：每个 kernel 文件夹的一般结构、各文件职责和说明文档的写法。
 - [TwoThreadAdd/README.md](Kernels/TwoThreadAdd/README.md)：当前 kernel 的线程/地址映射、PTX 执行过程，以及从读值约束到最终定理的完整证明过程。
 - [SimpleMegakernel/README.md](Kernels/SimpleMegakernel/README.md)：论文应用实例的原子 ticket 推导、分支控制流与完成观测证明。
+- [SimpleMegakernel/PAPER_AUDIT.md](Kernels/SimpleMegakernel/PAPER_AUDIT.md)：与论文逐项对照、独立交错执行检查、约束消融反例及尚缺的语义包含证明。
 - [validation.json](validation.json)：最近一次 Lean 检查对应的源码哈希和定理依赖。
 
 ## 在 hina 上检查
@@ -26,7 +27,7 @@ cd ~/GPU_Kernel_形式化验证/PTXLean_复现
 bash scripts/check.sh
 ```
 
-检查入口会审核源码、检查各 kernel 的 PTX 与 Lean 生成区是否一致、运行已有前端测试，再用 Lake 构建模型依赖，并逐文件交给 Lean 检查全部证明。
+检查入口会审核源码、检查各 kernel 的 PTX 与 Lean 生成区是否一致、运行已有前端测试和各实例的 audit.py 核验，再用 Lake 构建模型依赖，并逐文件交给 Lean 检查全部证明。
 
 修改当前 kernel 的 PTX 后，先更新其 Lean 生成区：
 
@@ -48,3 +49,5 @@ bash scripts/check.sh
 PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/blob/399dad554150824bb6e3784d8479808ff0c10e7b/Tools/parse_ptx.py)，固定提交 `399dad554150824bb6e3784d8479808ff0c10e7b`。许可证、来源和哈希保存在 [Frontend/vendor/tx_verify/](Frontend/vendor/tx_verify/)。它是相关工作的开源组件；当前 Lean 模型与证明是本仓库的独立实现。
 
 统一检查核验每个 Proof.lean，不导出证明文件的原生 C 代码；如需单独导出该原生产物，可显式调用相应模块的 Lake 构建目标。
+
+项目子进程设置 MIMALLOC_ARENA_EAGER_COMMIT=0，以避免 hina 上观察到的 Lean 启动卡顿；不改动全局环境。
