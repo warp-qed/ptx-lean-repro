@@ -16,3 +16,6 @@ WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色�
 - `MemoryModel/WgmmaRegisters.lean`: 6 component tests for same-shape accumulator default order, A-fragment alias exclusion and the protected register sets. These do not constitute end-to-end synchronized WGMMA execution tests.
 
 - `MemoryModel/BulkCompletion.lean`: 19 event/history component proofs, including a fully validated control history with arrive before issue, own release-completion publication, integration into copy causality, and failed/relaxed wait rejection. Full Consistent and source-to-step correspondence remain pending.
+
+- `MemoryModel/WgmmaOrdering.lean`: 12 actual event-path/group-rank proofs for async versus register fences, wait_group 0/1 and generic buffer reuse. These are not full-Consistent WGMMA kernel proofs.
+- `MemoryModel/BulkCompletion.lean` now has 22 proofs: the additional three connect a completed 16-byte transfer to a two-byte WGMMA input through actual issue identities and phase observation.

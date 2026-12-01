@@ -134,3 +134,13 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.bulk_acquire_from_implicit_release
 #print axioms PTX.Model.ExecutionGraph.bulk_acquiring_completion_has_scoped_release
 #print axioms PTX.Model.ExecutionGraph.unsuccessful_wait_does_not_publish_bulk
+
+#print axioms PTX.Model.warpgroup_lane_identifies_thread
+#print axioms PTX.Model.ExecutionGraph.copy_aware_cause_subset_wgmma_cause
+#print axioms PTX.Model.ExecutionGraph.wgmma_control_is_not_memory_proxy_fence
+#print axioms PTX.Model.ExecutionGraph.generic_write_to_wgmma_from_proxy_fence
+#print axioms PTX.Model.ExecutionGraph.bulk_to_wgmma_into_cause
+#print axioms PTX.Model.ExecutionGraph.wgmma_completion_into_cause
+#print axioms PTX.Model.ExecutionGraph.wgmma_group_contains_issuing_thread
+#print axioms PTX.Model.ExecutionGraph.wgmma_result_from_synchronized_actual_group
+#print axioms PTX.Model.ExecutionGraph.synchronized_wgmma_has_actual_register_wait

@@ -1,4 +1,4 @@
-import Common.PTX.CopyAwareCausality
+import Common.PTX.WgmmaOrdering
 
 namespace PTX.Tests.BulkCompletion
 open PTX.Model
@@ -279,5 +279,65 @@ theorem completion_visibility_is_in_integrated_causality
   exact ExecutionGraph.bulkCompletionCause_mono (graph value rf) matching
     (fun _ _ h => ExecutionGraph.po_into_copy_aware_base (graph value rf) barriers matching h)
     (copy_write_visible_to_later_generic_read value rf)
+
+
+def wgmmaRecord : WgmmaIssueRecord ⟨0, by decide⟩ :=
+  { pc := 5, format := .f16, destination := fun i => i.val
+    aStorage := .shared ⟨0⟩ false, bDescriptor := ⟨0⟩, transposeB := false
+    accumulate := false, negateA := false, negateB := false
+    a := fun _ => 0, b := fun _ => 0, accumulator := fun _ => 0, result := fun _ => 999 }
+def wgmmaAccess : MemoryAccess (BitVec 8) :=
+  ⟨⟨.shared cta,32,2,by decide,by decide⟩,fun _ => 7⟩
+def wgmmaReadOperation : MemoryOperation (BitVec 8) :=
+  ⟨.gpuThread thread,.load,⟨.weak,none,.async⟩,some wgmmaAccess,none⟩
+def wgmmaReadEvent : Event (BitVec 8) :=
+  ⟨.asynchronous thread 5 0 8,.memory wgmmaReadOperation⟩
+def wgmmaIssue : AsyncIssueRecord := ⟨⟨thread,5,0⟩,.group .wgmma⟩
+def graphWithWgmma (value : BitVec 8) (rf : RF) : ExecutionGraph (BitVec 8) :=
+  { graph value rf with events := (graph value rf).events ++ [
+      ⟨.program (point 5),.wgmmaIssue ⟨0,by decide⟩ wgmmaRecord⟩,
+      ⟨.program ⟨thread,5,1,0⟩,.asyncIssue wgmmaIssue⟩,wgmmaReadEvent] }
+
+theorem bulk_operand_copy_completion_is_observed (value : BitVec 8) (rf : RF) :
+    (graphWithWgmma value rf).bulkAcquiringCompletion matching 4 6 := by
+  let g := graphWithWgmma value rf
+  have hc : g.bulkCompleteTxOf 2 5 :=
+    ⟨point 2, issue, barrierAddress,16,completion,rfl,rfl,
+      ⟨point 2,issue,completeEvent,rfl,rfl,rfl⟩,rfl,rfl,rfl,rfl,rfl⟩
+  have ho : g.observesBulkCompletion matching 2 6 :=
+    ⟨5,barrierObject,2,3,completion,waiting,success,
+      ⟨.v0,0,0,1,0,16,false,0⟩,hc,
+      rfl,rfl,by decide,rfl,rfl,rfl,rfl,rfl,rfl,Or.inl ⟨rfl,rfl⟩⟩
+  have hscope : g.strong 5 6 :=
+    ⟨completeEvent,waitEvent,rfl,rfl,
+      ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩⟩
+  exact g.bulk_acquire_from_implicit_release matching 2 4 5 6 waiting
+    ⟨point 2,issue,writeEvent,rfl,rfl,rfl⟩ rfl ho hc hscope rfl rfl
+
+theorem later_wgmma_has_actual_async_read_identity (value : BitVec 8) (rf : RF) :
+    (graphWithWgmma value rf).wgmmaReadOf 8 10 := by
+  exact ⟨9,wgmmaReadOperation,
+    ⟨point 5,⟨0,by decide⟩,wgmmaRecord,⟨thread,5,1,0⟩,wgmmaIssue,
+      rfl,rfl,rfl,rfl,rfl,rfl⟩,
+    ⟨⟨thread,5,1,0⟩,wgmmaIssue,wgmmaReadEvent,rfl,rfl,rfl⟩,
+    rfl,rfl,rfl⟩
+
+/-- A two-byte WGMMA operand read is ordered after its containing 16-byte
+bulk transfer by the actual completed phase. Matrix arithmetic and collective
+128-thread admission are deliberately not asserted by this event-path test. -/
+theorem completed_bulk_data_reaches_actual_wgmma_operand
+    (value : BitVec 8) (rf : RF) (barriers : BarrierMatching) :
+    (graphWithWgmma value rf).wgmmaAwareCause barriers matching sharedByte 4 10 := by
+  let g := graphWithWgmma value rf
+  apply ExecutionGraph.bulk_to_wgmma_into_cause
+  refine ⟨6,8,sharedAddress,sharedAddress,
+    bulk_operand_copy_completion_is_observed value rf,
+    later_wgmma_has_actual_async_read_identity value rf,?_,?_,?_,?_,?_⟩
+  · exact ⟨rfl,writeOperation,destination 7,rfl,Or.inr rfl,rfl,by decide,by decide⟩
+  · exact ⟨rfl,wgmmaReadOperation,wgmmaAccess,rfl,Or.inl rfl,rfl,by decide,by decide⟩
+  · exact ⟨writeOperation,rfl,rfl⟩
+  · exact ⟨writeEvent,wgmmaReadEvent,thread,thread,rfl,rfl,rfl,rfl,rfl⟩
+  · exact Or.inl ⟨rfl,g.po_into_wgmma_base barriers matching
+      ⟨point 3,point 5,rfl,rfl,rfl,by decide⟩⟩
 
 end PTX.Tests.BulkCompletion

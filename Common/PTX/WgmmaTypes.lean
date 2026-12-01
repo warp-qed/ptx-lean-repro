@@ -67,4 +67,24 @@ structure WgmmaIssueRecord (n : WgmmaN) where
   accumulator : Fin n.accumulators → ℝ
   result : Fin n.accumulators → ℝ
 
+
+theorem warpgroup_lane_identifies_thread (a b : ThreadId)
+    (hgroup : sameWarpgroup a b) (hlane : wgmmaThreadLane a = wgmmaThreadLane b) :
+    a = b := by
+  rcases a with ⟨ca, wa, la⟩
+  rcases b with ⟨cb, wb, lb⟩
+  obtain ⟨hc, hw⟩ := hgroup
+  have hv := congrArg Fin.val hlane
+  change 32 * (wa % 4) + la.val = 32 * (wb % 4) + lb.val at hv
+  have hwarp : wa = wb := by
+    have ha := la.isLt
+    have hb := lb.isLt
+    change wa / 4 = wb / 4 at hw
+    omega
+  have hlanes : la = lb := Fin.ext (by have ha := la.isLt; have hb := lb.isLt; omega)
+  cases hc
+  cases hwarp
+  cases hlanes
+  rfl
+
 end PTX.Model

@@ -420,8 +420,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "not full Consistent",
-        "TMA to WGMMA operand publication pending",
-        "full conditional phase synchronization pending"
+        "full conditional phase synchronization and cross-CTA async operand publication pending"
       ]
     },
     {
@@ -489,7 +488,7 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "guarded synchronized product rule not yet implemented",
+        "guarded result component not connected to full Consistent",
         "nonzero base address correspondence pending",
         "other dtype and K-shape families not implemented"
       ]
@@ -559,7 +558,44 @@
     {
       "name": "bulk own-completion event and validated phase-history regressions",
       "module": "Tests/MemoryModel/BulkCompletion.lean",
-      "implementation": "nineteen_event_control_history_and_publication_proofs_not_full_consistent",
+      "implementation": "twenty_two_event_control_history_publication_and_wgmma_input_path_proofs_not_full_consistent",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA shared operand and completion causality",
+      "module": "Common/PTX/WgmmaOrdering.lean",
+      "implementation": "partial_explicit_fence_same_cta_bulk_to_wgmma_completion_reuse_and_copy_cause_inclusion",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "cross-CTA async operand publication pending",
+        "full directional proxy-pattern assembly pending"
+      ]
+    },
+    {
+      "name": "WGMMA guarded matrix result protocol",
+      "module": "Common/PTX/WgmmaProtocol.lean",
+      "implementation": "partial_actual_collectives_computed_register_and_memory_guard_and_real_fragment_product",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "guard correspondence and full Consistent pending",
+        "m64nNk16 f16/bf16 to f32 forms only in this backend"
+      ]
+    },
+    {
+      "name": "WGMMA event-path and wait-rank regressions",
+      "module": "Tests/MemoryModel/WgmmaOrdering.lean",
+      "implementation": "twelve_component_proofs_not_full_consistent",
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
