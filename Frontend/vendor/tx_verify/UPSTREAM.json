@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/mlc-ai/tx-verify",
+  "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+  "path": "Tools/parse_ptx.py",
+  "license": "Apache-2.0",
+  "sha256": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
+  "note": "Unmodified parser only. This is independent related work, not claimed as the original paper artifact."
+}

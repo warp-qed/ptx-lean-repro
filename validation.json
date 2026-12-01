@@ -1,0 +1,59 @@
+{
+  "checked_at_utc": "2026-12-01T07:27:57.204535+00:00",
+  "host": "hina",
+  "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
+  "command": "bash scripts/check.sh",
+  "status": "passed",
+  "lean_version": "4.35.0",
+  "python_version": "3.10.12",
+  "theorem_dependencies": {
+    "kernel_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "completed_execution_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "demo_execution_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kernel_frame": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "frontend_rejection_tests": 8,
+  "source_sha256": {
+    "Common.lean": "e755ee9881c9d604a6f872565b3e9dd7fea66b9a27d53c46176eb2a036c44abd",
+    "Kernels.lean": "063546919da777fe463e573c622965b6f0470dadcefd941da08e6cfa2ec809e2",
+    "lakefile.toml": "295a35aca949535d92c64c877ff964b2bea936a5918aab8a4dfd006a3e325ab2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "65bd5646816c113849a801c9db0e98111aa7dd2b5d725d3e04c360cd715bae37",
+    "toolchain.lock.json": "bb4c782354c819b25f7bac40fb89fa5ee6e556310c8e3b0aefeb1d2cbf92c4e9",
+    "Common/Execution.lean": "d9a75b4295698495475515e5c2e12b86f4854c865de6682fb8456773948b3566",
+    "Common/MemoryModel.lean": "9ff4b74c42eadcda72788c37bed3f57b8f98b3f7b18ff80d3ff092f9e520495b",
+    "Common/Observer.lean": "d70e335bc78871e8c79c73e2f1d8123a09f379d42e637248173ac893c1eaf240",
+    "Common/Step.lean": "c21a3de77124e7bee8dde540ec5a248b7d0e9408ffc23a0707c2e7a6b54c2f5f",
+    "Common/Types.lean": "3e38c9bdc6c832c10f948ef2c777d08426c9500e1884f2cab4fb732002d1bf28",
+    "Kernels/TwoThreadAdd/Kernel.lean": "0300bcb2375ad0242151e57929ed2f8805665949fe30bc852d883ca68abcb5ac",
+    "Kernels/TwoThreadAdd/Proof.lean": "9869fd32a440e2406874601491ac17d69887fa111a768ea7c9e9c1e1e655b4b9",
+    "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
+    "Frontend/audit_sources.py": "b48ad2f8950bc1a2f6062863ea95e3a32d2c0938c8f7aaec80c175ef4c106626",
+    "Frontend/export_kernel.py": "69536c334f174baf8cc54421764f8ab01a8d2c7af02635c9c56a00ce54fa8d07",
+    "Frontend/test_frontend.py": "bbc3cdc8c46226054700c714d6f63df3a56db38a1459f4c8726ecbd75749af53",
+    "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
+    "scripts/check.sh": "4d473e3cbf612dca816b642f184dd5fb03bbb42baaa636d20ed5526333551630",
+    "scripts/env.sh": "a1604789d150ff24f5bc85ad00492985aeaa56d3dc7d2bd012f3fa753cf5c622",
+    "scripts/run.sh": "29b74096cc1053954901ec79d51ecfc319c9b0cc3bc282d23da5d5ee1c7098f2",
+    "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
+    "Frontend/vendor/tx_verify/UPSTREAM.json": "090682806b4bded85e06bcfc347895f4eed14a5b0351f77e0314a7f9e6c1e8ad"
+  },
+  "limits": [
+    "Straight-line, two-thread, nonalias aligned u32 fragment only",
+    "Full PTX memory model refinement not proved",
+    "Python translator correctness not proved",
+    "No ptxas assembly or GPU execution performed"
+  ]
+}

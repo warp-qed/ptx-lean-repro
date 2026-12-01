@@ -1,0 +1,10 @@
+name = "ptx-lean-repro"
+version = "0.1.0"
+defaultTargets = ["Common", "Kernels"]
+
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "Kernels"
+globs = ["Kernels.+"]

@@ -1,0 +1,8 @@
+.lake/
+.toolchain/
+.venv/
+.isolation/
+__pycache__/
+*.pyc
+*.cubin
+build/
