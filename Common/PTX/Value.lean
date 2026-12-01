@@ -1,6 +1,7 @@
 import Mathlib.Basic.Real.Basic
 import Common.PTX.Address
 import Common.PTX.Finite
+import Common.PTX.TensorMap
 
 namespace PTX.Model
 
@@ -24,6 +25,7 @@ unrelated real. Integer bytes remain actual eight-bit bitvectors. -/
 inductive SymbolicByte where
   | bits (value : BitVec 8)
   | realFragment (format : FloatFormat) (value : ℝ) (index : Fin format.bytes)
+  | tensorMapFragment (map : TensorMap2D) (index : Fin 128)
 
 abbrev InitialMemory := PhysicalByte → SymbolicByte
 
@@ -84,6 +86,7 @@ Transporting symbolic real fragments is not a float-to-integer bitcast. The
 ordinary register file still contains typed Scalar values. -/
 inductive OracleValue where
   | scalar (value : Scalar)
+  | tensorMap2D (map : TensorMap2D)
   | bytes (size : Nat) (payload : Fin size → SymbolicByte)
   | permutation (size : Nat) (order : EventOrder size)
 

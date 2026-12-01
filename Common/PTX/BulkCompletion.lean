@@ -234,5 +234,33 @@ theorem relaxed_wait_does_not_publish_bulk (g : ExecutionGraph Byte)
   cases hop : record.operation <;>
     simp [MBarrierRecord.hasAcquire, hop, hrelaxed] at ha
 
+
+theorem mbarrier_issue_not_required_group (g : ExecutionGraph Byte)
+    (issue waitId : Nat) (point : ProgramPoint) (record : AsyncIssueRecord)
+    (address : ByteAddress) (bytes : Nat)
+    (hi : g.asyncIssue? issue = some (point, record))
+    (hc : record.completion = .mbarrier address bytes) :
+    ¬ g.requiredGroup issue waitId := by
+  rintro ⟨p, r, _, wr, _, hi', _, hgroup, _⟩
+  have heq : (p, r) = (point, record) := Option.some.inj (hi'.symm.trans hi)
+  cases heq
+  rw [hc] at hgroup
+  cases hgroup
+
+/-- A TMA descriptor-read suboperation may complete in a bulk group without
+completing its data transfer, whose distinct identity uses mbarrier. -/
+theorem mbarrier_effect_not_group_completed (g : ExecutionGraph Byte)
+    (rules : g.AsyncIdentityRules) (issue effect waitId : Nat)
+    (point : ProgramPoint) (record : AsyncIssueRecord)
+    (address : ByteAddress) (bytes : Nat)
+    (hi : g.asyncIssue? issue = some (point, record))
+    (hc : record.completion = .mbarrier address bytes)
+    (heffect : g.asyncEffectOf issue effect) :
+    ¬ g.groupCompletionOrder effect waitId := by
+  rintro ⟨other, _, _, _, hrequired, hother, _⟩
+  have heq := g.async_effect_has_unique_issue rules issue other effect heffect hother
+  subst other
+  exact g.mbarrier_issue_not_required_group issue waitId point record address bytes hi hc hrequired
+
 end ExecutionGraph
 end PTX.Model

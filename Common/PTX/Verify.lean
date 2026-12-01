@@ -97,3 +97,8 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.descriptor_byte_unit_roundtrip
 #print axioms PTX.Model.wgmma_canonical_origin
 #print axioms PTX.Model.wgmma_unswizzled_origin
+
+#print axioms PTX.Model.tensor_map_negative_column_zero_fills
+#print axioms PTX.Model.tensor_map_stride_two_ceil
+#print axioms PTX.Model.ExecutionGraph.async_effect_has_unique_issue
+#print axioms PTX.Model.ExecutionGraph.mbarrier_effect_not_group_completed

@@ -165,3 +165,12 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - **尚未实现**：任意 raw descriptor（尤其非零 base offset）对应的完整 swizzled operand address。现有 canonical offset 与 pure XOR permutation 不能未经论证直接拼成地址解码器；也不能将 CUTLASS 辅助实现中的 base_offset=0 限制当作一般语义。WGMMA 的操作数事件、结果与同步后端仍未接入。
 - SharedLayout 逐字节检查规范的三种 swizzle 表，并以官方 Figure 169/172 的 tf32/bf16 案例检查 LBO/SBO/元素单位。测试共 11 条；它们不构成 WGMMA 端到端证明。
 - CUTLASS 源提交及 CUDA 13.4.2 Driver API/Programming Guide 补充资料按修订与哈希固定，PTX 9.4 仍是语义基准。后两份资料用于继续实现 TMA 的 opaque tensor-map、tile 地址、遍历与非零 swizzle 起点，不以当前未固定版本替换规范。
+
+## 2026-12-02 第十一阶段：2D TMA tile 数据事件（范围仍不完整）
+
+- TensorMap 定义非 interleaved、zero-fill 的 2D tiled map 属性，保留 global pitch、box extent、Y traversal stride 与 swizzle。实际 rows 按 ceil(boxHeight/stepY) 计算；传输计数按实际元素数计算，负 s32 坐标先做有符号边界判断，不转成巨大无符号地址。
+- Tma2D 接到统一 step，读取 Oracle 给出的 typed opaque map，并生成实际 128-byte tensormap-proxy read。每个 in-bounds 元素生成 async-proxy source/destination 字节事件；OOB 元素不伪造 source read，也不消耗数据 Oracle，目的值为零。shared 地址使用 byte permutation 与实际 buffer 起点，因此不强制要求重复周期对齐；分配检查覆盖 swizzle 后实际地址。
+- 一个 PTX tensor-copy instruction 用两个同动态指令的逻辑 agent：agent 1 的 descriptor-read 可被 bulk group 单独完成，agent 0 的 data 使用 mbarrier complete-tx。两个 issue phase 相同，没有根据事件枚举给它们加 po。async_effect_has_unique_issue 和 mbarrier_effect_not_group_completed 证明不能把 descriptor group 的完成偷换为 data 完成。
+- **新增信任边界**：TensorMap2D 是 CUDA API 的 semantic opaque object，用 symbolic fragments 表示其抽象读取；没有伪造 CUDA 不公开的 128-byte 二进制编码。该表示与真实 API bytes 的对应、对象更新/混合字节行为仍待审核，不能宣称已证明完整 byte-level tensor-map 编码可靠性。
+- 此后端目前仅处理上述 2D incoming tile、cta_group::1。其他 ranks、interleave/im2col、outgoing/scatter/gather/multicast、sub-byte padding、OOB-NaN、device tensor-map replace、override/report-on 与完整目标架构校验仍未实现。带额外转换的 tf32/FTZ descriptor 类型明确拒绝，避免将其静默当作原样复制。
+- Tests/MemoryModel/Tma2D.lean 的 9 条组件测试检查 host 属性、ceil traversal、真实 completeCount、pitch、signed OOB、非零 swizzle 起点/分配跨度及 typed Oracle 区分。完整 Consistent、语义包含和 kernel 端到端迁移仍未完成。

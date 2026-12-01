@@ -5,3 +5,5 @@ AsyncCopy 检查事务完成、mbarrier phase/wait、pending reservation 和 pro
 当前没有统一 Consistent 的端到端 litmus 通过声明；组件测试不能替代语义对应审核。
 
 SharedLayout 逐字节检查 PTX swizzle 表、descriptor 字段/单位与官方 canonical layout 示例；任意 swizzled descriptor 地址解释和完整 TMA/WGMMA 验证仍未完成。
+
+Tma2D 检查二维 tile 地址、遍历、OOB 与 descriptor/data 完成域；opaque descriptor 的真实 CUDA byte 编码对应仍为外部待审核项。

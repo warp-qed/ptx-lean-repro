@@ -4,6 +4,7 @@ import Common.PTX.MBarrierMachine
 import Common.PTX.AsyncCopy
 import Common.PTX.BulkCopy
 import Common.PTX.CopyMBarrier
+import Common.PTX.Tma2D
 import Common.PTX.MmaMachine
 import Common.PTX.LdMatrixMachine
 
@@ -34,6 +35,7 @@ inductive Opcode where
   | cpAsync (spec : CpAsyncInstruction)
   | bulkCopy (spec : BulkCopyInstruction)
   | copyMBarrier (spec : CopyMBarrierInstruction)
+  | tma2D (spec : Tma2DInstruction)
   | mma16816 (spec : Mma16816Instruction)
   | ldMatrix (spec : LdMatrixInstruction)
   | asyncCommit (family : AsyncFamily)
@@ -89,6 +91,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .cpAsync spec => s.evalCpAsync geometry thread environment oracle spec
   | .bulkCopy spec => s.evalBulkCopy geometry thread environment oracle spec
   | .copyMBarrier spec => s.evalCopyMBarrier geometry thread environment spec
+  | .tma2D spec => s.evalTma2D geometry thread environment oracle spec
   | .mma16816 spec => s.evalMma16816 geometry thread oracle spec
   | .ldMatrix spec => s.evalLdMatrix geometry thread environment oracle spec
   | .asyncCommit family =>

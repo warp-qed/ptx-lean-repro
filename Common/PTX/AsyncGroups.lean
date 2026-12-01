@@ -114,5 +114,18 @@ theorem async_not_in_po (g : ExecutionGraph Byte)
     obtain ⟨p, q, _, hq, _⟩ := h
     simp [hn] at hq
 
+
+/-- Two suboperations of one PTX instruction may use different agent IDs.
+Their effects cannot be reassigned to each other's completion domains. -/
+theorem async_effect_has_unique_issue (g : ExecutionGraph Byte)
+    (rules : g.AsyncIdentityRules) (a b effect : Nat)
+    (ha : g.asyncEffectOf a effect) (hb : g.asyncEffectOf b effect) : a = b := by
+  obtain ⟨p, ra, ea, hia, hea, hida⟩ := ha
+  obtain ⟨q, rb, eb, hib, heb, hidb⟩ := hb
+  have he : ea = eb := Option.some.inj (hea.symm.trans heb)
+  subst eb
+  have hid : ra.identity = rb.identity := Option.some.inj (hida.symm.trans hidb)
+  exact rules.unique a b p q ra rb hia hib hid
+
 end ExecutionGraph
 end PTX.Model

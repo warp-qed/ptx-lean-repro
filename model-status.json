@@ -137,7 +137,7 @@
     },
     {
       "name": "TMA and mbarrier",
-      "implementation": "partial_mbarrier_lifecycle_primary_protocol_and_instruction_backend_TMA_missing",
+      "implementation": "partial_primary_mbarrier_and_2D_zero_fill_TMA_backend_full_protocol_missing",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/MBarrierLife.lean",
@@ -361,6 +361,42 @@
       "name": "shared layout component regression tests",
       "module": "Tests/MemoryModel/SharedLayout.lean",
       "implementation": "eleven_unit_and_official_table_regressions_not_end_to_end",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "immutable 2D tiled tensor-map abstraction",
+      "module": "Common/PTX/TensorMap.lean",
+      "implementation": "partial_noninterleaved_zero_fill_properties_addressing_and_ceil_traversal",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "CUDA API physical byte-encoding correspondence unproved",
+        "no device-side tensor-map replace or other tensor modes"
+      ]
+    },
+    {
+      "name": "incoming 2D TMA tile backend",
+      "module": "Common/PTX/Tma2D.lean",
+      "implementation": "partial_actual_descriptor_and_element_events_separate_map_group_data_mbarrier_completion",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "only incoming noninterleaved 2D zero-fill tile cta_group1",
+        "tf32/FTZ conversion formats rejected",
+        "no full Consistent/protocol or semantic inclusion certification"
+      ]
+    },
+    {
+      "name": "TMA 2D component regressions",
+      "module": "Tests/MemoryModel/Tma2D.lean",
+      "implementation": "nine_component_tests_not_end_to_end",
       "lean_build_passed": true,
       "semantic_review": "pending"
     }
