@@ -1,0 +1,69 @@
+import Common.PTX.Value
+
+namespace PTX.Model
+
+/-- Little-endian scalar bytes. Wider/vector instructions must split into the
+scalar operations required by §8.2.4–8.2.5; this codec imposes no vector order. -/
+def bitBytes (n : Nat) (value : BitVec (8*n)) : Fin n → BitVec 8 :=
+  fun i => value.extractLsb' (8*i.val) 8
+
+theorem bitBytes_injective (n : Nat) (x y : BitVec (8*n))
+    (h : ∀ i, bitBytes n x i = bitBytes n y i) : x = y := by
+  apply BitVec.eq_of_getLsbD_eq_iff.mpr
+  intro i hi
+  have hindex : i / 8 < n := by omega
+  have hbit : i % 8 < 8 := Nat.mod_lt _ (by decide)
+  have hsplit : 8 * (i / 8) + i % 8 = i := by omega
+  have hb := congrArg (fun byte : BitVec 8 => byte.getLsbD (i % 8))
+    (h ⟨i / 8, hindex⟩)
+  simpa only [bitBytes, BitVec.getLsbD_extractLsb', hbit,
+    decide_true, Bool.true_and, hsplit] using hb
+
+def integerBytes (n : Nat) (value : BitVec (8*n)) : Fin n → SymbolicByte :=
+  fun i => .bits (bitBytes n value i)
+
+theorem integerBytes_injective (n : Nat) (x y : BitVec (8*n))
+    (h : ∀ i, integerBytes n x i = integerBytes n y i) : x = y := by
+  apply bitBytes_injective n x y
+  intro i
+  exact SymbolicByte.bits.inj (h i)
+
+inductive IntegerWidth where
+  | w8 | w16 | w32 | w64 | w128
+  deriving DecidableEq, Repr
+
+def IntegerWidth.bits : IntegerWidth → Nat
+  | .w8 => 8 | .w16 => 16 | .w32 => 32 | .w64 => 64 | .w128 => 128
+
+def IntegerWidth.bytes (w : IntegerWidth) : Nat := w.bits / 8
+
+theorem IntegerWidth.bits_eq (w : IntegerWidth) : w.bits = 8*w.bytes := by
+  cases w <;> decide
+
+inductive ScalarType where
+  | pred
+  | raw (width : IntegerWidth)
+  | unsigned (width : IntegerWidth)
+  | signed (width : IntegerWidth)
+  | float (format : FloatFormat)
+  deriving DecidableEq, Repr
+
+def ScalarType.accepts (ty : ScalarType) (value : Scalar) : Prop :=
+  match ty, value with
+  | .pred, .predicate _ => True
+  | .raw w, .bits n _ | .unsigned w, .bits n _ | .signed w, .bits n _ =>
+      n = w.bits
+  | .float f, .real g _ => f = g
+  | _, _ => False
+
+/-- Predicates have no direct scalar-memory encoding in PTX. -/
+def ScalarType.memoryBytes : ScalarType → Option Nat
+  | .pred => none
+  | .raw w | .unsigned w | .signed w => some w.bytes
+  | .float f => some f.bytes
+
+/- Observable equality of encoded scalar bytes determines the register value;
+the signed/raw distinction belongs to the instruction, not to byte storage. -/
+#print axioms bitBytes_injective
+#print axioms integerBytes_injective
+end PTX.Model

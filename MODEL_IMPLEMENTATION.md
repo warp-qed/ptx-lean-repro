@@ -61,3 +61,20 @@
 Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定源代码在项目内构建；不会借用其他项目的环境或构建目录。
 
 构建覆盖与语义覆盖分别记录在 [validation.json](validation.json) 和 [model-status.json](model-status.json)。当前没有任何 kernel 在新模型下通过端到端证明。Mathlib 公共缓存端点在 hina 返回 HTTP 403；已核验官方 Azure 缓存可访问，并使用其官方解包器处理对应固定源版本的产物。缓存缺失时 bootstrap 脚本仍会构建实际目标，不把缓存命令返回成功当作模型构建成功。
+
+## 2026-12-01 第二阶段检查点
+
+- 加入有限事件图、动态程序点、普通线程/异步/observer/boundary 来源，证明程序顺序无环。异步事件不进入普通线程程序顺序。
+- 加入任意三维 grid/block/cluster 的线程枚举和 PTX 线性索引；尚未完成全部架构级 launch 合法性校验和分配布局。
+- 普通 release/acquire、Fence-SC、CTA barrier 和单 launch API 同步已具有实际关系定义；异步模式、集体操作和完整协议仍待接入。
+- 显式 proxy/alias fence 保留方向、scope 和覆盖字节范围。因果约束按字节实例化，以避免把部分范围的 fence 扩大到整个操作。
+- full-CTA barrier 已有退出豁免、generation 顺序与参与规则，并证明未豁免线程的 arrival 与 return 同步。named-count/reduction 和 shuffle 仍缺额外规则。
+- 最终观测的可见性已能从写入前的程序顺序、线程退出和 kernel 完成的 API 同步链推出。尚未组装完整 Consistent，尚未迁移 kernel。
+- 本阶段继续区分类型/定理通过与语义审核完成；所有新增语义对应关系仍处于审核中。
+
+### 必须保留的语义细节
+
+- PTX 9.4 §8.2.4–8.2.5 将 vector/packed 访存拆为标量分量，分量顺序未指定。解释器必须保留所有允许的顺序，不能按分量编号强行固定一个顺序。
+- 地址别名与普通虚拟范围重叠分开处理；数据竞争检测使用规范的访问重叠条件，rf/co 与 alias fence 还需保留别名映射。
+- symbolic real 不是 IEEE 位模式；MMA/ldmatrix 的寄存器片段需要相应表示，不能把它们当作任意 BitVec，也不能无依据地支持论文明确不覆盖的浮点位重解释。
+- 普通同步定义尚不包含异步 acquire/release 模式、隐式 proxy 可见性及集体操作的全部协议。普通关系组件不能单独充当完整一致性定义。

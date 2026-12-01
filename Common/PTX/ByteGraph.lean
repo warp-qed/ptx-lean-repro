@@ -33,10 +33,15 @@ theorem atAddress_byteAt (m : MemoryAccess Byte) (i : Fin m.footprint.size) :
   omega
 end MemoryAccess
 
+inductive MemoryOperationKind where
+  | load | store | atomic | reduction
+  deriving DecidableEq, Repr
+
 /-- Read and write facets belong to the same operation for an RMW.
 Nonmemory events and their ordering are assembled separately. -/
 structure MemoryOperation (Byte : Type u) where
-  issuer : ThreadId
+  issuer : Participant
+  kind : MemoryOperationKind
   attributes : MemoryAttributes
   read : Option (MemoryAccess Byte)
   write : Option (MemoryAccess Byte)
@@ -49,15 +54,29 @@ def writes (m : MemoryOperation Byte) (layout : Layout) (b : PhysicalByte) (v : 
   ∃ access, m.write = some access ∧ access.atPhysical layout b v
 
 def isRMW (m : MemoryOperation Byte) : Prop :=
-  ∃ r w, m.read = some r ∧ m.write = some w ∧
+  (m.kind = .atomic ∨ m.kind = .reduction) ∧ ∃ r w, m.read = some r ∧ m.write = some w ∧
     r.footprint.completelyOverlap w.footprint
+
+/-- Shape and semantic qualifiers of ordinary memory operations.
+Address-space/instruction legality is checked by the interpreter separately. -/
+def wellFormed (m : MemoryOperation Byte) : Prop :=
+  m.attributes.wellFormed ∧
+  match m.kind with
+  | .load => (∃ r, m.read = some r) ∧ m.write = none ∧
+      m.attributes.semantics ≠ .release ∧ m.attributes.semantics ≠ .acqRel
+  | .store => m.read = none ∧ (∃ w, m.write = some w) ∧
+      m.attributes.semantics ≠ .acquire ∧ m.attributes.semantics ≠ .acqRel
+  | .atomic => m.isRMW ∧ m.attributes.semantics ≠ .weak ∧
+      m.attributes.semantics ≠ .volatile
+  | .reduction => m.isRMW ∧
+      (m.attributes.semantics = .relaxed ∨ m.attributes.semantics = .release)
 
 def morallyStrong (po : Rel Nat) (x y : Nat)
     (m n : MemoryOperation Byte) : Prop :=
   (po x y ∨ po y x ∨
     ∃ sx sy, m.attributes.effectiveScope = some sx ∧
       n.attributes.effectiveScope = some sy ∧
-      sx.includes m.issuer n.issuer ∧ sy.includes n.issuer m.issuer) ∧
+      sx.includesParticipant m.issuer n.issuer ∧ sy.includesParticipant n.issuer m.issuer) ∧
   m.attributes.proxy = n.attributes.proxy ∧
   ∀ a b, (m.read = some a ∨ m.write = some a) →
     (n.read = some b ∨ n.write = some b) →
@@ -105,16 +124,30 @@ def rmw (g : ByteGraph Byte) (id : Nat) : Prop :=
 def fr (g : ByteGraph Byte) (b : PhysicalByte) (r w : Nat) : Prop :=
   ∃ s, g.rf b s r ∧ g.co b s (.event w)
 
-def conflict (g : ByteGraph Byte) (x y : Nat) : Prop :=
-  x ≠ y ∧ ∃ b,
-    ((∃ v, g.writes x b v) ∧
-      ((∃ v, g.reads y b v) ∨ (∃ v, g.writes y b v))) ∨
-    ((∃ v, g.reads x b v) ∧ (∃ v, g.writes y b v))
+/-- PTX §8.2.1 defines operation overlap using virtual address ranges.
+Physical aliasing remains a separate relation used by rf/co and alias fences. -/
+def virtualOverlap (g : ByteGraph Byte) (x y : Nat) : Prop :=
+  ∃ m n a b, g.operation x = some m ∧ g.operation y = some n ∧
+    (m.read = some a ∨ m.write = some a) ∧
+    (n.read = some b ∨ n.write = some b) ∧ a.footprint.overlap b.footprint
 
-/-- PTX data race: a conflict, no causality in either direction, morally weak.
-The causality relation is supplied by the ordering layer, not guessed here. -/
-def dataRace (g : ByteGraph Byte) (po cause : Rel Nat) (x y : Nat) : Prop :=
-  g.conflict x y ∧ ¬ cause x y ∧ ¬ cause y x ∧ ¬ g.strong po x y
+def conflictAt (g : ByteGraph Byte) (b : PhysicalByte) (x y : Nat) : Prop :=
+  x ≠ y ∧ g.virtualOverlap x y ∧
+    (((∃ v, g.writes x b v) ∧
+      ((∃ v, g.reads y b v) ∨ (∃ v, g.writes y b v))) ∨
+    ((∃ v, g.reads x b v) ∧ (∃ v, g.writes y b v)))
+
+def conflict (g : ByteGraph Byte) (x y : Nat) : Prop :=
+  ∃ b, g.conflictAt b x y
+
+/-- Race detection remains separate from its applicability consequences. -/
+def raceAt (g : ByteGraph Byte) (po : Rel Nat)
+    (cause : PhysicalByte → Rel Nat) (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.conflictAt b x y ∧ ¬ cause b x y ∧ ¬ cause b y x ∧ ¬ g.strong po x y
+
+def dataRace (g : ByteGraph Byte) (po : Rel Nat)
+    (cause : PhysicalByte → Rel Nat) (x y : Nat) : Prop :=
+  ∃ b, g.raceAt po cause b x y
 
 def uniformSize (g : ByteGraph Byte) (x y : Nat) : Prop :=
   ∀ a b m n, g.operation x = some a → g.operation y = some b →
@@ -122,12 +155,12 @@ def uniformSize (g : ByteGraph Byte) (x y : Nat) : Prop :=
     (b.read = some n ∨ b.write = some n) →
     m.footprint.completelyOverlap n.footprint
 
-def noMixedSizeRace (g : ByteGraph Byte) (po cause : Rel Nat) : Prop :=
+def noMixedSizeRace (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat) : Prop :=
   ∀ x y, g.dataRace po cause x y → g.uniformSize x y
 
 /-- The uniform-size read/write and write/write cases both taint reads.
 This predicate is separate from the no-mixed-size-race applicability condition. -/
-def tainted (g : ByteGraph Byte) (po cause : Rel Nat) (r : Nat) (b : PhysicalByte) : Prop :=
+def tainted (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat) (r : Nat) (b : PhysicalByte) : Prop :=
   (∃ w v, g.writes w b v ∧ g.dataRace po cause r w ∧ g.uniformSize r w) ∨
   (∃ w z v u, g.writes w b v ∧ g.writes z b u ∧
     g.dataRace po cause w z ∧ g.uniformSize w z)

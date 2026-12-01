@@ -7,12 +7,12 @@ variable {Byte : Type u}
 
 /-- Source existence and uniqueness for an untainted byte read.
 This law is guarded by the caller's no-mixed-size-race obligation. -/
-def ReadSourceLaw (g : ByteGraph Byte) (po cause : Rel Nat) : Prop :=
+def ReadSourceLaw (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat) : Prop :=
   ∀ r b, g.readsByte r b → ¬ g.tainted po cause r b →
     ∃ s, g.sourceExists b s ∧ g.rf b s r ∧
       ∀ t, g.rf b t r → t = s
 
-def ValueAgreement (g : ByteGraph Byte) (po cause : Rel Nat) : Prop :=
+def ValueAgreement (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat) : Prop :=
   ∀ r b s v, g.reads r b v → ¬ g.tainted po cause r b →
     g.rf b s r → g.sourceValue b s v
 
@@ -25,20 +25,20 @@ def CoherenceStructure (g : ByteGraph Byte) : Prop :=
   (∀ b w v, g.writes w b v → g.co b .initial (.event w))
 
 /-- PTX ISA 9.4 §8.10.1: causal overlapping writes respect coherence. -/
-def CoherenceAxiom (g : ByteGraph Byte) (cause : Rel Nat) : Prop :=
+def CoherenceAxiom (g : ByteGraph Byte) (cause : PhysicalByte → Rel Nat) : Prop :=
   ∀ x y b v w, g.writes x b v → g.writes y b w →
-    cause x y → g.co b (.event x) (.event y)
+    cause b x y → g.co b (.event x) (.event y)
 
 /-- §8.10.6, first clause. -/
-def CausalityReadBeforeWrite (g : ByteGraph Byte) (cause : Rel Nat) : Prop :=
+def CausalityReadBeforeWrite (g : ByteGraph Byte) (cause : PhysicalByte → Rel Nat) : Prop :=
   ∀ r w b, g.readsByte r b → (∃ v, g.writes w b v) →
-    cause r w → ¬ g.rf b (.event w) r
+    cause b r w → ¬ g.rf b (.event w) r
 
 /-- §8.10.6, second clause. This is the axiom from which a completed
 observer's freshness must be derived; no expected output occurs in the rule. -/
-def CausalityWriteBeforeRead (g : ByteGraph Byte) (cause : Rel Nat) : Prop :=
+def CausalityWriteBeforeRead (g : ByteGraph Byte) (cause : PhysicalByte → Rel Nat) : Prop :=
   ∀ w r b s v, g.writes w b v → g.readsByte r b →
-    cause w r → g.co b s (.event w) → ¬ g.rf b s r
+    cause b w r → g.co b s (.event w) → ¬ g.rf b s r
 
 /-- §8.10.3, single-copy atomicity, quantified over byte pairs.
 No read may mix a morally-strong write with a coherence-earlier source. -/

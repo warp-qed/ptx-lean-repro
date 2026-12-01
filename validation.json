@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-01T11:45:16.343524+00:00",
+  "checked_at_utc": "2026-12-01T13:14:33.462130+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -10,6 +10,11 @@
   "model_build": "Common.PTX foundation and existing models built by Lake; not a full PTX modeling completion claim",
   "proof_check": "Common/PTX/Verify.lean and every Kernels/*/Proof.lean checked with Lean",
   "theorem_dependencies": {
+    "PTX.Model.represented_real_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "PTX.Model.ByteGraph.rmw_cannot_read_own_write": [
       "propext"
     ],
@@ -29,7 +34,21 @@
       "propext",
       "Quot.sound"
     ],
-    "PTX.Model.represented_real_unique": [
+    "PTX.Model.ExecutionGraph.completion_cause_from_exit": [
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.generic_cause_from_barrier_chain": [
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.nonexempt_thread_synchronizes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PTX.Model.bitBytes_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PTX.Model.integerBytes_injective": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -40,6 +59,18 @@
     ],
     "PTX.Model.Scope.includes_trans": [
       "propext"
+    ],
+    "PTX.Model.ExecutionGraph.po_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PTX.Model.Coord3.linear_lt": [
+      "propext"
+    ],
+    "PTX.Model.LaunchGeometry.threadCoord_mem": [
+      "propext",
+      "Quot.sound"
     ],
     "SimpleMegakernel.result_set_exact": [
       "propext",
@@ -113,19 +144,25 @@
     }
   },
   "source_sha256": {
-    "AGENTS.md": "9fe679321ca538cdcc15ff88b6e75072840169ac51574cb6193751c1b5bd18f6",
+    "AGENTS.md": "81c789da7167fae6c59acd59d368760aa41f0f8bc15fe0187e1e9f814045940c",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "ed353165c3814e21b9e1cad67d00178432d377cad41d2daf6c62e8e8bccccbf4",
-    "Common/PTX/Address.lean": "58c92aaf5a8c83abf3ecbfbe5fa7d38808d4b702e83cc75bd8c9948913346b29",
-    "Common/PTX/ByteGraph.lean": "ca023cb1f609ea408a50a887e5d1bf3aebecf7f163caa0cd7593fbe80bb108c0",
+    "Common/PTX.lean": "eca163ed7fa5fb0a9320c3734dc3158d5d74dfed22a2968c62e4afbfe6b442c2",
+    "Common/PTX/Address.lean": "8497cbb8e578b668add54ee4dbd45b2c721f1b9bf2bf2440f3a3766f8a52c471",
+    "Common/PTX/Barrier.lean": "99ce65ec9877e8af546df175b56a4d678c2549a4009afa740b6869ee3ae2369b",
+    "Common/PTX/ByteGraph.lean": "2c72ccd6d09672f4645aefb75eb8add7dd5b8dfc5ec10a7b64bcd7556739e9fb",
+    "Common/PTX/Codec.lean": "45a02c980ee822de3946d3ed9070db385441ae980ade9cf34c24aefe62aaf59e",
     "Common/PTX/Communication.lean": "4ee4492909c2198f30e192c88a5678a5296c1f60e37501ac3f3f02bee2ef4824",
-    "Common/PTX/MemoryLaws.lean": "0d8a80b97996b37c55cb3c51211be39c8678505fe48e8f9ee83b6247038303ec",
-    "Common/PTX/Observer.lean": "89867c9a705bd50307d4d5d2c226ded81d709a7b7ddec0b413ef624e65f6a550",
+    "Common/PTX/Event.lean": "1970c6d2ad8717de9517ce3216b49a3f322be966aa65f2e0e0e55d4b909bee9b",
+    "Common/PTX/Launch.lean": "b9eefeb05c9a5958cdf76168a32557e7f778988c41a7bfb34403bf7a9379dd01",
+    "Common/PTX/MemoryLaws.lean": "d982de18d9a1b188fca2ae4f026bce1b8b721f5b5b5c595040bdaf59070e7311",
+    "Common/PTX/Observer.lean": "cea11e8dd46dbd07ce16cc5e983c247d58c895facf69630ce2f7d002b18c231a",
+    "Common/PTX/Ordering.lean": "3045e14a9653661f1eb0095e089c25b457e34071967b576559af6a4eb8733448",
+    "Common/PTX/ProxyOrdering.lean": "3b34bab63437e2451a6acd626474c52558d7ef2182b3898f56aced147b4194e1",
     "Common/PTX/Relations.lean": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
-    "Common/PTX/Scope.lean": "953fa504cd0da1b75c066022989f58286573184624b559699cae4ef0ddc55378",
+    "Common/PTX/Scope.lean": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
     "Common/PTX/Value.lean": "8bfca91d832e8e11bf8ca5c17d044f43e11616b8c4806de52f7e86e3c9d4af0b",
-    "Common/PTX/Verify.lean": "8e38cb2d70a70232d2164b4837ac2ee2dcb30bc742eb36e566db7187b2b4d31e",
+    "Common/PTX/Verify.lean": "d2b0f4fcec00ce110142034c4f69399de9317dca3fbe52f4a68a654177babead",
     "Frontend/audit_sources.py": "a1e8ce3941fa814db6c6d918c5bc0319619964ca9d1079377a03edc9cb7f3770",
     "Frontend/vendor/tx_verify/UPSTREAM.json": "090682806b4bded85e06bcfc347895f4eed14a5b0351f77e0314a7f9e6c1e8ad",
     "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
@@ -147,13 +184,13 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "f71ebe3d316b900099edc794e8525f9009eee25ffc77472f8910572be0dc899f",
+    "MODEL_IMPLEMENTATION.md": "b1902fe00dd7a3b9793d66ff78933e31d4a0bd06e9b630c062ab04467d5886c8",
     "README.md": "14259deb1ad4cd517a072326c0cc3b70c695d6e39e585d5c9c3e1e83106ed81d",
     "References/sources.lock.json": "46c1b977a14a7c0426dade48b80d7d9f1cf62ee8adbbe7cac5f8dd4269109a25",
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "0eb32dedbef4e1484fd36326f29a729f6b7ddc86cfd3079bc57f8987dfd427d4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "ef207d21e62764b8bf0c543f26e108b3599575d85c41eecc4d08586ba603bfbb",
+    "model-status.json": "742226dbd02382c336c2eb6b979a970bbf63d4515c25ca76b92ed0cc551a9f31",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "9130dd182bfe901cd7d56dfd31c71712a0f4df0406758e67e7761506d3cfc395",
     "scripts/check.sh": "328d3288dc367615e41f3238554e084d2336466e778fb56993b1ec28f86fcca0",
@@ -163,7 +200,7 @@
     "toolchain.lock.json": "bb4c782354c819b25f7bac40fb89fa5ee6e556310c8e3b0aefeb1d2cbf92c4e9"
   },
   "limits": [
-    "New common model is under construction: no complete interpreter, synchronization/causality assembly, consistency predicate or migrated kernel",
+    "Ordinary event/ordering components are implemented, but the complete interpreter, async/collective protocols, complete consistency assembly and migrated kernels are not yet implemented",
     "New foundational definitions have passed Lean elaboration; semantic correspondence review remains pending",
     "Existing TwoThreadAdd and SimpleMegakernel proofs still use their original kernel-specific word/cell-level models",
     "No full bytewise PTX allowed-execution inclusion or observation-preservation proof for either historical model",
@@ -171,7 +208,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 16.524509302340448,
+  "check_seconds": 12.943002208136022,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -193,7 +230,7 @@
     "lean_run_locally_on_windows": false,
     "MATHLIB_NO_CACHE_ON_UPDATE": "1"
   },
-  "checked_scope": "New common foundation definitions and lemmas, plus both historical local-model kernel proofs; full paper-model reconstruction is incomplete",
+  "checked_scope": "Generic event, launch, scalar-byte codec, ordinary synchronization/proxy/barrier components and conditional lemmas; old kernel proofs remain local models",
   "full_model_complete": false,
   "kernels_migrated_to_new_model": [],
   "mathlib": {

@@ -11,3 +11,13 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ByteGraph.observer_source_of_latest
 #print axioms PTX.Model.ByteGraph.observer_value_of_latest
 #print axioms PTX.Model.ByteGraph.observer_value_of_no_write
+
+#print axioms PTX.Model.ExecutionGraph.po_acyclic
+#print axioms PTX.Model.Coord3.linear_lt
+#print axioms PTX.Model.LaunchGeometry.threadCoord_mem
+#print axioms PTX.Model.ExecutionGraph.generic_cause_from_barrier_chain
+#print axioms PTX.Model.ExecutionGraph.completion_cause_from_exit
+#print axioms PTX.Model.ExecutionGraph.nonexempt_thread_synchronizes
+
+#print axioms PTX.Model.bitBytes_injective
+#print axioms PTX.Model.integerBytes_injective

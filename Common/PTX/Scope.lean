@@ -24,6 +24,18 @@ theorem Scope.includes_trans (s : Scope) (a b c : ThreadId)
     (h : s.includes a b) (k : s.includes b c) : s.includes a c := by
   cases s <;> simp_all [includes]
 
+/-- GPU participants and the paper's synthetic completion observer. -/
+inductive Participant where
+  | gpuThread (thread : ThreadId)
+  | observer (launch : LaunchId)
+  deriving DecidableEq, Repr
+
+def Scope.includesParticipant (scope : Scope) (issuer target : Participant) : Prop :=
+  match scope, issuer, target with
+  | .sys, _, _ => True
+  | s, .gpuThread t, .gpuThread u => s.includes t u
+  | _, _, _ => False
+
 inductive MemorySemantics where
   | weak | volatile | relaxed | acquire | release | acqRel
   deriving DecidableEq, Repr

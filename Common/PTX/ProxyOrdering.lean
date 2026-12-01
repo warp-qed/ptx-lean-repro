@@ -1,0 +1,138 @@
+import Common.PTX.Ordering
+
+namespace PTX.Model
+universe u
+namespace ExecutionGraph
+variable {Byte : Type u}
+
+/-- Exact virtual byte used by an operation, together with its resolved physical
+byte. Virtual alias identity is preserved separately from physical overlap. -/
+def accessesAddress (g : ExecutionGraph Byte) (id : Nat)
+    (a : ByteAddress) (b : PhysicalByte) : Prop :=
+  g.layout a = some b ∧ ∃ m access,
+    g.memory? id = some m ∧ (m.read = some access ∨ m.write = some access) ∧
+    access.footprint.contains a
+
+def memoryProxy (g : ExecutionGraph Byte) (id : Nat) (p : Proxy) : Prop :=
+  ∃ m, g.memory? id = some m ∧ m.attributes.proxy = p
+
+def sameCTA (g : ExecutionGraph Byte) (x y : Nat) : Prop :=
+  ∃ e f t u, g.event? x = some e ∧ g.event? y = some f ∧
+    e.origin.participant = .gpuThread t ∧
+    f.origin.participant = .gpuThread u ∧ t.cta = u.cta
+
+def fenceCoversByte (g : ExecutionGraph Byte) (f : ProxyFence) (b : PhysicalByte) : Prop :=
+  match f.range with
+  | none => True
+  | some range => ∃ a, range.contains a ∧ g.layout a = some b
+
+/-- A release-side switch from the source's proxy to generic. Fence direction,
+scope, byte coverage and location on the base-causality path all matter. -/
+def sourceProxyBridge (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x f : Nat) (proxy : Proxy) : Prop :=
+  ∃ e fence source, g.event? f = some e ∧ e.kind = .proxyFence fence ∧
+    g.event? x = some source ∧
+    fence.source = proxy ∧ fence.destination = .generic ∧
+    fence.scope.includesParticipant e.origin.participant source.origin.participant ∧
+    g.fenceCoversByte fence b ∧ base x f
+
+/-- An acquire-side switch from generic to the destination's proxy. -/
+def destinationProxyBridge (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (f y : Nat) (proxy : Proxy) : Prop :=
+  ∃ e fence destination, g.event? f = some e ∧ e.kind = .proxyFence fence ∧
+    g.event? y = some destination ∧
+    fence.source = .generic ∧ fence.destination = proxy ∧
+    fence.scope.includesParticipant e.origin.participant destination.origin.participant ∧
+    g.fenceCoversByte fence b ∧ base f y
+
+/-- The generic portion of the path, with a required alias fence when virtual
+addresses differ. It is not enough that the addresses resolve to the same byte. -/
+def genericProxyLeg (g : ExecutionGraph Byte) (base : Rel Nat)
+    (x y : Nat) (a b : ByteAddress) : Prop :=
+  (a = b ∧ base x y) ∨
+  (∃ f event, g.event? f = some event ∧ event.kind = .aliasFence ∧
+    base x f ∧ base f y)
+
+/-- §8.9.5 proxy preservation, with directional/ranged fences. The three
+generic-leg cases each allow an optional alias-fence path; together with the
+two direct cases they correspond to the eight paths in the mixed-proxy model.
+Protocol-supplied implicit proxy bridges are added by the async layer. -/
+def explicitProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  ∃ ax ay px py, g.accessesAddress x ax b ∧ g.accessesAddress y ay b ∧
+    g.memoryProxy x px ∧ g.memoryProxy y py ∧
+    ((ax = ay ∧ px = .generic ∧ py = .generic ∧ base x y) ∨
+     (ax = ay ∧ px = py ∧ g.sameCTA x y ∧ base x y) ∨
+     (py = .generic ∧ ∃ f, g.sourceProxyBridge base b x f px ∧
+       g.genericProxyLeg base f y ax ay) ∨
+     (px = .generic ∧ ∃ f, g.destinationProxyBridge base b f y py ∧
+       g.genericProxyLeg base x f ax ay) ∨
+     (∃ f h, g.sourceProxyBridge base b x f px ∧
+       g.destinationProxyBridge base b h y py ∧
+       g.genericProxyLeg base f h ax ay))
+
+/-- API synchronization also preserves proxy visibility, with the paper's
+tensormap exception. Both endpoints must access this same physical byte. -/
+def completionProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  ∃ ax ay px py a c, g.accessesAddress x ax b ∧ g.accessesAddress y ay b ∧
+    g.memoryProxy x px ∧ g.memoryProxy y py ∧ py ≠ .tensormap ∧
+    Rel.optional base x a ∧ g.completionSW a c ∧ Rel.optional base c y
+
+def ordinaryProxyPreservedBase (g : ExecutionGraph Byte) (matching : BarrierMatching)
+    (b : PhysicalByte) : Rel Nat :=
+  Rel.union
+    (g.explicitProxyPreservedBase (g.ordinaryBaseCausality matching) b)
+    (g.completionProxyPreservedBase (g.ordinaryBaseCausality matching) b)
+
+/-- Causality is not assumed transitive. Observation may prefix a
+proxy-preserved base-causality edge exactly as specified in §8.9.5. -/
+def ordinaryCause (g : ExecutionGraph Byte) (matching : BarrierMatching)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.ordinaryProxyPreservedBase matching b x y ∨
+    ∃ z, g.toByteGraph.Observation g.po x z ∧
+      g.ordinaryProxyPreservedBase matching b z y
+
+theorem generic_cause_from_base (g : ExecutionGraph Byte)
+    (matching : BarrierMatching) (b : PhysicalByte) (x y : Nat) (a : ByteAddress)
+    (hx : g.accessesAddress x a b) (hy : g.accessesAddress y a b)
+    (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
+    (hbase : g.ordinaryBaseCausality matching x y) :
+    g.ordinaryCause matching b x y := by
+  exact Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
+    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩)
+
+theorem generic_cause_from_barrier_chain (g : ExecutionGraph Byte)
+    (matching : BarrierMatching) (b : PhysicalByte) (w arr ret r : Nat)
+    (address : ByteAddress)
+    (hw : g.accessesAddress w address b) (hr : g.accessesAddress r address b)
+    (hpw : g.memoryProxy w .generic) (hpr : g.memoryProxy r .generic)
+    (hbefore : g.po w arr) (hbar : g.barrierSW matching arr ret)
+    (hafter : g.po ret r) :
+    g.ordinaryCause matching b w r := by
+  apply generic_cause_from_base g matching b w r address hw hr hpw hpr
+  apply Rel.tc_trans (g.po_into_ordinary_base matching hbefore)
+  apply Rel.tc_trans
+    (g.sw_into_ordinary_base matching (Or.inr (Or.inl hbar)))
+  exact g.po_into_ordinary_base matching hafter
+
+
+theorem completion_cause_from_exit (g : ExecutionGraph Byte)
+    (matching : BarrierMatching) (b : PhysicalByte) (w exit finish r : Nat)
+    (aw ar : ByteAddress) (pw pr : Proxy)
+    (hw : g.accessesAddress w aw b) (hr : g.accessesAddress r ar b)
+    (hpw : g.memoryProxy w pw) (hpr : g.memoryProxy r pr)
+    (hproxy : pr ≠ .tensormap)
+    (hbefore : g.po w exit) (hexit : g.completionSW exit finish)
+    (hobserve : g.completionSW finish r) :
+    g.ordinaryCause matching b w r := by
+  exact Or.inl (Or.inr ⟨aw, ar, pw, pr, exit, finish, hw, hr, hpw, hpr,
+    hproxy, Or.inr (g.po_into_ordinary_base matching hbefore), hexit,
+    Or.inr (g.sw_into_ordinary_base matching
+      (Or.inr (Or.inr (Or.inr hobserve))))⟩)
+
+#print axioms completion_cause_from_exit
+
+#print axioms generic_cause_from_barrier_chain
+end ExecutionGraph
+end PTX.Model

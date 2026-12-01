@@ -1,0 +1,157 @@
+import Common.PTX.ByteGraph
+
+namespace PTX.Model
+universe u
+
+/-- A dynamic program point. The slot orders events emitted by one instruction. -/
+structure ProgramPoint where
+  thread : ThreadId
+  instruction : Nat
+  slot : Nat
+  deriving DecidableEq, Repr
+
+def ProgramPoint.before (p q : ProgramPoint) : Prop :=
+  p.thread = q.thread ∧
+    (p.instruction < q.instruction ∨
+      p.instruction = q.instruction ∧ p.slot < q.slot)
+
+theorem ProgramPoint.before_irreflexive (p : ProgramPoint) : ¬ p.before p := by
+  simp only [before]
+  omega
+
+theorem ProgramPoint.before_trans {p q r : ProgramPoint}
+    (hpq : p.before q) (hqr : q.before r) : p.before r := by
+  exact ⟨hpq.1.trans hqr.1, by
+    have h := hpq.2
+    have k := hqr.2
+    omega⟩
+
+/-- Asynchronous operations retain their issuing instruction identity but are
+not placed in that thread's program order. Observers are logical agents. -/
+inductive EventOrigin where
+  | program (point : ProgramPoint)
+  | asynchronous (issuer : ThreadId) (instruction agent slot : Nat)
+  | observer (launch : LaunchId) (address : ByteAddress)
+  | boundary (launch : LaunchId)
+  deriving DecidableEq, Repr
+
+def EventOrigin.programPoint : EventOrigin → Option ProgramPoint
+  | .program p => some p
+  | _ => none
+
+def EventOrigin.participant : EventOrigin → Participant
+  | .program p => .gpuThread p.thread
+  | .asynchronous t _ _ _ => .gpuThread t
+  | .observer launch _ | .boundary launch => .observer launch
+
+inductive FenceSemantics where
+  | acquire | release | acqRel | sc
+  deriving DecidableEq, Repr
+
+def FenceSemantics.hasAcquire : FenceSemantics → Bool
+  | .acquire | .acqRel | .sc => true
+  | _ => false
+
+def FenceSemantics.hasRelease : FenceSemantics → Bool
+  | .release | .acqRel | .sc => true
+  | _ => false
+
+/-- Scope, direction and covered range are data, never dropped qualifiers. -/
+structure ProxyFence where
+  source : Proxy
+  destination : Proxy
+  scope : Scope
+  range : Option Footprint
+
+structure BarrierUse where
+  resource : Nat
+  count : Option Nat
+
+inductive BoundaryKind where
+  | kernelStart | kernelEnd | synchronizedObservation
+  deriving DecidableEq, Repr
+
+/-- Ordinary event vocabulary. Collective and async protocols add their own
+typed events before the complete consistency predicate is assembled. -/
+inductive EventKind (Byte : Type u) where
+  | memory (operation : MemoryOperation Byte)
+  | fence (semantics : FenceSemantics) (scope : Scope)
+  | proxyFence (fence : ProxyFence)
+  | aliasFence
+  | barrierArrive (use : BarrierUse)
+  | barrierReturn (use : BarrierUse)
+  | threadStart
+  | threadExit
+  | boundary (kind : BoundaryKind)
+
+structure Event (Byte : Type u) where
+  origin : EventOrigin
+  kind : EventKind Byte
+
+namespace Event
+variable {Byte : Type u}
+def memory? (e : Event Byte) : Option (MemoryOperation Byte) :=
+  match e.kind with
+  | .memory m => some m
+  | _ => none
+
+def programPoint (e : Event Byte) : Option ProgramPoint := e.origin.programPoint
+
+def ownershipOK (e : Event Byte) : Prop :=
+  ∀ m, e.memory? = some m → m.issuer = e.origin.participant
+end Event
+
+/-- Finite event graph. No fixed limit on threads, instructions or events. -/
+structure ExecutionGraph (Byte : Type u) where
+  events : List (Event Byte)
+  layout : Layout
+  initial : PhysicalByte → Byte
+  rf : PhysicalByte → WriteSource → Nat → Prop
+  co : PhysicalByte → WriteSource → WriteSource → Prop
+  sc : Rel Nat
+
+namespace ExecutionGraph
+variable {Byte : Type u}
+def event? (g : ExecutionGraph Byte) (id : Nat) : Option (Event Byte) :=
+  g.events[id]?
+
+def memory? (g : ExecutionGraph Byte) (id : Nat) : Option (MemoryOperation Byte) :=
+  (g.event? id).bind Event.memory?
+
+def programPoint (g : ExecutionGraph Byte) (id : Nat) : Option ProgramPoint :=
+  (g.event? id).bind Event.programPoint
+
+def po (g : ExecutionGraph Byte) (x y : Nat) : Prop :=
+  ∃ p q, g.programPoint x = some p ∧
+    g.programPoint y = some q ∧ p.before q
+
+def toByteGraph (g : ExecutionGraph Byte) : ByteGraph Byte :=
+  ⟨g.layout, g.initial, g.memory?, g.rf, g.co⟩
+
+def eventOwnership (g : ExecutionGraph Byte) : Prop :=
+  ∀ id e, g.event? id = some e → e.ownershipOK
+
+def uniqueProgramPoints (g : ExecutionGraph Byte) : Prop :=
+  ∀ x y p, g.programPoint x = some p → g.programPoint y = some p → x = y
+
+theorem po_irreflexive (g : ExecutionGraph Byte) : Rel.Irreflexive g.po := by
+  intro x hx
+  obtain ⟨p, q, hp, hq, h⟩ := hx
+  have heq : p = q := Option.some.inj (hp.symm.trans hq)
+  subst q
+  exact p.before_irreflexive h
+
+theorem po_transitive (g : ExecutionGraph Byte) : Rel.Transitive g.po := by
+  intro x y z hxy hyz
+  obtain ⟨p, q, hp, hq, hpq⟩ := hxy
+  obtain ⟨q', r, hq', hr, hqr⟩ := hyz
+  have heq : q = q' := Option.some.inj (hq.symm.trans hq')
+  subst q'
+  exact ⟨p, r, hp, hr, ProgramPoint.before_trans hpq hqr⟩
+
+theorem po_acyclic (g : ExecutionGraph Byte) : Rel.Acyclic g.po := by
+  intro x hx
+  exact g.po_irreflexive x (Rel.tc_of_transitive g.po_transitive hx)
+
+end ExecutionGraph
+end PTX.Model

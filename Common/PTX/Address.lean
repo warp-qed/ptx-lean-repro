@@ -2,6 +2,11 @@ import Common.PTX.Relations
 
 namespace PTX.Model
 
+structure LaunchId where
+  device : Nat
+  grid : Nat
+  deriving DecidableEq, Repr
+
 structure ClusterId where
   device : Nat
   grid : Nat
@@ -18,6 +23,9 @@ structure ThreadId where
   warp : Nat
   lane : Fin 32
   deriving DecidableEq, Repr
+
+def ThreadId.launch (t : ThreadId) : LaunchId :=
+  ⟨t.cta.cluster.device, t.cta.cluster.grid⟩
 
 /-- Distinct storage namespaces. Equal numeric addresses do not identify
 shared/local storage belonging to different owners. -/

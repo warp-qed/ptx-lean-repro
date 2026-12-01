@@ -9,14 +9,14 @@ variable {Byte : Type u}
 The hypotheses must be discharged from actual synchronization/ordering when
 assembling an execution. They are not kernel-specific consistency rules. -/
 theorem observer_source_of_latest
-    (g : ByteGraph Byte) (po cause : Rel Nat)
+    (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat)
     (sources : g.ReadSourceLaw po cause)
     (causality : g.CausalityWriteBeforeRead cause)
     (r w : Nat) (b : PhysicalByte) (written : Byte)
     (hread : g.readsByte r b)
     (huntainted : ¬ g.tainted po cause r b)
     (hwrite : g.writes w b written)
-    (hvisible : cause w r)
+    (hvisible : cause b w r)
     (hlatest : ∀ s, g.sourceExists b s →
       s = .event w ∨ g.co b s (.event w)) :
     g.rf b (.event w) r := by
@@ -28,7 +28,7 @@ theorem observer_source_of_latest
 /-- The observed byte equals the actual last write, using the same generic
 value-agreement and causality rules as every other read. -/
 theorem observer_value_of_latest
-    (g : ByteGraph Byte) (po cause : Rel Nat)
+    (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat)
     (sources : g.ReadSourceLaw po cause)
     (values : g.ValueAgreement po cause)
     (causality : g.CausalityWriteBeforeRead cause)
@@ -37,7 +37,7 @@ theorem observer_value_of_latest
     (huntainted : ¬ g.tainted po cause r b)
     (hwrite : g.writes w b written)
     (hwriteUnique : ∀ v, g.writes w b v → v = written)
-    (hvisible : cause w r)
+    (hvisible : cause b w r)
     (hlatest : ∀ s, g.sourceExists b s →
       s = .event w ∨ g.co b s (.event w)) :
     observed = written := by
@@ -50,7 +50,7 @@ theorem observer_value_of_latest
 /-- No executed write to a read byte: the only valid source is initialization.
 This derives preservation instead of postulating an untouched-cell observer rule. -/
 theorem observer_value_of_no_write
-    (g : ByteGraph Byte) (po cause : Rel Nat)
+    (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Nat)
     (sources : g.ReadSourceLaw po cause)
     (values : g.ValueAgreement po cause)
     (r : Nat) (b : PhysicalByte) (observed : Byte)

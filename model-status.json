@@ -37,6 +37,12 @@
       "semantic_review": "pending"
     },
     {
+      "name": "scalar byte codecs and register-value recovery",
+      "module": "Common/PTX/Codec.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
@@ -62,13 +68,15 @@
     },
     {
       "name": "full event identity and execution graph",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Event.lean"
     },
     {
       "name": "launch configuration and allocations",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Launch.lean"
     },
     {
       "name": "supported instruction inventory and small-step interpreter",
@@ -77,33 +85,39 @@
     },
     {
       "name": "release/acquire synchronization",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Ordering.lean"
     },
     {
       "name": "sc ordering and synchronization",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Ordering.lean"
     },
     {
       "name": "API synchronization",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Ordering.lean"
     },
     {
       "name": "base and proxy-preserved causality",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/ProxyOrdering.lean"
     },
     {
       "name": "proxy and alias fences",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/ProxyOrdering.lean"
     },
     {
       "name": "barrier and shuffle matching",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Barrier.lean"
     },
     {
       "name": "async copy completion groups",

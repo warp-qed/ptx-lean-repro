@@ -27,3 +27,10 @@
 - Preserve each kernel's PTX, specification and all kernel-specific proofs together. General byte/event/order/ISA definitions shared by all kernels belong in Common/PTX/.
 - Formalize the paper's observer events and derive observation from the common memory rules. Do not use CounterObservation/OutputObservation as substitutes in the new model.
 - Pin PTX ISA 9.4 (CUDA archive 13.4.2), the paper v1, mathematical dependencies and any reference artifact revisions. Do not use the current unversioned PTX page as the pinned source.
+
+## Continuous implementation and reporting (2026-12-01)
+
+- The user explicitly requests continued work until the complete model and migrations are implemented, with a progress report every 30 minutes.
+- Keep the active goal running until the objective is actually complete. Do not stop at a foundation checkpoint or ask to continue.
+- Track the reporting deadline in .isolation/progress-schedule.json using UTC; present report times in Asia/Shanghai. Report implemented code, verification evidence, remaining scope and actual blockers separately.
+- A checkpoint commit or passing build does not change full_model_complete to true. Keep unsupported protocols/instructions explicit until their semantics are implemented and reviewed.
