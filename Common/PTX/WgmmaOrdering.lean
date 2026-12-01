@@ -179,8 +179,8 @@ theorem generic_write_to_wgmma_from_proxy_fence (g : ExecutionGraph Byte)
     (hleg : g.genericProxyLeg
       (g.wgmmaAwareBaseCausality barriers mbarriers) write fence aw ar) :
     g.wgmmaAwareCause barriers mbarriers b write read := by
-  exact Or.inl (Or.inl (Or.inl ⟨aw, ar, .generic, .async, hw, hr, hpw, hpr,
-    Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, fence, hbridge, hleg⟩)))⟩))
+  exact Or.inl (Or.inl (Or.inl (Or.inl ⟨aw, ar, .generic, .async, hw, hr, hpw, hpr,
+    Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, fence, hbridge, hleg⟩)))⟩)))
 
 theorem relaxed_wait_cannot_supply_wgmma_bulk_completion (g : ExecutionGraph Byte)
     (matching : MBarrierMatching) (effect waitId read operation : Nat)

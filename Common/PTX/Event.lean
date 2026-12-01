@@ -125,6 +125,26 @@ instance (fence : ProxyFence) (address : ByteAddress) :
   unfold ProxyFence.coversAddress
   cases fence.range <;> infer_instance
 
+/-- Implemented fence forms, including the resolved ownership of state-space
+qualifiers. Directional acquire ranges are exactly 128 global bytes. -/
+def ProxyFence.supportedFor (fence : ProxyFence) (thread : ThreadId) : Prop :=
+  match fence.mode with
+  | .bidirectional =>
+      fence.source = .generic ∧ fence.destination = .async ∧
+      fence.scope = none ∧ fence.range = none ∧
+      (fence.domain = .all ∨ fence.domain = .global thread.cta.cluster.device ∨
+        fence.domain = .sharedCTA thread.cta ∨ fence.domain = .sharedCluster thread.cta.cluster)
+  | .release =>
+      fence.source = .generic ∧ fence.destination = .tensormap ∧
+      (∃ scope, fence.scope = some scope) ∧
+      fence.domain = .global thread.cta.cluster.device ∧ fence.range = none
+  | .acquire =>
+      fence.source = .generic ∧ fence.destination = .tensormap ∧
+      fence.domain = .global thread.cta.cluster.device ∧
+      ∃ scope range, fence.scope = some scope ∧ fence.range = some range ∧
+        range.size = 128 ∧ range.space = .global thread.cta.cluster.device
+
+
 structure BarrierUse where
   resource : Nat
   count : Option Nat

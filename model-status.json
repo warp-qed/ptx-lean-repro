@@ -537,7 +537,7 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "directional proxy release/acquire pattern assembly pending",
+        "async strong-flag directional and full semantic correspondence pending",
         "sync-restricted and fabric forms not implemented"
       ]
     },
@@ -666,7 +666,7 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "directional proxy release/acquire assembly pending and explicitly rejected here",
+        "async strong-flag directional patterns and full proxy correspondence pending",
         "named-count/reduction barriers explicitly rejected here",
         "full final Consistent and source/ISA correspondence pending",
         "no kernel migration yet"
@@ -686,6 +686,31 @@
       "name": "cross CTA proxy fence regression",
       "module": "Tests/MemoryModel/ProxyCTA.lean",
       "implementation": "five_real_flag_relay_base_coverage_and_wrong_cta_proxy_rejection_proofs",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "paired directional generic to tensormap publication",
+      "module": "Common/PTX/ProxyOrdering.lean",
+      "implementation": "partial_actual_paired_scopes_range_same_cta_base_or_generic_flag_relay_and_pre_acquire_alias_paths",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "async strong-flag relay variants pending",
+        "descriptor editing backends and cross-launch cache views pending",
+        "full ISA correspondence not certified"
+      ]
+    },
+    {
+      "name": "scoped directional proxy regressions",
+      "module": "Tests/MemoryModel/DirectionalProxy.lean",
+      "implementation": "sixteen_metadata_pairing_relay_visibility_and_invalid_scope_range_cta_proxy_proofs",
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,

@@ -54,11 +54,69 @@ def genericProxyLeg (g : ExecutionGraph Byte) (base : Rel Nat)
   (∃ f event, g.event? f = some event ∧ event.kind = .aliasFence ∧
     base x f ∧ base f y)
 
+/-- Runtime-resolved, ordinary proxy-fence metadata. -/
+def proxyFence? (g : ExecutionGraph Byte) (id : Nat) : Option (ProgramPoint × ProxyFence) :=
+  match g.event? id with
+  | some event => match event.origin,event.kind with
+    | .program point,.proxyFence fence => some (point,fence)
+    | _,_ => none
+  | none => none
+
+/-- A scoped proxy release/acquire relay through an actual strong generic
+flag. This relay is proxy-specific and is NOT inserted into the global BC
+closure, which would incorrectly publish unrelated generic data. -/
+def directionalProxyRelay (g : ExecutionGraph Byte)
+    (release acquire write read : Nat) : Prop :=
+  g.strongWrite write ∧ g.strongRead read ∧
+    g.memoryProxy write .generic ∧ g.memoryProxy read .generic ∧
+    g.po release write ∧ g.po read acquire ∧
+    g.toByteGraph.Observation g.po write read
+
+def directionalProxyCommunication (g : ExecutionGraph Byte) (base : Rel Nat)
+    (release acquire : Nat) : Prop :=
+  base release acquire ∨ ∃ write read, g.directionalProxyRelay release acquire write read
+
+/-- The alias fence must lie on the generic segment before the destination
+proxy acquisition. For a flag relay it can lie in the producer's suffix or
+the consumer's prefix, but not after the acquisition. -/
+def directionalProxyAliasPath (g : ExecutionGraph Byte) (base : Rel Nat)
+    (source release acquire : Nat) (ax ay : ByteAddress) : Prop :=
+  ax = ay ∨ ∃ fence event,
+    g.event? fence = some event ∧ event.kind = .aliasFence ∧
+    ((base source fence ∧ base fence release) ∨
+      (base release fence ∧ base fence acquire) ∨
+      ∃ write read, g.directionalProxyRelay release acquire write read ∧
+        ((base release fence ∧ base fence write) ∨ (base read fence ∧ base fence acquire)))
+
+/-- Paired generic-to-tensormap fences retain direction, scope, exact acquire
+range and actual source/destination addresses. The acquiring CTA requirement
+is applied by the visibility relation below, not replaced by GPU scope. -/
+def directionalProxyFences (g : ExecutionGraph Byte) (release acquire : Nat)
+    (ax ay : ByteAddress) : Prop :=
+  ∃ rp ap rf af,
+    g.proxyFence? release = some (rp,rf) ∧ g.proxyFence? acquire = some (ap,af) ∧
+    (rf.mode = .release ∧ af.mode = .acquire) ∧
+    (rf.permits .generic .tensormap ∧ af.permits .generic .tensormap) ∧
+    (rf.range = none ∧ ∃ range, af.range = some range ∧ range.size = 128) ∧
+    (rf.scopeAllows (.gpuThread rp.thread) (.gpuThread ap.thread) ∧
+      af.scopeAllows (.gpuThread ap.thread) (.gpuThread rp.thread)) ∧
+    (rf.coversAddress ax ∧ af.coversAddress ay)
+
+def directionalProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  ∃ ax ay release acquire,
+    g.accessesAddress x ax b ∧ g.accessesAddress y ay b ∧
+    g.memoryProxy x .generic ∧ g.memoryProxy y .tensormap ∧
+    g.directionalProxyFences release acquire ax ay ∧ g.sameCTA acquire y ∧
+    base x release ∧ g.directionalProxyCommunication base release acquire ∧
+    g.directionalProxyAliasPath base x release acquire ax ay ∧ base acquire y
+
+
 /-- §8.9.5 proxy preservation for bidirectional, byte-covered fences. The three
 generic-leg cases each allow an optional alias-fence path; together with the
 two direct cases they correspond to the eight paths in the mixed-proxy model.
 Protocol-supplied implicit proxy bridges are added by the async layer. -/
-def explicitProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+def bidirectionalProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (x y : Nat) : Prop :=
   ∃ ax ay px py, g.accessesAddress x ax b ∧ g.accessesAddress y ay b ∧
     g.memoryProxy x px ∧ g.memoryProxy y py ∧
@@ -71,6 +129,13 @@ def explicitProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
      (∃ f h, g.sourceProxyBridge base b x f px ∧
        g.destinationProxyBridge base b h y py ∧
        g.genericProxyLeg base f h ax ay))
+
+/-- Explicit proxy visibility combines the bidirectional mixed-proxy paths
+with scoped, ranged directional release/acquire publication. -/
+def explicitProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.bidirectionalProxyPreservedBase base b x y ∨
+    g.directionalProxyPreservedBase base b x y
 
 /-- API synchronization also preserves proxy visibility, with the paper's
 tensormap exception. Both endpoints must access this same physical byte. -/
@@ -98,8 +163,8 @@ theorem generic_cause_for_base (g : ExecutionGraph Byte) (base : Rel Nat)
     (hx : g.accessesAddress x a b) (hy : g.accessesAddress y a b)
     (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
     (hbase : base x y) : g.causeForBase base b x y := by
-  exact Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
-    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩)
+  exact Or.inl (Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
+    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩))
 
 def ordinaryProxyPreservedBase (g : ExecutionGraph Byte) (matching : BarrierMatching)
     (b : PhysicalByte) : Rel Nat :=
@@ -121,8 +186,8 @@ theorem generic_cause_from_base (g : ExecutionGraph Byte)
     (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
     (hbase : g.ordinaryBaseCausality matching x y) :
     g.ordinaryCause matching b x y := by
-  exact Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
-    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩)
+  exact Or.inl (Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
+    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩))
 
 theorem generic_cause_from_barrier_chain (g : ExecutionGraph Byte)
     (matching : BarrierMatching) (b : PhysicalByte) (w arr ret r : Nat)
@@ -179,11 +244,11 @@ theorem genericProxyLeg_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
   · exact Or.inl ⟨heq, hbase hp⟩
   · exact Or.inr ⟨f, event, he, hk, hbase hbefore, hbase hafter⟩
 
-theorem explicitProxyPreservedBase_mono (g : ExecutionGraph Byte)
+theorem bidirectionalProxyPreservedBase_mono (g : ExecutionGraph Byte)
     {base larger : Rel Nat} (hbase : Rel.Subset base larger)
     {b : PhysicalByte} {x y : Nat}
-    (h : g.explicitProxyPreservedBase base b x y) :
-    g.explicitProxyPreservedBase larger b x y := by
+    (h : g.bidirectionalProxyPreservedBase base b x y) :
+    g.bidirectionalProxyPreservedBase larger b x y := by
   obtain ⟨ax, ay, px, py, hx, hy, hpx, hpy, hpath⟩ := h
   refine ⟨ax, ay, px, py, hx, hy, hpx, hpy, ?_⟩
   rcases hpath with h | h | h | h | h
@@ -199,6 +264,49 @@ theorem explicitProxyPreservedBase_mono (g : ExecutionGraph Byte)
     exact Or.inr (Or.inr (Or.inr (Or.inr ⟨f, endpoint,
       g.sourceProxyBridge_mono hbase hf, g.destinationProxyBridge_mono hbase he,
       g.genericProxyLeg_mono hbase hleg⟩)))
+
+
+theorem directionalProxyCommunication_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {release acquire : Nat} (h : g.directionalProxyCommunication base release acquire) :
+    g.directionalProxyCommunication larger release acquire := by
+  rcases h with hb | hr
+  · exact Or.inl (hbase hb)
+  · exact Or.inr hr
+
+theorem directionalProxyAliasPath_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {source release acquire : Nat} {ax ay : ByteAddress}
+    (h : g.directionalProxyAliasPath base source release acquire ax ay) :
+    g.directionalProxyAliasPath larger source release acquire ax ay := by
+  rcases h with heq | ⟨f,event,hf,hkind,hpath⟩
+  · exact Or.inl heq
+  · refine Or.inr ⟨f,event,hf,hkind,?_⟩
+    rcases hpath with ⟨hxf,hfr⟩ | ⟨hrf,hfa⟩ | ⟨write,read,hr,hside⟩
+    · exact Or.inl ⟨hbase hxf,hbase hfr⟩
+    · exact Or.inr (Or.inl ⟨hbase hrf,hbase hfa⟩)
+    · refine Or.inr (Or.inr ⟨write,read,hr,?_⟩)
+      rcases hside with ⟨hf,hb⟩ | ⟨hf,hb⟩
+      · exact Or.inl ⟨hbase hf,hbase hb⟩
+      · exact Or.inr ⟨hbase hf,hbase hb⟩
+
+theorem directionalProxyPreservedBase_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat}
+    (h : g.directionalProxyPreservedBase base b x y) :
+    g.directionalProxyPreservedBase larger b x y := by
+  obtain ⟨ax,ay,release,acquire,hx,hy,hpx,hpy,hf,hcta,hbefore,hcomm,halias,hafter⟩ := h
+  exact ⟨ax,ay,release,acquire,hx,hy,hpx,hpy,hf,hcta,hbase hbefore,
+    g.directionalProxyCommunication_mono hbase hcomm,
+    g.directionalProxyAliasPath_mono hbase halias,hbase hafter⟩
+
+theorem explicitProxyPreservedBase_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat} (h : g.explicitProxyPreservedBase base b x y) :
+    g.explicitProxyPreservedBase larger b x y := by
+  rcases h with hb | hd
+  · exact Or.inl (g.bidirectionalProxyPreservedBase_mono hbase hb)
+  · exact Or.inr (g.directionalProxyPreservedBase_mono hbase hd)
 
 theorem completionProxyPreservedBase_mono (g : ExecutionGraph Byte)
     {base larger : Rel Nat} (hbase : Rel.Subset base larger)

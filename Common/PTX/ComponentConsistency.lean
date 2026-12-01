@@ -56,9 +56,8 @@ structure CandidateConstraints {kernel : KernelLaunch}
   readsFromEndpoints : (w.graph e).rfEndpoints
   coherenceEndpoints : (w.graph e).coEndpoints
   scStructure : (w.graph e).SCStructure
-  bidirectionalProxyForms : ∀ id event fence,
-    (w.graph e).event? id = some event → event.kind = .proxyFence fence →
-      fence.mode = .bidirectional
+  proxyFenceForms : ∀ id point fence,
+    (w.graph e).proxyFence? id = some (point,fence) → fence.supportedFor point.thread
   fullBarrierArrivals : ∀ id point use,
     (w.graph e).barrierArrival? id = some (point,use) → use.count = none
   fullBarrierReturns : ∀ id point use,
