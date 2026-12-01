@@ -1,0 +1,24 @@
+"""Check every kernel proof with Lean; native code export is a separate task.
+Invoke through Lake's environment so dependency search paths are inherited.
+"""
+from pathlib import Path
+import os
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+proofs = sorted((ROOT/"Kernels").glob("*/Proof.lean"))
+if not proofs:
+    raise SystemExit("No kernel proofs found")
+for proof in proofs:
+    relative = str(proof.relative_to(ROOT))
+    print("Checking "+relative, flush=True)
+    result = subprocess.run(
+        ["lean", "-j1", relative], cwd=ROOT, env=os.environ.copy(),
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, text=True)
+    print(result.stdout, end="", flush=True)
+    if result.returncode:
+        raise SystemExit(result.returncode)
+    if "sorryAx" in result.stdout:
+        raise SystemExit("Rejected: proof depends on sorryAx")
+print(f"All {len(proofs)} kernel proof files checked by Lean.", flush=True)

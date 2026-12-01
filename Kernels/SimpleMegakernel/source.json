@@ -1,0 +1,18 @@
+{
+  "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
+  "paper_version": "2611.04447v1",
+  "section": "4.2",
+  "variant": "Simple megakernel",
+  "implementation": "Independent reconstruction; not the authors' original artifact",
+  "launch": {
+    "ctas": 2,
+    "threads_per_cta": 1
+  },
+  "ptx_changes": [
+    "Explicit parameter loads for the three addresses",
+    "Renamed branch labels",
+    "PTX 7.0 sm_80 entry wrapper"
+  ],
+  "model_scope": "Cell-level RMW/read-source/order/observation constraints for three disjoint aligned u32 cells; no full bytewise PTX refinement proof",
+  "ptx_sha256": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be"
+}

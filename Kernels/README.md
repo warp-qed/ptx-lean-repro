@@ -2,7 +2,7 @@
 
 每个 kernel 在 `Kernels/<KernelName>/` 下拥有一个完整目录。先读该目录的 `README.md` 理解计算和证明，再按链接查看 PTX、Lean 规约与证明。
 
-当前实例：[TwoThreadAdd](TwoThreadAdd/README.md)。
+当前实例：[TwoThreadAdd](TwoThreadAdd/README.md)（逐元素加法）、[SimpleMegakernel](SimpleMegakernel/README.md)（论文 §4.2 的原子任务分配）。
 
 ## 一般性结构
 
@@ -31,7 +31,7 @@ Kernels/
 | `export_kernel.py`（可选） | 只处理本例需要的 PTX 形式，生成或核对本目录 `Kernel.lean` 的程序区。无法支持的形式应报错。 |
 | `test_frontend.py`（可选） | 检查该适配器支持哪些输入、拒绝哪些输入。 |
 
-当前公共检查入口会调用已有的 `export_kernel.py --check` 和 `test_frontend.py`，随后通过 Lake 构建 Lean 模块。添加其他检查形式时，应相应更新检查入口。
+当前公共检查入口会调用已有的 `export_kernel.py --check` 和 `test_frontend.py`，随后通过 Lake 构建模型模块，再逐文件交给 Lean 检查全部 Proof.lean。证明检查覆盖全部文件，原生代码导出是独立构建任务。添加其他检查形式时，应相应更新检查入口。
 
 ## 具体 kernel 的 README 怎样组织
 
@@ -54,6 +54,6 @@ Kernels/
 
 ## 新增一个 kernel 时
 
-新建对应目录并填写四个核心文件，在仓库根 README 中登记计算和验证状态。若使用本例专用的转换或测试工具，将其放在同一目录。所有 Lean 安装、构建与检查继续在 hina 的项目隔离环境内进行。
+新建对应目录并填写四个核心文件，在 Kernels.lean 中导入相应模型，并在仓库根 README 中登记计算和验证状态。若使用本例专用的转换或测试工具，将其放在同一目录。所有 Lean 安装、构建与检查继续在 hina 的项目隔离环境内进行。
 
 尚未完成或尚未验证的部分应明确标注；最终定理必须对应本目录实际保存的 PTX、模型和规约。

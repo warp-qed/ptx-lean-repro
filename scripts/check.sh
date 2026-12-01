@@ -13,7 +13,10 @@ for kernel_dir in "$PTX_REPRO_ROOT"/Kernels/*/; do
     python -I "$kernel_dir/test_frontend.py"
   fi
 done
-lake build 2>&1 | tee "$TMPDIR/last-check.log"
+{
+  lake build </dev/null
+  lake env python -I scripts/check_proofs.py </dev/null
+} 2>&1 | tee "$TMPDIR/last-check.log"
 if grep -q "sorryAx" "$TMPDIR/last-check.log"; then
   echo "Rejected: proof depends on sorryAx." >&2
   exit 1

@@ -1,0 +1,156 @@
+# SimpleMegakernel：用原子计数器分配两个任务
+
+本例对应论文 [§4.2](https://arxiv.org/html/2611.04447v1#S4.SS2) 的 simple megakernel。这里独立实现其 PTX 和证明；程序增加显式参数加载，标签改名为 `JOB_X/JOB_Y/FINISH`。来源与差异见 [source.json](source.json)。
+
+验证状态：正确性、合法完成执行的存在性、两种任务顺序、具体布局、内存保持及重复 ticket 排除均已通过 Lean 检查；报告定理只依赖 propext、Quot.sound。检查对应源码见 [validation.json](../../validation.json)。
+
+## 1. 计算与启动配置
+
+启动两个 CTA，每个 CTA 只有一个线程。三个独立的全局 u32 单元为 `counter`、`x`、`y`；只有计数器的初值被限定为 0，两个输出的初值任意。
+
+每个 CTA 执行同一段程序：
+
+```text
+ticket = atomic_fetch_add(counter, 1)
+if ticket == 0: x = 1
+elif ticket == 1: y = 2
+return
+```
+
+要证明的是：
+
+$$
+(x,y,\mathrm{counter})=(1,2,2).
+$$
+
+CTA 编号不预先决定任务。模型的 `Tid := Fin 2` 区分两个 CTA；PTX 的 `.reqntid 1,1,1` 约束各 CTA 的块尺寸，网格为两个 CTA 是本例的建模范围。
+
+## 2. PTX 和控制流
+
+[kernel.ptx](kernel.ptx) 共 15 条指令，其中前 3 条加载计数器和输出地址。
+
+| PC | 执行内容 | 后继 |
+| --- | --- | --- |
+| 0–2 | 加载 counter/x/y 参数地址 | 下一条 |
+| 3 | `atom.global.relaxed.gpu.add.u32`：返回旧值并写回旧值加 1 | 4 |
+| 4–5 | 比较 ticket 与 0，满足时进入写 x 的分支 | 9 或 6 |
+| 6–7 | 比较 ticket 与 1，满足时进入写 y 的分支 | 12 或 8 |
+| 8 | 其他 ticket 直接结束 | 14 |
+| 9–11 | 写 x=1，再跳到结束 | 14 |
+| 12–13 | 写 y=2 | 14 |
+| 14 | `ret` | 退出 |
+
+`Kernel.lean` 的 [step](Kernel.lean#L48) 处理真实 PC、谓词寄存器和分支；[run](Kernel.lean#L92) 按 PC 取指。任务分配由原子返回值决定，模型没有顺序执行两个 CTA 来代替并发执行。
+
+[full_events](Proof.lean#L61) 先在 [run_four](Proof.lean#L18) 中确定原子操作后的状态，再在 zero_path/one_path/other_path 中计算实际路径；对任意 oracle 推出线程事件：
+
+$$
+E_t =
+[\operatorname{RMW}(c,q_t,q_t+1)]
+\mathbin{+\!\!+}
+\begin{cases}
+[\operatorname{Store}(x,1)] & q_t=0,\\
+[\operatorname{Store}(y,2)] & q_t=1,\\
+[] & \text{其他情况},
+\end{cases}
+$$
+
+其中 `q_t = e.oracle t 0`。尚未应用内存约束时，其他 ticket 分支也保留在执行模型中。
+
+## 3. 规约和具体范围
+
+[Pre](Kernel.lean#L170) 要求三个地址均为 64 位范围内的 4 字节对齐地址，且互不相同；初始内存满足 `I(counter)=0`。调用方还需保证实际分配有效、没有其他 kernel 或 host 并发修改这三个单元。
+
+[Post](Kernel.lean#L176) 精确约定：
+
+```lean
+def Post (p : Params) (final : Mem) : Prop :=
+  final p.x = 1 ∧ final p.y = 2 ∧ final p.counter = 2
+```
+
+所有值均为 `BitVec 32`，RMW 的加法按模 `2^32` 计算。本例从 0 连续增加两次，所以这两个结果恰好为 1 和 2。
+
+## 4. 证明过程
+
+### 4.1 确定完整执行中实际发生的操作
+
+[full_events](Proof.lean#L61) 分别展开 ticket 为 0、为 1、为其他值的三个路径。[full_exited](Proof.lean#L64) 证明执行 15 步已退出，[run_normalized](Proof.lean#L67) 证明任意步数的运行等于把步数截到 15 后的运行。因此候选执行的有限步数范围覆盖任意长运行。
+
+对任意完成候选执行，[complete_events](Proof.lean#L75) 用退出后的状态不变性，将实际历史化为上面的事件轨迹。[atomic_member](Proof.lean#L95)、[atomic_values](Proof.lean#L100) 因而给出：每个 CTA 的历史中恰好出现一个 RMW 事件，其读值为 `q_t`、写值为 `q_t+1`。两次 RMW 都访问同一个 counter。
+
+### 4.2 从原子约束推出两个 ticket
+
+`Consistent` 选择一个 `first : Tid` 表示 coherence 中先发生的 RMW，再选择 `rf : Tid → Option Tid`；`none` 表示初始化，`some src` 表示源 CTA 的 RMW 写事件。这里的 `first` 可以是任意 CTA。
+
+本例采用以下三个局部约束：
+
+| 约束 | 检查内容 |
+| --- | --- |
+| `Earlier` | 非初始化读来源必须位于当前 RMW 之前，排除读自身或未来写。 |
+| `NoSkipped` | 读来源和当前 RMW 写之间不能跳过另一次修改；若读初始化，则不能有更早的 RMW。 |
+| `AtomicValueAgreement` | 读初始化时等于初值；读另一个 RMW 时，必须存在提供该值的实际写事件。 |
+
+[source_first](Proof.lean#L113) 用 `Earlier` 证明第一个 RMW 只能读初始化，[ticket_first](Proof.lean#L130) 再代入 `I(counter)=0`：
+
+$$
+q_{\mathrm{first}}=0,\qquad
+w_{\mathrm{first}}=q_{\mathrm{first}}+1=1.
+$$
+
+对另一个 CTA，若读初始化，`NoSkipped` 会与“已经有第一个 RMW”矛盾；非初始化来源又必须更早，所以 [source_other](Proof.lean#L119) 得到来源就是第一个 RMW。[ticket_other](Proof.lean#L140) 用实际写事件的值推出：
+
+$$
+q_{\mathrm{other}}=w_{\mathrm{first}}=1,\qquad
+w_{\mathrm{other}}=2.
+$$
+
+[tickets_of_rules](Proof.lean#L157) 将结论整理为：
+
+$$
+(q_0,q_1)=(0,1)\ \lor\ (q_0,q_1)=(1,0).
+$$
+
+这个结论由约束推出，`Consistent` 中没有“ticket 等于 0、1”或最终输出等于常量的前提。该推导也不要求两个 relaxed RMW 之间建立跨 CTA 的因果顺序。
+
+### 4.3 从 ticket 推出每个任务恰好被执行一次
+
+代入控制流轨迹：取得 0 的 CTA 写 x=1，取得 1 的 CTA 写 y=2，其余分支不会被合法完成执行采用。
+
+[x_write_member](Proof.lean#L212)、[y_write_member](Proof.lean#L225) 给出两个输出的实际写事件。[write_cases](Proof.lean#L186) 枚举全部可能写地址和值；结合 `Pre.separated`，[x_value_unique](Proof.lean#L238)、[y_value_unique](Proof.lean#L246) 分别证明 x、y 地址上的写值唯一。
+
+### 4.4 证明最终内存
+
+对 x、y，`OutputObservation` 将唯一写值传给完成后的观测，得到 x=1、y=2。
+
+counter 被写入两次，不能使用“唯一写值”来证明结果。`CounterObservation` 要求观测 counter 的 coherence 最后一次 RMW 的实际写值；第 4.2 节已证明它为 2。因此 [kernel_correct](Proof.lean#L254) 得到全部后置条件。
+
+观察约束引用的是事件及其顺序，而不是直接假定观测值为 2。这个完成观测规则是本例对 API 同步后 causality/值一致性的单元级表达。
+
+## 5. 存在性、两种任务顺序和其他性质
+
+[witness](Proof.lean#L273) 对任意 `first` 构造：该 CTA 的 oracle 返回 0，另一 CTA 返回 1；两个 CTA 都运行 15 步；最终内存在三个单元写入对应结果，其余地址保持初值。
+
+[witness_consistent](Proof.lean#L292) 分别检查所选 rf、原子顺序、读值来源和最终观测，[witness_complete](Proof.lean#L281) 检查两个 CTA 都已退出。[completed_execution_exists](Proof.lean#L351) 给出每个满足 Pre 的启动都有合法完成候选执行。
+
+[both_orders_possible](Proof.lean#L355) 对任意 `first` 成立，所以两种任务领取顺序都可以构造，没有把固定 CTA 与固定任务绑定。
+
+[demo_pre](Proof.lean#L366) 检查具体布局 counter=4096、x=8192、y=12288，初始内存全为 0；[demo_execution_exists](Proof.lean#L373) 将这个布局与正确性、存在性连接起来。
+
+另外：
+
+- [kernel_frame](Proof.lean#L379)：三个单元之外的内存保持初值。
+- [duplicate_tickets_rejected](Proof.lean#L392)：任意一致、完成执行中，两个 CTA 的 ticket 不同。
+
+## 6. 本例的模型边界与检查
+
+所有专用类型、PC 语义、RMW 约束、规约和证明均在本目录；`Common` 沿用的只有通用函数更新 `put`。专用解码器复用公共开源语法 parser，并解析分支标签；CFG 检查要求分支前向且所有路径上的寄存器读取已初始化。
+
+检查命令在 hina 项目根目录执行：
+
+```bash
+bash scripts/check.sh
+```
+
+本例采用单元级约束，独立重建了论文实例的证明依赖，未复现作者的完整字节级 PTX 内存模型，也没有证明这些局部约束与完整 PTX 之间的精化关系。对三个分离、对齐 u32 单元，采用 RMW 顺序/读来源及完成观测规则作为本例形式化的规格；它们仍需人工审核。原子性和 SC-per-location 参照 [NVIDIA Atomicity](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#axioms-atomicity) 与 [SC-per-location](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#axioms-sc-per-location) 的相关要求。
+
+Python 翻译器正确性未被 Lean 证明；本实例未进行 ptxas 汇编或 GPU 实机测试。

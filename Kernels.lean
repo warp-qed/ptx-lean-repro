@@ -1,1 +1,2 @@
-import Kernels.TwoThreadAdd.Proof
+import Kernels.TwoThreadAdd.Kernel
+import Kernels.SimpleMegakernel.Kernel

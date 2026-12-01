@@ -1,0 +1,33 @@
+.version 7.0
+.target sm_80
+.address_size 64
+
+.visible .entry simple_megakernel(
+    .param .u64 counter,
+    .param .u64 x,
+    .param .u64 y
+)
+.reqntid 1, 1, 1
+{
+    .reg .b32 %r<3>;
+    .reg .b64 %rd<3>;
+    .reg .pred %p<2>;
+    ld.param.u64 %rd0, [counter];
+    ld.param.u64 %rd1, [x];
+    ld.param.u64 %rd2, [y];
+    atom.global.relaxed.gpu.add.u32 %r0, [%rd0], 1;
+    setp.eq.u32 %p0, %r0, 0;
+    @%p0 bra JOB_X;
+    setp.eq.u32 %p1, %r0, 1;
+    @%p1 bra JOB_Y;
+    bra FINISH;
+JOB_X:
+    mov.u32 %r1, 1;
+    st.global.u32 [%rd1], %r1;
+    bra FINISH;
+JOB_Y:
+    mov.u32 %r2, 2;
+    st.global.u32 [%rd2], %r2;
+FINISH:
+    ret;
+}

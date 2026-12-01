@@ -1,56 +1,101 @@
 {
-  "checked_at_utc": "2026-12-01T08:07:13.065165+00:00",
+  "schema_version": 2,
+  "checked_at_utc": "2026-12-01T09:54:19.366144+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
   "status": "passed",
   "lean_version": "4.35.0",
   "python_version": "3.10.12",
+  "model_build": "Lake build succeeded",
+  "proof_check": "Every Kernels/*/Proof.lean checked with Lean; no native proof code export required",
   "theorem_dependencies": {
-    "kernel_correct": [
+    "TwoThreadAdd.kernel_correct": [
       "propext",
       "Quot.sound"
     ],
-    "completed_execution_exists": [
+    "TwoThreadAdd.completed_execution_exists": [
       "propext",
       "Quot.sound"
     ],
-    "demo_execution_exists": [
+    "TwoThreadAdd.demo_execution_exists": [
       "propext",
       "Quot.sound"
     ],
-    "kernel_frame": [
+    "TwoThreadAdd.kernel_frame": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.kernel_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.completed_execution_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.both_orders_possible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.demo_execution_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.run_normalized": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.kernel_frame": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimpleMegakernel.duplicate_tickets_rejected": [
       "propext",
       "Quot.sound"
     ]
   },
-  "frontend_rejection_tests": 8,
+  "frontend_tests": {
+    "TwoThreadAdd": {
+      "rejections": 8
+    },
+    "SimpleMegakernel": {
+      "rejections": 11,
+      "changed_program_detection": true
+    }
+  },
   "source_sha256": {
-    "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
-    "Kernels.lean": "063546919da777fe463e573c622965b6f0470dadcefd941da08e6cfa2ec809e2",
-    "lakefile.toml": "295a35aca949535d92c64c877ff964b2bea936a5918aab8a4dfd006a3e325ab2",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "65bd5646816c113849a801c9db0e98111aa7dd2b5d725d3e04c360cd715bae37",
-    "toolchain.lock.json": "bb4c782354c819b25f7bac40fb89fa5ee6e556310c8e3b0aefeb1d2cbf92c4e9",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
+    "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
+    "Frontend/audit_sources.py": "828c4186827a579e6f87a31c6ce98bbfe1fe5d35a9c0f37e3639bc112ff00464",
+    "Frontend/vendor/tx_verify/UPSTREAM.json": "090682806b4bded85e06bcfc347895f4eed14a5b0351f77e0314a7f9e6c1e8ad",
+    "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
+    "Kernels/SimpleMegakernel/Kernel.lean": "90f92de642fb3771e208896b1f5c7c65804372bd8b1b82d43a160ca4d66d0354",
+    "Kernels/SimpleMegakernel/Proof.lean": "ca6c9724b6bbf11a7c354d5e5584ab36aa12ce1447617b77433ac39508843e60",
+    "Kernels/SimpleMegakernel/export_kernel.py": "9098e0f0e119e978da6e481cb3a2f5ce1df621b8743328d441b0410ef45a9fd0",
+    "Kernels/SimpleMegakernel/kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be",
+    "Kernels/SimpleMegakernel/source.json": "3f88665b5ba21c45815768f42a8d231c8cbf79ab8a6b1f4e94cc50aa2ecd76f8",
+    "Kernels/SimpleMegakernel/test_frontend.py": "8c6b7ee286cb50e084e3c08425b93027f17efeef170bd07439df880472c7d844",
     "Kernels/TwoThreadAdd/Kernel.lean": "26a7c46b9c86bc7f2c548729b0f2a7a5c1aebf93c5c6c0a7b4e838ccb2661ae9",
     "Kernels/TwoThreadAdd/Proof.lean": "100cf6a8b4725298ebdd473789b0f03dd7175da8180c076e6bdc1e7c5eb6a10b",
-    "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
+    "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "Frontend/audit_sources.py": "828c4186827a579e6f87a31c6ce98bbfe1fe5d35a9c0f37e3639bc112ff00464",
+    "Kernels.lean": "8f6a7a53fe80bb8f513f19649b676afd8b44a88ee1ca07223f8fca7c5f981afd",
+    "lake-manifest.json": "65bd5646816c113849a801c9db0e98111aa7dd2b5d725d3e04c360cd715bae37",
+    "lakefile.toml": "65e25124e5b6d18b0ab38016899604581d42e8e2fde05220769f39dd7925eb2c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
-    "scripts/check.sh": "6d6b0ea825313e877aa7af1e653a22077c7973a1114c41e45dbb58ed346c21fa",
-    "scripts/env.sh": "a1604789d150ff24f5bc85ad00492985aeaa56d3dc7d2bd012f3fa753cf5c622",
+    "scripts/check.sh": "e435c7cad3375427aae53aca0029a346774f97514471c1fd6e59c674e6a14b9a",
+    "scripts/check_proofs.py": "c9118e087a5d2dcdeac70a9c9fb89fbee190a84bc10df20de8ffd76127fa11c2",
+    "scripts/env.sh": "1d17f47bd2305441abf712206905d76ff017defc6077dce4d9dbc9d0ae88b70d",
     "scripts/run.sh": "29b74096cc1053954901ec79d51ecfc319c9b0cc3bc282d23da5d5ee1c7098f2",
-    "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
-    "Frontend/vendor/tx_verify/UPSTREAM.json": "090682806b4bded85e06bcfc347895f4eed14a5b0351f77e0314a7f9e6c1e8ad"
+    "toolchain.lock.json": "bb4c782354c819b25f7bac40fb89fa5ee6e556310c8e3b0aefeb1d2cbf92c4e9"
   },
   "limits": [
-    "Straight-line, two-thread, nonalias aligned u32 fragment only",
-    "Full PTX memory model refinement not proved",
+    "TwoThreadAdd and SimpleMegakernel use separate kernel-specific word/cell-level models",
+    "No full bytewise PTX model refinement proof",
     "Python translator correctness not proved",
     "No ptxas assembly or GPU execution performed"
-  ],
-  "change": "Keep all TwoThreadAdd-specific semantics, execution constraints, adapters and tests in its own directory; Common contains only a generic functional update."
+  ]
 }

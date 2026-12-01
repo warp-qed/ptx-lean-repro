@@ -7,13 +7,15 @@
 | Kernel | 计算 | 启动范围与数据类型 | 已验证结果 |
 | --- | --- | --- | --- |
 | [TwoThreadAdd](Kernels/TwoThreadAdd/README.md) | `C[t] = A[t] + B[t]`，`t ∈ {0,1}` | 一个 CTA、两个线程；u32 模加法 | 正确性、合法完成执行的存在性、具体布局的可满足性、输出外内存保持不变 |
+| [SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 原子领取两个任务，得到 `(x,y,counter)=(1,2,2)` | 两个 CTA、各一个线程；u32 原子加法与数据相关分支 | 正确性、两种任务顺序下的存在性、具体布局、内存保持、ticket 不重复 |
 
-当前实现采用该简单程序片段的局部模型；完整 PTX 弱内存模型以及论文中的复杂应用 kernel 尚未实现。尚未进行 ptxas 汇编或 GPU 实机运行。
+两个实例各自使用局部模型。SimpleMegakernel 重建了论文 §4.2 的计算与证明链；完整字节级 PTX 弱内存模型及其他复杂应用尚未实现。尚未进行 ptxas 汇编或 GPU 实机运行。
 
 ## 阅读入口
 
 - [Kernels/README.md](Kernels/README.md)：每个 kernel 文件夹的一般结构、各文件职责和说明文档的写法。
 - [TwoThreadAdd/README.md](Kernels/TwoThreadAdd/README.md)：当前 kernel 的线程/地址映射、PTX 执行过程，以及从读值约束到最终定理的完整证明过程。
+- [SimpleMegakernel/README.md](Kernels/SimpleMegakernel/README.md)：论文应用实例的原子 ticket 推导、分支控制流与完成观测证明。
 - [validation.json](validation.json)：最近一次 Lean 检查对应的源码哈希和定理依赖。
 
 ## 在 hina 上检查
@@ -24,7 +26,7 @@ cd ~/GPU_Kernel_形式化验证/PTXLean_复现
 bash scripts/check.sh
 ```
 
-检查入口会审核源码、检查各 kernel 的 PTX 与 Lean 生成区是否一致、运行已有前端测试，再调用 Lake 构建证明。
+检查入口会审核源码、检查各 kernel 的 PTX 与 Lean 生成区是否一致、运行已有前端测试，再用 Lake 构建模型依赖，并逐文件交给 Lean 检查全部证明。
 
 修改当前 kernel 的 PTX 后，先更新其 Lean 生成区：
 
@@ -33,7 +35,7 @@ bash scripts/run.sh python -I Kernels/TwoThreadAdd/export_kernel.py
 bash scripts/check.sh
 ```
 
-环境采用项目级隔离：Lean 位于 `.toolchain/`，Python 虚拟环境位于 `.venv/`，缓存和临时文件位于 `.isolation/`，构建产物位于 `.lake/`。运行脚本只为子进程设置环境变量；工具链固定为 Lean 4.35.0，发布包地址及 SHA256 见 [toolchain.lock.json](toolchain.lock.json)。[bootstrap.sh](scripts/bootstrap.sh) 用于在 hina 重建项目内环境。Python 使用远端系统解释器，虚拟环境不继承系统包；该隔离方式不是容器安全沙箱。
+环境采用项目级隔离：Lean 位于 `.toolchain/`，Python 虚拟环境位于 `.venv/`，缓存和临时文件位于 `.isolation/`，构建产物位于 `.lake/`。运行脚本只为子进程设置环境变量；工具链固定为 Lean 4.35.0，发布包地址及 SHA256 见 [toolchain.lock.json](toolchain.lock.json)。[bootstrap.sh](scripts/bootstrap.sh) 用于在 hina 重建项目内环境。统一检查使用单工作线程并关闭构建进程的标准输入。Python 使用远端系统解释器，虚拟环境不继承系统包；该隔离方式不是容器安全沙箱。
 
 ## 代码归属
 
@@ -44,3 +46,5 @@ bash scripts/check.sh
 ## 开源组件
 
 PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/blob/399dad554150824bb6e3784d8479808ff0c10e7b/Tools/parse_ptx.py)，固定提交 `399dad554150824bb6e3784d8479808ff0c10e7b`。许可证、来源和哈希保存在 [Frontend/vendor/tx_verify/](Frontend/vendor/tx_verify/)。它是相关工作的开源组件；当前 Lean 模型与证明是本仓库的独立实现。
+
+统一检查核验每个 Proof.lean，不导出证明文件的原生 C 代码；如需单独导出该原生产物，可显式调用相应模块的 Lake 构建目标。
