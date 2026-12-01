@@ -31,7 +31,15 @@ namespace MachineState
 def readOracle (oracle : Oracle) (query : Nat) : Except MachineFault Scalar :=
   match oracle query with
   | .scalar value => .ok value
-  | .bytes .. => .error .oracleType
+  | _ => .error .oracleType
+
+def readEventOrder (oracle : Oracle) (query size : Nat) :
+    Except MachineFault (EventOrder size) :=
+  match oracle query with
+  | .permutation actual order =>
+      if h : actual = size then .ok (cast (congrArg EventOrder h) order)
+      else .error .oracleType
+  | _ => .error .oracleType
 
 def initial (geometry : LaunchGeometry) (thread : ThreadCoord geometry) : MachineState :=
   { events := [{ origin := .program ⟨geometry.threadId thread, 0, 0, 0⟩

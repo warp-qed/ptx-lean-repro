@@ -36,7 +36,7 @@ def readOracleBytes (oracle : Oracle) (query size : Nat) (positive : 0 < size) :
       if h : actual = size then
         .ok ⟨size, positive, fun i => payload (i.cast h.symm)⟩
       else .error .oracleType
-  | .scalar _ => .error .oracleType
+  | _ => .error .oracleType
 
 def pointerBits : Scalar → Except MachineFault (BitVec 64)
   | .bits width value =>

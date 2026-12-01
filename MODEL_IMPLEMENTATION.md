@@ -133,3 +133,12 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - MmaMachine/MmaProtocol 连接半精度乘数、f32 accumulator/result、四个 oracle 结果与实际 warp 的 32 个事件。匹配检查同一静态 PC、format 和 generation；不要求各 lane 之前执行过相同步数。mma.sync 不增加内存 sw。
 - mma16816Expected_is_product 证明按上述 owner 映射重建的输入片段计算标准 A×B+C；实际 kernel 输入来自内存的正确性仍需 ldmatrix/内存因果链证明。ldmatrix、Hopper WGMMA、TMA 与完整一致性尚未完成。
 - 用户将正式进度报告间隔改为 60 分钟，并将构建/检查上限改为 timeout=1800 秒；长检查以日志/短轮询跟踪。
+
+## 2026-12-01 第八阶段：m8n8.b16 ldmatrix
+
+- LdMatrixMachine 支持 x1/x2/x4 及 trans，对接实际 16-bit shared-memory reads，输出 typed packed half/bfloat words；只使用参与线程提供的实际行地址，不假设行连续或统一 stride。
+- LdMatrixProtocol 检查实际 warp 的 32 个相同静态 PC/qualifier/generation 事件，并把每个返回分量的源地址绑定到规范指定的 row supplier；普通字节 VA/causality 约束相应 read payload，不额外假设“期望矩阵读值”。
+- EventOrder 是 oracle 提供的有限排列，区分程序事件身份与执行 phase，保留分量的未指定顺序；injective rank 的比较性质已经证明。没有把规范未指定的顺序固定为列表枚举顺序。
+- row 地址按规范检查 16-byte alignment；当前 SM75 及更早架构要求所有 lane 地址均有效的额外 target 检查仍未加入，不能据此声称完整目标架构合法性。论文 Ampere/Hopper 使用路径仍需完整模型及端到端迁移验证。
+- 完整 form/target/register/ABI 校验仍是缺项，尤其整数窄 load 对较宽寄存器的 sign/zero extension、参数和符号解析、cvta/cvt、地址窗口硬件有效性和完整 launch 限制。不能仅由当前后端编译成功认定这些已经处理。
+- TMA descriptor 的 opaque 对象表示/2D 地址与 swizzle、WGMMA、bulk completion 的非传递可见性、完整 Consistent、顺序 pipeline（含 tensormap 边界例外）和已有 kernel 迁移仍未完成。

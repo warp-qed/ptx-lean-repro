@@ -3,6 +3,7 @@ import Common.PTX.Shuffle
 import Common.PTX.MBarrierMachine
 import Common.PTX.AsyncCopy
 import Common.PTX.MmaMachine
+import Common.PTX.LdMatrixMachine
 
 namespace PTX.Model
 
@@ -30,6 +31,7 @@ inductive Opcode where
   | mbarrier (spec : MBarrierInstruction)
   | cpAsync (spec : CpAsyncInstruction)
   | mma16816 (spec : Mma16816Instruction)
+  | ldMatrix (spec : LdMatrixInstruction)
   | asyncCommit (family : AsyncFamily)
   | asyncWait (wait : AsyncWait)
   | copyWaitAll
@@ -82,6 +84,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .mbarrier spec => s.evalMBarrier geometry thread environment oracle spec
   | .cpAsync spec => s.evalCpAsync geometry thread environment oracle spec
   | .mma16816 spec => s.evalMma16816 geometry thread oracle spec
+  | .ldMatrix spec => s.evalLdMatrix geometry thread environment oracle spec
   | .asyncCommit family =>
       .ok ((s.emitKinds geometry thread [.asyncCommit family]).advance)
   | .asyncWait wait =>

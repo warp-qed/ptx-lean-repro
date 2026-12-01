@@ -72,3 +72,8 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.mma16816C_owner_unique
 #print axioms PTX.Model.mma16816Expected_is_product
 #print axioms PTX.Model.ExecutionGraph.mma16816_result_from_actual_group
+
+#print axioms PTX.Model.EventOrder.compare
+#print axioms PTX.Model.ldMatrix_nontrans_selection
+#print axioms PTX.Model.ldMatrix_trans_selection
+#print axioms PTX.Model.ExecutionGraph.ldMatrix_source_has_actual_supplier

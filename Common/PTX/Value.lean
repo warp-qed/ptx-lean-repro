@@ -1,5 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Common.PTX.Address
+import Common.PTX.Finite
 
 namespace PTX.Model
 
@@ -84,6 +85,7 @@ ordinary register file still contains typed Scalar values. -/
 inductive OracleValue where
   | scalar (value : Scalar)
   | bytes (size : Nat) (payload : Fin size → SymbolicByte)
+  | permutation (size : Nat) (order : EventOrder size)
 
 /-- Exact real arithmetic is the paper's stated floating-point semantics.
 These definitions are not IEEE implementations and make no numerical claim. -/

@@ -261,6 +261,21 @@
       ],
       "implementation": "backend_fragment_bijections_and_actual_warp_group_value_constraints_ldmatrix_pending",
       "semantic_review": "pending"
+    },
+    {
+      "name": "m8n8.b16 half/bfloat ldmatrix",
+      "module": [
+        "Common/PTX/LdMatrixTypes.lean",
+        "Common/PTX/LdMatrixMachine.lean",
+        "Common/PTX/LdMatrixProtocol.lean"
+      ],
+      "implementation": "backend_scalar_reads_explicit_order_permutations_and_actual_row_supplier_matching",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "instruction qualifier target register-width and ABI validation",
+      "implementation": "not_implemented_as_complete_layer",
+      "semantic_review": "pending"
     }
   ]
 }
