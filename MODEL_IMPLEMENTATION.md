@@ -316,3 +316,10 @@ Tests/Execution/Placement.lean supplies an admissible metadata fixture where a w
 ### Partial cp.async source-to-event connection
 
 Frontend/Operands.lean and Frontend/Async.lean add reducible source operand and nonbulk async decoding into the unified Opcode vocabulary. The accepted cp.async spellings preserve cache choice, 4/8/16-byte size, full/partial/ignored source, predication and addresses. Commit/wait/all and cp.async.mbarrier.arrive map to their actual separate completion constructors; .read is accepted only on bulk-group waits. Malformed widths, counts, addresses, ambiguous names, relocation overflows and unsupported forms are errors. Tests/Frontend/Async.lean contains 37 checks including the decoded actual data-event connection. Full source entry/ABI/target validation, bulk/TMA source lowering, final Consistent and end-to-end kernel migration remain unfinished.
+
+
+### Bulk/TMA source forms and actual completion event assembly
+
+Frontend/Bulk.lean adds partial source lowering for implemented linear bulk transfers and incoming tiled 2D TMA, with a copy-family dispatcher that keeps group-control forms distinct and does not retry malformed transfers as other instructions. Scope/type/cache/completion and tensor coordinate/ownership metadata are preserved; unimplemented modifiers/forms are errors. Common/PTX/Tma2D.lean now uses tma2DEvents as its actual shared event assembly. Eight generic theorems expose the data mbarrier issue, independent descriptor bulk-group issue, descriptor read, implicit release.cluster complete-tx with map.transferBytes, event inventory, length, distinct agent identities and completion outside po. These are interpreter/event facts, not an assumption that the candidate has completed.
+
+Tests/Frontend/Bulk.lean adds 35 component checks, including accepted routes/control forms and rejected wrong mechanisms, strong-copy type/scope, coordinate widths/counts and unsupported features. Full source/ISA and target validation, full Consistent, sequential composition and kernel migration remain unfinished.

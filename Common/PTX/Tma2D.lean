@@ -14,6 +14,76 @@ structure Tma2DInstruction where
   barrierSpace : AddressSpace
   cachePolicy : Option Operand
 
+/-- Actual event assembly for incoming 2D TMA. Data and descriptor reads
+have separate issue identities/completion domains. The implicit complete-tx
+belongs only to data, is release.cluster, and reports the map's byte count.
+Neither enumeration nor the control event places async effects in po. -/
+def tma2DEvents (issuer : ThreadId) (instruction : Nat) (barrier : ByteAddress)
+    (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) : List (Event SymbolicByte) :=
+  [⟨.program ⟨issuer,instruction,0,0⟩,
+      .asyncIssue ⟨⟨issuer,instruction,0⟩,.mbarrier barrier map.transferBytes⟩⟩,
+   ⟨.program ⟨issuer,instruction,1,0⟩,
+      .asyncIssue ⟨⟨issuer,instruction,1⟩,.group .bulkCopy⟩⟩,
+   descriptorRead] ++ effects ++
+  [⟨.asynchronous issuer instruction 0 (2*map.elements+1),
+      .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩]
+
+theorem tma2DEvents_data_issue (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) :
+    (tma2DEvents issuer instruction barrier map descriptorRead effects)[0]? =
+      some ⟨.program ⟨issuer,instruction,0,0⟩,
+        .asyncIssue ⟨⟨issuer,instruction,0⟩,.mbarrier barrier map.transferBytes⟩⟩ := rfl
+
+theorem tma2DEvents_descriptor_issue (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) :
+    (tma2DEvents issuer instruction barrier map descriptorRead effects)[1]? =
+      some ⟨.program ⟨issuer,instruction,1,0⟩,
+        .asyncIssue ⟨⟨issuer,instruction,1⟩,.group .bulkCopy⟩⟩ := rfl
+
+theorem tma2DEvents_descriptor_read (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) :
+    (tma2DEvents issuer instruction barrier map descriptorRead effects)[2]? =
+      some descriptorRead := rfl
+
+theorem tma2DEvents_complete_tx (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) :
+    (tma2DEvents issuer instruction barrier map descriptorRead effects).getLast? =
+      some ⟨.asynchronous issuer instruction 0 (2*map.elements+1),
+        .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩ := by
+  exact List.getLast?_concat
+
+theorem tma2DEvents_complete_tx_mem (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) :
+    ⟨.asynchronous issuer instruction 0 (2*map.elements+1),
+        .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩ ∈
+      tma2DEvents issuer instruction barrier map descriptorRead effects := by
+  simp [tma2DEvents]
+
+theorem tma2DEvents_length (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) (descriptorRead : Event SymbolicByte)
+    (effects : List (Event SymbolicByte)) :
+    (tma2DEvents issuer instruction barrier map descriptorRead effects).length =
+      effects.length + 4 := by simp [tma2DEvents]
+
+theorem tma_data_descriptor_identities_separate (issuer : ThreadId) (instruction : Nat) :
+    (⟨issuer,instruction,0⟩ : AsyncIdentity) ≠ ⟨issuer,instruction,1⟩ := by
+  intro h
+  have he : (0 : Nat) = 1 := congrArg AsyncIdentity.agent h
+  omega
+
+theorem tma_complete_tx_outside_po (issuer : ThreadId) (instruction : Nat)
+    (barrier : ByteAddress) (map : TensorMap2D) :
+    (⟨.asynchronous issuer instruction 0 (2*map.elements+1),
+        .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩ :
+      Event SymbolicByte).programPoint = none := rfl
+
+
 namespace MachineState
 
 def readTensorMap2D (oracle : Oracle) (query : Nat) : Except MachineFault TensorMap2D :=
@@ -130,24 +200,9 @@ noncomputable def evalTma2D (s : MachineState) (geometry : LaunchGeometry)
   let descriptorRead ← s.tensorMapRead geometry thread environment spec map
   let (query, effects) ← s.tma2DElements geometry thread environment oracle spec map
     x.toInt y.toInt destination
-  /- A single PTX instruction starts two logical suboperations: its descriptor
-     read can be completed by a bulk group, while data uses complete-tx. Agent
-     identities separate those completion domains without adding a po edge. -/
-  let dataIssue : Event SymbolicByte :=
-    { origin := .program ⟨issuer, s.instruction, 0, 0⟩
-      kind := .asyncIssue ⟨⟨issuer, s.instruction, 0⟩,
-        .mbarrier barrier map.transferBytes⟩ }
-  let descriptorIssue : Event SymbolicByte :=
-    { origin := .program ⟨issuer, s.instruction, 1, 0⟩
-      kind := .asyncIssue ⟨⟨issuer, s.instruction, 1⟩, .group .bulkCopy⟩ }
-  let complete : Event SymbolicByte :=
-    { origin := .asynchronous issuer s.instruction 0 (2 * map.elements + 1)
-      kind := .mbarrier ⟨barrier, .release, .cluster,
-        .update (.completeTx map.transferBytes) none⟩ }
   let next : MachineState :=
-    { s with
-      query := query
-      events := s.events ++ [dataIssue, descriptorIssue, descriptorRead] ++ effects ++ [complete] }
+    { s with query := query,events := s.events ++
+        tma2DEvents issuer s.instruction barrier map descriptorRead effects }
   return next.advance
 
 end MachineState

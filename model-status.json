@@ -898,7 +898,6 @@
       "semantic_review": "pending",
       "known_limitations": [
         "partial instruction decoder only; no complete entry/module/ABI/target validator",
-        "bulk/TMA instruction source decoder not yet connected here",
         "cache/prefetch modifiers explicitly rejected until decoded and validated",
         "full syntax-source and ISA correspondence pending"
       ]
@@ -907,6 +906,42 @@
       "name": "async source decoding and actual data backend regressions",
       "module": "Tests/Frontend/Async.lean",
       "implementation": "thirty_seven_source_form_preservation_rejection_and_decoded_actual_data_event_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "bulk copy and incoming tiled 2D TMA source decoding",
+      "module": "Frontend/Bulk.lean",
+      "implementation": "partial_exact_route_scope_b128_cache_policy_tensor_coordinates_single_cta_group_and_distinct_completion_decoder",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "partial instruction decoder only; complete source entry ABI and target/version admission pending",
+        "multicast report-on ignore_oob masks tensor stores alternate tensor ranks and modes remain explicit errors",
+        "not a full parsed-kernel consistency or migration result"
+      ]
+    },
+    {
+      "name": "incoming TMA actual data descriptor and complete-tx event assembly",
+      "module": "Common/PTX/Tma2D.lean",
+      "implementation": "shared_actual_backend_event_builder_with_eight_identity_byte_count_completion_origin_and_inventory_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "bulk and tensor source completion regressions",
+      "module": "Tests/Frontend/Bulk.lean",
+      "implementation": "thirty_five_source_transfer_control_scope_coordinate_completion_and_rejection_component_proofs",
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
