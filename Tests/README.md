@@ -21,3 +21,5 @@ WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色�
 - `MemoryModel/BulkCompletion.lean` now has 22 proofs: the additional three connect a completed 16-byte transfer to a two-byte WGMMA input through actual issue identities and phase observation.
 
 - `MemoryModel/Completion.lean`: 12 component proofs connecting an async write outside issuer po to an API-synchronized aliased observer, including a value consequence of the common memory laws. Full-Consistent admission/non-vacuity remains pending.
+
+- `MemoryModel/TensorMapCompletion.lean`: 10 typed descriptor/data identity and group-completion proofs, including descriptor storage reuse, full/.read waits, and rejection of data completion through the wrong mechanism. Not a full Tma2D execution witness.

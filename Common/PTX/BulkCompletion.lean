@@ -157,6 +157,15 @@ theorem read_wait_does_not_complete_write (g : ExecutionGraph Byte)
   subst operation'
   simp [hr, hn] at hkind
 
+/-- Bulk waits complete async data effects and optional tensormap reads.
+Completing the latter permits subsequent generic reuse of descriptor storage;
+it does not refresh a future tensormap read after a generic write. -/
+def bulkGroupSourceVisibleToGeneric (g : ExecutionGraph Byte) (effect : Nat) : Prop :=
+  g.memoryProxy effect .async ∨
+    (g.memoryProxy effect .tensormap ∧
+      ∃ memory, g.memory? effect = some memory ∧ memory.kind = .load ∧
+        memory.read.isSome ∧ memory.write = none)
+
 /-- Bulk group waits publish their own data effects to the issuer. A .read
 wait applies only to reads, as checked by groupCompletionOrder. The suffix
 may communicate onwards through actual base synchronization and alias fences. -/
@@ -166,7 +175,7 @@ def bulkGroupCompletionCause (g : ExecutionGraph Byte) (base : Rel Nat)
     g.asyncWait? waitId = some (point, wait) ∧ wait.family = .bulkCopy ∧
     g.groupCompletionOrder effect waitId ∧
     g.accessesAddress effect ax b ∧ g.accessesAddress destination ay b ∧
-    g.memoryProxy effect .async ∧ g.memoryProxy destination .generic ∧
+    g.bulkGroupSourceVisibleToGeneric effect ∧ g.memoryProxy destination .generic ∧
     g.genericProxyLeg base waitId destination ax ay
 
 /-- Observing completion does not require an acquiring wait. This distinction
@@ -323,6 +332,25 @@ theorem unsuccessful_wait_does_not_publish_bulk (g : ExecutionGraph Byte)
   have heq : record' = record := Option.some.inj (hr.symm.trans hrecord)
   subst record'
   simp [MBarrierRecord.hasAcquire, hop, hfailed] at ha
+
+
+/-- §9.7.10.28.6.2 explicitly includes tensor-map reads in a .read wait.
+Their following generic overwrite must not be read by the already completed
+descriptor operation. This rule changes no generic-to-tensormap cache path. -/
+theorem completed_tensor_map_read_before_generic_reuse (g : ExecutionGraph Byte)
+    (base : Rel Nat) (b : PhysicalByte) (read waitId destination : Nat)
+    (point : ProgramPoint) (wait : AsyncWait) (memory : MemoryOperation Byte)
+    (ar ad : ByteAddress)
+    (hw : g.asyncWait? waitId = some (point, wait)) (hf : wait.family = .bulkCopy)
+    (hc : g.groupCompletionOrder read waitId)
+    (hr : g.memory? read = some memory)
+    (hload : memory.kind = .load) (hreads : memory.read.isSome) (hn : memory.write = none)
+    (hp : g.memoryProxy read .tensormap) (hd : g.memoryProxy destination .generic)
+    (har : g.accessesAddress read ar b) (had : g.accessesAddress destination ad b)
+    (hleg : g.genericProxyLeg base waitId destination ar ad) :
+    g.bulkGroupCompletionCause base b read destination := by
+  exact ⟨waitId,point,wait,ar,ad,hw,hf,hc,har,had,
+    Or.inr ⟨hp,memory,hr,hload,hreads,hn⟩,hd,hleg⟩
 
 end ExecutionGraph
 end PTX.Model

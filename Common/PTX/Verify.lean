@@ -148,3 +148,5 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.asynchronous_completion_sw
 #print axioms PTX.Model.ExecutionGraph.asynchronous_cause_to_observer
 #print axioms PTX.Model.ExecutionGraph.completion_proxy_does_not_refresh_tensormap
+
+#print axioms PTX.Model.ExecutionGraph.completed_tensor_map_read_before_generic_reuse

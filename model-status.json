@@ -622,6 +622,28 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "tensor-map read completion and generic descriptor storage reuse",
+      "module": "Common/PTX/BulkCompletion.lean",
+      "implementation": "bulk_full_and_read_waits_complete_tensormap_loads_without_completing_mbarrier_data",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "not a generic-to-tensormap cache refresh rule",
+        "full Consistent and descriptor byte correspondence pending"
+      ]
+    },
+    {
+      "name": "tensor-map and data completion mechanism regressions",
+      "module": "Tests/MemoryModel/TensorMapCompletion.lean",
+      "implementation": "ten_typed_event_identity_group_rank_and_wrong_mechanism_proofs_not_full_consistent",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

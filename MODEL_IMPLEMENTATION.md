@@ -234,3 +234,9 @@ The paper's §3.4 orders every kernel event before synchronized observer reads, 
 The completion-proxy component still excludes a tensormap destination. A new theorem proves that API synchronization alone cannot refresh that proxy, preserving the exception needed by future sequential composition.
 
 `Tests/MemoryModel/Completion.lean` contains 12 proofs. It constructs an async global write, thread exit, kernel-end boundary and aliased logical observer read. It proves the async write is outside issuer po but ordered by API completion, inventories actual memory events, rules out races for the disjoint virtual footprints, and derives the observer payload from source/value/causality laws. That last theorem is conditional on the common MemoryAxioms predicate; no full-Consistent witness or kernel non-vacuity is asserted. Full Consistent, composition and migrations are still pending.
+
+### Stage 19: descriptor-read completion differs from data completion
+
+Pinned PTX 9.4 §9.7.10.28.6.2 includes reading a tensor map in both full bulk-group waits and .read waits. `bulkGroupCompletionCause` now admits a completed actual tensormap load as a source for following generic descriptor-storage reuse, in addition to async data effects. This is a read-before-overwrite relation, not a generic-to-tensormap refresh rule; the API tensormap exception is unchanged.
+
+`Tests/MemoryModel/TensorMapCompletion.lean` provides 10 component proofs. A typed opaque tensor-map read and the data write have distinct logical agents and completion mechanisms. The fixture validates AsyncIdentityRules, computes the actual first commit/ranks and completes the descriptor read for either wait kind. It derives descriptor-read-before-generic-reuse causality and proves even a full bulk wait cannot complete the data suboperation registered with mbarrier. It does not assert a complete Tma2D execution, CUDA descriptor byte correspondence or full-Consistent kernel admission.
