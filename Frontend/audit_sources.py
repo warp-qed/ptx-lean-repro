@@ -5,7 +5,7 @@ import json
 import re
 
 root = Path(__file__).resolve().parents[1]
-for p in [root/"Common.lean", root/"Kernels.lean", *sorted((root/"Common").glob("*.lean")),
+for p in [root/"Common.lean", root/"Kernels.lean", *sorted((root/"Common").rglob("*.lean")),
           *sorted((root/"Kernels").rglob("*.lean"))]:
     # A conservative source gate; #print axioms and Lean checking remain necessary.
     source = p.read_text(encoding="utf-8")

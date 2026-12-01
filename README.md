@@ -31,39 +31,36 @@ bash scripts/check.sh
 PTXLean_复现/
 ├── Common.lean
 ├── Common/
-│   ├── Types.lean         # 字长、指令、寄存器状态、事件
-│   ├── Step.lean          # 一条指令怎样改变状态；顺序运行
-│   ├── Execution.lean     # 两条线程轨迹组成一个候选执行
-│   ├── MemoryModel.lean   # 当前片段的读来源和结果观测约束
-│   └── Observer.lean      # 读取候选执行中的最终内存
+│   └── Functions.lean       # 通用函数更新：不固定字长、线程数或缓冲区
 ├── Frontend/
-│   ├── vendor/tx_verify/  # 固定版本开源 parser、许可证、来源
-│   ├── export_kernel.py  # 严格解码支持的指令，更新生成区
-│   └── test_frontend.py   # 不支持的输入必须拒绝
+│   ├── vendor/tx_verify/    # 通用开源 PTX parser、许可证和来源
+│   └── audit_sources.py    # 通用源码占位符审计和 parser 哈希检查
 ├── Kernels/
 │   └── TwoThreadAdd/
-│       ├── kernel.ptx    # 被证明的 PTX
-│       ├── Kernel.lean   # 对应指令列表和 Pre/Post 规约
-│       ├── Proof.lean    # 该 kernel 的全部证明
-│       └── README.md     # 逐步解释此证明
+│       ├── kernel.ptx      # 被证明的 PTX
+│       ├── Kernel.lean     # 本例类型、语义、执行、一致性约束、程序及规约
+│       ├── Proof.lean      # 本例全部引理、正确性和存在性证明
+│       ├── export_kernel.py  # 本例专用 PTX → Lean 解码和生成
+│       ├── test_frontend.py  # 本例解码器的接受/拒绝测试
+│       └── README.md       # 本例模型与证明的解释
 ├── Kernels.lean
-├── scripts/
-│   ├── bootstrap.sh
-│   ├── env.sh
-│   ├── run.sh
-│   └── check.sh
+├── scripts/                # 通用环境隔离、引导、检查入口
 ├── lakefile.toml
-└── lean-toolchain
+├── lean-toolchain
+├── toolchain.lock.json
+└── validation.json
 ```
 
-共用的是“指令是什么意思”，每个 kernel 的程序、规约和证明始终放在自己的目录里。
+**归属规则：只有独立于所有 kernel 特化选择的实现才放 Common。** 固定的线程数、字长/内存片段模型、缓冲区布局、启动约束、事件合并方式以及专用解码器，都留在相应 kernel 文件夹；不能因为将来可能复用就先放进 Common。
+
+当前的双线程 u32 语义和内存约束仍是本例的模型，统一位于 TwoThreadAdd/Kernel.lean；Common 只保留与值类型和 kernel 无关的函数更新操作。以后确有通用语义时，再明确其参数和适用范围后提取。
 
 ## 检查的含义
 
 `scripts/check.sh` 先确认 PTX 与 Lean 生成区一致，运行前端拒绝测试，再构建并让 Lean 检查证明。修改 PTX 后，先运行：
 
 ```bash
-bash scripts/run.sh python -I Frontend/export_kernel.py
+bash scripts/run.sh python -I Kernels/TwoThreadAdd/export_kernel.py
 bash scripts/check.sh
 ```
 

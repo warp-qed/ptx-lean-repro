@@ -1,7 +1,6 @@
 import Kernels.TwoThreadAdd.Kernel
 
 namespace TwoThreadAdd
-open PTX
 
 def expectedTrace (p : Params) (t : Tid) (o : Oracle) : List Event :=
   [.read (address p .a t) (o 0),

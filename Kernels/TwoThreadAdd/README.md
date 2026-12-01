@@ -21,7 +21,7 @@ C[1] = A[1] + B[1]
 final[C_base + 4*t] = A[t] + B[t]  (mod 2^32)
 ```
 
-指针加法也精确按模 2^64 计算，定义见 address；上式省略了这个取模。
+指针加法也精确按模 2^64 计算，定义见 Kernel.lean 中的 address；上式省略了这个取模。
 
 ## 2. 每条线程究竟执行了什么：Proof.lean 的 full_events
 
@@ -86,3 +86,9 @@ observe(e)[C[t]] = o_t(0) + o_t(1) = A[t] + B[t]
 `demo_execution_exists` 把这个具体布局与前面的存在性和正确性定理连接起来：对任意输入值，存在一个合法完成执行，且输出满足 Post。
 
 另外，`kernel_frame` 证明输出以外的内存保持不变；`wrong_input_rejected` 证明在合法布局下，读错输入的 oracle 不能满足 Consistent。
+
+## 文件归属
+
+本例的 Word=u32、Tid=Fin 2、A/B/C 参数和地址、指令类型与 step/run、双线程 Execution、ReadSource/ObserverOK、Consistent/Complete/observe 均在本目录的 Kernel.lean 中。它们包含本例特化假设，不作为所有 kernel 通用的框架。
+
+本例的专用解码器和前端测试也在本目录。公共 Frontend 只提供开源语法 parser 和通用源码审计。Common 只提供多种值类型都可使用的函数更新操作 put。

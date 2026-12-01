@@ -1,1 +1,1 @@
-import Common.Observer
+import Common.Functions

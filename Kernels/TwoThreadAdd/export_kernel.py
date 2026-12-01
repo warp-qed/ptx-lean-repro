@@ -8,7 +8,8 @@ import argparse
 import importlib.util
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+KERNEL = Path(__file__).resolve().parent
+ROOT = KERNEL.parents[1]
 VENDOR = ROOT / "Frontend/vendor/tx_verify/parse_ptx.py"
 spec = importlib.util.spec_from_file_location("tx_verify_parse_ptx", VENDOR)
 parser = importlib.util.module_from_spec(spec)
@@ -105,14 +106,14 @@ def generated(source):
             ",\n".join("  " + s for s in instructions) + "\n]\n" + END)
 
 def update(check=False):
-    folder = ROOT / "Kernels/TwoThreadAdd"
+    folder = KERNEL
     target = folder / "Kernel.lean"
     text = target.read_text(encoding="utf-8")
     require(text.count(BEGIN) == text.count(END) == 1, "invalid generation markers")
     start, end = text.index(BEGIN), text.index(END) + len(END)
     new = text[:start] + generated((folder/"kernel.ptx").read_text(encoding="utf-8")) + text[end:]
     if check:
-        require(new == text, "PTX/Lean drift: regenerate with Frontend/export_kernel.py")
+        require(new == text, "PTX/Lean drift: regenerate with Kernels/TwoThreadAdd/export_kernel.py")
         print("PTX/Lean generated region matches.")
     else:
         target.write_text(new, encoding="utf-8")

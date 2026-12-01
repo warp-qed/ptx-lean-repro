@@ -4,7 +4,7 @@ from pathlib import Path
 p = Path(__file__).with_name("export_kernel.py")
 spec = importlib.util.spec_from_file_location("export_kernel", p)
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-source = (m.ROOT/"Kernels/TwoThreadAdd/kernel.ptx").read_text()
+source = Path(__file__).with_name("kernel.ptx").read_text()
 _, ins = m.decode(source)
 assert len(ins) == 13 and ins[-1] == ".ret"
 mutations = [
