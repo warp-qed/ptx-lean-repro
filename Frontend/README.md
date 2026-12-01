@@ -5,3 +5,10 @@ The vendored parser and `vendor/tx_verify/Syntax.lean` preserve the PTX source s
 `Tests/Frontend/Lexical.lean` checks literals and register declaration/width lookup by kernel reduction (`rfl`). Source preservation by the Python parser is an external translation obligation. These pieces do not yet decode a complete PTX entry, its instruction semantics, ABI, launch directives or scopes into the unified machine. The upstream ISA 9.5 grammar and assumption-based execution model are not imported. PTX ISA 9.4 remains this project's semantic reference; unsupported decoding will require explicit errors rather than a no-op or unmodeled fallback.
 
 The full check audits Frontend theorem dependencies and validates unchanged vendored file hashes. Each concrete kernel continues to own its PTX, model and proofs.
+
+
+Operands.lean resolves declared bit/predicate registers (including unprefixed source symbols), signed 32-bit address displacements and explicit launch/ABI address relocations. Relocation values must fit their declared 32/64-bit width. They contain addresses, never expected memory outputs. Ambiguous or unresolved names and unsupported address shapes are errors. The full ABI still must validate the environment it supplies.
+
+Async.lean decodes the implemented cp.async ca/cg shared/global forms, full/partial/ignored sources, source predication, ordinary and bulk group controls, and cp.async.mbarrier.arrive with reservation/noinc. Group controls retain distinct families and read/full completion. Unsupported opcode/modifier/operand combinations fail explicitly. This is a partial source instruction decoder, not a complete PTX entry admission procedure: cache/prefetch variants, full entry scope/ABI and target/version checks remain open.
+
+Tests/Frontend/Async.lean checks 37 preservation/rejection properties by Lean kernel reduction and links a decoded copy to the common backend's actual issue/read/write event theorem. These checks do not establish source-program consistency, a complete rf/co witness, or kernel migration.

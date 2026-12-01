@@ -882,6 +882,36 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "source operands and nonbulk async instruction decoding",
+      "module": [
+        "Frontend/Operands.lean",
+        "Frontend/Async.lean"
+      ],
+      "implementation": "partial_reducible_declared_register_relocation_signed_address_cp_async_extent_predication_and_separate_completion_family_decoder",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "partial instruction decoder only; no complete entry/module/ABI/target validator",
+        "bulk/TMA instruction source decoder not yet connected here",
+        "cache/prefetch modifiers explicitly rejected until decoded and validated",
+        "full syntax-source and ISA correspondence pending"
+      ]
+    },
+    {
+      "name": "async source decoding and actual data backend regressions",
+      "module": "Tests/Frontend/Async.lean",
+      "implementation": "thirty_seven_source_form_preservation_rejection_and_decoded_actual_data_event_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

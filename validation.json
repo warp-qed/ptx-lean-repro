@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-01T21:02:45.086255+00:00",
+  "checked_at_utc": "2026-12-01T21:13:49.842837+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -4153,6 +4153,11 @@
     "PTX.Model.SignedDivisionRounding.ofNat_ctorIdx": [],
     "PTX.Model.SignedDivisionRounding.towardNegativeInfinity.sizeOf_spec": [],
     "PTX.Model.SignedDivisionRounding.towardZero.sizeOf_spec": [],
+    "PTX.Model.Source.AddressSymbol.mk.inj": [],
+    "PTX.Model.Source.AddressSymbol.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.Source.AddressSymbol.mk.sizeOf_spec": [],
     "PTX.Model.Source.Literal.binary32.inj": [],
     "PTX.Model.Source.Literal.binary32.injEq": [
       "propext"
@@ -4163,6 +4168,11 @@
       "propext"
     ],
     "PTX.Model.Source.Literal.integer.sizeOf_spec": [],
+    "PTX.Model.Source.OperandEnvironment.mk.inj": [],
+    "PTX.Model.Source.OperandEnvironment.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.Source.OperandEnvironment.mk.sizeOf_spec": [],
     "PTX.Model.Source.RegClass.mk.inj": [],
     "PTX.Model.Source.RegClass.mk.injEq": [
       "propext"
@@ -4271,6 +4281,191 @@
     "PTX.Model.TensorMap2D.mk.sizeOf_spec": [],
     "PTX.Model.TensorMap2D.rows.eq_1": [],
     "PTX.Model.TensorMap2D.sourceByte.eq_1": [],
+    "PTX.Model.Tests.AsyncSource.address_signed_offset_preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.bulk_read_wait_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.cg_small_size_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.copy_and_bulk_commits_distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.copy_mbarrier_noinc_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.copy_mbarrier_reservation_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.copy_read_completion_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.copy_wait_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.decoded_copy_actual_data_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.dynamic_group_count_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.extra_commit_operand_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.malformed_brackets_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.malformed_guard_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.negative_group_count_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.non_constant_copy_size_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.oversized_source_extent_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.predicate_address_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.relocation_address_preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.relocation_value_must_fit_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_ca_four_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_dynamic_extent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_ignore_predicate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_negated_ignore_predicate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_predication_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_shared_cta_spelling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_to_common_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.source_zero_fill_extent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unknown_register_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unprefixed_negated_predicate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unprefixed_predicate_extent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unprefixed_register_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unprefixed_register_extent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unresolved_symbol_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.unsupported_copy_modifier_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.wait_all_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.wide_offset_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.AsyncSource.wrong_extent_width_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.Tests.Placement.capacity_larger_than_cta_warps": [
       "Quot.sound",
       "propext"
@@ -9191,9 +9386,11 @@
     "Common/PTX/WgmmaProtocolCore.lean": "c872b13d8cdd0d5c6c3939791886a30fa08142b6c8b3bbd6a5702c76f8bca948",
     "Common/PTX/WgmmaRegisters.lean": "23d3178ff2586560e1521e204a3c48bba8aec52c9bb428d780324f7e8152f771",
     "Common/PTX/WgmmaTypes.lean": "7bf8b2c054b9b13bd990c9fbd0123110e19abaa6a3632efd0b11aa7bf14bef7b",
-    "Frontend.lean": "8303d0ba93f23ae1edfe3114c70b330724a39594c9d7e8d629bdbc4187b3526d",
+    "Frontend.lean": "d2dfa4a612348eae00c6559b1926021cf91aabb9b008117faedd40a0ac6f182a",
+    "Frontend/Async.lean": "fa0a17a2bfe182ebeb4604f5ecedc113069657b81a6fe0e97c1249d203faa516",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
-    "Frontend/README.md": "79af6df6fde798fd120dce1bfaf40f408f701494cba03789f48c48094e585bb5",
+    "Frontend/Operands.lean": "af84b36af5e12a0c8ffea6d10e7bcc16bab11400bb3d3ab861c43508db6eadae",
+    "Frontend/README.md": "d3bf0ab807a6ccd49212b5ca37ceb8ab36c989a90ef9467f6a5ea8ca7fe538b1",
     "Frontend/Verify.lean": "c1d6cb798aeda291d7b8581adc9a5e7b59274aa5f2e2065ed6319eecf4744484",
     "Frontend/audit_sources.py": "4811d18386fe4244603050c054c2d89758669f233eed4a31b81a6c2e0bb21e1d",
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
@@ -9218,12 +9415,13 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "c14c840f8fbcdce21647b18a826722d4c4f84e30090405a97366dd8bd506d0da",
+    "MODEL_IMPLEMENTATION.md": "06a515fd2459105b22439a0fb4c5fc7d0b146da9e159448b782073c9dc658c74",
     "README.md": "c52512a9784086ffec015128e21432e09622c2c8856c07e1f81e505412b69653",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "80726b889003b2777e09052b81ded6c880c0893a18b5d8ae03b30295dcec6cb9",
     "Tests/Execution/GeneratedExit.lean": "a60b207b9709d072ee323d623c6c378624d47dd1c147fb2850c862ba7f53766d",
     "Tests/Execution/Placement.lean": "4097990dc07ab7b00e43e684e52e429c264465d40acb260a6984b2c73afa82d2",
+    "Tests/Frontend/Async.lean": "36d89465fb72a067f877807a4947fa938a64dbe90b7781a6395a4eb69143b4cf",
     "Tests/Frontend/Lexical.lean": "f4f0ff2feeb0f21a2c99d3f32d3977856a4bdfe8a37504fdb6d8c2a94e850f25",
     "Tests/MemoryModel/AsyncCopy.lean": "c10589d8ea4d07c857d44707bdd9ff00d5c5fa44e15fe93f27cb991f7919dfca",
     "Tests/MemoryModel/BulkCompletion.lean": "7b42c04898ebdecce39137ffef1080d3dd576f248f5a4b4b1575364a2c42deec",
@@ -9244,7 +9442,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "822436270ea4c44ae4cde9eae734c0cf270e30ae9b9b9f7f5e0e27069305c36e",
+    "model-status.json": "122485a41c0122b5f362f4bb599e23223dd5b2ba71c756bead0746d514948830",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -9264,7 +9462,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 425.33493560925126,
+  "check_seconds": 494.169757777825,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -9412,6 +9610,12 @@
   "generated_exit_regressions": {
     "path": "Tests/Execution/GeneratedExit.lean",
     "theorems": 42,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "async_source_regressions": {
+    "path": "Tests/Frontend/Async.lean",
+    "theorems": 37,
     "checked": true,
     "end_to_end_full_consistent": false
   }
