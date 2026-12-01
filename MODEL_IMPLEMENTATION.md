@@ -174,3 +174,10 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - **新增信任边界**：TensorMap2D 是 CUDA API 的 semantic opaque object，用 symbolic fragments 表示其抽象读取；没有伪造 CUDA 不公开的 128-byte 二进制编码。该表示与真实 API bytes 的对应、对象更新/混合字节行为仍待审核，不能宣称已证明完整 byte-level tensor-map 编码可靠性。
 - 此后端目前仅处理上述 2D incoming tile、cta_group::1。其他 ranks、interleave/im2col、outgoing/scatter/gather/multicast、sub-byte padding、OOB-NaN、device tensor-map replace、override/report-on 与完整目标架构校验仍未实现。带额外转换的 tf32/FTZ descriptor 类型明确拒绝，避免将其静默当作原样复制。
 - Tests/MemoryModel/Tma2D.lean 的 9 条组件测试检查 host 属性、ceil traversal、真实 completeCount、pitch、signed OOB、非零 swizzle 起点/分配跨度及 typed Oracle 区分。完整 Consistent、语义包含和 kernel 端到端迁移仍未完成。
+
+## 2026-12-02 第十二阶段：复制与 primary mbarrier 的因果组件接合
+
+- CopyAwareCausality 将现有 ordinary synchronization、异步 release/acquire 模式、primary mbarrier SW、copy issue/data 和 group-completion 顺序接到同一 base relation。
+- bulk / cp.async.mbarrier 的指令特定发布关系保留在 byte/proxy preservation 层，不放进可传递 base closure；Observation 仍只能作为规范允许的前缀，整个 causality 不取任意传递闭包。
+- ProxyOrdering 增加 source/destination bridge、alias leg、proxy preservation 和 cause 随 base 扩展保持成立的证明。ordinary_cause_subset_copy_aware_cause / copy_cause_subset_copy_aware_cause 证明已有普通同步、Observer/API 及 cp.async wait/barrier/reuse 因果链可进入新组件。
+- 该组件仍不叫完整 Consistent，也不声称完整 async model。尤其 TMA完成→WGMMA async operand 可见性、WGMMA register fence/wait、conditional mbarrier 的全部同步路径以及其他未实现构造仍须继续接入和审核；不能把目前针对 generic destination 的充分发布模式当作全部路径。

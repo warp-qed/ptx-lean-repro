@@ -155,5 +155,81 @@ theorem completion_cause_from_exit (g : ExecutionGraph Byte)
 #print axioms completion_cause_from_exit
 
 #print axioms generic_cause_from_barrier_chain
+
+theorem sourceProxyBridge_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
+    (hbase : Rel.Subset base larger) {b : PhysicalByte} {x f : Nat} {proxy : Proxy}
+    (h : g.sourceProxyBridge base b x f proxy) :
+    g.sourceProxyBridge larger b x f proxy := by
+  obtain ⟨e, fence, source, he, hf, hx, hs, hd, hscope, hcover, hp⟩ := h
+  exact ⟨e, fence, source, he, hf, hx, hs, hd, hscope, hcover, hbase hp⟩
+
+theorem destinationProxyBridge_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
+    (hbase : Rel.Subset base larger) {b : PhysicalByte} {f y : Nat} {proxy : Proxy}
+    (h : g.destinationProxyBridge base b f y proxy) :
+    g.destinationProxyBridge larger b f y proxy := by
+  obtain ⟨e, fence, destination, he, hf, hy, hs, hd, hscope, hcover, hp⟩ := h
+  exact ⟨e, fence, destination, he, hf, hy, hs, hd, hscope, hcover, hbase hp⟩
+
+theorem genericProxyLeg_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
+    (hbase : Rel.Subset base larger) {x y : Nat} {a b : ByteAddress}
+    (h : g.genericProxyLeg base x y a b) :
+    g.genericProxyLeg larger x y a b := by
+  rcases h with ⟨heq, hp⟩ | ⟨f, event, he, hk, hbefore, hafter⟩
+  · exact Or.inl ⟨heq, hbase hp⟩
+  · exact Or.inr ⟨f, event, he, hk, hbase hbefore, hbase hafter⟩
+
+theorem explicitProxyPreservedBase_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat}
+    (h : g.explicitProxyPreservedBase base b x y) :
+    g.explicitProxyPreservedBase larger b x y := by
+  obtain ⟨ax, ay, px, py, hx, hy, hpx, hpy, hpath⟩ := h
+  refine ⟨ax, ay, px, py, hx, hy, hpx, hpy, ?_⟩
+  rcases hpath with h | h | h | h | h
+  · exact Or.inl ⟨h.1, h.2.1, h.2.2.1, hbase h.2.2.2⟩
+  · exact Or.inr (Or.inl ⟨h.1, h.2.1, h.2.2.1, hbase h.2.2.2⟩)
+  · obtain ⟨hp, f, hf, hleg⟩ := h
+    exact Or.inr (Or.inr (Or.inl ⟨hp, f,
+      g.sourceProxyBridge_mono hbase hf, g.genericProxyLeg_mono hbase hleg⟩))
+  · obtain ⟨hp, f, hf, hleg⟩ := h
+    exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hp, f,
+      g.destinationProxyBridge_mono hbase hf, g.genericProxyLeg_mono hbase hleg⟩)))
+  · obtain ⟨f, endpoint, hf, he, hleg⟩ := h
+    exact Or.inr (Or.inr (Or.inr (Or.inr ⟨f, endpoint,
+      g.sourceProxyBridge_mono hbase hf, g.destinationProxyBridge_mono hbase he,
+      g.genericProxyLeg_mono hbase hleg⟩)))
+
+theorem completionProxyPreservedBase_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat}
+    (h : g.completionProxyPreservedBase base b x y) :
+    g.completionProxyPreservedBase larger b x y := by
+  obtain ⟨ax, ay, px, py, a, c, hx, hy, hpx, hpy, hn, hbefore, hsync, hafter⟩ := h
+  refine ⟨ax, ay, px, py, a, c, hx, hy, hpx, hpy, hn, ?_, hsync, ?_⟩
+  · rcases hbefore with heq | hp
+    · exact Or.inl heq
+    · exact Or.inr (hbase hp)
+  · rcases hafter with heq | hp
+    · exact Or.inl heq
+    · exact Or.inr (hbase hp)
+
+theorem proxyPreservedBaseFor_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat}
+    (h : g.proxyPreservedBaseFor base b x y) :
+    g.proxyPreservedBaseFor larger b x y := by
+  rcases h with he | hc
+  · exact Or.inl (g.explicitProxyPreservedBase_mono hbase he)
+  · exact Or.inr (g.completionProxyPreservedBase_mono hbase hc)
+
+theorem causeForBase_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat}
+    (h : g.causeForBase base b x y) :
+    g.causeForBase larger b x y := by
+  rcases h with hp | ⟨z, ho, hp⟩
+  · exact Or.inl (g.proxyPreservedBaseFor_mono hbase hp)
+  · exact Or.inr ⟨z, ho, g.proxyPreservedBaseFor_mono hbase hp⟩
+
 end ExecutionGraph
 end PTX.Model

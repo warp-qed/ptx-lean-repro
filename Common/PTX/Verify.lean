@@ -102,3 +102,9 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.tensor_map_stride_two_ceil
 #print axioms PTX.Model.ExecutionGraph.async_effect_has_unique_issue
 #print axioms PTX.Model.ExecutionGraph.mbarrier_effect_not_group_completed
+
+#print axioms PTX.Model.ExecutionGraph.causeForBase_mono
+#print axioms PTX.Model.ExecutionGraph.ordinary_cause_subset_copy_aware_cause
+#print axioms PTX.Model.ExecutionGraph.copy_cause_subset_copy_aware_cause
+#print axioms PTX.Model.ExecutionGraph.bulk_publication_into_copy_aware_cause
+#print axioms PTX.Model.ExecutionGraph.copy_mbarrier_publication_into_copy_aware_cause

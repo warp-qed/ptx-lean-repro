@@ -34,3 +34,4 @@ import Common.PTX.LdMatrixProtocol
 import Common.PTX.BulkCompletion
 import Common.PTX.CopyMBarrierProtocol
 import Common.PTX.WgmmaLayout
+import Common.PTX.CopyAwareCausality

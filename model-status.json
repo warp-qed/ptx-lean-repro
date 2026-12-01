@@ -399,6 +399,21 @@
       "implementation": "nine_component_tests_not_end_to_end",
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "integrated copy and primary-mbarrier causality component",
+      "module": "Common/PTX/CopyAwareCausality.lean",
+      "implementation": "partial_common_base_and_nontransitive_completion_publication_with_ordinary_cause_inclusion_proofs",
+      "connected_to_step": null,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "not full Consistent",
+        "TMA to WGMMA operand publication pending",
+        "full conditional phase synchronization pending"
+      ]
     }
   ]
 }
