@@ -14,3 +14,5 @@ WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色�
 
 - `MemoryModel/ProxyFence.lean`: 12 component tests for bidirectional direction, state-space/CTA/cluster coverage, exact 128-byte range and runtime pointer register metadata.
 - `MemoryModel/WgmmaRegisters.lean`: 6 component tests for same-shape accumulator default order, A-fragment alias exclusion and the protected register sets. These do not constitute end-to-end synchronized WGMMA execution tests.
+
+- `MemoryModel/BulkCompletion.lean`: 19 event/history component proofs, including a fully validated control history with arrive before issue, own release-completion publication, integration into copy causality, and failed/relaxed wait rejection. Full Consistent and source-to-step correspondence remain pending.

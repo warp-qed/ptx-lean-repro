@@ -304,7 +304,7 @@
     {
       "name": "bulk mbarrier and group completion provenance",
       "module": "Common/PTX/BulkCompletion.lean",
-      "implementation": "partial_actual_complete_tx_provenance_phase_observation_and_sufficient_visibility_patterns",
+      "implementation": "partial_actual_own_release_complete_tx_scoped_phase_observation_and_nontransitive_publication",
       "connected_to_step": null,
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
@@ -312,7 +312,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "complete async causality and protocol assembly pending",
-        "sufficient visibility patterns do not claim exhaustive correspondence"
+        "full semantic correspondence including conditional synchronization pending"
       ]
     },
     {
@@ -553,6 +553,15 @@
       "name": "WGMMA register guard component regressions",
       "module": "Tests/MemoryModel/WgmmaRegisters.lean",
       "implementation": "six_shape_fragment_alias_and_register_set_tests_not_end_to_end",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "bulk own-completion event and validated phase-history regressions",
+      "module": "Tests/MemoryModel/BulkCompletion.lean",
+      "implementation": "nineteen_event_control_history_and_publication_proofs_not_full_consistent",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
     }

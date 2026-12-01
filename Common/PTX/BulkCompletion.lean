@@ -71,6 +71,13 @@ def bulkRequestedBeforeRelease (g : ExecutionGraph Byte) (matching : MBarrierMat
     (matching.state object ci).epoch = (matching.state object ai).epoch ∧
     (matching.state object ai).active.map MBarrierCounts.primary = some state.primary
 
+/-- The copy's own complete-tx is a release operation. Its scope must
+synchronize with the waiting thread. Unlike an ordinary participating arrive,
+it need not follow the issue in program order: the issue may come after
+arrive.expect_tx. The data/control link remains nontransitive. -/
+def bulkReleaseCompletionInScope (g : ExecutionGraph Byte) (issue waitId : Nat) : Prop :=
+  ∃ complete, g.bulkCompleteTxOf issue complete ∧ g.strong complete waitId
+
 /-- A successful acquire on the actual completed phase publishes the data
 effects of this copy. This is deliberately not a BC edge: closing a chain
 issue -> data -> complete-tx transitively would incorrectly publish all
@@ -79,7 +86,7 @@ def bulkAcquiringCompletion (g : ExecutionGraph Byte) (matching : MBarrierMatchi
     (effect waitId : Nat) : Prop :=
   ∃ issue record, g.asyncEffectOf issue effect ∧ (g.memory? effect).isSome ∧
     g.observesBulkCompletion matching issue waitId ∧
-    g.bulkRequestedBeforeRelease matching issue waitId ∧
+    g.bulkReleaseCompletionInScope issue waitId ∧
     g.mbarrier? waitId = some record ∧ record.hasAcquire = true
 
 /-- Instruction-specific async -> generic visibility for the accessed byte.
@@ -261,6 +268,61 @@ theorem mbarrier_effect_not_group_completed (g : ExecutionGraph Byte)
   have heq := g.async_effect_has_unique_issue rules issue other effect heffect hother
   subst other
   exact g.mbarrier_issue_not_required_group issue waitId point record address bytes hi hc hrequired
+
+
+/-- Visibility follows the release on this very copy's implicit completion.
+No issue-before-arrive premise or arbitrary issuer prefix is published. -/
+theorem bulk_acquire_from_implicit_release (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) (issue effect complete waitId : Nat)
+    (record : MBarrierRecord)
+    (heffect : g.asyncEffectOf issue effect)
+    (hmemory : (g.memory? effect).isSome)
+    (hobserved : g.observesBulkCompletion matching issue waitId)
+    (hcomplete : g.bulkCompleteTxOf issue complete)
+    (hscope : g.strong complete waitId)
+    (hwait : g.mbarrier? waitId = some record)
+    (hacquire : record.hasAcquire = true) :
+    g.bulkAcquiringCompletion matching effect waitId := by
+  exact ⟨issue, record, heffect, hmemory, hobserved,
+    ⟨complete, hcomplete, hscope⟩, hwait, hacquire⟩
+
+theorem bulk_acquiring_completion_has_scoped_release (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) (effect waitId : Nat)
+    (h : g.bulkAcquiringCompletion matching effect waitId) :
+    ∃ issue complete, g.asyncEffectOf issue effect ∧
+      g.bulkCompleteTxOf issue complete ∧ g.strong complete waitId := by
+  obtain ⟨issue, _, heffect, _, _, hscoped, _, _⟩ := h
+  obtain ⟨complete, hcomplete, hscope⟩ := hscoped
+  exact ⟨issue, complete, heffect, hcomplete, hscope⟩
+
+theorem bulkCompletionCause_mono (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) {base larger : Rel Nat}
+    (hbase : Rel.Subset base larger) {b : PhysicalByte} {x y : Nat}
+    (h : g.bulkCompletionCause matching base b x y) :
+    g.bulkCompletionCause matching larger b x y := by
+  obtain ⟨waitId, ax, ay, hc, hx, hy, hpx, hpy, hleg⟩ := h
+  exact ⟨waitId, ax, ay, hc, hx, hy, hpx, hpy, g.genericProxyLeg_mono hbase hleg⟩
+
+theorem bulkGroupCompletionCause_mono (g : ExecutionGraph Byte)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {x y : Nat}
+    (h : g.bulkGroupCompletionCause base b x y) :
+    g.bulkGroupCompletionCause larger b x y := by
+  obtain ⟨waitId, point, wait, ax, ay, hw, hf, hc, hx, hy, hpx, hpy, hleg⟩ := h
+  exact ⟨waitId, point, wait, ax, ay, hw, hf, hc, hx, hy, hpx, hpy,
+    g.genericProxyLeg_mono hbase hleg⟩
+
+
+theorem unsuccessful_wait_does_not_publish_bulk (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) (effect waitId : Nat)
+    (record : MBarrierRecord) (wait : MBarrierWaitRecord)
+    (hrecord : g.mbarrier? waitId = some record)
+    (hop : record.operation = .wait wait) (hfailed : wait.success = false) :
+    ¬ g.bulkAcquiringCompletion matching effect waitId := by
+  rintro ⟨_, record', _, _, _, _, hr, ha⟩
+  have heq : record' = record := Option.some.inj (hr.symm.trans hrecord)
+  subst record'
+  simp [MBarrierRecord.hasAcquire, hop, hfailed] at ha
 
 end ExecutionGraph
 end PTX.Model

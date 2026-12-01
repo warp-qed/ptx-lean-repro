@@ -130,3 +130,7 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.shared_cta_proxy_fence_excludes_global
 #print axioms PTX.Model.ExecutionGraph.fenced_wgmma_has_no_intervening_ordinary_touch
 #print axioms PTX.Model.ExecutionGraph.safe_wgmma_wait_has_no_early_ordinary_access
+
+#print axioms PTX.Model.ExecutionGraph.bulk_acquire_from_implicit_release
+#print axioms PTX.Model.ExecutionGraph.bulk_acquiring_completion_has_scoped_release
+#print axioms PTX.Model.ExecutionGraph.unsuccessful_wait_does_not_publish_bulk
