@@ -244,6 +244,23 @@
       "module": "Common/PTX/Value.lean",
       "implementation": "canonical_zero_with_real_uniqueness_proof",
       "semantic_review": "pending"
+    },
+    {
+      "name": "symbolic half/bfloat packed registers",
+      "module": "Common/PTX/Packing.lean",
+      "implementation": "typed_packing_and_byte_injectivity",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "Ampere m16n8k16 floating MMA",
+      "module": [
+        "Common/PTX/MmaFragments.lean",
+        "Common/PTX/MmaTypes.lean",
+        "Common/PTX/MmaMachine.lean",
+        "Common/PTX/MmaProtocol.lean"
+      ],
+      "implementation": "backend_fragment_bijections_and_actual_warp_group_value_constraints_ldmatrix_pending",
+      "semantic_review": "pending"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import Common.PTX.Value
+import Common.PTX.Packing
 
 namespace PTX.Model
 
@@ -37,6 +37,7 @@ def shufflePartner (mode : ShuffleMode) (lane : Fin 32)
 def shuffleWord : Scalar → Prop
   | .bits width _ => width = 32
   | .real format _ => format = .f32 ∨ format = .tf32
+  | .packedReal format lanes _ => format.isHalf = true ∧ lanes * format.bytes = 4
   | _ => False
 
 instance (value : Scalar) : Decidable (shuffleWord value) := by

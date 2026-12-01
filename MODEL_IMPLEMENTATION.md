@@ -124,3 +124,12 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - realBytes 将浮点零规范化为零字节，修正字节补零与后续浮点读取不兼容的问题；重新证明编码实数唯一性，并证明零填充表示实数零。非零值保留符号片段，仍不提供任意 IEEE bit reinterpretation。
 - cp-size=16 的弱复制块与标量/向量内存粒度规则的对应仍需语义复核；当前不据此声称 ISA 语义包含证明已经完成。cp.async.mbarrier.arrive、bulk/TMA 及其完成事件不能被当前 copyBaseCausality 冒充。
 - bulk complete-tx 与 cp.async.mbarrier 的隐式 arrive-on 不能把 issuer 所有先前普通指令经数据事件传递到其他线程的 wait。后续应将这种指令特定的完成可见性与可传递的 base causality 区分，按固定规范逐项实现。
+
+## 2026-12-01 第七阶段：half packed registers 与 Ampere MMA
+
+- Scalar 增加携带 exact real lanes 的 half/bfloat packed word。raw b16 可以保存一个 half/bfloat，raw b32 等可以保存相应宽度的 packed half；signed/unsigned integer 仍只接受实际 bits。该表示不暴露任意 IEEE 位。零整数 word 可作为相同宽度的浮点/packed 零使用。
+- Packing 给出按 lane 排列的符号字节及 injectivity：全部打包字节相等可推出每个实数 lane 相等。
+- MmaFragments 按固定 PTX 9.4 §9.7.16.5.8 实现 m16n8k16 的 A/B/C fragment 映射，并由 Lean kernel reduction 检查六个覆盖/唯一性定理。这里的 16/8/32 是 ISA 指令形状和 warp 组织，不是将某个 kernel 的 launch/layout 放进 Common。
+- MmaMachine/MmaProtocol 连接半精度乘数、f32 accumulator/result、四个 oracle 结果与实际 warp 的 32 个事件。匹配检查同一静态 PC、format 和 generation；不要求各 lane 之前执行过相同步数。mma.sync 不增加内存 sw。
+- mma16816Expected_is_product 证明按上述 owner 映射重建的输入片段计算标准 A×B+C；实际 kernel 输入来自内存的正确性仍需 ldmatrix/内存因果链证明。ldmatrix、Hopper WGMMA、TMA 与完整一致性尚未完成。
+- 用户将正式进度报告间隔改为 60 分钟，并将构建/检查上限改为 timeout=1800 秒；长检查以日志/短轮询跟踪。

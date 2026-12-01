@@ -64,6 +64,8 @@ def bits (width : Nat) : Scalar → Except MachineFault (BitVec width)
 
 def real (format : FloatFormat) : Scalar → Except MachineFault ℝ
   | .real f value => if f = format then .ok value else .error .operandType
+  | .bits width value =>
+      if width = 8 * format.bytes ∧ value = 0 then .ok 0 else .error .operandType
   | _ => .error .operandType
 
 def requireType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=

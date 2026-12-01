@@ -1,4 +1,5 @@
 import Common.PTX.Value
+import Common.PTX.Packing
 
 namespace PTX.Model
 
@@ -53,6 +54,9 @@ def ScalarType.accepts (ty : ScalarType) (value : Scalar) : Prop :=
   | .pred, .predicate _ => True
   | .raw w, .bits n _ | .unsigned w, .bits n _ | .signed w, .bits n _ =>
       n = w.bits
+  | .raw w, .real f _ => f.isHalf = true ∧ w = .w16
+  | .raw w, .packedReal f lanes _ =>
+      f.isHalf = true ∧ lanes * f.bytes = w.bytes
   | .float f, .real g _ => f = g
   | _, _ => False
 
@@ -81,12 +85,27 @@ def encodeBitScalar (width : IntegerWidth) : Scalar → Option EncodedScalar
       if h : n = width.bits then some (encodeInteger width (value.cast h)) else none
   | _ => none
 
+/-- Raw half words retain symbolic floating lanes, without a bit-level IEEE
+conversion. Unsigned/signed integer encoders continue to accept only bits. -/
+noncomputable def encodeRawScalar (width : IntegerWidth) : Scalar → Option EncodedScalar
+  | .real format value =>
+      if format.isHalf && width == .w16 then
+        some ⟨format.bytes, format.bytes_positive, realBytes format value⟩
+      else none
+  | .packedReal format lanes values =>
+      if h : 0 < lanes ∧ format.isHalf = true ∧ lanes * format.bytes = width.bytes then
+        some ⟨lanes * format.bytes, Nat.mul_pos h.1 format.bytes_positive,
+          packedRealBytes format lanes values⟩
+      else none
+  | value => encodeBitScalar width value
+
 /-- Typed byte encoding used by oracle-driven loads and ordinary stores.
 No arbitrary integer value is converted to a real or vice versa. -/
 noncomputable def encodeMemoryValue (type : ScalarType) (value : Scalar) : Option EncodedScalar :=
   match type with
   | .pred => none
-  | .raw w | .unsigned w | .signed w => encodeBitScalar w value
+  | .raw w => encodeRawScalar w value
+  | .unsigned w | .signed w => encodeBitScalar w value
   | .float f =>
       match value with
       | .real g x =>

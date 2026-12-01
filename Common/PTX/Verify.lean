@@ -62,3 +62,13 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.copy_cause_after_group_wait
 #print axioms PTX.Model.ExecutionGraph.copy_cause_after_cta_barrier
 #print axioms PTX.Model.ExecutionGraph.copy_buffer_reuse_after_wait
+
+#print axioms PTX.Model.packedRealBytes_injective
+#print axioms PTX.Model.mma16816A_covers
+#print axioms PTX.Model.mma16816B_covers
+#print axioms PTX.Model.mma16816C_covers
+#print axioms PTX.Model.mma16816A_owner_unique
+#print axioms PTX.Model.mma16816B_owner_unique
+#print axioms PTX.Model.mma16816C_owner_unique
+#print axioms PTX.Model.mma16816Expected_is_product
+#print axioms PTX.Model.ExecutionGraph.mma16816_result_from_actual_group

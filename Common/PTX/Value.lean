@@ -76,6 +76,7 @@ inductive Scalar where
   | predicate (value : Bool)
   | bits (width : Nat) (value : BitVec width)
   | real (format : FloatFormat) (value : ℝ)
+  | packedReal (format : FloatFormat) (lanes : Nat) (values : Fin lanes → ℝ)
 
 /-- External answers include byte payloads for memory-to-memory transfers.
 Transporting symbolic real fragments is not a float-to-integer bitcast. The

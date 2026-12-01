@@ -28,3 +28,5 @@ import Common.PTX.MBarrierLife
 import Common.PTX.MBarrierProtocol
 import Common.PTX.MemoryAxioms
 import Common.PTX.CopyOrdering
+import Common.PTX.MmaFragments
+import Common.PTX.MmaProtocol
