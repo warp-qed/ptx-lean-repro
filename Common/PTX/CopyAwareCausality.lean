@@ -13,7 +13,7 @@ def copyAwareOrder (g : ExecutionGraph Byte) (barriers : BarrierMatching)
     (mbarriers : MBarrierMatching) (x y : Nat) : Prop :=
   g.ordinarySW barriers x y ∨
   g.copyAwareAcquireReleaseSW mbarriers x y ∨
-  g.primaryMBarrierSW mbarriers x y ∨
+  g.mbarrierPhaseSW mbarriers x y ∨
   g.asyncIssueOrder x y ∨
   g.copyReadWriteOrder x y ∨
   g.groupCompletionOrder x y

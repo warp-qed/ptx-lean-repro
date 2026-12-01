@@ -67,8 +67,9 @@ structure MBarrierProtocol (g : ExecutionGraph Byte) (matching : MBarrierMatchin
       (matching.state object waitIndex).active = some waitState ∧
       (matching.state object waitIndex).epoch = (matching.state object index).epoch
 
-/-- Primary-phase acquire/release component. Conditional-phase matching and
-instruction-specific implicit proxy visibility are not replaced by this rule. -/
+/-- Primary-only specialization retained for compatibility. The integrated
+assembly uses mbarrierPhaseSW; instruction-specific proxy visibility remains
+a separate nontransitive component. -/
 def primaryMBarrierSW (g : ExecutionGraph Byte) (matching : MBarrierMatching)
     (arrival waitId : Nat) : Prop :=
   ∃ object ai wi ar wr wait state,
@@ -80,6 +81,42 @@ def primaryMBarrierSW (g : ExecutionGraph Byte) (matching : MBarrierMatching)
     (matching.state object ai).active = some state ∧
     (matching.state object ai).epoch = (matching.state object wi).epoch ∧
     state.primary = matching.selectedPhase waitId ∧ g.strong arrival waitId
+
+
+/-- An acquiring wait synchronizes with releases in a primary phase that it
+actually observes. A conditional-phase wait is not identified with a primary
+phase merely by parity: the lifecycle's completed zero-report phase must
+justify the correspondence. -/
+def mbarrierPhaseSW (g : ExecutionGraph Byte) (matching : MBarrierMatching)
+    (arrival waitId : Nat) : Prop :=
+  ∃ object ai wi ar wr wait state,
+    mbarrierPosition matching object ai arrival ∧
+    mbarrierPosition matching object wi waitId ∧ ai < wi ∧
+    g.mbarrier? arrival = some ar ∧ g.mbarrier? waitId = some wr ∧
+    ar.hasRelease = true ∧ wr.hasAcquire = true ∧ wr.operation = .wait wait ∧
+    (matching.state object ai).active = some state ∧
+    (matching.state object ai).epoch = (matching.state object wi).epoch ∧
+    (matching.state object wi).waitObservesPrimary state.primary
+      (matching.selectedPhase waitId) wait ∧ g.strong arrival waitId
+
+theorem primary_mbarrier_sw_into_phase_sw (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) {arrival waitId : Nat}
+    (h : g.primaryMBarrierSW matching arrival waitId) :
+    g.mbarrierPhaseSW matching arrival waitId := by
+  obtain ⟨object,ai,wi,ar,wr,wait,state,ha,hw,hlt,har,hwr,hrel,hacq,
+    hop,hprimary,hstate,hepoch,hphase,hstrong⟩ := h
+  exact ⟨object,ai,wi,ar,wr,wait,state,ha,hw,hlt,har,hwr,hrel,hacq,hop,
+    hstate,hepoch,Or.inl ⟨hprimary,hphase.symm⟩,hstrong⟩
+
+theorem mbarrier_phase_sw_requires_success (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) {arrival waitId : Nat}
+    (h : g.mbarrierPhaseSW matching arrival waitId) :
+    ∃ record wait, g.mbarrier? waitId = some record ∧
+      record.operation = .wait wait ∧ wait.success = true ∧ record.semantics = .acquire := by
+  obtain ⟨_,_,_,_,record,wait,_,_,_,_,_,hr,_,hacq,hop,_⟩ := h
+  have hs : wait.success = true ∧ record.semantics = .acquire := by
+    simpa [MBarrierRecord.hasAcquire,hop] using hacq
+  exact ⟨record,wait,hr,hop,hs⟩
 
 theorem mbarrier_history_initialized (g : ExecutionGraph Byte)
     (matching : MBarrierMatching) (rules : g.MBarrierProtocol matching)

@@ -128,7 +128,7 @@
     },
     {
       "name": "async copy completion groups",
-      "implementation": "partial_cp_async_data_backend_and_group_ordering",
+      "implementation": "partial_actual_cp_async_backend_event_query_and_zero_padding_theorems_with_group_ordering",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/AsyncCopy.lean",
@@ -137,7 +137,7 @@
     },
     {
       "name": "TMA and mbarrier",
-      "implementation": "partial_primary_mbarrier_and_2D_zero_fill_TMA_backend_full_protocol_missing",
+      "implementation": "partial_primary_and_observed_conditional_mbarrier_and_2D_zero_fill_TMA_backend_full_protocol_missing",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/MBarrierLife.lean",
@@ -224,7 +224,7 @@
     {
       "name": "async group identities and completion edges",
       "module": "Common/PTX/AsyncGroups.lean",
-      "implementation": "partial_group_protocol_cp_async_data_backend_connected_bulk_missing",
+      "implementation": "partial_actual_copy_bulk_wgmma_identities_and_group_completion_edges_full_correspondence_pending",
       "semantic_review": "pending"
     },
     {
@@ -410,9 +410,9 @@
       "semantic_review": "pending"
     },
     {
-      "name": "integrated copy and primary-mbarrier causality component",
+      "name": "integrated copy and mbarrier phase causality component",
       "module": "Common/PTX/CopyAwareCausality.lean",
-      "implementation": "partial_common_base_and_nontransitive_completion_publication_with_ordinary_cause_inclusion_proofs",
+      "implementation": "partial_primary_or_observed_conditional_phase_base_and_nontransitive_copy_publication",
       "connected_to_step": null,
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
@@ -558,7 +558,7 @@
     {
       "name": "bulk own-completion event and validated phase-history regressions",
       "module": "Tests/MemoryModel/BulkCompletion.lean",
-      "implementation": "twenty_two_event_control_history_publication_and_wgmma_input_path_proofs_not_full_consistent",
+      "implementation": "thirty_one_primary_conditional_control_history_publication_and_wgmma_input_component_proofs_not_full_consistent",
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
@@ -741,6 +741,34 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "cp.async actual backend event and query theorems",
+      "module": "Common/PTX/AsyncCopy.lean",
+      "implementation": "nine_generic_actual_event_builder_and_successful_nonempty_zero_source_ignore_and_oracle_independence_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "byte granularity and source ISA correspondence not certified",
+        "full source lowering and full Consistent pending"
+      ]
+    },
+    {
+      "name": "observed primary or conditional mbarrier synchronization",
+      "module": "Common/PTX/MBarrierProtocol.lean",
+      "implementation": "partial_lifecycle_observed_primary_phase_sw_with_primary_relation_inclusion_and_success_requirement",
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "v1 report-on production and complete conditional-phase correspondence pending"
+      ]
     }
   ]
 }

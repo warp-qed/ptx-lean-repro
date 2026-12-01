@@ -165,3 +165,15 @@ of the PTX model or migration of either kernel. -/
 
 #print axioms PTX.Model.MachineState.explicit_mbarrier_invalid_form
 #print axioms PTX.Model.MachineState.explicit_mbarrier_remote_token_rejected
+
+#print axioms PTX.Model.cpAsyncEvents_issue
+#print axioms PTX.Model.cpAsyncEvents_write
+#print axioms PTX.Model.cpAsyncEvents_read
+#print axioms PTX.Model.cpAsyncEvents_size
+#print axioms PTX.Model.MachineState.evalCpAsync_nonempty
+#print axioms PTX.Model.MachineState.evalCpAsync_zero_source
+#print axioms PTX.Model.MachineState.cpAsyncSourceCount_ignore_true
+#print axioms PTX.Model.MachineState.cpAsyncSourceCount_ignore_false
+#print axioms PTX.Model.MachineState.evalCpAsync_zero_oracle_independent
+#print axioms PTX.Model.ExecutionGraph.primary_mbarrier_sw_into_phase_sw
+#print axioms PTX.Model.ExecutionGraph.mbarrier_phase_sw_requires_success

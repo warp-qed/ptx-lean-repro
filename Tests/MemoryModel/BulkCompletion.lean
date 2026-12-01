@@ -340,4 +340,155 @@ theorem completed_bulk_data_reaches_actual_wgmma_operand
   · exact Or.inl ⟨rfl,g.po_into_wgmma_base barriers matching
       ⟨point 3,point 5,rfl,rfl,rfl,by decide⟩⟩
 
+
+def conditionalSuccess : MBarrierWaitRecord := ⟨.conditional,.parity 0,true,none⟩
+def conditionalWaiting : MBarrierRecord :=
+  { waiting with operation := .wait conditionalSuccess }
+def conditionalGraph (value : BitVec 8) (rf : RF) : ExecutionGraph (BitVec 8) :=
+  withWait value rf conditionalWaiting
+
+theorem zero_report_conditional_wait_transition :
+    (lifeAt 3).apply 0 conditionalWaiting.operation = .ok (lifeAt 4) := rfl
+
+theorem conditional_wait_observes_the_completed_primary_phase :
+    (lifeAt 3).waitObservesPrimary 0 0 conditionalSuccess := by
+  exact Or.inr ⟨rfl,rfl,⟨.v0,1,1,1,1,0,false,0⟩,rfl,rfl,rfl⟩
+
+theorem conditional_wait_synchronizes_with_actual_release
+    (value : BitVec 8) (rf : RF) :
+    (conditionalGraph value rf).mbarrierPhaseSW matching 1 6 := by
+  let g := conditionalGraph value rf
+  refine ⟨barrierObject,1,3,arrival,conditionalWaiting,conditionalSuccess,
+    ⟨.v0,0,0,1,1,0,false,0⟩,
+    rfl,rfl,by decide,rfl,rfl,rfl,rfl,rfl,rfl,rfl,
+    conditional_wait_observes_the_completed_primary_phase,?_⟩
+  exact ⟨⟨.program (point 1),.mbarrier arrival⟩,
+    ⟨.program (point 3),.mbarrier conditionalWaiting⟩,rfl,rfl,
+    ⟨Or.inl ⟨point 1,point 3,rfl,rfl,rfl,by decide⟩,rfl⟩⟩
+
+theorem conditional_wait_acquires_the_copy_data
+    (value : BitVec 8) (rf : RF) :
+    (conditionalGraph value rf).bulkAcquiringCompletion matching 4 6 := by
+  let g := conditionalGraph value rf
+  have hc : g.bulkCompleteTxOf 2 5 :=
+    ⟨point 2,issue,barrierAddress,16,completion,rfl,rfl,
+      ⟨point 2,issue,completeEvent,rfl,rfl,rfl⟩,rfl,rfl,rfl,rfl,rfl⟩
+  have ho : g.observesBulkCompletion matching 2 6 :=
+    ⟨5,barrierObject,2,3,completion,conditionalWaiting,conditionalSuccess,
+      ⟨.v0,0,0,1,0,16,false,0⟩,hc,
+      rfl,rfl,by decide,rfl,rfl,rfl,rfl,rfl,rfl,
+      conditional_wait_observes_the_completed_primary_phase⟩
+  have hs : g.strong 5 6 :=
+    ⟨completeEvent,⟨.program (point 3),.mbarrier conditionalWaiting⟩,rfl,rfl,
+      ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩⟩
+  exact g.bulk_acquire_from_implicit_release matching 2 4 5 6 conditionalWaiting
+    ⟨point 2,issue,writeEvent,rfl,rfl,rfl⟩ rfl ho hc hs rfl rfl
+
+theorem conditional_release_sync_is_in_computed_base
+    (value : BitVec 8) (rf : RF) (barriers : BarrierMatching) :
+    (conditionalGraph value rf).copyAwareBaseCausality barriers matching 1 6 :=
+  Rel.TC.edge (Or.inr (Or.inr (Or.inr (Or.inl
+    (conditional_wait_synchronizes_with_actual_release value rf)))))
+
+/-- This guard check is about a lifecycle record. Report-on production is a
+separate, still unsupported backend; this is not a reachable v1 kernel claim. -/
+theorem nonzero_report_cannot_discharge_conditional_completion :
+    ¬ ({ lifeAt 3 with reports := fun _ => some (true,1) } :
+      MBarrierLife).waitObservesPrimary 0 0 conditionalSuccess := by
+  rintro (h | h)
+  · cases h.1
+  · have hz := h.2.1
+    cases hz
+
+theorem conditional_success_does_not_observe_the_next_unfinished_phase :
+    ¬ (lifeAt 3).waitObservesPrimary 1 0 conditionalSuccess := by
+  rintro (h | h)
+  · cases h.1
+  · have hz := h.2.1
+    cases hz
+
+theorem conditional_control_records (value : BitVec 8) (rf : RF) (id : Nat) (record : MBarrierRecord)
+    (h : (conditionalGraph value rf).mbarrier? id = some record) :
+    (id = 0 ∧ record = initRecord) ∨ (id = 1 ∧ record = arrival) ∨
+      (id = 5 ∧ record = completion) ∨ (id = 6 ∧ record = conditionalWaiting) := by
+  rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | id))))))) <;>
+    simp_all [ExecutionGraph.mbarrier?, ExecutionGraph.event?, conditionalGraph, withWait, graph,
+      issueEvent, sourceEvent, writeEvent, completeEvent, waitEvent, readEvent]
+
+theorem conditional_control_protocol_is_satisfied (value : BitVec 8) (rf : RF) :
+    (conditionalGraph value rf).MBarrierProtocol matching := by
+  constructor
+  · intro object
+    by_cases ho : object = barrierObject <;> simp [matching, ho]
+  · intro id record h
+    rcases conditional_control_records value rf id record h with
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact ⟨barrierObject, 0, rfl, rfl⟩
+    · exact ⟨barrierObject, 1, rfl, rfl⟩
+    · exact ⟨barrierObject, 2, rfl, rfl⟩
+    · exact ⟨barrierObject, 3, rfl, rfl⟩
+  · intro object index id h
+    have hh := control_history_positions object index id h
+    clear h
+    obtain ⟨rfl, h⟩ := hh
+    rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact ⟨initRecord, rfl, rfl, by decide⟩
+    · exact ⟨arrival, rfl, rfl, by decide⟩
+    · exact ⟨completion, rfl, rfl, by decide⟩
+    · exact ⟨conditionalWaiting, rfl, rfl, by decide⟩
+  · intro object
+    by_cases ho : object = barrierObject <;> simp [matching, ho, lifeAt]
+  · intro object index id record hp hr
+    have hh := control_history_positions object index id hp
+    clear hp
+    obtain ⟨rfl, h⟩ := hh
+    rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · have heq : record = initRecord := Option.some.inj hr.symm
+      subst record
+      exact initialize_transition
+    · have heq : record = arrival := Option.some.inj hr.symm
+      subst record
+      exact arrive_before_copy_transition
+    · have heq : record = completion := Option.some.inj hr.symm
+      subst record
+      exact own_complete_tx_transition
+    · have heq : record = conditionalWaiting := Option.some.inj hr.symm
+      subst record
+      exact zero_report_conditional_wait_transition
+  · intro object i j a b ha hb hpo
+    have hhA := control_history_positions object i a ha
+    have hhB := control_history_positions object j b hb
+    clear ha hb
+    obtain ⟨rfl, ha⟩ := hhA
+    have hb := hhB.2
+    clear hhB
+    rcases ha with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+      rcases hb with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+      simp_all [ExecutionGraph.po, ExecutionGraph.programPoint, ExecutionGraph.event?,
+        conditionalGraph, withWait, graph, Event.programPoint, EventOrigin.programPoint, point,
+        completeEvent, waitEvent, ProgramPoint.before]
+  · intro object index id record wait token hp hr hop ht
+    rcases conditional_control_records value rf id record hr with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+      simp [initRecord, arrival, completion, conditionalWaiting] at hop
+    cases hop
+    cases ht
+  · intro object index id record count drop tx noComplete token state hp hr hop hs hpositive
+    have hh := control_history_positions object index id hp
+    clear hp
+    obtain ⟨rfl, hh⟩ := hh
+    rcases hh with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    all_goals
+      rcases conditional_control_records value rf _ record hr with
+        ⟨h, rfl⟩ | ⟨h, rfl⟩ | ⟨h, rfl⟩ | ⟨h, rfl⟩
+      all_goals try simp at h
+      all_goals try simp [initRecord, arrival, completion, conditionalWaiting] at hop
+    have heq : state = ⟨.v0, 0, 0, 1, 1, 0, false, 0⟩ :=
+      Option.some.inj hs.symm
+    subst state
+    exact False.elim (Nat.lt_irrefl 0 hpositive)
+
+
+
+
 end PTX.Tests.BulkCompletion
