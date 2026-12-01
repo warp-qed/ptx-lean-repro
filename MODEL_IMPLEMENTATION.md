@@ -330,3 +330,10 @@ Tests/Frontend/Bulk.lean adds 35 component checks, including accepted routes/con
 Pinned source serialization utilities are now reused with documented import/naming/Unicode/namespace/IO adaptations. Both existing kernels own a generated Ptx.lean with the exact PTX source hash and preserved syntax; the shared audit compares regeneration, and the default library builds these ASTs. Seven cross-language preservation/rejection tests include four actual generated Lean fixtures. Python translation remains an external trust boundary. Adding an AST does not migrate the existing historical local proofs; both full-model migration counts remain zero.
 
 A further semantic review found that ordinary generic stores do not yet reject a resolved constant destination and strong ordinary loads/stores lack the resolved global/shared space restriction. This is tracked as a failed review finding pending the isolated correction; volatile.local must remain allowed.
+
+
+### Resolved ordinary load/store state-space correction
+
+The previously disclosed ordinary-memory legality finding is corrected in the common runtime. After address resolution, ordinary stores reject constant and entry-parameter destinations. Relaxed/acquire/release/acqRel ordinary accesses require global/shared storage; volatile permits global/shared/local, while weak readonly loads remain allowed. Valid volatile.local operations are preserved. Function-parameter frame namespaces are distinguished from kernel-entry parameters; complete function ABI/call support is still unfinished.
+
+Common/PTX/MemorySpaceRules.lean proves three actual backend rejection theorems: invalid resolved load semantics, a resolved readonly store destination, and invalid resolved store semantics. Premises cover only operand/oracle/address validation; they assume no output heap or expected result. Tests/MemoryModel/OrdinarySpaces.lean checks 23 normative allowed/forbidden/boundary cases. Full source/target/ABI/lifetime and physical-alias correspondence remain open, as do final Consistent and all kernel migrations.

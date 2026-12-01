@@ -25,6 +25,24 @@ structure MemoryEnvironment where
   addressing : AddressModel
   layout : Layout
 
+/-- PTX 9.4 §§9.7.10.1–9.7.10.2: strong ordinary accesses require
+resolved global/shared storage; volatile also permits local storage. Checking
+the resolved space is essential for generic addresses. -/
+def ordinaryMemorySemanticsIn (semantics : MemorySemantics) (space : MemorySpace) : Bool :=
+  match semantics,space with
+  | .weak,_ => true
+  | .volatile,.global _ | .volatile,.shared _ | .volatile,.local _ => true
+  | .volatile,_ => false
+  | _,.global _ | _,.shared _ => true
+  | _,_ => false
+
+/-- MemorySpace.kernelParam represents entry parameters, not writable
+device-function argument frames (which this model has not implemented). -/
+def ordinaryStoreWritable : MemorySpace → Bool
+  | .global _ | .shared _ | .local _ | .functionParam .. => true
+  | .constant _ | .kernelParam .. => false
+
+
 namespace MachineState
 
 /-- A memory-to-memory transfer can transport symbolic bytes, including real
@@ -97,6 +115,8 @@ noncomputable def evalLoad (s : MachineState) (geometry : LaunchGeometry)
     if load.attributes.proxy != .generic then
       throw (.memory "ordinary load requires generic proxy")
     let access ← makeMemoryAccess environment (geometry.threadId thread) load.space raw encoded
+    if !ordinaryMemorySemanticsIn load.attributes.semantics access.footprint.space then
+      throw (.memory "load semantics are illegal for resolved state space")
     let operation : MemoryOperation SymbolicByte :=
       { issuer := .gpuThread (geometry.threadId thread)
         kind := .load
@@ -125,6 +145,10 @@ noncomputable def evalStore (s : MachineState) (geometry : LaunchGeometry)
     if store.space = .constant ∨ store.space = .param then
       throw (.memory "entry parameters and constant state space are read-only")
     let access ← makeMemoryAccess environment (geometry.threadId thread) store.space raw encoded
+    if !ordinaryStoreWritable access.footprint.space then
+      throw (.memory "resolved store destination is read-only")
+    if !ordinaryMemorySemanticsIn store.attributes.semantics access.footprint.space then
+      throw (.memory "store semantics are illegal for resolved state space")
     let operation : MemoryOperation SymbolicByte :=
       { issuer := .gpuThread (geometry.threadId thread)
         kind := .store

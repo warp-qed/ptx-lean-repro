@@ -44,3 +44,5 @@ import Common.PTX.Completion
 import Common.PTX.ComponentConsistency
 
 import Common.PTX.SpecialRegisters
+
+import Common.PTX.MemorySpaceRules

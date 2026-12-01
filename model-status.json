@@ -983,19 +983,33 @@
       ]
     },
     {
-      "name": "resolved ordinary memory-space legality review finding",
-      "module": "Common/PTX/Memory.lean",
-      "implementation": "known_incorrect_generic_store_to_constant_and_strong_private_or_readonly_load_acceptance_pending_correction",
+      "name": "resolved ordinary memory-space legality correction",
+      "module": [
+        "Common/PTX/Memory.lean",
+        "Common/PTX/MemorySpaceRules.lean"
+      ],
+      "implementation": "runtime_resolved_readonly_and_semantics_space_checks_with_three_generic_actual_backend_rejection_theorems",
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "failed",
+      "semantic_review": "pending",
       "known_limitations": [
-        "ordinary store must check the resolved destination is writable, including generic constant windows",
-        "relaxed/acquire/release ordinary access requires resolved global/shared storage",
-        "volatile local access remains legal; full source/target/ABI validation pending"
-      ]
+        "corrected generic store to constant and strong ordinary private/readonly-space acceptance",
+        "volatile local accesses remain legal and entry parameters remain distinct from function frames",
+        "full source form target ABI lifetime and physical-alias correspondence still pending"
+      ],
+      "connected_to_component_consistency": true
+    },
+    {
+      "name": "ordinary resolved space boundary regressions",
+      "module": "Tests/MemoryModel/OrdinarySpaces.lean",
+      "implementation": "twenty_three_normative_allowed_forbidden_volatile_local_and_entry_vs_function_space_boundary_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

@@ -1,0 +1,7 @@
+# Ordinary resolved memory-space review
+
+Pinned reference: PTX ISA 9.4 [ld](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-ld) and [st](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-st), §§9.7.10.1–9.7.10.2. The archive hash is in sources.lock.json.
+
+The strong ordinary forms only permit global/shared storage, including when addressed generically. Volatile also permits local storage. Weak constant and entry-parameter loads must not be rejected merely because those spaces are readonly. Ordinary stores cannot target constant or kernel-entry parameter storage; writable device-function argument frames are a different namespace. This correction concerns the entry-kernel machine, not completion of the separate call/ABI machinery.
+
+Checking only the written AddressSpace qualifier was insufficient: generic addressing can resolve to a constant window. The backend now checks the resolved footprint's MemorySpace after normal address/allocation validation. Three generic Lean theorems establish actual rejection behavior, and the boundary matrix distinguishes volatile.local and weak readonly loads from strong private-space accesses. These are component checks, not a proof of full source/ISA or hardware-layout inclusion. Physical alias/environment validity, lifetime, complete ABI and target/version validation still need review.
