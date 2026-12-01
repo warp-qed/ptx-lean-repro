@@ -81,7 +81,10 @@ theorem generic_store_reaches_wgmma_read_through_actual_proxy_fence
     hwrite hread ⟨writeOperation, rfl, rfl⟩ ⟨readOperation,rfl,rfl⟩
   · refine ⟨⟨.program (point 1),proxyKind⟩, asyncProxyFence .sharedCTA thread,
       ⟨.asynchronous thread 2 0 8,.memory readOperation⟩, rfl,rfl,rfl,
-      Or.inl ⟨rfl,rfl⟩, Or.inl rfl, ?_, ?_⟩
+      rfl, Or.inl ⟨rfl,rfl⟩,
+      ⟨⟨.program (point 1),proxyKind⟩,
+        ⟨.asynchronous thread 2 0 8,.memory readOperation⟩,
+        thread,thread,rfl,rfl,rfl,rfl,rfl⟩, ?_, ?_⟩
     · exact ⟨⟨.shared cta,0⟩, hread, rfl, True.intro⟩
     · exact g.wgmma_proxy_fence_into_base barriers mbarriers
         async_proxy_fence_orders_actual_wgmma_input

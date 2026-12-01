@@ -644,6 +644,52 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "actual rf co and async origin endpoint structure",
+      "module": "Common/PTX/RelationWellFormed.lean",
+      "implementation": "actual_read_source_co_endpoint_and_unique_async_slot_definitions_with_observation_endpoint_proofs",
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "single graph assembly of implemented execution constraints",
+      "module": "Common/PTX/ComponentConsistency.lean",
+      "implementation": "component_only_shared_witness_protocol_memory_and_observer_graph_assembly_not_final_consistent",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "directional proxy release/acquire assembly pending and explicitly rejected here",
+        "named-count/reduction barriers explicitly rejected here",
+        "full final Consistent and source/ISA correspondence pending",
+        "no kernel migration yet"
+      ]
+    },
+    {
+      "name": "bidirectional proxy fence CTA endpoint restriction",
+      "module": "Common/PTX/ProxyOrdering.lean",
+      "implementation": "same_cta_non_generic_endpoint_and_middle_generic_cross_cta_communication",
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "cross CTA proxy fence regression",
+      "module": "Tests/MemoryModel/ProxyCTA.lean",
+      "implementation": "five_real_flag_relay_base_coverage_and_wrong_cta_proxy_rejection_proofs",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

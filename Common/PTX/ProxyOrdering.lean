@@ -27,23 +27,23 @@ def fenceCoversMemoryByte (g : ExecutionGraph Byte) (fence : ProxyFence)
     (id : Nat) (b : PhysicalByte) : Prop :=
   ∃ address, g.accessesAddress id address b ∧ fence.coversAddress address
 
-/-- A release-side switch from the source's proxy to generic. Fence direction,
-scope, byte coverage and location on the base-causality path all matter. -/
+/-- A bidirectional-fence switch from the source's proxy to generic. Fence direction,
+CTA, byte coverage and location on the base-causality path all matter. -/
 def sourceProxyBridge (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (x f : Nat) (proxy : Proxy) : Prop :=
   ∃ e fence source, g.event? f = some e ∧ e.kind = .proxyFence fence ∧
     g.event? x = some source ∧
-    fence.permits proxy .generic ∧
-    fence.scopeAllows e.origin.participant source.origin.participant ∧
+    fence.mode = .bidirectional ∧ fence.permits proxy .generic ∧
+    g.sameCTA x f ∧
     g.fenceCoversMemoryByte fence x b ∧ base x f
 
-/-- An acquire-side switch from generic to the destination's proxy. -/
+/-- A bidirectional-fence switch from generic to the destination's proxy. -/
 def destinationProxyBridge (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (f y : Nat) (proxy : Proxy) : Prop :=
   ∃ e fence destination, g.event? f = some e ∧ e.kind = .proxyFence fence ∧
     g.event? y = some destination ∧
-    fence.permits .generic proxy ∧
-    fence.scopeAllows e.origin.participant destination.origin.participant ∧
+    fence.mode = .bidirectional ∧ fence.permits .generic proxy ∧
+    g.sameCTA f y ∧
     g.fenceCoversMemoryByte fence y b ∧ base f y
 
 /-- The generic portion of the path, with a required alias fence when virtual
@@ -54,7 +54,7 @@ def genericProxyLeg (g : ExecutionGraph Byte) (base : Rel Nat)
   (∃ f event, g.event? f = some event ∧ event.kind = .aliasFence ∧
     base x f ∧ base f y)
 
-/-- §8.9.5 proxy preservation, with directional/ranged fences. The three
+/-- §8.9.5 proxy preservation for bidirectional, byte-covered fences. The three
 generic-leg cases each allow an optional alias-fence path; together with the
 two direct cases they correspond to the eight paths in the mixed-proxy model.
 Protocol-supplied implicit proxy bridges are added by the async layer. -/
@@ -161,15 +161,15 @@ theorem sourceProxyBridge_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
     (hbase : Rel.Subset base larger) {b : PhysicalByte} {x f : Nat} {proxy : Proxy}
     (h : g.sourceProxyBridge base b x f proxy) :
     g.sourceProxyBridge larger b x f proxy := by
-  obtain ⟨e, fence, source, he, hf, hx, hs, hscope, hcover, hp⟩ := h
-  exact ⟨e, fence, source, he, hf, hx, hs, hscope, hcover, hbase hp⟩
+  obtain ⟨e, fence, source, he, hf, hx, hmode, hs, hcta, hcover, hp⟩ := h
+  exact ⟨e, fence, source, he, hf, hx, hmode, hs, hcta, hcover, hbase hp⟩
 
 theorem destinationProxyBridge_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
     (hbase : Rel.Subset base larger) {b : PhysicalByte} {f y : Nat} {proxy : Proxy}
     (h : g.destinationProxyBridge base b f y proxy) :
     g.destinationProxyBridge larger b f y proxy := by
-  obtain ⟨e, fence, destination, he, hf, hy, hs, hscope, hcover, hp⟩ := h
-  exact ⟨e, fence, destination, he, hf, hy, hs, hscope, hcover, hbase hp⟩
+  obtain ⟨e, fence, destination, he, hf, hy, hmode, hs, hcta, hcover, hp⟩ := h
+  exact ⟨e, fence, destination, he, hf, hy, hmode, hs, hcta, hcover, hbase hp⟩
 
 theorem genericProxyLeg_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
     (hbase : Rel.Subset base larger) {x y : Nat} {a b : ByteAddress}
@@ -231,6 +231,20 @@ theorem causeForBase_mono (g : ExecutionGraph Byte)
   rcases h with hp | ⟨z, ho, hp⟩
   · exact Or.inl (g.proxyPreservedBaseFor_mono hbase hp)
   · exact Or.inr ⟨z, ho, g.proxyPreservedBaseFor_mono hbase hp⟩
+
+
+theorem source_proxy_bridge_same_cta (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x f : Nat) (proxy : Proxy)
+    (h : g.sourceProxyBridge base b x f proxy) : g.sameCTA x f := by
+  obtain ⟨_,_,_,_,_,_,_,_,hcta,_,_⟩ := h
+  exact hcta
+
+theorem destination_proxy_bridge_same_cta (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (f y : Nat) (proxy : Proxy)
+    (h : g.destinationProxyBridge base b f y proxy) : g.sameCTA f y := by
+  obtain ⟨_,_,_,_,_,_,_,_,hcta,_,_⟩ := h
+  exact hcta
+
 
 end ExecutionGraph
 end PTX.Model

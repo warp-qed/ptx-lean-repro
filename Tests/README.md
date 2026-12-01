@@ -23,3 +23,5 @@ WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色�
 - `MemoryModel/Completion.lean`: 12 component proofs connecting an async write outside issuer po to an API-synchronized aliased observer, including a value consequence of the common memory laws. Full-Consistent admission/non-vacuity remains pending.
 
 - `MemoryModel/TensorMapCompletion.lean`: 10 typed descriptor/data identity and group-completion proofs, including descriptor storage reuse, full/.read waits, and rejection of data completion through the wrong mechanism. Not a full Tma2D execution witness.
+
+- `MemoryModel/ProxyCTA.lean`: 5 event-path proofs showing that inter-CTA release/acquire BC plus byte coverage does not let a producer's bidirectional fence refresh a consumer's non-generic proxy. Not a full bulk-copy kernel witness.

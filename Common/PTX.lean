@@ -41,3 +41,4 @@ import Common.PTX.WgmmaProtocolCore
 import Common.PTX.WgmmaRegisters
 import Common.PTX.WgmmaProtocol
 import Common.PTX.Completion
+import Common.PTX.ComponentConsistency

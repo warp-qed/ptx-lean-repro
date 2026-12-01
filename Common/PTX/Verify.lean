@@ -150,3 +150,12 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.completion_proxy_does_not_refresh_tensormap
 
 #print axioms PTX.Model.ExecutionGraph.completed_tensor_map_read_before_generic_reuse
+
+#print axioms PTX.Model.ExecutionGraph.observation_has_actual_endpoints
+#print axioms PTX.Model.ExecutionGraph.no_observation_from_nonwrite
+#print axioms PTX.Model.CandidateConstraints.enabled_memory_laws
+#print axioms PTX.Model.CandidateConstraints.observation_endpoints
+#print axioms PTX.Model.ComponentConsistent.fault_free
+
+#print axioms PTX.Model.ExecutionGraph.source_proxy_bridge_same_cta
+#print axioms PTX.Model.ExecutionGraph.destination_proxy_bridge_same_cta
