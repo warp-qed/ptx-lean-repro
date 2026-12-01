@@ -184,3 +184,6 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.LaunchGeometry.threadCoords_nodup
 #print axioms PTX.Model.LaunchGeometry.threads_nodup
 #print axioms PTX.Model.ExecutionGraph.uniqueProgramPoints_of_filterMap_nodup
+
+#print axioms PTX.Model.ExecutionGraph.bulk_to_wgmma_cross_cta_needs_proxy_fence
+#print axioms PTX.Model.ExecutionGraph.bulkToWgmmaCause_mono

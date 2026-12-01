@@ -51,18 +51,20 @@ theorem wgmma_proxy_fence_into_base (g : ExecutionGraph Byte)
     g.wgmmaAwareBaseCausality barriers mbarriers x y :=
   Rel.TC.edge (Or.inr h)
 
-/-- A completed inbound copy in the same CTA supplies async-proxy operands
-to a WGMMA requested after the actual acquiring wait. Its completed byte is
-not promoted to a general BC edge. Cross-CTA async operand publication still
-requires a separate reviewed path. -/
+/-- An acquiring completion publishes bulk data to generic accesses. A
+same-CTA async input may use that completion directly; another CTA requires
+an actual generic-to-async fence at the reading CTA after the observing wait.
+The implicit completion prefix remains nontransitive and is not a BC edge. -/
 def bulkToWgmmaCause (g : ExecutionGraph Byte) (matching : MBarrierMatching)
     (base : Rel Nat) (b : PhysicalByte) (effect read : Nat) : Prop :=
   ∃ waitId operation ax ay,
     g.bulkAcquiringCompletion matching effect waitId ∧
     g.wgmmaReadOf operation read ∧
     g.accessesAddress effect ax b ∧ g.accessesAddress read ay b ∧
-    g.memoryProxy effect .async ∧ g.sameCTA effect read ∧
-    g.genericProxyLeg base waitId operation ax ay
+    g.memoryProxy effect .async ∧
+    ((g.sameCTA effect read ∧ g.genericProxyLeg base waitId operation ax ay) ∨
+      ∃ fence, g.genericProxyLeg base waitId fence ax ay ∧
+        g.destinationProxyBridge base b fence read .async)
 
 /-- cp.async.mbarrier.arrive publishes generic-proxy copy data. A later
 WGMMA input additionally needs an actual generic-to-async fence. This is an
@@ -190,6 +192,33 @@ theorem relaxed_wait_cannot_supply_wgmma_bulk_completion (g : ExecutionGraph Byt
       g.wgmmaReadOf operation read) := by
   rintro ⟨hc, _⟩
   exact g.relaxed_wait_does_not_publish_bulk matching effect waitId record hrecord hrelaxed hc
+
+
+theorem bulk_to_wgmma_cross_cta_needs_proxy_fence (g : ExecutionGraph Byte)
+    (matching : MBarrierMatching) (base : Rel Nat) (b : PhysicalByte)
+    (effect read : Nat) (h : g.bulkToWgmmaCause matching base b effect read)
+    (hne : ¬ g.sameCTA effect read) :
+    ∃ waitId operation fence ax ay,
+      g.bulkAcquiringCompletion matching effect waitId ∧
+      g.wgmmaReadOf operation read ∧
+      g.genericProxyLeg base waitId fence ax ay ∧
+      g.destinationProxyBridge base b fence read .async := by
+  obtain ⟨waitId,operation,ax,ay,hc,hr,_,_,_,hpath⟩ := h
+  rcases hpath with ⟨hcta,_⟩ | ⟨fence,hleg,hbridge⟩
+  · exact False.elim (hne hcta)
+  · exact ⟨waitId,operation,fence,ax,ay,hc,hr,hleg,hbridge⟩
+
+theorem bulkToWgmmaCause_mono (g : ExecutionGraph Byte) (matching : MBarrierMatching)
+    {base larger : Rel Nat} (hbase : Rel.Subset base larger)
+    {b : PhysicalByte} {effect read : Nat}
+    (h : g.bulkToWgmmaCause matching base b effect read) :
+    g.bulkToWgmmaCause matching larger b effect read := by
+  obtain ⟨waitId,operation,ax,ay,hc,hr,hx,hy,hp,hpath⟩ := h
+  refine ⟨waitId,operation,ax,ay,hc,hr,hx,hy,hp,?_⟩
+  rcases hpath with ⟨hcta,hleg⟩ | ⟨fence,hleg,hbridge⟩
+  · exact Or.inl ⟨hcta,g.genericProxyLeg_mono hbase hleg⟩
+  · exact Or.inr ⟨fence,g.genericProxyLeg_mono hbase hleg,
+      g.destinationProxyBridge_mono hbase hbridge⟩
 
 end ExecutionGraph
 end PTX.Model

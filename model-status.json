@@ -420,7 +420,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "not full Consistent",
-        "full conditional phase synchronization and cross-CTA async operand publication pending"
+        "v1 conditional synchronization and full cross-CTA operand correspondence pending"
       ]
     },
     {
@@ -567,14 +567,14 @@
     {
       "name": "WGMMA shared operand and completion causality",
       "module": "Common/PTX/WgmmaOrdering.lean",
-      "implementation": "partial_explicit_fence_same_cta_bulk_to_wgmma_completion_reuse_and_copy_cause_inclusion",
+      "implementation": "partial_same_cta_or_explicit_destination_proxy_bridge_bulk_to_wgmma_completion_reuse_and_copy_cause_inclusion",
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "cross-CTA async operand publication pending",
+        "full cross-CTA async operand correspondence pending; explicit completion/generic/local-fence path implemented",
         "full directional proxy-pattern assembly pending"
       ]
     },
@@ -798,6 +798,30 @@
         "not a parsed PTX source test",
         "does not test read value agreement or async/matrix feature admission",
         "not final paper Consistent and not a kernel migration"
+      ]
+    },
+    {
+      "name": "remote bulk completion to explicit local WGMMA proxy fence",
+      "module": "Common/PTX/WgmmaOrdering.lean",
+      "implementation": "partial_nontransitive_copy_completion_generic_suffix_and_actual_reader_cta_proxy_bridge_with_scope_and_byte_coverage",
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "remote bulk WGMMA completion scope and proxy regressions",
+      "module": "Tests/MemoryModel/RemoteBulkWgmma.lean",
+      "implementation": "twenty_one_control_history_actual_input_payload_fence_scope_and_computed_cause_component_proofs",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "partial event fixture without full warpgroup participation",
+        "no full rf/co memory witness or kernel admission",
+        "not a parsed PTX kernel"
       ]
     }
   ]

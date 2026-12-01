@@ -332,7 +332,7 @@ theorem completed_bulk_data_reaches_actual_wgmma_operand
   apply ExecutionGraph.bulk_to_wgmma_into_cause
   refine ⟨6,8,sharedAddress,sharedAddress,
     bulk_operand_copy_completion_is_observed value rf,
-    later_wgmma_has_actual_async_read_identity value rf,?_,?_,?_,?_,?_⟩
+    later_wgmma_has_actual_async_read_identity value rf,?_,?_,?_,Or.inl ⟨?_,?_⟩⟩
   · exact ⟨rfl,writeOperation,destination 7,rfl,Or.inr rfl,rfl,by decide,by decide⟩
   · exact ⟨rfl,wgmmaReadOperation,wgmmaAccess,rfl,Or.inl rfl,rfl,by decide,by decide⟩
   · exact ⟨writeOperation,rfl,rfl⟩

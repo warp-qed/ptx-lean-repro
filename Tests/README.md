@@ -13,6 +13,7 @@
 | [MBarrierForms.lean](MemoryModel/MBarrierForms.lean) | 28 | 显式/内部 complete-tx、指令合法性、对象所有权与远端 token |
 | [ProxyCTA.lean](MemoryModel/ProxyCTA.lean) | 5 | 跨 CTA 通信与 proxy fence 的 CTA 限制 |
 | [ProxyFence.lean](MemoryModel/ProxyFence.lean) | 12 | fence 方向、地址空间、覆盖范围与指针 metadata |
+| [RemoteBulkWgmma.lean](MemoryModel/RemoteBulkWgmma.lean) | 21 | 远端完成、控制历史、consumer proxy fence、scope 与输入字节 |
 | [SharedLayout.lean](MemoryModel/SharedLayout.lean) | 11 | swizzle、descriptor 编码字段、单位与 canonical 布局 |
 | [TensorMapCompletion.lean](MemoryModel/TensorMapCompletion.lean) | 10 | descriptor/data 完成域、bulk full/read wait 与存储复用 |
 | [Tma2D.lean](MemoryModel/Tma2D.lean) | 9 | 二维 tile、OOB、descriptor/data identity |
