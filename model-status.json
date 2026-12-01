@@ -205,6 +205,12 @@
       "module": "Common/PTX/AsyncGroups.lean",
       "implementation": "partial_protocol_component_no_copy_backend",
       "semantic_review": "pending"
+    },
+    {
+      "name": "mbarrier count and primary/conditional phase algebra",
+      "module": "Common/PTX/MBarrierCounts.lean",
+      "implementation": "partial_algebra_only_no_graph_protocol_or_interpreter",
+      "semantic_review": "pending"
     }
   ]
 }

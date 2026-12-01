@@ -40,3 +40,7 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.shuffle_up_underflow
 #print axioms PTX.Model.shuffle_down_overflow
 #print axioms PTX.Model.shuffle_index_broadcast_zero
+
+#print axioms PTX.Model.MBarrierCounts.finish_with_transactions
+#print axioms PTX.Model.MBarrierCounts.advance_valid
+#print axioms PTX.Model.MBarrierCounts.early_complete_tx_retains_negative

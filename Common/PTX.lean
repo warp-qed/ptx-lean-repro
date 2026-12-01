@@ -23,3 +23,4 @@ import Common.PTX.Execution
 import Common.PTX.Observation
 import Common.PTX.Shuffle
 import Common.PTX.AsyncGroups
+import Common.PTX.MBarrierCounts

@@ -99,3 +99,7 @@ Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定
 - 所有新组件的语义复核仍为 pending；完整 Consistent、mbarrier、TMA、MMA/ldmatrix、WGMMA、顺序 pipeline 与两个旧 kernel 的完整模型迁移仍未完成。
 
 - 第四阶段补充：统一指令流已可记录 commit_group/wait_group，以及展开为 commit+wait 0 的 cp.async.wait_all 控制事件；.read 仅允许 bulkCopy。它们是控制事件，不代表尚未实现的 copy/TMA/WGMMA 数据指令已可运行。
+
+## mbarrier 计数模块（正在构建，非完整协议）
+
+MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditional phase、8-bit reportValue 与 reportPredicate。expect_tx+arrive 合并更新后才检查完成；noComplete、到达下溢和 drop 后 expected=0 明确产生错误。已经检查“事务未清零不完成 phase”和 phase 前进后计数有效性；仍需对象生命周期、图上的操作顺序/phase 匹配、wait/token、report 更新来源、release/acquire 与隐式 proxy 可见性，之后才能接入指令流。
