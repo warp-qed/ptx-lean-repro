@@ -1,3 +1,4 @@
+import Common.PTX.TmaCompletion
 import Common.PTX.CopyOrdering
 import Common.PTX.CopyMBarrierProtocol
 
@@ -31,7 +32,8 @@ def copyAwareProxyPreserved (g : ExecutionGraph Byte) (barriers : BarrierMatchin
   g.proxyPreservedBaseFor base b x y ∨
   g.bulkCompletionCause mbarriers base b x y ∨
   g.bulkGroupCompletionCause base b x y ∨
-  g.copyMBarrierCause mbarriers base b x y
+  g.copyMBarrierCause mbarriers base b x y ∨
+  g.tmaDescriptorCompletionCause mbarriers base b x y
 
 def copyAwareCause (g : ExecutionGraph Byte) (barriers : BarrierMatching)
     (mbarriers : MBarrierMatching) (b : PhysicalByte) (x y : Nat) : Prop :=
@@ -65,8 +67,15 @@ theorem copy_mbarrier_publication_into_copy_aware_cause (g : ExecutionGraph Byte
     (h : g.copyMBarrierCause mbarriers
       (g.copyAwareBaseCausality barriers mbarriers) b x y) :
     g.copyAwareCause barriers mbarriers b x y :=
-  Or.inl (Or.inr (Or.inr (Or.inr h)))
+  Or.inl (Or.inr (Or.inr (Or.inr (Or.inl h))))
 
+theorem tma_descriptor_into_copy_aware_cause (g : ExecutionGraph Byte)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (byte : PhysicalByte) (read destination : Nat)
+    (h : g.tmaDescriptorCompletionCause mbarriers
+      (g.copyAwareBaseCausality barriers mbarriers) byte read destination) :
+    g.copyAwareCause barriers mbarriers byte read destination :=
+  Or.inl (Or.inr (Or.inr (Or.inr (Or.inr h))))
 
 theorem ordinary_base_subset_copy_aware_base (g : ExecutionGraph Byte)
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching) :

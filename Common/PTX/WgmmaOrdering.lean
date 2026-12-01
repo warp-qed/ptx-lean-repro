@@ -101,7 +101,8 @@ def wgmmaAwareProxyPreserved (g : ExecutionGraph Byte) (barriers : BarrierMatchi
   g.copyMBarrierCause mbarriers base b x y ∨
   g.bulkToWgmmaCause mbarriers base b x y ∨
   g.copyMBarrierToWgmmaCause mbarriers base b x y ∨
-  g.wgmmaGroupCompletionCause base b x y
+  g.wgmmaGroupCompletionCause base b x y ∨
+  g.tmaDescriptorCompletionCause mbarriers base b x y
 
 def wgmmaAwareCause (g : ExecutionGraph Byte) (barriers : BarrierMatching)
     (mbarriers : MBarrierMatching) (b : PhysicalByte) (x y : Nat) : Prop :=
@@ -131,7 +132,14 @@ theorem wgmma_completion_into_cause (g : ExecutionGraph Byte)
     (h : g.wgmmaGroupCompletionCause
       (g.wgmmaAwareBaseCausality barriers mbarriers) b read destination) :
     g.wgmmaAwareCause barriers mbarriers b read destination :=
-  Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))))
+  Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
+theorem tma_descriptor_into_wgmma_cause (g : ExecutionGraph Byte)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (byte : PhysicalByte) (read destination : Nat)
+    (h : g.tmaDescriptorCompletionCause mbarriers
+      (g.wgmmaAwareBaseCausality barriers mbarriers) byte read destination) :
+    g.wgmmaAwareCause barriers mbarriers byte read destination :=
+  Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))
 
 theorem copyMBarrierCause_mono (g : ExecutionGraph Byte) (matching : MBarrierMatching)
     {base larger : Rel Nat} (hbase : Rel.Subset base larger)
@@ -146,11 +154,13 @@ theorem copy_aware_proxy_subset_wgmma_proxy (g : ExecutionGraph Byte)
     (h : g.copyAwareProxyPreserved barriers mbarriers b x y) :
     g.wgmmaAwareProxyPreserved barriers mbarriers b x y := by
   have hbase := g.copy_aware_base_subset_wgmma_base barriers mbarriers
-  rcases h with hp | hb | hg | hc
+  rcases h with hp | hb | hg | hc | ht
   · exact Or.inl (g.proxyPreservedBaseFor_mono hbase hp)
   · exact Or.inr (Or.inl (g.bulkCompletionCause_mono mbarriers hbase hb))
   · exact Or.inr (Or.inr (Or.inl (g.bulkGroupCompletionCause_mono hbase hg)))
   · exact Or.inr (Or.inr (Or.inr (Or.inl (g.copyMBarrierCause_mono mbarriers hbase hc))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (g.tmaDescriptorCompletionCause_mono mbarriers hbase ht)))))))
 
 theorem copy_aware_cause_subset_wgmma_cause (g : ExecutionGraph Byte)
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching) (b : PhysicalByte) :

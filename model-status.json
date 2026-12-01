@@ -1084,6 +1084,39 @@
         "explicit param offsets do not supply generic address views or stored pointer values",
         "complete module target launch ABI admission and source correspondence pending"
       ]
+    },
+    {
+      "name": "TMA data completion also completes its descriptor read",
+      "module": [
+        "Common/PTX/TmaCompletion.lean",
+        "Common/PTX/CopyAwareCausality.lean",
+        "Common/PTX/WgmmaOrdering.lean"
+      ],
+      "implementation": "nine_generic_same_instruction_separate_agent_descriptor_pair_and_scoped_successful_mbarrier_completion_rules_integrated_as_nontransitive_byte_proxy_cause",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "actual event-builder provenance is proved, complete successful eval provenance is being developed",
+        "not a descriptor-cache refresh or transitive data-to-control BC edge",
+        "full ISA correspondence final Consistent and kernel migration pending"
+      ]
+    },
+    {
+      "name": "TMA descriptor completion and reuse regressions",
+      "module": "Tests/MemoryModel/TmaDescriptorCompletion.lean",
+      "implementation": "twenty_control_lifecycle_actual_phase_pairing_reuse_causality_and_failed_relaxed_group_wait_rejection_proofs",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "partial event/control fixture, not full TMA element inventory or rf/co witness",
+        "not parsed-source execution or full-kernel admission"
+      ]
     }
   ]
 }
