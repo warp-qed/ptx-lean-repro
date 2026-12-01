@@ -245,5 +245,32 @@ theorem po_acyclic (g : ExecutionGraph Byte) : Rel.Acyclic g.po := by
   intro x hx
   exact g.po_irreflexive x (Rel.tc_of_transitive g.po_transitive hx)
 
+theorem uniqueProgramPoints_of_filterMap_nodup (g : ExecutionGraph Byte)
+    (hn : (g.events.filterMap Event.programPoint).Nodup) :
+    g.uniqueProgramPoints := by
+  have hpairs := List.pairwise_filterMap.mp
+    (show List.Pairwise (fun p q : ProgramPoint => p ≠ q)
+      (g.events.filterMap Event.programPoint) from hn)
+  intro x y p hx hy
+  cases hxe : g.event? x with
+  | none => simp [programPoint,hxe] at hx
+  | some ex =>
+    cases hye : g.event? y with
+    | none => simp [programPoint,hye] at hy
+    | some ey =>
+      simp only [programPoint,hxe,Option.bind_some] at hx
+      simp only [programPoint,hye,Option.bind_some] at hy
+      obtain ⟨hxb,hxval⟩ := List.getElem?_eq_some_iff.mp hxe
+      obtain ⟨hyb,hyval⟩ := List.getElem?_eq_some_iff.mp hye
+      by_contra hne
+      rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
+      · have hbad := hpairs.rel_getElem_of_lt hxb hyb hlt
+        rw [hxval,hyval] at hbad
+        exact hbad p hx p hy rfl
+      · have hbad := hpairs.rel_getElem_of_lt hyb hxb hgt
+        rw [hyval,hxval] at hbad
+        exact hbad p hy p hx rfl
+
+
 end ExecutionGraph
 end PTX.Model

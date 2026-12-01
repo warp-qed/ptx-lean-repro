@@ -177,3 +177,10 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.MachineState.evalCpAsync_zero_oracle_independent
 #print axioms PTX.Model.ExecutionGraph.primary_mbarrier_sw_into_phase_sw
 #print axioms PTX.Model.ExecutionGraph.mbarrier_phase_sw_requires_success
+
+#print axioms PTX.Model.Coord3.linear_injective
+#print axioms PTX.Model.Coord3.enumerate_nodup
+#print axioms PTX.Model.LaunchGeometry.threadId_injective
+#print axioms PTX.Model.LaunchGeometry.threadCoords_nodup
+#print axioms PTX.Model.LaunchGeometry.threads_nodup
+#print axioms PTX.Model.ExecutionGraph.uniqueProgramPoints_of_filterMap_nodup

@@ -22,3 +22,5 @@
 | [WgmmaRegisters.lean](MemoryModel/WgmmaRegisters.lean) | 6 | accumulator/A 寄存器生命周期与同步 |
 
 组件图与控制对象历史检查不能替代 source→step→完整 Consistent 的执行证明。Opaque tensor-map 的真实字节编码、非零 WGMMA base 地址解释及完整 ISA 对应仍需单独复核。
+
+`Execution/GeneratedExit.lean`（41 个定理）从统一执行器构造任意 geometry/profile/initial 下的退出程序执行，并给出整套 CandidateConstraints 的共同见证。布局和观察域为空，尚未经过 PTX parser；这是框架可满足性检查，不是数据值、异步计算或 kernel 迁移的完成声明。

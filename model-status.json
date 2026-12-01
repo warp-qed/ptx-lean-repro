@@ -769,6 +769,36 @@
       "known_limitations": [
         "v1 report-on production and complete conditional-phase correspondence pending"
       ]
+    },
+    {
+      "name": "launch coordinate and event point identity proofs",
+      "module": [
+        "Common/PTX/Launch.lean",
+        "Common/PTX/Event.lean"
+      ],
+      "implementation": "general_coordinate_linear_and_thread_id_injection_enumeration_nodup_and_event_point_filtermap_invariant",
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "actual executor generated exit component assembly witness",
+      "module": "Tests/Execution/GeneratedExit.lean",
+      "implementation": "universal_geometry_profile_initial_memory_complete_typed_ir_exit_execution_and_all_candidate_constraints_witness",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "empty allocation layout and observation domain",
+        "not a parsed PTX source test",
+        "does not test read value agreement or async/matrix feature admission",
+        "not final paper Consistent and not a kernel migration"
+      ]
     }
   ]
 }

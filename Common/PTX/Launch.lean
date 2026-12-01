@@ -1,4 +1,5 @@
 import Common.PTX.Address
+import Mathlib.Data.List.Nodup
 
 namespace PTX.Model
 
@@ -46,6 +47,54 @@ theorem mem_enumerate {d : Dim3} (c : Coord3 d) : c ∈ enumerate d := by
   simp only [enumerate, List.mem_flatMap, List.mem_map]
   exact ⟨c.z, List.mem_finRange _, c.y, List.mem_finRange _,
     c.x, List.mem_finRange _, by cases c; rfl⟩
+theorem linear_injective {d : Dim3} : Function.Injective (@linear d) := by
+  intro a b h
+  have hx : a.x.val = b.x.val := by
+    have hm := congrArg (fun n => n % d.x) h
+    simpa only [linear,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt a.x.isLt,
+      Nat.mod_eq_of_lt b.x.isLt] using hm
+  have hi : a.y.val + d.y * a.z.val = b.y.val + d.y * b.z.val := by
+    have hp : d.x * (a.y.val + d.y * a.z.val) =
+        d.x * (b.y.val + d.y * b.z.val) := by
+      have he := h
+      unfold linear at he
+      rw [hx] at he
+      exact Nat.add_left_cancel he
+    exact Nat.mul_left_cancel (Nat.zero_lt_of_lt a.x.isLt) hp
+  have hy : a.y.val = b.y.val := by
+    have hm := congrArg (fun n => n % d.y) hi
+    simpa only [Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt a.y.isLt,
+      Nat.mod_eq_of_lt b.y.isLt] using hm
+  have hz : a.z.val = b.z.val := by
+    have hp : d.y * a.z.val = d.y * b.z.val := by
+      rw [hy] at hi
+      exact Nat.add_left_cancel hi
+    exact Nat.mul_left_cancel (Nat.zero_lt_of_lt a.y.isLt) hp
+  have hxf : a.x = b.x := Fin.ext hx
+  have hyf : a.y = b.y := Fin.ext hy
+  have hzf : a.z = b.z := Fin.ext hz
+  cases a; cases b; cases hxf; cases hyf; cases hzf; rfl
+
+theorem enumerate_nodup (d : Dim3) : (enumerate d).Nodup := by
+  let pairs := (List.finRange d.z).product ((List.finRange d.y).product (List.finRange d.x))
+  let build : Fin d.z × Fin d.y × Fin d.x → Coord3 d :=
+    fun p => ⟨p.2.2,p.2.1,p.1⟩
+  have hi : Function.Injective build := by
+    intro a b h
+    rcases a with ⟨az,ay,ax⟩
+    rcases b with ⟨bz,byCoord,bx⟩
+    simp only [build,Coord3.mk.injEq] at h
+    rcases h with ⟨rfl,rfl,rfl⟩
+    rfl
+  have hd : pairs.Nodup :=
+    (List.nodup_finRange d.z).product
+      ((List.nodup_finRange d.y).product (List.nodup_finRange d.x))
+  have he : enumerate d = pairs.map build := by
+    simp [enumerate,pairs,build,List.product,List.map_flatMap,List.map_map,Function.comp_def]
+  rw [he]
+  exact hd.map hi
+
+
 end Coord3
 
 structure LaunchGeometry where
@@ -104,6 +153,40 @@ theorem threadId_launch (g : LaunchGeometry) (coord : ThreadCoord g) :
     (g.threadId coord).launch = g.launch := by
   cases g
   rfl
+
+theorem threadId_injective (g : LaunchGeometry) : Function.Injective g.threadId := by
+  intro a b h
+  have hb : a.block.linear = b.block.linear := congrArg (fun t : ThreadId => t.cta.block) h
+  have hblock : a.block = b.block := Coord3.linear_injective hb
+  have hw : a.localThread.linear / 32 = b.localThread.linear / 32 :=
+    congrArg (fun t : ThreadId => t.warp) h
+  have hl : a.localThread.linear % 32 = b.localThread.linear % 32 :=
+    congrArg (fun t : ThreadId => t.lane.val) h
+  have hr : a.localThread.linear = b.localThread.linear := by omega
+  have hlocal : a.localThread = b.localThread := Coord3.linear_injective hr
+  cases a; cases b; cases hblock; cases hlocal; rfl
+
+theorem threadCoords_nodup (g : LaunchGeometry) : g.threadCoords.Nodup := by
+  let pairs := (Coord3.enumerate g.gridDim).product (Coord3.enumerate g.blockDim)
+  let build : Coord3 g.gridDim × Coord3 g.blockDim → ThreadCoord g :=
+    fun p => ⟨p.1,p.2⟩
+  have hi : Function.Injective build := by
+    intro a b h
+    rcases a with ⟨ab,atCoord⟩
+    rcases b with ⟨bb,bt⟩
+    simp only [build,ThreadCoord.mk.injEq] at h
+    rcases h with ⟨rfl,rfl⟩
+    rfl
+  have hd : pairs.Nodup := (Coord3.enumerate_nodup g.gridDim).product
+    (Coord3.enumerate_nodup g.blockDim)
+  have he : g.threadCoords = pairs.map build := by
+    simp [threadCoords,pairs,build,List.product,List.map_flatMap,List.map_map,Function.comp_def]
+  rw [he]
+  exact hd.map hi
+
+theorem threads_nodup (g : LaunchGeometry) : g.threads.Nodup :=
+  g.threadCoords_nodup.map g.threadId_injective
+
 
 end LaunchGeometry
 end PTX.Model
