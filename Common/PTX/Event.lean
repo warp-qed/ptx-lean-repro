@@ -93,6 +93,7 @@ inductive EventKind (Byte : Type u) where
   | barrierReturn (use : BarrierUse)
   | ldMatrix (record : LdMatrixRecord)
   | wgmmaControl (record : WgmmaControlRecord)
+  | wgmmaIssue (n : WgmmaN) (record : WgmmaIssueRecord n)
   | mma16816 (record : Mma16816Record)
   | mbarrier (record : MBarrierRecord)
   | asyncIssue (record : AsyncIssueRecord)

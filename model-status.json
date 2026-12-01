@@ -147,8 +147,17 @@
     },
     {
       "name": "WGMMA",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial_f32_half_bfloat_m64nNk16_backend_matching_and_matrix_reconstruction_result_guard_pending",
+      "semantic_review": "pending",
+      "module": [
+        "Common/PTX/WgmmaMachine.lean",
+        "Common/PTX/WgmmaProtocolCore.lean",
+        "Common/PTX/WgmmaMatrices.lean"
+      ],
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true
     },
     {
       "name": "complete consistency and observer assembly",
@@ -460,6 +469,52 @@
       "name": "WGMMA component regressions",
       "module": "Tests/MemoryModel/Wgmma.lean",
       "implementation": "ten_boundary_raw_pointer_guard_and_control_tests_not_end_to_end",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA collective shared operand read partition",
+      "module": "Common/PTX/WgmmaOperandMap.lean",
+      "implementation": "cover_and_unique_logical_B_read_partition_all_N_shapes",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA actual input and symbolic result instruction backend",
+      "module": "Common/PTX/WgmmaMachine.lean",
+      "implementation": "partial_half_bfloat_f32_accum_register_or_shared_A_shared_B_real_reads_oracle_D",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "guarded synchronized product rule not yet implemented",
+        "nonzero base address correspondence pending",
+        "other dtype and K-shape families not implemented"
+      ]
+    },
+    {
+      "name": "WGMMA input group and recorded byte-read protocol",
+      "module": "Common/PTX/WgmmaProtocolCore.lean",
+      "implementation": "partial_actual_group_descriptors_input_reads_no_result_constraint",
+      "connected_to_step": null,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA actual fragment matrix arithmetic",
+      "module": "Common/PTX/WgmmaMatrices.lean",
+      "implementation": "real_input_reconstruction_sign_scale_and_product_theorem",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA data component regressions",
+      "module": "Tests/MemoryModel/WgmmaData.lean",
+      "implementation": "eight_register_metadata_and_matrix_arithmetic_component_tests",
       "lean_build_passed": true,
       "semantic_review": "pending"
     }

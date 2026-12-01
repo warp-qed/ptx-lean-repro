@@ -190,3 +190,13 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - 对 pinned CUTLASS 的 pointer_swizzle.hpp / mma_traits_sm90_gmma.hpp 联合核对：raw_pointer_cast 不施加 swizzle，指针解引用才施加；因此 descriptor start 是 raw pre-swizzle 地址，coordinate (0,0) 的物理访问不保证等于该字段。地址计算应先加 canonical byte offset，再应用 position-dependent permutation。
 - WgmmaLayout 增加上述显式地址函数，保留所有 base 值，并证明 no-swizzle、base=0 与原始 byte-swizzle 的对应。**非零 base 的相对 pattern-origin 解释仍是基于规范文字的独立推导，语义审核 pending；不能把这些数学性质当成硬件包含证明。** 新测试将 base=0 的 raw-pointer 回归与非零 base 的解释测试分别标注。
 - 10 条 Wgmma 组件测试检查最大/最小 N、A fragment 边界、raw pointer、TMA 非零 row phase、false guard 和 register-only fence。WGMMA operand/result 数据后端及其同步后产品约束仍未实现；当前没有新增完整 kernel 证明。
+
+## 2026-12-02 第十四阶段：WGMMA 真实输入读取与 Oracle D 后端
+
+- WgmmaMachine 接入 f32 accumulator/result 的 m64nNk16.f16/bf16 forms：A 可来自实际四个 packed registers 或 shared descriptor，B 来自 shared descriptor；保留 transpose、sign scale、predicate scale-d、destination tuple 和静态 PC。scale-d=0 时不读取旧 accumulator。
+- 每个实际 shared 输入使用 descriptor 的字节地址生成 weak async read；不把 WGMMA 数据放入 issuer po，也不提供 automatic issue-order。WgmmaOperandMap 的 B 读取分配只是集体操作的逻辑事件身份划分，不是虚构的硬件 B register layout；已证明覆盖与唯一性。
+- D 仍由 typed Oracle 提供并写入符号寄存器。WgmmaMatrices 仅重建记录的 A/B 输入并计算精确实数矩阵乘加，证明对应标准乘积；**尚未把这个函数无条件强加给 D**。同步完成后的 result rule 还需要实际 fence、寄存器 lifetime、group wait 与输入可见性条件。
+- WgmmaProtocolCore 连接真实 128-lane group、同一静态 instruction/descriptor/layout 与实际每元素 byte-read payload，给出 data-read 不在 po 的定理；它不是完整 result/consistency 协议。
+- RegisterAccess 区分普通 descriptor/predicate 参数使用与异步 A fragments / accumulator / result 使用，实际 scale-d 决定是否读旧 accumulator。分析继续只调用统一 run/tick 重建成功 prefix，不另建解释器或假设输入值。
+- 新增 8 条 WgmmaData 组件测试，检查条件 register footprint、参数/异步寄存器角色、predicate 类型及真实输入乘加/sign/scale-d 的数学结果。它们没有通过完整 Consistent 验证 kernel。
+- 仍缺完整 WGMMA register/result 及 memory visibility 协议、其他 dtype/shape families 的覆盖确认、非零 descriptor base 的规范对应认证、完整 Consistent / kernel composition / 旧 kernel 迁移。全部完成标志继续为 false。

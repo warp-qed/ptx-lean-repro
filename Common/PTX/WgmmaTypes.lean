@@ -1,4 +1,6 @@
 import Common.PTX.WgmmaFragments
+import Common.PTX.WgmmaDescriptor
+import Common.PTX.Instruction
 
 namespace PTX.Model
 
@@ -18,5 +20,51 @@ def wgmmaThreadLane (thread : ThreadId) : Fin 128 :=
 
 def sameWarpgroup (a b : ThreadId) : Prop :=
   a.cta = b.cta ∧ a.warp / 4 = b.warp / 4
+
+
+/-- Register and shared forms are distinct ISA operand encodings. -/
+inductive WgmmaAOperand where
+  | registers (fragments : Fin 4 → Register)
+  | shared (descriptor : Register) (transpose : Bool)
+
+inductive WgmmaAStorage where
+  | registers (fragments : Fin 4 → Register)
+  | shared (descriptor : WgmmaDescriptor) (transpose : Bool)
+
+def WgmmaAStorage.sameLayout (a b : WgmmaAStorage) : Prop :=
+  match a, b with
+  | .registers _, .registers _ => True
+  | .shared da ta, .shared db tb => da = db ∧ ta = tb
+  | _, _ => False
+
+/-- f32 accumulator/result forms with f16 or bf16 multiplicands. N remains
+the ISA parameter and is not selected by a kernel-specific common model. -/
+structure WgmmaInstruction where
+  n : WgmmaN
+  format : FloatFormat
+  destination : Fin n.accumulators → Register
+  a : WgmmaAOperand
+  b : Register
+  transposeB : Bool
+  scaleD : Operand
+  negateA : Bool
+  negateB : Bool
+
+/-- Data read values and D results are recorded, not assumed to satisfy GEMM.
+The value rule is guarded by actual synchronization in the global protocol. -/
+structure WgmmaIssueRecord (n : WgmmaN) where
+  pc : Nat
+  format : FloatFormat
+  destination : Fin n.accumulators → Register
+  aStorage : WgmmaAStorage
+  bDescriptor : WgmmaDescriptor
+  transposeB : Bool
+  accumulate : Bool
+  negateA : Bool
+  negateB : Bool
+  a : Fin 8 → ℝ
+  b : Fin (n.val + 1) → ℝ
+  accumulator : Fin n.accumulators → ℝ
+  result : Fin n.accumulators → ℝ
 
 end PTX.Model

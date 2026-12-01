@@ -9,3 +9,5 @@ SharedLayout 逐字节检查 PTX swizzle 表、descriptor 字段/单位与官方
 Tma2D 检查二维 tile 地址、遍历、OOB 与 descriptor/data 完成域；opaque descriptor 的真实 CUDA byte 编码对应仍为外部待审核项。
 
 Wgmma 检查 ISA register fragments、raw-pointer/swizzle 单位及控制 metadata；非零 base 地址解释仍待语义审核，未声明完整 WGMMA 结果约束。
+
+WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色以及实际输入重建后的矩阵算术，不将这些组件测试计为已证明的 WGMMA kernel。

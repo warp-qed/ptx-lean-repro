@@ -127,5 +127,17 @@ theorem async_effect_has_unique_issue (g : ExecutionGraph Byte)
   have hid : ra.identity = rb.identity := Option.some.inj (hida.symm.trans hidb)
   exact rules.unique a b p q ra rb hia hib hid
 
+
+/-- PTX §8.9.1.1 excludes WGMMA data from automatic issue ordering. -/
+theorem wgmma_has_no_automatic_issue_order (g : ExecutionGraph Byte)
+    (issue effect : Nat) (point : ProgramPoint) (record : AsyncIssueRecord)
+    (hi : g.asyncIssue? issue = some (point, record))
+    (hc : record.completion = .group .wgmma) :
+    ¬ g.asyncIssueOrder issue effect := by
+  rintro ⟨_, _, p, r, hi', hnot⟩
+  have heq : (p, r) = (point, record) := Option.some.inj (hi'.symm.trans hi)
+  cases heq
+  exact hnot hc
+
 end ExecutionGraph
 end PTX.Model

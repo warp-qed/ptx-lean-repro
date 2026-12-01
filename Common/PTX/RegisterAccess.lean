@@ -49,12 +49,28 @@ def MBarrierInstruction.registerFootprint (spec : MBarrierInstruction) : Registe
       ⟨address ++ target.registers ++ optionalOperandRegisters timeHint,
         dst :: report.toList.flatMap (fun pair => [pair.1, pair.2])⟩
 
+
+def WgmmaInstruction.parameterRegisters (spec : WgmmaInstruction) : List Register :=
+  let aDescriptor := match spec.a with
+    | .shared descriptor _ => [descriptor]
+    | .registers _ => []
+  aDescriptor ++ [spec.b] ++ spec.scaleD.registers
+
+def WgmmaInstruction.fragmentRegisters (spec : WgmmaInstruction) : List Register :=
+  match spec.a with
+  | .registers fragments => (List.finRange 4).map fragments
+  | .shared .. => []
+
+def WgmmaInstruction.destinationRegisters (spec : WgmmaInstruction) : List Register :=
+  (List.finRange spec.n.accumulators).map spec.destination
+
 /-- Operand/register-use metadata of the same Opcode evaluated by the unified
 step. It is not a second interpreter and does not compute memory values.
 Successful instructions only are used below; faulting prefixes are not assigned
 invented completed register writes. -/
 def Opcode.registerFootprint : Opcode → RegisterFootprint
   | .scalar scalarOpcode => scalarOpcode.registerFootprint
+  | .wgmma spec => ⟨spec.parameterRegisters ++ spec.fragmentRegisters, spec.destinationRegisters⟩
   | .load spec => ⟨spec.address.registers, [spec.dst]⟩
   | .store spec => ⟨spec.address.registers ++ spec.value.registers, []⟩
   | .atomic spec => ⟨spec.address.registers ++ spec.argument.registers ++
@@ -83,20 +99,47 @@ def Opcode.registerFootprint : Opcode → RegisterFootprint
   | .asyncCommit _ | .asyncWait _ | .copyWaitAll | .wgmmaFence |
       .fence .. | .proxyFence _ | .aliasFence => ⟨[], []⟩
 
+
+/-- Only scale-d=true reads the old accumulator. Descriptor/predicate operands
+are ordinary parameters; A fragments and accumulator/result are the async
+registers whose lifetimes are protected by WGMMA fence/wait. -/
+def Opcode.registerFootprintFor (opcode : Opcode) (state : MachineState) : RegisterFootprint :=
+  let accesses := opcode.registerFootprint
+  match opcode with
+  | .wgmma spec => match state.wgmmaScaleD spec.scaleD with
+    | .ok true => ⟨accesses.reads ++ spec.destinationRegisters, accesses.writes⟩
+    | _ => accesses
+  | _ => accesses
+
+def Opcode.ordinaryRegisterFootprintFor (opcode : Opcode) (state : MachineState) :
+    RegisterFootprint :=
+  match opcode with
+  | .wgmma spec => ⟨spec.parameterRegisters, []⟩
+  | _ => opcode.registerFootprintFor state
+
+def guardedRegisterFootprint (guard : Option PredicateOperand) (state : MachineState)
+    (accesses : RegisterFootprint) : RegisterFootprint :=
+  match guard with
+  | none => accesses
+  | some predicate => match state.predicate predicate with
+    | .ok true => ⟨predicate.register :: accesses.reads, accesses.writes⟩
+    | _ => ⟨[predicate.register], []⟩
+
 def Instruction.registerFootprint (instruction : Instruction) (state : MachineState) :
     RegisterFootprint :=
-  match instruction.guard with
-  | none => instruction.opcode.registerFootprint
-  | some predicate => match state.predicate predicate with
-    | .ok true =>
-        let accesses := instruction.opcode.registerFootprint
-        ⟨predicate.register :: accesses.reads, accesses.writes⟩
-    | _ => ⟨[predicate.register], []⟩
+  guardedRegisterFootprint instruction.guard state
+    (instruction.opcode.registerFootprintFor state)
+
+def Instruction.ordinaryRegisterFootprint (instruction : Instruction) (state : MachineState) :
+    RegisterFootprint :=
+  guardedRegisterFootprint instruction.guard state
+    (instruction.opcode.ordinaryRegisterFootprintFor state)
 
 structure InstructionRegisterUse where
   pc : Nat
   dynamicInstruction : Nat
   footprint : RegisterFootprint
+  ordinaryFootprint : RegisterFootprint
   deriving DecidableEq, Repr
 
 namespace ExecutionCandidate
@@ -115,7 +158,8 @@ noncomputable def registerUseAt (e : ExecutionCandidate kernel)
           kernel.memory (e.oracle thread) state
         match next.status with
         | .fault _ => none
-        | _ => some ⟨state.pc, state.instruction, instruction.registerFootprint state⟩
+        | _ => some ⟨state.pc, state.instruction, instruction.registerFootprint state,
+            instruction.ordinaryRegisterFootprint state⟩
     | _, _ => none
   else none
 
@@ -129,6 +173,19 @@ def registerWrite (e : ExecutionCandidate kernel) (thread : ThreadCoord kernel.g
   ∃ index use, e.registerUseAt thread index = some use ∧
     use.dynamicInstruction = dynamicInstruction ∧ register ∈ use.footprint.writes
 
+
+def ordinaryRegisterRead (e : ExecutionCandidate kernel)
+    (thread : ThreadCoord kernel.geometry)
+    (dynamicInstruction : Nat) (register : Register) : Prop :=
+  ∃ index use, e.registerUseAt thread index = some use ∧
+    use.dynamicInstruction = dynamicInstruction ∧ register ∈ use.ordinaryFootprint.reads
+
+def ordinaryRegisterWrite (e : ExecutionCandidate kernel)
+    (thread : ThreadCoord kernel.geometry)
+    (dynamicInstruction : Nat) (register : Register) : Prop :=
+  ∃ index use, e.registerUseAt thread index = some use ∧
+    use.dynamicInstruction = dynamicInstruction ∧ register ∈ use.ordinaryFootprint.writes
+
 end ExecutionCandidate
 
 theorem register_use_false_guard (state : MachineState)
@@ -136,7 +193,7 @@ theorem register_use_false_guard (state : MachineState)
     (h : state.predicate predicate = .ok false) :
     (Instruction.mk (some predicate) opcode).registerFootprint state =
       ⟨[predicate.register], []⟩ := by
-  simp [Instruction.registerFootprint, h]
+  simp [Instruction.registerFootprint, guardedRegisterFootprint, h]
 
 theorem operand_register_frame (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (a b : MachineState) (operand : Operand)

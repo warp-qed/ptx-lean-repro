@@ -119,3 +119,9 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.register_use_false_guard
 #print axioms PTX.Model.operand_register_frame
 #print axioms PTX.Model.ExecutionGraph.wgmma_control_has_all_actual_lanes
+
+#print axioms PTX.Model.wgmma64B_covers
+#print axioms PTX.Model.wgmma64B_owner_unique
+#print axioms PTX.Model.wgmma64Expected_is_product
+#print axioms PTX.Model.ExecutionGraph.wgmma_input_read_is_outside_po
+#print axioms PTX.Model.ExecutionGraph.wgmma_has_no_automatic_issue_order
