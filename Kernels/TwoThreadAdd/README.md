@@ -1,94 +1,231 @@
-# 双线程加法：从 PTX 到证明
+# TwoThreadAdd：两个线程各完成一次 u32 加法
 
-两个线程编号分别是 0、1。线程 0 计算 C[0]，线程 1 计算 C[1]：
+## 1. 计算、线程与地址
 
-```text
-C[0] = A[0] + B[0]
-C[1] = A[1] + B[1]
+线程 `t=0` 负责 `C[0]`，线程 `t=1` 负责 `C[1]`。两条线程各读两个输入、写一个输出：
+
+$$
+C[t]=(A[t]+B[t])\bmod 2^{32},\qquad t\in\{0,1\}.
+$$
+
+对应的计算可以写成：
+
+```python
+for t in (0, 1):  # 两个循环体分别由两个 GPU 线程执行
+    C[t] = (A[t] + B[t]) & 0xffffffff
 ```
 
-每个元素都是 u32；加法按模 2^32 计算。例如 0xffffffff + 1 = 0。它既不是两个线程竞争执行 counter++，也没有需要 barrier 的跨线程数据传递。
+每个元素占 4 字节。记线程 `t` 的三个元素地址为：
 
-## 1. 先说明要证明什么：Kernel.lean
+$$
+\alpha_t=(p.a+4t)\bmod 2^{64},\quad
+\beta_t=(p.b+4t)\bmod 2^{64},\quad
+\gamma_t=(p.c+4t)\bmod 2^{64}.
+$$
 
-启动条件是一个 CTA，恰好两个线程（x=2，y=z=1），没有其他 CTA、host 或 kernel 并发修改这些地址。PTX 的 .reqntid 固定块尺寸；“仅一个 CTA”是模型的启动范围。
+| 线程 | 读地址 | 写地址 |
+| --- | --- | --- |
+| 0 | `α₀ = p.a`、`β₀ = p.b` | `γ₀ = p.c` |
+| 1 | `α₁ = (p.a + 4) mod 2⁶⁴`、`β₁ = (p.b + 4) mod 2⁶⁴` | `γ₁ = (p.c + 4) mod 2⁶⁴` |
 
-`Pre` 要求三个基地址是 64 位指针；六个元素地址按 4 字节对齐且互不重叠；初始内存对应 A、B 两组任意 u32 值。输入不是固定测试数组。
+本例固定为一个 CTA、两个线程，PTX 以 `.reqntid 2, 1, 1` 声明块尺寸；模型的 `Tid := Fin 2` 固定了这两条线程的范围。“仅启动一个 CTA”属于本例建模范围，`.reqntid` 本身只规定块尺寸。
 
-`Post` 要求最终内存中，对每个 t∈{0,1}：
+在下述地址分离条件下，两条线程互不传递数据，也不写同一个位置，因此实现中没有原子操作或 barrier。它计算的是长度为 2 的逐元素和，不是两个线程共同更新一个计数器。
 
-```text
-final[C_base + 4*t] = A[t] + B[t]  (mod 2^32)
+## 2. PTX 怎样实现这个计算
+
+完整程序见 [kernel.ptx](kernel.ptx)，共 13 条指令：
+
+| 指令阶段 | 执行结果 |
+| --- | --- |
+| 三条 `ld.param.u64` | `%rd1/%rd2/%rd3` 分别取得 A/B/C 的基地址。 |
+| `mov.u32 %r0, %tid.x` | `%r0 = t`。 |
+| `mul.wide.u32 %rd4, %r0, 4` | `%rd4 = 4t`。 |
+| 三条 `add.u64` | `%rd5/%rd6/%rd7` 分别得到 `α_t/β_t/γ_t`，指针加法按模 `2^64` 计算。 |
+| 两条 `ld.global.u32` | `%r1/%r2` 取得两个输入值。 |
+| `add.u32 %r3, %r1, %r2` | 计算 32 位模加法。 |
+| `st.global.u32 [%rd7], %r3` | 把结果写到本线程负责的输出元素。 |
+| `ret` | 线程退出。 |
+
+最后的读、加、写指令为：
+
+```ptx
+ld.global.u32 %r1, [%rd5];
+ld.global.u32 %r2, [%rd6];
+add.u32 %r3, %r1, %r2;
+st.global.u32 [%rd7], %r3;
+ret;
 ```
 
-指针加法也精确按模 2^64 计算，定义见 Kernel.lean 中的 address；上式省略了这个取模。
+`Kernel.lean` 中的 [program](Kernel.lean#L116) 与该 PTX 对应。`export_kernel.py` 核对的是这个程序区，`Pre/Post` 为手写规约。
 
-## 2. 每条线程究竟执行了什么：Proof.lean 的 full_events
+## 3. 规约：哪些输入与布局在证明范围内
 
-加载两个输入之前，单线程还不知道会读到什么，因此用 oracle o 暂时代替读返回值。展开 13 条指令后：
+记初始内存为 `I`，输入值为 `a t`、`b t`。它们都是任意 `BitVec 32`，不限定为测试常量。
 
-```text
-read(A[t], o(0))
-read(B[t], o(1))
-write(C[t], o(0) + o(1))
+[Pre](Kernel.lean#L135) 包含五个字段：
+
+| 字段 | 要求 | 在本例证明中的作用 |
+| --- | --- | --- |
+| `pointerBounds` | 三个基地址均小于 `2^64`。 | 限定 PTX 指针参数的取值范围。 |
+| `aligned` | 六个元素地址都按 4 字节对齐。 | 对应本例按对齐 u32 单元建模的范围。 |
+| `separated` | 两个元素地址相同，当且仅当它们属于同一缓冲区、同一线程索引。 | 排除输入被输出覆盖及两线程写地址重合。代码编码的是“地址相同 ⇒ 缓冲区和索引相同”，反向由相同参数直接成立。 |
+| `inputA` | `I(α_t) = a t`。 | 连接 A 的初始内存与输入规约。 |
+| `inputB` | `I(β_t) = b t`。 | 连接 B 的初始内存与输入规约。 |
+
+C 的初值不受限制。[Post](Kernel.lean#L142) 是：
+
+```lean
+def Post (p : Params) (a b : Tid → Word) (final : Mem) : Prop :=
+  ∀ t, final (address p .c t) = a t + b t
 ```
 
-`full_events` 证明这个轨迹确实由指令语义计算出来，并非在 Post 中直接假定。状态还包含寄存器、程序计数器和 oracle 查询编号。
+这里 `Word = BitVec 32`，所以右侧已经是模 `2^32` 的加法。目标是对任意满足 `Pre` 的输入与布局，证明任意一致、完成的候选执行 `e` 都有：
 
-本片段没有跳转：run 用列表前缀表示执行步数；Complete 要求两线程均已执行 ret。执行超过程序长度不再增加指令，因此长度内的步数覆盖此直线片段的所有前缀。
+$$
+\operatorname{observe}(e)(\gamma_t)=a_t+b_t.
+$$
 
-## 3. 为什么 oracle 最终只能给出正确输入
+实际地址已经分配、调用期间没有外部并发修改，仍是将此模型应用到真实启动时调用侧需要保证的条件；它们没有被实现成 Lean 的内存分配或并发环境验证。
 
-仅有线程轨迹还不够。候选执行可以让 oracle 随意回答，必须用 Consistent 排除不合法读值。
+## 4. 证明过程
 
-当前片段只施加必要的保守约束：
-- 每次读值来自初始内存，或者来自候选事件中同地址的某次写。
-- 完成后的结果观测必须看到唯一写入值；没有写入的地址保留初始值。
-- 同地址冲突写的观测没有被这一版模型约束；本例用 Pre 排除了这种情况。
+### 4.1 先确定每条完成线程的实际事件
 
-`no_input_write` 用地址分离证明没有事件写 A、B。于是读只能来自初始内存：
-`oracle_a` 得到 o_t(0)=A[t]，`oracle_b` 得到 o_t(1)=B[t]。
+设线程 `t` 的 oracle 为 `o_t`。[full_events](Proof.lean#L10) 展开 13 条指令，得到精确轨迹：
 
-这是针对本例的较宽松事件模型，不是已经实现论文全部的 rf/co/sw/sc 关系和一致性公理。尤其不应拿它证明依赖同步或读写竞争的 kernel。
-
-## 4. 为什么结果观测一定读到和
-
-`output_member` 证明每个输出位置有对应写事件；
-`output_unique` 通过地址分离证明该位置只有这条线程的写值。
-ObserverOK 因而得到：
-
-```text
-observe(e)[C[t]] = o_t(0) + o_t(1) = A[t] + B[t]
+```lean
+def expectedTrace (p : Params) (t : Tid) (o : Oracle) : List Event :=
+  [.read (address p .a t) (o 0),
+   .read (address p .b t) (o 1),
+   .write (address p .c t) (o 0 + o 1)]
 ```
 
-`kernel_correct` 将这些引理组合起来，量化任意满足 Pre 的输入、地址和任意合法完成候选执行。
+即：
 
-## 5. 为什么这个结论没有“空成立”
+$$
+E_t=[
+R(\alpha_t,o_t(0)),\
+R(\beta_t,o_t(1)),\
+W(\gamma_t,o_t(0)+o_t(1))
+].
+$$
 
-只有“合法完成执行都正确”还不够：若约束错误地排除了全部执行，这个命题也会成立。
+[exited_steps](Proof.lean#L19) 排除执行 0 至 12 步就已退出的情况：在本例候选执行的步数范围内，`Complete` 强制每条线程走到第 13 步。[complete_events](Proof.lean#L30) 因而把任意完成执行的线程历史化为上面的轨迹，[all_events](Proof.lean#L36) 再得到 `E = E_0 ++ E_1`。
 
-`witness` 主动构造一个候选执行：两个 oracle 返回各自真实输入，各运行 13 步，最终内存写入两个正确和。接着：
-- witness_complete：两个线程确实退出。
-- witness_consistent：构造的执行满足读来源和观测约束。
-- completed_execution_exists：任意满足 Pre 的输入至少存在一个合法完成执行。
+此后关于读写事件的推理都基于从 `step/run` 推出的轨迹。
 
-这不是对任意调度的终止性证明；它证明的是存在性。
+### 4.2 列出所有可能的写，排除对输入的修改
 
-## 检查和可信边界
+[write_cases](Proof.lean#L42) 表明，`E` 中任意写事件只能是：
 
-运行 `bash scripts/check.sh`。Proof.lean 末尾用 #print axioms 展示核心定理的依赖；不使用 sorry、admit 或自定义逻辑公理。
+$$
+W(\gamma_0,o_0(0)+o_0(1))
+\quad\text{或}\quad
+W(\gamma_1,o_1(0)+o_1(1)).
+$$
 
-内存以对齐 u32 单元建模，未实现字节级重叠、多 GPU、浮点、原子、同步、弱内存全公理或异步操作。外部输入地址的实际分配有效性仍由调用方保证。该版本没有汇编 PTX 或运行 GPU，Lean 证明不依赖 GPU 型号。
+若其中某次写命中了 `α_t`，就会有 `α_t = γ_s`。`Pre.separated` 将推出缓冲区 A 与 C 相同，矛盾。命中 `β_t` 的情况同理。
 
-## 6. 前置条件是否真的可满足
+[no_input_write](Proof.lean#L49) 由此证明：两个输入缓冲区的元素地址上，没有任何写事件。
 
-`demoParams` 取 A、B、C 的基地址为 4096、8192、12288；`demo_pre` 对任意两组输入值证明这六个地址满足 Pre，而不是把“地址合法”当作未经检查的事实。
-`demo_execution_exists` 把这个具体布局与前面的存在性和正确性定理连接起来：对任意输入值，存在一个合法完成执行，且输出满足 Post。
+### 4.3 用一致性确定两次加载的值
 
-另外，`kernel_frame` 证明输出以外的内存保持不变；`wrong_input_rejected` 证明在合法布局下，读错输入的 oracle 不能满足 Consistent。
+[read_a_member](Proof.lean#L58) 与 [read_b_member](Proof.lean#L65) 先确认这两次读确实属于 `E`。在当前局部模型中，`Consistent` 要求每次读值满足 `ReadSource`：来自初始内存，或来自同地址的写事件。
 
-## 文件归属
+上一节已排除后一种可能，所以：
 
-本例的 Word=u32、Tid=Fin 2、A/B/C 参数和地址、指令类型与 step/run、双线程 Execution、ReadSource/ObserverOK、Consistent/Complete/observe 均在本目录的 Kernel.lean 中。它们包含本例特化假设，不作为所有 kernel 通用的框架。
+$$
+o_t(0)=I(\alpha_t)=a_t,\qquad
+o_t(1)=I(\beta_t)=b_t.
+$$
 
-本例的专用解码器和前端测试也在本目录。公共 Frontend 只提供开源语法 parser 和通用源码审计。Common 只提供多种值类型都可使用的函数更新操作 put。
+对应的引理为 [oracle_a](Proof.lean#L72)、[oracle_b](Proof.lean#L80)。例如 `oracle_a` 的关键证明是：
+
+```lean
+  rcases hc.1 _ _ (read_a_member p e he t) with hr | hw
+  · exact hr.trans (hp.inputA t)
+  · exact False.elim (no_input_write p initial a b hp e he .a (by decide) t _ hw)
+```
+
+第一分支把初始内存值改写成输入 `a t`；第二分支用“输入地址没有写事件”排除另一种读来源。
+
+### 4.4 确定每个输出地址的写值，再推出最终结果
+
+[output_member](Proof.lean#L88) 给出线程 `t` 对 `γ_t` 的写事件。[output_unique](Proof.lean#L95) 再证明这个地址上的写值唯一：
+
+若另一条线程 `s` 的写也命中 `γ_t`，则 `γ_s = γ_t`；由 `Pre.separated` 得到 `s=t`。因此该地址的写值只能是 `o_t(0)+o_t(1)`。
+
+将这个唯一写值交给 `ObserverOK` 的输出约束，再代入上一节的读值结论：
+
+$$
+\operatorname{observe}(e)(\gamma_t)
+=o_t(0)+o_t(1)
+=a_t+b_t.
+$$
+
+[kernel_correct](Proof.lean#L107) 的组合代码为：
+
+```lean
+  intro t
+  have ho := hc.2.1 _ _ (output_member p e he t)
+    (fun v hv => output_unique p initial a b hp e he t v hv)
+  change e.observed (address p .c t) = a t + b t
+  rw [ho, oracle_a p initial a b hp e hc he t, oracle_b p initial a b hp e hc he t]
+```
+
+以上证明对 `t : Fin 2` 成立，因而同时覆盖两个输出元素。
+
+### 4.5 构造一个合法完成执行
+
+[witness](Proof.lean#L117) 选择：每条线程的第一次加载返回 `a t`，第二次加载返回 `b t`，运行 13 步；最终内存只在两个输出地址写入对应的和：
+
+```lean
+def witness (p : Params) (initial : Mem) (a b : Tid → Word) : Execution program where
+  oracle := fun t k => if k = 0 then a t else b t
+  steps := fun _ => ⟨13, by decide⟩
+  observed := fun addr =>
+    if addr = address p .c 0 then a 0 + b 0
+    else if addr = address p .c 1 then a 1 + b 1
+    else initial addr
+```
+
+[witness_complete](Proof.lean#L125) 由 `full_exited` 得到两线程退出；[witness_consistent](Proof.lean#L130) 用 `inputA/inputB` 检查读来源，并用分离条件检查两个输出地址上的观测值。于是 [completed_execution_exists](Proof.lean#L161) 得到：
+
+$$
+\operatorname{Pre}(p,I,a,b)
+\Longrightarrow
+\exists e,\ \operatorname{Consistent}(e)\land\operatorname{Complete}(e).
+$$
+
+这里构造的是一个合法完成候选执行，没有证明所有 GPU 调度都会终止。
+
+## 5. 具体布局与附加结论
+
+[demoParams](Proof.lean#L172) 取三组基地址为 4096、8192、12288。六个元素的地址分别是：
+
+| 缓冲区 | 元素 0 | 元素 1 |
+| --- | --- | --- |
+| A | 4096 | 4100 |
+| B | 8192 | 8196 |
+| C | 12288 | 12292 |
+
+[demo_pre](Proof.lean#L179) 对任意输入 `a/b` 检查这个布局满足 `Pre`；[demo_execution_exists](Proof.lean#L221) 随后证明在该布局下，存在一致、完成且满足 `Post` 的执行。它把“满足 Pre 的输入有合法完成执行”落实到一组确实满足 Pre 的地址上。
+
+[kernel_frame](Proof.lean#L203) 还证明所有非输出地址保持初值：
+
+$$
+(\forall t,\ x\ne\gamma_t)
+\Longrightarrow
+\operatorname{observe}(e)(x)=I(x).
+$$
+
+[wrong_input_rejected](Proof.lean#L214) 则给出：若某条完成线程的第一次加载值不等于 `a t`，在满足 `Pre` 的布局下，该候选执行不可能满足 `Consistent`。
+
+## 6. 检查与本例模型范围
+
+在 hina 的项目根目录运行 `bash scripts/check.sh`。最近一次已记录的检查见 [validation.json](../../validation.json)；四个报告定理 `kernel_correct`、`completed_execution_exists`、`demo_execution_exists`、`kernel_frame` 的依赖为 `propext`、`Quot.sound`，没有占位证明或自定义逻辑公理。
+
+本例在 [Kernel.lean](Kernel.lean) 中采用对齐 u32 单元、两线程直线程序的局部模型。`ReadSource` 允许读值来自候选中的任意同地址写，`ObserverOK` 对存在不同写值的地址不限定最终值；本证明分别用“输入无人写”和“输出写值唯一”避开了这些情形。未实现完整 PTX 弱内存公理，也未证明该局部模型对完整 PTX ISA 的覆盖或精化关系。
+
+Python 翻译器的正确性未被 Lean 证明；本例也尚未通过 ptxas 汇编或 A100 实机执行验证。所有本例特化定义、适配器和证明均保留在本目录。

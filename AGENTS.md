@@ -12,3 +12,6 @@
 - No sorry/admit or custom logical axioms. Check theorem dependencies with #print axioms.
 - Do not describe the initial straight-line fragment as the full PTX memory model.
 - Do not submit GPU jobs, benchmark or install CUDA as part of a Lean proof check.
+
+- README audience already understands the paper. Kernel READMEs explain the concrete computation, thread/address mapping, specification and actual proof dependencies, with source links and implementation excerpts.
+- Kernels/README.md documents the general per-kernel directory structure; the root README is an index and project entry point.
