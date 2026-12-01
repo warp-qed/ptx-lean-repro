@@ -115,3 +115,12 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - 完整解释器、完整一致性与两个旧 kernel 的迁移状态仍为未完成；语义对应检查尚未通过，不能将本次模块编译成功视为论文完整复现。
 
 - 异步数据后端准备：Oracle 的答案区分 typed Scalar 与任意符号字节数组，普通标量读取拒绝字节数组；readOracleBytes 保留 transport 的符号实数碎片而不执行 float/bit reinterpretation。当前仍没有 cp.async 数据 opcode，复制粒度和分解顺序必须先与固定规范及论文逐项核对。
+
+## 2026-12-01 第六阶段：cp.async 数据与组完成顺序
+
+- AsyncCopy 接入 ca/cg、4/8/16 字节、src-size/ignore-src 和补零；cg 仅允许 size=16。source/destination 采用独立异步身份，数据事件不进入 issuer 的 po；cp.async 采用 weak generic proxy，未把整个复制声明为原子操作。
+- 部分源复制仍按整个 cp-size 检查对齐，仅对实际源字节检查分配与窗口；目的补零区域不伪造源 read。零源无需 oracle 数据查询。
+- CopyOrdering 给出同一复制的 read→write、issue→data 和 wait_group 应完成组的顺序，并证明 wait 后读取、CTA barrier 发布和 shared buffer 复用的因果链。不同复制/同组的效果不因事件列表排序而被强制排序。
+- realBytes 将浮点零规范化为零字节，修正字节补零与后续浮点读取不兼容的问题；重新证明编码实数唯一性，并证明零填充表示实数零。非零值保留符号片段，仍不提供任意 IEEE bit reinterpretation。
+- cp-size=16 的弱复制块与标量/向量内存粒度规则的对应仍需语义复核；当前不据此声称 ISA 语义包含证明已经完成。cp.async.mbarrier.arrive、bulk/TMA 及其完成事件不能被当前 copyBaseCausality 冒充。
+- bulk complete-tx 与 cp.async.mbarrier 的隐式 arrive-on 不能把 issuer 所有先前普通指令经数据事件传递到其他线程的 wait。后续应将这种指令特定的完成可见性与可传递的 base causality 区分，按固定规范逐项实现。

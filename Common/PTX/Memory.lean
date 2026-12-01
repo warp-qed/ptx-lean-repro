@@ -53,14 +53,15 @@ def memoryPointer (s : MachineState) (geometry : LaunchGeometry)
 /-- Check the whole scalar footprint before emitting a memory event. Allocated
 bytes and generic-window translation are explicit, not guessed from outcomes. -/
 noncomputable def makeMemoryAccess (environment : MemoryEnvironment) (thread : ThreadId)
-    (space : AddressSpace) (raw : BitVec 64) (value : EncodedScalar) :
+    (space : AddressSpace) (raw : BitVec 64) (value : EncodedScalar)
+    (alignment : Nat := value.size) :
     Except MachineFault (MemoryAccess SymbolicByte) := by
   classical
   exact do
     let address ← match environment.addressing.resolve thread space raw with
       | some address => pure address
       | none => throw (.memory "ambiguous address window")
-    if raw.toNat % value.size ≠ 0 ∨ address.offset.toNat % value.size ≠ 0 then
+    if alignment = 0 ∨ raw.toNat % alignment ≠ 0 ∨ address.offset.toNat % alignment ≠ 0 then
       throw (.memory "misaligned memory access")
     else
       if hbound : address.offset.toNat + value.size ≤ 2^64 then

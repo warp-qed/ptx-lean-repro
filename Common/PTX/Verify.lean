@@ -55,3 +55,10 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.real_exp2_zero
 #print axioms PTX.Model.ByteGraph.strong_writes_co_comparable
 #print axioms PTX.Model.ByteGraph.racing_writes_not_co
+
+#print axioms PTX.Model.zero_fill_represents_real_zero
+#print axioms PTX.Model.paddedBytes_prefix
+#print axioms PTX.Model.paddedBytes_zero
+#print axioms PTX.Model.ExecutionGraph.copy_cause_after_group_wait
+#print axioms PTX.Model.ExecutionGraph.copy_cause_after_cta_barrier
+#print axioms PTX.Model.ExecutionGraph.copy_buffer_reuse_after_wait

@@ -26,13 +26,21 @@ inductive SymbolicByte where
 
 abbrev InitialMemory := PhysicalByte → SymbolicByte
 
-def realBytes (format : FloatFormat) (value : ℝ) :
-    Fin format.bytes → SymbolicByte :=
-  fun index => .realFragment format value index
+/-- Canonical floating zero uses zero bytes, so memory zero-fill and a
+subsequent typed floating load are compatible. Other reals remain symbolic;
+this does not provide arbitrary IEEE bit reinterpretation. -/
+noncomputable def realBytes (format : FloatFormat) (value : ℝ) :
+    Fin format.bytes → SymbolicByte := by
+  classical
+  exact fun index => if value = 0 then .bits 0 else .realFragment format value index
 
 def RepresentsReal (format : FloatFormat)
     (payload : Fin format.bytes → SymbolicByte) (value : ℝ) : Prop :=
-  ∀ i, payload i = .realFragment format value i
+  ∀ i, payload i = realBytes format value i
+
+theorem realBytes_zero (format : FloatFormat) (i : Fin format.bytes) :
+    realBytes format 0 i = .bits 0 := by
+  simp [realBytes]
 
 theorem realBytes_represents (format : FloatFormat) (value : ℝ) :
     RepresentsReal format (realBytes format value) value := by
@@ -43,10 +51,25 @@ theorem represented_real_unique (format : FloatFormat)
     (payload : Fin format.bytes → SymbolicByte) (x y : ℝ)
     (hx : RepresentsReal format payload x) (hy : RepresentsReal format payload y) :
     x = y := by
+  classical
   let i : Fin format.bytes := ⟨0, format.bytes_positive⟩
   have h := (hx i).symm.trans (hy i)
-  cases h
-  rfl
+  by_cases hx0 : x = 0
+  · by_cases hy0 : y = 0
+    · exact hx0.trans hy0.symm
+    · simp [realBytes, hx0, hy0] at h
+  · by_cases hy0 : y = 0
+    · simp [realBytes, hx0, hy0] at h
+    · have equal : SymbolicByte.realFragment format x i =
+          SymbolicByte.realFragment format y i := by
+        simpa [realBytes, hx0, hy0] using h
+      cases equal
+      rfl
+
+theorem zero_fill_represents_real_zero (format : FloatFormat) :
+    RepresentsReal format (fun _ => .bits 0) 0 := by
+  intro i
+  exact (realBytes_zero format i).symm
 
 /-- Scalar registers retain their width/format; no universal u32 register file. -/
 inductive Scalar where

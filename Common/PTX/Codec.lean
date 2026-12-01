@@ -83,7 +83,7 @@ def encodeBitScalar (width : IntegerWidth) : Scalar → Option EncodedScalar
 
 /-- Typed byte encoding used by oracle-driven loads and ordinary stores.
 No arbitrary integer value is converted to a real or vice versa. -/
-def encodeMemoryValue (type : ScalarType) (value : Scalar) : Option EncodedScalar :=
+noncomputable def encodeMemoryValue (type : ScalarType) (value : Scalar) : Option EncodedScalar :=
   match type with
   | .pred => none
   | .raw w | .unsigned w | .signed w => encodeBitScalar w value

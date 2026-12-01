@@ -16,7 +16,7 @@ for proof in checks:
     result = subprocess.run(
         ["lean", "-j1", relative], cwd=ROOT, env=os.environ.copy(),
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT, text=True)
+        stderr=subprocess.STDOUT, text=True, timeout=1800)
     print(result.stdout, end="", flush=True)
     if result.returncode:
         raise SystemExit(result.returncode)

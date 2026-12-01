@@ -27,3 +27,4 @@ import Common.PTX.MBarrierCounts
 import Common.PTX.MBarrierLife
 import Common.PTX.MBarrierProtocol
 import Common.PTX.MemoryAxioms
+import Common.PTX.CopyOrdering

@@ -79,6 +79,27 @@ def completionProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
     g.memoryProxy x px ∧ g.memoryProxy y py ∧ py ≠ .tensormap ∧
     Rel.optional base x a ∧ g.completionSW a c ∧ Rel.optional base c y
 
+/-- Reusable proxy/observation construction for an explicitly computed base.
+The final model must supply the full base relation; this function alone is
+not a consistency or synchronization definition. -/
+def proxyPreservedBaseFor (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) : Rel Nat :=
+  Rel.union (g.explicitProxyPreservedBase base b)
+    (g.completionProxyPreservedBase base b)
+
+def causeForBase (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.proxyPreservedBaseFor base b x y ∨
+    ∃ z, g.toByteGraph.Observation g.po x z ∧ g.proxyPreservedBaseFor base b z y
+
+theorem generic_cause_for_base (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) (a : ByteAddress)
+    (hx : g.accessesAddress x a b) (hy : g.accessesAddress y a b)
+    (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
+    (hbase : base x y) : g.causeForBase base b x y := by
+  exact Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
+    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩)
+
 def ordinaryProxyPreservedBase (g : ExecutionGraph Byte) (matching : BarrierMatching)
     (b : PhysicalByte) : Rel Nat :=
   Rel.union

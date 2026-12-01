@@ -128,9 +128,12 @@
     },
     {
       "name": "async copy completion groups",
-      "implementation": "partial_group_control_and_protocol_no_copy_data_backend",
+      "implementation": "partial_cp_async_data_backend_and_group_ordering",
       "semantic_review": "pending",
-      "module": "Common/PTX/AsyncGroups.lean"
+      "module": [
+        "Common/PTX/AsyncCopy.lean",
+        "Common/PTX/CopyOrdering.lean"
+      ]
     },
     {
       "name": "TMA and mbarrier",
@@ -212,7 +215,7 @@
     {
       "name": "async group identities and completion edges",
       "module": "Common/PTX/AsyncGroups.lean",
-      "implementation": "partial_protocol_component_no_copy_backend",
+      "implementation": "partial_group_protocol_cp_async_data_backend_connected_bulk_missing",
       "semantic_review": "pending"
     },
     {
@@ -233,7 +236,13 @@
         "Common/PTX/Value.lean",
         "Common/PTX/Memory.lean"
       ],
-      "implementation": "transport_value_preparation_no_copy_data_instruction",
+      "implementation": "typed_transport_connected_to_cp_async",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "zero-fill compatible symbolic real byte encoding",
+      "module": "Common/PTX/Value.lean",
+      "implementation": "canonical_zero_with_real_uniqueness_proof",
       "semantic_review": "pending"
     }
   ]
