@@ -80,9 +80,9 @@
     },
     {
       "name": "supported instruction inventory and small-step interpreter",
-      "implementation": "partial_scalar_backend",
+      "implementation": "partial_unified_scalar_memory_sync_shuffle",
       "semantic_review": "pending",
-      "module": "Common/PTX/Machine.lean"
+      "module": "Common/PTX/Unified.lean"
     },
     {
       "name": "release/acquire synchronization",
@@ -116,9 +116,12 @@
     },
     {
       "name": "barrier and shuffle matching",
-      "implementation": "partial",
+      "implementation": "partial_fullCTA_and_shuffle_protocols",
       "semantic_review": "pending",
-      "module": "Common/PTX/Barrier.lean"
+      "module": [
+        "Common/PTX/Barrier.lean",
+        "Common/PTX/Shuffle.lean"
+      ]
     },
     {
       "name": "async copy completion groups",
@@ -183,6 +186,24 @@
       "name": "scalar atomic read-modify-write events",
       "module": "Common/PTX/Atomic.lean",
       "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "per-thread finite execution candidates",
+      "module": "Common/PTX/Execution.lean",
+      "implementation": "implemented_construction_consistency_pending",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "observer domain and read-payload output map",
+      "module": "Common/PTX/Observation.lean",
+      "implementation": "implemented_construction_semantic_review_pending",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "async group identities and completion edges",
+      "module": "Common/PTX/AsyncGroups.lean",
+      "implementation": "partial_protocol_component_no_copy_backend",
       "semantic_review": "pending"
     }
   ]

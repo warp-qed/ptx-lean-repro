@@ -87,3 +87,15 @@ Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定
 - Atomic 按 PTX 9.4 Table 41 检查标量类型/操作/限定符组合，并生成含实际读写字节的 RMW。目标 SM/PTX 版本校验、packed/vector 原子操作及完整 red 协议仍需完成。
 - 普通向量/packed 访问尚待按规范拆成标量事件并保留分量顺序的不确定性，不能把 128 位普通 load/store 当作一个标量原子访问。
 - 内存和原子后端尚待嵌入统一指令流并接通完整一致性规则。旧 kernel 仍未迁移，没有新增端到端 kernel 正确性声明。
+
+## 2026-12-01 第四阶段：统一执行与观察构造（仍未完成完整模型）
+
+- Unified 将标量算术、load/store/atom、fence/proxy/alias fence、CTA barrier 和 shuffle 接到同一谓词检查与 step；不满足类型/地址/已有形式检查时产生 fault，fault 不算退出。
+- Execution 明确 K=(P,G,I)、每线程 oracle 和任意有限步数，合并事件列表仅分配 ID，不添加跨线程顺序。Complete 要求每个线程实际 exited。
+- Observation 生成完成边界与逻辑 observer reads；覆盖域为每个已分配全局物理字节选择一个虚拟地址代表，并显式要求解析正确、无物理重复、覆盖所有全局别名。observe 直接取这些 read 的 payload。该代表选择与论文“覆盖所有已分配字节”的对应关系仍需语义复核，不能视为已经证明忠实性。
+- Shuffle 实现 up/down/bfly/idx 的 lane、clamp/segment/membermask 计算，输入和 oracle 输出都记录在事件中；匹配代次检查参与者与实际伙伴输入。shfl.sync 不添加内存 sw。打包半精度寄存器表示、目标架构的收敛/UB 检查仍待完成。
+- AsyncGroups 只实现 group 身份、首个后续 commit、动态 group 序号和 wait_group N 的应完成组，以及 full/read-only completion 的区分；尚无 copy/TMA/WGMMA 指令后端，不能运行这些指令或宣称异步语义完整。WGMMA 不自动继承 issuer 先前操作的顺序，bulk complete-tx 控制事件也不能获得此传递边。
+- ProgramPoint 分离 event slot 身份与 phase 顺序，避免未来把枚举顺序误当成向量分量顺序。向量/packed 分解尚未实现，必须保留规范允许的分量顺序选择。
+- 所有新组件的语义复核仍为 pending；完整 Consistent、mbarrier、TMA、MMA/ldmatrix、WGMMA、顺序 pipeline 与两个旧 kernel 的完整模型迁移仍未完成。
+
+- 第四阶段补充：统一指令流已可记录 commit_group/wait_group，以及展开为 commit+wait 0 的 cp.async.wait_all 控制事件；.read 仅允许 bulkCopy。它们是控制事件，不代表尚未实现的 copy/TMA/WGMMA 数据指令已可运行。

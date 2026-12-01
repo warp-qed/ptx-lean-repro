@@ -29,7 +29,7 @@ abbrev Oracle := Nat → Scalar
 namespace MachineState
 
 def initial (geometry : LaunchGeometry) (thread : ThreadCoord geometry) : MachineState :=
-  { events := [{ origin := .program ⟨geometry.threadId thread, 0, 0⟩
+  { events := [{ origin := .program ⟨geometry.threadId thread, 0, 0, 0⟩
                  kind := .threadStart }] }
 
 def advance (s : MachineState) : MachineState :=
@@ -161,7 +161,7 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
       return { next with
         status := .exited
         events := s.events ++ [
-          { origin := .program ⟨geometry.threadId thread, s.instruction, 0⟩
+          { origin := .program ⟨geometry.threadId thread, s.instruction, 0, 0⟩
             kind := .threadExit }] }
 
 noncomputable def stepScalar (s : MachineState) (geometry : LaunchGeometry)

@@ -1,19 +1,25 @@
 import Common.PTX.ByteGraph
+import Common.PTX.ShuffleTypes
+import Common.PTX.AsyncTypes
 
 namespace PTX.Model
 universe u
 
-/-- A dynamic program point. The slot orders events emitted by one instruction. -/
+/-- Dynamic identity and ordering are separate. Slots distinguish events;
+phases order only the stages prescribed by one instruction. Equal phases do
+not impose an order. A future vector decomposition must retain the ISA
+element-order choices rather than infer ordering from the enumeration. -/
 structure ProgramPoint where
   thread : ThreadId
   instruction : Nat
   slot : Nat
+  phase : Nat
   deriving DecidableEq, Repr
 
 def ProgramPoint.before (p q : ProgramPoint) : Prop :=
   p.thread = q.thread ∧
     (p.instruction < q.instruction ∨
-      p.instruction = q.instruction ∧ p.slot < q.slot)
+      p.instruction = q.instruction ∧ p.phase < q.phase)
 
 theorem ProgramPoint.before_irreflexive (p : ProgramPoint) : ¬ p.before p := by
   simp only [before]
@@ -66,6 +72,7 @@ structure ProxyFence where
 structure BarrierUse where
   resource : Nat
   count : Option Nat
+  aligned : Bool := true
 
 inductive BoundaryKind where
   | kernelStart | kernelEnd | synchronizedObservation
@@ -80,6 +87,10 @@ inductive EventKind (Byte : Type u) where
   | aliasFence
   | barrierArrive (use : BarrierUse)
   | barrierReturn (use : BarrierUse)
+  | asyncIssue (record : AsyncIssueRecord)
+  | asyncCommit (family : AsyncFamily)
+  | asyncWait (wait : AsyncWait)
+  | shuffle (record : ShuffleRecord)
   | threadStart
   | threadExit
   | boundary (kind : BoundaryKind)

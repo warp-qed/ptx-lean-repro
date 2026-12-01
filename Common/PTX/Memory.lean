@@ -65,7 +65,7 @@ noncomputable def makeMemoryAccess (environment : MemoryEnvironment) (thread : T
 def emitMemory (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (operation : MemoryOperation SymbolicByte) : MachineState :=
   { s with events := s.events ++ [
-      { origin := .program ⟨geometry.threadId thread, s.instruction, 0⟩
+      { origin := .program ⟨geometry.threadId thread, s.instruction, 0, 0⟩
         kind := .memory operation }] }
 
 /-- A load queries the oracle and emits read bytes. It does not read a mutable

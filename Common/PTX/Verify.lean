@@ -26,3 +26,17 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.rem_zero_allows_every_word
 #print axioms PTX.Model.MachineState.stepScalar_false_guard
 #print axioms PTX.Model.MachineState.runScalar_after_exit
+
+#print axioms PTX.Model.MachineState.step_false_guard
+#print axioms PTX.Model.MachineState.run_after_exit
+#print axioms PTX.Model.MachineState.step_scalar
+#print axioms PTX.Model.ExecutionCandidate.complete_faultFree
+#print axioms PTX.Model.ExecutionCandidate.event_mem
+#print axioms PTX.Model.ObservedExecution.observe_allocated
+#print axioms PTX.Model.ObservedExecution.observer_reads_site
+#print axioms PTX.Model.ExecutionGraph.shuffle_self_value
+#print axioms PTX.Model.ExecutionGraph.async_not_in_po
+
+#print axioms PTX.Model.shuffle_up_underflow
+#print axioms PTX.Model.shuffle_down_overflow
+#print axioms PTX.Model.shuffle_index_broadcast_zero
