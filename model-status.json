@@ -1010,6 +1010,62 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "entry scalar integer branch and special-register source decoding",
+      "module": "Frontend/Scalar.lean",
+      "implementation": "partial_typed_mov_integer_binary_product_setp_entry_return_and_exact_label_decoder",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "entry-only return context; device function call/return backend unfinished",
+        "complete floating literal arithmetic conversion predicate/bit and widened-register source forms pending",
+        "module entry ABI scope and target/version validation still pending"
+      ]
+    },
+    {
+      "name": "entry ordinary memory and scalar atomic source decoding",
+      "module": "Frontend/Memory.lean",
+      "implementation": "partial_typed_space_scope_load_store_scalar_atom_and_predicated_entry_instruction_dispatch",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "partial source forms only; no full parsed module/ABI/target admission",
+        "vector/wide ordinary access cache modifiers red and wide-atomic source forms explicitly rejected",
+        "floating literals and complete ISA/register-width correspondence remain pending"
+      ]
+    },
+    {
+      "name": "scalar and memory source regressions",
+      "module": [
+        "Tests/Frontend/Scalar.lean",
+        "Tests/Frontend/Memory.lean"
+      ],
+      "implementation": "fifty_six_kernel_reduction_source_operand_label_special_register_scope_atomic_and_explicit_rejection_proofs",
+      "connected_to_step": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "partial flat entry-body indexing and proof-carrying extraction",
+      "module": "Frontend/Entry.lean",
+      "implementation": "source_register_declarations_and_instruction_counted_label_index_with_no_default_program_on_decode_error",
+      "connected_to_step": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "body-only decoder; symbol table ABI target/version and launch declarations not validated here",
+        "nested scopes storage declarations and entry directives explicitly rejected",
+        "source translation remains external; no full-model kernel migration"
+      ]
     }
   ]
 }

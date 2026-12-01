@@ -3,3 +3,7 @@ import Frontend.Lexical
 import Frontend.Async
 
 import Frontend.Bulk
+
+import Frontend.Scalar
+import Frontend.Memory
+import Frontend.Entry

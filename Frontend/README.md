@@ -28,3 +28,11 @@ bash scripts/run.sh python -I Frontend/export_source.py Kernels/TwoThreadAdd/ker
 ```
 
 Add --check to compare without writing. Frontend/test_source_export.py runs seven preservation, chunking, escaping and explicit-rejection tests, including four generated Lean compilation fixtures. Passing them is not a verified-parser theorem or a kernel migration.
+
+
+Scalar.lean and Memory.lean add partial entry-instruction decoding for typed mov/integer arithmetic/products/setp/branches, ordinary scalar ld/st and scalar atom. Special-register reads remain common special operands (volatile warpid samples are not folded to tid). Branch labels are resolved from an explicit source-derived label table; the complete table-building/scoping pass is unfinished. The entry-only ret decoder must not be used for device functions. Memory decoding retains state space, weak/volatile/strong semantics and scope; atom retains old-value destination/sink, CAS compare/replacement and noftz. Red is explicitly rejected, rather than silently emitted as an atom with a sink.
+
+The actual runtime still validates resolved memory spaces: source generic qualifiers do not establish where an address points. Floating literals/conversions/arithmetic, widened-register forms, vectors, remaining instructions, module ABI/scopes and target/version admission are unfinished. Tests/Frontend/Scalar.lean and Memory.lean contain 56 preservation/rejection checks. These partial decoders are not full source-program admission or kernel migration.
+
+
+Entry.lean indexes flat entry-body register declarations and source labels, then decodes the instruction list with one shared register environment and label table. checkedDecodedProgram requires a Lean proof of successful decoding; no error path supplies a default empty program. Device functions, duplicate labels/registers, nested scopes, storage declarations and entry directives outside this implemented pass are rejected. This is body decoding only. The symbol table is still an input whose complete ABI derivation/validation must be implemented, and header target/version/launch validation remains separate. Tests/Frontend/Entry.lean adds 11 checks. Isolated checks also decode the two existing preserved kernel source trees into 13/15 common instructions, without claiming ABI admission or proof migration.

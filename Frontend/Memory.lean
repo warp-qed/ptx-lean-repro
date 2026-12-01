@@ -1,0 +1,145 @@
+import Frontend.Scalar
+
+namespace PTX.Model.Source
+
+def sourceAddressSpace : String → M AddressSpace
+  | "global" => pure .global | "const" => pure .constant
+  | "local" => pure .local | "param" | "param::entry" => pure .param
+  | "shared" | "shared::cta" => pure .sharedCTA
+  | "shared::cluster" => pure .sharedCluster
+  | name => throw s!"unsupported entry address space {name}"
+
+def sourceMemoryType (token : String) : M ScalarType := do
+  let type ← sourceScalarType token
+  match type with
+  | .pred | .raw .w128 | .float .f16 | .float .bf16 | .float .tf32 =>
+      throw "unsupported scalar load/store type; half data uses .b16 and wide data needs decomposition"
+  | _ => pure type
+
+def ordinarySemantics (isLoad : Bool) : String → M MemorySemantics
+  | "weak" => pure .weak | "volatile" => pure .volatile | "relaxed" => pure .relaxed
+  | "acquire" => if isLoad then pure .acquire else throw "store cannot acquire"
+  | "release" => if isLoad then throw "load cannot release" else pure .release
+  | _ => throw "unsupported ordinary memory semantics"
+
+def ordinaryQualifiers (isLoad : Bool) (tokens : List String) :
+    M (MemoryAttributes × AddressSpace × ScalarType) := do
+  let type ← match tokens.getLast? with
+    | some token => sourceMemoryType token
+    | none => throw "missing memory type"
+  let qualifiers := tokens.dropLast
+  let (semantics,scope,space) ← match qualifiers with
+    | [] => pure (MemorySemantics.weak,none,AddressSpace.generic)
+    | ["weak"] => pure (.weak,none,.generic)
+    | ["volatile"] => pure (.volatile,none,.generic)
+    | ["weak",space] => pure (.weak,none,← sourceAddressSpace space)
+    | ["volatile",space] => pure (.volatile,none,← sourceAddressSpace space)
+    | [space] => pure (.weak,none,← sourceAddressSpace space)
+    | [sem,scope] => pure (← ordinarySemantics isLoad sem,some (← sourceScope scope),.generic)
+    | [sem,scope,space] =>
+        pure (← ordinarySemantics isLoad sem,some (← sourceScope scope),← sourceAddressSpace space)
+    | _ => throw "unsupported ordinary memory qualifiers"
+  if semantics = .weak ∨ semantics = .volatile then
+    unless scope.isNone do throw "weak/volatile memory forms have no explicit scope"
+  else
+    unless scope.isSome do throw "strong memory form requires scope"
+  if !isLoad ∧ (space = .constant ∨ space = .param) then
+    throw "entry stores cannot target constant/entry-parameter space"
+  match semantics with
+  | .weak => pure ()
+  | .volatile =>
+      unless space = .generic ∨ space = .global ∨ space = .sharedCTA ∨
+          space = .sharedCluster ∨ space = .local do throw "invalid volatile memory space"
+  | _ =>
+      unless space = .generic ∨ space = .global ∨ space = .sharedCTA ∨
+          space = .sharedCluster do throw "strong ordinary access requires global/shared space"
+  pure (⟨semantics,scope,.generic⟩,space,type)
+
+def decodeEntryOrdinaryMemory (env : OperandEnvironment) (opcode : String)
+    (operands : List PTX.Syntax.Operand) : M Opcode := do
+  match opcodeTokens opcode,operands with
+  | "ld" :: tokens,[dst,address] =>
+      let (attributes,space,type) ← ordinaryQualifiers true tokens
+      return .load ⟨type,space,attributes,← destinationRegister env (sourceTypeBits type) dst,
+        ← memoryOperand env address⟩
+  | "st" :: tokens,[address,value] =>
+      let (attributes,space,type) ← ordinaryQualifiers false tokens
+      return .store ⟨type,space,attributes,← typedSourceOperand env type value,
+        ← memoryOperand env address⟩
+  | _,_ => throw "unsupported entry scalar memory form"
+
+def sourceAtomicOperator : String → M AtomicOperator
+  | "add" => pure .add | "inc" => pure .inc | "dec" => pure .dec
+  | "min" => pure .min | "max" => pure .max
+  | "and" => pure .bitAnd | "or" => pure .bitOr | "xor" => pure .bitXor
+  | "exch" => pure .exchange | "cas" => pure .cas
+  | name => throw s!"unsupported atomic operation {name}"
+
+def sourceAtomicSemantics : String → M MemorySemantics
+  | "relaxed" => pure .relaxed | "acquire" => pure .acquire
+  | "release" => pure .release | "acq_rel" => pure .acqRel
+  | name => throw s!"unsupported atomic semantics {name}"
+
+def atomicPrefix (tokens : List String) : M (MemoryAttributes × AddressSpace) := do
+  let (semantics,scope,space) ← match tokens with
+    | [] => pure (MemorySemantics.relaxed,Scope.gpu,AddressSpace.generic)
+    | [space] => pure (.relaxed,.gpu,← sourceAddressSpace space)
+    | [sem,scope] => pure (← sourceAtomicSemantics sem,← sourceScope scope,.generic)
+    | [space,sem,scope] =>
+        pure (← sourceAtomicSemantics sem,← sourceScope scope,← sourceAddressSpace space)
+    | _ => throw "unsupported atomic qualifiers"
+  unless space = .generic ∨ space = .global ∨ space = .sharedCTA ∨ space = .sharedCluster do
+    throw "atomic operation requires global/shared storage"
+  pure (⟨semantics,some scope,.generic⟩,space)
+
+/-- Scalar atom only. Reduction instructions are not decoded as an atom with
+a discarded destination: their event kind/semantics need their own backend. -/
+def decodeScalarAtomic (env : OperandEnvironment) (opcode : String)
+    (operands : List PTX.Syntax.Operand) : M Opcode := do
+  let tokens ← match opcodeTokens opcode with
+    | "atom" :: rest => pure rest
+    | _ => throw "scalar atom opcode required"
+  let type ← match tokens.getLast? with
+    | some token => sourceScalarType token
+    | none => throw "missing atom type"
+  unless sourceTypeBits type ≤ 64 do throw "wide atomic source operands not implemented"
+  let tokens := tokens.dropLast
+  let noFTZ := tokens.getLast? = some "noftz"
+  let tokens := if noFTZ then tokens.dropLast else tokens
+  let operation ← match tokens.getLast? with
+    | some token => sourceAtomicOperator token
+    | none => throw "missing atom operation"
+  unless scalarAtomicForm operation type noFTZ do throw "invalid scalar atom type/operator/qualifiers"
+  let (attributes,space) ← atomicPrefix tokens.dropLast
+  let (dst,address,argument,replacement) ←
+    if operation = .cas then
+      match operands with
+      | [dst,address,argument,replacement] => pure (dst,address,argument,some replacement)
+      | _ => throw "CAS requires destination, address, compare and replacement"
+    else
+      match operands with
+      | [dst,address,argument] => pure (dst,address,argument,none)
+      | _ => throw "atom requires destination, address and argument"
+  let dst ← match dst with
+    | .sink => pure none
+    | register => do pure (some (← destinationRegister env (sourceTypeBits type) register))
+  return .atomic ⟨type,space,attributes,noFTZ,dst,← memoryOperand env address,
+    ← typedSourceOperand env type argument,← replacement.mapM (typedSourceOperand env type),operation⟩
+
+def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
+    (opcode : String) (operands : List PTX.Syntax.Operand) : M Opcode :=
+  match opcodeTokens opcode with
+  | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
+  | "atom" :: _ => decodeScalarAtomic env opcode operands
+  | "cp" :: _ => decodeCopyOpcode env opcode operands
+  | _ => decodeEntryScalarOpcode env labels opcode operands
+
+def decodeEntryInstruction (env : OperandEnvironment) (labels : List (String × Nat)) :
+    PTX.Syntax.Statement → M Instruction
+  | .instruction guard opcode operands => do
+      let predicate ← guard.mapM fun (name,negate) => do
+        return { register := ← typedRegister env.registers 1 name,negate := negate }
+      return ⟨predicate,← decodeEntryOpcode env labels opcode operands⟩
+  | _ => throw "instruction statement required"
+
+end PTX.Model.Source
