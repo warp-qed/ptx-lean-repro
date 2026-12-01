@@ -11,6 +11,7 @@ def scope? (e : Event Byte) : Option Scope :=
   match e.kind with
   | .memory m => m.attributes.effectiveScope
   | .fence _ s => some s
+  | .mbarrier record => some record.scope
   | .proxyFence f => some f.scope
   | .barrierArrive _ | .barrierReturn _ => some .cta
   | _ => none
@@ -25,6 +26,7 @@ def hasRelease (e : Event Byte) : Bool :=
   | .memory m => m.attributes.semantics == .release ||
       m.attributes.semantics == .acqRel
   | .fence sem _ => sem.hasRelease
+  | .mbarrier record => record.hasRelease
   | _ => false
 
 def hasAcquire (e : Event Byte) : Bool :=
@@ -32,6 +34,7 @@ def hasAcquire (e : Event Byte) : Bool :=
   | .memory m => m.kind != .reduction &&
       (m.attributes.semantics == .acquire || m.attributes.semantics == .acqRel)
   | .fence sem _ => sem.hasAcquire
+  | .mbarrier record => record.hasAcquire
   | _ => false
 
 def releaseFence (e : Event Byte) : Prop :=

@@ -119,6 +119,9 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
       let cv ← bits (productWidth part width.bits) (← s.operand geometry thread c)
       return next.write dst (.bits (productWidth part width.bits)
         (productBits part signed av bv + cv))
+  | .realUnary op format mode dst source =>
+      let value ← real format (← s.operand geometry thread source)
+      return next.write dst (.real format (saturateReal mode (realUnary op value)))
   | .realBinary op format mode dst a b =>
       let av ← real format (← s.operand geometry thread a)
       let bv ← real format (← s.operand geometry thread b)

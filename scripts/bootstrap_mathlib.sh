@@ -8,6 +8,6 @@ ulimit -n 65536
 lake update </dev/null
 # Documented Mathlib fallback: the public endpoint returned HTTP 403 on hina.
 # This selects the official Azure cache, preserving pinned source hashes.
-MATHLIB_CACHE_DEBUG_USE_LEGACY=1 lake exe cache get Mathlib.Basic.Real.Basic </dev/null
+python scripts/fetch_mathlib_cache.py </dev/null
 # Cache absence is not success; build the actual dependent modules as well.
 lake build Common.PTX </dev/null

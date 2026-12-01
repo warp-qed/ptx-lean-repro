@@ -1,5 +1,6 @@
 import Common.PTX.Atomic
 import Common.PTX.Shuffle
+import Common.PTX.MBarrierMachine
 
 namespace PTX.Model
 
@@ -24,6 +25,7 @@ inductive Opcode where
   | store (spec : ScalarStore)
   | atomic (spec : ScalarAtomic)
   | shuffle (spec : ShuffleInstruction)
+  | mbarrier (spec : MBarrierInstruction)
   | asyncCommit (family : AsyncFamily)
   | asyncWait (wait : AsyncWait)
   | copyWaitAll
@@ -73,6 +75,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .store spec => s.evalStore geometry thread environment spec
   | .atomic spec => s.evalAtomic geometry thread environment oracle spec
   | .shuffle spec => s.evalShuffle geometry thread oracle spec
+  | .mbarrier spec => s.evalMBarrier geometry thread environment oracle spec
   | .asyncCommit family =>
       .ok ((s.emitKinds geometry thread [.asyncCommit family]).advance)
   | .asyncWait wait =>

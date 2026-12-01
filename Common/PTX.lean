@@ -24,3 +24,6 @@ import Common.PTX.Observation
 import Common.PTX.Shuffle
 import Common.PTX.AsyncGroups
 import Common.PTX.MBarrierCounts
+import Common.PTX.MBarrierLife
+import Common.PTX.MBarrierProtocol
+import Common.PTX.MemoryAxioms

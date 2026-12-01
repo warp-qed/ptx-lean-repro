@@ -50,8 +50,11 @@
     },
     {
       "name": "common memory laws and applicability",
-      "module": "Common/PTX/MemoryLaws.lean",
-      "implementation": "partial",
+      "module": [
+        "Common/PTX/MemoryLaws.lean",
+        "Common/PTX/MemoryAxioms.lean"
+      ],
+      "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
       "semantic_review": "pending"
     },
     {
@@ -125,13 +128,19 @@
     },
     {
       "name": "async copy completion groups",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial_group_control_and_protocol_no_copy_data_backend",
+      "semantic_review": "pending",
+      "module": "Common/PTX/AsyncGroups.lean"
     },
     {
       "name": "TMA and mbarrier",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial_mbarrier_lifecycle_primary_protocol_and_instruction_backend_TMA_missing",
+      "semantic_review": "pending",
+      "module": [
+        "Common/PTX/MBarrierLife.lean",
+        "Common/PTX/MBarrierProtocol.lean",
+        "Common/PTX/MBarrierMachine.lean"
+      ]
     },
     {
       "name": "WGMMA",
@@ -209,7 +218,13 @@
     {
       "name": "mbarrier count and primary/conditional phase algebra",
       "module": "Common/PTX/MBarrierCounts.lean",
-      "implementation": "partial_algebra_only_no_graph_protocol_or_interpreter",
+      "implementation": "partial_count_algebra_with_successful_update_invariant",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "exact real exponential logarithm and square-root scalar backend",
+      "module": "Common/PTX/RealFunctions.lean",
+      "implementation": "partial_unary_backend_form_validation_and_domain_correspondence_pending",
       "semantic_review": "pending"
     }
   ]

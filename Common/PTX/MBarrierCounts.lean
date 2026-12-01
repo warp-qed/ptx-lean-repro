@@ -81,8 +81,8 @@ def MBarrierCounts.finish (s : MBarrierCounts) (noComplete : Bool) :
     else .ok s.advancePhase
   else .ok s
 
-def MBarrierCounts.update (s : MBarrierCounts) (operation : MBarrierCountUpdate) :
-    Except MBarrierCountFault MBarrierCounts := do
+def MBarrierCounts.rawUpdate (s : MBarrierCounts) (operation : MBarrierCountUpdate) :
+    Except MBarrierCountFault (MBarrierCounts × Bool) := do
   if !decide s.valid then throw .invalidCounts
   match operation with
   | .arrive count drop tx noComplete =>
@@ -93,13 +93,18 @@ def MBarrierCounts.update (s : MBarrierCounts) (operation : MBarrierCountUpdate)
         expected := if drop then s.expected - count else s.expected
         pending := s.pending - count
         transactions := s.transactions + tx }
-      next.finish noComplete
+      return (next, noComplete)
   | .expectTx count =>
       if (count : Int) > mbarrierTransactionLimit then throw .transactionOperandOutOfRange
-      ({ s with transactions := s.transactions + count }).finish false
+      return ({ s with transactions := s.transactions + count }, false)
   | .completeTx count =>
       if (count : Int) > mbarrierTransactionLimit then throw .transactionOperandOutOfRange
-      ({ s with transactions := s.transactions - count }).finish false
+      return ({ s with transactions := s.transactions - count }, false)
+
+def MBarrierCounts.update (s : MBarrierCounts) (operation : MBarrierCountUpdate) :
+    Except MBarrierCountFault MBarrierCounts := do
+  let (next, noComplete) ← s.rawUpdate operation
+  next.finish noComplete
 
 def MBarrierCounts.initialize (layout : MBarrierLayout) (count : Nat) :
     Except MBarrierCountFault MBarrierCounts :=
@@ -144,5 +149,32 @@ The algebra must retain that state instead of truncating it to zero. -/
 theorem MBarrierCounts.early_complete_tx_retains_negative :
     (MBarrierCounts.mk .v0 0 0 1 1 0 false 0).update (.completeTx 16) =
       .ok (MBarrierCounts.mk .v0 0 0 1 1 (-16) false 0) := by rfl
+
+theorem MBarrierCounts.finish_valid (s result : MBarrierCounts)
+    (noComplete : Bool) (h : s.finish noComplete = .ok result) : result.valid := by
+  by_cases hv : s.valid
+  · cases hc : s.complete
+    · have heq : s = result := by simpa [finish, hv, hc] using h
+      simpa only [← heq] using hv
+    · cases noComplete
+      · have heq : s.advancePhase = result :=
+          by simpa [finish, hv, hc] using h
+        simpa only [← heq] using s.advance_valid hv
+      · simp [finish, hv, hc] at h
+  · simp [finish, hv] at h
+
+theorem MBarrierCounts.update_valid (s result : MBarrierCounts)
+    (operation : MBarrierCountUpdate) (h : s.update operation = .ok result) :
+    result.valid := by
+  cases hr : s.rawUpdate operation with
+  | error reason =>
+      simp only [update, hr] at h
+      change Except.error reason = Except.ok result at h
+      cases h
+  | ok pair =>
+      obtain ⟨next, noComplete⟩ := pair
+      simp only [update, hr] at h
+      change next.finish noComplete = .ok result at h
+      exact next.finish_valid result noComplete h
 
 end PTX.Model

@@ -1,4 +1,5 @@
 import Common.PTX.Arithmetic
+import Common.PTX.RealFunctions
 import Common.PTX.Launch
 
 namespace PTX.Model
@@ -76,6 +77,8 @@ inductive ScalarOpcode where
       (dst : Register) (a b : Operand)
   | integerMad (part : ProductPart) (signed : Bool) (width : IntegerWidth)
       (dst : Register) (a b c : Operand)
+  | realUnary (op : RealUnary) (format : FloatFormat) (mode : FloatMode)
+      (dst : Register) (source : Operand)
   | realBinary (op : RealBinary) (format : FloatFormat) (mode : FloatMode)
       (dst : Register) (a b : Operand)
   | realFma (format : FloatFormat) (mode : FloatMode)

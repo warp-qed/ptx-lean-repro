@@ -1,6 +1,7 @@
 import Common.PTX.ByteGraph
 import Common.PTX.ShuffleTypes
 import Common.PTX.AsyncTypes
+import Common.PTX.MBarrierTypes
 
 namespace PTX.Model
 universe u
@@ -87,6 +88,7 @@ inductive EventKind (Byte : Type u) where
   | aliasFence
   | barrierArrive (use : BarrierUse)
   | barrierReturn (use : BarrierUse)
+  | mbarrier (record : MBarrierRecord)
   | asyncIssue (record : AsyncIssueRecord)
   | asyncCommit (family : AsyncFamily)
   | asyncWait (wait : AsyncWait)

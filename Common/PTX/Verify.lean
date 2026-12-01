@@ -44,3 +44,14 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.MBarrierCounts.finish_with_transactions
 #print axioms PTX.Model.MBarrierCounts.advance_valid
 #print axioms PTX.Model.MBarrierCounts.early_complete_tx_retains_negative
+
+#print axioms PTX.Model.MBarrierCounts.update_valid
+#print axioms PTX.Model.MBarrierLife.uninitialized_update
+#print axioms PTX.Model.MBarrierLife.current_phase_cannot_succeed
+#print axioms PTX.Model.MBarrierLife.successful_primary_wait_precedes_current
+#print axioms PTX.Model.ExecutionGraph.mbarrier_history_initialized
+#print axioms PTX.Model.ExecutionGraph.successful_primary_wait_has_completed_phase
+#print axioms PTX.Model.real_exp2_positive
+#print axioms PTX.Model.real_exp2_zero
+#print axioms PTX.Model.ByteGraph.strong_writes_co_comparable
+#print axioms PTX.Model.ByteGraph.racing_writes_not_co

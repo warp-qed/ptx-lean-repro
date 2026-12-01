@@ -103,3 +103,13 @@ Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定
 ## mbarrier 计数模块（正在构建，非完整协议）
 
 MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditional phase、8-bit reportValue 与 reportPredicate。expect_tx+arrive 合并更新后才检查完成；noComplete、到达下溢和 drop 后 expected=0 明确产生错误。已经检查“事务未清零不完成 phase”和 phase 前进后计数有效性；仍需对象生命周期、图上的操作顺序/phase 匹配、wait/token、report 更新来源、release/acquire 与隐式 proxy 可见性，之后才能接入指令流。
+
+## 2026-12-01 第五阶段：mbarrier、公共内存约束和实数函数
+
+- MBarrierTypes/Life/Protocol/Machine 已连接对象生命周期、每对象控制操作的原子序列、代次/lifetime、opaque token 来源、primary/parity wait、下一 phase 复用前的成功 wait 与实际指令事件。此原子序列只用于 mbarrier 对象，不把普通内存改为 SC 执行。
+- successful_primary_wait_has_completed_phase 从实际图协议推导成功 primary wait 对应紧邻当前的已完成 phase；update_valid 证明所有成功计数更新保持规范计数有效性。
+- 仍缺异步 complete-tx 与实际数据传输的来源绑定、v1 report-on 更新、完整 conditional 同步、与最终 base causality 的相容性及隐式 proxy 可见性。这些缺项不能由当前 primaryMBarrierSW 替代。
+- MemoryAxioms 将 source/value agreement、coherence（含 morally strong 写的可比性与 racing 写不相关）、atomicity、SC-per-location、causality 放到共同的全局 no-mixed-size-race 条件下。它仍是公共内存规则组件，完整执行 Consistent 尚未定义。
+- RealFunctions 使用固定 Mathlib 的实际 Real.exp/log/sqrt 定义；ex2 精确等于 exp(log(2)*x)，并证明其恒正及 ex2(0)=1。reciprocal/sqrt/log 的全域数学 totalization 与论文未公开实现的对应仍待复核；这些定义不构成 IEEE/NaN/Inf 数值语义声明。
+- scripts/fetch_mathlib_cache.py 记录并处理官方缓存客户端已下载但未改名的 .part 文件：只处理本次已完成命令的新文件，检查 LTR3 与固定 Mathlib Git metadata 后交由官方工具解包；最终检查请求模块的 olean 实际存在。所有文件仍在当前 hina 项目的隔离目录。
+- 完整解释器、完整一致性与两个旧 kernel 的迁移状态仍为未完成；语义对应检查尚未通过，不能将本次模块编译成功视为论文完整复现。
