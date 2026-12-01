@@ -27,3 +27,5 @@ WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色�
 - `MemoryModel/ProxyCTA.lean`: 5 event-path proofs showing that inter-CTA release/acquire BC plus byte coverage does not let a producer's bidirectional fence refresh a consumer's non-generic proxy. Not a full bulk-copy kernel witness.
 
 - `MemoryModel/DirectionalProxy.lean`: 16 scoped/ranged directional publication component proofs, including positive generic-flag communication and missing fence, scope, range, CTA and proxy rejection cases. Not a complete descriptor-editing kernel witness.
+
+- DirectionalProxy now contains 26 component proofs, including 10 aliased descriptor, alias-placement and integrated-cause checks. No full-Consistent kernel witness is claimed.

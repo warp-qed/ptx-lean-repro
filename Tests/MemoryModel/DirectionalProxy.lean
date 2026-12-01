@@ -255,4 +255,157 @@ theorem directional_acquire_does_not_target_generic_reads (c : Config) (base : R
   cases heq
 
 
+
+namespace Aliased
+inductive Placement where
+  | producer | consumer | late | missing
+  deriving DecidableEq
+
+def sourceAccess : MemoryAccess SymbolicByte :=
+  ⟨⟨.global 0,2048,128,by decide,by decide⟩,fun i => .tensorMapFragment map i⟩
+def sourceWrite : MemoryOperation SymbolicByte :=
+  ⟨.gpuThread producer,.store,⟨.weak,none,.generic⟩,none,some sourceAccess⟩
+def aliasEvent (p : Placement) : Event SymbolicByte :=
+  match p with
+  | .producer => ⟨.program (point producer 2),.aliasFence⟩
+  | .consumer => ⟨.program (point consumer 2),.aliasFence⟩
+  | .late => ⟨.program (point consumer 5),.aliasFence⟩
+  | .missing => ⟨.program (point consumer 2),.threadExit⟩
+def issue : AsyncIssueRecord := ⟨⟨consumer,4,1⟩,.group .bulkCopy⟩
+def readEvent : Event SymbolicByte :=
+  ⟨.asynchronous consumer 4 1 0,.memory descriptorRead⟩
+def graph (p : Placement) : ExecutionGraph SymbolicByte :=
+  { events := [
+      ⟨.program (point producer 1),.memory sourceWrite⟩,
+      aliasEvent p,
+      ⟨.program (point producer 3),.proxyFence (releaseFence .gpu)⟩,
+      ⟨.program (point producer 4),.memory flagWrite⟩,
+      ⟨.program (point consumer 1),.memory flagRead⟩,
+      ⟨.program (point consumer 3),.proxyFence (acquireFence {})⟩,
+      ⟨.program (point consumer 4),.asyncIssue issue⟩,readEvent]
+    layout := fun a => match a.space with
+      | .global 0 => some ⟨0,if a.offset.toNat ≥ 2048 then a.offset.toNat - 2048 else a.offset.toNat⟩
+      | _ => none
+    initial := fun _ => .bits 0
+    rf := fun byte source read => byte = ⟨0,1024⟩ ∧ source = .event 3 ∧ read = 4
+    co := fun _ _ _ => False
+    sc := fun _ _ => False }
+
+theorem actual_alias_fence (p : Placement) (id : Nat) (event : Event SymbolicByte)
+    (he : (graph p).event? id = some event) (hk : event.kind = .aliasFence) :
+    id = 1 ∧ p ≠ .missing := by
+  cases p <;>
+    rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | id))))))) <;>
+    simp_all [ExecutionGraph.event?,graph,aliasEvent,readEvent] <;> (subst event; cases hk)
+
+theorem actual_flag_relay (p : Placement) :
+    (graph p).directionalProxyRelay 2 5 3 4 := by
+  have hw : (graph p).strongWrite 3 :=
+    ⟨⟨.program (point producer 4),.memory flagWrite⟩,rfl,flagWrite,flagAccess,.gpu,rfl,rfl,rfl⟩
+  have hr : (graph p).strongRead 4 :=
+    ⟨⟨.program (point consumer 1),.memory flagRead⟩,rfl,flagRead,flagAccess,.gpu,rfl,rfl,by decide,rfl⟩
+  have hs : flagWrite.morallyStrong (graph p).po 3 4 flagRead := by
+    refine ⟨Or.inr (Or.inr ⟨.gpu,.gpu,rfl,rfl,rfl,rfl⟩),rfl,?_⟩
+    intro a b ha hb
+    simp [flagWrite,flagRead] at ha hb
+    subst a; subst b
+    exact ⟨rfl,rfl,rfl⟩
+  exact ⟨hw,hr,⟨flagWrite,rfl,rfl⟩,⟨flagRead,rfl,rfl⟩,
+    ⟨point producer 3,point producer 4,rfl,rfl,rfl,by decide⟩,
+    ⟨point consumer 1,point consumer 3,rfl,rfl,rfl,by decide⟩,
+    .direct ⟨flagWrite,flagRead,rfl,rfl,hs⟩ ⟨⟨0,1024⟩,rfl,rfl,rfl⟩⟩
+
+theorem producer_alias_before_release :
+    (graph .producer).directionalProxyAliasPath (graph .producer).po 0 2 5
+      ⟨.global 0,2048⟩ ⟨.global 0,0⟩ := by
+  exact Or.inr ⟨1,aliasEvent .producer,rfl,rfl,Or.inl
+    ⟨⟨point producer 1,point producer 2,rfl,rfl,rfl,by decide⟩,
+     ⟨point producer 2,point producer 3,rfl,rfl,rfl,by decide⟩⟩⟩
+
+theorem consumer_alias_before_acquire :
+    (graph .consumer).directionalProxyAliasPath (graph .consumer).po 0 2 5
+      ⟨.global 0,2048⟩ ⟨.global 0,0⟩ := by
+  exact Or.inr ⟨1,aliasEvent .consumer,rfl,rfl,Or.inr (Or.inr
+    ⟨3,4,actual_flag_relay .consumer,Or.inr
+      ⟨⟨point consumer 1,point consumer 2,rfl,rfl,rfl,by decide⟩,
+       ⟨point consumer 2,point consumer 3,rfl,rfl,rfl,by decide⟩⟩⟩)⟩
+
+theorem missing_alias_cannot_connect_distinct_virtual_addresses :
+    ¬ (graph .missing).directionalProxyAliasPath (graph .missing).po 0 2 5
+      ⟨.global 0,2048⟩ ⟨.global 0,0⟩ := by
+  rintro (heq | ⟨f,event,he,hk,_⟩)
+  · cases heq
+  · exact (actual_alias_fence .missing f event he hk).2 rfl
+
+theorem alias_after_acquire_cannot_connect :
+    ¬ (graph .late).directionalProxyAliasPath (graph .late).po 0 2 5
+      ⟨.global 0,2048⟩ ⟨.global 0,0⟩ := by
+  rintro (heq | ⟨f,event,he,hk,hpath⟩)
+  · cases heq
+  · obtain ⟨rfl,_⟩ := actual_alias_fence .late f event he hk
+    rcases hpath with ⟨hx,_⟩ | ⟨hx,_⟩ | ⟨w,r,_,hside⟩
+    · simp [ExecutionGraph.po,ExecutionGraph.programPoint,Event.programPoint,EventOrigin.programPoint,ExecutionGraph.event?,
+        graph,aliasEvent,point,producer,consumer,ctaA,ctaB,ProgramPoint.before] at hx
+    · simp [ExecutionGraph.po,ExecutionGraph.programPoint,Event.programPoint,EventOrigin.programPoint,ExecutionGraph.event?,
+        graph,aliasEvent,point,producer,consumer,ctaA,ctaB,ProgramPoint.before] at hx
+    · rcases hside with ⟨hx,_⟩ | ⟨_,hx⟩ <;>
+        simp [ExecutionGraph.po,ExecutionGraph.programPoint,Event.programPoint,EventOrigin.programPoint,ExecutionGraph.event?,
+          graph,aliasEvent,point,producer,consumer,ctaA,ctaB,ProgramPoint.before] at hx
+
+theorem source_and_read_alias_the_same_physical_byte (p : Placement) :
+    (graph p).accessesAddress 0 ⟨.global 0,2048⟩ ⟨0,0⟩ ∧
+    (graph p).accessesAddress 7 ⟨.global 0,0⟩ ⟨0,0⟩ := by
+  constructor
+  · exact ⟨rfl,sourceWrite,sourceAccess,rfl,Or.inr rfl,rfl,by decide,by decide⟩
+  · exact ⟨rfl,descriptorRead,descriptorAccess,rfl,Or.inl rfl,rfl,by decide,by decide⟩
+
+
+theorem aliased_descriptor_publication (p : Placement)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (halias : (graph p).directionalProxyAliasPath (graph p).po 0 2 5
+      ⟨.global 0,2048⟩ ⟨.global 0,0⟩) :
+    (graph p).directionalProxyPreservedBase
+      ((graph p).wgmmaAwareBaseCausality barriers mbarriers) ⟨0,0⟩ 0 7 := by
+  let g := graph p
+  have hf : g.directionalProxyFences 2 5 ⟨.global 0,2048⟩ ⟨.global 0,0⟩ := by
+    refine ⟨point producer 3,point consumer 3,releaseFence .gpu,acquireFence {},
+      rfl,rfl,⟨rfl,rfl⟩,⟨Or.inl ⟨rfl,rfl⟩,Or.inl ⟨rfl,rfl⟩⟩,
+      ⟨rfl,acquireRange false,rfl,rfl⟩,
+      ⟨Or.inr ⟨.gpu,rfl,rfl⟩,Or.inr ⟨.gpu,rfl,rfl⟩⟩,?_,?_⟩
+    · exact ⟨rfl,True.intro⟩
+    · exact ⟨rfl,rfl,by decide,by decide⟩
+  refine ⟨⟨.global 0,2048⟩,⟨.global 0,0⟩,2,5,
+    (source_and_read_alias_the_same_physical_byte p).1,
+    (source_and_read_alias_the_same_physical_byte p).2,
+    ⟨sourceWrite,rfl,rfl⟩,⟨descriptorRead,rfl,rfl⟩,hf,?_,?_,
+    Or.inr ⟨3,4,actual_flag_relay p⟩,
+    g.directionalProxyAliasPath_mono (fun {_ _} h => g.po_into_wgmma_base barriers mbarriers h) halias,?_⟩
+  · exact ⟨⟨.program (point consumer 3),.proxyFence (acquireFence {})⟩,
+      readEvent,consumer,consumer,rfl,rfl,rfl,rfl,rfl⟩
+  · exact g.po_into_wgmma_base barriers mbarriers
+      ⟨point producer 1,point producer 3,rfl,rfl,rfl,by decide⟩
+  · have h56 : g.wgmmaAwareBaseCausality barriers mbarriers 5 6 :=
+      g.po_into_wgmma_base barriers mbarriers
+        ⟨point consumer 3,point consumer 4,rfl,rfl,rfl,by decide⟩
+    have hi : g.asyncIssueOrder 6 7 :=
+      ⟨⟨point consumer 4,issue,readEvent,rfl,rfl,rfl⟩,rfl,
+        point consumer 4,issue,rfl,by decide⟩
+    have h67 : g.copyAwareBaseCausality barriers mbarriers 6 7 :=
+      Rel.TC.edge (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hi)))))
+    exact Rel.tc_trans h56 (g.copy_aware_base_subset_wgmma_base barriers mbarriers h67)
+
+theorem producer_alias_is_in_integrated_cause
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching) :
+    (graph .producer).wgmmaAwareCause barriers mbarriers ⟨0,0⟩ 0 7 :=
+  Or.inl (Or.inl (Or.inl (Or.inr
+    (aliased_descriptor_publication .producer barriers mbarriers producer_alias_before_release))))
+
+theorem consumer_alias_is_in_integrated_cause
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching) :
+    (graph .consumer).wgmmaAwareCause barriers mbarriers ⟨0,0⟩ 0 7 :=
+  Or.inl (Or.inl (Or.inl (Or.inr
+    (aliased_descriptor_publication .consumer barriers mbarriers consumer_alias_before_acquire))))
+
+end Aliased
+
 end PTX.Tests.DirectionalProxy

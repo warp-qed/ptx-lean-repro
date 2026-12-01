@@ -710,7 +710,7 @@
     {
       "name": "scoped directional proxy regressions",
       "module": "Tests/MemoryModel/DirectionalProxy.lean",
-      "implementation": "sixteen_metadata_pairing_relay_visibility_and_invalid_scope_range_cta_proxy_proofs",
+      "implementation": "twenty_six_metadata_pairing_relay_visibility_invalid_scope_range_cta_proxy_and_aliased_descriptor_path_proofs",
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
