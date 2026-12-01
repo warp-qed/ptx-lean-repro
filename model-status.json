@@ -1100,7 +1100,7 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "contextual graph assembly bridge is being developed",
+        "actual evaluator and contextual graph provenance are proved",
         "not a descriptor-cache refresh or transitive data-to-control BC edge",
         "full ISA correspondence final Consistent and kernel migration pending"
       ]
@@ -1132,9 +1132,60 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "provenance and shape of actual evaluator results, not whole-kernel consistency or existence",
-        "arbitrary chunk element inventory and concrete successful async examples are being developed",
+        "whole-kernel consistency and complete source/launch ABI admission remain unfinished",
+        "arbitrary bulk chunk inventory and local successful bulk instruction witnesses are now proved",
         "full source target ABI correspondence final Consistent and migrations pending"
+      ]
+    },
+    {
+      "name": "bulk byte transport and arbitrary chunk inventory",
+      "module": [
+        "Common/PTX/BulkCopy.lean",
+        "Common/PTX/BulkDataRules.lean",
+        "Common/PTX/MemoryAccessRules.lean"
+      ],
+      "implementation": "actual_chunk_helper_with_definitional_decomposition_five_generic_data_inventory_count_and_byte_transport_proofs_plus_oracle_and_access_constructor_facts",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "events remain asynchronous; enumeration does not impose inter-chunk memory order",
+        "not a whole-kernel consistency or migration result"
+      ]
+    },
+    {
+      "name": "actual async completion provenance in surrounding graphs",
+      "module": [
+        "Common/PTX/TmaEventProvenance.lean",
+        "Common/PTX/AsyncCompletionProvenance.lean"
+      ],
+      "implementation": "five_generic_prefix_suffix_shift_actual_TMA_descriptor_pair_and_bulk_TMA_own_complete_tx_graph_bridges",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "proves inventory identity and completion ownership, not successful waiting or publication by itself",
+        "no transitive data-to-control BC shortcut or descriptor cache refresh",
+        "full graph semantic correspondence and final Consistent pending"
+      ]
+    },
+    {
+      "name": "finite-allocation actual bulk instruction witnesses",
+      "module": "Tests/Execution/BulkData.lean",
+      "implementation": "eight_generic_metadata_local_execution_existence_bad_oracle_alignment_extent_and_zero_size_independence_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "local instruction interpreter witnesses, not full Consistent or parsed-source kernels",
+        "not a migrated application"
       ]
     }
   ]

@@ -32,4 +32,38 @@ theorem makeMemoryAccess_sound
           · cases h
         · cases h
       · cases h
+theorem readOracleBytes_sound (oracle : Oracle) (query size : Nat)
+    (positive : 0 < size) (payload : EncodedScalar)
+    (h : readOracleBytes oracle query size positive = .ok payload) :
+    payload.size = size ∧ oracle query = .bytes payload.size payload.bytes := by
+  unfold readOracleBytes at h
+  split at h
+  · rename_i actual bytes horacle
+    split at h
+    · rename_i heq
+      subst actual
+      cases h
+      exact ⟨rfl,horacle⟩
+    · cases h
+  · cases h
+
+theorem makeMemoryAccess_of_valid
+    (environment : MemoryEnvironment) (thread : ThreadId)
+    (space : AddressSpace) (raw : BitVec 64) (payload : EncodedScalar)
+    (alignment : Nat) (address : ByteAddress)
+    (hresolve : environment.addressing.resolve thread space raw = some address)
+    (hpositive : 0 < alignment) (hraw : raw.toNat % alignment = 0)
+    (halign : address.offset.toNat % alignment = 0)
+    (hbound : address.offset.toNat + payload.size ≤ 2^64)
+    (hmatch : environment.addressing.footprintMatches thread space raw
+      ⟨address.space,address.offset,payload.size,payload.positive,hbound⟩)
+    (hallocated : ∀ i : Fin payload.size,
+      (environment.layout
+        ((⟨address.space,address.offset,payload.size,payload.positive,hbound⟩ : Footprint).byteAt i)).isSome) :
+    makeMemoryAccess environment thread space raw payload alignment =
+      .ok ⟨⟨address.space,address.offset,payload.size,payload.positive,hbound⟩,payload.bytes⟩ := by
+  classical
+  simp [makeMemoryAccess,hresolve,Nat.ne_of_gt hpositive,hraw,halign,hbound,hmatch,
+    hallocated,bind,pure,Except.bind,Except.pure]
+
 end PTX.Model.MachineState

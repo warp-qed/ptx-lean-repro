@@ -40,6 +40,43 @@ structure BulkCopyInstruction where
 
 namespace MachineState
 
+
+noncomputable def bulkCopyChunk (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : BulkCopyInstruction)
+    (source destination : BitVec 64) (chunk : Nat) :
+    Except MachineFault (List (Event SymbolicByte)) := do
+  let issuer := geometry.threadId thread
+  let attributes := spec.semantics.attributes
+  let payload ← readOracleBytes oracle (s.query + chunk) 16 (by decide)
+  let sourceAccess ← makeMemoryAccess environment issuer spec.route.source
+    (source + BitVec.ofNat 64 (16 * chunk)) payload 16
+  let destinationAccess ← makeMemoryAccess environment issuer spec.route.destination
+    (destination + BitVec.ofNat 64 (16 * chunk)) payload 16
+  if spec.route == .ctaToCluster then
+    match destinationAccess.footprint.space with
+    | .shared owner =>
+        if owner == issuer.cta then
+          throw (.memory "shared::cta to shared::cluster bulk copy must target another CTA")
+    | _ => throw (.memory "bulk copy cluster destination requires shared memory")
+  for access in [sourceAccess, destinationAccess] do
+    match access.footprint.space with
+    | .shared owner =>
+        if owner.cluster != issuer.cta.cluster then
+          throw (.memory "bulk copy shared target lies outside the issuing cluster")
+    | _ => pure ()
+  let read : Event SymbolicByte :=
+    { origin := .asynchronous issuer s.instruction 0 (2 * chunk)
+      kind := .memory
+        { issuer := .gpuThread issuer, kind := .load, attributes := attributes
+          read := some sourceAccess, write := none } }
+  let write : Event SymbolicByte :=
+    { origin := .asynchronous issuer s.instruction 0 (2 * chunk + 1)
+      kind := .memory
+        { issuer := .gpuThread issuer, kind := .store, attributes := attributes
+          read := none, write := some destinationAccess } }
+  return [read, write]
+
 /-- Each b128 element transports the actual 16 oracle-supplied bytes. Chunk
 enumeration assigns identities only: it creates no inter-chunk program order.
 This is not tensor-map addressing and does not infer payloads from a Post. -/
@@ -48,37 +85,8 @@ noncomputable def bulkCopyChunks (s : MachineState) (geometry : LaunchGeometry)
     (oracle : Oracle) (spec : BulkCopyInstruction)
     (source destination : BitVec 64) (chunks : Nat) :
     Except MachineFault (List (Event SymbolicByte)) := do
-  let issuer := geometry.threadId thread
-  let attributes := spec.semantics.attributes
-  let pieces ← (List.range chunks).mapM fun chunk => do
-    let payload ← readOracleBytes oracle (s.query + chunk) 16 (by decide)
-    let sourceAccess ← makeMemoryAccess environment issuer spec.route.source
-      (source + BitVec.ofNat 64 (16 * chunk)) payload 16
-    let destinationAccess ← makeMemoryAccess environment issuer spec.route.destination
-      (destination + BitVec.ofNat 64 (16 * chunk)) payload 16
-    if spec.route == .ctaToCluster then
-      match destinationAccess.footprint.space with
-      | .shared owner =>
-          if owner == issuer.cta then
-            throw (.memory "shared::cta to shared::cluster bulk copy must target another CTA")
-      | _ => throw (.memory "bulk copy cluster destination requires shared memory")
-    for access in [sourceAccess, destinationAccess] do
-      match access.footprint.space with
-      | .shared owner =>
-          if owner.cluster != issuer.cta.cluster then
-            throw (.memory "bulk copy shared target lies outside the issuing cluster")
-      | _ => pure ()
-    let read : Event SymbolicByte :=
-      { origin := .asynchronous issuer s.instruction 0 (2 * chunk)
-        kind := .memory
-          { issuer := .gpuThread issuer, kind := .load, attributes := attributes
-            read := some sourceAccess, write := none } }
-    let write : Event SymbolicByte :=
-      { origin := .asynchronous issuer s.instruction 0 (2 * chunk + 1)
-        kind := .memory
-          { issuer := .gpuThread issuer, kind := .store, attributes := attributes
-            read := none, write := some destinationAccess } }
-    return [read, write]
+  let pieces ← (List.range chunks).mapM fun chunk =>
+    s.bulkCopyChunk geometry thread environment oracle spec source destination chunk
   return pieces.flatten
 
 /-- The implicit complete-tx is an asynchronous object-control event, not an
