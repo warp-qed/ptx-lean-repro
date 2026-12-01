@@ -137,7 +137,12 @@ def completionSW (g : ExecutionGraph Byte) (x y : Nat) : Prop :=
     b.origin = .observer launch addr ∧ (∃ m, b.memory? = some m)) ∨
   (∃ a b p launch, g.event? x = some a ∧ g.event? y = some b ∧
     a.origin = .boundary launch ∧ a.kind = .boundary .kernelStart ∧
-    b.origin = .program p ∧ b.kind = .threadStart ∧ p.thread.launch = launch)
+    b.origin = .program p ∧ b.kind = .threadStart ∧ p.thread.launch = launch) ∨
+  (∃ a b thread instruction agent slot launch,
+    g.event? x = some a ∧ g.event? y = some b ∧
+    a.origin = .asynchronous thread instruction agent slot ∧
+    b.origin = .boundary launch ∧ b.kind = .boundary .kernelEnd ∧
+    thread.launch = launch)
 
 /-- Ordinary synchronization component. Not used as a complete Consistent
 predicate until all async, collective, proxy and matching rules are present. -/

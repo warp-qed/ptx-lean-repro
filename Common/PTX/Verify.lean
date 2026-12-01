@@ -144,3 +144,7 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.wgmma_group_contains_issuing_thread
 #print axioms PTX.Model.ExecutionGraph.wgmma_result_from_synchronized_actual_group
 #print axioms PTX.Model.ExecutionGraph.synchronized_wgmma_has_actual_register_wait
+
+#print axioms PTX.Model.ExecutionGraph.asynchronous_completion_sw
+#print axioms PTX.Model.ExecutionGraph.asynchronous_cause_to_observer
+#print axioms PTX.Model.ExecutionGraph.completion_proxy_does_not_refresh_tensormap

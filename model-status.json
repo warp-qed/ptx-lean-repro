@@ -600,6 +600,28 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "asynchronous API completion and observer causality",
+      "module": "Common/PTX/Completion.lean",
+      "implementation": "actual_async_event_to_matching_kernel_end_api_edge_and_derived_observer_cause_with_tensormap_exception",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "full Consistent and sequential composition pending",
+        "does not prove kernel termination"
+      ]
+    },
+    {
+      "name": "asynchronous completion and aliased observer regressions",
+      "module": "Tests/MemoryModel/Completion.lean",
+      "implementation": "twelve_component_proofs_including_conditional_observer_value_derivation",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

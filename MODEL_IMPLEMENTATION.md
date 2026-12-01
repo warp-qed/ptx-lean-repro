@@ -226,3 +226,11 @@ This follows pinned PTX 9.4 §§8.9.1.1, 9.7.10.28.2, 9.7.10.28.5.3 and 9.7.15.1
 The new 12 WGMMA event-path tests distinguish a real async proxy fence from a register fence, prove actual commit ranks, reject wait_group 1 as completion of the newest sole group, and derive generic buffer reuse ordering after wait_group 0. Three more bulk-history tests connect a two-byte WGMMA read to its containing completed 16-byte bulk transfer. The latter exercises the completion path shared by TMA, not a complete tensor-map descriptor/data execution or a 128-thread admitted WGMMA kernel.
 
 Remaining: full Consistent assembly; source-to-step and numerical-guard correspondence; cross-CTA WGMMA operand publication; directional proxy-pattern assembly; nonzero descriptor-base review; other instruction forms outside this backend. Full-model and semantic-certification flags remain false and migrations remain zero.
+
+### Stage 18: asynchronous agents at the API completion boundary
+
+The paper's §3.4 orders every kernel event before synchronized observer reads, including async data events that are outside the issuer's po. `completionSW` now includes the edge from an actual async event to the matching launch's kernel-end boundary. `Completion.lean` derives its API-to-observer causality through the ordinary/copy/WGMMA cause inclusions. This relies on the logical completion boundary used for completed executions; it proves neither termination nor an assumed final value.
+
+The completion-proxy component still excludes a tensormap destination. A new theorem proves that API synchronization alone cannot refresh that proxy, preserving the exception needed by future sequential composition.
+
+`Tests/MemoryModel/Completion.lean` contains 12 proofs. It constructs an async global write, thread exit, kernel-end boundary and aliased logical observer read. It proves the async write is outside issuer po but ordered by API completion, inventories actual memory events, rules out races for the disjoint virtual footprints, and derives the observer payload from source/value/causality laws. That last theorem is conditional on the common MemoryAxioms predicate; no full-Consistent witness or kernel non-vacuity is asserted. Full Consistent, composition and migrations are still pending.

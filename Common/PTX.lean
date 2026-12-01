@@ -40,3 +40,4 @@ import Common.PTX.RegisterAccess
 import Common.PTX.WgmmaProtocolCore
 import Common.PTX.WgmmaRegisters
 import Common.PTX.WgmmaProtocol
+import Common.PTX.Completion
