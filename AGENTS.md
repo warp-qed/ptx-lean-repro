@@ -30,7 +30,7 @@
 
 ## Continuous implementation and reporting (2026-12-01)
 
-- The user explicitly requests continued work until the complete model and migrations are implemented, with a progress report every 60 minutes.
+- The user explicitly requests continued work until the complete model and migrations are implemented, with a progress report every 120 minutes.
 - Keep the active goal running until the objective is actually complete. Do not stop at a foundation checkpoint or ask to continue.
 - Track the reporting deadline in .isolation/progress-schedule.json using UTC; present report times in Asia/Shanghai. Report implemented code, verification evidence, remaining scope and actual blockers separately.
 - A checkpoint commit or passing build does not change full_model_complete to true. Keep unsupported protocols/instructions explicit until their semantics are implemented and reviewed.

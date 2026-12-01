@@ -22,4 +22,15 @@ for proof in checks:
         raise SystemExit(result.returncode)
     if "sorryAx" in result.stdout:
         raise SystemExit("Rejected: proof depends on sorryAx")
+    print("Auditing all project theorem declarations visible in "+relative, flush=True)
+    audit_source = "import Lean\n" + proof.read_text() + "\n" + (ROOT/"scripts/axiom_audit_suffix.lean").read_text()
+    audit = subprocess.run(
+        ["lean", "-j1", "--stdin"], cwd=ROOT, env=os.environ.copy(),
+        input=audit_source, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, timeout=1800)
+    print(audit.stdout, end="", flush=True)
+    if audit.returncode:
+        raise SystemExit(audit.returncode)
+    if "sorryAx" in audit.stdout:
+        raise SystemExit("Rejected: project theorem audit found sorryAx")
 print(f"Model foundation audit and all {len(proofs)} kernel proof files checked by Lean.", flush=True)

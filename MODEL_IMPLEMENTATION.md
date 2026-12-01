@@ -142,3 +142,5 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - row 地址按规范检查 16-byte alignment；当前 SM75 及更早架构要求所有 lane 地址均有效的额外 target 检查仍未加入，不能据此声称完整目标架构合法性。论文 Ampere/Hopper 使用路径仍需完整模型及端到端迁移验证。
 - 完整 form/target/register/ABI 校验仍是缺项，尤其整数窄 load 对较宽寄存器的 sign/zero extension、参数和符号解析、cvta/cvt、地址窗口硬件有效性和完整 launch 限制。不能仅由当前后端编译成功认定这些已经处理。
 - TMA descriptor 的 opaque 对象表示/2D 地址与 swizzle、WGMMA、bulk completion 的非传递可见性、完整 Consistent、顺序 pipeline（含 tensormap 边界例外）和已有 kernel 迁移仍未完成。
+
+- 证明依赖审计扩为环境枚举：原始证明源文件先独立检查，再用 Lean 自身 collectAxioms 审核所有 Common/Kernels 模块及当前证明源中的 theorem declarations（包括生成的辅助定理），仅允许 propext/Classical.choice/Quot.sound。额外进行 native_decide 负向检查，确认其附加公理被拒绝。该枚举数量不是手写研究定理的数量，也不是语义忠实性证明。
