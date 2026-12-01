@@ -1,0 +1,35 @@
+
+import Common.PTX.Memory
+namespace PTX.Model.MachineState
+/-- All transferred byte payloads and allocation/translation checks come
+from the actual successful common memory-access constructor. -/
+theorem makeMemoryAccess_sound
+    (environment : MemoryEnvironment) (thread : ThreadId)
+    (space : AddressSpace) (raw : BitVec 64) (payload : EncodedScalar)
+    (alignment : Nat) (access : MemoryAccess SymbolicByte)
+    (h : makeMemoryAccess environment thread space raw payload alignment = .ok access) :
+    ∃ address, environment.addressing.resolve thread space raw = some address ∧
+      access.footprint.space = address.space ∧ access.footprint.base = address.offset ∧
+      access.footprint.size = payload.size ∧ HEq access.payload payload.bytes ∧
+      0 < alignment ∧ raw.toNat % alignment = 0 ∧ address.offset.toNat % alignment = 0 ∧
+      environment.addressing.footprintMatches thread space raw access.footprint ∧
+      ∀ i : Fin access.footprint.size,
+        (environment.layout (access.footprint.byteAt i)).isSome = true := by
+  classical
+  cases hr : environment.addressing.resolve thread space raw with
+  | none => simp [makeMemoryAccess,hr,bind,Except.bind,pure,Except.pure,throw,throwThe] at h
+  | some address =>
+    simp only [makeMemoryAccess,hr,bind,Except.bind,pure,Except.pure,throw,throwThe] at h
+    split at h
+    · cases h
+    · rename_i halign
+      split at h
+      · split at h
+        · split at h
+          · cases h
+            refine ⟨address,rfl,rfl,rfl,rfl,HEq.rfl,?_,?_,?_,?_,?_⟩
+            all_goals first | assumption | omega
+          · cases h
+        · cases h
+      · cases h
+end PTX.Model.MachineState

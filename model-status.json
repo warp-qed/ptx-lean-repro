@@ -1100,7 +1100,7 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "actual event-builder provenance is proved, complete successful eval provenance is being developed",
+        "contextual graph assembly bridge is being developed",
         "not a descriptor-cache refresh or transitive data-to-control BC edge",
         "full ISA correspondence final Consistent and kernel migration pending"
       ]
@@ -1116,6 +1116,25 @@
       "known_limitations": [
         "partial event/control fixture, not full TMA element inventory or rf/co witness",
         "not parsed-source execution or full-kernel admission"
+      ]
+    },
+    {
+      "name": "actual successful bulk and TMA interpreter event provenance",
+      "module": [
+        "Common/PTX/BulkExecutionRules.lean",
+        "Common/PTX/TmaExecutionRules.lean",
+        "Common/PTX/MemoryAccessRules.lean"
+      ],
+      "implementation": "six_generic_success_inversion_and_payload_allocation_translation_alignment_facts_without_expected_output_or_completion_premises",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "provenance and shape of actual evaluator results, not whole-kernel consistency or existence",
+        "arbitrary chunk element inventory and concrete successful async examples are being developed",
+        "full source target ABI correspondence final Consistent and migrations pending"
       ]
     }
   ]

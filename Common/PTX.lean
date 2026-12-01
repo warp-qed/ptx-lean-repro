@@ -46,3 +46,6 @@ import Common.PTX.ComponentConsistency
 import Common.PTX.SpecialRegisters
 
 import Common.PTX.MemorySpaceRules
+import Common.PTX.MemoryAccessRules
+import Common.PTX.TmaExecutionRules
+import Common.PTX.BulkExecutionRules
