@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import sys
 
 root = Path(__file__).resolve().parents[1]
 for p in [root/"Common.lean", root/"Kernels.lean", root/"Frontend.lean",
@@ -19,7 +20,18 @@ for entry in pin.get("additional_files", []):
     if not entry["modified"]:
         actual = hashlib.sha256((vendor/entry["local_path"]).read_bytes()).hexdigest()
         assert actual == entry["sha256"], entry["path"]
-print("Source audit: no placeholders/custom axioms; vendored parser and syntax hashes match.")
+    elif "sha256" in entry:
+        actual = hashlib.sha256((root/entry["derived_local_path"]).read_bytes()).hexdigest()
+        assert actual == entry["sha256"], entry["path"]
+sys.path.insert(0,str(vendor))
+from export_lean import export
+for kernel in sorted((root/"Kernels").glob("*/kernel.ptx")):
+    tree=kernel.with_name("Ptx.lean")
+    if tree.exists():
+        expected=export(kernel.read_bytes().decode("utf-8"),f"Kernels.{kernel.parent.name}.Source").encode("utf-8")
+        if tree.read_bytes()!=expected:
+            raise SystemExit(f"stale source AST: {tree}")
+print("Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.")
 
 # Coverage is an explicit claim inventory, not an automatic semantic proof.
 coverage = json.loads((root/"model-status.json").read_text())

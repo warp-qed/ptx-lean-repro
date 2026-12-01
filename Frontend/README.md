@@ -17,3 +17,14 @@ Tests/Frontend/Async.lean checks 37 preservation/rejection properties by Lean ke
 Bulk.lean extends the copy-family dispatcher with the four implemented linear bulk routes and incoming .tile/cta_group::1 2D TMA. Linear bulk decoding retains weak/relaxed semantics, scope, .b128 element type for strong operations, the actual mbarrier/group mechanism and optional 64-bit cache policy. Tensor decoding retains descriptor/coordinate operands, destination/barrier state space and optional cache policy. Multicast, report-on, ignore_oob, masks, alternate tensor ranks/modes, tensor stores and unsupported qualifiers remain explicit errors. Full entry ABI and target/version validation are unfinished, so this partial decoder is not a final program admission API.
 
 Tests/Frontend/Bulk.lean contains 35 component proofs. One uses the same tma2DEvents builder as the actual TMA backend to connect decoded source to distinct descriptor-group and data-complete-tx records. The public event builder proves the emitted completion's byte count and release.cluster asynchronous origin. It does not assert completion merely because an event is listed: candidate mbarrier history and publication rules still must validate the event.
+
+
+export_source.py reuses the pinned tx-verify source serializer and unchanged lean_wrap.py. Its adaptations use this project's syntax import, numeric generated definition names (PTX function names remain string data), a checked Lean namespace, Unicode-preserving strings and exact UTF-8 source bytes including CRLF in the source hash. The original and adapted file hashes are recorded in vendor/tx_verify/UPSTREAM.json. This remains an external Python translation step.
+
+Each existing kernel now owns Ptx.lean beside kernel.ptx, Kernel.lean and Proof.lean. The shared source audit regenerates and compares each present source tree; the default Kernels library builds them. Existing model/proof files are unchanged by adding an AST. Regenerate with:
+
+```bash
+bash scripts/run.sh python -I Frontend/export_source.py Kernels/TwoThreadAdd/kernel.ptx -o Kernels/TwoThreadAdd/Ptx.lean --namespace Kernels.TwoThreadAdd.Source
+```
+
+Add --check to compare without writing. Frontend/test_source_export.py runs seven preservation, chunking, escaping and explicit-rejection tests, including four generated Lean compilation fixtures. Passing them is not a verified-parser theorem or a kernel migration.

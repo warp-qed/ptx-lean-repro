@@ -168,3 +168,10 @@ Python 翻译器正确性未被 Lean 证明；本实例未进行 ptxas 汇编或
 `Proof.lean` 还包含 `removing_atomicity_admits_wrong_result` 和 `removing_counter_observation_admits_stale_result`：分别证明删去 NoSkipped 或 CounterObservation 后会出现错误候选执行。它们验证本模型中约束的作用，尚未验证这些约束由完整 PTX 推出。
 
 **当前结论是程序主体和功能结果与论文一致，受限单元模型下的证明已检查；尚不能声称完整复现论文的形式化语义。** 后续核心工作是定义从完整字节级执行到本例执行的投影，并证明允许执行集合的包含关系和最终观测保持。
+
+
+### PTX 原样语法树
+
+本目录的 [Ptx.lean](Ptx.lean) 由 kernel.ptx 自动导出，保留原始声明、作用域、谓词、opcode 和操作数拼写，并记录源文件 SHA-256。修改 PTX 后，公共 source audit 会拒绝陈旧的语法树；生成工具位于 Frontend/export_source.py，命名空间为 Kernels.SimpleMegakernel.Source。生成的语法树与本例的 PTX、规约、证明放在同一个目录。
+
+这只完成了源码绑定。当前 Proof.lean 的历史局部模型证明并未因此变成完整 PTX 模型证明；公共解释器解码、完整 Consistent 下的正确性与构造性存在性迁移仍未完成。

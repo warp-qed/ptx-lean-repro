@@ -323,3 +323,10 @@ Frontend/Operands.lean and Frontend/Async.lean add reducible source operand and 
 Frontend/Bulk.lean adds partial source lowering for implemented linear bulk transfers and incoming tiled 2D TMA, with a copy-family dispatcher that keeps group-control forms distinct and does not retry malformed transfers as other instructions. Scope/type/cache/completion and tensor coordinate/ownership metadata are preserved; unimplemented modifiers/forms are errors. Common/PTX/Tma2D.lean now uses tma2DEvents as its actual shared event assembly. Eight generic theorems expose the data mbarrier issue, independent descriptor bulk-group issue, descriptor read, implicit release.cluster complete-tx with map.transferBytes, event inventory, length, distinct agent identities and completion outside po. These are interpreter/event facts, not an assumption that the candidate has completed.
 
 Tests/Frontend/Bulk.lean adds 35 component checks, including accepted routes/control forms and rejected wrong mechanisms, strong-copy type/scope, coordinate widths/counts and unsupported features. Full source/ISA and target validation, full Consistent, sequential composition and kernel migration remain unfinished.
+
+
+### Preserved per-kernel source syntax
+
+Pinned source serialization utilities are now reused with documented import/naming/Unicode/namespace/IO adaptations. Both existing kernels own a generated Ptx.lean with the exact PTX source hash and preserved syntax; the shared audit compares regeneration, and the default library builds these ASTs. Seven cross-language preservation/rejection tests include four actual generated Lean fixtures. Python translation remains an external trust boundary. Adding an AST does not migrate the existing historical local proofs; both full-model migration counts remain zero.
+
+A further semantic review found that ordinary generic stores do not yet reject a resolved constant destination and strong ordinary loads/stores lack the resolved global/shared space restriction. This is tracked as a failed review finding pending the isolated correction; volatile.local must remain allowed.

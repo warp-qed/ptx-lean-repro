@@ -947,6 +947,55 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "pinned reusable PTX source syntax serialization",
+      "module": [
+        "Frontend/export_source.py",
+        "Frontend/vendor/tx_verify/export_lean.py",
+        "Frontend/vendor/tx_verify/lean_wrap.py"
+      ],
+      "implementation": "adapted_pinned_syntax_serializer_with_namespace_guard_numeric_definition_names_unicode_raw_byte_hash_and_stale_ast_checks",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "unverified Python source translation remains an external trust-boundary obligation",
+        "not a complete instruction entry ABI or target validator"
+      ]
+    },
+    {
+      "name": "per-kernel preserved source AST binding",
+      "module": [
+        "Kernels/TwoThreadAdd/Ptx.lean",
+        "Kernels/SimpleMegakernel/Ptx.lean"
+      ],
+      "implementation": "generated_unchanged_source_syntax_under_own_kernel_directory_with_checked_sha256_and_default_library_build",
+      "connected_to_step": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "historical kernel proofs still use their old local models",
+        "source trees do not constitute decoding or full-model migration"
+      ]
+    },
+    {
+      "name": "resolved ordinary memory-space legality review finding",
+      "module": "Common/PTX/Memory.lean",
+      "implementation": "known_incorrect_generic_store_to_constant_and_strong_private_or_readonly_load_acceptance_pending_correction",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "failed",
+      "known_limitations": [
+        "ordinary store must check the resolved destination is writable, including generic constant windows",
+        "relaxed/acquire/release ordinary access requires resolved global/shared storage",
+        "volatile local access remains legal; full source/target/ABI validation pending"
+      ]
     }
   ]
 }

@@ -231,3 +231,10 @@ $$
 本例在 [Kernel.lean](Kernel.lean) 中采用对齐 u32 单元、两线程直线程序的局部模型。`ReadSource` 允许读值来自候选中的任意同地址写，`ObserverOK` 对存在不同写值的地址不限定最终值；本证明分别用“输入无人写”和“输出写值唯一”避开了这些情形。未实现完整 PTX 弱内存公理，也未证明该局部模型对完整 PTX ISA 的覆盖或精化关系。
 
 Python 翻译器的正确性未被 Lean 证明；本例也尚未通过 ptxas 汇编或 A100 实机执行验证。所有本例特化定义、适配器和证明均保留在本目录。
+
+
+### PTX 原样语法树
+
+本目录的 [Ptx.lean](Ptx.lean) 由 kernel.ptx 自动导出，保留原始声明、作用域、谓词、opcode 和操作数拼写，并记录源文件 SHA-256。修改 PTX 后，公共 source audit 会拒绝陈旧的语法树；生成工具位于 Frontend/export_source.py，命名空间为 Kernels.TwoThreadAdd.Source。生成的语法树与本例的 PTX、规约、证明放在同一个目录。
+
+这只完成了源码绑定。当前 Proof.lean 的历史局部模型证明并未因此变成完整 PTX 模型证明；公共解释器解码、完整 Consistent 下的正确性与构造性存在性迁移仍未完成。

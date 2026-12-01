@@ -18,6 +18,7 @@ for kernel_dir in "$PTX_REPRO_ROOT"/Kernels/*/; do
 done
 {
   lake build </dev/null
+  lake env python -I Frontend/test_source_export.py </dev/null
   lake env python -I scripts/check_proofs.py </dev/null
 } 2>&1 | tee "$TMPDIR/last-check.log"
 if grep -q "sorryAx" "$TMPDIR/last-check.log"; then

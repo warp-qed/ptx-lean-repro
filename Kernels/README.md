@@ -12,6 +12,7 @@ Kernels/
 └── <KernelName>/
     ├── README.md          # 这个 kernel 算什么、约束是什么、证明怎样完成
     ├── kernel.ptx         # 被证明的 PTX 源码
+    ├── Ptx.lean           # 可选：本目录 PTX 原样语法树及源码哈希；不等于已完成语义解码
     ├── Kernel.lean        # 程序、Pre/Post，以及本例特化定义
     ├── Proof.lean         # 本例全部引理、正确性与存在性证明
     ├── export_kernel.py   # 可选：本例专用解码/生成适配器
@@ -28,6 +29,7 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 | 文件 | 应包含的内容 |
 | --- | --- |
 | `kernel.ptx` | 实际对应于证明的指令序列、参数声明和启动相关声明。 |
+| `Ptx.lean`（可选） | 通用导出器生成的 PTX 语法树，保留声明、作用域、谓词、指令与操作数原始拼写，并记录源文件 SHA-256；它与本例其他材料放在一起。 |
 | `Kernel.lean` | 本例的程序表示与 `Pre/Post`；依赖的启动配置、数据布局、语义扩展或局部模型也集中于此。程序由工具生成时，生成区与手写规约用标记分隔。 |
 | `Proof.lean` | 线程轨迹、读值来源、同步或写入约束等本例需要的引理，以及最终正确性和合法完成执行存在性定理。一个 kernel 的证明集中在本文件。 |
 | `README.md` | 从该 kernel 的计算出发，解释代码与证明如何对应；给出真实引理名称和源码链接。 |
@@ -64,3 +66,5 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 ## 完整模型迁移状态
 
 现有 TwoThreadAdd 与 SimpleMegakernel 均为历史局部模型实例，尚未迁移。新通用定义正在 Common/PTX/ 重建；只添加类型或导入模块不算迁移。一个 kernel 必须使用统一解释器生成事件，并在完整的一致性谓词下重证正确性和存在性后，才能记为迁移完成。kernel 的 PTX、规约和全部专用证明仍保留在本目录的一般结构内。
+
+现有两个目录已加入 Ptx.lean。共享 source audit 会重新生成并比较语法树，Lake 默认构建也会检查这些文件。语法树只是源码绑定；现有 Proof.lean 仍使用历史局部模型，尚未完成完整公共模型的解码及证明迁移。更改 kernel.ptx 后，应使用 Frontend/export_source.py 更新本目录 Ptx.lean；--check 只核对而不写入。

@@ -127,6 +127,20 @@
       "sha256": "637bd16450739a27a157df5ccd27088314ffe62b7ad7324346d1c23ca44048ac",
       "license": "Apache-2.0",
       "use": "lexical subset adapted in Frontend/Lexical.lean; not the upstream model"
+    },
+    {
+      "name": "tx-verify Tools/lean_wrap.py",
+      "url": "https://github.com/mlc-ai/tx-verify/blob/399dad554150824bb6e3784d8479808ff0c10e7b/Tools/lean_wrap.py",
+      "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+      "sha256": "a76dd75058f321ae95175be86a2fd8e4e1f30f74878652ef7d590decc5ffda39",
+      "role": "source syntax serialization only; not the paper artifact or imported memory model"
+    },
+    {
+      "name": "tx-verify Tools/export_lean.py",
+      "url": "https://github.com/mlc-ai/tx-verify/blob/399dad554150824bb6e3784d8479808ff0c10e7b/Tools/export_lean.py",
+      "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+      "sha256": "539596fda08cb4cf88739545056bfa009b32384e6df435c10afdc606679522c5",
+      "role": "source syntax serialization only; not the paper artifact or imported memory model"
     }
   ]
 }

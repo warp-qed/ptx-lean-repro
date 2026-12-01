@@ -1,0 +1,92 @@
+"""Exercise source serialization across the Python/Lean trust boundary.
+
+These executable fixtures verify preservation, escaping, chunk joining and
+explicit rejection. They do not prove that the parser/serializer is verified.
+"""
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+VENDOR = ROOT / "Frontend/vendor/tx_verify"
+sys.path.insert(0, str(VENDOR))
+from export_lean import export
+
+class SourceExport(unittest.TestCase):
+    def check_lean(self, source, assertions, namespace="ExportFixture.Test"):
+        generated = export(source, namespace)
+        with tempfile.TemporaryDirectory(prefix="source-export-", dir=ROOT/".isolation") as directory:
+            path = Path(directory)/"Source.lean"
+            path.write_text(generated+"\nset_option maxRecDepth 4096\n"+assertions+"\n",encoding="utf-8")
+            result = subprocess.run(["lean","-j1",str(path)],cwd=ROOT,env=os.environ.copy(),
+                stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=1800)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertNotIn("sorryAx",result.stdout)
+        return generated
+
+    def test_crlf_unicode_reserved_name(self):
+        source = ('.version 7.0\r\n.target sm_80\r\n.address_size 64\r\n'
+                  '.file 1 "模型😀.cu"\r\n.visible .entry module() { ret; }\r\n')
+        digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
+        self.check_lean(source,
+            'example : ExportFixture.Test.sourceFunction0.name = "module" := rfl\n'
+            f'example : ExportFixture.Test.module.sourceSha256 = "{digest}" := rfl\n'
+            'example : ExportFixture.Test.module.directives[3]? = '
+            'some [".file","1","\\\"模型😀.cu\\\""] := rfl')
+
+    def test_scopes_guards_and_operand_structure(self):
+        source = ('.version 7.0\n.target sm_80\n.address_size 64\n'
+          '.visible .entry copy() { .reg .pred %p; { '
+          '@!%p cp.async.ca.shared.global [%dst+16], [%src], 16, 4; } ret; }\n')
+        self.check_lean(source,
+          'example : ExportFixture.Test.sourceFunction0.body = ['
+          '.declaration [".reg",".pred","%p"],'
+          '.scope [.instruction (some ("%p",true)) "cp.async.ca.shared.global" ['
+          '.address [.offset "+" (.register "%dst") (.literal "16")],'
+          '.address [.register "%src"],.literal "16",.literal "4"]],'
+          '.instruction none "ret" []] := rfl')
+
+    def test_chunked_function_body(self):
+        source = ('.version 7.0\n.target sm_80\n.address_size 64\n'
+          '.visible .entry long_name() {\n' + 'mov.u32 %r0, 0;\n'*600 + 'ret; }\n')
+        self.check_lean(source,
+            'example : ExportFixture.Test.sourceFunction0.body.length = 601 := rfl\n'
+            'example : ExportFixture.Test.sourceFunction0.body[600]? = '
+            'some (.instruction none "ret" []) := rfl')
+        self.assertEqual(export(source,"ExportFixture.Test"),export(source,"ExportFixture.Test"))
+
+    def test_source_name_is_data_not_lean_code(self):
+        source = '.version 7.0\n.target sm_80\n.address_size 64\n.visible .entry $kernel() { ret; }\n'
+        self.check_lean(source,
+            'example : ExportFixture.Test.sourceFunction0.name = "$kernel" := rfl')
+
+    def test_invalid_namespace_rejected(self):
+        with self.assertRaises(ValueError):
+            export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")
+
+    def test_external_declaration_rejected(self):
+        with self.assertRaises(ValueError):
+            export('.extern .func external();',"ExportFixture.Test")
+
+    def test_cli_check_detects_stale_source(self):
+        with tempfile.TemporaryDirectory(prefix="source-export-cli-",dir=ROOT/".isolation") as directory:
+            source=Path(directory)/"source.ptx";output=Path(directory)/"Source.lean"
+            source.write_bytes(b'.visible .entry k() { ret; }\r\n')
+            command=[sys.executable,"-I",str(ROOT/"Frontend/export_source.py"),str(source),
+                "-o",str(output),"--namespace","ExportFixture.Test"]
+            first=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=1800)
+            self.assertEqual(first.returncode,0,first.stdout+first.stderr)
+            check=subprocess.run(command+["--check"],cwd=ROOT,capture_output=True,text=True,timeout=1800)
+            self.assertEqual(check.returncode,0,check.stdout+check.stderr)
+            source.write_bytes(b'.visible .entry k() { exit; }\r\n')
+            stale=subprocess.run(command+["--check"],cwd=ROOT,capture_output=True,text=True,timeout=1800)
+            self.assertNotEqual(stale.returncode,0)
+            self.assertIn("stale/missing source AST",stale.stderr+stale.stdout)
+
+if __name__ == "__main__":
+    unittest.main()

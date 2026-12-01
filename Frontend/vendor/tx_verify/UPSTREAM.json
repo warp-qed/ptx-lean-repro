@@ -18,6 +18,20 @@
       "original_sha256": "637bd16450739a27a157df5ccd27088314ffe62b7ad7324346d1c23ca44048ac",
       "modified": true,
       "reused_parts": "literal and register lexical utilities; independent Literal datatype and namespace; no upstream model/ISA grammar"
+    },
+    {
+      "path": "Tools/lean_wrap.py",
+      "local_path": "lean_wrap.py",
+      "sha256": "a76dd75058f321ae95175be86a2fd8e4e1f30f74878652ef7d590decc5ffda39",
+      "modified": false
+    },
+    {
+      "path": "Tools/export_lean.py",
+      "derived_local_path": "Frontend/vendor/tx_verify/export_lean.py",
+      "original_sha256": "539596fda08cb4cf88739545056bfa009b32384e6df435c10afdc606679522c5",
+      "sha256": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
+      "modified": true,
+      "reused_parts": "operand/statement/module syntax serializer and chunking; adapted imports/license path, numeric generated definition names, namespace validation, Unicode and byte-preserving IO; removed upstream style-linter coupling"
     }
   ]
 }
