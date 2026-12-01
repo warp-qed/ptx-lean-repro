@@ -56,11 +56,42 @@ def ScalarType.accepts (ty : ScalarType) (value : Scalar) : Prop :=
   | .float f, .real g _ => f = g
   | _, _ => False
 
+instance (ty : ScalarType) (value : Scalar) : Decidable (ty.accepts value) := by
+  cases ty <;> cases value <;> simp only [ScalarType.accepts] <;> infer_instance
+
 /-- Predicates have no direct scalar-memory encoding in PTX. -/
 def ScalarType.memoryBytes : ScalarType → Option Nat
   | .pred => none
   | .raw w | .unsigned w | .signed w => some w.bytes
   | .float f => some f.bytes
+
+
+structure EncodedScalar where
+  size : Nat
+  positive : 0 < size
+  bytes : Fin size → SymbolicByte
+
+def encodeInteger (width : IntegerWidth) (value : BitVec width.bits) : EncodedScalar :=
+  { size := width.bytes
+    positive := by cases width <;> decide
+    bytes := integerBytes width.bytes (value.cast width.bits_eq) }
+
+def encodeBitScalar (width : IntegerWidth) : Scalar → Option EncodedScalar
+  | .bits n value =>
+      if h : n = width.bits then some (encodeInteger width (value.cast h)) else none
+  | _ => none
+
+/-- Typed byte encoding used by oracle-driven loads and ordinary stores.
+No arbitrary integer value is converted to a real or vice versa. -/
+def encodeMemoryValue (type : ScalarType) (value : Scalar) : Option EncodedScalar :=
+  match type with
+  | .pred => none
+  | .raw w | .unsigned w | .signed w => encodeBitScalar w value
+  | .float f =>
+      match value with
+      | .real g x =>
+          if g = f then some ⟨f.bytes, f.bytes_positive, realBytes f x⟩ else none
+      | _ => none
 
 /- Observable equality of encoded scalar bytes determines the register value;
 the signed/raw distinction belongs to the instruction, not to byte storage. -/

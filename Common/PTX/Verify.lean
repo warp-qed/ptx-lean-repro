@@ -21,3 +21,8 @@ of the PTX model or migration of either kernel. -/
 
 #print axioms PTX.Model.bitBytes_injective
 #print axioms PTX.Model.integerBytes_injective
+
+#print axioms PTX.Model.div_zero_allows_every_word
+#print axioms PTX.Model.rem_zero_allows_every_word
+#print axioms PTX.Model.MachineState.stepScalar_false_guard
+#print axioms PTX.Model.MachineState.runScalar_after_exit

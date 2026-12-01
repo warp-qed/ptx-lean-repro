@@ -80,8 +80,9 @@
     },
     {
       "name": "supported instruction inventory and small-step interpreter",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "partial_scalar_backend",
+      "semantic_review": "pending",
+      "module": "Common/PTX/Machine.lean"
     },
     {
       "name": "release/acquire synchronization",
@@ -153,6 +154,36 @@
       "name": "TwoThreadAdd migration",
       "implementation": "not_implemented",
       "semantic_review": "not_applicable"
+    },
+    {
+      "name": "scalar arithmetic and unspecified integer outcomes",
+      "module": "Common/PTX/Arithmetic.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "scalar instruction vocabulary",
+      "module": "Common/PTX/Instruction.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "generic and state-space address resolution",
+      "module": "Common/PTX/Addressing.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "oracle-driven scalar load/store events",
+      "module": "Common/PTX/Memory.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "scalar atomic read-modify-write events",
+      "module": "Common/PTX/Atomic.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
     }
   ]
 }
