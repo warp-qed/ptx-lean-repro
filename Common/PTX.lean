@@ -33,3 +33,4 @@ import Common.PTX.MmaProtocol
 import Common.PTX.LdMatrixProtocol
 import Common.PTX.BulkCompletion
 import Common.PTX.CopyMBarrierProtocol
+import Common.PTX.WgmmaLayout

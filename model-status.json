@@ -329,6 +329,40 @@
       "lean_build_passed": true,
       "semantic_tests_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "byte-unit 16B-sector swizzle permutation",
+      "module": "Common/PTX/Swizzle.lean",
+      "implementation": "pure_permutation_involution_injectivity_sector_position_proved",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA descriptor and canonical byte offsets",
+      "module": [
+        "Common/PTX/WgmmaDescriptor.lean",
+        "Common/PTX/WgmmaLayout.lean"
+      ],
+      "implementation": "partial_raw_fields_unit_roundtrips_pre_swizzle_offsets_no_complete_swizzled_address_decoder",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "nonzero base-offset operand address interpretation pending",
+        "no WGMMA data or result backend connected"
+      ]
+    },
+    {
+      "name": "shared layout component regression tests",
+      "module": "Tests/MemoryModel/SharedLayout.lean",
+      "implementation": "eleven_unit_and_official_table_regressions_not_end_to_end",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

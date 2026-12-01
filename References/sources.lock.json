@@ -45,6 +45,52 @@
           "sha256": "4e09069301b7ac3825ee7a3048ce561d6d163349159169cb92faebbb767fef82"
         }
       ]
+    },
+    {
+      "repository": "https://github.com/NVIDIA/cutlass",
+      "revision": "3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc",
+      "role": "Auxiliary reference for descriptor/swizzle unit checks; PTX ISA 9.4 remains normative",
+      "files": [
+        {
+          "path": "include/cute/swizzle.hpp",
+          "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/swizzle.hpp",
+          "sha256": "b2a7a78d24f812490cf728bbe33f5243790afe7695ec903d0177cc0d4237b2b8",
+          "file": "cutlass-include_cute_swizzle.hpp"
+        },
+        {
+          "path": "include/cute/pointer_flagged.hpp",
+          "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/pointer_flagged.hpp",
+          "sha256": "0ce035a52b03c508a2db2e01a64eab776dbafefae4b50f525c339dfe7dbcb3a8",
+          "file": "cutlass-include_cute_pointer_flagged.hpp"
+        },
+        {
+          "path": "include/cute/atom/mma_traits_sm90_gmma.hpp",
+          "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/atom/mma_traits_sm90_gmma.hpp",
+          "sha256": "1acfb89aa944aa3eef8ab581d886b589d5df92262535a75864b986bc313ac7fb",
+          "file": "cutlass-include_cute_atom_mma_traits_sm90_gmma.hpp"
+        },
+        {
+          "path": "include/cute/arch/mma_sm90_desc.hpp",
+          "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/arch/mma_sm90_desc.hpp",
+          "sha256": "3540a3dbf6aeb7e7d0ed5d840fb554c65f9b5ab30b5185ee0e5255717eb2fdfb",
+          "file": "cutlass-include_cute_arch_mma_sm90_desc.hpp"
+        }
+      ],
+      "name": "NVIDIA CUTLASS descriptor and CuTe swizzle reference"
+    },
+    {
+      "name": "CUDA Driver API",
+      "version": "13.4.2",
+      "url": "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-driver-api/cuda_driver_api/group__CUDA__TENSOR__MEMORY.html",
+      "sha256": "f00a01c79f02eb93accee941c5da51c5daff0831de7fe01d9321e89afee8bdf1",
+      "role": "Auxiliary TMA host descriptor/layout source; PTX ISA 9.4 remains normative"
+    },
+    {
+      "name": "CUDA Programming Guide async copies",
+      "version": "13.4.2",
+      "url": "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/04-special-topics/async-copies.html",
+      "sha256": "0a9b465bd49692769c5976d7108ef5b33bd478b6e9e9dd35dd46029e468d9aa4",
+      "role": "Auxiliary TMA host descriptor/layout source; PTX ISA 9.4 remains normative"
     }
   ]
 }

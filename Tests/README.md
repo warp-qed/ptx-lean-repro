@@ -3,3 +3,5 @@
 AsyncCopy 检查事务完成、mbarrier phase/wait、pending reservation 和 proxy/scope 保留。通过 scripts/check.sh 在 hina 隔离环境中运行，每个 Lean 测试源文件及其全部项目 theorem 依赖都单独检查。
 
 当前没有统一 Consistent 的端到端 litmus 通过声明；组件测试不能替代语义对应审核。
+
+SharedLayout 逐字节检查 PTX swizzle 表、descriptor 字段/单位与官方 canonical layout 示例；任意 swizzled descriptor 地址解释和完整 TMA/WGMMA 验证仍未完成。

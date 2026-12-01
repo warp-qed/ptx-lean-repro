@@ -155,3 +155,13 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - 完成来源/隐式可见性组件尚未接入最终 Consistent；TMA tensor-map/2D 地址、swizzle、multicast、ignore_oob、cp_mask、v1 report-on 及完整目标架构合法性仍是缺项，不以默认值或回调替代。WGMMA descriptor/地址研究仍保留在后续原目标中，本次不按“终极要求”重排架构。
 - Tests/MemoryModel/AsyncCopy.lean 增加 10 条局部语义回归：部分事务不能完成、全部事务完成并重置、tx 与 arrival 计数分离、wait 成功与 parity、proxy/scope 保留、默认 arrival 的零净 pending 效果、noinc 和计数溢出。它们检查组件，不能算作统一 Consistent 的端到端 litmus。
 - scripts/check_proofs.py 将所有 Tests/**/*.lean 纳入独立 Lean 检查及全 theorem 依赖审计；源码占位扫描也包含 Tests。完整模型标志仍为 false，kernel 迁移仍为 0。
+
+## 2026-12-02 第十阶段：descriptor 单位与 shared swizzle 数学
+
+- Swizzle 将 CuTe Swizzle<B,4,3> 明确解释为 byte-address permutation，独立证明 source bits 不变、两次 swizzle 还原、单射性和每个 16-byte sector 内的字节位置不变。证明使用 Lean 普通逻辑/位向量引理，不使用 native_decide/bv_decide 的附加原生公理。
+- WgmmaDescriptor 保留全部 raw 64 bits 并解析五个已定义字段，构造器仅主动置零未使用字段。已证明字段 encode/decode 往返、14-bit field 与 byte offset 的 16-byte 单位往返。base offset 的非零值不会被丢弃。
+- wgmmaBaseFromPatternStart 按规范区分重复周期边界上的零值与其余位置的位提取值；32/64B 模式不能无条件套用 (start>>7)&7 代替整个条件规则。
+- WgmmaLayout 按 PTX 9.4 canonical layout table 计算 8/16/32-bit 元素的 K/MN-major pre-swizzle byte offsets，并给出非 swizzle 的自然数地址（不截断溢出信息）。
+- **尚未实现**：任意 raw descriptor（尤其非零 base offset）对应的完整 swizzled operand address。现有 canonical offset 与 pure XOR permutation 不能未经论证直接拼成地址解码器；也不能将 CUTLASS 辅助实现中的 base_offset=0 限制当作一般语义。WGMMA 的操作数事件、结果与同步后端仍未接入。
+- SharedLayout 逐字节检查规范的三种 swizzle 表，并以官方 Figure 169/172 的 tf32/bf16 案例检查 LBO/SBO/元素单位。测试共 11 条；它们不构成 WGMMA 端到端证明。
+- CUTLASS 源提交及 CUDA 13.4.2 Driver API/Programming Guide 补充资料按修订与哈希固定，PTX 9.4 仍是语义基准。后两份资料用于继续实现 TMA 的 opaque tensor-map、tile 地址、遍历与非零 swizzle 起点，不以当前未固定版本替换规范。

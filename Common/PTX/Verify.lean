@@ -89,3 +89,11 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.relaxed_wait_does_not_publish_bulk
 #print axioms PTX.Model.ExecutionGraph.copy_mbarrier_tracks_only_earlier_copy
 #print axioms PTX.Model.ExecutionGraph.copy_mbarrier_needs_acquiring_wait
+
+#print axioms PTX.Model.swizzle16_involution
+#print axioms PTX.Model.swizzle16_injective
+#print axioms PTX.Model.swizzle16_keeps_byte_within_sector
+#print axioms PTX.Model.wgmma_descriptor_fields_roundtrip
+#print axioms PTX.Model.descriptor_byte_unit_roundtrip
+#print axioms PTX.Model.wgmma_canonical_origin
+#print axioms PTX.Model.wgmma_unswizzled_origin
