@@ -823,6 +823,50 @@
         "no full rf/co memory witness or kernel admission",
         "not a parsed PTX kernel"
       ]
+    },
+    {
+      "name": "reused PTX source AST and kernel reducible lexical register utilities",
+      "module": [
+        "Frontend/vendor/tx_verify/Syntax.lean",
+        "Frontend/Lexical.lean"
+      ],
+      "implementation": "unmodified_source_ast_and_adapted_literal_register_subset_only",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "not complete instruction decoding or source-to-step correspondence",
+        "entry ABI launch directives lexical scope and full type validation pending",
+        "upstream ISA 9.5 grammar and memory model not imported"
+      ]
+    },
+    {
+      "name": "source literal and register declaration regressions",
+      "module": "Tests/Frontend/Lexical.lean",
+      "implementation": "thirty_two_kernel_reduction_checks_of_literal_values_rejections_register_ids_widths_and_overlaps",
+      "connected_to_step": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "volatile warp special-register semantic review finding",
+      "module": [
+        "Common/PTX/Instruction.lean",
+        "Common/PTX/Machine.lean"
+      ],
+      "implementation": "known_incorrect_geometric_warpId_and_nwarpId_mapping_pending_replacement",
+      "connected_to_step": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "failed",
+      "known_limitations": [
+        "PTX warpid can change during execution and must not be fixed to logical tid/32",
+        "nwarpid is the maximum identifier count, not the current CTA warp count",
+        "replace with oracle samples and hardware placement/count constraints; logical ThreadId.warp grouping remains geometric"
+      ]
     }
   ]
 }

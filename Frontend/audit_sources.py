@@ -5,7 +5,8 @@ import json
 import re
 
 root = Path(__file__).resolve().parents[1]
-for p in [root/"Common.lean", root/"Kernels.lean", *sorted((root/"Common").rglob("*.lean")),
+for p in [root/"Common.lean", root/"Kernels.lean", root/"Frontend.lean",
+          *sorted((root/"Frontend").rglob("*.lean")), *sorted((root/"Common").rglob("*.lean")),
           *sorted((root/"Kernels").rglob("*.lean")), *sorted((root/"Tests").rglob("*.lean"))]:
     # A conservative source gate; #print axioms and Lean checking remain necessary.
     source = p.read_text(encoding="utf-8")
@@ -14,7 +15,11 @@ for p in [root/"Common.lean", root/"Kernels.lean", *sorted((root/"Common").rglob
 vendor = root/"Frontend/vendor/tx_verify"
 pin = json.loads((vendor/"UPSTREAM.json").read_text())
 assert pin["sha256"] == hashlib.sha256((vendor/"parse_ptx.py").read_bytes()).hexdigest()
-print("Source audit: no placeholders/custom axiom declarations; parser hash matches.")
+for entry in pin.get("additional_files", []):
+    if not entry["modified"]:
+        actual = hashlib.sha256((vendor/entry["local_path"]).read_bytes()).hexdigest()
+        assert actual == entry["sha256"], entry["path"]
+print("Source audit: no placeholders/custom axioms; vendored parser and syntax hashes match.")
 
 # Coverage is an explicit claim inventory, not an automatic semantic proof.
 coverage = json.loads((root/"model-status.json").read_text())

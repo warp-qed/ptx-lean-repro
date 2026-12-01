@@ -10,7 +10,7 @@ proofs = sorted((ROOT/"Kernels").glob("*/Proof.lean"))
 if not proofs:
     raise SystemExit("No kernel proofs found")
 tests = sorted((ROOT/"Tests").rglob("*.lean"))
-checks = [ROOT/"Common/PTX/Verify.lean", *tests, *proofs]
+checks = [ROOT/"Common/PTX/Verify.lean", ROOT/"Frontend/Verify.lean", *tests, *proofs]
 for proof in checks:
     relative = str(proof.relative_to(ROOT))
     print("Checking "+relative, flush=True)

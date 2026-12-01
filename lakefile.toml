@@ -1,6 +1,6 @@
 name = "ptx-lean-repro"
 version = "0.1.0"
-defaultTargets = ["Common", "Common.PTX", "Kernels"]
+defaultTargets = ["Common", "Common.PTX", "Frontend", "Kernels"]
 weakLeanArgs = ["-j1"]
 
 [[lean_lib]]
@@ -9,6 +9,9 @@ name = "Common"
 [[lean_lib]]
 name = "Kernels"
 globs = ["Kernels"]
+
+[[lean_lib]]
+name = "Frontend"
 
 [[require]]
 name = "mathlib"

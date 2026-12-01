@@ -111,6 +111,22 @@
           "sha256": "a85a8810054e3127932d45c6aa1ab475f029fb2d3a802ea3f876eff9beb5f7be"
         }
       ]
+    },
+    {
+      "name": "TxVerify source syntax",
+      "url": "https://raw.githubusercontent.com/mlc-ai/tx-verify/399dad554150824bb6e3784d8479808ff0c10e7b/Core/Source/Syntax.lean",
+      "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+      "sha256": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
+      "license": "Apache-2.0",
+      "use": "unmodified generic AST reused; no ISA grammar"
+    },
+    {
+      "name": "TxVerify lexical and register utilities",
+      "url": "https://raw.githubusercontent.com/mlc-ai/tx-verify/399dad554150824bb6e3784d8479808ff0c10e7b/Core/Source/Operand.lean",
+      "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+      "sha256": "637bd16450739a27a157df5ccd27088314ffe62b7ad7324346d1c23ca44048ac",
+      "license": "Apache-2.0",
+      "use": "lexical subset adapted in Frontend/Lexical.lean; not the upstream model"
     }
   ]
 }

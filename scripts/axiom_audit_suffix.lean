@@ -15,6 +15,7 @@ run_cmd do
           | some index =>
               let moduleName := environment.header.moduleNames[index]!.toString
               moduleName == "Common" || moduleName.startsWith "Common." ||
+                moduleName == "Frontend" || moduleName.startsWith "Frontend." ||
                 moduleName == "Kernels" || moduleName.startsWith "Kernels." ||
                 moduleName == "Tests" || moduleName.startsWith "Tests."
         if owned then

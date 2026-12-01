@@ -4,5 +4,20 @@
   "path": "Tools/parse_ptx.py",
   "license": "Apache-2.0",
   "sha256": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
-  "note": "Unmodified parser only. This is independent related work, not claimed as the original paper artifact."
+  "note": "Unmodified parser only. This is independent related work, not claimed as the original paper artifact.",
+  "additional_files": [
+    {
+      "path": "Core/Source/Syntax.lean",
+      "local_path": "Syntax.lean",
+      "sha256": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
+      "modified": false
+    },
+    {
+      "path": "Core/Source/Operand.lean",
+      "derived_local_path": "Frontend/Lexical.lean",
+      "original_sha256": "637bd16450739a27a157df5ccd27088314ffe62b7ad7324346d1c23ca44048ac",
+      "modified": true,
+      "reused_parts": "literal and register lexical utilities; independent Literal datatype and namespace; no upstream model/ISA grammar"
+    }
+  ]
 }
