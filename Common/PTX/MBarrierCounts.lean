@@ -70,6 +70,8 @@ phase transition. -/
 inductive MBarrierCountUpdate where
   | arrive (count : Nat) (drop : Bool) (expectTransactions : Nat) (noComplete : Bool)
   | expectTx (count : Nat)
+  /-- Internal pending-count reservation of cp.async.mbarrier.arrive. -/
+  | expectArrival (count : Nat)
   | completeTx (count : Nat)
   deriving DecidableEq, Repr
 
@@ -94,6 +96,8 @@ def MBarrierCounts.rawUpdate (s : MBarrierCounts) (operation : MBarrierCountUpda
         pending := s.pending - count
         transactions := s.transactions + tx }
       return (next, noComplete)
+  | .expectArrival count =>
+      return ({ s with pending := s.pending + count }, false)
   | .expectTx count =>
       if (count : Int) > mbarrierTransactionLimit then throw .transactionOperandOutOfRange
       return ({ s with transactions := s.transactions + count }, false)

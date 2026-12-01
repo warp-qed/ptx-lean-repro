@@ -15,7 +15,8 @@ run_cmd do
           | some index =>
               let moduleName := environment.header.moduleNames[index]!.toString
               moduleName == "Common" || moduleName.startsWith "Common." ||
-                moduleName == "Kernels" || moduleName.startsWith "Kernels."
+                moduleName == "Kernels" || moduleName.startsWith "Kernels." ||
+                moduleName == "Tests" || moduleName.startsWith "Tests."
         if owned then
           let axioms ← collectAxioms name
           for axiomName in axioms do

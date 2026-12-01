@@ -144,3 +144,14 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - TMA descriptor 的 opaque 对象表示/2D 地址与 swizzle、WGMMA、bulk completion 的非传递可见性、完整 Consistent、顺序 pipeline（含 tensormap 边界例外）和已有 kernel 迁移仍未完成。
 
 - 证明依赖审计扩为环境枚举：原始证明源文件先独立检查，再用 Lean 自身 collectAxioms 审核所有 Common/Kernels 模块及当前证明源中的 theorem declarations（包括生成的辅助定理），仅允许 propext/Classical.choice/Quot.sound。额外进行 native_decide 负向检查，确认其附加公理被拒绝。该枚举数量不是手写研究定理的数量，也不是语义忠实性证明。
+
+## 2026-12-02 第九阶段：bulk 数据与 mbarrier 完成来源（尚非完整异步模型）
+
+- BulkCopy 将非 tensor、非 multicast 的四种线性复制方向接到统一 step。weak 与 relaxed 的语义/scope 和 async proxy 保留；按 16-byte 元素运输实际 Oracle 字节，数据 read/write 不进入 issuer 的 po，chunk 枚举不制造彼此顺序。relaxed b128 的元素粒度来自 PTX 9.4 §9.7.10.28.4.1；weak 版本的分解粒度及与 race/taint 的对应仍须语义复核。
+- incoming copy 生成与实际传输字节数一致的异步 mbarrier complete-tx，outgoing copy 使用 bulk group；两者没有共用错误的 wait family。BulkCompletionProtocol 验证 complete-tx 的来源和唯一性，MBarrierProtocol 负责其实际对象生命周期/phase/计数更新。
+- BulkCompletion 区分“成功观察完成”与“acquire 发布可见性”。完成必须落在实际对象历史的同一 lifetime 和已完成 primary phase；conditional wait 还需实际 report/phase 对应。bulkRequestedBeforeRelease 是规范明确给出的充分模式，尚未声称穷尽所有异步可见性路径。
+- 专用 bulkCompletionCause / bulkGroupCompletionCause 检查实际 copy effect、proxy、物理字节及 alias suffix；不把 data→complete-tx 放入可传递 BC。mbarrier_is_not_async_issue_order 已证明控制事件不能经 asyncIssueOrder 继承所有先前普通指令。
+- CopyMBarrier 接入 cp.async.mbarrier.arrive：无 .noinc 时同步增加 pending（expected 不变），再由独立异步 arrive-on 抵消；.noinc 仅执行异步 arrive。CopyMBarrierProtocol 检查来源、唯一性、reservation 在同一 lifetime/phase 的 arrival 之前，以及实际 prior cp.async 的跟踪关系。
+- 完成来源/隐式可见性组件尚未接入最终 Consistent；TMA tensor-map/2D 地址、swizzle、multicast、ignore_oob、cp_mask、v1 report-on 及完整目标架构合法性仍是缺项，不以默认值或回调替代。WGMMA descriptor/地址研究仍保留在后续原目标中，本次不按“终极要求”重排架构。
+- Tests/MemoryModel/AsyncCopy.lean 增加 10 条局部语义回归：部分事务不能完成、全部事务完成并重置、tx 与 arrival 计数分离、wait 成功与 parity、proxy/scope 保留、默认 arrival 的零净 pending 效果、noinc 和计数溢出。它们检查组件，不能算作统一 Consistent 的端到端 litmus。
+- scripts/check_proofs.py 将所有 Tests/**/*.lean 纳入独立 Lean 检查及全 theorem 依赖审计；源码占位扫描也包含 Tests。完整模型标志仍为 false，kernel 迁移仍为 0。

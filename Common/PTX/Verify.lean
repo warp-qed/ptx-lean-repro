@@ -77,3 +77,15 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ldMatrix_nontrans_selection
 #print axioms PTX.Model.ldMatrix_trans_selection
 #print axioms PTX.Model.ExecutionGraph.ldMatrix_source_has_actual_supplier
+
+#print axioms PTX.Model.ExecutionGraph.bulk_complete_tx_count
+#print axioms PTX.Model.ExecutionGraph.bulk_completion_wait_is_true
+#print axioms PTX.Model.ExecutionGraph.bulk_completion_cause_has_actual_effect
+#print axioms PTX.Model.ExecutionGraph.required_group_respects_family
+#print axioms PTX.Model.ExecutionGraph.read_wait_does_not_complete_write
+#print axioms PTX.Model.ExecutionGraph.async_release_has_real_issue
+#print axioms PTX.Model.ExecutionGraph.async_acquire_has_observed_completion
+#print axioms PTX.Model.ExecutionGraph.mbarrier_is_not_async_issue_order
+#print axioms PTX.Model.ExecutionGraph.relaxed_wait_does_not_publish_bulk
+#print axioms PTX.Model.ExecutionGraph.copy_mbarrier_tracks_only_earlier_copy
+#print axioms PTX.Model.ExecutionGraph.copy_mbarrier_needs_acquiring_wait

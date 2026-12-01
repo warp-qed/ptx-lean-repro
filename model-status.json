@@ -276,6 +276,59 @@
       "name": "instruction qualifier target register-width and ABI validation",
       "implementation": "not_implemented_as_complete_layer",
       "semantic_review": "pending"
+    },
+    {
+      "name": "linear bulk-copy data backend",
+      "module": "Common/PTX/BulkCopy.lean",
+      "implementation": "partial_four_linear_routes_tensor_mask_oob_multicast_reports_missing",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "weak bulk decomposition correspondence requires review",
+        "target/version validation incomplete",
+        "tensor/multicast/OOB/mask/report forms not implemented"
+      ]
+    },
+    {
+      "name": "bulk mbarrier and group completion provenance",
+      "module": "Common/PTX/BulkCompletion.lean",
+      "implementation": "partial_actual_complete_tx_provenance_phase_observation_and_sufficient_visibility_patterns",
+      "connected_to_step": null,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "complete async causality and protocol assembly pending",
+        "sufficient visibility patterns do not claim exhaustive correspondence"
+      ]
+    },
+    {
+      "name": "cp.async.mbarrier.arrive backend and pending reservation",
+      "module": [
+        "Common/PTX/CopyMBarrier.lean",
+        "Common/PTX/CopyMBarrierProtocol.lean"
+      ],
+      "implementation": "partial_backend_lifetime_phase_provenance_and_nontransitive_visibility_component",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "async copy component regression tests",
+      "module": "Tests/MemoryModel/AsyncCopy.lean",
+      "implementation": "ten_component_regressions_not_full_model_litmus",
+      "connected_to_step": null,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_tests_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

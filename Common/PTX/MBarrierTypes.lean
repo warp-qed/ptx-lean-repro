@@ -58,6 +58,8 @@ def MBarrierRecord.qualifiersValid (record : MBarrierRecord) : Prop :=
   | .initialize .. | .invalidate => record.semantics = .relaxed
   | .update (.arrive ..) _ =>
       record.semantics = .release ∨ record.semantics = .relaxed
+  | .update (.expectArrival _) token =>
+      record.semantics = .relaxed ∧ token = none
   | .update (.expectTx _) token =>
       record.semantics = .relaxed ∧ token = none
   | .update (.completeTx _) token =>

@@ -31,7 +31,7 @@ cd ~/GPU_Kernel_形式化验证/PTXLean_复现
 bash scripts/check.sh
 ```
 
-检查入口会审核源码、检查各 kernel 的 PTX 与 Lean 生成区是否一致、运行已有前端测试和各实例的 audit.py 核验，再用 Lake 构建模型依赖，并逐文件交给 Lean 检查全部证明。
+检查入口会审核源码、检查各 kernel 的 PTX 与 Lean 生成区是否一致、运行已有前端测试和各实例的 audit.py 核验，再用 Lake 构建模型依赖，并逐文件交给 Lean 检查全部证明和 Tests/**/*.lean 的组件语义测试；组件测试不算完整模型的端到端验证。
 
 修改当前 kernel 的 PTX 后，先更新其 Lean 生成区：
 

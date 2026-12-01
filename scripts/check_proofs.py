@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 proofs = sorted((ROOT/"Kernels").glob("*/Proof.lean"))
 if not proofs:
     raise SystemExit("No kernel proofs found")
-checks = [ROOT/"Common/PTX/Verify.lean", *proofs]
+tests = sorted((ROOT/"Tests").rglob("*.lean"))
+checks = [ROOT/"Common/PTX/Verify.lean", *tests, *proofs]
 for proof in checks:
     relative = str(proof.relative_to(ROOT))
     print("Checking "+relative, flush=True)

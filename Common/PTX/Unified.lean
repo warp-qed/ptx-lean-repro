@@ -2,6 +2,8 @@ import Common.PTX.Atomic
 import Common.PTX.Shuffle
 import Common.PTX.MBarrierMachine
 import Common.PTX.AsyncCopy
+import Common.PTX.BulkCopy
+import Common.PTX.CopyMBarrier
 import Common.PTX.MmaMachine
 import Common.PTX.LdMatrixMachine
 
@@ -30,6 +32,8 @@ inductive Opcode where
   | shuffle (spec : ShuffleInstruction)
   | mbarrier (spec : MBarrierInstruction)
   | cpAsync (spec : CpAsyncInstruction)
+  | bulkCopy (spec : BulkCopyInstruction)
+  | copyMBarrier (spec : CopyMBarrierInstruction)
   | mma16816 (spec : Mma16816Instruction)
   | ldMatrix (spec : LdMatrixInstruction)
   | asyncCommit (family : AsyncFamily)
@@ -83,6 +87,8 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .shuffle spec => s.evalShuffle geometry thread oracle spec
   | .mbarrier spec => s.evalMBarrier geometry thread environment oracle spec
   | .cpAsync spec => s.evalCpAsync geometry thread environment oracle spec
+  | .bulkCopy spec => s.evalBulkCopy geometry thread environment oracle spec
+  | .copyMBarrier spec => s.evalCopyMBarrier geometry thread environment spec
   | .mma16816 spec => s.evalMma16816 geometry thread oracle spec
   | .ldMatrix spec => s.evalLdMatrix geometry thread environment oracle spec
   | .asyncCommit family =>

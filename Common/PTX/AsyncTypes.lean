@@ -20,7 +20,8 @@ structure AsyncIdentity where
 
 inductive AsyncCompletion where
   | group (family : AsyncFamily)
-  | mbarrier (address : ByteAddress)
+  | mbarrier (address : ByteAddress) (bytes : Nat)
+  | copyMBarrier (address : ByteAddress) (increment : Bool)
   deriving DecidableEq, Repr
 
 structure AsyncIssueRecord where
