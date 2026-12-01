@@ -74,6 +74,12 @@
           "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/arch/mma_sm90_desc.hpp",
           "sha256": "3540a3dbf6aeb7e7d0ed5d840fb554c65f9b5ab30b5185ee0e5255717eb2fdfb",
           "file": "cutlass-include_cute_arch_mma_sm90_desc.hpp"
+        },
+        {
+          "path": "include/cute/pointer_swizzle.hpp",
+          "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/pointer_swizzle.hpp",
+          "sha256": "2ad82140e2596ce418c91c64ee0b1dd0c823233ba36cc961e0fc32ac421fa751",
+          "file": "cutlass-include_cute_pointer_swizzle.hpp"
         }
       ],
       "name": "NVIDIA CUTLASS descriptor and CuTe swizzle reference"
@@ -91,6 +97,20 @@
       "url": "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/04-special-topics/async-copies.html",
       "sha256": "0a9b465bd49692769c5976d7108ef5b33bd478b6e9e9dd35dd46029e468d9aa4",
       "role": "Auxiliary TMA host descriptor/layout source; PTX ISA 9.4 remains normative"
+    },
+    {
+      "name": "PTX WGMMA register fragment figures",
+      "version": "9.4 / CUDA 13.4.2",
+      "files": [
+        {
+          "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/_images/wgmma-64N16-A.png",
+          "sha256": "135b79204bc570ea110115dde41738b04bff63945cdd59f8ff9de81998a82ab1"
+        },
+        {
+          "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/_images/wgmma-64N16-D.png",
+          "sha256": "a85a8810054e3127932d45c6aa1ab475f029fb2d3a802ea3f876eff9beb5f7be"
+        }
+      ]
     }
   ]
 }

@@ -108,3 +108,14 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.ExecutionGraph.copy_cause_subset_copy_aware_cause
 #print axioms PTX.Model.ExecutionGraph.bulk_publication_into_copy_aware_cause
 #print axioms PTX.Model.ExecutionGraph.copy_mbarrier_publication_into_copy_aware_cause
+
+#print axioms PTX.Model.wgmma64C_covers
+#print axioms PTX.Model.wgmma64C_owner_unique
+#print axioms PTX.Model.wgmma64A_covers
+#print axioms PTX.Model.wgmma64A_owner_unique
+#print axioms PTX.Model.wgmma_address_base_zero
+#print axioms PTX.Model.wgmma_address_none
+#print axioms PTX.Model.wgmma_pattern_permutation_involution
+#print axioms PTX.Model.register_use_false_guard
+#print axioms PTX.Model.operand_register_frame
+#print axioms PTX.Model.ExecutionGraph.wgmma_control_has_all_actual_lanes

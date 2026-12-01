@@ -346,15 +346,15 @@
         "Common/PTX/WgmmaDescriptor.lean",
         "Common/PTX/WgmmaLayout.lean"
       ],
-      "implementation": "partial_raw_fields_unit_roundtrips_pre_swizzle_offsets_no_complete_swizzled_address_decoder",
+      "implementation": "partial_raw_fields_canonical_offsets_position_dependent_byte_address_formula",
       "connected_to_step": false,
       "connected_to_event_graph": false,
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "nonzero base-offset operand address interpretation pending",
-        "no WGMMA data or result backend connected"
+        "nonzero base pattern-origin interpretation requires semantic review",
+        "no complete WGMMA data/result protocol"
       ]
     },
     {
@@ -414,6 +414,54 @@
         "TMA to WGMMA operand publication pending",
         "full conditional phase synchronization pending"
       ]
+    },
+    {
+      "name": "WGMMA m64nNk16 register fragment permutations",
+      "module": "Common/PTX/WgmmaFragments.lean",
+      "implementation": "all_32_N_shapes_cover_and_unique_via_kernel_checked_inverse",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA sync aligned control protocol",
+      "module": [
+        "Common/PTX/WgmmaTypes.lean",
+        "Common/PTX/WgmmaControl.lean"
+      ],
+      "implementation": "partial_actual_fence_commit_wait_control_backend_and_group_participation",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "register lifetime/product rules not connected",
+        "data instruction backend absent"
+      ]
+    },
+    {
+      "name": "unified execution register operand-use reconstruction",
+      "module": "Common/PTX/RegisterAccess.lean",
+      "implementation": "computed_successful_prefix_register_uses_with_guard_handling",
+      "connected_to_step": true,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "full register-footprint correspondence not certified",
+        "WGMMA data instruction and same-shape accumulator chain lifetime pending"
+      ]
+    },
+    {
+      "name": "WGMMA component regressions",
+      "module": "Tests/MemoryModel/Wgmma.lean",
+      "implementation": "ten_boundary_raw_pointer_guard_and_control_tests_not_end_to_end",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

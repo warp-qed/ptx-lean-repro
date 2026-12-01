@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-01T16:52:08.467521+00:00",
+  "checked_at_utc": "2026-12-01T17:18:59.210460+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -609,6 +609,21 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.EventKind.wgmmaControl.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.EventKind.wgmmaControl.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.EventKind.wgmmaControl.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.EventOrder.compare": [
       "Quot.sound",
       "propext"
@@ -897,6 +912,21 @@
       "propext"
     ],
     "PTX.Model.ExecutionGraph.ShuffleRules.value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.WgmmaControlProtocol.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.WgmmaControlProtocol.generationOrder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.WgmmaControlProtocol.unique": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1211,6 +1241,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.ExecutionGraph.wgmma_control_has_all_actual_lanes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.FenceSemantics.acqRel.sizeOf_spec": [],
     "PTX.Model.FenceSemantics.acquire.sizeOf_spec": [],
     "PTX.Model.FenceSemantics.ofNat_ctorIdx": [],
@@ -1288,6 +1323,16 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.Instruction.registerFootprint.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.InstructionRegisterUse.mk.inj": [],
+    "PTX.Model.InstructionRegisterUse.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.InstructionRegisterUse.mk.sizeOf_spec": [],
     "PTX.Model.IntegerBinary.add.sizeOf_spec": [],
     "PTX.Model.IntegerBinary.bitAnd.sizeOf_spec": [],
     "PTX.Model.IntegerBinary.bitOr.sizeOf_spec": [],
@@ -1807,6 +1852,9 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.evalOpcode._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
     "PTX.Model.MachineState.evalOpcode.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -1867,6 +1915,16 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.evalOpcode.eq_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.evalOpcode.eq_21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.evalOpcode.eq_3": [
       "Classical.choice",
       "Quot.sound",
@@ -1914,6 +1972,21 @@
       "propext"
     ],
     "PTX.Model.MachineState.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.operand.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.operand.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.operand.eq_3": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2441,6 +2514,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.Opcode.wgmmaFence.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.Operand.immediate.inj": [
       "Classical.choice",
       "Quot.sound",
@@ -2467,6 +2545,21 @@
       "propext"
     ],
     "PTX.Model.Operand.register.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Operand.registers._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Operand.registers.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Operand.registers.eq_2": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2622,6 +2715,11 @@
     "PTX.Model.RealUnary.reciprocal.sizeOf_spec": [],
     "PTX.Model.RealUnary.reciprocalSqrt.sizeOf_spec": [],
     "PTX.Model.RealUnary.sqrt.sizeOf_spec": [],
+    "PTX.Model.RegisterFootprint.mk.inj": [],
+    "PTX.Model.RegisterFootprint.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.RegisterFootprint.mk.sizeOf_spec": [],
     "PTX.Model.Rel.TC.brecOn": [],
     "PTX.Model.Rel.acyclic_asymmetric": [],
     "PTX.Model.Rel.acyclic_irreflexive": [],
@@ -3117,6 +3215,10 @@
     "PTX.Model.Swizzle16Mode.b64.sizeOf_spec": [],
     "PTX.Model.Swizzle16Mode.none.sizeOf_spec": [],
     "PTX.Model.Swizzle16Mode.ofNat_ctorIdx": [],
+    "PTX.Model.Swizzle16Mode.sourceMask.eq_1": [],
+    "PTX.Model.Swizzle16Mode.sourceMask.eq_2": [],
+    "PTX.Model.Swizzle16Mode.sourceMask.eq_3": [],
+    "PTX.Model.Swizzle16Mode.sourceMask.eq_4": [],
     "PTX.Model.Swizzle16Mode.widthBytes.eq_1": [],
     "PTX.Model.Swizzle16Mode.widthBytes.eq_2": [],
     "PTX.Model.Swizzle16Mode.widthBytes.eq_3": [],
@@ -3213,6 +3315,28 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.WgmmaControlGroup.mk.inj": [],
+    "PTX.Model.WgmmaControlGroup.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.WgmmaControlGroup.mk.sizeOf_spec": [],
+    "PTX.Model.WgmmaControlKind.commit.sizeOf_spec": [],
+    "PTX.Model.WgmmaControlKind.fence.sizeOf_spec": [],
+    "PTX.Model.WgmmaControlKind.wait.inj": [],
+    "PTX.Model.WgmmaControlKind.wait.injEq": [
+      "propext"
+    ],
+    "PTX.Model.WgmmaControlKind.wait.sizeOf_spec": [],
+    "PTX.Model.WgmmaControlMatching.mk.inj": [],
+    "PTX.Model.WgmmaControlMatching.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.WgmmaControlMatching.mk.sizeOf_spec": [],
+    "PTX.Model.WgmmaControlRecord.mk.inj": [],
+    "PTX.Model.WgmmaControlRecord.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.WgmmaControlRecord.mk.sizeOf_spec": [],
     "PTX.Model.WgmmaDescriptor.encode.eq_1": [
       "Quot.sound",
       "propext"
@@ -3238,6 +3362,8 @@
     "PTX.Model.WgmmaMajor.k.sizeOf_spec": [],
     "PTX.Model.WgmmaMajor.mn.sizeOf_spec": [],
     "PTX.Model.WgmmaMajor.ofNat_ctorIdx": [],
+    "PTX.Model.WgmmaN.accumulators.eq_1": [],
+    "PTX.Model.WgmmaN.columns.eq_1": [],
     "PTX.Model.WindowOwner.cta.inj": [],
     "PTX.Model.WindowOwner.cta.injEq": [
       "propext"
@@ -3432,6 +3558,10 @@
     "PTX.Model.instDecidableEqGlobalObservationSite.decEq._proof_1": [],
     "PTX.Model.instDecidableEqGlobalObservationSite.decEq._proof_2": [],
     "PTX.Model.instDecidableEqGlobalObservationSite.decEq._proof_3": [],
+    "PTX.Model.instDecidableEqInstructionRegisterUse.decEq._proof_1": [],
+    "PTX.Model.instDecidableEqInstructionRegisterUse.decEq._proof_2": [],
+    "PTX.Model.instDecidableEqInstructionRegisterUse.decEq._proof_3": [],
+    "PTX.Model.instDecidableEqInstructionRegisterUse.decEq._proof_4": [],
     "PTX.Model.instDecidableEqIntegerBinary._proof_1": [],
     "PTX.Model.instDecidableEqIntegerBinary._proof_2": [],
     "PTX.Model.instDecidableEqIntegerComparison._proof_1": [],
@@ -3663,6 +3793,9 @@
     "PTX.Model.instDecidableEqRealBinary._proof_2": [],
     "PTX.Model.instDecidableEqRealUnary._proof_1": [],
     "PTX.Model.instDecidableEqRealUnary._proof_2": [],
+    "PTX.Model.instDecidableEqRegisterFootprint.decEq._proof_1": [],
+    "PTX.Model.instDecidableEqRegisterFootprint.decEq._proof_2": [],
+    "PTX.Model.instDecidableEqRegisterFootprint.decEq._proof_3": [],
     "PTX.Model.instDecidableEqScalarType.decEq._proof_1": [],
     "PTX.Model.instDecidableEqScalarType.decEq._proof_10": [],
     "PTX.Model.instDecidableEqScalarType.decEq._proof_11": [],
@@ -3720,6 +3853,17 @@
     "PTX.Model.instDecidableEqThreadId.decEq._proof_2": [],
     "PTX.Model.instDecidableEqThreadId.decEq._proof_3": [],
     "PTX.Model.instDecidableEqThreadId.decEq._proof_4": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_1": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_2": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_3": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_4": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_5": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_6": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_7": [],
+    "PTX.Model.instDecidableEqWgmmaControlKind.decEq._proof_8": [],
+    "PTX.Model.instDecidableEqWgmmaControlRecord.decEq._proof_1": [],
+    "PTX.Model.instDecidableEqWgmmaControlRecord.decEq._proof_2": [],
+    "PTX.Model.instDecidableEqWgmmaControlRecord.decEq._proof_3": [],
     "PTX.Model.instDecidableEqWgmmaDescriptor.decEq._proof_1": [],
     "PTX.Model.instDecidableEqWgmmaDescriptor.decEq._proof_2": [],
     "PTX.Model.instDecidableEqWgmmaDescriptorFields.decEq._proof_1": [],
@@ -4026,6 +4170,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.operand_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.packedByteIndex._proof_1": [
       "propext"
     ],
@@ -4127,6 +4276,11 @@
       "propext"
     ],
     "PTX.Model.real_exp2_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.register_use_false_guard": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4246,6 +4400,67 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.wgmma64A._proof_1": [],
+    "PTX.Model.wgmma64A_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64A_owner_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64COwner._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64COwner._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64COwner._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64COwner._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C_covers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C_owner_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma64C_owner_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmmaAddressFromOffset.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.wgmmaCanonicalByteOffset._sparseCasesOn_1.else_eq": [
       "propext"
     ],
@@ -4261,13 +4476,52 @@
     "PTX.Model.wgmmaCanonicalByteOffset.eq_4": [
       "propext"
     ],
+    "PTX.Model.wgmmaEncodedPatternOrigin.eq_1": [],
+    "PTX.Model.wgmmaOperandByteAddress.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmmaPatternPermutation.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmmaThreadLane._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmmaThreadLane._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.wgmmaUnswizzledByteAddress.eq_1": [
+      "propext"
+    ],
+    "PTX.Model.wgmma_address_base_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma_address_none": [
+      "Quot.sound",
       "propext"
     ],
     "PTX.Model.wgmma_canonical_origin": [
       "propext"
     ],
     "PTX.Model.wgmma_descriptor_fields_roundtrip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma_fragment_owner_inverse": [],
+    "PTX.Model.wgmma_fragment_position_inverse": [],
+    "PTX.Model.wgmma_operand_address_origin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma_pattern_none": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.wgmma_pattern_permutation_involution": [
       "Quot.sound",
       "propext"
     ],
@@ -4375,6 +4629,48 @@
       "propext"
     ],
     "PTX.Tests.Tma2D.traversed_height_is_ceil": [],
+    "PTX.Tests.Wgmma.false_guard_does_not_touch_store_operands": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.largest_n_last_accumulator": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.nonzero_base_resets_pattern_row": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.raw_start_is_swizzled": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.raw_submatrix_pointer_is_not_physical_start": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.register_a_last_fragment": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.smallest_n_last_accumulator": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.tma_buffer_next_raw_row": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.tma_buffer_with_nonzero_row_phase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.Wgmma.wgmma_fence_is_register_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.put.eq_1": [],
     "SimpleMegakernel.AtomicOrderOK.eq_1": [
       "propext"
@@ -5189,6 +5485,41 @@
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_5": [],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_6": [],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_7": [],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.MachineState.operand.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.MachineState.operand.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.MachineState.operand.match_3.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.MachineState.operand.match_3.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.MachineState.operand.match_3.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.Operand.registers.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RegisterAccess.0.PTX.Model.Operand.registers.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Common.PTX.Scope.0.PTX.Model.instReprScope.repr.match_1.eq_1": [],
     "_private.Common.PTX.Scope.0.PTX.Model.instReprScope.repr.match_1.eq_2": [],
     "_private.Common.PTX.Scope.0.PTX.Model.instReprScope.repr.match_1.eq_3": [],
@@ -5269,6 +5600,16 @@
       "propext"
     ],
     "_private.Common.PTX.Unified.0.PTX.Model.MachineState.evalOpcode.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.Unified.0.PTX.Model.MachineState.evalOpcode.match_1.eq_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.Unified.0.PTX.Model.MachineState.evalOpcode.match_1.eq_21": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -5354,6 +5695,10 @@
     "_private.Common.PTX.WgmmaLayout.0.PTX.Model.Swizzle16Mode.widthBytes.match_1.eq_2": [],
     "_private.Common.PTX.WgmmaLayout.0.PTX.Model.Swizzle16Mode.widthBytes.match_1.eq_3": [],
     "_private.Common.PTX.WgmmaLayout.0.PTX.Model.Swizzle16Mode.widthBytes.match_1.eq_4": [],
+    "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprSwizzle16Mode.repr.match_1.eq_1": [],
+    "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprSwizzle16Mode.repr.match_1.eq_2": [],
+    "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprSwizzle16Mode.repr.match_1.eq_3": [],
+    "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprSwizzle16Mode.repr.match_1.eq_4": [],
     "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprWgmmaElementSize.repr.match_1.eq_1": [],
     "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprWgmmaElementSize.repr.match_1.eq_2": [],
     "_private.Common.PTX.WgmmaLayout.0.PTX.Model.instReprWgmmaElementSize.repr.match_1.eq_3": [],
@@ -5393,7 +5738,7 @@
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "c16ab1ec979eda53fe5496efe1c61a3814a66a057d734c73050cafc8fb8201a2",
+    "Common/PTX.lean": "808ed7e375af17dfdd9c63915e14e85fcdf489d58f844ae9a5a8c09b2f5c5cd9",
     "Common/PTX/Address.lean": "8497cbb8e578b668add54ee4dbd45b2c721f1b9bf2bf2440f3a3766f8a52c471",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
     "Common/PTX/Arithmetic.lean": "53061683f64e4705f00620c61bea8427fd323ea5e88767c585c5f89ad37156f3",
@@ -5411,7 +5756,7 @@
     "Common/PTX/CopyMBarrier.lean": "4000106f21ab17bed357c734f6a462745b41ae45d36c85eaebc9a0d33f531acf",
     "Common/PTX/CopyMBarrierProtocol.lean": "8341a5a2a03bee0d4547e2ac5db785004f528a709bd78e0c2922896dff251b39",
     "Common/PTX/CopyOrdering.lean": "fe418c0e2a5aa0405a944b865662c8e6d1d5533fe172a86f08463d46ce711464",
-    "Common/PTX/Event.lean": "0655d339ca52f49e0d5f946ed8dafb1538058395779bfd3ccf33c61807a162e0",
+    "Common/PTX/Event.lean": "2bf2c0a27eef930561dff8c0225abeea1f9c2aac96c68c78c823c689287407f7",
     "Common/PTX/Execution.lean": "6a98169f9e5ca6cc7e62759b9130c3f9dae21ddb81a4771e26243528c538c190",
     "Common/PTX/Finite.lean": "b6cbc1621c46ce6c707e5efc359a6c8357f5b851ff9266b1b1e3e07e15266e77",
     "Common/PTX/Instruction.lean": "433deea9b1dc99fc6a584b739012798e0af0a743d5cf128764e93f4da2f1e9b0",
@@ -5438,18 +5783,22 @@
     "Common/PTX/Packing.lean": "7328957c0fe5be3a064bc3007fe2ebb12d4214f6e41a3cc4967d8096b6f77aad",
     "Common/PTX/ProxyOrdering.lean": "f9f738827a8045e1eac8d5c17765f4715eb604143ca0af736ff98c9ecae210d2",
     "Common/PTX/RealFunctions.lean": "9a65d6a3971dfa105c22dd5e389cc600a3fb54390937a2df8d8d29ba9325f4df",
+    "Common/PTX/RegisterAccess.lean": "d8290aa7ae31e9c788866039310047f048cabbec046002ee0583ef0a144be9c1",
     "Common/PTX/Relations.lean": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
     "Common/PTX/Scope.lean": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
     "Common/PTX/Shuffle.lean": "70dde19dec7f981f5db0acbed1d6279d59ae872ac24526c96b8e93f16404bdbd",
     "Common/PTX/ShuffleTypes.lean": "05407a401229a9568b5cc2e782ce8e4bbd52e8dc12a70ab422874e589686c1f0",
-    "Common/PTX/Swizzle.lean": "e617cb8a602de6ef53cfc5d934627d2ced1e61fe583728fd0efc44b15f86250a",
+    "Common/PTX/Swizzle.lean": "684f7d07485eb58d816ba719dbf4f6cf0abdef5706fd9c0d2df7c2794532b0f6",
     "Common/PTX/TensorMap.lean": "3768f4ff86f2030503e9bc8743ff19f756bfa18b5c00ecde52c63b76b4504c0a",
     "Common/PTX/Tma2D.lean": "3c0ea5b830cb31794783ffedf65956efd5daa8ab2ca7e67e8f6e24d9c9bf788d",
-    "Common/PTX/Unified.lean": "7c318bf05573b81b95d0151257a3f3b9998ad433b47bb9ed3409ff01ce896fe2",
+    "Common/PTX/Unified.lean": "50d2d53de58cd99762e468a09d402d069deb694f893f14773be85ebf0f70e803",
     "Common/PTX/Value.lean": "d1d9c862abc9aa8bb4950f76ad3eb40f3c0e76099e7885336683f8882a740331",
-    "Common/PTX/Verify.lean": "39c5400812141425f4d0853839a6f8b2f2ae13e486a04e4d2b9bd793b18493ed",
+    "Common/PTX/Verify.lean": "b5570fec4fd770fe251d93b17b64ea26a77b4d8b7fbc4157e79f9bbdbab5e155",
+    "Common/PTX/WgmmaControl.lean": "e3274a97b9648c5b03e8a9e0da6781ed2739fd8f95f91c01c06ecc818640a906",
     "Common/PTX/WgmmaDescriptor.lean": "7c48dc245db478f17e8d028f0daea6b0cb45df82f66d379ef6fc792691168b77",
-    "Common/PTX/WgmmaLayout.lean": "957ea19015e3493e0b4549e52d9069be3e8cd21fa3345f16d7adfd9fc8e0100a",
+    "Common/PTX/WgmmaFragments.lean": "e85322ac6b0b1e285f747b850845df01b98fcf69da6a8ceb0220f65f80b97799",
+    "Common/PTX/WgmmaLayout.lean": "18a0b43f0d370e3e5e18c45976f942d59c9ec9bceecbfca309d09784eb13fa1f",
+    "Common/PTX/WgmmaTypes.lean": "e09b92fb0f7db4e928389b09e0cac71050ba292a048d56e59a07a71306f37419",
     "Frontend/audit_sources.py": "3eb8f0af2261beb30305e3a2c9ca395ac9bb1933a2dae5a5fc69ac25ed2d95cf",
     "Frontend/vendor/tx_verify/UPSTREAM.json": "090682806b4bded85e06bcfc347895f4eed14a5b0351f77e0314a7f9e6c1e8ad",
     "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
@@ -5471,17 +5820,18 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "823930d3dc2a609601baed44bea9392fe38fad54bbfbcd583569eebf4a02b296",
+    "MODEL_IMPLEMENTATION.md": "49286ddcb66f22b28ed4bc50f55e7899a39b66fc9287688d26faff4e1c4b91f2",
     "README.md": "c52512a9784086ffec015128e21432e09622c2c8856c07e1f81e505412b69653",
-    "References/sources.lock.json": "2ad03ee4f5a09448165cb83ee219d8efd807d24d8170e8e042d2e259ca9e649e",
+    "References/sources.lock.json": "67aaab99e41ef65ae7be9d1296a33e32b0d88ba10ac47ede4e3e21fb53c24f7c",
     "Tests/MemoryModel/AsyncCopy.lean": "c10589d8ea4d07c857d44707bdd9ff00d5c5fa44e15fe93f27cb991f7919dfca",
     "Tests/MemoryModel/SharedLayout.lean": "4562e7979eedf9bb8a976cb51d69e751becbbcb29cc4741c80f328305b1ad31e",
     "Tests/MemoryModel/Tma2D.lean": "295223a4921e8f330d63b4f930128421e92674491650ade9f65a4c09fd28f3a2",
-    "Tests/README.md": "3ad834ea4072495beed46c85a5a07bc855de4c84fa2ea7f1501ea33c25f5664a",
+    "Tests/MemoryModel/Wgmma.lean": "7442bf24328ea9b5511d2e41270929239454ab22c641fbdff64423c6eb3f293e",
+    "Tests/README.md": "18d83a1dac7a057af5311f441a9291989b59297b46f8f2d0c015b60c9e6a148c",
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "0eb32dedbef4e1484fd36326f29a729f6b7ddc86cfd3079bc57f8987dfd427d4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "4141cece10cd83b442f1cf7c0a6e2471c46b2489008e212d6dd4c3dbdea34cab",
+    "model-status.json": "4637ec93550a7a2acf9dd99da85299763cbfda0033b294ff30d63a8047596654",
     "scripts/axiom_audit_suffix.lean": "22f4e63bc400e1987c772223d8e53123f859ece6e8a53a5d2b35845b3118a99a",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -5501,7 +5851,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 99.06809541769326,
+  "check_seconds": 128.77855520602316,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -5554,5 +5904,12 @@
     "checked": true,
     "end_to_end_full_consistent": false,
     "opaque_cuda_byte_correspondence_certified": false
+  },
+  "wgmma_component_tests": {
+    "path": "Tests/MemoryModel/Wgmma.lean",
+    "theorems": 10,
+    "checked": true,
+    "end_to_end_full_consistent": false,
+    "nonzero_base_semantics_certified": false
   }
 }

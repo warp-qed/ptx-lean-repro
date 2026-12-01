@@ -4,6 +4,7 @@ import Common.PTX.AsyncTypes
 import Common.PTX.MBarrierTypes
 import Common.PTX.MmaTypes
 import Common.PTX.LdMatrixTypes
+import Common.PTX.WgmmaTypes
 
 namespace PTX.Model
 universe u
@@ -91,6 +92,7 @@ inductive EventKind (Byte : Type u) where
   | barrierArrive (use : BarrierUse)
   | barrierReturn (use : BarrierUse)
   | ldMatrix (record : LdMatrixRecord)
+  | wgmmaControl (record : WgmmaControlRecord)
   | mma16816 (record : Mma16816Record)
   | mbarrier (record : MBarrierRecord)
   | asyncIssue (record : AsyncIssueRecord)

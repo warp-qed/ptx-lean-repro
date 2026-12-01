@@ -41,6 +41,7 @@ inductive Opcode where
   | asyncCommit (family : AsyncFamily)
   | asyncWait (wait : AsyncWait)
   | copyWaitAll
+  | wgmmaFence
   | fence (semantics : FenceSemantics) (scope : Scope)
   | proxyFence (fence : ProxyFence)
   | aliasFence
@@ -94,12 +95,21 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .tma2D spec => s.evalTma2D geometry thread environment oracle spec
   | .mma16816 spec => s.evalMma16816 geometry thread oracle spec
   | .ldMatrix spec => s.evalLdMatrix geometry thread environment oracle spec
+  | .wgmmaFence =>
+      .ok ((s.emitKinds geometry thread [.wgmmaControl ⟨s.pc, .fence⟩]).advance)
+  | .asyncCommit .wgmma =>
+      .ok ((s.emitKinds geometry thread
+        [.wgmmaControl ⟨s.pc, .commit⟩, .asyncCommit .wgmma]).advance)
   | .asyncCommit family =>
       .ok ((s.emitKinds geometry thread [.asyncCommit family]).advance)
   | .asyncWait wait =>
       if wait.completion == .read && wait.family != .bulkCopy then
         .error (.memory "read-only completion is only defined for bulk copy groups")
-      else .ok ((s.emitKinds geometry thread [.asyncWait wait]).advance)
+      else
+        let kinds := if wait.family == .wgmma then
+          [.wgmmaControl ⟨s.pc, .wait wait.pending⟩, .asyncWait wait]
+          else [.asyncWait wait]
+        .ok ((s.emitKinds geometry thread kinds).advance)
   | .copyWaitAll =>
       .ok ((s.emitKinds geometry thread
         [.asyncCommit .copy, .asyncWait ⟨.copy, 0, .full⟩]).advance)

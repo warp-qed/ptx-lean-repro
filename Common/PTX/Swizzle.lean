@@ -10,10 +10,10 @@ inductive Swizzle16Mode where
   deriving DecidableEq, Repr
 
 def Swizzle16Mode.sourceMask : Swizzle16Mode → BitVec 64
-  | .none => 0
-  | .b32 => 0x80
-  | .b64 => 0x180
-  | .b128 => 0x380
+  | .none => 0#64
+  | .b32 => 0x80#64
+  | .b64 => 0x180#64
+  | .b128 => 0x380#64
 
 def Swizzle16Mode.targetMask (mode : Swizzle16Mode) : BitVec 64 :=
   mode.sourceMask >>> 3

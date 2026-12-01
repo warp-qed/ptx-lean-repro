@@ -181,3 +181,12 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - bulk / cp.async.mbarrier 的指令特定发布关系保留在 byte/proxy preservation 层，不放进可传递 base closure；Observation 仍只能作为规范允许的前缀，整个 causality 不取任意传递闭包。
 - ProxyOrdering 增加 source/destination bridge、alias leg、proxy preservation 和 cause 随 base 扩展保持成立的证明。ordinary_cause_subset_copy_aware_cause / copy_cause_subset_copy_aware_cause 证明已有普通同步、Observer/API 及 cp.async wait/barrier/reuse 因果链可进入新组件。
 - 该组件仍不叫完整 Consistent，也不声称完整 async model。尤其 TMA完成→WGMMA async operand 可见性、WGMMA register fence/wait、conditional mbarrier 的全部同步路径以及其他未实现构造仍须继续接入和审核；不能把目前针对 generic destination 的充分发布模式当作全部路径。
+
+## 2026-12-02 第十三阶段：WGMMA fragments、控制匹配与寄存器使用分析
+
+- WgmmaFragments 覆盖 m64nNk16 的 N=8,16,...,256 scalar accumulator 布局，以及 Figure 151 的八个 A half/bfloat 片段。两个 ISA 最大域上的 inverse 定理由 Lean kernel reduction 检查，再用于任意合法 N 的覆盖/唯一性证明；没有 native_decide/bv_decide 原生公理，也没有将 launch 固定成一个 warpgroup。
+- WgmmaControl 为 fence/commit/wait 保留静态 PC 和 wait pending，并检查实际 128 个同一 warpgroup、同一控制指令/限定参数/代次的事件。统一 step 已记录这些控制事件。wgmma.fence 只用于 register ordering，不产生普通 memory acquire/release/SW。
+- RegisterAccess 从同一个 Opcode 的实际操作数生成寄存器读写 metadata，再以统一 run/tick 重建每个成功 prefix 的使用。false guard 只读取谓词，不假装读取/写入被跳过指令的操作数；fault 不获得完成的 register writes。该分析不重新执行一套 kernel 语义。完整 footprint 语义审核及 WGMMA 输入/输出 lifetime 协议尚待完成。
+- 对 pinned CUTLASS 的 pointer_swizzle.hpp / mma_traits_sm90_gmma.hpp 联合核对：raw_pointer_cast 不施加 swizzle，指针解引用才施加；因此 descriptor start 是 raw pre-swizzle 地址，coordinate (0,0) 的物理访问不保证等于该字段。地址计算应先加 canonical byte offset，再应用 position-dependent permutation。
+- WgmmaLayout 增加上述显式地址函数，保留所有 base 值，并证明 no-swizzle、base=0 与原始 byte-swizzle 的对应。**非零 base 的相对 pattern-origin 解释仍是基于规范文字的独立推导，语义审核 pending；不能把这些数学性质当成硬件包含证明。** 新测试将 base=0 的 raw-pointer 回归与非零 base 的解释测试分别标注。
+- 10 条 Wgmma 组件测试检查最大/最小 N、A fragment 边界、raw pointer、TMA 非零 row phase、false guard 和 register-only fence。WGMMA operand/result 数据后端及其同步后产品约束仍未实现；当前没有新增完整 kernel 证明。

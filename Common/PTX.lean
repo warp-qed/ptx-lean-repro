@@ -35,3 +35,5 @@ import Common.PTX.BulkCompletion
 import Common.PTX.CopyMBarrierProtocol
 import Common.PTX.WgmmaLayout
 import Common.PTX.CopyAwareCausality
+import Common.PTX.WgmmaControl
+import Common.PTX.RegisterAccess
