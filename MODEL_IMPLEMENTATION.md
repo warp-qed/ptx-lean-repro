@@ -200,3 +200,11 @@ MBarrierCounts 保留 v0/v1 的计数上界、signed tx-count、primary/conditio
 - RegisterAccess 区分普通 descriptor/predicate 参数使用与异步 A fragments / accumulator / result 使用，实际 scale-d 决定是否读旧 accumulator。分析继续只调用统一 run/tick 重建成功 prefix，不另建解释器或假设输入值。
 - 新增 8 条 WgmmaData 组件测试，检查条件 register footprint、参数/异步寄存器角色、predicate 类型及真实输入乘加/sign/scale-d 的数学结果。它们没有通过完整 Consistent 验证 kernel。
 - 仍缺完整 WGMMA register/result 及 memory visibility 协议、其他 dtype/shape families 的覆盖确认、非零 descriptor base 的规范对应认证、完整 Consistent / kernel composition / 旧 kernel 迁移。全部完成标志继续为 false。
+
+### Stage 15: register completion and explicit proxy-fence qualifiers
+
+`WgmmaRegisters.lean` reconstructs ordinary register uses from the unified execution and checks actual preceding WGMMA fences and completing commit/wait groups. The ISA default same-shape accumulator chain is exempted; A-fragment aliasing is not. These are computed guards for the later result rule, not assumed kernel preconditions and not a completed numerical protocol.
+
+`ProxyFenceMachine.lean` lowers bidirectional async fences with all/global/shared::cta/shared::cluster qualifiers resolved from the actual issuing thread. Bidirectional fences have no invented scope. Tensor-map acquire fences retain their runtime generic-global 128-byte range and pointer-register use. `ProxyOrdering` checks the endpoint's actual virtual address against the qualified domain and range; a physical alias cannot turn a shared-only fence into a global fence. Existing base-inclusion lemmas still hold.
+
+Source: pinned PTX 9.4 §§9.7.15.4, 9.7.17.7.1–3. The directional tensor-map release/acquire events are represented, but full release/acquire proxy-pattern assembly remains pending. Sync-restricted/fabric forms are not accepted by these instruction constructors. WGMMA shared-memory publication, guarded matrix result and full Consistent remain incomplete. Semantic correspondence is not certified.

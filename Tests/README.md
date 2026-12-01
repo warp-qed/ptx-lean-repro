@@ -11,3 +11,6 @@ Tma2D 检查二维 tile 地址、遍历、OOB 与 descriptor/data 完成域；op
 Wgmma 检查 ISA register fragments、raw-pointer/swizzle 单位及控制 metadata；非零 base 地址解释仍待语义审核，未声明完整 WGMMA 结果约束。
 
 WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色以及实际输入重建后的矩阵算术，不将这些组件测试计为已证明的 WGMMA kernel。
+
+- `MemoryModel/ProxyFence.lean`: 12 component tests for bidirectional direction, state-space/CTA/cluster coverage, exact 128-byte range and runtime pointer register metadata.
+- `MemoryModel/WgmmaRegisters.lean`: 6 component tests for same-shape accumulator default order, A-fragment alias exclusion and the protected register sets. These do not constitute end-to-end synchronized WGMMA execution tests.

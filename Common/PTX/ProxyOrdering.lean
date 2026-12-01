@@ -21,10 +21,11 @@ def sameCTA (g : ExecutionGraph Byte) (x y : Nat) : Prop :=
     e.origin.participant = .gpuThread t ∧
     f.origin.participant = .gpuThread u ∧ t.cta = u.cta
 
-def fenceCoversByte (g : ExecutionGraph Byte) (f : ProxyFence) (b : PhysicalByte) : Prop :=
-  match f.range with
-  | none => True
-  | some range => ∃ a, range.contains a ∧ g.layout a = some b
+/-- Coverage is checked on the endpoint's actual virtual address; a shared
+qualifier cannot acquire a global byte through an unrelated layout alias. -/
+def fenceCoversMemoryByte (g : ExecutionGraph Byte) (fence : ProxyFence)
+    (id : Nat) (b : PhysicalByte) : Prop :=
+  ∃ address, g.accessesAddress id address b ∧ fence.coversAddress address
 
 /-- A release-side switch from the source's proxy to generic. Fence direction,
 scope, byte coverage and location on the base-causality path all matter. -/
@@ -32,18 +33,18 @@ def sourceProxyBridge (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (x f : Nat) (proxy : Proxy) : Prop :=
   ∃ e fence source, g.event? f = some e ∧ e.kind = .proxyFence fence ∧
     g.event? x = some source ∧
-    fence.source = proxy ∧ fence.destination = .generic ∧
-    fence.scope.includesParticipant e.origin.participant source.origin.participant ∧
-    g.fenceCoversByte fence b ∧ base x f
+    fence.permits proxy .generic ∧
+    fence.scopeAllows e.origin.participant source.origin.participant ∧
+    g.fenceCoversMemoryByte fence x b ∧ base x f
 
 /-- An acquire-side switch from generic to the destination's proxy. -/
 def destinationProxyBridge (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (f y : Nat) (proxy : Proxy) : Prop :=
   ∃ e fence destination, g.event? f = some e ∧ e.kind = .proxyFence fence ∧
     g.event? y = some destination ∧
-    fence.source = .generic ∧ fence.destination = proxy ∧
-    fence.scope.includesParticipant e.origin.participant destination.origin.participant ∧
-    g.fenceCoversByte fence b ∧ base f y
+    fence.permits .generic proxy ∧
+    fence.scopeAllows e.origin.participant destination.origin.participant ∧
+    g.fenceCoversMemoryByte fence y b ∧ base f y
 
 /-- The generic portion of the path, with a required alias fence when virtual
 addresses differ. It is not enough that the addresses resolve to the same byte. -/
@@ -160,15 +161,15 @@ theorem sourceProxyBridge_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
     (hbase : Rel.Subset base larger) {b : PhysicalByte} {x f : Nat} {proxy : Proxy}
     (h : g.sourceProxyBridge base b x f proxy) :
     g.sourceProxyBridge larger b x f proxy := by
-  obtain ⟨e, fence, source, he, hf, hx, hs, hd, hscope, hcover, hp⟩ := h
-  exact ⟨e, fence, source, he, hf, hx, hs, hd, hscope, hcover, hbase hp⟩
+  obtain ⟨e, fence, source, he, hf, hx, hs, hscope, hcover, hp⟩ := h
+  exact ⟨e, fence, source, he, hf, hx, hs, hscope, hcover, hbase hp⟩
 
 theorem destinationProxyBridge_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
     (hbase : Rel.Subset base larger) {b : PhysicalByte} {f y : Nat} {proxy : Proxy}
     (h : g.destinationProxyBridge base b f y proxy) :
     g.destinationProxyBridge larger b f y proxy := by
-  obtain ⟨e, fence, destination, he, hf, hy, hs, hd, hscope, hcover, hp⟩ := h
-  exact ⟨e, fence, destination, he, hf, hy, hs, hd, hscope, hcover, hbase hp⟩
+  obtain ⟨e, fence, destination, he, hf, hy, hs, hscope, hcover, hp⟩ := h
+  exact ⟨e, fence, destination, he, hf, hy, hs, hscope, hcover, hbase hp⟩
 
 theorem genericProxyLeg_mono (g : ExecutionGraph Byte) {base larger : Rel Nat}
     (hbase : Rel.Subset base larger) {x y : Nat} {a b : ByteAddress}

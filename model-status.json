@@ -447,8 +447,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "register lifetime/product rules not connected",
-        "data instruction backend absent"
+        "guarded product and full Consistent not connected",
+        "semantic correspondence pending"
       ]
     },
     {
@@ -462,7 +462,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "full register-footprint correspondence not certified",
-        "WGMMA data instruction and same-shape accumulator chain lifetime pending"
+        "guarded WGMMA product not connected"
       ]
     },
     {
@@ -515,6 +515,44 @@
       "name": "WGMMA data component regressions",
       "module": "Tests/MemoryModel/WgmmaData.lean",
       "implementation": "eight_register_metadata_and_matrix_arithmetic_component_tests",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA computed register fence and group-wait lifetime guard",
+      "module": "Common/PTX/WgmmaRegisters.lean",
+      "implementation": "partial_actual_register_uses_fence_and_required_group_same_shape_accumulator_exception",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "proxy fence instruction lowering and endpoint coverage",
+      "module": "Common/PTX/ProxyFenceMachine.lean",
+      "implementation": "partial_bidirectional_async_state_space_runtime_tensor_map_range",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "directional proxy release/acquire pattern assembly pending",
+        "sync-restricted and fabric forms not implemented"
+      ]
+    },
+    {
+      "name": "proxy fence component regressions",
+      "module": "Tests/MemoryModel/ProxyFence.lean",
+      "implementation": "twelve_direction_space_owner_range_register_tests_not_end_to_end",
+      "lean_build_passed": true,
+      "semantic_review": "pending"
+    },
+    {
+      "name": "WGMMA register guard component regressions",
+      "module": "Tests/MemoryModel/WgmmaRegisters.lean",
+      "implementation": "six_shape_fragment_alias_and_register_set_tests_not_end_to_end",
       "lean_build_passed": true,
       "semantic_review": "pending"
     }

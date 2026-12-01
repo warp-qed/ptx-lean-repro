@@ -1,4 +1,5 @@
 import Common.PTX.Atomic
+import Common.PTX.ProxyFenceMachine
 import Common.PTX.Shuffle
 import Common.PTX.MBarrierMachine
 import Common.PTX.AsyncCopy
@@ -45,7 +46,7 @@ inductive Opcode where
   | copyWaitAll
   | wgmmaFence
   | fence (semantics : FenceSemantics) (scope : Scope)
-  | proxyFence (fence : ProxyFence)
+  | proxyFence (spec : ProxyFenceInstruction)
   | aliasFence
   | barrier (spec : BarrierInstruction)
 
@@ -118,8 +119,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
         [.asyncCommit .copy, .asyncWait ⟨.copy, 0, .full⟩]).advance)
   | .fence semantics scope =>
       .ok ((s.emitKinds geometry thread [.fence semantics scope]).advance)
-  | .proxyFence fence =>
-      .ok ((s.emitKinds geometry thread [.proxyFence fence]).advance)
+  | .proxyFence spec => s.evalProxyFence geometry thread environment spec
   | .aliasFence =>
       .ok ((s.emitKinds geometry thread [.aliasFence]).advance)
   | .barrier spec => s.evalBarrier geometry thread spec

@@ -12,7 +12,7 @@ def scope? (e : Event Byte) : Option Scope :=
   | .memory m => m.attributes.effectiveScope
   | .fence _ s => some s
   | .mbarrier record => some record.scope
-  | .proxyFence f => some f.scope
+  | .proxyFence f => f.scope
   | .barrierArrive _ | .barrierReturn _ => some .cta
   | _ => none
 

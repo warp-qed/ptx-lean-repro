@@ -125,3 +125,8 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.wgmma64Expected_is_product
 #print axioms PTX.Model.ExecutionGraph.wgmma_input_read_is_outside_po
 #print axioms PTX.Model.ExecutionGraph.wgmma_has_no_automatic_issue_order
+
+#print axioms PTX.Model.async_proxy_fence_has_both_directions
+#print axioms PTX.Model.shared_cta_proxy_fence_excludes_global
+#print axioms PTX.Model.ExecutionGraph.fenced_wgmma_has_no_intervening_ordinary_touch
+#print axioms PTX.Model.ExecutionGraph.safe_wgmma_wait_has_no_early_ordinary_access

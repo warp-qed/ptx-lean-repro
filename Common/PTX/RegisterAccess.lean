@@ -96,8 +96,10 @@ def Opcode.registerFootprint : Opcode → RegisterFootprint
   | .ldMatrix spec => ⟨spec.address.registers,
       (List.finRange spec.count.registers).map spec.destination⟩
   | .barrier spec => ⟨spec.resource.registers ++ optionalOperandRegisters spec.count, []⟩
+  | .proxyFence (.tensormapAcquire _ address) => ⟨address.registers, []⟩
+  | .proxyFence _ => ⟨[], []⟩
   | .asyncCommit _ | .asyncWait _ | .copyWaitAll | .wgmmaFence |
-      .fence .. | .proxyFence _ | .aliasFence => ⟨[], []⟩
+      .fence .. | .aliasFence => ⟨[], []⟩
 
 
 /-- Only scale-d=true reads the old accumulator. Descriptor/predicate operands

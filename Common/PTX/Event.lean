@@ -66,12 +66,64 @@ def FenceSemantics.hasRelease : FenceSemantics → Bool
   | .release | .acqRel | .sc => true
   | _ => false
 
-/-- Scope, direction and covered range are data, never dropped qualifiers. -/
+/-- Proxy fences retain direction, scope, state-space and range. The
+bidirectional async form has no scope qualifier (PTX 9.4 §9.7.15.4). -/
+inductive ProxyFenceMode where
+  | bidirectional | release | acquire
+  deriving DecidableEq, Repr
+
+inductive ProxyFenceDomain where
+  | all
+  | global (device : Nat)
+  | sharedCTA (owner : CTAId)
+  | sharedCluster (owner : ClusterId)
+  deriving DecidableEq, Repr
+
+def ProxyFenceDomain.covers (domain : ProxyFenceDomain) (address : ByteAddress) : Prop :=
+  match domain, address.space with
+  | .all, _ => True
+  | .global device, .global owner => device = owner
+  | .sharedCTA owner, .shared target => owner = target
+  | .sharedCluster owner, .shared target => owner = target.cluster
+  | _, _ => False
+
+instance (domain : ProxyFenceDomain) (address : ByteAddress) :
+    Decidable (domain.covers address) := by
+  rcases address with ⟨space, offset⟩
+  cases domain <;> cases space <;>
+    simp only [ProxyFenceDomain.covers] <;> infer_instance
+
 structure ProxyFence where
   source : Proxy
   destination : Proxy
-  scope : Scope
+  mode : ProxyFenceMode
+  scope : Option Scope
+  domain : ProxyFenceDomain
   range : Option Footprint
+
+def ProxyFence.permits (fence : ProxyFence) (source destination : Proxy) : Prop :=
+  (fence.source = source ∧ fence.destination = destination) ∨
+    (fence.mode = .bidirectional ∧ fence.destination = source ∧ fence.source = destination)
+
+instance (fence : ProxyFence) (source destination : Proxy) :
+    Decidable (fence.permits source destination) := by
+  unfold ProxyFence.permits
+  infer_instance
+
+def ProxyFence.scopeAllows (fence : ProxyFence) (issuer target : Participant) : Prop :=
+  fence.mode = .bidirectional ∨
+    ∃ scope, fence.scope = some scope ∧ scope.includesParticipant issuer target
+
+def ProxyFence.coversAddress (fence : ProxyFence) (address : ByteAddress) : Prop :=
+  fence.domain.covers address ∧
+    match fence.range with
+    | none => True
+    | some range => range.contains address
+
+instance (fence : ProxyFence) (address : ByteAddress) :
+    Decidable (fence.coversAddress address) := by
+  unfold ProxyFence.coversAddress
+  cases fence.range <;> infer_instance
 
 structure BarrierUse where
   resource : Nat
