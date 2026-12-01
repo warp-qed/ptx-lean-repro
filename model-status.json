@@ -715,6 +715,32 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_review": "pending"
+    },
+    {
+      "name": "explicit mbarrier form and resolved object owner legality",
+      "module": "Common/PTX/MBarrierMachine.lean",
+      "implementation": "explicit_relaxed_complete_tx_separated_from_internal_release_and_resolved_owner_token_validation",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "target architecture form availability pending",
+        "v1 report-on forms not implemented",
+        "full source lowering and ISA correspondence pending"
+      ]
+    },
+    {
+      "name": "explicit and internal mbarrier completion regressions",
+      "module": "Tests/MemoryModel/MBarrierForms.lean",
+      "implementation": "twenty_eight_form_owner_token_and_generic_executor_rejection_component_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

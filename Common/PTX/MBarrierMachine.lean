@@ -21,6 +21,61 @@ structure MBarrierInstruction where
   scope : Scope
   opcode : MBarrierOpcode
 
+
+/-- Legality of explicit PTX instructions. Internal async complete-tx records
+have release semantics, but the explicit complete_tx instruction is relaxed.
+Default qualifiers have already been normalized in this typed representation.
+Target-architecture availability is a separate validation obligation. -/
+def MBarrierInstruction.formValid (spec : MBarrierInstruction) : Prop :=
+  (spec.space = .generic ∨ spec.space = .sharedCTA ∨ spec.space = .sharedCluster) ∧
+  (spec.scope = .cta ∨ spec.scope = .cluster) ∧
+  match spec.opcode with
+  | .initialize .. | .invalidate =>
+      spec.space ≠ .sharedCluster ∧ spec.semantics = .relaxed ∧ spec.scope = .cta
+  | .expectTx _ | .completeTx _ => spec.semantics = .relaxed
+  | .arrive _ _ tx noComplete _ =>
+      (spec.semantics = .release ∨ spec.semantics = .relaxed) ∧
+      (noComplete = true →
+        spec.space ≠ .sharedCluster ∧ spec.semantics = .release ∧
+        spec.scope = .cta ∧ tx = none)
+  | .wait phase parity _ _ report _ _ =>
+      spec.space ≠ .sharedCluster ∧
+      (spec.semantics = .acquire ∨ spec.semantics = .relaxed) ∧
+      (phase = .conditional → parity = true ∧ report = none)
+
+instance (spec : MBarrierInstruction) : Decidable spec.formValid := by
+  unfold MBarrierInstruction.formValid
+  cases spec.opcode <;> infer_instance
+
+/-- A remote shared-cluster arrival cannot return an opaque state token.
+The check is on the resolved owner, including generic remote addresses. -/
+def MBarrierInstruction.tokenTargetValid (spec : MBarrierInstruction)
+    (issuer : ThreadId) (address : ByteAddress) : Prop :=
+  match spec.opcode with
+  | .arrive _ _ _ _ dst => dst = none ∨ address.space = .shared issuer.cta
+  | _ => True
+
+instance (spec : MBarrierInstruction) (issuer : ThreadId) (address : ByteAddress) :
+    Decidable (spec.tokenTargetValid issuer address) := by
+  unfold MBarrierInstruction.tokenTargetValid
+  cases spec.opcode <;> infer_instance
+
+
+/-- Distributed shared objects belong to the issuer's cluster. Init, inval,
+wait and noComplete forms further require the executing CTA's object. -/
+def MBarrierInstruction.targetOwnerValid (spec : MBarrierInstruction)
+    (issuer : ThreadId) (owner : CTAId) : Prop :=
+  owner.cluster = issuer.cta.cluster ∧
+  match spec.opcode with
+  | .arrive _ _ _ noComplete _ => noComplete = true → owner = issuer.cta
+  | .expectTx _ | .completeTx _ => True
+  | _ => owner = issuer.cta
+
+instance (spec : MBarrierInstruction) (issuer : ThreadId) (owner : CTAId) :
+    Decidable (spec.targetOwnerValid issuer owner) := by
+  unfold MBarrierInstruction.targetOwnerValid
+  cases spec.opcode <;> infer_instance
+
 namespace MachineState
 
 noncomputable def mbarrierAddress (s : MachineState) (geometry : LaunchGeometry)
@@ -31,11 +86,8 @@ noncomputable def mbarrierAddress (s : MachineState) (geometry : LaunchGeometry)
   let access ← makeMemoryAccess environment (geometry.threadId thread) spec.space raw check
   match access.footprint.space with
   | .shared owner =>
-      let requiresLocal := match spec.opcode with
-        | .arrive .. | .expectTx _ | .completeTx _ => false
-        | _ => true
-      if requiresLocal && owner != (geometry.threadId thread).cta then
-        throw (.memory "mbarrier init/inval/wait requires the executing CTA's shared memory")
+      if !decide (spec.targetOwnerValid (geometry.threadId thread) owner) then
+        throw (.memory "mbarrier object owner is invalid for this instruction")
       return ⟨access.footprint.space, access.footprint.base⟩
   | _ => throw (.memory "mbarrier object requires shared memory")
 
@@ -51,7 +103,11 @@ noncomputable def evalMBarrier (s : MachineState) (geometry : LaunchGeometry)
     (oracle : Oracle) (spec : MBarrierInstruction) : Except MachineFault MachineState := by
   classical
   exact do
+    if !decide spec.formValid then
+      throw (.memory "illegal explicit mbarrier instruction form")
     let address ← s.mbarrierAddress geometry thread environment spec
+    if !decide (spec.tokenTargetValid (geometry.threadId thread) address) then
+      throw (.memory "remote mbarrier arrival cannot return a state token")
     let (operation, state) ← match spec.opcode with
       | .initialize layout count =>
           pure (.initialize layout (← s.uint32Operand geometry thread count), s)
@@ -108,6 +164,28 @@ noncomputable def evalMBarrier (s : MachineState) (geometry : LaunchGeometry)
         { origin := .program ⟨geometry.threadId thread, s.instruction, 0, 0⟩
           kind := .mbarrier record }] }
     return state.advance
+
+
+theorem explicit_mbarrier_invalid_form (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : MBarrierInstruction) (h : ¬ spec.formValid) :
+    s.evalMBarrier geometry thread environment oracle spec =
+      .error (.memory "illegal explicit mbarrier instruction form") := by
+  simp [evalMBarrier,h]
+  rfl
+
+theorem explicit_mbarrier_remote_token_rejected (s : MachineState)
+    (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (oracle : Oracle)
+    (spec : MBarrierInstruction) (address : ByteAddress)
+    (hform : spec.formValid)
+    (haddress : s.mbarrierAddress geometry thread environment spec = .ok address)
+    (htoken : ¬ spec.tokenTargetValid (geometry.threadId thread) address) :
+    s.evalMBarrier geometry thread environment oracle spec =
+      .error (.memory "remote mbarrier arrival cannot return a state token") := by
+  simp only [evalMBarrier,hform,haddress,decide_true,Bool.not_true,Bool.false_eq_true,↓reduceIte]
+  simp [htoken,bind,pure,Except.bind,Except.pure]
+  rfl
 
 end MachineState
 end PTX.Model

@@ -29,3 +29,5 @@ WgmmaData 检查 scale-d 的寄存器 footprint、异步/普通 register 角色�
 - `MemoryModel/DirectionalProxy.lean`: 16 scoped/ranged directional publication component proofs, including positive generic-flag communication and missing fence, scope, range, CTA and proxy rejection cases. Not a complete descriptor-editing kernel witness.
 
 - DirectionalProxy now contains 26 component proofs, including 10 aliased descriptor, alias-placement and integrated-cause checks. No full-Consistent kernel witness is claimed.
+
+- `MemoryModel/MBarrierForms.lean`: 28 explicit/internal completion distinctions, instruction qualifier, shared-object ownership and remote-token checks.

@@ -162,3 +162,6 @@ of the PTX model or migration of either kernel. -/
 
 #print axioms PTX.Model.ExecutionGraph.directionalProxyPreservedBase_mono
 #print axioms PTX.Model.ExecutionGraph.explicitProxyPreservedBase_mono
+
+#print axioms PTX.Model.MachineState.explicit_mbarrier_invalid_form
+#print axioms PTX.Model.MachineState.explicit_mbarrier_remote_token_rejected
