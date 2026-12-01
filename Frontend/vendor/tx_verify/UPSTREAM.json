@@ -32,6 +32,13 @@
       "sha256": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
       "modified": true,
       "reused_parts": "operand/statement/module syntax serializer and chunking; adapted imports/license path, numeric generated definition names, namespace validation, Unicode and byte-preserving IO; removed upstream style-linter coupling"
+    },
+    {
+      "path": "Core/Source/Decode.lean",
+      "derived_local_path": "Frontend/Parameters.lean",
+      "original_sha256": "5e3bd5b0bd4575aee82ab514ab7a05b89ca8ff8de7aa16f5d281e077d5c6ab57",
+      "modified": true,
+      "reused_parts": "parameter token splitting, dotted pointer attributes, alignment and scalar/object parsing patterns; own records, scalar storage alignment, declaration order and nonunique layout validator; no execution model or ISA grammar"
     }
   ]
 }

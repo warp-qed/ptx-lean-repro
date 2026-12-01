@@ -141,6 +141,13 @@
       "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
       "sha256": "539596fda08cb4cf88739545056bfa009b32384e6df435c10afdc606679522c5",
       "role": "source syntax serialization only; not the paper artifact or imported memory model"
+    },
+    {
+      "name": "tx-verify parameter source helpers",
+      "url": "https://github.com/mlc-ai/tx-verify/blob/399dad554150824bb6e3784d8479808ff0c10e7b/Core/Source/Decode.lean",
+      "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+      "sha256": "5e3bd5b0bd4575aee82ab514ab7a05b89ca8ff8de7aa16f5d281e077d5c6ab57",
+      "role": "adapted stable lexical parameter helpers; no upstream machine, ISA 9.5 grammar or launch assumptions"
     }
   ]
 }

@@ -1066,6 +1066,24 @@
         "nested scopes storage declarations and entry directives explicitly rejected",
         "source translation remains external; no full-model kernel migration"
       ]
+    },
+    {
+      "name": "entry parameter declarations and admissible storage layouts",
+      "module": [
+        "Frontend/Parameters.lean",
+        "Tests/Frontend/Parameters.lean"
+      ],
+      "implementation": "typed_scalar_array_pointer_metadata_and_27_reduction_checks_with_nonunique_valid_aligned_disjoint_layouts",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "canonical packing is one witness, not a unique driver ABI",
+        "explicit param offsets do not supply generic address views or stored pointer values",
+        "complete module target launch ABI admission and source correspondence pending"
+      ]
     }
   ]
 }

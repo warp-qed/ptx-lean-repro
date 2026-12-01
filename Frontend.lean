@@ -7,3 +7,5 @@ import Frontend.Bulk
 import Frontend.Scalar
 import Frontend.Memory
 import Frontend.Entry
+
+import Frontend.Parameters

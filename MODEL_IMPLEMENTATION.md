@@ -345,3 +345,9 @@ Frontend/Scalar.lean and Frontend/Memory.lean extend the reducible source path t
 
 
 The partial flat entry-body pass now derives register declarations, instruction-indexed labels and common instruction lists. It has proof-carrying extraction from a successful result and no default error program. Eleven source-body regression proofs check source label counting, branch decoding and rejection of unsupported/ambiguous bodies. Isolated existing-source checks yield 13 common instructions for TwoThreadAdd and 15 for SimpleMegakernel with explicit parameter-address tables. Full ABI derivation, target/header/launch checks, remaining source families, full Consistent and all proof migrations are still unfinished.
+
+### Parameter declarations and admissible storage placement
+
+Frontend/Parameters.lean preserves scalar/array parameter declarations, separate storage and pointee alignments, pointer space, default pointee alignment four, byte extents and declaration uniqueness. Its canonical packing constructs one possible aligned placement. ParameterLayout.validFor separately admits any matching, disjoint, aligned, bounded placement; universal proofs must not silently assume the canonical witness is the unique driver ABI. Explicit parameter symbols refer only to that selected explicit-param storage layout, not generic parameter views or the pointer values stored in the slots.
+
+Twenty-seven Lean regression proofs check valid metadata, by-value tensor-map storage, register-bank-style names, malformed declarations and distinct legal/illegal placements. Pure parsing patterns are adapted from pinned Apache-licensed tx-verify Decode.lean, with provenance recorded. Full module/target/launch/ABI integration, semantic correspondence and all complete-model kernel migrations remain unfinished.
