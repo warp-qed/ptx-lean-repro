@@ -852,21 +852,36 @@
       "semantic_review": "pending"
     },
     {
-      "name": "volatile warp special-register semantic review finding",
+      "name": "volatile warp special-register sampling and placement constraints",
       "module": [
-        "Common/PTX/Instruction.lean",
+        "Common/PTX/SpecialRegisterTypes.lean",
+        "Common/PTX/SpecialRegisters.lean",
         "Common/PTX/Machine.lean"
       ],
-      "implementation": "known_incorrect_geometric_warpId_and_nwarpId_mapping_pending_replacement",
+      "implementation": "oracle_sampled_u32_mov_events_with_common_device_capacity_epoch_uniformity_bounds_and_cta_warp_uniqueness",
       "connected_to_step": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "failed",
+      "semantic_review": "pending",
       "known_limitations": [
-        "PTX warpid can change during execution and must not be fixed to logical tid/32",
-        "nwarpid is the maximum identifier count, not the current CTA warp count",
-        "replace with oracle samples and hardware placement/count constraints; logical ThreadId.warp grouping remains geometric"
-      ]
+        "replaced incorrect fixed geometric hardware warpid and current-CTA nwarpid mapping",
+        "metadata epochs do not schedule or add synchronization to ordinary memory",
+        "full source lowering cvt and target availability validation remain unfinished",
+        "full hardware behavior inclusion and final Consistent correspondence not certified"
+      ],
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true
+    },
+    {
+      "name": "hardware warp placement sampling regressions",
+      "module": "Tests/Execution/Placement.lean",
+      "implementation": "eighteen_actual_mov_sampling_dynamic_placement_capacity_rejection_and_no_memory_component_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending"
     }
   ]
 }

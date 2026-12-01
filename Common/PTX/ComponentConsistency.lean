@@ -1,3 +1,4 @@
+import Common.PTX.SpecialRegisters
 import Common.PTX.Completion
 import Common.PTX.RelationWellFormed
 import Common.PTX.Barrier
@@ -11,6 +12,7 @@ namespace PTX.Model
 /-- A witness selects relations and construct matching, never expected read
 values, an output map, a postcondition, or a synchronized-result callback. -/
 structure ConsistencyWitness where
+  hardware : HardwarePlacementWitness := .empty
   rf : PhysicalByte → WriteSource → Nat → Prop
   co : PhysicalByte → WriteSource → WriteSource → Prop
   sc : Rel Nat
@@ -48,6 +50,7 @@ directional proxy patterns, frontend coverage and composition still require
 implementation and review; all full-model/migration flags remain false. -/
 structure CandidateConstraints {kernel : KernelLaunch}
     (e : ObservedExecution kernel) (w : ConsistencyWitness) : Prop where
+  hardwarePlacement : (w.graph e).PlacementRules kernel.geometry.threads w.hardware
   faultFree : e.execution.FaultFree
   ownership : (w.graph e).eventOwnership
   programPoints : (w.graph e).uniqueProgramPoints

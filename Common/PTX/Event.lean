@@ -1,3 +1,4 @@
+import Common.PTX.SpecialRegisterTypes
 import Common.PTX.ByteGraph
 import Common.PTX.ShuffleTypes
 import Common.PTX.AsyncTypes
@@ -172,6 +173,7 @@ inductive EventKind (Byte : Type u) where
   | asyncCommit (family : AsyncFamily)
   | asyncWait (wait : AsyncWait)
   | shuffle (record : ShuffleRecord)
+  | placementRead (record : PlacementReadRecord)
   | threadStart
   | threadExit
   | boundary (kind : BoundaryKind)

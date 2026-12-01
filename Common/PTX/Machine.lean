@@ -58,7 +58,10 @@ def operand (s : MachineState) (geometry : LaunchGeometry)
       | some value => .ok value
       | none => .error (.missingRegister r)
   | .immediate value => .ok value
-  | .special register => .ok (specialRegisterValue geometry thread register)
+  | .special register =>
+      match specialRegisterValue geometry thread register with
+      | some value => .ok value
+      | none => .error (.memory "hardware placement special register requires oracle-aware mov/cvt")
 
 def predicate (s : MachineState) (p : PredicateOperand) : Except MachineFault Bool :=
   match s.registers p.register with
@@ -100,6 +103,27 @@ def productBits (part : ProductPart) (signed : Bool) {width : Nat}
 noncomputable def saturateReal (mode : FloatMode) (value : ℝ) : ℝ :=
   if mode.saturate then max 0 (min 1 value) else value
 
+
+/-- Stable geometric registers are pure. Hardware warp placement/identifier
+capacity is externally sampled, recorded and checked by PlacementRules on the
+same execution graph. Sampling does not add a memory synchronization edge. -/
+def readMoveOperand (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (oracle : Oracle) (operand : Operand) :
+    Except MachineFault (Scalar × MachineState) := do
+  let external := match operand with
+    | .special .warpId => some PlacementRegister.warpId
+    | .special .nwarpId => some PlacementRegister.nwarpId
+    | _ => none
+  match external with
+  | none => return (← s.operand geometry thread operand,s)
+  | some register =>
+      let value ← (readOracle oracle s.query >>= bits 32).mapError (fun _ => .oracleType)
+      let event : Event SymbolicByte :=
+        ⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+          .placementRead ⟨register,value⟩⟩
+      return (.bits 32 value,{s with query := s.query+1,events := s.events ++ [event]})
+
+
 /-- Scalar backend only. It is embedded in the unified instruction machine
 after memory/collective opcodes and instruction-form validation are added. -/
 noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
@@ -108,9 +132,9 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
   let next := s.advance
   match opcode with
   | .move type dst source =>
-      let value ← s.operand geometry thread source
+      let (value,state) ← s.readMoveOperand geometry thread oracle source
       let value ← requireType type value
-      return next.write dst value
+      return state.advance.write dst value
   | .integerBinary op signed width dst a b =>
       let av ← bits width.bits (← s.operand geometry thread a)
       let bv ← bits width.bits (← s.operand geometry thread b)

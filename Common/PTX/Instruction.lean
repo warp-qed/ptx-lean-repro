@@ -15,23 +15,22 @@ inductive SpecialRegister where
   deriving DecidableEq, Repr
 
 def specialRegisterValue (geometry : LaunchGeometry) (thread : ThreadCoord geometry) :
-    SpecialRegister → Scalar
-  | .tidX => .bits 32 (BitVec.ofNat 32 thread.localThread.x.val)
-  | .tidY => .bits 32 (BitVec.ofNat 32 thread.localThread.y.val)
-  | .tidZ => .bits 32 (BitVec.ofNat 32 thread.localThread.z.val)
-  | .ntidX => .bits 32 (BitVec.ofNat 32 geometry.blockDim.x)
-  | .ntidY => .bits 32 (BitVec.ofNat 32 geometry.blockDim.y)
-  | .ntidZ => .bits 32 (BitVec.ofNat 32 geometry.blockDim.z)
-  | .ctaidX => .bits 32 (BitVec.ofNat 32 thread.block.x.val)
-  | .ctaidY => .bits 32 (BitVec.ofNat 32 thread.block.y.val)
-  | .ctaidZ => .bits 32 (BitVec.ofNat 32 thread.block.z.val)
-  | .nctaidX => .bits 32 (BitVec.ofNat 32 geometry.gridDim.x)
-  | .nctaidY => .bits 32 (BitVec.ofNat 32 geometry.gridDim.y)
-  | .nctaidZ => .bits 32 (BitVec.ofNat 32 geometry.gridDim.z)
-  | .laneId => .bits 32 (BitVec.ofNat 32 ((geometry.threadId thread).lane.val))
-  | .warpId => .bits 32 (BitVec.ofNat 32 ((geometry.threadId thread).warp))
-  | .nwarpId => .bits 32 (BitVec.ofNat 32 ((geometry.blockDim.volume + 31) / 32))
-  | .gridId => .bits 64 (BitVec.ofNat 64 geometry.launch.grid)
+    SpecialRegister → Option Scalar
+  | .tidX => some (.bits 32 (BitVec.ofNat 32 thread.localThread.x.val))
+  | .tidY => some (.bits 32 (BitVec.ofNat 32 thread.localThread.y.val))
+  | .tidZ => some (.bits 32 (BitVec.ofNat 32 thread.localThread.z.val))
+  | .ntidX => some (.bits 32 (BitVec.ofNat 32 geometry.blockDim.x))
+  | .ntidY => some (.bits 32 (BitVec.ofNat 32 geometry.blockDim.y))
+  | .ntidZ => some (.bits 32 (BitVec.ofNat 32 geometry.blockDim.z))
+  | .ctaidX => some (.bits 32 (BitVec.ofNat 32 thread.block.x.val))
+  | .ctaidY => some (.bits 32 (BitVec.ofNat 32 thread.block.y.val))
+  | .ctaidZ => some (.bits 32 (BitVec.ofNat 32 thread.block.z.val))
+  | .nctaidX => some (.bits 32 (BitVec.ofNat 32 geometry.gridDim.x))
+  | .nctaidY => some (.bits 32 (BitVec.ofNat 32 geometry.gridDim.y))
+  | .nctaidZ => some (.bits 32 (BitVec.ofNat 32 geometry.gridDim.z))
+  | .laneId => some (.bits 32 (BitVec.ofNat 32 ((geometry.threadId thread).lane.val)))
+  | .warpId | .nwarpId => none
+  | .gridId => some (.bits 64 (BitVec.ofNat 64 geometry.launch.grid))
 
 inductive Operand where
   | register (id : Register)

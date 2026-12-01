@@ -139,6 +139,16 @@ theorem no_memory (geometry : LaunchGeometry) (profile : MachineProfile)
         simp [ExecutionGraph.memory?,Event.memory?,he]
 
 
+theorem no_placement_read (geometry : LaunchGeometry) (profile : MachineProfile)
+    (initial : InitialMemory) (id : Nat) :
+    (graph geometry profile initial).placementRead? id = none := by
+  cases he : (graph geometry profile initial).event? id with
+  | none => simp [ExecutionGraph.placementRead?,he]
+  | some event =>
+      rcases actual_event_shape geometry profile initial id event he with
+        rfl | rfl | ⟨thread,_,rfl | rfl⟩ <;>
+        simp [ExecutionGraph.placementRead?,he]
+
 theorem no_proxy_fence (geometry : LaunchGeometry) (profile : MachineProfile)
     (initial : InitialMemory) (id : Nat) :
     (graph geometry profile initial).proxyFence? id = none := by
@@ -443,7 +453,9 @@ theorem all_candidate_constraints (geometry : LaunchGeometry) (profile : Machine
     (initial : InitialMemory) :
     CandidateConstraints (observed geometry profile initial) witness := by
   refine
-    { faultFree := ExecutionCandidate.complete_faultFree _ (complete geometry profile initial)
+    { hardwarePlacement := ExecutionGraph.placement_rules_of_no_reads _ _ _
+        (no_placement_read geometry profile initial)
+      faultFree := ExecutionCandidate.complete_faultFree _ (complete geometry profile initial)
       ownership := ownership geometry profile initial
       programPoints := program_point_identity geometry profile initial
       asyncIdentities := async_identity_rules geometry profile initial
