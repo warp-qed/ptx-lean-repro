@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "target": "Independent reconstruction of the entire model described in arXiv 2611.04447v1; no additional kernel-specific simplifications",
+  "full_model_complete": false,
+  "instruction_interpreter_complete": false,
+  "consistency_predicate_complete": false,
+  "kernels_migrated_to_new_model": [],
+  "historical_local_models": [
+    "TwoThreadAdd",
+    "SimpleMegakernel"
+  ],
+  "semantic_faithfulness_certified": false,
+  "note": "Lean checks below validate the implemented definitions and theorem terms. They do not establish correspondence to the PTX specification; semantic review and end-to-end assembly remain required.",
+  "components": [
+    {
+      "name": "unbounded relational paths",
+      "module": "Common/PTX/Relations.lean",
+      "implementation": "foundation",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "byte footprints and storage namespaces",
+      "module": "Common/PTX/Address.lean",
+      "implementation": "foundation",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "scope and memory attributes",
+      "module": "Common/PTX/Scope.lean",
+      "implementation": "foundation",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "symbolic real byte fragments and typed scalars",
+      "module": "Common/PTX/Value.lean",
+      "implementation": "foundation",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "bytewise memory graph and race/taint predicates",
+      "module": "Common/PTX/ByteGraph.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "common memory laws and applicability",
+      "module": "Common/PTX/MemoryLaws.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "communication, observation and SC-per-location",
+      "module": "Common/PTX/Communication.lean",
+      "implementation": "partial",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "observer consequences",
+      "module": "Common/PTX/Observer.lean",
+      "implementation": "conditional_lemmas",
+      "semantic_review": "pending"
+    },
+    {
+      "name": "full event identity and execution graph",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "launch configuration and allocations",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "supported instruction inventory and small-step interpreter",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "release/acquire synchronization",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "sc ordering and synchronization",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "API synchronization",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "base and proxy-preserved causality",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "proxy and alias fences",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "barrier and shuffle matching",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "async copy completion groups",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "TMA and mbarrier",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "WGMMA",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "complete consistency and observer assembly",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "sequential kernel composition",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "SimpleMegakernel migration",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    },
+    {
+      "name": "TwoThreadAdd migration",
+      "implementation": "not_implemented",
+      "semantic_review": "not_applicable"
+    }
+  ]
+}

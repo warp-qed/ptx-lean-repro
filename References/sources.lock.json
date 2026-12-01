@@ -1,0 +1,50 @@
+{
+  "sources": [
+    {
+      "name": "paper",
+      "version": "2611.04447v1",
+      "url": "https://arxiv.org/html/2611.04447v1",
+      "sha256": "e6ca0dd4d3048546355f2fcaee13be067bb095597a75cd62c8381b51c77c85db"
+    },
+    {
+      "name": "PTX ISA",
+      "version": "9.4",
+      "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+      "sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed"
+    },
+    {
+      "name": "Mathlib",
+      "version": "v4.35.0",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "NVlabs/ptxmemorymodel",
+      "revision": "f0dc6b7f85f34fc19fb76e7495864656276fa002",
+      "url": "https://github.com/NVlabs/ptxmemorymodel",
+      "role": "Historical reference artifact; not the paper author Lean code and not a replacement for PTX 9.4",
+      "files": [
+        {
+          "path": "compile_src11_ptx.als",
+          "sha256": "e4434a3d6a2aa040936b27c5f0f0f212d65aefd2ff9f55b79ce50f0fc1fa2a26"
+        },
+        {
+          "path": "ptx.als",
+          "sha256": "e11cd668dbe8d8d09c22e6d185b6152651c40a0e21ee8c84cc22026c4e044c52"
+        }
+      ]
+    },
+    {
+      "name": "NVlabs/mixedproxy",
+      "revision": "0807da29ac98d86a44179a65d430b78532e662b5",
+      "url": "https://github.com/NVlabs/mixedproxy",
+      "role": "Historical reference artifact; not the paper author Lean code and not a replacement for PTX 9.4",
+      "files": [
+        {
+          "path": "alloy/ptx.als",
+          "sha256": "4e09069301b7ac3825ee7a3048ce561d6d163349159169cb92faebbb767fef82"
+        }
+      ]
+    }
+  ]
+}

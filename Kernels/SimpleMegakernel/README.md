@@ -1,5 +1,7 @@
 # SimpleMegakernel：用原子计数器分配两个任务
 
+> 状态：本目录现有证明使用历史局部模型，不计入完整论文模型的复现完成。新通用模型正在 Common/PTX/ 中重建，尚未迁移本 kernel。见 [模型实施记录](../../MODEL_IMPLEMENTATION.md)。
+
 本例对应论文 [§4.2](https://arxiv.org/html/2611.04447v1#S4.SS2) 的 simple megakernel。这里独立实现其 PTX 和证明；程序增加显式参数加载，标签改名为 `JOB_X/JOB_Y/FINISH`。来源与差异见 [source.json](source.json)。
 
 验证状态：正确性、合法完成执行的存在性、两种任务顺序、具体布局、内存保持及重复 ticket 排除均已通过 Lean 检查；报告定理只依赖 propext、Quot.sound。检查对应源码见 [validation.json](../../validation.json)。

@@ -60,3 +60,7 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 新建对应目录并填写四个核心文件，在 Kernels.lean 中导入相应模型，并在仓库根 README 中登记计算和验证状态。若使用本例专用的转换或测试工具，将其放在同一目录。所有 Lean 安装、构建与检查继续在 hina 的项目隔离环境内进行。
 
 尚未完成或尚未验证的部分应明确标注；最终定理必须对应本目录实际保存的 PTX、模型和规约。
+
+## 完整模型迁移状态
+
+现有 TwoThreadAdd 与 SimpleMegakernel 均为历史局部模型实例，尚未迁移。新通用定义正在 Common/PTX/ 重建；只添加类型或导入模块不算迁移。一个 kernel 必须使用统一解释器生成事件，并在完整的一致性谓词下重证正确性和存在性后，才能记为迁移完成。kernel 的 PTX、规约和全部专用证明仍保留在本目录的一般结构内。

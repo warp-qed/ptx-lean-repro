@@ -1,8 +1,12 @@
 # PTXLean 复现
 
+**当前正在重建论文完整范围的通用 PTX 模型。现有两个 kernel 仍使用旧局部模型，尚未完成迁移；不能将其通过检查解释为完整论文模型复现成功。**
+
+实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
+
 以 [Formalizing PTX in Lean to Prove GPU Kernel Correctness](https://arxiv.org/abs/2611.04447) 为方法背景，逐个实现 PTX kernel 的 Lean 证明。各 kernel 的说明围绕具体计算、程序约束和证明步骤展开。
 
-## 已实现的 kernel
+## 现有局部模型实例（待迁移）
 
 | Kernel | 计算 | 启动范围与数据类型 | 已验证结果 |
 | --- | --- | --- | --- |
@@ -36,11 +40,11 @@ bash scripts/run.sh python -I Kernels/TwoThreadAdd/export_kernel.py
 bash scripts/check.sh
 ```
 
-环境采用项目级隔离：Lean 位于 `.toolchain/`，Python 虚拟环境位于 `.venv/`，缓存和临时文件位于 `.isolation/`，构建产物位于 `.lake/`。运行脚本只为子进程设置环境变量；工具链固定为 Lean 4.35.0，发布包地址及 SHA256 见 [toolchain.lock.json](toolchain.lock.json)。[bootstrap.sh](scripts/bootstrap.sh) 用于在 hina 重建项目内环境。统一检查使用单工作线程并关闭构建进程的标准输入。Python 使用远端系统解释器，虚拟环境不继承系统包；该隔离方式不是容器安全沙箱。
+环境采用项目级隔离：Lean 位于 `.toolchain/`，Python 虚拟环境位于 `.venv/`，缓存和临时文件位于 `.isolation/`，构建产物位于 `.lake/`。运行脚本只为子进程设置环境变量；工具链固定为 Lean 4.35.0；新模型的 Mathlib 固定为 v4.35.0 对应提交，具体修订见 lakefile.toml 和 lake-manifest.json，发布包地址及 SHA256 见 [toolchain.lock.json](toolchain.lock.json)。[bootstrap.sh](scripts/bootstrap.sh) 用于在 hina 重建项目内环境。统一检查使用单工作线程并关闭构建进程的标准输入。Python 使用远端系统解释器，虚拟环境不继承系统包；该隔离方式不是容器安全沙箱。
 
 ## 代码归属
 
-`Common/` 仅容纳不依赖任何 kernel 特化选择的实现，目前只有通用函数更新操作 `put`。固定线程数、缓冲区布局、本例语义及约束、专用翻译器和测试均放入相应 kernel 文件夹。
+`Common/` 仅容纳不依赖任何 kernel 特化选择的实现，目前包括通用函数更新操作 `put` 和正在重建的 `Common/PTX/` 基础模块。固定线程数、缓冲区布局、本例语义及约束、专用翻译器和测试均放入相应 kernel 文件夹。
 
 `Frontend/` 保留通用语法 parser 和源码审计工具，`scripts/` 提供公共环境与检查入口。具体布局见 [Kernels/README.md](Kernels/README.md)。
 
@@ -51,3 +55,5 @@ PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/
 统一检查核验每个 Proof.lean，不导出证明文件的原生 C 代码；如需单独导出该原生产物，可显式调用相应模块的 Lake 构建目标。
 
 项目子进程设置 MIMALLOC_ARENA_EAGER_COMMIT=0，以避免 hina 上观察到的 Lean 启动卡顿；不改动全局环境。
+
+新模型的构建入口为 Common.PTX，基础定理依赖由 Common/PTX/Verify.lean 审核，并由统一检查执行。首次准备 Mathlib 时，在 hina 先运行 bash scripts/bootstrap_mathlib.sh；脚本使用项目内的固定版本依赖。机器可读的覆盖状态见 [model-status.json](model-status.json)。其中所有未实现项都仍属于目标范围，不代表允许执行时可省略的规则。

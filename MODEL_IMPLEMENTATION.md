@@ -1,0 +1,63 @@
+# 完整论文模型重建
+
+当前状态：**进行中，尚不能用新模型证明 kernel；现有两个 kernel 仍依赖旧局部模型。**
+
+本次目标是独立实现论文的完整建模范围，尽可能贴近其公开描述。作者原始 Lean 工程未在本次检查的作者官网、论文链接和公开组织仓库中找到，因此这是依据论文和固定规范进行的独立实现，不能声称与作者源码逐行相同。
+
+## 实现约束
+
+1. 以论文 v1 和 PTX ISA 9.4 为基准。论文明确采用的实数浮点抽象和明确省略的规则须如实记录；不再额外删减。
+2. 公共模型不固定线程数、单元数量或 kernel 的输出值。每个 kernel 的布局、Pre/Post、程序和证明仍放在自己的目录。
+3. 未实现的内容标为未实现，不以 True、回调参数或更强的局部规则填充。
+4. 构建通过、定理通过、语义审核通过、kernel 迁移通过分别记录。定义被 Lean 接受，不等于定义与规范一致。
+5. 新模型最终必须从同一套事件与内存公理推出 observer 的结果。旧 CounterObservation 和 OutputObservation 不作为新模型的依据。
+6. Lean、Mathlib 和构建继续只在 hina 的项目隔离环境中运行。
+
+## 当前已经落下的基础代码
+
+| 模块 | 内容 | 当前性质 |
+| --- | --- | --- |
+| Common/PTX/Relations.lean | 关系组合、限制、非空传递闭包、无环性 | 有限路径长度不设固定上界 |
+| Common/PTX/Address.lean | 字节地址、访问范围、存储命名空间、虚实地址区分 | 不将一个地址解释为整个 u32 单元 |
+| Common/PTX/Scope.lean | CTA/cluster/GPU/system 范围；语义与 proxy 标签 | 范围判断不固定两个线程 |
+| Common/PTX/Value.lean | 整数字节、带格式和位置的实数片段、寄存器标量 | 沿用论文的实数抽象；尚无完整 ISA 操作 |
+| Common/PTX/ByteGraph.lean | 逐字节 rf/co、读写、RMW、race/taint 基础定义 | 内存图组件，尚非完整执行图 |
+| Common/PTX/MemoryLaws.lean | 读来源、值一致性、coherence、因果、两类原子规则 | 尚待与完整构图、适用性条件连接及逐条语义审核 |
+| Common/PTX/Communication.lean | communication、SC-per-location、RMW 链 observation | 不能代替同步规则和因果关系构造 |
+| Common/PTX/Observer.lean | 从通用读值与因果规则推导最新写/初始值 | 同步产生的 cause、无 taint 等前提仍须在执行模型中证明 |
+
+这些代码中没有新模型的完整 Consistent 定义，也没有“在新模型下已证明 kernel”的声明。避免过早拼装一个缺少规则却能接受执行的 Consistent。
+
+## 后续必须完成的内容
+
+按依赖顺序推进；每一项都属于完成范围：
+
+1. 完整事件表示、启动配置和候选执行：普通线程、异步操作、初始化、同步与 observer 事件的身份、来源和程序顺序。
+2. 统一值与指令语义：保留宽度、格式、限定符、PC、谓词、oracle 和所有已支持指令的事件；维护逐项指令清单。论文仅给出形式总数，没有公开完整枚举，独立选择的具体形式必须标明。
+3. 通用内存关系及合法性：逐字节 rf/co 的类型、唯一性和适用条件，完整 moral strength、race/taint、communication/observation、co/sc 结构。
+4. 完整同步及因果：release/acquire 模式、fence.sc 顺序产生的同步、API 同步、base causality、proxy-preserved causality、alias/proxy fence。
+5. CTA barrier、warp shuffle、cp.async、异步完成分组、mbarrier、TMA 和 WGMMA 的参与、匹配、完成和可见性条件。
+6. 在所有必需规则就绪后组装一致性与完成条件；observer 作为真实逻辑读事件受同一套规则约束。
+7. 顺序多 kernel 的输出/输入内存衔接。
+8. 将 SimpleMegakernel 的 PTX 放入统一解释器，重新证明无相关 race/taint、ticket、分支、observer、普遍正确性和构造性存在性。
+9. 迁移 TwoThreadAdd；继续复现其他应用。
+
+## 如何验收
+
+- 语义覆盖清单中的未实现项全部完成，且每一项能指向定义和适当的语义审核证据。
+- 通用模型不引用 kernel 的 Pre/Post、固定 ticket 或目标常量。
+- 修改 scope、proxy、同步或原子语义时，有对应的合法/非法执行案例用于区分，不能只检查最终常量。
+- kernel 的正确性和存在性定理实际导入新模型并使用其 Consistent。
+- 不接受以原子取号结果、最后一次写入可见性等本应推导的结论充当局部一致性前提。
+- 无未证明占位符或自定义逻辑公理；记录最终定理依赖。
+- 实机结果作为独立证据，不能替代形式化推导。
+
+## 来源与边界
+
+固定来源见 [References/sources.lock.json](References/sources.lock.json)。旧实例与论文的对照保留在 [SimpleMegakernel/PAPER_AUDIT.md](Kernels/SimpleMegakernel/PAPER_AUDIT.md)，它描述的是旧模型，不是本次完整模型的完成证明。
+
+源版本固定在论文使用的 PTX 9.4。NVIDIA 当前网页已经是 9.5；新增语义若参考了其他版本，必须显式记录差异。NVIDIA 2019/2022 开源研究模型用于交叉核对，不能直接当作 9.4 的完整替代实现。
+
+Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定源代码在项目内构建；不会借用其他项目的环境或构建目录。
+
+构建覆盖与语义覆盖分别记录在 [validation.json](validation.json) 和 [model-status.json](model-status.json)。当前没有任何 kernel 在新模型下通过端到端证明。Mathlib 公共缓存端点在 hina 返回 HTTP 403；已核验官方 Azure 缓存可访问，并使用其官方解包器处理对应固定源版本的产物。缓存缺失时 bootstrap 脚本仍会构建实际目标，不把缓存命令返回成功当作模型构建成功。

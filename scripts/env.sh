@@ -12,6 +12,7 @@ export PYTHONPYCACHEPREFIX="$PTX_REPRO_ROOT/.isolation/pycache"
 export LEAN_NUM_THREADS=1
 # Avoid eager arena commitment during Lean startup on hina.
 export MIMALLOC_ARENA_EAGER_COMMIT=0
+export MATHLIB_NO_CACHE_ON_UPDATE=1
 export PYTHONNOUSERSITE=1
 export PYTHONPATH=
 export LEAN_PATH=

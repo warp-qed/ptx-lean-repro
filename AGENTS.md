@@ -16,3 +16,14 @@
 - README audience already understands the paper. Kernel READMEs explain the concrete computation, thread/address mapping, specification and actual proof dependencies, with source links and implementation excerpts.
 - Kernels/README.md documents the general per-kernel directory structure; the root README is an index and project entry point.
 - The default Lake library exports kernel models. Register each new Kernel.lean in Kernels.lean; scripts/check.sh must separately check every kernel Proof.lean with Lean. Native proof code export is optional and must not replace source theorem checking.
+
+## Full paper-model reproduction requirement (2026-12-01)
+
+- The user explicitly rejected kernel-specific simplifications and requires the complete modeling scope of the paper, implemented independently where author code is unavailable and as close to the paper as sources permit.
+- Do not count the existing TwoThreadAdd or SimpleMegakernel local models as completed paper-model reproduction.
+- The target is the paper's stated model, including its documented boundaries; do not silently add further omissions, strengthen constraints, replace general axioms with kernel conclusions, impose fixed thread counts in the shared model, or substitute SC interleavings for PTX weak-memory semantics.
+- Unsupported semantics must remain explicitly unimplemented and must not be accepted by a fallback, a vacuous predicate, an uninterpreted callback presented as completed semantics, or an assumed observation rule.
+- Track definitions, Lean proof checking, semantic review, and end-to-end kernel migration separately. Compiling a module does not certify its faithfulness.
+- Preserve each kernel's PTX, specification and all kernel-specific proofs together. General byte/event/order/ISA definitions shared by all kernels belong in Common/PTX/.
+- Formalize the paper's observer events and derive observation from the common memory rules. Do not use CounterObservation/OutputObservation as substitutes in the new model.
+- Pin PTX ISA 9.4 (CUDA archive 13.4.2), the paper v1, mathematical dependencies and any reference artifact revisions. Do not use the current unversioned PTX page as the pinned source.

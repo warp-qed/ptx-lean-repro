@@ -15,3 +15,20 @@ vendor = root/"Frontend/vendor/tx_verify"
 pin = json.loads((vendor/"UPSTREAM.json").read_text())
 assert pin["sha256"] == hashlib.sha256((vendor/"parse_ptx.py").read_bytes()).hexdigest()
 print("Source audit: no placeholders/custom axiom declarations; parser hash matches.")
+
+# Coverage is an explicit claim inventory, not an automatic semantic proof.
+coverage = json.loads((root/"model-status.json").read_text())
+if coverage["full_model_complete"]:
+    if (not coverage["instruction_interpreter_complete"] or
+            not coverage["consistency_predicate_complete"] or
+            any(c["implementation"] != "complete" or c["semantic_review"] != "passed"
+                for c in coverage["components"])):
+        raise SystemExit("Inconsistent full-model completion claim")
+pins = json.loads((root/"References/sources.lock.json").read_text())["sources"]
+mathlib_pin = next(s["revision"] for s in pins if s["name"] == "Mathlib")
+packages = json.loads((root/"lake-manifest.json").read_text())["packages"]
+if next(p["rev"] for p in packages if p["name"] == "mathlib") != mathlib_pin:
+    raise SystemExit("Mathlib dependency differs from pinned reference")
+print("Full paper-model coverage: " +
+      ("claimed complete" if coverage["full_model_complete"] else "INCOMPLETE") +
+      "; kernels migrated: " + str(len(coverage["kernels_migrated_to_new_model"])))

@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 proofs = sorted((ROOT/"Kernels").glob("*/Proof.lean"))
 if not proofs:
     raise SystemExit("No kernel proofs found")
-for proof in proofs:
+checks = [ROOT/"Common/PTX/Verify.lean", *proofs]
+for proof in checks:
     relative = str(proof.relative_to(ROOT))
     print("Checking "+relative, flush=True)
     result = subprocess.run(
@@ -21,4 +22,4 @@ for proof in proofs:
         raise SystemExit(result.returncode)
     if "sorryAx" in result.stdout:
         raise SystemExit("Rejected: proof depends on sorryAx")
-print(f"All {len(proofs)} kernel proof files checked by Lean.", flush=True)
+print(f"Model foundation audit and all {len(proofs)} kernel proof files checked by Lean.", flush=True)
