@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-01T23:38:55.605719+00:00",
+  "checked_at_utc": "2026-12-01T23:58:23.343437+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -2425,6 +2425,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MBarrierInstruction.targetOwnerValid.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MBarrierLayout.ofNat_ctorIdx": [],
     "PTX.Model.MBarrierLayout.v0.sizeOf_spec": [],
     "PTX.Model.MBarrierLayout.v1.sizeOf_spec": [],
@@ -2983,6 +2988,11 @@
     "PTX.Model.MachineState.evalTma2D._sparseCasesOn_3.else_eq": [
       "propext"
     ],
+    "PTX.Model.MachineState.evalTma2D.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.evalTma2D_event_provenance": [
       "Classical.choice",
       "Quot.sound",
@@ -2994,6 +3004,16 @@
       "propext"
     ],
     "PTX.Model.MachineState.evalTma2D_last_event_is_own_complete_tx._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.MachineState.evalTma2D_query_and_event_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.evalTma2D_query_and_event_count._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "PTX.Model.MachineState.explicit_mbarrier_invalid_form": [
@@ -3042,6 +3062,11 @@
       "propext"
     ],
     "PTX.Model.MachineState.mbarrierAddress._proof_1": [],
+    "PTX.Model.MachineState.mbarrierAddress.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.memoryPointer.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -3113,6 +3138,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.readTensorMap2D.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.readWgmmaA._proof_1": [
       "Quot.sound",
       "propext"
@@ -3174,6 +3204,11 @@
     "PTX.Model.MachineState.tensorMapRead._sparseCasesOn_1.else_eq": [
       "propext"
     ],
+    "PTX.Model.MachineState.tensorMapRead.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.tensorMapRead_event_provenance": [
       "Classical.choice",
       "Quot.sound",
@@ -3204,7 +3239,79 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Model.MachineState.tma2DElements._proof_1": [],
+    "PTX.Model.MachineState.tma2DElements.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tma2DElements_accounting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tma2DElements_decomposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tma2DElements_event_provenance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tma2DElements_event_provenance._simp_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tma2DElements_oob_oracle_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep._proof_1": [],
+    "PTX.Model.MachineState.tmaElementStep.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_accounting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_emits_one_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_inbounds_provenance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_inbounds_transferred_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_oob_oracle_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_oob_provenance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaElementStep_oob_zero_payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.tmaReadCount.eq_1": [
+      "propext"
+    ],
     "PTX.Model.MachineState.uint32Operand.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -4646,6 +4753,19 @@
       "propext"
     ],
     "PTX.Model.TensorElementType.bf16.sizeOf_spec": [],
+    "PTX.Model.TensorElementType.bytes.eq_1": [],
+    "PTX.Model.TensorElementType.bytes.eq_10": [],
+    "PTX.Model.TensorElementType.bytes.eq_11": [],
+    "PTX.Model.TensorElementType.bytes.eq_12": [],
+    "PTX.Model.TensorElementType.bytes.eq_13": [],
+    "PTX.Model.TensorElementType.bytes.eq_2": [],
+    "PTX.Model.TensorElementType.bytes.eq_3": [],
+    "PTX.Model.TensorElementType.bytes.eq_4": [],
+    "PTX.Model.TensorElementType.bytes.eq_5": [],
+    "PTX.Model.TensorElementType.bytes.eq_6": [],
+    "PTX.Model.TensorElementType.bytes.eq_7": [],
+    "PTX.Model.TensorElementType.bytes.eq_8": [],
+    "PTX.Model.TensorElementType.bytes.eq_9": [],
     "PTX.Model.TensorElementType.bytes_positive": [],
     "PTX.Model.TensorElementType.f16.sizeOf_spec": [],
     "PTX.Model.TensorElementType.f32.sizeOf_spec": [],
@@ -4656,17 +4776,38 @@
     "PTX.Model.TensorElementType.s64.sizeOf_spec": [],
     "PTX.Model.TensorElementType.tf32.sizeOf_spec": [],
     "PTX.Model.TensorElementType.tf32ftz.sizeOf_spec": [],
+    "PTX.Model.TensorElementType.transportSupported._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "PTX.Model.TensorElementType.transportSupported.eq_1": [
+      "propext"
+    ],
+    "PTX.Model.TensorElementType.transportSupported.eq_2": [
+      "propext"
+    ],
+    "PTX.Model.TensorElementType.transportSupported.eq_3": [
+      "propext"
+    ],
+    "PTX.Model.TensorElementType.transportSupported.eq_4": [
+      "propext"
+    ],
     "PTX.Model.TensorElementType.u16.sizeOf_spec": [],
     "PTX.Model.TensorElementType.u32.sizeOf_spec": [],
     "PTX.Model.TensorElementType.u64.sizeOf_spec": [],
     "PTX.Model.TensorElementType.u8.sizeOf_spec": [],
+    "PTX.Model.TensorMap2D.elements.eq_1": [],
     "PTX.Model.TensorMap2D.mk.inj": [],
     "PTX.Model.TensorMap2D.mk.injEq": [
       "propext"
     ],
     "PTX.Model.TensorMap2D.mk.sizeOf_spec": [],
     "PTX.Model.TensorMap2D.rows.eq_1": [],
+    "PTX.Model.TensorMap2D.sharedByte.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.TensorMap2D.sourceByte.eq_1": [],
+    "PTX.Model.TensorMap2D.valid.eq_1": [],
     "PTX.Model.Tests.AsyncSource.address_signed_offset_preserved": [
       "Classical.choice",
       "Quot.sound",
@@ -9005,6 +9146,129 @@
       "propext"
     ],
     "PTX.Tests.Tma2D.traversed_height_is_ceil": [],
+    "PTX.Tests.TmaData.all_oob_actual_element_accounting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.all_oob_copy_never_queries_source_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.fully_inbounds_two_rows_read_every_element": [
+      "propext"
+    ],
+    "PTX.Tests.TmaData.negative_origin_each_element_is_oob": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.negative_origin_each_element_is_oob._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.negative_origin_reads_no_source": [
+      "propext"
+    ],
+    "PTX.Tests.TmaData.partial_oob_actual_element_accounting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.partial_oob_actual_element_accounting._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.partial_oob_actual_element_accounting._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaData.past_last_row_reads_no_source": [
+      "propext"
+    ],
+    "PTX.Tests.TmaData.strided_complete_tx_bytes": [],
+    "PTX.Tests.TmaData.strided_host_properties_valid": [],
+    "PTX.Tests.TmaData.strided_source_reads_exclude_last_oob_row": [
+      "propext"
+    ],
+    "PTX.Tests.TmaData.strided_target_elements": [],
+    "PTX.Tests.TmaData.tile_complete_tx_bytes_include_zero_fill": [],
+    "PTX.Tests.TmaData.tile_host_properties_valid": [],
+    "PTX.Tests.TmaData.tile_source_reads": [
+      "propext"
+    ],
+    "PTX.Tests.TmaData.tile_target_elements": [],
+    "PTX.Tests.TmaDataExecution.barrierAccess._proof_1": [],
+    "PTX.Tests.TmaDataExecution.barrierAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.barrier_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.coord._proof_1": [],
+    "PTX.Tests.TmaDataExecution.coord._proof_2": [],
+    "PTX.Tests.TmaDataExecution.coord._proof_3": [],
+    "PTX.Tests.TmaDataExecution.coord._proof_4": [],
+    "PTX.Tests.TmaDataExecution.coord._proof_5": [],
+    "PTX.Tests.TmaDataExecution.coord._proof_6": [],
+    "PTX.Tests.TmaDataExecution.descriptorAccess._proof_1": [],
+    "PTX.Tests.TmaDataExecution.descriptorAccess._proof_2": [],
+    "PTX.Tests.TmaDataExecution.descriptorAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.descriptor_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.host_properties_valid": [],
+    "PTX.Tests.TmaDataExecution.oracle.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.spec.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.state.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.tile.eq_1": [],
+    "PTX.Tests.TmaDataExecution.zero0._proof_1": [],
+    "PTX.Tests.TmaDataExecution.zero0._proof_2": [],
+    "PTX.Tests.TmaDataExecution.zero0_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.zero8._proof_1": [],
+    "PTX.Tests.TmaDataExecution.zero8_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.zero_fill_elements_can_execute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.TmaDataExecution.zero_fill_instruction_can_execute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.TmaDescriptorCompletion.actual_control_records": [
       "Classical.choice",
       "Quot.sound",
@@ -10419,6 +10683,40 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.except_bind_success": [],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.except_error_bind": [],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.except_ok_bind": [],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.except_throw": [],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.tmaElementStep.match_5.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.tma_fold_event_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.tma_foldlM_accounting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.tma_foldlM_accounting._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.tma_foldlM_accounting._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.TmaDataRules.0.PTX.Model.MachineState.tma_oob_fold_oracle_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Common.PTX.TmaEventProvenance.0.PTX.Model.Event.memory?.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -10769,6 +11067,14 @@
     "_private._stdin.0.PTX.Model.MachineState.bulkCopyChunk.match_1.eq_2": [
       "propext"
     ],
+    "_private._stdin.0.PTX.Model.MachineState.evalTma2D.match_1.eq_1": [],
+    "_private._stdin.0.PTX.Model.MachineState.evalTma2D.match_1.eq_2": [],
+    "_private._stdin.0.PTX.Model.MachineState.evalTma2D.match_3.eq_1": [
+      "propext"
+    ],
+    "_private._stdin.0.PTX.Model.MachineState.evalTma2D.match_3.eq_2": [
+      "propext"
+    ],
     "_private._stdin.0.PTX.Model.MachineState.operand.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -10811,6 +11117,31 @@
       "propext"
     ],
     "_private._stdin.0.PTX.Model.Scope.includesParticipant.match_1.eq_3": [
+      "propext"
+    ],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_1": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_10": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_11": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_12": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_13": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_2": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_3": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_4": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_5": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_6": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_7": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_8": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.bytes.match_1.eq_9": [],
+    "_private._stdin.0.PTX.Model.TensorElementType.transportSupported.match_1.eq_1": [
+      "propext"
+    ],
+    "_private._stdin.0.PTX.Model.TensorElementType.transportSupported.match_1.eq_2": [
+      "propext"
+    ],
+    "_private._stdin.0.PTX.Model.TensorElementType.transportSupported.match_1.eq_3": [
+      "propext"
+    ],
+    "_private._stdin.0.PTX.Model.TensorElementType.transportSupported.match_1.eq_4": [
       "propext"
     ],
     "_private._stdin.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_1": [],
@@ -10923,7 +11254,7 @@
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "8edce422047002f62e24c43b60f57f0ea1081e8cdbc6233a811edc5bf28331c4",
+    "Common/PTX.lean": "4793066a3e4b3074aa7fda47135d16ab40555e610223e19de8db391f3d61acb3",
     "Common/PTX/Address.lean": "8497cbb8e578b668add54ee4dbd45b2c721f1b9bf2bf2440f3a3766f8a52c471",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
     "Common/PTX/Arithmetic.lean": "53061683f64e4705f00620c61bea8427fd323ea5e88767c585c5f89ad37156f3",
@@ -10986,8 +11317,9 @@
     "Common/PTX/SpecialRegisters.lean": "9f730f492af96de2b886a8faf12cd31c9a641a808e1a14e53c68c44464c6acb1",
     "Common/PTX/Swizzle.lean": "684f7d07485eb58d816ba719dbf4f6cf0abdef5706fd9c0d2df7c2794532b0f6",
     "Common/PTX/TensorMap.lean": "3768f4ff86f2030503e9bc8743ff19f756bfa18b5c00ecde52c63b76b4504c0a",
-    "Common/PTX/Tma2D.lean": "6dcf1b8c8b858a7068391421c0a010202732bb947840b81bd18f9a9b5b77b74c",
+    "Common/PTX/Tma2D.lean": "f009a9c0ecfeb7af264047010b9b0eb78c7272206ef63fac2e277c8590eeae83",
     "Common/PTX/TmaCompletion.lean": "14f449d0bf50fe02258e29833fa02874eade7ebe29bfe4aaa0baf66034b2a06b",
+    "Common/PTX/TmaDataRules.lean": "a01b6546ce6a6d60bf23aabe32567df6a642a275098fd7e867a4795a6ad7db3e",
     "Common/PTX/TmaEventProvenance.lean": "b15432e790cad70d6dc86e65f6fe6f44c727a54f95ac22d1564013e1500ed39e",
     "Common/PTX/TmaExecutionRules.lean": "771a3adac9a6d6c935b84d703e0e95e55d9a061e42a254828ef4aeeb4418de4f",
     "Common/PTX/Unified.lean": "f956630addd7a32319b6d6dcde2625ab4b08bbe6c4a1c399893699dabf943fc7",
@@ -11045,7 +11377,7 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "91c94a5f1e9a791064bf4e76aee74cd47c6d771ac2de671439a7568db4c57ca3",
+    "MODEL_IMPLEMENTATION.md": "1ea4e9b47a75516bbe86722a86bbf444d5ed8acd8444349b3177a6446a879a18",
     "README.md": "c52512a9784086ffec015128e21432e09622c2c8856c07e1f81e505412b69653",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
@@ -11053,6 +11385,8 @@
     "Tests/Execution/BulkData.lean": "8b624ff6b65ffefc2472d6c446e50d22940f92358cbb8f98f8b5de398cba467a",
     "Tests/Execution/GeneratedExit.lean": "a60b207b9709d072ee323d623c6c378624d47dd1c147fb2850c862ba7f53766d",
     "Tests/Execution/Placement.lean": "4097990dc07ab7b00e43e684e52e429c264465d40acb260a6984b2c73afa82d2",
+    "Tests/Execution/TmaData.lean": "b1ca8926527b0fdbf72eedd1a36cef7fc6e2dd096b6ff2ef558bd60b3937f050",
+    "Tests/Execution/TmaZeroFill.lean": "d9d989c09a1c80b92525bf5dfd9b11e94712703d428f57cc1a6b97aa5fa65779",
     "Tests/Frontend/Async.lean": "36d89465fb72a067f877807a4947fa938a64dbe90b7781a6395a4eb69143b4cf",
     "Tests/Frontend/Bulk.lean": "a74f7c512440b9561626ded19c2c14ed53f579ae3917f2cb61e19618293e238d",
     "Tests/Frontend/Entry.lean": "994adde8dec0fbb4f792579605ffea82bb2c508a9451490c0742b84c9a4bc451",
@@ -11081,7 +11415,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "b618e2382b5471c55cc730e8b578bcb9bad64f889599466a866d8b1e6d545f9e",
+    "model-status.json": "4a986116e32fd6d0cc8c3394cb61276bcc4943739f8f24960bf96663ab19450b",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -11101,7 +11435,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 827.6759142791852,
+  "check_seconds": 846.3130611106753,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -11353,6 +11687,24 @@
   "bulk_actual_execution_regressions": {
     "path": "Tests/Execution/BulkData.lean",
     "theorems": 8,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "tma_element_data_rules": {
+    "path": "Common/PTX/TmaDataRules.lean",
+    "theorems": 12,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "tma_element_data_regressions": {
+    "path": "Tests/Execution/TmaData.lean",
+    "theorems": 15,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "tma_zero_fill_execution_regressions": {
+    "path": "Tests/Execution/TmaZeroFill.lean",
+    "theorems": 7,
     "checked": true,
     "end_to_end_full_consistent": false
   }

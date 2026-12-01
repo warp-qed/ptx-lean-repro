@@ -1133,7 +1133,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "whole-kernel consistency and complete source/launch ABI admission remain unfinished",
-        "arbitrary bulk chunk inventory and local successful bulk instruction witnesses are now proved",
+        "actual TMA element accounting and finite-allocation instruction witnesses are now proved",
         "full source target ABI correspondence final Consistent and migrations pending"
       ]
     },
@@ -1186,6 +1186,53 @@
       "known_limitations": [
         "local instruction interpreter witnesses, not full Consistent or parsed-source kernels",
         "not a migrated application"
+      ]
+    },
+    {
+      "name": "actual TMA element data provenance zero fill and accounting",
+      "module": [
+        "Common/PTX/Tma2D.lean",
+        "Common/PTX/TmaDataRules.lean"
+      ],
+      "implementation": "actual_element_step_with_definitional_loop_decomposition_and_twelve_generic_source_zero_fill_byte_transport_oracle_independence_inventory_and_exact_count_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "implemented incoming noninterleaved tiled 2D scope only",
+        "event enumeration does not impose memory execution order",
+        "not a whole-kernel consistency or source/ISA correspondence certificate"
+      ]
+    },
+    {
+      "name": "TMA partial full OOB and row stride accounting regressions",
+      "module": "Tests/Execution/TmaData.lean",
+      "implementation": "fifteen_valid_host_metadata_signed_oob_row_stride_source_count_completion_byte_count_and_actual_success_accounting_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "component accounting checks, not complete kernel admission"
+      ]
+    },
+    {
+      "name": "finite-allocation actual zero-fill TMA instruction witness",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "seven_descriptor_shared_and_barrier_allocation_facts_plus_successful_element_loop_and_full_instruction_interpreter_witnesses",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "local interpreter success, not a complete mbarrier/rf/co/Observer consistency witness",
+        "generated control-sequence and lifecycle matching are being developed",
+        "not a parsed kernel or paper application migration"
       ]
     }
   ]

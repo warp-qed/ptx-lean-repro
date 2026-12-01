@@ -113,6 +113,47 @@ noncomputable def tensorMapRead (s : MachineState) (geometry : LaunchGeometry)
           read := some access, write := none } }
   return event
 
+noncomputable def tmaElementStep (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
+    (x y : Int) (destination : BitVec 64)
+    (acc : Nat × List (List (Event SymbolicByte))) (element : Nat) :
+    Except MachineFault (Nat × List (List (Event SymbolicByte))) := do
+  let issuer := geometry.threadId thread
+  let attributes : MemoryAttributes := ⟨.weak,none,.async⟩
+  let (query, reversed) := acc
+  let column := element % map.boxWidth
+  let row := element / map.boxWidth
+  let (payload, sourceEvents, nextQuery) ←
+    match map.sourceByte x y column row with
+    | none =>
+        let zeros : EncodedScalar :=
+          ⟨map.element.bytes, map.element.bytes_positive, fun _ => .bits 0⟩
+        pure (zeros, [], query)
+    | some address =>
+        if address + map.element.bytes > 2^64 then
+          throw (.memory "TMA source byte range overflows")
+        let payload ← readOracleBytes oracle query map.element.bytes map.element.bytes_positive
+        let access ← makeMemoryAccess environment issuer .global
+          (BitVec.ofNat 64 address) payload
+        let event : Event SymbolicByte :=
+          { origin := .asynchronous issuer s.instruction 0 (2 * element + 1)
+            kind := .memory
+              { issuer := .gpuThread issuer, kind := .load, attributes := attributes
+                read := some access, write := none } }
+        pure (payload, [event], query + 1)
+  if destination.toNat + element * map.element.bytes + map.element.bytes > 2^64 then
+    throw (.memory "TMA logical shared byte range overflows")
+  let access ← makeMemoryAccess environment issuer spec.destinationSpace
+    (map.sharedByte destination element) payload
+  let write : Event SymbolicByte :=
+    { origin := .asynchronous issuer s.instruction 0 (2 * element + 2)
+      kind := .memory
+        { issuer := .gpuThread issuer, kind := .store, attributes := attributes
+          read := none, write := some access } }
+  return (nextQuery, (sourceEvents ++ [write]) :: reversed)
+
+
 /-- Element reads retain source padding and traversal; OOB elements have no
 source event/query and their destination bytes are zero. Event slot indices
 are identities, not a fixed order among independent TMA elements. -/
@@ -121,41 +162,8 @@ noncomputable def tma2DElements (s : MachineState) (geometry : LaunchGeometry)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
     (x y : Int) (destination : BitVec 64) :
     Except MachineFault (Nat × List (Event SymbolicByte)) := do
-  let issuer := geometry.threadId thread
-  let attributes : MemoryAttributes := ⟨.weak, none, .async⟩
   let (query, reversed) ← (List.range map.elements).foldlM
-    (fun (acc : Nat × List (List (Event SymbolicByte))) element => do
-      let (query, reversed) := acc
-      let column := element % map.boxWidth
-      let row := element / map.boxWidth
-      let (payload, sourceEvents, nextQuery) ←
-        match map.sourceByte x y column row with
-        | none =>
-            let zeros : EncodedScalar :=
-              ⟨map.element.bytes, map.element.bytes_positive, fun _ => .bits 0⟩
-            pure (zeros, [], query)
-        | some address =>
-            if address + map.element.bytes > 2^64 then
-              throw (.memory "TMA source byte range overflows")
-            let payload ← readOracleBytes oracle query map.element.bytes map.element.bytes_positive
-            let access ← makeMemoryAccess environment issuer .global
-              (BitVec.ofNat 64 address) payload
-            let event : Event SymbolicByte :=
-              { origin := .asynchronous issuer s.instruction 0 (2 * element + 1)
-                kind := .memory
-                  { issuer := .gpuThread issuer, kind := .load, attributes := attributes
-                    read := some access, write := none } }
-            pure (payload, [event], query + 1)
-      if destination.toNat + element * map.element.bytes + map.element.bytes > 2^64 then
-        throw (.memory "TMA logical shared byte range overflows")
-      let access ← makeMemoryAccess environment issuer spec.destinationSpace
-        (map.sharedByte destination element) payload
-      let write : Event SymbolicByte :=
-        { origin := .asynchronous issuer s.instruction 0 (2 * element + 2)
-          kind := .memory
-            { issuer := .gpuThread issuer, kind := .store, attributes := attributes
-              read := none, write := some access } }
-      return (nextQuery, (sourceEvents ++ [write]) :: reversed))
+    (s.tmaElementStep geometry thread environment oracle spec map x y destination)
     (s.query + 1, [])
   return (query, reversed.reverse.flatten)
 
