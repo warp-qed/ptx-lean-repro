@@ -238,3 +238,13 @@ Python 翻译器的正确性未被 Lean 证明；本例也尚未通过 ptxas 汇
 本目录的 [Ptx.lean](Ptx.lean) 由 kernel.ptx 自动导出，保留原始声明、作用域、谓词、opcode 和操作数拼写，并记录源文件 SHA-256。修改 PTX 后，公共 source audit 会拒绝陈旧的语法树；生成工具位于 Frontend/export_source.py，命名空间为 Kernels.TwoThreadAdd.Source。生成的语法树与本例的 PTX、规约、证明放在同一个目录。
 
 这只完成了源码绑定。当前 Proof.lean 的历史局部模型证明并未因此变成完整 PTX 模型证明；公共解释器解码、完整 Consistent 下的正确性与构造性存在性迁移仍未完成。
+
+
+## 公共模型迁移进行中
+
+UnifiedKernel.lean/UnifiedProof.lean保留在本Kernel目录，复用同一kernel.ptx与Ptx.lean。
+它们使用公共decoder、参数区、byte layout、step/run和统一Consistent入口，不使用上述历史局部ReadSource/ObserverOK。
+目前已接通源码程序、参数声明推导的槽位、统一准入、任意输入Pre可满足性、
+任意完成执行的真实参数读取前缀及事件进入同一全局图、后续地址运算。
+全称输出正确性与联合完成一致性存在性尚未闭环，故本Kernel迁移仍不计完成。
+历史Kernel.lean/Proof.lean保留供对照；其中定理不能替代公共模型迁移验收。

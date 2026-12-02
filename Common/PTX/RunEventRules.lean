@@ -1,0 +1,246 @@
+import Common.PTX.Admission
+import Common.PTX.MemoryDataRules
+
+namespace PTX.Model.MachineState
+
+private theorem bind_success {α β : Type} (input : Except MachineFault α)
+    (action : α → Except MachineFault β) (value : β)
+    (h : (input >>= action)=.ok value) :
+    ∃ result,input=.ok result ∧ action result=.ok value := by
+  cases input with
+  | error fault => cases h
+  | ok result => exact ⟨result,rfl,h⟩
+
+def EventsExtend (s next : MachineState) : Prop :=
+  ∃ tail,next.events=s.events++tail
+
+theorem chooseInteger_events_eq (s next : MachineState) (O : Oracle)
+    {width : Nat} (outcome : IntegerOutcome width) (value : BitVec width)
+    (h : s.chooseInteger O outcome=.ok (value,next)) : next.events=s.events := by
+  cases outcome with
+  | value result =>
+    simp only [chooseInteger,Except.ok.injEq,Prod.mk.injEq] at h
+    cases h.2
+    rfl
+  | unspecified =>
+    cases he : (readOracle O s.query >>= bits width) with
+    | error fault => simp [chooseInteger,he] at h
+    | ok result =>
+      simp only [chooseInteger,he,Except.ok.injEq,Prod.mk.injEq] at h
+      cases h.2
+      rfl
+
+theorem readMoveOperand_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (O : Oracle) (operand : Operand) (value : Scalar)
+    (h : s.readMoveOperand geometry thread O operand=.ok (value,next)) : EventsExtend s next := by
+  cases operand with
+  | register register =>
+    simp only [readMoveOperand] at h
+    obtain ⟨v,_,h⟩ := bind_success _ _ _ h
+    simp only [pure,Except.pure,Except.ok.injEq,Prod.mk.injEq] at h
+    cases h.2
+    exact ⟨[],by simp⟩
+  | immediate immediate =>
+    simp only [readMoveOperand] at h
+    obtain ⟨v,_,h⟩ := bind_success _ _ _ h
+    simp only [pure,Except.pure,Except.ok.injEq,Prod.mk.injEq] at h
+    cases h.2
+    exact ⟨[],by simp⟩
+  | special register =>
+    cases register
+    all_goals simp only [readMoveOperand] at h
+    all_goals obtain ⟨v,hv,h⟩ := bind_success _ _ _ h
+    all_goals simp only [pure,Except.pure,Except.ok.injEq,Prod.mk.injEq] at h
+    all_goals cases h.2
+    all_goals try solve | refine ⟨[],?_⟩; simp only [List.append_nil]
+    all_goals first
+      | solve |
+        refine ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,.placementRead ⟨.warpId,v⟩⟩],?_⟩
+        rfl
+      | solve |
+        refine ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,.placementRead ⟨.nwarpId,v⟩⟩],?_⟩
+        rfl
+
+#print axioms chooseInteger_events_eq
+#print axioms readMoveOperand_events_extend
+
+
+theorem evalScalar_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (O : Oracle) (opcode : ScalarOpcode)
+    (h : s.evalScalar geometry thread profile O opcode=.ok next) : EventsExtend s next := by
+  cases opcode <;> simp only [evalScalar] at h
+  case move type dst source =>
+    obtain ⟨⟨v,state⟩,hsource,h⟩ := bind_success _ _ _ h
+    obtain ⟨checked,_,h⟩ := bind_success _ _ _ h
+    simp only [pure,Except.pure,Except.ok.injEq] at h
+    subst next
+    obtain ⟨tail,he⟩ := readMoveOperand_events_extend s state geometry thread O source v hsource
+    exact ⟨tail,he⟩
+  case integerBinary op signed width dst a b =>
+    obtain ⟨av,_,h⟩ := bind_success _ _ _ h
+    obtain ⟨ab,_,h⟩ := bind_success _ _ _ h
+    obtain ⟨bv,_,h⟩ := bind_success _ _ _ h
+    obtain ⟨bb,_,h⟩ := bind_success _ _ _ h
+    obtain ⟨⟨result,state⟩,hchoose,h⟩ := bind_success _ _ _ h
+    simp only [pure,Except.pure,Except.ok.injEq] at h
+    subst next
+    have he := chooseInteger_events_eq s.advance state O _ result hchoose
+    exact ⟨[],by simpa only [MachineState.write,List.append_nil,MachineState.advance] using he⟩
+  case compare comparison type dst complement a b combine =>
+    obtain ⟨av,_,h⟩ := bind_success _ _ _ h
+    obtain ⟨bv,_,h⟩ := bind_success _ _ _ h
+    cases type <;> cases combine
+    all_goals repeat' obtain ⟨v,hv,h⟩ := bind_success _ _ _ h
+    all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
+    all_goals first
+      | contradiction
+      | solve |
+        subst next
+        cases complement <;> exact ⟨[],by simp only [MachineState.write,MachineState.advance,List.append_nil]⟩
+  case exit =>
+    simp only [pure,Except.pure,Except.ok.injEq] at h
+    subst next
+    exact ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,.threadExit⟩],rfl⟩
+  all_goals repeat' obtain ⟨v,hv,h⟩ := bind_success _ _ _ h
+  all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
+  all_goals subst next
+  all_goals exact ⟨[],by simp only [MachineState.write,MachineState.advance,List.append_nil]⟩
+
+theorem evalLoad_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (O : Oracle) (load : ScalarLoad)
+    (h : s.evalLoad geometry thread environment O load=.ok next) : EventsExtend s next := by
+  obtain ⟨raw,value,encoded,access,_,_,_,_,_,_,_,_,_,he⟩ :=
+    evalLoad_data_provenance s next geometry thread environment O load h
+  subst next
+  exact ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+    .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩],rfl⟩
+
+theorem evalStore_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (store : ScalarStore)
+    (h : s.evalStore geometry thread environment store=.ok next) : EventsExtend s next := by
+  obtain ⟨raw,value,encoded,access,_,_,_,_,_,_,_,_,_,_,_,_,he⟩ :=
+    evalStore_data_provenance s next geometry thread environment store h
+  subst next
+  exact ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+    .memory ⟨.gpuThread (geometry.threadId thread),.store,store.attributes,none,some access⟩⟩],rfl⟩
+
+#print axioms evalScalar_events_extend
+#print axioms evalLoad_events_extend
+#print axioms evalStore_events_extend
+
+
+private theorem atomic_error_bind {α β : Type} (fault : MachineFault)
+    (f : α → Except MachineFault β) :
+    (Except.error fault >>= f)=.error fault := rfl
+private theorem atomic_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α)=.error fault := rfl
+
+theorem evalAtomic_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (O : Oracle) (spec : ScalarAtomic)
+    (h : s.evalAtomic geometry thread environment O spec=.ok next) : EventsExtend s next := by
+  classical
+  unfold evalAtomic at h
+  repeat' first
+    | contradiction
+    | simp only [atomic_error_bind,atomic_throw] at h
+    | obtain ⟨value,hvalue,h⟩ := bind_success _ _ _ h
+    | split at h
+  all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
+  all_goals subst next
+  all_goals exact ⟨_,rfl⟩
+
+#print axioms evalAtomic_events_extend
+
+
+theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle) (opcode : Opcode) (length : Nat)
+    (supported : foundationOpcodeReason length opcode=none)
+    (h : s.evalOpcode geometry thread profile environment O opcode=.ok next) : EventsExtend s next := by
+  cases opcode with
+  | scalar opcode => exact evalScalar_events_extend s next geometry thread profile O opcode h
+  | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
+  | store spec => exact evalStore_events_extend s next geometry thread environment spec h
+  | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
+  | _ => simp [foundationOpcodeReason] at supported
+
+theorem step_events_extend (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle) (instruction : Instruction) (length : Nat)
+    (supported : foundationOpcodeReason length instruction.opcode=none) :
+    EventsExtend s (s.step geometry thread profile environment O instruction) := by
+  rcases instruction with ⟨guard,opcode⟩
+  cases hs : s.status with
+  | exited | fault fault => simp [step,hs,EventsExtend]
+  | running =>
+    cases guard with
+    | none =>
+      cases he : s.evalOpcode geometry thread profile environment O opcode with
+      | error fault => simp [step,hs,he,EventsExtend]
+      | ok next =>
+        simpa only [step,hs,he] using
+          evalOpcode_events_extend s next geometry thread profile environment O opcode length supported he
+    | some predicate =>
+      cases hp : s.predicate predicate with
+      | error fault => simp [step,hs,hp,EventsExtend]
+      | ok flag =>
+        cases flag with
+        | false => simp [step,hs,hp,EventsExtend,advance]
+        | true =>
+          cases he : s.evalOpcode geometry thread profile environment O opcode with
+          | error fault => simp [step,hs,hp,he,EventsExtend]
+          | ok next =>
+            simpa only [step,hs,hp,he] using
+              evalOpcode_events_extend s next geometry thread profile environment O opcode length supported he
+
+theorem tick_events_extend (program : List Instruction) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle) (s : MachineState)
+    (supported : checkFoundationProgram program=.ok ()) :
+    EventsExtend s (tick program geometry thread profile environment O s) := by
+  cases hs : s.status with
+  | exited | fault fault => simp [tick,hs,EventsExtend]
+  | running =>
+    cases hf : program[s.pc]? with
+    | none => simp [tick,hs,hf,EventsExtend]
+    | some instruction =>
+      have hi := List.mem_of_getElem? hf
+      have hok := (checkFoundationProgram_ok_iff program).mp supported instruction hi
+      simpa only [tick,hs,hf] using
+        step_events_extend s geometry thread profile environment O instruction program.length hok
+
+theorem EventsExtend.trans {first middle last : MachineState}
+    (hfirst : EventsExtend first middle) (hlast : EventsExtend middle last) : EventsExtend first last := by
+  obtain ⟨a,ha⟩ := hfirst
+  obtain ⟨b,hb⟩ := hlast
+  exact ⟨a++b,by rw [hb,ha,List.append_assoc]⟩
+
+theorem run_events_extend (program : List Instruction) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle) (supported : checkFoundationProgram program=.ok ()) (n m : Nat) :
+    EventsExtend (run program geometry thread profile environment O n)
+      (run program geometry thread profile environment O (n+m)) := by
+  induction m with
+  | zero => exact ⟨[],by simp⟩
+  | succ m ih =>
+    apply ih.trans
+    exact tick_events_extend program geometry thread profile environment O
+      (run program geometry thread profile environment O (n+m)) supported
+
+theorem run_event_mem_of_le (program : List Instruction) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle) (supported : checkFoundationProgram program=.ok ()) (n m : Nat) (hn : n≤m)
+    (event : Event SymbolicByte) (hmem : event ∈ (run program geometry thread profile environment O n).events) :
+    event ∈ (run program geometry thread profile environment O m).events := by
+  obtain ⟨tail,he⟩ := run_events_extend program geometry thread profile environment O supported n (m-n)
+  have hsum : n+(m-n)=m := by omega
+  rw [hsum] at he
+  rw [he]
+  exact List.mem_append_left _ hmem
+
+#print axioms evalOpcode_events_extend
+#print axioms step_events_extend
+#print axioms run_events_extend
+#print axioms run_event_mem_of_le
+
+end PTX.Model.MachineState

@@ -652,3 +652,12 @@ Tests/Execution/CpAsyncSynchronizedCorrectness.lean 复用同一PTX/program/有�
 Common/PTX/Admission.lean和Consistency.lean保留全部CandidateConstraints，加入整个程序的明确能力准入；不可达的未支持指令也拒绝。Consistent与ComponentConsistent的关系已通过Lean检查，原异步实现和证明不变。公共模块逐项审查见References/reviews/public-model-integration.md。
 
 后续优先实际字节参数与公共图上的TwoThreadAdd/SimpleMegakernel全称正确性、联合非空见证和Pre实例；当前迁移仍0。复杂机制按后续实际依赖接入，不继续非必要异步专题扩展，不降低完整论文范围要求。
+
+
+## TwoThreadAdd公共模型迁移：源码与真实参数读取
+
+本Kernel目录新增UnifiedKernel.lean和UnifiedProof.lean，复用原kernel.ptx/Ptx.lean。源码经公共decoder对应同一13条指令，三次ld.param.u64保留为8字节真实读取；参数槽位由源声明的canonical布局导出，Pre约束其初始化字节。任意u32输入都可构造具体合法布局和初始内存，输出/其他初值仍自由。
+
+从实际完成run反推前三次typed load成功，未知指针仍为变量，未预设正确oracle；每次读取的实际事件及字节读进入同一ObservedExecution图。地址计算也由公共标量后台逐步导出。Common/PTX/RunEventRules.lean仅因该实际事件成员关系需求增加基础指令的事件前缀保持引理。尚未证明全称输出或联合非空见证，迁移数仍0。
+
+检查器现逐份检查各Kernel目录所有*Proof.lean，包含历史与迁移证明，并统一执行公理审计。

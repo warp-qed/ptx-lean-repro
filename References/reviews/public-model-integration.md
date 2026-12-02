@@ -131,6 +131,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.RegisterAccess](../../Common/PTX/RegisterAccess.lean) | 是 | 寄存器依赖 | 真实寄存器访问描述，WGMMA保护使用；不生成同步 |
 | [Common.PTX.RelationWellFormed](../../Common/PTX/RelationWellFormed.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Relations](../../Common/PTX/Relations.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.RunEventRules](../../Common/PTX/RunEventRules.lean) | 是 | 来源引理 | 基础准入内真实step/run事件前缀与成员关系；TwoThreadAdd参数读取实际需要 |
 | [Common.PTX.RunRules](../../Common/PTX/RunRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
 | [Common.PTX.Scope](../../Common/PTX/Scope.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Shuffle](../../Common/PTX/Shuffle.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-proofs = sorted((ROOT / "Kernels").glob("*/Proof.lean"))
+proofs = sorted((ROOT / "Kernels").glob("*/*Proof.lean"))
 if not proofs:
     raise SystemExit("No kernel proofs found")
 tests = sorted((ROOT / "Tests").rglob("*.lean"))

@@ -1919,6 +1919,20 @@
         "both old kernels still require common-model migration",
         "full paper correspondence and composition unfinished"
       ]
+    },
+    {
+      "name": "foundation actual run event provenance prefix preservation",
+      "module": "Common/PTX/RunEventRules.lean",
+      "implementation": "actual_scalar_load_store_atomic_evaluator_event_prefix_and_admitted_step_tick_finite_run_event_membership",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "supports the admitted foundational opcode families; no new extension semantics or memory consistency assumptions",
+        "needed by TwoThreadAdd real parameter read membership and subsequent kernel migration"
+      ]
     }
   ],
   "development_priority": [
@@ -1936,5 +1950,22 @@
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md"
+  },
+  "kernel_migration_progress": {
+    "TwoThreadAdd": {
+      "model": "Kernels/TwoThreadAdd/UnifiedKernel.lean",
+      "proof": "Kernels/TwoThreadAdd/UnifiedProof.lean",
+      "source_and_parameter_layout": "locally_checked",
+      "unified_admission": "locally_checked",
+      "pre_satisfiable": "locally_checked",
+      "actual_parameter_prefix_and_graph_membership": "locally_checked",
+      "universal_correctness": false,
+      "joint_nonvacuity": false,
+      "migration_complete": false
+    },
+    "SimpleMegakernel": {
+      "migration_complete": false,
+      "status": "next after TwoThreadAdd closure"
+    }
   }
 }
