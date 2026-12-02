@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T20:41:31.666608+00:00",
+  "checked_at_utc": "2026-12-02T21:07:20.666112+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -23636,11 +23636,17 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.Params.elements.eq_1": [],
+    "ScalarMatmul.Params.elements.eq_2": [],
+    "ScalarMatmul.Params.elements.eq_3": [],
     "ScalarMatmul.Params.mk.inj": [],
     "ScalarMatmul.Params.mk.injEq": [
       "propext"
     ],
     "ScalarMatmul.Params.mk.sizeOf_spec": [],
+    "ScalarMatmul.Params.pointer.eq_1": [],
+    "ScalarMatmul.Params.pointer.eq_2": [],
+    "ScalarMatmul.Params.pointer.eq_3": [],
     "ScalarMatmul.Pre.aligned": [
       "Classical.choice",
       "Quot.sound",
@@ -23696,7 +23702,17 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.RawParameters.a0.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.RawParameters.aValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.RawParameters.b0.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -23711,12 +23727,32 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.RawParameters.entry.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.RawParameters.finalAddress.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.RawParameters.kValue": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.RawParameters.loopEnd.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.RawParameters.mValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.RawParameters.mk.congr_simp": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -23741,12 +23777,22 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.RawParameters.stride.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.ThreadData.Valid.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "ScalarMatmul.ThreadData.events.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.ThreadData.finalState.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -23796,8 +23842,29 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.active_col_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.active_col_lt._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.active_guards_of_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.active_loop_entry": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.active_row_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.active_row_lt._proof_1_1": [
       "Quot.sound",
       "propext"
     ],
@@ -23851,6 +23918,11 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.actual_output_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.actual_parameter_load": [
       "Classical.choice",
       "Quot.sound",
@@ -23891,6 +23963,61 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.allocation.eq_1": [],
+    "ScalarMatmul.allocation.eq_2": [],
+    "ScalarMatmul.allocation.eq_3": [],
+    "ScalarMatmul.bufferAccess._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.bufferAccess._proof_2": [],
+    "ScalarMatmul.bufferAccess._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.bufferAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.bufferAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_access_physical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_access_valid._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_access_valid._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_byte_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.buffer_byte_resolves._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.col.eq_1": [],
     "ScalarMatmul.colBytes.eq_1": [
       "propext"
@@ -23914,6 +24041,14 @@
       "propext"
     ],
     "ScalarMatmul.col_word_no_wrap": [
+      "propext"
+    ],
+    "ScalarMatmul.column_bytes_closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.column_bytes_closed._proof_1_2": [
+      "Quot.sound",
       "propext"
     ],
     "ScalarMatmul.complete_active_path": [
@@ -24013,6 +24148,14 @@
     "ScalarMatmul.complete_exit_event_for_data": [
       "Classical.choice",
       "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.complete_history_event_in_observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.complete_history_event_in_observed._simp_1_2": [
       "propext"
     ],
     "ScalarMatmul.complete_iteration_data": [
@@ -24178,8 +24321,78 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.consistent_active_output_access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_active_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.consistent_data_parameters": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_history_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_input_a_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_input_a_value._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_input_b_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_input_b_value._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_input_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_input_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_output_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_output_bytes._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_output_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_output_write_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_output_write_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_output_write_unique._proof_1_2": [
       "Quot.sound",
       "propext"
     ],
@@ -24214,6 +24427,31 @@
       "propext"
     ],
     "ScalarMatmul.consistent_parameter_n": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_read_initial_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_thread_active_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_thread_active_data._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_thread_active_data._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.consistent_write_allocation": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -24310,6 +24548,19 @@
       "propext"
     ],
     "ScalarMatmul.demoParams.eq_1": [],
+    "ScalarMatmul.elementAddress.eq_1": [],
+    "ScalarMatmul.element_address_nat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.element_address_nat._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.element_address_nat._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.end_event_exists": [
       "Classical.choice",
       "Quot.sound",
@@ -24320,11 +24571,18 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.exitResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.exit_result_events": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.expectedParameterEncoding._proof_1": [],
+    "ScalarMatmul.expectedParameterEncoding._proof_2": [],
     "ScalarMatmul.finish_of_loop_limit": [
       "Classical.choice",
       "Quot.sound",
@@ -24575,6 +24833,13 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.input_a_pointer_closed": [
+      "propext"
+    ],
+    "ScalarMatmul.input_b_pointer_closed": [
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.input_pointer_of_register": [
       "Classical.choice",
       "Quot.sound",
@@ -24726,10 +24991,54 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.matrix_cell_lt": [],
     "ScalarMatmul.memory._sparseCasesOn_1.else_eq": [
       "propext"
     ],
     "ScalarMatmul.memory.eq_1": [
+      "propext"
+    ],
+    "ScalarMatmul.observationDomain._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observationDomain._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observationPairs.eq_1": [],
+    "ScalarMatmul.observationSite.eq_1": [],
+    "ScalarMatmul.observationSites.eq_1": [],
+    "ScalarMatmul.observation_pair_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observation_pairs_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observation_physical_injective": [
+      "propext"
+    ],
+    "ScalarMatmul.observation_sites_cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observation_sites_cover._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observation_sites_cover._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observation_sites_cover._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.observation_sites_unique": [
+      "Quot.sound",
       "propext"
     ],
     "ScalarMatmul.observer_operation_no_race": [
@@ -24738,6 +25047,9 @@
       "propext"
     ],
     "ScalarMatmul.outputAddress.eq_1": [],
+    "ScalarMatmul.outputCell._proof_1": [],
+    "ScalarMatmul.outputCell.congr_simp": [],
+    "ScalarMatmul.outputCell.eq_1": [],
     "ScalarMatmul.outputEvent.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -24768,6 +25080,21 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.outputProduct.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.outputProduct.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.outputResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.outputStore.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -24784,6 +25111,27 @@
     "ScalarMatmul.outputThread._proof_5": [],
     "ScalarMatmul.outputThread._proof_6": [],
     "ScalarMatmul.outputValue.eq_1": [],
+    "ScalarMatmul.output_cell_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.output_cell_injective._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.output_observer_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.output_observer_read._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.output_pointer_closed": [
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.output_prefix_frame": [
       "Classical.choice",
       "Quot.sound",
@@ -25106,6 +25454,39 @@
     "ScalarMatmul.pointerAfter.eq_1": [],
     "ScalarMatmul.pointerAfter.eq_2": [],
     "ScalarMatmul.pointerAfter.eq_def": [],
+    "ScalarMatmul.pointer_after_closed": [
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout._proof_1_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_buffer_layout._proof_1_6": [
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.pre_parameter_a": [
       "Classical.choice",
       "Quot.sound",
@@ -25312,7 +25693,83 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.row_product_closed": [
+      "propext"
+    ],
     "ScalarMatmul.row_word_no_wrap": [
+      "propext"
+    ],
+    "ScalarMatmul.run_active_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_active_path._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_coordinates_of_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_coordinates_of_parameters._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_coordinates_of_parameters._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_coordinates_of_parameters._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_finish_of_access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_history_of_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_history_of_valid._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_iteration_of_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_parameters_of_answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_parameters_of_answers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_parameters_of_answers._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_parameters_of_answers._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.run_thread_data": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "ScalarMatmul.scalar_bits_injective": [
@@ -25335,6 +25792,14 @@
       "propext"
     ],
     "ScalarMatmul.strideBytes.eq_1": [],
+    "ScalarMatmul.stride_bytes_closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.stride_bytes_closed._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.successful_input_load": [
       "Classical.choice",
       "Quot.sound",
@@ -25440,7 +25905,34 @@
       "Quot.sound",
       "propext"
     ],
+    "ScalarMatmul.thread_data_exited": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "ScalarMatmul.truncate64": [
+      "propext"
+    ],
+    "ScalarMatmul.universal_correctness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.universal_correctness._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.universal_correctness._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.universal_correctness._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.universal_correctness._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "ScalarMatmul.unsigned32_shape": [
@@ -25449,6 +25941,207 @@
       "propext"
     ],
     "ScalarMatmul.unsigned64_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessAnswer._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessAnswer._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessAnswer._proof_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessData._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessData._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessHistory.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessIteration._proof_1": [],
+    "ScalarMatmul.witnessIteration._proof_2": [],
+    "ScalarMatmul.witnessIteration.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessOracle.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_1": [
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters._proof_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witnessParameters.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_data_parameter_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_data_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_execution_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_history_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_history_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_iteration_access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_a._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_a._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_a._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_a._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_b": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_b._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_b._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_b._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_oracle_b._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_parameter_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_thread_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_thread_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.witness_thread_run": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -30264,6 +30957,9 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.instReprBuffer.repr.match_1.eq_1": [],
+    "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.instReprBuffer.repr.match_1.eq_2": [],
+    "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.instReprBuffer.repr.match_1.eq_3": [],
     "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.memory.match_1.eq_1": [
       "propext"
     ],
@@ -30279,6 +30975,35 @@
     "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.slotOffset.match_1.eq_4": [],
     "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.slotOffset.match_1.eq_5": [],
     "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.slotOffset.match_1.eq_6": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_1": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_2": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_3": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_4": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_5": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_6": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.ScalarMatmul.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.ScalarMatmul.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.ScalarMatmul.memory.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.ScalarMatmul.witnessHistory.match_1.eq_1": [],
+    "_private.Kernels.ScalarMatmul.NonvacuityProof.0.ScalarMatmul.witnessHistory.match_1.eq_2": [],
     "_private.Kernels.ScalarMatmul.Proof.0.Except.map.match_1.eq_1": [],
     "_private.Kernels.ScalarMatmul.Proof.0.Except.map.match_1.eq_2": [],
     "_private.Kernels.ScalarMatmul.Proof.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
@@ -32032,11 +32757,12 @@
     "Kernels/Elementwise/export_kernel.py": "488788bfada1d9a0d9f26a615ed9208d1f376503230e99fbdccf6b95a577fb52",
     "Kernels/Elementwise/kernel.ptx": "96de88851badc4db9a13c18fbbb7aeb0e94239c087f5aed291dd2ee7258321b3",
     "Kernels/README.md": "254baba12c747f1cb15060a88e65a293b3f2ed742c83ef783f0247f9d810872c",
-    "Kernels/ScalarMatmul/CorrectnessProof.lean": "4c60df71d22e346ac610a172a61b6a87d6cf96432a65ca89dfa6377ebdc65095",
+    "Kernels/ScalarMatmul/CorrectnessProof.lean": "4f78f60b1fcb9064d86892d43c438e7c54d7bb23a2b7b55fe6261fb3ee6273a8",
     "Kernels/ScalarMatmul/Kernel.lean": "a2002dbd71851abe0239d4ac339499f5f1c6cff7c98ee67d5eeeda4e36834da4",
+    "Kernels/ScalarMatmul/NonvacuityProof.lean": "6309ca221d2ab745ad3278e390a131a01865f5602eeacf2f563d4baa6d9a91ac",
     "Kernels/ScalarMatmul/Proof.lean": "ffd1da0050fe45991719fa646d339e86f13c5729d04f032c21c928c546ac5948",
     "Kernels/ScalarMatmul/Ptx.lean": "79bb80859d7b4d47271fe145e5acdccd4335e98f62e5a93e71b88bda897a2162",
-    "Kernels/ScalarMatmul/README.md": "0cfeea65465c1dc04f6ef656c720301cfef02535bfed8bfedf6227d9a74eadad",
+    "Kernels/ScalarMatmul/README.md": "f995a75c6f5dbd5935f81db9b039c9782351e4e6824d3a83b4d219ec80a36514",
     "Kernels/ScalarMatmul/export_kernel.py": "ac4c41ff6c90be9ea73c89782fb65bcb1fbbbea04410a54d90767073e4355c31",
     "Kernels/ScalarMatmul/kernel.ptx": "d702891cb0a49b2c583f49c9d5cc337bb9e3a0f0b3e4a9a9376d10ba1da9f19d",
     "Kernels/SimpleMegakernel/Kernel.lean": "90f92de642fb3771e208896b1f5c7c65804372bd8b1b82d43a160ca4d66d0354",
@@ -32062,8 +32788,8 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "2555b59f6fbde15a2b7d36de99129996191044232191f41f624d9e41337171c6",
-    "README.md": "f94425bdac42d51951088be42fa150dcead6c19211c8221e0bbc50e934ae7713",
+    "MODEL_IMPLEMENTATION.md": "99ece8a8bb06ced5073ee1e692a2781cbc297cc1a87c56300362001ee15f66ee",
+    "README.md": "c1c04348802d06599fdeae5c515179575324ea88e63dd78bf0520009b6588cb5",
     "References/public-model-inventory.json": "d2a7b7a8c78309d9161e7e98fd6961acc29dd5275af2c7ab478d5ca72a2d78f9",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
@@ -32142,7 +32868,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "dd71020653206a1cd5873d029f8cadf47c3493c9aff24209169a26ce156eeb72",
+    "model-status.json": "9efff52db7886226224c3ee9664bf5bc3f798c6e10d12426a006055e94baeb1d",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -32162,7 +32888,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1339.7269172538072,
+  "check_seconds": 1431.364736626856,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -32926,6 +33652,18 @@
   "scalar_matmul_actual_events_memory_applicability_and_parameter_recovery": {
     "path": "Kernels/ScalarMatmul/CorrectnessProof.lean",
     "theorems": 42,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "scalar_matmul_unified_universal_correctness": {
+    "path": "Kernels/ScalarMatmul/CorrectnessProof.lean",
+    "theorems": 75,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "scalar_matmul_forward_per_pre_completed_execution": {
+    "path": "Kernels/ScalarMatmul/NonvacuityProof.lean",
+    "theorems": 27,
     "checked": true,
     "end_to_end_full_consistent": false
   }

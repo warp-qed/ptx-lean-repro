@@ -919,3 +919,9 @@ Kernels/ScalarMatmul 同目录保存 42 条源码、AST、真实公共指令列�
 所有本例专用内容合并在 Kernels/ScalarMatmul/CorrectnessProof.lean。证明先从实际完整轨迹排除参数写入，再用实际输出→线程退出→kernelEnd→Observer 因果排除观察竞争，结合实际四字节对齐访问证明 noMixedSizeRace。随后从原始统一 Consistent 提取内存公理，以初始参数字节恢复 A/B/C/M/N/K。未修改公共执行、Consistent 或其 22 个必要约束；未扩展异步测试。A/B 实际读值、完整矩阵 Post 和逐 Pre 非空洞性仍未完成。
 
 实际事件、无混合大小竞争和统一内存六参数恢复于 2026-12-02T20:41:31.666608+00:00 通过全部构建、源码导出、九份 Kernel 证明文件与公理审计；本例最终矩阵 Post 和逐 Pre 非空洞性尚未在本次正式检查中闭合。
+
+### ScalarMatmul：完整全称矩阵 Post 与正向完成候选（完整回归已通过）
+
+公共语义与全部 22 项约束保持不变。专用 CorrectnessProof 通过真实 A/B 初始字节、任意长度 FMA 历史和输出单元唯一线程/实际 store，证明统一 Consistent 的全称矩阵 Post。专用 NonvacuityProof 从 Pre 输入正向生成 oracle、读取历史、存储和完成线程状态，已专项验证。最终候选图的 program-point 唯一性、RF/CO/因果与全约束见证仍未完成，不把完成执行候选单独算作共同非空洞性或迁移闭环。
+
+完整全称矩阵 Post 与逐 Pre 正向完成执行于 2026-12-02T21:07:20.666112+00:00 通过隔离构建、全部源码导出、十份 Kernel 证明文件和全项目公理依赖审计；最终一致性见证与共同非空洞性将在下一次正式检查中接入。

@@ -866,4 +866,738 @@ theorem consistent_data_parameters (p : Params) (profile : MachineProfile) (init
 
 #print axioms consistent_data_parameters
 
+-- BufferLayout
+def elementAddress (p : Params) (buffer : Buffer) (i : Nat) : BitVec 64 :=
+  p.pointer buffer+BitVec.ofNat 64 (4*i)
+theorem element_address_nat (p : Params) (buffer : Buffer) (i : Fin (p.elements buffer))
+    (hw : (p.pointer buffer).toNat+4*p.elements buffer≤2^64) :
+    (elementAddress p buffer i.val).toNat=(p.pointer buffer).toNat+4*i.val := by
+  have hi:=i.isLt
+  have hoff : 4*i.val<2^64:=by omega
+  have hbound : (p.pointer buffer).toNat+4*i.val<2^64:=by omega
+  simp only [elementAddress,BitVec.toNat_add,BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt hoff,Nat.mod_eq_of_lt hbound]
+
+noncomputable def bufferAccess (p : Params) (buffer : Buffer) (i : Fin (p.elements buffer)) (value : ℝ)
+    (hw : (p.pointer buffer).toNat+4*p.elements buffer≤2^64) : MemoryAccess SymbolicByte :=
+  ⟨⟨.global p.launch.device,elementAddress p buffer i.val,4,by decide,by
+      rw [element_address_nat p buffer i hw];have hi:=i.isLt;omega⟩,realBytes .f32 value⟩
+theorem buffer_byte_address (p : Params) (buffer : Buffer) (i : Fin (p.elements buffer)) (value : ℝ)
+    (hw : (p.pointer buffer).toNat+4*p.elements buffer≤2^64) (j : Fin 4) :
+    (bufferAccess p buffer i value hw).footprint.byteAt j=
+      ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+4*i.val+j.val)⟩ := by
+  simp only [bufferAccess,Footprint.byteAt,element_address_nat p buffer i hw]
+
+theorem pre_buffer_layout (p : Params) (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
+    (pre : Pre p initial a b) (buffer : Buffer)
+    (delta : Nat) (hdelta : delta<4*p.elements buffer) :
+    (memory p).layout ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+delta)⟩=
+      some ⟨allocation buffer,delta⟩ := by
+  have hn:=pre.noWrap buffer
+  have hmod : ((p.pointer buffer).toNat+delta)%18446744073709551616=(p.pointer buffer).toNat+delta :=
+    Nat.mod_eq_of_lt (by omega)
+  have hmem : (p.pointer buffer).toNat≤(p.pointer buffer).toNat+delta ∧
+      (p.pointer buffer).toNat+delta<(p.pointer buffer).toNat+4*p.elements buffer := by omega
+  have separate (other : Buffer) (hne : other≠buffer) :
+      ¬((p.pointer other).toNat≤(p.pointer buffer).toNat+delta ∧
+        (p.pointer buffer).toNat+delta<(p.pointer other).toNat+4*p.elements other) := by
+    have hh:=pre.disjoint other buffer hne
+    rcases hh with hz | hz | hleft | hright <;> omega
+  cases buffer with
+  | a=>
+    simp only [Params.pointer,Params.elements] at hmod hmem
+    simp [memory,Params.pointer,Params.elements,allocation,BitVec.toNat_ofNat,hmod,hmem]
+  | b=>
+    have hnotA:=separate .a (by decide)
+    simp only [Params.pointer,Params.elements] at hmod hmem hnotA
+    simp [memory,Params.pointer,Params.elements,allocation,BitVec.toNat_ofNat,hmod,hmem,hnotA]
+  | c=>
+    have hnotA:=separate .a (by decide)
+    have hnotB:=separate .b (by decide)
+    simp only [Params.pointer,Params.elements] at hmod hmem hnotA hnotB
+    simp [memory,Params.pointer,Params.elements,allocation,BitVec.toNat_ofNat,hmod,hmem,hnotA,hnotB]
+
+theorem buffer_byte_resolves (p : Params) (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
+    (pre : Pre p initial a b) (buffer : Buffer)
+    (i : Fin (p.elements buffer)) (value : ℝ) (j : Fin 4) :
+    (memory p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)=
+      some ⟨allocation buffer,4*i.val+j.val⟩ := by
+  rw [buffer_byte_address]
+  simpa only [Nat.add_assoc] using pre_buffer_layout p initial a b pre buffer (4*i.val+j.val)
+    (by have hi:=i.isLt;have hj:=j.isLt;omega)
+#print axioms element_address_nat
+#print axioms pre_buffer_layout
+#print axioms buffer_byte_resolves
+
+
+theorem buffer_access_valid (p : Params) (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
+    (pre : Pre p initial a b) (thread : ThreadCoord (geometry p))
+    (buffer : Buffer) (i : Fin (p.elements buffer)) (value : ℝ) :
+    MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+      (elementAddress p buffer i.val) ⟨4,by decide,realBytes .f32 value⟩ 4=
+      .ok (bufferAccess p buffer i value (pre.noWrap buffer)) := by
+  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .global
+    (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
+  · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
+      geometry,LaunchGeometry.threadId]
+  · decide
+  · rw [element_address_nat p buffer i (pre.noWrap buffer)]
+    simp [Nat.add_mod,pre.aligned buffer (by have hi:=i.isLt;omega)]
+  · change (elementAddress p buffer i.val).toNat%4=0
+    rw [element_address_nat p buffer i (pre.noWrap buffer)]
+    simp [Nat.add_mod,pre.aligned buffer (by have hi:=i.isLt;omega)]
+  · intro j
+    have hj : j.val<4:=j.isLt
+    have hj64 : j.val%18446744073709551616=j.val:=Nat.mod_eq_of_lt (by omega)
+    simp [memory,AddressModel.footprintMatches,AddressModel.resolve,AddressModel.directTarget,
+      AddressWidths.forSpace,truncate64,geometry,LaunchGeometry.threadId,Footprint.byteAt,
+      BitVec.add_def,hj64]
+  · intro j
+    change ((memory p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)).isSome=true
+    rw [buffer_byte_resolves p initial a b pre buffer i value j];rfl
+
+
+#print axioms buffer_access_valid
+
+-- PointerArithmetic
+theorem pointer_after_closed (pointer increment : BitVec 64) (j : Nat) :
+    pointerAfter pointer increment j=pointer+BitVec.ofNat 64 j*increment := by
+  induction j with
+  | zero=>simp [pointerAfter]
+  | succ j ih=>
+    rw [pointerAfter,ih]
+    simp [BitVec.ofNat_add,BitVec.add_mul,BitVec.add_assoc]
+
+theorem stride_bytes_closed (n : BitVec 32) :
+    strideBytes n=BitVec.ofNat 64 (4*n.toNat) := by
+  rw [strideBytes,←BitVec.ofNat_toNat]
+  change BitVec.ofNat 64 n.toNat*BitVec.ofNat 64 4=_
+  rw [←BitVec.ofNat_mul]
+  congr 1
+  omega
+
+theorem row_product_closed (p : Params) (thread : ThreadCoord (geometry p))
+    (nowrap : p.gridRows*p.blockRows≤2^32) :
+    rowProduct p thread p.k=BitVec.ofNat 64 (row p thread*p.k.toNat) := by
+  simp only [rowProduct,integerWideProduct,Bool.false_eq_true,reduceIte]
+  have hr : (rowWord p thread).toNat=row p thread := row_word_no_wrap p thread nowrap
+  rw [hr]
+
+theorem column_bytes_closed (p : Params) (thread : ThreadCoord (geometry p))
+    (nowrap : p.gridCols*p.blockCols≤2^32) :
+    colBytes p thread=BitVec.ofNat 64 (4*col p thread) := by
+  simp only [colBytes,integerWideProduct,Bool.false_eq_true,reduceIte]
+  have hc : (colWord p thread).toNat=col p thread := col_word_no_wrap p thread nowrap
+  rw [hc]
+  change BitVec.ofNat 64 (col p thread*4)=_
+  congr 1
+  omega
+
+theorem input_a_pointer_closed (p : Params) (thread : ThreadCoord (geometry p))
+    (nowrap : p.gridRows*p.blockRows≤2^32) (j : Nat) :
+    pointerAfter (p.a+rowProduct p thread p.k*4) 4 j=
+      elementAddress p .a (row p thread*p.k.toNat+j) := by
+  rw [pointer_after_closed,row_product_closed p thread nowrap]
+  change (p.a+BitVec.ofNat 64 (row p thread*p.k.toNat)*BitVec.ofNat 64 4)+
+    BitVec.ofNat 64 j*BitVec.ofNat 64 4=_
+  rw [←BitVec.ofNat_mul,←BitVec.ofNat_mul,BitVec.add_assoc,←BitVec.ofNat_add]
+  simp only [elementAddress,Params.pointer]
+  congr 2 <;> simp [Nat.mul_add,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm,Nat.add_comm]
+
+theorem input_b_pointer_closed (p : Params) (thread : ThreadCoord (geometry p))
+    (nowrap : p.gridCols*p.blockCols≤2^32) (j : Nat) :
+    pointerAfter (p.b+colBytes p thread) (strideBytes p.n) j=
+      elementAddress p .b (j*p.n.toNat+col p thread) := by
+  rw [pointer_after_closed,column_bytes_closed p thread nowrap,stride_bytes_closed]
+  rw [←BitVec.ofNat_mul,BitVec.add_assoc,←BitVec.ofNat_add]
+  simp only [elementAddress,Params.pointer]
+  congr 2 <;> simp [Nat.mul_add,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm,Nat.add_comm]
+
+theorem output_pointer_closed (p : Params) (thread : ThreadCoord (geometry p))
+    (rowNoWrap : p.gridRows*p.blockRows≤2^32) (colNoWrap : p.gridCols*p.blockCols≤2^32) :
+    outputAddress (rowWord p thread) (strideBytes p.n) (colBytes p thread) p.c=
+      elementAddress p .c (row p thread*p.n.toNat+col p thread) := by
+  rw [outputAddress,stride_bytes_closed,column_bytes_closed p thread colNoWrap]
+  have hrow : (rowWord p thread).setWidth 64=BitVec.ofNat 64 (row p thread) := by
+    rw [←BitVec.ofNat_toNat]
+    have hr : (rowWord p thread).toNat=row p thread := row_word_no_wrap p thread rowNoWrap
+    rw [hr]
+  rw [hrow,←BitVec.ofNat_mul,←BitVec.ofNat_add]
+  simp only [elementAddress,Params.pointer]
+  congr 2 <;> simp [Nat.mul_add,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm,Nat.add_comm]
+
+#print axioms pointer_after_closed
+#print axioms stride_bytes_closed
+#print axioms row_product_closed
+#print axioms column_bytes_closed
+#print axioms input_a_pointer_closed
+#print axioms input_b_pointer_closed
+#print axioms output_pointer_closed
+
+-- OutputAccess
+theorem active_row_lt (p : Params) (thread : ThreadCoord (geometry p))
+    (hbound : p.gridRows*p.blockRows≤2^32) (hi : rowInactive p thread p.m=false) :
+    row p thread<p.m.toNat := by
+  have hword : (rowWord p thread).toNat=row p thread := row_word_no_wrap p thread hbound
+  change decide (p.m.toNat≤(rowWord p thread).toNat)=false at hi
+  have hn:=of_decide_eq_false hi
+  omega
+
+theorem active_col_lt (p : Params) (thread : ThreadCoord (geometry p))
+    (hbound : p.gridCols*p.blockCols≤2^32) (hi : colInactive p thread p.n=false) :
+    col p thread<p.n.toNat := by
+  have hword : (colWord p thread).toNat=col p thread := col_word_no_wrap p thread hbound
+  change decide (p.n.toNat≤(colWord p thread).toNat)=false at hi
+  have hn:=of_decide_eq_false hi
+  omega
+
+theorem matrix_cell_lt {rows cols r c : Nat} (hr : r<rows) (hc : c<cols) :
+    r*cols+c<rows*cols := by
+  calc
+    r*cols+c<r*cols+cols := Nat.add_lt_add_left hc _
+    _=(r+1)*cols := (Nat.succ_mul _ _).symm
+    _≤rows*cols := Nat.mul_le_mul_right cols hr
+
+theorem consistent_active_output_access (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
+    (hd : d.Valid p thread (e.execution.oracle thread)) (ha : d.ParameterOracle (e.execution.oracle thread))
+    (history : List IterationData) (write : MemoryAccess SymbolicByte)
+    (ho : d.outcome=.active history write) :
+    ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat)
+      (hi : row p thread*p.n.toNat+col p thread<p.elements .c),
+      write=bufferAccess p .c ⟨row p thread*p.n.toNat+col p thread,hi⟩
+        (historyAccumulator history) (pre.noWrap .c) := by
+  obtain ⟨hpa,hpb,hpc,hm,hn,hk⟩:=
+    consistent_data_parameters p profile initial a b pre e consistent complete thread d ha
+  have valid:=hd
+  simp only [ThreadData.Valid,ho] at valid
+  obtain ⟨hrow,hcol,hlen,hhistory,hwrite⟩:=valid
+  rw [hm] at hrow
+  rw [hn] at hcol
+  have hr:=active_row_lt p thread pre.rowNoWrap hrow
+  have hc:=active_col_lt p thread pre.colNoWrap hcol
+  have hi : row p thread*p.n.toNat+col p thread<p.elements .c :=
+    matrix_cell_lt hr hc
+  refine ⟨hr,hc,hi,?_⟩
+  have hactual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+      (elementAddress p .c (row p thread*p.n.toNat+col p thread))
+      ⟨4,by decide,realBytes .f32 (historyAccumulator history)⟩ 4=.ok write := by
+    simpa only [RawParameters.finalAddress,RawParameters.stride,hpc,hn,
+      output_pointer_closed p thread pre.rowNoWrap pre.colNoWrap] using hwrite
+  exact Except.ok.inj (hactual.symm.trans (buffer_access_valid p initial a b pre thread
+    .c ⟨row p thread*p.n.toNat+col p thread,hi⟩ (historyAccumulator history)))
+
+theorem buffer_access_physical (p : Params) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
+    (pre : Pre p initial a b) (buffer : Buffer)
+    (i : Fin (p.elements buffer)) (x : ℝ) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (bufferAccess p buffer i x (pre.noWrap buffer)).atPhysical (memory p).layout byte value) :
+    ∃ j : Fin 4,byte=⟨allocation buffer,4*i.val+j.val⟩ ∧ value=realBytes .f32 x j := by
+  obtain ⟨j,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp h
+  have hr:=buffer_byte_resolves p initial a b pre buffer i x j
+  exact ⟨j,Option.some.inj (hl.symm.trans hr),hv.symm⟩
+
+theorem consistent_write_allocation (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (e.toGraph rf co sc).toByteGraph.writes id byte value) : byte.allocation=2 := by
+  obtain ⟨thread,d,history,write,hd,ha,ho,hfinal,he,hwrite,hphysical⟩ :=
+    complete_write_global_access p profile initial e complete rf co sc id byte value h
+  obtain ⟨hr,hc,hi,hw⟩:=consistent_active_output_access p profile initial a b pre e consistent complete
+    thread d hd ha history write ho
+  rw [hw] at hphysical
+  obtain ⟨j,hbyte,hvalue⟩:=buffer_access_physical p initial a b pre .c
+    ⟨row p thread*p.n.toNat+col p thread,hi⟩ (historyAccumulator history) byte value hphysical
+  exact congrArg PhysicalByte.allocation hbyte
+
+theorem consistent_input_unwritten (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (alloc : Nat) (halloc : alloc≠2) (offset id : Nat) (value : SymbolicByte) :
+    ¬(e.toGraph rf co sc).toByteGraph.writes id ⟨alloc,offset⟩ value := by
+  intro h
+  exact halloc (consistent_write_allocation p profile initial a b pre e consistent complete
+    rf co sc id ⟨alloc,offset⟩ value h)
+
+theorem consistent_input_untainted (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (cause : PhysicalByte → Rel Nat) (alloc : Nat) (halloc : alloc≠2) (offset id : Nat) :
+    ¬(e.toGraph rf co sc).toByteGraph.tainted (e.toGraph rf co sc).po cause id ⟨alloc,offset⟩ := by
+  rintro (⟨w,v,hw,_,_⟩ | ⟨w,z,v,u,hw,_,_,_⟩)
+  · exact consistent_input_unwritten p profile initial a b pre e consistent complete rf co sc alloc halloc offset w v hw
+  · exact consistent_input_unwritten p profile initial a b pre e consistent complete rf co sc alloc halloc offset w v hw
+
+#print axioms active_row_lt
+#print axioms active_col_lt
+#print axioms matrix_cell_lt
+#print axioms consistent_active_output_access
+#print axioms buffer_access_physical
+#print axioms consistent_write_allocation
+#print axioms consistent_input_unwritten
+#print axioms consistent_input_untainted
+
+-- MatrixInput
+theorem consistent_read_initial_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
+    (buffer : Buffer) (hbuffer : allocation buffer≠2) (i : Fin (p.elements buffer))
+    (x : ℝ) (id point : Nat)
+    (hid : e.events[id]?=some (inputEvent p thread point (bufferAccess p buffer i x (pre.noWrap buffer)))) :
+    ∀ j : Fin 4,realBytes .f32 x j=initial ⟨allocation buffer,4*i.val+j.val⟩ := by
+  obtain ⟨w,hw⟩:=consistent.witness
+  have hnomixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+  have laws:=hw.enabled_memory_laws hnomixed
+  have hreads (j : Fin 4) : (w.graph e).toByteGraph.reads id
+      ⟨allocation buffer,4*i.val+j.val⟩ (realBytes .f32 x j) := by
+    let access:=bufferAccess p buffer i x (pre.noWrap buffer)
+    refine ⟨inputOperation p thread access,?_,access,rfl,
+      access.footprint.byteAt j,MemoryAccess.atAddress_byteAt access j,
+      buffer_byte_resolves p initial a b pre buffer i x j⟩
+    change e.events[id]?.bind Event.memory?=_
+    rw [hid];rfl
+  intro j
+  have huntainted:=consistent_input_untainted p profile initial a b pre e consistent complete
+    w.rf w.co w.sc (w.cause e) (allocation buffer) hbuffer (4*i.val+j.val) id
+  exact ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
+    laws.sources laws.values id ⟨allocation buffer,4*i.val+j.val⟩ (realBytes .f32 x j)
+    (hreads j) huntainted
+    (fun write written=>consistent_input_unwritten p profile initial a b pre e consistent complete
+      w.rf w.co w.sc (allocation buffer) hbuffer (4*i.val+j.val) write written)
+
+theorem consistent_input_a_value (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
+    (r : Fin p.m.toNat) (j : Fin p.k.toNat) (x : ℝ) (id point : Nat)
+    (hi : r.val*p.k.toNat+j.val<p.elements .a)
+    (hid : e.events[id]?=some (inputEvent p thread point
+      (bufferAccess p .a ⟨r.val*p.k.toNat+j.val,hi⟩ x (pre.noWrap .a)))) :
+    x=a r j := by
+  have hbytes:=consistent_read_initial_bytes p profile initial a b pre e consistent complete thread
+    .a (by decide) ⟨r.val*p.k.toNat+j.val,hi⟩ x id point hid
+  apply represented_real_unique .f32 (realBytes .f32 x) x (a r j)
+  · exact realBytes_represents _ _
+  · intro byte
+    have hbound : 4*(r.val*p.k.toNat+j.val)+byte.val<4*(p.m.toNat*p.k.toNat) := by
+      have hb : byte.val<4 :=byte.isLt
+      change r.val*p.k.toNat+j.val<p.m.toNat*p.k.toNat at hi
+      omega
+    exact (hbytes byte).trans ((pre.inputA ⟨_,hbound⟩).trans
+      (matrix_byte_at_cell p.m.toNat p.k.toNat a r j byte hbound))
+
+theorem consistent_input_b_value (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
+    (j : Fin p.k.toNat) (c : Fin p.n.toNat) (x : ℝ) (id point : Nat)
+    (hi : j.val*p.n.toNat+c.val<p.elements .b)
+    (hid : e.events[id]?=some (inputEvent p thread point
+      (bufferAccess p .b ⟨j.val*p.n.toNat+c.val,hi⟩ x (pre.noWrap .b)))) :
+    x=b j c := by
+  have hbytes:=consistent_read_initial_bytes p profile initial a b pre e consistent complete thread
+    .b (by decide) ⟨j.val*p.n.toNat+c.val,hi⟩ x id point hid
+  apply represented_real_unique .f32 (realBytes .f32 x) x (b j c)
+  · exact realBytes_represents _ _
+  · intro byte
+    have hbound : 4*(j.val*p.n.toNat+c.val)+byte.val<4*(p.k.toNat*p.n.toNat) := by
+      have hb : byte.val<4 :=byte.isLt
+      change j.val*p.n.toNat+c.val<p.k.toNat*p.n.toNat at hi
+      omega
+    exact (hbytes byte).trans ((pre.inputB ⟨_,hbound⟩).trans
+      (matrix_byte_at_cell p.k.toNat p.n.toNat b j c byte hbound))
+
+theorem complete_history_event_in_observed (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (e : ObservedExecution (kernel p profile initial)) (thread : ThreadCoord (geometry p)) (d : ThreadData)
+    (hd : d.Valid p thread (e.execution.oracle thread)) (hfinal : e.execution.finalState thread=d.finalState p thread)
+    (history : List IterationData) (write : MemoryAccess SymbolicByte)
+    (ho : d.outcome=.active history write) (event : Event SymbolicByte)
+    (hmem : event∈historyEvents p thread 28 history) :
+    ∃ id : Nat,e.events[id]?=some event := by
+  have ht : event∈e.execution.threadEvents thread := by
+    change _∈(e.execution.finalState thread).events
+    rw [hfinal,thread_data_events d p thread (e.execution.oracle thread) hd]
+    simp only [ThreadData.events,ho,List.mem_append]
+    exact Or.inr (Or.inl hmem)
+  have he:=raw_event_in_observed p profile initial e _
+    ((e.execution.event_mem _).mpr ⟨thread,ht⟩)
+  exact List.mem_iff_getElem?.mp he
+
+#print axioms consistent_read_initial_bytes
+#print axioms consistent_input_a_value
+#print axioms consistent_input_b_value
+#print axioms complete_history_event_in_observed
+
+-- HistoryProduct
+theorem consistent_history_product (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (raw : RawParameters)
+    (hpa : raw.aPtr=p.a) (hpb : raw.bPtr=p.b) (hn : raw.n=p.n) (hk : raw.k=p.k)
+    (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat)
+    (history : List IterationData)
+    (valid : HistoryValid p thread (e.execution.oracle thread) (raw.entry p thread)
+      raw.k (raw.a0 p thread) (raw.b0 p thread) raw.stride history)
+    (hEvents : ∀ event∈historyEvents p thread 28 history,∃ id : Nat,e.events[id]?=some event) :
+    historyAccumulator history=
+      partialProduct p a b ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ history.length := by
+  revert valid hEvents
+  induction history with
+  | nil=>
+    intro valid hEvents
+    simp [historyAccumulator,partial_product_zero]
+  | cons data earlier ih=>
+    intro valid hEvents
+    obtain ⟨previousValid,hlt,hoa,hob,haccessA,haccessB⟩:=valid
+    have hj : earlier.length<p.k.toNat := by simpa only [hk] using hlt
+    have hia : row p thread*p.k.toNat+earlier.length<p.elements .a := matrix_cell_lt hr hj
+    have hib : earlier.length*p.n.toNat+col p thread<p.elements .b := matrix_cell_lt hj hc
+    have haActual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+        (elementAddress p .a (row p thread*p.k.toNat+earlier.length))
+        ⟨4,by decide,realBytes .f32 data.a⟩ 4=.ok data.readA := by
+      simpa only [RawParameters.a0,hpa,hk,input_a_pointer_closed p thread pre.rowNoWrap] using haccessA
+    have hbActual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+        (elementAddress p .b (earlier.length*p.n.toNat+col p thread))
+        ⟨4,by decide,realBytes .f32 data.b⟩ 4=.ok data.readB := by
+      simpa only [RawParameters.b0,RawParameters.stride,hpb,hn,
+        input_b_pointer_closed p thread pre.colNoWrap] using haccessB
+    have haAccess : data.readA=bufferAccess p .a
+        ⟨row p thread*p.k.toNat+earlier.length,hia⟩ data.a (pre.noWrap .a) :=
+      Except.ok.inj (haActual.symm.trans (buffer_access_valid p initial a b pre thread
+        .a ⟨row p thread*p.k.toNat+earlier.length,hia⟩ data.a))
+    have hbAccess : data.readB=bufferAccess p .b
+        ⟨earlier.length*p.n.toNat+col p thread,hib⟩ data.b (pre.noWrap .b) :=
+      Except.ok.inj (hbActual.symm.trans (buffer_access_valid p initial a b pre thread
+        .b ⟨earlier.length*p.n.toNat+col p thread,hib⟩ data.b))
+    obtain ⟨ida,haEvent⟩:=hEvents (inputEvent p thread (28+9*earlier.length+2) data.readA)
+      (by simp [historyEvents])
+    obtain ⟨idb,hbEvent⟩:=hEvents (inputEvent p thread (28+9*earlier.length+3) data.readB)
+      (by simp [historyEvents])
+    rw [haAccess] at haEvent
+    rw [hbAccess] at hbEvent
+    have haValue:=consistent_input_a_value p profile initial a b pre e consistent complete thread
+      ⟨row p thread,hr⟩ ⟨earlier.length,hj⟩ data.a ida (28+9*earlier.length+2) hia haEvent
+    have hbValue:=consistent_input_b_value p profile initial a b pre e consistent complete thread
+      ⟨earlier.length,hj⟩ ⟨col p thread,hc⟩ data.b idb (28+9*earlier.length+3) hib hbEvent
+    have previousEvents : ∀ event∈historyEvents p thread 28 earlier,∃ id : Nat,e.events[id]?=some event := by
+      intro event hmem
+      apply hEvents event
+      exact List.mem_append_left _ hmem
+    rw [historyAccumulator,haValue,hbValue,ih previousValid previousEvents]
+    exact (partial_product_step p a b ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ earlier.length hj).symm
+
+theorem consistent_active_product (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
+    (hd : d.Valid p thread (e.execution.oracle thread)) (ha : d.ParameterOracle (e.execution.oracle thread))
+    (hfinal : e.execution.finalState thread=d.finalState p thread)
+    (history : List IterationData) (write : MemoryAccess SymbolicByte)
+    (ho : d.outcome=.active history write) :
+    ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat),
+      historyAccumulator history=product p a b ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ := by
+  obtain ⟨hpa,hpb,hpc,hm,hn,hk⟩:=
+    consistent_data_parameters p profile initial a b pre e consistent complete thread d ha
+  obtain ⟨hr,hc,hi,hwrite⟩:=
+    consistent_active_output_access p profile initial a b pre e consistent complete thread d hd ha history write ho
+  have valid:=hd
+  simp only [ThreadData.Valid,ho] at valid
+  obtain ⟨hrow,hcol,hlen,hhistory,haccess⟩:=valid
+  have hresult:=consistent_history_product p profile initial a b pre e consistent complete thread d.parameters
+    hpa hpb hn hk hr hc history hhistory
+    (fun event hmem=>complete_history_event_in_observed p profile initial e thread d hd hfinal history write ho event hmem)
+  rw [hlen,hk,partial_product_final] at hresult
+  exact ⟨hr,hc,hresult⟩
+
+#print axioms consistent_history_product
+#print axioms consistent_active_product
+
+-- OutputUniqueness
+def outputCell (p : Params) (thread : ThreadCoord (geometry p))
+    (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) : Fin (p.elements .c) :=
+  ⟨row p thread*p.n.toNat+col p thread,matrix_cell_lt hr hc⟩
+
+noncomputable def outputProduct (p : Params) (a : Matrix p.m.toNat p.k.toNat)
+    (b : Matrix p.k.toNat p.n.toNat) (thread : ThreadCoord (geometry p))
+    (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) : ℝ :=
+  product p a b ⟨row p thread,hr⟩ ⟨col p thread,hc⟩
+
+theorem consistent_thread_active_data (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
+    (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) :
+    ∃ (d : ThreadData) (history : List IterationData) (write : MemoryAccess SymbolicByte),
+      d.Valid p thread (e.execution.oracle thread) ∧ d.ParameterOracle (e.execution.oracle thread) ∧
+      e.execution.finalState thread=d.finalState p thread ∧ d.outcome=.active history write := by
+  obtain ⟨d,ha,hd,hsteps,hfinal⟩:=complete_run_normal_form p profile thread
+    (e.execution.oracle thread) (e.execution.steps thread) (complete thread)
+  obtain ⟨hpa,hpb,hpc,hm,hn,hk⟩:=
+    consistent_data_parameters p profile initial a b pre e consistent complete thread d ha
+  cases ho : d.outcome with
+  | rowOut=>
+    have valid:=hd
+    simp only [ThreadData.Valid,ho,hm] at valid
+    change decide (p.m.toNat≤(rowWord p thread).toNat)=true at valid
+    have hle:=of_decide_eq_true valid
+    have hword : (rowWord p thread).toNat=row p thread:=row_word_no_wrap p thread pre.rowNoWrap
+    omega
+  | colOut=>
+    have valid:=hd
+    simp only [ThreadData.Valid,ho,hm,hn] at valid
+    have hcol:=valid.2
+    change decide (p.n.toNat≤(colWord p thread).toNat)=true at hcol
+    have hle:=of_decide_eq_true hcol
+    have hword : (colWord p thread).toNat=col p thread:=col_word_no_wrap p thread pre.colNoWrap
+    omega
+  | active history write=>exact ⟨d,history,write,hd,ha,hfinal,ho⟩
+
+theorem consistent_output_event (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (thread : ThreadCoord (geometry p)) (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) :
+    ∃ id : Nat,(e.toGraph rf co sc).event? id=some (outputEvent p thread (34+9*p.k.toNat)
+      (bufferAccess p .c (outputCell p thread hr hc) (outputProduct p a b thread hr hc) (pre.noWrap .c))) ∧
+      ∀ j : Fin 4,(e.toGraph rf co sc).toByteGraph.writes id ⟨2,4*(outputCell p thread hr hc).val+j.val⟩
+        (realBytes .f32 (outputProduct p a b thread hr hc) j) := by
+  obtain ⟨d,history,write,hd,ha,hfinal,ho⟩ :=
+    consistent_thread_active_data p profile initial a b pre e consistent complete thread hr hc
+  obtain ⟨hpa,hpb,hpc,hm,hn,hk⟩:=
+    consistent_data_parameters p profile initial a b pre e consistent complete thread d ha
+  obtain ⟨hr2,hc2,hi,hwrite⟩:=consistent_active_output_access p profile initial a b pre e consistent complete
+    thread d hd ha history write ho
+  obtain ⟨hr3,hc3,hproduct⟩:=consistent_active_product p profile initial a b pre e consistent complete
+    thread d hd ha hfinal history write ho
+  have hcanonical : write=bufferAccess p .c (outputCell p thread hr hc)
+      (outputProduct p a b thread hr hc) (pre.noWrap .c) := by
+    simpa only [hproduct,outputCell,outputProduct] using hwrite
+  have ht : outputEvent p thread (34+9*d.parameters.k.toNat) write ∈ e.execution.threadEvents thread := by
+    change _ ∈ (e.execution.finalState thread).events
+    rw [hfinal,thread_data_events d p thread (e.execution.oracle thread) hd]
+    simp [ThreadData.events,ho]
+  rw [hcanonical,hk] at ht
+  have he:=raw_event_in_observed p profile initial e _
+    ((e.execution.event_mem _).mpr ⟨thread,ht⟩)
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp he
+  refine ⟨id,hid,?_⟩
+  intro j
+  let access:=bufferAccess p .c (outputCell p thread hr hc)
+    (outputProduct p a b thread hr hc) (pre.noWrap .c)
+  refine ⟨outputOperation p thread access,?_,access,rfl,
+    access.footprint.byteAt j,MemoryAccess.atAddress_byteAt access j,
+    buffer_byte_resolves p initial a b pre .c (outputCell p thread hr hc)
+      (outputProduct p a b thread hr hc) j⟩
+  change e.events[id]?.bind Event.memory?=_
+  rw [hid];rfl
+
+theorem output_cell_injective (p : Params) (first second : ThreadCoord (geometry p))
+    (hf : col p first<p.n.toNat) (hs : col p second<p.n.toNat)
+    (heq : row p first*p.n.toNat+col p first=row p second*p.n.toNat+col p second) :
+    first=second := by
+  have hn : 0<p.n.toNat:=Nat.zero_lt_of_lt hf
+  have hrow : row p first=row p second := by
+    have hh:=congrArg (fun n=>n/p.n.toNat) heq
+    have left : (row p first*p.n.toNat+col p first)/p.n.toNat=row p first := by
+      simpa [Nat.mul_comm p.n.toNat (row p first),Nat.div_eq_of_lt hf] using
+        Nat.mul_add_div hn (row p first) (col p first)
+    have right : (row p second*p.n.toNat+col p second)/p.n.toNat=row p second := by
+      simpa [Nat.mul_comm p.n.toNat (row p second),Nat.div_eq_of_lt hs] using
+        Nat.mul_add_div hn (row p second) (col p second)
+    simpa only [left,right] using hh
+  have hcol : col p first=col p second := by rw [hrow] at heq;omega
+  exact coordinates_injective p (Prod.ext hrow hcol)
+
+theorem consistent_output_write_unique (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (w : ConsistencyWitness) (hw : CandidateConstraints e w)
+    (thread : ThreadCoord (geometry p)) (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat)
+    (j : Fin 4) (id : Nat)
+    (hid : (w.graph e).event? id=some (outputEvent p thread (34+9*p.k.toNat)
+      (bufferAccess p .c (outputCell p thread hr hc) (outputProduct p a b thread hr hc) (pre.noWrap .c))))
+    (other : Nat) (value : SymbolicByte)
+    (hwrite : (w.graph e).toByteGraph.writes other ⟨2,4*(outputCell p thread hr hc).val+j.val⟩ value) :
+    other=id ∧ value=realBytes .f32 (outputProduct p a b thread hr hc) j := by
+  obtain ⟨actual,d,history,write,hd,ha,ho,hfinal,hevent,haccess,hphysical⟩ :=
+    complete_write_global_access p profile initial e complete w.rf w.co w.sc
+      other ⟨2,4*(outputCell p thread hr hc).val+j.val⟩ value hwrite
+  obtain ⟨hpa,hpb,hpc,hm,hn,hk⟩:=
+    consistent_data_parameters p profile initial a b pre e consistent complete actual d ha
+  obtain ⟨hrow,hcol,hi,houtput⟩:=consistent_active_output_access p profile initial a b pre e consistent complete
+    actual d hd ha history write ho
+  obtain ⟨hrow2,hcol2,hproduct⟩:=consistent_active_product p profile initial a b pre e consistent complete
+    actual d hd ha hfinal history write ho
+  rw [houtput] at hphysical
+  obtain ⟨k,hbyte,hvalue⟩:=buffer_access_physical p initial a b pre .c
+    ⟨row p actual*p.n.toNat+col p actual,hi⟩ (historyAccumulator history)
+    ⟨2,4*(outputCell p thread hr hc).val+j.val⟩ value hphysical
+  have hoff:=congrArg PhysicalByte.offset hbyte
+  have hactual : actual=thread := by
+    apply output_cell_injective p actual thread hcol hc
+    have hj:=j.isLt
+    have hk:=k.isLt
+    change 4*(row p thread*p.n.toNat+col p thread)+j.val=
+      4*(row p actual*p.n.toNat+col p actual)+k.val at hoff
+    omega
+  subst actual
+  have hkj : k=j := by
+    apply Fin.ext
+    change 4*(row p thread*p.n.toNat+col p thread)+j.val=
+      4*(row p thread*p.n.toNat+col p thread)+k.val at hoff
+    omega
+  subst k
+  constructor
+  · apply hw.programPoints other id ⟨(geometry p).threadId thread,34+9*p.k.toNat,0,0⟩
+    · change (w.graph e).programPoint other=_
+      simp [ConsistencyWitness.graph,ExecutionGraph.programPoint,hevent,hk,outputEvent,
+        Event.programPoint,EventOrigin.programPoint]
+    · simp [ExecutionGraph.programPoint,hid,outputEvent,Event.programPoint,EventOrigin.programPoint]
+  · simpa only [hproduct,outputProduct] using hvalue
+
+#print axioms consistent_thread_active_data
+#print axioms consistent_output_event
+#print axioms output_cell_injective
+#print axioms consistent_output_write_unique
+
+-- OutputObserver
+theorem output_observer_read (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial))
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (thread : ThreadCoord (geometry p)) (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) (j : Fin 4) :
+    ∃ site ∈ e.domain.sites,site.physical=⟨2,4*(outputCell p thread hr hc).val+j.val⟩ ∧
+      ∃ id,(e.toGraph rf co sc).event? id=some
+        (observerEvent (geometry p).launch site (e.observed site.physical)) ∧
+      (e.toGraph rf co sc).toByteGraph.reads id ⟨2,4*(outputCell p thread hr hc).val+j.val⟩
+        (e.observed ⟨2,4*(outputCell p thread hr hc).val+j.val⟩) := by
+  have hcell : (outputCell p thread hr hc).val<p.elements .c := (outputCell p thread hr hc).isLt
+  have hlayout:=pre_buffer_layout p initial a b pre .c (4*(outputCell p thread hr hc).val+j.val)
+    (by have hj:=j.isLt;omega)
+  have hcover:=e.domain.covers p.launch.device
+    (BitVec.ofNat 64 (p.c.toNat+(4*(outputCell p thread hr hc).val+j.val))) ⟨2,4*(outputCell p thread hr hc).val+j.val⟩ hlayout
+  obtain ⟨site,hs,hphysical⟩:=List.mem_map.mp hcover
+  have hmem : observerEvent (geometry p).launch site (e.observed site.physical) ∈ e.observerEvents :=
+    List.mem_map.mpr ⟨site,hs,rfl⟩
+  have hglobal : observerEvent (geometry p).launch site (e.observed site.physical) ∈ e.events :=
+    List.mem_append_right _ hmem
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp hglobal
+  refine ⟨site,hs,hphysical,id,hid,?_⟩
+  obtain ⟨op,access,hm,hreadSlot,hphysicalRead⟩:=e.observer_reads_site site hs
+  refine ⟨op,?_,access,hreadSlot,?_⟩
+  · change e.events[id]?.bind Event.memory?=some op
+    rw [hid];exact hm
+  · change access.atPhysical (memory p).layout ⟨2,4*(outputCell p thread hr hc).val+j.val⟩ (e.observed ⟨2,4*(outputCell p thread hr hc).val+j.val⟩)
+    change access.atPhysical (memory p).layout site.physical (e.observed site.physical) at hphysicalRead
+    simpa only [hphysical] using hphysicalRead
+
+theorem consistent_output_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (thread : ThreadCoord (geometry p)) (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) (j : Fin 4) :
+    e.observe ⟨2,4*(outputCell p thread hr hc).val+j.val⟩=
+      realBytes .f32 (outputProduct p a b thread hr hc) j := by
+  obtain ⟨w,hw⟩:=consistent.witness
+  have hnomixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+  have laws:=hw.enabled_memory_laws hnomixed
+  let byte : PhysicalByte:=⟨2,4*(outputCell p thread hr hc).val+j.val⟩
+  let value:=realBytes .f32 (outputProduct p a b thread hr hc) j
+  obtain ⟨write,hwriteEvent,hwriteBytes⟩ :=
+    consistent_output_event p profile initial a b pre e consistent complete w.rf w.co w.sc thread hr hc
+  have hwrite : (w.graph e).toByteGraph.writes write byte value:=hwriteBytes j
+  have hunique:=consistent_output_write_unique p profile initial a b pre e consistent complete
+    w hw thread hr hc j write hwriteEvent
+  obtain ⟨site,hs,hphysical,read,hreadEvent,hread⟩ :=
+    output_observer_read p profile initial a b pre e w.rf w.co w.sc thread hr hc j
+  have hfree:=observer_operation_no_race p profile initial e complete w.rf w.co w.sc
+    w.barriers w.mbarriers read site hs hreadEvent
+  have huntainted : ¬(w.graph e).toByteGraph.tainted (w.graph e).po (w.cause e) read byte := by
+    rintro (⟨other,written,_,hrace,_⟩ | ⟨other,last,written,lastValue,ho,hl,hrace,_⟩)
+    · exact (hfree other).1 hrace
+    · have heq : other=last :=
+        (hunique other written ho).1.trans (hunique last lastValue hl).1.symm
+      obtain ⟨_,hconflict,_,_,_⟩:=hrace
+      exact hconflict.1 heq
+  have hvis : (w.cause e) byte write read := by
+    have hws : (w.graph e).toByteGraph.writes write site.physical value := by
+      simpa only [hphysical] using hwrite
+    have hv:=write_cause_to_observer p profile initial e complete w.rf w.co w.sc
+      w.barriers w.mbarriers read write site hs hreadEvent value hws
+    change (e.toGraph w.rf w.co w.sc).wgmmaAwareCause w.barriers w.mbarriers
+      ⟨2,4*(outputCell p thread hr hc).val+j.val⟩ write read
+    simpa only [hphysical] using hv
+  have hlatest : ∀ source,(w.graph e).toByteGraph.sourceExists byte source →
+      source=.event write ∨ (w.graph e).toByteGraph.co byte source (.event write) := by
+    intro source hsource
+    cases source with
+    | initial=>exact Or.inr (laws.coherenceStructure.2.2.2 byte write value hwrite)
+    | event other=>
+      obtain ⟨written,hwritten⟩:=hsource
+      exact Or.inl (congrArg WriteSource.event (hunique other written hwritten).1)
+  have hv:=ByteGraph.observer_value_of_latest (w.graph e).toByteGraph (w.graph e).po (w.cause e)
+    laws.sources laws.values laws.writeBeforeRead read write byte (e.observed byte) value
+    hread huntainted hwrite (fun written h=>(hunique write written h).2) hvis hlatest
+  have hcell : (outputCell p thread hr hc).val<p.elements .c := (outputCell p thread hr hc).isLt
+  have hlayout:=pre_buffer_layout p initial a b pre .c (4*(outputCell p thread hr hc).val+j.val)
+    (by have hj:=j.isLt;omega)
+  exact (e.observe_allocated p.launch.device
+    (BitVec.ofNat 64 (p.c.toNat+(4*(outputCell p thread hr hc).val+j.val))) byte hlayout).trans hv
+
+
+#print axioms output_observer_read
+#print axioms consistent_output_bytes
+
+-- Universal
+theorem universal_correctness (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) : Post p a b e.observe := by
+  intro i
+  let cell:=i.val/4
+  have hcell : cell<p.m.toNat*p.n.toNat := by have hi:=i.isLt;dsimp [cell];omega
+  have hn : 0<p.n.toNat := by
+    by_contra hz
+    have hz : p.n.toNat=0 := by omega
+    simp [hz] at hcell
+  let r : Fin p.m.toNat:=⟨cell/p.n.toNat,(Nat.div_lt_iff_lt_mul hn).mpr hcell⟩
+  let c : Fin p.n.toNat:=⟨cell%p.n.toNat,Nat.mod_lt _ hn⟩
+  let j : Fin 4:=⟨i.val%4,by omega⟩
+  have hrp : 0<p.blockRows:=pre.geometry.2.2.2.2.1
+  have hcp : 0<p.blockCols:=pre.geometry.2.2.2.1
+  let thread:=outputThread p hrp hcp pre.rowCoverage pre.colCoverage r c
+  have hrow : row p thread=r.val:=output_thread_row p hrp hcp pre.rowCoverage pre.colCoverage r c
+  have hcol : col p thread=c.val:=output_thread_col p hrp hcp pre.rowCoverage pre.colCoverage r c
+  have hr : row p thread<p.m.toNat:=by rw [hrow];exact r.isLt
+  have hc : col p thread<p.n.toNat:=by rw [hcol];exact c.isLt
+  have hindex : (outputCell p thread hr hc).val=cell := by
+    change row p thread*p.n.toNat+col p thread=cell
+    rw [hrow,hcol]
+    dsimp [r,c]
+    simpa [Nat.mul_comm,Nat.add_comm] using Nat.mod_add_div cell p.n.toNat
+  have hbyte : 4*cell+j.val=i.val := by dsimp [cell,j];omega
+  have hvalue:=consistent_output_bytes p profile initial a b pre e consistent complete thread hr hc j
+  have hrfin : (⟨row p thread,hr⟩ : Fin p.m.toNat)=r := Fin.ext hrow
+  have hcfin : (⟨col p thread,hc⟩ : Fin p.n.toNat)=c := Fin.ext hcol
+  change e.observe ⟨2,i.val⟩=realBytes .f32 (product p a b r c) j
+  simpa only [hindex,hbyte,outputProduct,hrfin,hcfin] using hvalue
+
+#print axioms universal_correctness
+
 end ScalarMatmul
