@@ -1,9 +1,10 @@
 import Common.PTX
 
-/- Local TMA instruction witnesses and an actual unified typed-IR execution
-with checked object lifecycle and completion matching. The graph uses false rf/co
-for object-protocol checks only: no full Consistent, Observer, source/ABI or
-application-migration claim is made. -/
+/- Actual finite-allocation TMA execution and object completion protocols.
+The original graph uses false rf/co for object-protocol checks only. The separate
+observed graph has all 128 allocated global bytes and arbitrary rf/co/sc. Its
+no-conflict/frame consequences are derived from the common memory laws; no
+complete consistency witness, full source/ABI admission or migration is claimed. -/
 namespace PTX.Tests.TmaDataExecution
 open PTX.Model
 
@@ -598,5 +599,388 @@ theorem actual_complete_tx_has_no_issue_order_edge (profile : MachineProfile) :
   rw [graph_eq_reduced]
   exact ExecutionGraph.mbarrier_is_not_async_issue_order _ 4 9 completion rfl
 
+
+
+
+/- Keep every allocated global byte, including the full opaque descriptor.
+The following graph is the SAME actual interpreter execution plus observers.
+Its frame theorem is conditional on common memory laws; existence of a full
+CandidateConstraints witness is a separate outstanding obligation. -/
+def observationSite (i : Fin 128) : GlobalObservationSite :=
+  ⟨⟨.global 0,BitVec.ofNat 64 (256+i.val)⟩,⟨0,i.val⟩⟩
+def observationSites : List GlobalObservationSite :=
+  (List.finRange 128).map observationSite
+
+theorem observation_site_resolves (i : Fin 128) :
+    memory.layout (observationSite i).address = some (observationSite i).physical := by
+  have hi := i.isLt
+  simp [memory,observationSite,BitVec.toNat_ofNat]
+  omega
+
+theorem observation_sites_unique :
+    (observationSites.map GlobalObservationSite.physical).Nodup := by
+  rw [observationSites,List.map_map]
+  apply (List.nodup_finRange 128).map
+  intro a b h
+  apply Fin.ext
+  exact congrArg PhysicalByte.offset h
+
+def observationDomain : GlobalObservationDomain memory.layout :=
+  { sites := observationSites
+    global := by
+      intro site hs
+      obtain ⟨i,_,rfl⟩ := List.mem_map.mp hs
+      exact ⟨0,rfl⟩
+    resolved := by
+      intro site hs
+      obtain ⟨i,_,rfl⟩ := List.mem_map.mp hs
+      exact observation_site_resolves i
+    unique := observation_sites_unique
+    covers := by
+      intro device offset physical h
+      cases device with
+      | succ d => simp [memory] at h
+      | zero =>
+        have hs : 256 ≤ offset.toNat ∧ offset.toNat < 384 := by
+          by_contra hn
+          simp [memory,hn] at h
+        have heq : physical = ⟨0,offset.toNat-256⟩ := by
+          simpa [memory,hs] using h.symm
+        subst physical
+        rw [observationSites,List.map_map]
+        apply List.mem_map.mpr
+        exact ⟨⟨offset.toNat-256,by omega⟩,by simp,rfl⟩ }
+
+def observedExecution (profile : MachineProfile) (values : PhysicalByte → SymbolicByte) :
+    ObservedExecution (kernel profile) :=
+  ⟨execution profile,observationDomain,values⟩
+
+theorem actual_observed_events (profile : MachineProfile) (values : PhysicalByte → SymbolicByte) :
+    (observedExecution profile values).events =
+      reducedGraph.events ++
+        observationSites.map (fun site => observerEvent geometry.launch site (values site.physical)) := by
+  simp only [ObservedExecution.events,ObservedExecution.observerEvents,observedExecution]
+  rw [actual_execution_events]
+  rfl
+
+theorem raw_write_accesses (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (access : MemoryAccess SymbolicByte)
+    (he : event ∈ reducedGraph.events) (hm : event.memory? = some operation)
+    (hw : operation.write = some access) :
+    access = zero0 ∨ access = zero8 := by
+  simp only [reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,state,
+    MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+    List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at he
+  simp only [or_assoc] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals simp only [Event.memory?,controlEvent,descriptorEvent] at hm
+  all_goals cases hm
+  all_goals cases hw
+  all_goals first | exact Or.inl rfl | exact Or.inr rfl
+
+
+theorem zero_access_is_shared (access : MemoryAccess SymbolicByte)
+    (ha : access = zero0 ∨ access = zero8) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : access.atPhysical memory.layout byte value) :
+    byte.allocation = 1 := by
+  rcases h with ⟨⟨space,offset⟩,hv,hl⟩
+  have hs : space = .shared thread.cta := by
+    rcases ha with rfl | rfl
+    all_goals
+      by_contra hn
+      simp [MemoryAccess.atAddress,Footprint.contains,zero0,zero8,hn] at hv
+  subst space
+  simp only [memory] at hl
+  split at hl
+  · cases hl
+    rfl
+  · cases hl
+
+noncomputable def observedGraph (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat) :
+    ExecutionGraph SymbolicByte :=
+  (observedExecution profile values).toGraph rf co sc
+
+theorem observed_write_accesses (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (operation : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
+    (hm : (observedGraph profile values rf co sc).memory? id = some operation)
+    (hw : operation.write = some access) :
+    access = zero0 ∨ access = zero8 := by
+  obtain ⟨event,he,hop⟩ : ∃ event,
+      (observedGraph profile values rf co sc).event? id = some event ∧
+      event.memory? = some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  have hmem := List.mem_of_getElem? he
+  change event ∈ (observedExecution profile values).events at hmem
+  rw [actual_observed_events] at hmem
+  rcases List.mem_append.mp hmem with hraw | hobs
+  · exact raw_write_accesses event operation access hraw hop hw
+  · obtain ⟨site,_,rfl⟩ := List.mem_map.mp hobs
+    simp only [observerEvent,Event.memory?] at hop
+    cases hop
+    cases hw
+
+theorem observed_no_global_writes (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte) (hg : byte.allocation = 0) :
+    ¬ (observedGraph profile values rf co sc).toByteGraph.writes id byte value := by
+  rintro ⟨operation,hm,access,hw,hphysical⟩
+  have ha := observed_write_accesses profile values rf co sc id operation access hm hw
+  have hs := zero_access_is_shared access ha byte value hphysical
+  omega
+
+theorem global_observation_untainted (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) (id : Nat) (byte : PhysicalByte)
+    (hg : byte.allocation = 0) :
+    ¬ (observedGraph profile values rf co sc).toByteGraph.tainted po cause id byte := by
+  rintro (⟨w,v,hw,_,_⟩ | ⟨w,z,v,u,hw,_,_,_⟩)
+  · exact observed_no_global_writes profile values rf co sc w byte v hg hw
+  · exact observed_no_global_writes profile values rf co sc w byte v hg hw
+
+
+theorem actual_global_observer_read (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (site : GlobalObservationSite) (hs : site ∈ observationSites) :
+    ∃ id, (observedGraph profile values rf co sc).toByteGraph.reads
+      id site.physical (values site.physical) := by
+  have hm : observerEvent geometry.launch site (values site.physical) ∈
+      (observedExecution profile values).events := by
+    rw [actual_observed_events]
+    exact List.mem_append_right _ (List.mem_map.mpr ⟨site,hs,rfl⟩)
+  obtain ⟨id,hid⟩ := List.mem_iff_getElem?.mp hm
+  obtain ⟨operation,access,hop,hr,hphysical⟩ :=
+    (observedExecution profile values).observer_reads_site site hs
+  refine ⟨id,operation,?_,access,hr,hphysical⟩
+  change ((observedExecution profile values).events[id]?.bind Event.memory?) = some operation
+  rw [hid]
+  exact hop
+
+theorem globals_preserved_from_memory_laws (profile : MachineProfile)
+    (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat)
+    (sources : (observedGraph profile values rf co sc).toByteGraph.ReadSourceLaw po cause)
+    (agreement : (observedGraph profile values rf co sc).toByteGraph.ValueAgreement po cause) :
+    ∀ byte ∈ observationSites.map GlobalObservationSite.physical,
+      values byte = initialBytes byte := by
+  intro byte hb
+  obtain ⟨site,hs,rfl⟩ := List.mem_map.mp hb
+  obtain ⟨i,_,rfl⟩ := List.mem_map.mp hs
+  have hsite : observationSite i ∈ observationSites := by simp [observationSites]
+  obtain ⟨id,hr⟩ := actual_global_observer_read profile values rf co sc (observationSite i) hsite
+  exact ByteGraph.observer_value_of_no_write _ po cause sources agreement
+    id (observationSite i).physical (values (observationSite i).physical) hr
+    (global_observation_untainted profile values rf co sc po cause id _ rfl)
+    (fun w v => observed_no_global_writes profile values rf co sc w _ v rfl)
+
+theorem actual_observed_global_frame (profile : MachineProfile)
+    (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat)
+    (sources : (observedGraph profile values rf co sc).toByteGraph.ReadSourceLaw po cause)
+    (agreement : (observedGraph profile values rf co sc).toByteGraph.ValueAgreement po cause) :
+    (observedExecution profile values).observe = initialBytes := by
+  funext byte
+  by_cases hb : byte ∈ observationSites.map GlobalObservationSite.physical
+  · have hp := globals_preserved_from_memory_laws profile values rf co sc po cause
+      sources agreement byte hb
+    simpa [ObservedExecution.observe,observedExecution,observationDomain,hb] using hp
+  · simp [ObservedExecution.observe,observedExecution,observationDomain,hb,kernel]
+
+
+theorem reduced_write_cases (id : Nat) (operation : MemoryOperation SymbolicByte)
+    (access : MemoryAccess SymbolicByte) (hm : reducedGraph.memory? id = some operation)
+    (hw : operation.write = some access) :
+    (id = 7 ∧ access = zero0) ∨ (id = 8 ∧ access = zero8) := by
+  rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | id))))))))))))
+  all_goals simp only [ExecutionGraph.memory?,ExecutionGraph.event?,reducedGraph,rawEvents,
+    afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    MachineState.write,tma2DEvents,zeroData,descriptorEvent,controlEvent,
+    List.getElem?_append,List.length_cons,List.length_nil,List.getElem?_cons_zero,
+    List.getElem?_cons_succ,Event.memory?] at hm
+  all_goals try norm_num at hm
+  all_goals try cases hm
+  all_goals try cases hw
+  all_goals simp
+
+theorem actual_observed_write_cases (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (operation : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
+    (hm : (observedGraph profile values rf co sc).memory? id = some operation)
+    (hw : operation.write = some access) :
+    (id = 7 ∧ access = zero0) ∨ (id = 8 ∧ access = zero8) := by
+  by_cases hi : id < 13
+  · have hp : (observedGraph profile values rf co sc).event? id = reducedGraph.event? id := by
+      change (observedExecution profile values).events[id]? = reducedGraph.events[id]?
+      rw [actual_observed_events]
+      exact List.getElem?_append_left (by exact hi)
+    change ((observedGraph profile values rf co sc).event? id).bind Event.memory? = some operation at hm
+    rw [hp] at hm
+    exact reduced_write_cases id operation access hm hw
+  · obtain ⟨event,he,hop⟩ : ∃ event,
+        (observedGraph profile values rf co sc).event? id = some event ∧
+        event.memory? = some operation := by
+      simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+    change (observedExecution profile values).events[id]? = some event at he
+    rw [actual_observed_events,List.getElem?_append_right (by change 13 ≤ id; omega)] at he
+    have hm := List.mem_of_getElem? he
+    obtain ⟨site,_,rfl⟩ := List.mem_map.mp hm
+    simp only [observerEvent,Event.memory?] at hop
+    cases hop
+    cases hw
+
+
+theorem raw_read_is_global (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (access : MemoryAccess SymbolicByte)
+    (he : event ∈ reducedGraph.events) (hm : event.memory? = some operation)
+    (hr : operation.read = some access) : access.footprint.space = .global 0 := by
+  simp only [reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,state,
+    MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+    List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals simp only [Event.memory?,controlEvent,descriptorEvent] at hm
+  all_goals cases hm
+  all_goals cases hr
+  rfl
+
+theorem actual_read_is_global (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (hr : (observedGraph profile values rf co sc).toByteGraph.reads id byte value) :
+    byte.allocation = 0 := by
+  obtain ⟨operation,hm,access,hr,hphysical⟩ := hr
+  change (observedGraph profile values rf co sc).memory? id = some operation at hm
+  change access.atPhysical memory.layout byte value at hphysical
+  obtain ⟨event,he,hop⟩ : ∃ event,
+      (observedGraph profile values rf co sc).event? id = some event ∧
+      event.memory? = some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  have hmem := List.mem_of_getElem? he
+  change event ∈ (observedExecution profile values).events at hmem
+  rw [actual_observed_events] at hmem
+  have hs : access.footprint.space = .global 0 := by
+    rcases List.mem_append.mp hmem with hraw | hobs
+    · exact raw_read_is_global event operation access hraw hop hr
+    · obtain ⟨site,hsite,rfl⟩ := List.mem_map.mp hobs
+      obtain ⟨i,_,rfl⟩ := List.mem_map.mp hsite
+      simp only [observerEvent,Event.memory?] at hop
+      cases hop
+      cases hr
+      rfl
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := hphysical
+  have hc : access.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hspace : space = .global 0 := hc.1.trans hs
+  subst space
+  simp only [memory] at hl
+  split at hl
+  · cases hl
+    rfl
+  · cases hl
+
+
+theorem zero_access_bounds (access : MemoryAccess SymbolicByte)
+    (ha : access = zero0 ∨ access = zero8) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : access.atPhysical memory.layout byte value) :
+    access.footprint.base.toNat ≤ byte.offset ∧
+      byte.offset < access.footprint.base.toNat + access.footprint.size := by
+  rcases h with ⟨⟨space,offset⟩,hv,hl⟩
+  have hc : access.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .shared thread.cta := by
+    rcases ha with rfl | rfl <;> exact hc.1
+  subst space
+  simp only [memory] at hl
+  split at hl
+  · cases hl
+    exact hc.2
+  · cases hl
+
+theorem actual_writes_unique_per_byte (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (x y : Nat) (byte : PhysicalByte) (a b : SymbolicByte)
+    (hx : (observedGraph profile values rf co sc).toByteGraph.writes x byte a)
+    (hy : (observedGraph profile values rf co sc).toByteGraph.writes y byte b) : x = y := by
+  obtain ⟨opx,hmx,ax,hwx,hpx⟩ := hx
+  obtain ⟨opy,hmy,ay,hwy,hpy⟩ := hy
+  have hcasesX := actual_observed_write_cases profile values rf co sc x opx ax hmx hwx
+  have hcasesY := actual_observed_write_cases profile values rf co sc y opy ay hmy hwy
+  have hboundsX := zero_access_bounds ax (hcasesX.imp And.right And.right) byte a hpx
+  have hboundsY := zero_access_bounds ay (hcasesY.imp And.right And.right) byte b hpy
+  rcases hcasesX with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    rcases hcasesY with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  all_goals first | rfl | (norm_num [zero0,zero8] at hboundsX hboundsY; omega)
+
+theorem generated_no_conflicts (profile : MachineProfile) (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (byte : PhysicalByte) (x y : Nat) :
+    ¬ (observedGraph profile values rf co sc).toByteGraph.conflictAt byte x y := by
+  rintro ⟨hne,_,(⟨⟨a,hx⟩,(⟨b,hy⟩ | ⟨b,hy⟩)⟩ | ⟨⟨a,hx⟩,⟨b,hy⟩⟩)⟩
+  · exact observed_no_global_writes profile values rf co sc x byte a
+      (actual_read_is_global profile values rf co sc y byte b hy) hx
+  · exact hne (actual_writes_unique_per_byte profile values rf co sc x y byte a b hx hy)
+  · exact observed_no_global_writes profile values rf co sc y byte b
+      (actual_read_is_global profile values rf co sc x byte a hx) hy
+
+theorem generated_no_mixed_size_race (profile : MachineProfile)
+    (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) :
+    (observedGraph profile values rf co sc).toByteGraph.noMixedSizeRace po cause := by
+  rintro x y ⟨byte,hconflict,_,_,_⟩
+  exact False.elim (generated_no_conflicts profile values rf co sc byte x y hconflict)
+
+
+theorem actual_observed_frame_from_memory_axioms (profile : MachineProfile)
+    (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat)
+    (memoryLaws : (observedGraph profile values rf co sc).toByteGraph.MemoryAxioms po cause) :
+    (observedExecution profile values).observe = initialBytes := by
+  have hm := memoryLaws (generated_no_mixed_size_race profile values rf co sc po cause)
+  exact actual_observed_global_frame profile values rf co sc po cause hm.sources hm.values
+
+theorem actual_component_frame (profile : MachineProfile)
+    (values : PhysicalByte → SymbolicByte)
+    (consistent : ComponentConsistent (observedExecution profile values)) :
+    (observedExecution profile values).observe = initialBytes := by
+  obtain ⟨w,hw⟩ := consistent
+  exact actual_observed_frame_from_memory_axioms profile values w.rf w.co w.sc
+    (w.graph (observedExecution profile values)).po
+    (w.cause (observedExecution profile values)) hw.memory
+
+theorem incorrect_descriptor_observation_is_excluded (profile : MachineProfile)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) :
+    ¬ (observedGraph profile (fun _ => .bits 99) rf co sc).toByteGraph.MemoryAxioms po cause := by
+  intro hm
+  have h := globals_preserved_from_memory_laws profile (fun _ => .bits 99) rf co sc po cause
+    (hm (generated_no_mixed_size_race profile _ rf co sc po cause)).sources
+    (hm (generated_no_mixed_size_race profile _ rf co sc po cause)).values
+    ⟨0,0⟩ (by
+      rw [observationSites,List.map_map]
+      exact List.mem_map.mpr ⟨⟨0,by decide⟩,by simp,rfl⟩)
+  simp [initialBytes] at h
+
+#print axioms actual_component_frame
+#print axioms incorrect_descriptor_observation_is_excluded
 
 end PTX.Tests.TmaDataExecution

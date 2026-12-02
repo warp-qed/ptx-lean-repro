@@ -1273,6 +1273,23 @@
         "runtime ownership distinguishes local from remote shared-cluster token destinations; shared-cluster syntax alone does not imply remote",
         "same actual graph object protocols only; no full rf/co/Observer consistency or migrated application"
       ]
+    },
+    {
+      "name": "actual TMA global Observer domain no-conflict and conditional frame",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "twenty_two_additional_actual_execution_observer_domain_coverage_uniqueness_128_descriptor_bytes_read_write_provenance_disjointness_no_mixed_races_and_common_memory_axiom_frame_exclusion_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "frame is derived conditionally from the common MemoryAxioms or ComponentConsistent; no full CandidateConstraints existence witness yet",
+        "original object-protocol graph keeps false rf/co; observed graph is separately parameterized over arbitrary rf/co/sc and uses the same actual execution",
+        "all-OOB fixture writes only shared memory; this frame result preserves allocated global descriptor bytes and frames other physical bytes by Observer definition",
+        "not a migrated kernel, full source launch admission or paper application proof"
+      ]
     }
   ]
 }
