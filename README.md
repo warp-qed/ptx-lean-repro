@@ -15,7 +15,7 @@
 | [TwoThreadAdd](Kernels/TwoThreadAdd/README.md) | `C[t] = A[t] + B[t]`，`t ∈ {0,1}` | 一个 CTA、两个线程；u32 模加法 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；历史附加证明保留 |
 | [SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 原子领取两个任务，得到 `(x,y,counter)=(1,2,2)` | 两个 CTA、各一个线程；u32 原子加法与数据相关分支 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；ticket 唯一性来自公共 RMW/CO 约束 |
 | [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位、统一准入、Pre 与实际轨迹已通过完整回归；全称正确性已通过完整回归；逐 Pre 非空洞性与联合定理已通过完整回归 |
-| [ScalarMatmul](Kernels/ScalarMatmul/README.md) | row-major f32 矩阵乘 C=AB | 二维 grid/CTA，每线程一输出，实际 FMA 循环，K=0 合法 | 源码/ABI/统一准入、Pre 实例与数学累积和已通过完整回归；参数/坐标/分支/初始化/循环守卫与真实 load/FMA 数据连接已通过完整回归；任意完成执行的完整原始循环/store/exit 轨迹已通过完整回归；实际完整事件/无混合大小竞争/统一内存中的六参数恢复已通过全量回归；完整矩阵全称正确性与逐 Pre 正向完成执行已通过全量回归；共同非空洞性仍未完成 |
+| [ScalarMatmul](Kernels/ScalarMatmul/README.md) | row-major f32 矩阵乘 C=AB | 二维 grid/CTA，每线程一输出，任意 K 的真实 FMA 循环，K=0 合法 | 当前统一模型下的全称矩阵 Post、逐 Pre 同图非空洞性、普通 K/K=0 的独立 Pre 实例均通过完整回归；全部 22 项约束保留 |
 
 两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通舍入 FMA 与 MAD 源码连接正在回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
 
@@ -71,3 +71,5 @@ PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/
 
 
 同步 MMA 的真实数据/寄存器/协议连接、固定形式准入和 entry 源码解码，以及原有全部组件与两个 Kernel 的闭环，已于 2026-12-02T13:02:25.784572+00:00 通过完整隔离回归。ldmatrix 仍未开放准入：在接入前须修正其对 sm_80+ 非供地址线程的额外地址检查；相关规范见 NVIDIA PTX 9.4 §9.7.16.5.15。完整论文覆盖及语义对应认证仍未完成。
+
+ScalarMatmul 同图闭环于 2026-12-02T21:31:52.534670+00:00 通过全量检查；当前正式迁移为 4 个 Kernel，其中论文应用 3 类。完整论文范围仍未完成。

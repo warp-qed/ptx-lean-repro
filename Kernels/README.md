@@ -2,7 +2,7 @@
 
 每个 kernel 在 `Kernels/<KernelName>/` 下拥有一个完整目录。先读该目录的 `README.md` 理解计算和证明，再按链接查看 PTX、Lean 规约与证明。
 
-当前实例：[TwoThreadAdd](TwoThreadAdd/README.md)（逐元素加法）、[SimpleMegakernel](SimpleMegakernel/README.md)（论文 §4.2 的原子任务分配）。
+当前实例：[TwoThreadAdd](TwoThreadAdd/README.md)（教学双线程加法）、[SimpleMegakernel](SimpleMegakernel/README.md)（论文原子任务分配）、[Elementwise](Elementwise/README.md)（仿射映射）、[ScalarMatmul](ScalarMatmul/README.md)（二维线程矩阵乘法）。四者在当前统一公共模型下均完成全称正确性、逐 Pre 共同非空洞性和独立 Pre 可满足性。
 
 ## 一般性结构
 
@@ -14,7 +14,9 @@ Kernels/
     ├── kernel.ptx         # 被证明的 PTX 源码
     ├── Ptx.lean           # 可选：本目录 PTX 原样语法树及源码哈希；不等于已完成语义解码
     ├── Kernel.lean        # 程序、Pre/Post，以及本例特化定义
-    ├── Proof.lean         # 本例全部引理、正确性与存在性证明
+    ├── Proof.lean         # 本例证明入口与线程语义等引理
+    ├── CorrectnessProof.lean # 可选：同目录的完整正确性证明
+    ├── NonvacuityProof.lean # 可选：同目录的合法执行及一致性见证
     ├── export_kernel.py   # 可选：本例专用解码/生成适配器
     ├── audit.py           # 可选：本例的论文对照、独立执行或反例核验
     └── test_frontend.py   # 可选：本例适配器的接受/拒绝测试
@@ -30,8 +32,8 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 | --- | --- |
 | `kernel.ptx` | 实际对应于证明的指令序列、参数声明和启动相关声明。 |
 | `Ptx.lean`（可选） | 通用导出器生成的 PTX 语法树，保留声明、作用域、谓词、指令与操作数原始拼写，并记录源文件 SHA-256；它与本例其他材料放在一起。 |
-| `Kernel.lean` | 本例的程序表示与 `Pre/Post`；依赖的启动配置、数据布局、语义扩展或局部模型也集中于此。程序由工具生成时，生成区与手写规约用标记分隔。 |
-| `Proof.lean` | 线程轨迹、读值来源、同步或写入约束等本例需要的引理，以及最终正确性和合法完成执行存在性定理。一个 kernel 的证明集中在本文件。 |
+| `Kernel.lean` | 本例的程序表示与 `Pre/Post`；依赖的启动配置、数据布局和证明用轨迹标准形也集中于此；当前统一证明使用公共执行和一致性语义。程序由工具生成时，生成区与手写规约用标记分隔。 |
+| `Proof.lean` | 线程轨迹、读值来源、同步或写入约束等本例需要的引理，以及最终正确性和合法完成执行存在性定理。较长证明可按下文约定在同目录拆为 CorrectnessProof.lean、NonvacuityProof.lean；不拆到公共目录。 |
 | `README.md` | 从该 kernel 的计算出发，解释代码与证明如何对应；给出真实引理名称和源码链接。 |
 | `export_kernel.py`（可选） | 只处理本例需要的 PTX 形式，生成或核对本目录 `Kernel.lean` 的程序区。无法支持的形式应报错。 |
 | `test_frontend.py`（可选） | 检查该适配器支持哪些输入、拒绝哪些输入。 |
@@ -86,4 +88,4 @@ kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一
 
 同一个 Kernel 的证明较长时，可以在其目录中分别保留 Proof.lean、CorrectnessProof.lean、NonvacuityProof.lean；PTX、模型、专用布局与所有证明仍同目录，不按证明阶段拆到 Common。
 
-[ScalarMatmul](ScalarMatmul/README.md) 正在接入：42 条实际 PTX、二维线程映射和 K=0 分支均保存在本目录；源码/准入/Pre/数学不变式检查不等于实际循环与端到端闭环，暂不计入迁移数量。
+[ScalarMatmul](ScalarMatmul/README.md) 的 42 条实际 PTX、二维线程映射、任意 K 循环和 K=0 路径已在统一模型下完成闭环，并通过完整回归。正式迁移共 4 个 Kernel，其中论文应用 3 类；完整论文模型和剩余应用仍未完成。

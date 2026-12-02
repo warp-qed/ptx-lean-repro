@@ -1,7 +1,19 @@
 {
-  "snapshot_base_commit": "d4aa990ddb712b07058dc42fde5eb6ffd9da0bd8",
-  "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
+  "snapshot_base_commit": "91222fbd257ff6d7f64d6e16d96c32f933a470dc",
+  "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
+    {
+      "module": "Common",
+      "path": "Common.lean",
+      "source_sha256": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
+      "public_root_reachable": true,
+      "integration_group": "公共入口",
+      "assessment": "基础公共入口；执行与一致性通过单独的 Common.PTX 入口公开",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.Functions"
+      ]
+    },
     {
       "module": "Common.Functions",
       "path": "Common/Functions.lean",
@@ -1475,5 +1487,5 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T19:30:27.733950+00:00"
+  "last_full_regression_utc": "2026-12-02T21:31:52.534670+00:00"
 }
