@@ -187,3 +187,6 @@ of the PTX model or migration of either kernel. -/
 
 #print axioms PTX.Model.ExecutionGraph.bulk_to_wgmma_cross_cta_needs_proxy_fence
 #print axioms PTX.Model.ExecutionGraph.bulkToWgmmaCause_mono
+#print axioms PTX.Model.MachineState.evalCpAsync_inputs_and_data_provenance
+#print axioms PTX.Model.ExecutionGraph.evalCpAsync_effects_in_context
+#print axioms PTX.Model.ExecutionGraph.evalCpAsync_full_wait_in_context

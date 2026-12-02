@@ -1610,6 +1610,37 @@
         "universal load-value and observed-output conclusions and arbitrary-poll full joint witnesses remain unfinished",
         "full paper Consistent, source/ABI admission, semantic correspondence, sequential composition and application migrations remain unfinished"
       ]
+    },
+    {
+      "name": "complete-component universal TMA observed output and descriptor frame",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "twenty_five_actual_prefix_memory_source_unique_write_untainted_load_latest_write_output_and_descriptor_frame_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "every Complete ComponentConsistent actual execution has zero output and unchanged descriptor for any legal Observer domain and matching history",
+        "first-success constructive joint witness exists; all-poll-count joint witnesses and weak relaxed-wait regression remain unfinished",
+        "full paper Consistent, semantic correspondence, sequential composition and all application migrations remain unfinished"
+      ]
+    },
+    {
+      "name": "ordinary cp.async actual data and full-group completion provenance",
+      "module": "Common/PTX/CpAsyncDataRules.lean",
+      "implementation": "nine_successful_evaluator_data_inversion_zero_positive_source_contextual_issue_effect_read_write_order_and_actual_required_group_completion_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "source/destination/query/payload witnesses are correlated from one actual evaluator success; zero source consumes no query or source memory event",
+        "full copy wait requires the existing computed requiredGroup and actual full wait record; no completion callback or synthetic cp.async complete-tx event is added",
+        "byte-granularity PTX correspondence and full model admission remain pending"
+      ]
     }
   ]
 }

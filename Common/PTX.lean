@@ -53,3 +53,4 @@ import Common.PTX.BulkDataRules
 import Common.PTX.TmaEventProvenance
 import Common.PTX.AsyncCompletionProvenance
 import Common.PTX.TmaDataRules
+import Common.PTX.CpAsyncDataRules
