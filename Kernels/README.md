@@ -65,10 +65,11 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 
 ## 完整模型迁移状态
 
-现有 TwoThreadAdd 与 SimpleMegakernel 均为历史局部模型实例，尚未迁移。新通用定义正在 Common/PTX/ 重建；只添加类型或导入模块不算迁移。一个 kernel 必须使用统一解释器生成事件，并在完整的一致性谓词下重证正确性和存在性后，才能记为迁移完成。kernel 的 PTX、规约和全部专用证明仍保留在本目录的一般结构内。
+TwoThreadAdd 与 SimpleMegakernel 已在当前统一公共模型下完成全称正确性、逐 Pre 共同非空洞性和 Pre 可满足性，并通过完整回归。旧 Kernel.lean/Proof.lean 保留作历史对照，实际统一证明位于各自 UnifiedKernel.lean/UnifiedProof.lean。完整论文范围的模型/应用及语义对应仍未完成。
 
-现有两个目录已加入 Ptx.lean。共享 source audit 会重新生成并比较语法树，Lake 默认构建也会检查这些文件。语法树只是源码绑定；现有 Proof.lean 仍使用历史局部模型，尚未完成完整公共模型的解码及证明迁移。更改 kernel.ptx 后，应使用 Frontend/export_source.py 更新本目录 Ptx.lean；--check 只核对而不写入。
+Elementwise 从一开始使用公共模型，所有 PTX、语法树、专用规约和证明同目录保存；当前只有源码/准入/Pre 基础证明，不计作完成。只有全称正确性、每个 Pre 的合法完成执行和 Pre 实例全部通过，才更新完成数量。
 
+各目录的 Ptx.lean 均由固定通用 parser 导出并检查源码哈希；语法绑定和实际执行/一致性证明是不同义务。更改 kernel.ptx 后使用本目录导出脚本更新；--check 仅核对不写入。
 
 ## 旧模型迁移期间
 

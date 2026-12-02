@@ -7,3 +7,5 @@ import Kernels.TwoThreadAdd.Ptx
 
 import Kernels.TwoThreadAdd.UnifiedKernel
 import Kernels.SimpleMegakernel.UnifiedKernel
+import Kernels.Elementwise.Kernel
+import Kernels.Elementwise.Ptx

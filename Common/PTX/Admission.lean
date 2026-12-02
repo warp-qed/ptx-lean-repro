@@ -16,8 +16,19 @@ def foundationMemoryType : ScalarType → Bool
   | .signed .w8 | .signed .w16 | .signed .w32 | .signed .w64 => true
   | _ => false
 
+/-- Ordinary f32/f64 accesses are separate from the existing integer/raw gate.
+In particular this does not silently enable floating atomics. -/
+def foundationOrdinaryMemoryType (type : ScalarType) : Bool :=
+  match type with
+  | .float .f32 | .float .f64=>true
+  | _=>foundationMemoryType type
+
+def foundationRealFmaForm (format : FloatFormat) (mode : FloatMode) : Bool :=
+  (format==.f32 || format==.f64) && mode.rounding.isSome &&
+    mode.approximation==.precise && !mode.flushToZero && !mode.saturate
+
 def foundationMoveType : ScalarType → Bool
-  | .pred => true
+  | .pred | .float .f32 | .float .f64 => true
   | .raw width | .unsigned width | .signed width => foundationIntegerWidth width
   | _ => false
 
@@ -41,13 +52,18 @@ def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
       if typeOK && (match complement with | none => true | some other => other != dst)
       then none else some "comparison type or destinations are unsupported"
   | .select type _ _ _ _ =>
-      if foundationMoveType type && (match type with | .pred => false | _ => true)
+      if (match type with
+        | .raw width | .unsigned width | .signed width=>foundationIntegerWidth width
+        | _=>false)
       then none else some "select type is unsupported"
   | .predicateBinary .. => none
   | .branch target => if target < length then none else some "branch target lies outside the program"
   | .exit => none
-  | .realUnary .. | .realBinary .. | .realFma .. =>
-      some "floating instruction admission has not been connected"
+  | .realFma format mode .. =>
+      if foundationRealFmaForm format mode then none
+      else some "unsupported floating FMA format or qualifiers"
+  | .realUnary .. | .realBinary .. =>
+      some "remaining floating arithmetic admission has not been connected"
 
 def foundationAttributeForm (attributes : MemoryAttributes) : Bool :=
   attributes.proxy == .generic &&
@@ -57,7 +73,7 @@ def foundationAttributeForm (attributes : MemoryAttributes) : Bool :=
 
 def foundationOrdinaryForm (isLoad : Bool) (type : ScalarType)
     (space : AddressSpace) (attributes : MemoryAttributes) : Bool :=
-  foundationMemoryType type && foundationAttributeForm attributes &&
+  foundationOrdinaryMemoryType type && foundationAttributeForm attributes &&
     (match attributes.semantics with
       | .acqRel => false
       | .release => !isLoad

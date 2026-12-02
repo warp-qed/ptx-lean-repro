@@ -1,21 +1,22 @@
 # PTXLean 复现
 
-**当前正在重建论文完整范围的通用 PTX 模型。现有两个 kernel 仍使用旧局部模型，尚未完成迁移；不能将其通过检查解释为完整论文模型复现成功。**
+**完整论文模型仍在复现中。TwoThreadAdd 与 SimpleMegakernel 已在当前统一公共模型下完成全称正确性、逐 Pre 非空洞性与 Pre 可满足性闭环；Elementwise 正在开发。两个已完成 Kernel 不代表全部论文指令、协议、应用及语义对应均已完成。**
 
 实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
 
-当前优先完成基础统一Consistent及两个旧Kernel的迁移闭环；见[公共模型接入审查](References/reviews/public-model-integration.md)。
+基础统一 Consistent 与两个旧 Kernel 的迁移闭环已通过完整回归，当前推进必要机制与其余论文应用；见[公共模型接入审查](References/reviews/public-model-integration.md)。
 
 以 [Formalizing PTX in Lean to Prove GPU Kernel Correctness](https://arxiv.org/abs/2611.04447) 为方法背景，逐个实现 PTX kernel 的 Lean 证明。各 kernel 的说明围绕具体计算、程序约束和证明步骤展开。
 
-## 现有局部模型实例（待迁移）
+## Kernel 与验证状态
 
 | Kernel | 计算 | 启动范围与数据类型 | 已验证结果 |
 | --- | --- | --- | --- |
-| [TwoThreadAdd](Kernels/TwoThreadAdd/README.md) | `C[t] = A[t] + B[t]`，`t ∈ {0,1}` | 一个 CTA、两个线程；u32 模加法 | 正确性、合法完成执行的存在性、具体布局的可满足性、输出外内存保持不变 |
-| [SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 原子领取两个任务，得到 `(x,y,counter)=(1,2,2)` | 两个 CTA、各一个线程；u32 原子加法与数据相关分支 | 正确性、两种任务顺序下的存在性、具体布局、内存保持、ticket 不重复 |
+| [TwoThreadAdd](Kernels/TwoThreadAdd/README.md) | `C[t] = A[t] + B[t]`，`t ∈ {0,1}` | 一个 CTA、两个线程；u32 模加法 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；历史附加证明保留 |
+| [SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 原子领取两个任务，得到 `(x,y,counter)=(1,2,2)` | 两个 CTA、各一个线程；u32 原子加法与数据相关分支 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；ticket 唯一性来自公共 RMW/CO 约束 |
+| [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位对应、统一准入和具体 Pre 实例已独立检查；全称正确性与逐 Pre 非空洞性未完成 |
 
-两个实例各自使用局部模型。SimpleMegakernel 重建了论文 §4.2 的计算与证明链；完整字节级 PTX 弱内存模型及其他复杂应用尚未实现。尚未进行 ptxas 汇编或 GPU 实机运行。
+两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通舍入 FMA 与 MAD 源码连接正在回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
 
 ## 阅读入口
 
@@ -23,6 +24,7 @@
 - [TwoThreadAdd/README.md](Kernels/TwoThreadAdd/README.md)：当前 kernel 的线程/地址映射、PTX 执行过程，以及从读值约束到最终定理的完整证明过程。
 - [SimpleMegakernel/README.md](Kernels/SimpleMegakernel/README.md)：论文应用实例的原子 ticket 推导、分支控制流与完成观测证明。
 - [SimpleMegakernel/PAPER_AUDIT.md](Kernels/SimpleMegakernel/PAPER_AUDIT.md)：与论文逐项对照、独立交错执行检查、约束消融反例及尚缺的语义包含证明。
+- [Elementwise/README.md](Kernels/Elementwise/README.md)：18 条指令的仿射映射、实际参数字节与当前证明进度。
 - [validation.json](validation.json)：最近一次 Lean 检查对应的源码哈希和定理依赖。
 
 ## 在 hina 上检查

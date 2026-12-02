@@ -1,0 +1,35 @@
+.version 8.0
+.target sm_80
+.address_size 64
+
+.visible .entry elementwise(
+    .param .u64 x,
+    .param .u64 y,
+    .param .u32 n,
+    .param .f32 alpha,
+    .param .f32 beta
+) {
+    .reg .pred %p;
+    .reg .u32 %r<5>;
+    .reg .u64 %rd<5>;
+    .reg .f32 %f<4>;
+    ld.param.u64 %rd0, [x];
+    ld.param.u64 %rd1, [y];
+    ld.param.u32 %r0, [n];
+    ld.param.f32 %f0, [alpha];
+    ld.param.f32 %f1, [beta];
+    mov.u32 %r1, %ctaid.x;
+    mov.u32 %r2, %ntid.x;
+    mov.u32 %r3, %tid.x;
+    mad.lo.u32 %r4, %r1, %r2, %r3;
+    setp.ge.u32 %p, %r4, %r0;
+    @%p bra DONE;
+    mul.wide.u32 %rd2, %r4, 4;
+    add.u64 %rd3, %rd0, %rd2;
+    ld.global.f32 %f2, [%rd3];
+    fma.rn.f32 %f3, %f0, %f2, %f1;
+    add.u64 %rd4, %rd1, %rd2;
+    st.global.f32 [%rd4], %f3;
+DONE:
+    ret;
+}

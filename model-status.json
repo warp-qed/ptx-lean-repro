@@ -180,7 +180,7 @@
     },
     {
       "name": "WGMMA",
-      "implementation": "partial_f32_half_bfloat_m64nNk16_backend_matching_and_matrix_reconstruction_result_guard_pending",
+      "implementation": "dense_half_bfloat_m64nNk16_actual_data_protocol_execution_link_and_fail_closed_admission",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/WgmmaMachine.lean",
@@ -195,13 +195,20 @@
     },
     {
       "name": "complete consistency and observer assembly",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "unified_fail_closed_admission_and_all_23_same_graph_component_constraints",
+      "semantic_review": "full_paper_correspondence_pending",
+      "module": [
+        "Common/PTX/Consistency.lean",
+        "Common/PTX/Admission.lean"
+      ],
+      "connected_to_consistent": true
     },
     {
       "name": "sequential kernel composition",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "actual_observed_global_handoff_and_stage_contract_composition_TMA_cross_launch_rejected",
+      "semantic_review": "full_paper_correspondence_pending",
+      "module": "Common/PTX/Sequential.lean",
+      "connected_to_consistent": true
     },
     {
       "name": "SimpleMegakernel migration",
@@ -246,7 +253,7 @@
     {
       "name": "per-thread finite execution candidates",
       "module": "Common/PTX/Execution.lean",
-      "implementation": "implemented_construction_consistency_pending",
+      "implementation": "actual_candidates_connected_to_unified_consistency",
       "semantic_review": "pending",
       "connected_to_consistent": true,
       "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
@@ -2052,7 +2059,7 @@
   "unified_entry": {
     "module": "Common/PTX/Consistency.lean",
     "admission": "Common/PTX/Admission.lean",
-    "scope": "integer/predicate/scalar integer memory/atomics, supported synchronous MMA, ldmatrix and dense half-to-f32 WGMMA with fence/commit/full-wait controls",
+    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md"
@@ -2079,7 +2086,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T15:31:09.756666+00:00",
+      "last_revalidated_at_utc": "2026-12-02T16:39:09.991549+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
     },
     "SimpleMegakernel": {
@@ -2107,7 +2114,19 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T15:31:09.756666+00:00"
+      "last_revalidated_at_utc": "2026-12-02T16:39:09.991549+00:00"
+    },
+    "Elementwise": {
+      "model": "Kernels/Elementwise/Kernel.lean",
+      "proof": "Kernels/Elementwise/Proof.lean",
+      "source_and_parameter_layout": "full_regression_passed",
+      "unified_admission": "full_regression_passed",
+      "pre_satisfiable": "one_concrete_launch_arbitrary_real_inputs_full_regression_passed",
+      "universal_correctness": false,
+      "joint_nonvacuity": false,
+      "migration_complete": false,
+      "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
+      "last_revalidated_at_utc": "2026-12-02T16:39:09.991549+00:00"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2164,8 +2183,15 @@
     "wgmma_frontend": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
     "sequential_scope": "same stream, distinct launches, stable global allocation mapping, actual observer byte handoff and private ABI initialization; TMA instructions explicitly rejected until separate cross-launch tensormap protocol exists",
     "wgmma_complete_run_link": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
-    "scalar_float_admission": "pending",
+    "scalar_float_admission": "plain_f32_f64_move_fma_and_ordinary_memory_integrated_full_regression_pending",
     "wgmma_source_correspondence": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
     "wgmma_pending_profile_reference": "CUTLASS 3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc mma_sm90_gmma.hpp:54-65; wrapper-supported N=0..7, distinct from the PTX prose which only says integer constant"
+  },
+  "scalar_integration": {
+    "real_frontend": "exact_finite_hex32_hex64_move_fma_and_integer_MAD_integrated_full_regression_passed_2026-12-02T16:39:09.991549+00:00",
+    "other_real_arithmetic": "explicitly_rejected_pending_connection",
+    "float_atomics": "still_explicitly_rejected_by_unchanged_integer_raw_atomic_gate",
+    "float_bit_reinterpretation": "unsupported; original raw/real codec boundary retained",
+    "numerical_scope": "paper exact-real abstraction; no IEEE numerical accuracy claim"
   }
 }

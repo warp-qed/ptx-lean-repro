@@ -28,7 +28,7 @@ def indexFlatEntryBody (body : List PTX.Syntax.Statement) : M FlatEntryBody :=
 
 /-- Symbols are launch/ABI addresses, not values of loads or desired outputs.
 A later whole-entry pass must derive and validate them from declarations. -/
-def decodeFlatEntryBody (entry : PTX.Syntax.Function) (symbols : List AddressSymbol) :
+noncomputable def decodeFlatEntryBody (entry : PTX.Syntax.Function) (symbols : List AddressSymbol) :
     M (List Instruction) := do
   unless entry.header.contains ".entry" ∧ !entry.header.contains ".func" do
     throw "entry body decoder cannot decode a device function"

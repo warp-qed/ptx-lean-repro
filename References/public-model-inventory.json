@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "215b9138ed3c6e215ebb0cdf2152804305bf94f6",
+  "snapshot_base_commit": "f3fbc91be20ccc69b62ebe364573c0f5f4593787",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -127,10 +127,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "636610e281d5bd07cc7a68e2b5480ca5914c49fc37a392fd8de12c070995ec02",
+      "source_sha256": "a4a480522c26eab868691a210e86de171c74ea47a69ce0aae49165a3707447ca",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "基础指令与同步 MMA、ldmatrix、受保护 WGMMA 及其 fence/commit/full-wait 控制；未完成的同步/proxy/异步复制协议仍明确拒绝；所有组件约束保留",
+      "assessment": "基础指令、普通 f32/f64 访存、f32/f64 move/有舍入标签的普通 FMA、同步 MMA/ldmatrix/受保护 WGMMA 与控制；其余未连接形式明确拒绝，原全部组件约束保留；本轮完整回归待完成",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -403,7 +403,7 @@
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "基础指令与同步 MMA、ldmatrix、受保护 WGMMA 及其 fence/commit/full-wait 控制；未完成的同步/proxy/异步复制协议仍明确拒绝；所有组件约束保留",
+      "assessment": "基础指令、普通 f32/f64 访存、f32/f64 move/有舍入标签的普通 FMA、同步 MMA/ldmatrix/受保护 WGMMA 与控制；其余未连接形式明确拒绝，原全部组件约束保留；本轮完整回归待完成",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Admission",
@@ -1463,5 +1463,5 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T15:31:09.756666+00:00"
+  "last_full_regression_utc": "2026-12-02T16:39:09.991549+00:00"
 }

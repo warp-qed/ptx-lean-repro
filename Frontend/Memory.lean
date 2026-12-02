@@ -1,4 +1,5 @@
 import Frontend.Scalar
+import Frontend.Real
 import Frontend.Matrix
 import Frontend.Wgmma
 import Frontend.MBarrier
@@ -132,18 +133,21 @@ def decodeScalarAtomic (env : OperandEnvironment) (opcode : String)
   return .atomic ⟨type,space,attributes,noFTZ,dst,← memoryOperand env address,
     ← typedSourceOperand env type argument,← replacement.mapM (typedSourceOperand env type),operation⟩
 
-def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
+noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
     (opcode : String) (operands : List PTX.Syntax.Operand) : M Opcode :=
   match opcodeTokens opcode with
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
   | "atom" :: _ => decodeScalarAtomic env opcode operands
   | "mma" :: _ => decodeMma16816Opcode env opcode operands
   | "wgmma" :: _ => decodeWgmmaOpcode env opcode operands
+  | "fma" :: _ => decodeEntryRealOpcode env opcode operands
+  | ["mov","f32"] | ["mov","f64"] => decodeEntryRealOpcode env opcode operands
+  | "mad" :: _ => decodeIntegerMadOpcode env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands
   | "mbarrier" :: _ => decodeMBarrierOpcode env opcode operands
   | _ => decodeEntryScalarOpcode env labels opcode operands
 
-def decodeEntryInstruction (env : OperandEnvironment) (labels : List (String × Nat)) :
+noncomputable def decodeEntryInstruction (env : OperandEnvironment) (labels : List (String × Nat)) :
     PTX.Syntax.Statement → M Instruction
   | .instruction guard opcode operands => do
       let predicate ← guard.mapM fun (name,negate) => do
