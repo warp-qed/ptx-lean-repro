@@ -102,3 +102,34 @@ theorem overlap_symm {f g : Footprint} (h : f.overlap g) : g.overlap f := by
 
 end Footprint
 end PTX.Model
+
+namespace PTX.Model.Footprint
+
+/-- Equal-size naturally aligned accesses that overlap virtually cover
+the same complete interval. This says nothing about distinct virtual aliases. -/
+theorem aligned_overlap_complete (f g : Footprint) (hsize : f.size=g.size)
+    (hf : f.base.toNat % f.size=0) (hg : g.base.toNat % g.size=0)
+    (overlap : f.overlap g) : f.completelyOverlap g := by
+  obtain ⟨byte,hfb,hgb⟩ := overlap
+  have hfm : (f.base.toNat/f.size)*f.size=f.base.toNat := by
+    rw [Nat.div_mul_self_eq_mod_sub_self,hf,Nat.sub_zero]
+  have hgm : (g.base.toNat/g.size)*g.size=g.base.toNat := by
+    rw [Nat.div_mul_self_eq_mod_sub_self,hg,Nat.sub_zero]
+  have hfd : byte.offset.toNat/f.size=f.base.toNat/f.size := by
+    apply (Nat.div_eq_iff f.positive).mpr
+    rw [hfm]
+    exact ⟨hfb.2.1,by have hb := hfb.2.2; have hp := f.positive; omega⟩
+  have hgd : byte.offset.toNat/g.size=g.base.toNat/g.size := by
+    apply (Nat.div_eq_iff g.positive).mpr
+    rw [hgm]
+    exact ⟨hgb.2.1,by have hb := hgb.2.2; have hp := g.positive; omega⟩
+  have hquot : f.base.toNat/f.size=g.base.toNat/g.size :=
+    hfd.symm.trans (by simpa [hsize] using hgd)
+  refine ⟨hfb.1.symm.trans hgb.1,BitVec.eq_of_toNat_eq ?_,hsize⟩
+  calc
+    f.base.toNat = (f.base.toNat/f.size)*f.size := hfm.symm
+    _ = (g.base.toNat/g.size)*g.size := by rw [hquot,hsize]
+    _ = g.base.toNat := hgm
+
+#print axioms aligned_overlap_complete
+end PTX.Model.Footprint

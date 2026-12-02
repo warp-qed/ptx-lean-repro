@@ -209,3 +209,28 @@ theorem step_scalar (s : MachineState) (geometry : LaunchGeometry)
 
 end MachineState
 end PTX.Model
+
+namespace PTX.Model.MachineState
+
+theorem tick_fault (program : List Instruction) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile)
+    (environment : MemoryEnvironment) (oracle : Oracle) (s : MachineState) (fault : MachineFault)
+    (h : s.status=.fault fault) :
+    tick program geometry thread profile environment oracle s=s := by
+  simp [tick,h]
+
+theorem run_after_fault (program : List Instruction) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile)
+    (environment : MemoryEnvironment) (oracle : Oracle) (n k : Nat) (fault : MachineFault)
+    (h : (run program geometry thread profile environment oracle n).status=.fault fault) :
+    run program geometry thread profile environment oracle (n+k) =
+      run program geometry thread profile environment oracle n := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    change tick program geometry thread profile environment oracle
+      (run program geometry thread profile environment oracle (n+k)) = _
+    rw [ih]
+    exact tick_fault program geometry thread profile environment oracle _ fault h
+
+end PTX.Model.MachineState

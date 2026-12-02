@@ -87,3 +87,90 @@ theorem evalTma2D_last_event_is_own_complete_tx
   exact List.getLast?_concat
 
 end PTX.Model.MachineState
+
+namespace PTX.Model.MachineState
+private theorem validity_error_bind {α β : Type} (fault : MachineFault)
+    (f : α → Except MachineFault β) :
+    (Except.error fault >>= f) = .error fault := rfl
+private theorem validity_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α) = .error fault := rfl
+private theorem validity_bind_success {α β : Type} (x : Except MachineFault α)
+    (f : α → Except MachineFault β) (b : β) (h : (x >>= f) = .ok b) :
+    ∃ a, x = .ok a ∧ f a = .ok b := by
+  cases x with
+  | error fault => cases h
+  | ok a => exact ⟨a,rfl,h⟩
+
+private theorem validity_bind_ok {α β : Type} (x : Except MachineFault α)
+    (f : α → Except MachineFault β) (a : α) (b : β)
+    (ha : x = .ok a) (hb : f a = .ok b) : (x >>= f) = .ok b := by
+  rw [ha]
+  exact hb
+
+theorem evalTma2D_checked_inputs
+    (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction)
+    (h : s.evalTma2D geometry thread environment oracle spec = .ok next) :
+    ∃ map x y,
+      readTensorMap2D oracle s.query = .ok map ∧
+      map.element.transportSupported = true ∧ map.valid ∧
+      (s.operand geometry thread spec.x >>= bits 32) = .ok x ∧
+      (s.operand geometry thread spec.y >>= bits 32) = .ok y ∧
+      x.toInt % (16 / map.element.bytes) = 0 := by
+  classical
+  unfold evalTma2D at h
+  repeat' first
+    | contradiction
+    | simp only [validity_error_bind,validity_throw] at h
+    | obtain ⟨value,hvalue,h⟩ := validity_bind_success _ _ _ h
+    | split at h
+  all_goals
+    cases h
+    refine ⟨?map,?x,?y,?mapRead,?transport,?valid,?xRead,?yRead,?align⟩
+    case mapRead => assumption
+    case transport =>
+      apply Bool.eq_true_of_not_eq_false
+      intro hf
+      simp [hf] at *
+    case valid =>
+      by_contra hf
+      simp [hf] at *
+    case xRead =>
+      apply validity_bind_ok
+      · assumption
+      · assumption
+    case yRead =>
+      apply validity_bind_ok
+      · assumption
+      · assumption
+    case align =>
+      by_contra hf
+      simp [hf] at *
+
+#print axioms evalTma2D_checked_inputs
+
+end PTX.Model.MachineState
+
+
+
+namespace PTX.Model.MachineState
+
+theorem evalTma2D_control_frame
+    (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction)
+    (h : s.evalTma2D geometry thread environment oracle spec = .ok next) :
+    next.pc=s.pc+1 ∧ next.instruction=s.instruction+1 ∧
+      next.registers=s.registers ∧ next.status=s.status := by
+  classical
+  unfold evalTma2D at h
+  repeat' first
+    | contradiction
+    | simp only [validity_error_bind,validity_throw] at h
+    | obtain ⟨value,hvalue,h⟩ := validity_bind_success _ _ _ h
+    | split at h
+  all_goals cases h; exact ⟨rfl,rfl,rfl,rfl⟩
+
+#print axioms evalTma2D_control_frame
+end PTX.Model.MachineState

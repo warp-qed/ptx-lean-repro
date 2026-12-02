@@ -402,3 +402,90 @@ theorem tma2DElements_event_provenance
 
 
 end PTX.Model.MachineState
+
+namespace PTX.Model.MachineState
+
+private theorem tma_constructor_access_shape
+    (environment : MemoryEnvironment) (thread : ThreadId) (space : AddressSpace)
+    (raw : BitVec 64) (payload : EncodedScalar) (bytes : Nat)
+    (access : MemoryAccess SymbolicByte)
+    (hp : payload.size=bytes)
+    (h : makeMemoryAccess environment thread space raw payload payload.size = .ok access) :
+    access.footprint.size=bytes ∧ access.footprint.base.toNat % bytes=0 := by
+  obtain ⟨address,_,_,hb,hs,_,_,_,ha,_⟩ :=
+    makeMemoryAccess_sound environment thread space raw payload payload.size access h
+  exact ⟨hs.trans hp,by simpa [hb,hp] using ha⟩
+
+theorem tmaElementStep_access_shape
+    (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
+    (x y : Int) (destination : BitVec 64) (query nextQuery element : Nat)
+    (reversed : List (List (Event SymbolicByte))) (piece : List (Event SymbolicByte))
+    (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (access : MemoryAccess SymbolicByte)
+    (h : s.tmaElementStep geometry thread environment oracle spec map x y destination
+      (query,reversed) element = .ok (nextQuery,piece::reversed))
+    (he : event ∈ piece) (hm : event.memory?=some operation)
+    (ha : operation.read=some access ∨ operation.write=some access) :
+    access.footprint.size=map.element.bytes ∧
+      access.footprint.base.toNat % map.element.bytes=0 := by
+  cases hs : map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth) with
+  | none =>
+    obtain ⟨write,hw,_,hpiece⟩ := tmaElementStep_oob_provenance
+      s geometry thread environment oracle spec map x y destination query nextQuery element
+      reversed (piece::reversed) hs h
+    have hp := (List.cons.inj hpiece).1
+    rw [hp] at he
+    have heq := List.mem_singleton.mp he
+    subst event
+    cases hm
+    rcases ha with ha | ha
+    · cases ha
+    · cases ha
+      exact tma_constructor_access_shape environment (geometry.threadId thread)
+        spec.destinationSpace (map.sharedByte destination element) _ map.element.bytes _ rfl hw
+  | some address =>
+    obtain ⟨payload,read,write,hpayload,hr,hw,_,hpiece⟩ :=
+      tmaElementStep_inbounds_provenance s geometry thread environment oracle spec map x y destination
+        query nextQuery element address reversed (piece::reversed) hs h
+    have hsize := (readOracleBytes_sound oracle query map.element.bytes map.element.bytes_positive payload hpayload).1
+    have hp := (List.cons.inj hpiece).1
+    rw [hp] at he
+    rcases List.mem_cons.mp he with he | he
+    · subst event
+      cases hm
+      rcases ha with ha | ha
+      · cases ha
+        exact tma_constructor_access_shape environment (geometry.threadId thread) .global
+          (BitVec.ofNat 64 address) payload map.element.bytes _ hsize hr
+      · cases ha
+    · have heq := List.mem_singleton.mp he
+      subst event
+      cases hm
+      rcases ha with ha | ha
+      · cases ha
+      · cases ha
+        exact tma_constructor_access_shape environment (geometry.threadId thread)
+          spec.destinationSpace (map.sharedByte destination element) payload map.element.bytes _ hsize hw
+
+theorem tma2DElements_access_shape
+    (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
+    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (access : MemoryAccess SymbolicByte)
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination = .ok (query,events))
+    (he : event ∈ events) (hm : event.memory?=some operation)
+    (ha : operation.read=some access ∨ operation.write=some access) :
+    access.footprint.size=map.element.bytes ∧
+      access.footprint.base.toNat % map.element.bytes=0 := by
+  obtain ⟨element,q,reversed,n,piece,_,hstep,hin⟩ :=
+    tma2DElements_event_provenance s geometry thread environment oracle spec map x y destination query events h event he
+  exact tmaElementStep_access_shape s geometry thread environment oracle spec map x y destination q n element
+    reversed piece event operation access hstep hin hm ha
+
+#print axioms tmaElementStep_access_shape
+#print axioms tma2DElements_access_shape
+end PTX.Model.MachineState

@@ -1418,6 +1418,62 @@
         "full rf/co/MemoryAxioms and all CandidateConstraints assembly for arbitrary polling lengths remain unfinished; the earlier first-success constructive witness remains valid",
         "not final paper Consistent, full source/ABI admission, hardware correspondence or an application migration"
       ]
+    },
+    {
+      "name": "polled TMA memory-law output descriptor frame and map-independent control normal form",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "forty_seven_added_actual_memory_inventory_no_data_or_mixed_races_arbitrary_finite_polling_scalar_output_zero_descriptor_frame_and_arbitrary_oracle_Complete_event_normal_form_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "polled scalar and output zero plus descriptor frame hold for all natural-number polling lengths, arbitrary values/rf/co/sc, under computed MemoryAxioms and the independently checked delayedMatching",
+        "noDataRace and noMixedSizeRace are proved for the fixed-map family; no vacuous use of the memory-law guard",
+        "UnknownMap.complete_candidate_events_without_map_assumption derives an actual successful TMA seed and complete poll/load/store/exit event normal form for every oracle and Complete candidate, without assuming any tensor-map answer",
+        "the unknown-map control theorem does not yet derive map identity from descriptor memory laws or prove output correctness for arbitrary map and matching witnesses",
+        "the signed -2 coordinate fixture is proved to require eight-byte elements after actual TMA origin checks; this does not restrict the common interpreter or assume the u64 element type",
+        "full joint CandidateConstraints construction for arbitrary polling lengths remains unfinished; first-success joint witness remains separately checked",
+        "not final paper Consistent, full launch ABI admission, hardware correspondence or an application migration"
+      ]
+    },
+    {
+      "name": "generic TMA checked inputs control frame aligned data-access and uniform-overlap laws",
+      "module": [
+        "Common/PTX/TmaExecutionRules.lean",
+        "Common/PTX/TmaDataRules.lean",
+        "Common/PTX/Address.lean",
+        "Common/PTX/ByteGraph.lean",
+        "Common/PTX/Unified.lean"
+      ],
+      "implementation": "actual_success_inversion_validity_format_coordinates_alignment_control_frame_actual_inbounds_and_OOB_element_loop_access_width_alignment_well_formed_facet_intervals_and_fault_absorption",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "properties of the existing actual interpreter and byte model; no instruction semantics or consistency constraints are strengthened",
+        "uniform-overlap laws concern same-size naturally aligned virtual intervals and well-formed memory facets; arbitrary virtual aliases are not equated",
+        "these facts support deriving descriptor identity without assuming correct oracle metadata; that complete bootstrap proof remains unfinished"
+      ]
+    },
+    {
+      "name": "fresh source checks with combined exhaustive Lean axiom audit",
+      "module": [
+        "scripts/check_proofs.py",
+        "scripts/axiom_audit_suffix.lean"
+      ],
+      "implementation": "fresh_isolated_per_source_module_compilation_then_one_unchanged_Lean_dependency_collector_across_all_checked_modules_with_coverage_comparison_to_prior_full_audit",
+      "lean_build_passed": true,
+      "known_limitations": [
+        "each proof source is recompiled; current Lake-built dependency objects are linked read-only into a fresh isolated proof-module tree",
+        "the collector and standard-axiom whitelist are unchanged; private generated declarations retain real module ownership",
+        "baseline comparison found no missing public theorem or canonical private theorem; 182 old stdin-private names map to real project modules",
+        "Lean checking and dependency coverage are not PTX or hardware semantic correspondence certificates"
+      ]
     }
   ]
 }

@@ -167,3 +167,81 @@ def tainted (g : ByteGraph Byte) (po : Rel Nat) (cause : PhysicalByte → Rel Na
 
 end ByteGraph
 end PTX.Model
+
+namespace PTX.Model.MemoryOperation
+
+theorem wellFormed_read_write_interval {Byte : Type} (m : MemoryOperation Byte)
+    (h : m.wellFormed) (readAccess writeAccess : MemoryAccess Byte)
+    (hr : m.read=some readAccess) (hw : m.write=some writeAccess) :
+    readAccess.footprint.completelyOverlap writeAccess.footprint := by
+  cases hk : m.kind with
+  | load =>
+    simp only [wellFormed,hk] at h
+    obtain ⟨_,_,hn,_⟩ := h
+    rw [hn] at hw
+    cases hw
+  | store =>
+    simp only [wellFormed,hk] at h
+    obtain ⟨_,hn,_⟩ := h
+    rw [hn] at hr
+    cases hr
+  | atomic | reduction =>
+    simp only [wellFormed,hk,isRMW] at h
+    obtain ⟨_,⟨_,r,w,hrr,hww,hov⟩,_⟩ := h
+    have her := Option.some.inj (hrr.symm.trans hr)
+    have hew := Option.some.inj (hww.symm.trans hw)
+    subst readAccess
+    subst writeAccess
+    exact hov
+
+theorem wellFormed_same_interval {Byte : Type} (m : MemoryOperation Byte)
+    (h : m.wellFormed) (a b : MemoryAccess Byte)
+    (ha : m.read=some a ∨ m.write=some a)
+    (hb : m.read=some b ∨ m.write=some b) :
+    a.footprint.completelyOverlap b.footprint := by
+  rcases ha with ha | ha <;> rcases hb with hb | hb
+  · have he := Option.some.inj (ha.symm.trans hb)
+    subst b
+    exact ⟨rfl,rfl,rfl⟩
+  · exact wellFormed_read_write_interval m h a b ha hb
+  · have hv := wellFormed_read_write_interval m h b a hb ha
+    exact ⟨hv.1.symm,hv.2.1.symm,hv.2.2.symm⟩
+  · have he := Option.some.inj (ha.symm.trans hb)
+    subst b
+    exact ⟨rfl,rfl,rfl⟩
+
+end PTX.Model.MemoryOperation
+
+namespace PTX.Model.ByteGraph
+
+theorem uniformSize_of_aligned_overlap {Byte : Type} (g : ByteGraph Byte)
+    (x y : Nat) (m n : MemoryOperation Byte) (width : Nat)
+    (hx : g.operation x=some m) (hy : g.operation y=some n)
+    (hm : m.wellFormed) (hn : n.wellFormed)
+    (hmShape : ∀ access, (m.read=some access ∨ m.write=some access) →
+      access.footprint.size=width ∧ access.footprint.base.toNat % width=0)
+    (hnShape : ∀ access, (n.read=some access ∨ n.write=some access) →
+      access.footprint.size=width ∧ access.footprint.base.toNat % width=0)
+    (hov : g.virtualOverlap x y) : g.uniformSize x y := by
+  obtain ⟨mx,ny,a0,b0,hxm,hyn,ha0,hb0,hov⟩ := hov
+  have hem := Option.some.inj (hx.symm.trans hxm)
+  have hen := Option.some.inj (hy.symm.trans hyn)
+  subst mx
+  subst ny
+  have hma := hmShape a0 ha0
+  have hnb := hnShape b0 hb0
+  have hmiddle := Footprint.aligned_overlap_complete a0.footprint b0.footprint
+    (hma.1.trans hnb.1.symm) (by simpa [hma.1] using hma.2) (by simpa [hnb.1] using hnb.2) hov
+  intro opx opy a b hopx hopy ha hb
+  have he := Option.some.inj (hx.symm.trans hopx)
+  subst opx
+  have he := Option.some.inj (hy.symm.trans hopy)
+  subst opy
+  have hleft := MemoryOperation.wellFormed_same_interval m hm a a0 ha ha0
+  have hright := MemoryOperation.wellFormed_same_interval n hn b0 b hb0 hb
+  exact ⟨hleft.1.trans (hmiddle.1.trans hright.1),
+    hleft.2.1.trans (hmiddle.2.1.trans hright.2.1),
+    hleft.2.2.trans (hmiddle.2.2.trans hright.2.2)⟩
+
+#print axioms uniformSize_of_aligned_overlap
+end PTX.Model.ByteGraph
