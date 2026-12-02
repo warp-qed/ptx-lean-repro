@@ -174,6 +174,26 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.CpAsyncWaitExecution.stale_execution_rejected\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_cp_async_mbarrier_source_to_control_and_publication(self):
+        source=(ROOT/"Tests/Execution/CpAsyncMBarrier.ptx").read_text(encoding="utf-8")
+        proofs=[]
+        for name in ["CpAsyncWeak","CpAsyncMBarrier"]:
+            proof=(ROOT/f"Tests/Execution/{name}.lean").read_text(encoding="utf-8")
+            proofs.append("\n".join(line for line in proof.splitlines() if not line.startswith("import ")))
+        assertions="\n".join(proofs)+"\n"+(
+            "theorem ExportFixture.Test.source_acquire_tracking : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok (PTX.Tests.CpAsyncMBarrierExecution.program .acquire) := rfl\n"
+            "theorem ExportFixture.Test.source_relaxed_tracking : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction1 [] = .ok (PTX.Tests.CpAsyncMBarrierExecution.program .relaxed) := rfl\n"
+            "#print axioms ExportFixture.Test.source_acquire_tracking\n"
+            "#print axioms ExportFixture.Test.source_relaxed_tracking\n"
+            "#print axioms PTX.Tests.CpAsyncMBarrierExecution.generated_control_protocol\n"
+            "#print axioms PTX.Tests.CpAsyncMBarrierExecution.generated_copy_mbarrier_protocol\n"
+            "#print axioms PTX.Tests.CpAsyncMBarrierExecution.actual_control_and_publication\n"
+            "#print axioms PTX.Tests.CpAsyncMBarrierExecution.actual_relaxed_wait_does_not_acquire\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

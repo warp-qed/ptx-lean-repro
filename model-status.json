@@ -1764,6 +1764,29 @@
         "parser/export and full source/ABI/target admission remain trust boundaries",
         "final paper Consistent, semantic correspondence, composition and all application migrations remain unfinished"
       ]
+    },
+    {
+      "name": "ordinary cp.async mbarrier actual control provenance and same-history publication",
+      "module": [
+        "Common/PTX/CopyMBarrierDataRules.lean",
+        "Tests/Execution/CpAsyncMBarrier.lean",
+        "Tests/Execution/CpAsyncMBarrier.ptx",
+        "Tests/Execution/CpAsyncMBarrier.md",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "eleven_generic_actual_control_frame_reserve_noinc_async_po_and_byte_publication_theorems_plus_thirty_seven_actual_run_history_protocol_acquire_relaxed_regressions",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "noinc actual raw graph satisfies object and copy-control protocols; RF/CO placeholders mean no joint ComponentConsistent witness is claimed",
+        "default form evaluator inventory checked; complete default-form lifetime, polling and synchronized ObservedExecution witness unfinished",
+        "relaxed test excludes this acquiring-completion relation, not all full computed cause alternatives",
+        "full source/ABI/target admission, final Consistent, semantic correspondence, composition and all applications unfinished"
+      ]
     }
   ]
 }

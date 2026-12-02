@@ -56,3 +56,4 @@ import Common.PTX.TmaDataRules
 import Common.PTX.CpAsyncDataRules
 import Common.PTX.CausalityAbsenceRules
 import Common.PTX.CpAsyncVisibility
+import Common.PTX.CopyMBarrierDataRules

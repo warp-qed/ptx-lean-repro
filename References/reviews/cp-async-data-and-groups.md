@@ -54,3 +54,8 @@ correspondence/admission gaps above remain open.
 ### 等待后旧值否定回归
 
 新增 CpAsyncVisibility 通用引理和 CpAsyncWait 实际PTX/step对照。actual write → computed full group wait → post-wait generic load 对每字节生成既有完整cause。相同0/99数据布局下，独立noMixedSizeRace加上实际唯一写和未污染读取，使任何rf/co都不能令旧值轨迹满足当前MemoryAxioms。该结论不等同于完整Observer同步存在性或硬件对应验证，既有target/ABI/粒度复核缺口仍保留。
+
+
+### 普通copy的mbarrier追踪
+
+依据PTX9.4 §8.9.1.1、§9.7.15.16.18–19：.noinc需预先计入到达数；默认形式只增加pending而非下期expected；arrival异步、仅发布被追踪copy。新增通用实际eval来源及发布引理和acquire/relaxed PTX对照，证明实际同对象历史与控制协议。relaxed结论仅排除特定acquire发布关系，不夸大为完整cause不存在。默认形式完整生命周期、轮询、联合RF/CO/Observer和source/ABI/target准入仍待完成。

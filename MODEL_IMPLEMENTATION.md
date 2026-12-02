@@ -608,3 +608,10 @@ This closes one ordinary-copy weak joint-witness regression. It does NOT exhibit
 Common/PTX/CpAsyncVisibility.lean 从一次真实 evalCpAsync 成功提取相关联的数据见证，连接实际 requiredGroup、full wait、后续访问和完整计算因果关系，逐字节给出完成可见性。
 
 Tests/Execution/CpAsyncWait.lean/.ptx 与弱例使用相同输入0及shared初值99，加入commit_group和wait_group0。旧值oracle的实际run可退出，但对任意rf/co，计算组完成、完整cause、独立noMixedSizeRace、未污染读取和共同内存公理共同排除该轨迹。源码body解码与同一program相等。本项仅为原始线程事件图上的内存约束否定测试；完整Observer同步存在性、最终Consistent、source/ABI/target准入与应用迁移尚未完成。
+
+
+## cp.async.mbarrier.arrive 实际控制及数据发布
+
+Common/PTX/CopyMBarrierDataRules.lean 提供11条通用定理：从真实eval推导默认预留/异步arrival及状态框架，检查.noinc无预留和arrival不在po，再连接实际copy、追踪arrival、同phase成功acquire wait及逐字节完整cause。relaxed wait不能提供该acquire发布路径；没有加入data→control的全局可传递BC边。
+
+Tests/Execution/CpAsyncMBarrier.lean/.ptx 构造.noinc的真实初始化、复制、追踪、等待、读取和退出，以及同一图的MBarrierProtocol和CopyMBarrierProtocol历史。acquire逐字节发布与relaxed路径排除均经证明。默认形式也检查真实eval事件生成。原始图rf/co占位，尚非完整ObservedExecution联合一致性见证或应用迁移。
