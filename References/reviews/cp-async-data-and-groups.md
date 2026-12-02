@@ -42,3 +42,10 @@ tail. The zero-source theorem gives no read/query and an entirely zero
 destination. evalCpAsync_byte_transport exposes this directly from evaluator
 success. These are payload-correspondence proofs; interaction with racing
 accesses, full causality and instruction granularity remains separate.
+
+The ordinary-copy joint weak witness is now provided by
+[the stale-copy regression](../../Tests/Execution/CpAsyncWeak.md). Its one
+actual complete graph satisfies every current CandidateConstraints field
+and an independently proved noMixedSizeRace, with an actual uniform race and
+stale output. Other weak patterns, a classical non-SC litmus and the broader
+correspondence/admission gaps above remain open.

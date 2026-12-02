@@ -1,0 +1,11 @@
+.version 7.0
+.target sm_80
+.address_size 64
+
+.visible .entry cp_async_weak_consumer() {
+  .reg .u64 %rd0;
+  cp.async.ca.shared.global [0], [16], 8;
+  ld.shared.u64 %rd0, [0];
+  st.global.u64 [0], %rd0;
+  ret;
+}

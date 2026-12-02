@@ -140,6 +140,23 @@ class SourceExport(unittest.TestCase):
         assertions += '\ntheorem ExportFixture.Test.source_pending_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction1 [] =\n      .ok (PTX.Tests.CpAsyncExecution.programWithPending 1) := rfl\ntheorem ExportFixture.Test.source_uncommitted_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction2 [] =\n      .ok PTX.Tests.CpAsyncExecution.uncommittedProgram := rfl\ntheorem ExportFixture.Test.source_empty_recent_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction3 [] =\n      .ok PTX.Tests.CpAsyncExecution.emptyGroupProgram := rfl\ntheorem ExportFixture.Test.source_wait_all_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction4 [] =\n      .ok PTX.Tests.CpAsyncExecution.waitAllProgram := rfl\n'
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_cp_async_weak_source_to_same_graph_joint_witness(self):
+        # A model-level stale execution, not a hardware/UB certificate or a
+        # classical non-SC litmus. The one graph has no mixed-size race.
+        source=(ROOT/"Tests/Execution/CpAsyncWeak.ptx").read_text(encoding="utf-8")
+        proof=(ROOT/"Tests/Execution/CpAsyncWeak.lean").read_text(encoding="utf-8")
+        proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
+        assertions=proof+"\n"+(
+            "theorem ExportFixture.Test.source_program_is_weak_consumer : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.CpAsyncWeakExecution.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_program_is_weak_consumer\n"
+            "#print axioms PTX.Tests.CpAsyncWeakExecution.no_copy_to_load_cause\n"
+            "#print axioms PTX.Tests.CpAsyncWeakExecution.no_mixed_size_race\n"
+            "#print axioms PTX.Tests.CpAsyncWeakExecution.all_candidate_constraints\n"
+            "#print axioms PTX.Tests.CpAsyncWeakExecution.complete_joint_uniform_race_stale_output_exists\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

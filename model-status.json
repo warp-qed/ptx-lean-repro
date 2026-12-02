@@ -1719,6 +1719,29 @@
         "all full computed base, explicit proxy, API completion and observation paths remain; no ordering rule is removed by assertion",
         "does not itself construct a weak memory-consistent execution or complete any application migration"
       ]
+    },
+    {
+      "name": "ordinary cp.async constructive same-graph uniform-race stale output witness",
+      "module": [
+        "Tests/Execution/CpAsyncWeak.lean",
+        "Tests/Execution/CpAsyncWeak.ptx",
+        "Tests/Execution/CpAsyncWeak.md",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "one_hundred_fifty_six_actual_execution_full_computed_cause_RF_CO_memory_laws_no_mixed_race_uniform_race_taint_all_current_candidate_constraints_and_same_witness_stale_output_theorems_plus_source_body_bridge",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "same actual complete graph and common relation/matching witness satisfies every current CandidateConstraints field with explicitly proved noMixedSizeRace and a real uniform race",
+        "observed99 is read from shared initialization while actual copy transports0; no expected output enters the common consistency predicate",
+        "an asynchronous weak regression, not an outcome proved impossible under every SC event interleaving",
+        "literal addresses are finite model fixture coordinates; full module/ABI/target admission, ISA UB/hardware correspondence and final paper Consistent remain unfinished",
+        "TMA relaxed-wait weak patterns, sequential composition and all paper application migrations remain unfinished"
+      ]
     }
   ]
 }
