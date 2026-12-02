@@ -2611,7 +2611,8 @@ end PTX.Tests.TmaConsumer
 /- First-success memory-law consequences. Actual read/write provenance,
 computed copy/API causality and independently proved no-mixed races force
 scalar/output zero and descriptor preservation. Arbitrary-oracle polling
-correctness and this consumer's joint consistency witness remain open. -/
+correctness remains open here; a later section constructs the first-success
+joint consistency witness and then generalizes actual polling control flow. -/
 
 namespace PTX.Tests.TmaConsumer
 open PTX.Model PTX.Tests.TmaDataExecution
@@ -4407,5 +4408,1317 @@ theorem consumer_constructive_descriptor_frame (profile : MachineProfile) (i : F
 
 #print axioms consumer_all_candidate_constraints
 #print axioms consumer_complete_component_execution
+
+end PTX.Tests.TmaConsumer
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+def waitRecord (success : Bool) : MBarrierOperation :=
+  .wait ⟨.primary,.parity 0,success,none⟩
+def waitResult (s : MachineState) (success : Bool) : MachineState :=
+  (({s with query := s.query + 1, events := s.events++[controlEvent s.instruction .acquire (waitRecord success)]}).advance).write 0 (.predicate success)
+
+theorem wait_eval_at_query (s : MachineState) (O : Oracle) (success : Bool)
+    (answer : O s.query = .scalar (.predicate success)) :
+    s.evalMBarrier geometry coord memory O waitSpec = .ok (waitResult s success) := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.evalMBarrier,waitSpec,pointer32,
+    MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+    MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+    MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+    MachineState.pointerBits,MachineState.bits,MachineState.readOracle,answer,
+    waitResult,waitRecord,controlEvent,barrierAddress,thread,MachineState.advance,
+    MachineState.write,barrierAccess,hb,pure,bind,Except.bind,Except.pure]
+  rfl
+
+def pollOracle (failures : Nat) (value : BitVec 64) : Oracle := fun q =>
+  if q = 0 then .tensorMap2D tile
+  else if q ≤ failures then .scalar (.predicate false)
+  else if q = failures+1 then .scalar (.predicate true)
+  else if q = failures+2 then .scalar (.bits 64 value)
+  else .scalar (.bits 32 99)
+
+def failedWait (iteration : Nat) : Event SymbolicByte :=
+  controlEvent (4+2*iteration) .acquire (waitRecord false)
+def pollState (failures : Nat) : MachineState :=
+  { afterTma with pc := 3, query := 1+failures, instruction := 4+2*failures, registers := (if failures = 0 then afterTma.registers else put afterTma.registers 0 (some (.predicate false))), events := afterTma.events++(List.range failures).map failedWait }
+
+theorem poll_state_zero : pollState 0 = afterTma := by
+  rfl
+
+theorem poll_state_running (n : Nat) : (pollState n).status = .running := rfl
+
+theorem failed_query (n i : Nat) (value : BitVec 64) (hi : i<n) :
+    pollOracle n value (pollState i).query = .scalar (.predicate false) := by
+  have hne : 1+i≠0 := by omega
+  have hle : 1+i≤n := by omega
+  simp [pollOracle,pollState,hne,hle]
+
+theorem success_query (n : Nat) (value : BitVec 64) :
+    pollOracle n value (pollState n).query = .scalar (.predicate true) := by
+  have hne : 1+n≠0 := by omega
+  have hgt : ¬1+n≤n := by omega
+  simp [pollOracle,pollState,hne,hgt,Nat.add_comm]
+
+theorem wait_false_branch (s : MachineState) (profile : MachineProfile) (O : Oracle)
+    (hr : s.status = .running) :
+    (waitResult s false).step geometry coord profile memory O
+      ⟨some ⟨0,true⟩,.scalar (.branch 3)⟩ =
+      { (waitResult s false).advance with pc := 3 } := by
+  simp [MachineState.step,MachineState.predicate,waitResult,MachineState.write,put,
+    MachineState.advance,hr,MachineState.evalOpcode,MachineState.evalScalar,
+    pure,bind,Except.bind,Except.pure]
+
+theorem wait_true_branch (s : MachineState) (profile : MachineProfile) (O : Oracle)
+    (hr : s.status = .running) :
+    (waitResult s true).step geometry coord profile memory O
+      ⟨some ⟨0,true⟩,.scalar (.branch 3)⟩ = (waitResult s true).advance := by
+  simp [MachineState.step,MachineState.predicate,waitResult,MachineState.write,put,
+    MachineState.advance,hr]
+
+theorem failed_iteration_state (i : Nat) :
+    { (waitResult (pollState i) false).advance with pc := 3 } = pollState (i+1) := by
+  cases i with
+  | zero => rfl
+  | succ i =>
+    simp [waitResult,pollState,MachineState.advance,MachineState.write,put,
+      List.range_succ,List.map_append,List.map_singleton,List.append_assoc,
+      failedWait,Nat.mul_add,Nat.add_assoc]
+    funext reg
+    by_cases h : reg = 0 <;> simp [put,h]
+
+theorem initialize_any_oracle (O : Oracle) :
+    state.evalMBarrier geometry coord memory O initializeSpec = .ok afterInit := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.evalMBarrier,initializeSpec,pointer32,
+    MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+    MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+    MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+    MachineState.pointerBits,MachineState.uint32Operand,MachineState.bits,
+    afterInit,controlEvent,barrierAddress,state,MachineState.initial,barrierAccess,hb,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem arrive_any_oracle (O : Oracle) :
+    afterInit.evalMBarrier geometry coord memory O arriveSpec = .ok afterArrive := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.evalMBarrier,arriveSpec,pointer32,
+    MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+    MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+    MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+    MachineState.pointerBits,MachineState.uint32Operand,MachineState.bits,
+    afterArrive,controlEvent,barrierAddress,afterInit,state,MachineState.initial,
+    MachineState.advance,barrierAccess,hb,pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem zero_elements_any_oracle (O : Oracle) (s : MachineState) :
+    s.tma2DElements geometry coord memory O spec tile (-2) 0 0 =
+      .ok (s.query+1,zeroData s.instruction) := by
+  have h0 := zero0_valid
+  have h8 := zero8_valid
+  dsimp [thread] at h0 h8
+  simp [MachineState.tma2DElements,MachineState.tmaElementStep,List.foldlM_cons,List.foldlM_nil,
+    List.range_succ,tile,TensorMap2D.elements,TensorMap2D.rows,TensorElementType.bytes,
+    TensorMap2D.sourceByte,TensorMap2D.sharedByte,swizzle16,Swizzle16Mode.sourceMask,
+    spec,h0,h8,zeroData,pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem tma_any_oracle (O : Oracle) (hmap : O 0 = .tensorMap2D tile) :
+    afterArrive.evalTma2D geometry coord memory O spec = .ok afterTma := by
+  have he := zero_elements_any_oracle O afterArrive
+  dsimp [afterArrive,afterInit,state,MachineState.initial,MachineState.advance,spec,tile] at he
+  have hb := barrier_access_valid
+  have hd := descriptor_access_valid
+  dsimp [thread,tile] at hb hd
+  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,hmap,
+    afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    spec,tile,TensorElementType.transportSupported,TensorElementType.bytes,TensorMap2D.valid,
+    MachineState.memoryPointer,MachineState.operand,MachineState.pointerBits,MachineState.bits,
+    MachineState.mbarrierAddress,MachineState.tensorMapRead,MBarrierInstruction.targetOwnerValid,
+    barrierAccess,descriptorAccess,hb,hd,he,afterTma,descriptorEvent,barrierAddress,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem run_three_any_oracle (profile : MachineProfile) (O : Oracle)
+    (hmap : O 0 = .tensorMap2D tile) :
+    MachineState.run program geometry coord profile memory O 3 = afterTma := by
+  change MachineState.tick program geometry coord profile memory O
+    (MachineState.tick program geometry coord profile memory O
+      (MachineState.tick program geometry coord profile memory O state)) = afterTma
+  have h1 : MachineState.tick program geometry coord profile memory O state = afterInit := by
+    change state.step geometry coord profile memory O ⟨none,.mbarrier initializeSpec⟩ = afterInit
+    simp only [MachineState.step,MachineState.evalOpcode,initialize_any_oracle O]
+    rfl
+  rw [h1]
+  have h2 : MachineState.tick program geometry coord profile memory O afterInit = afterArrive := by
+    change afterInit.step geometry coord profile memory O ⟨none,.mbarrier arriveSpec⟩ = afterArrive
+    simp only [MachineState.step,MachineState.evalOpcode,arrive_any_oracle O]
+    rfl
+  rw [h2]
+  change afterArrive.step geometry coord profile memory O ⟨none,.tma2D spec⟩ = afterTma
+  simp only [MachineState.step,MachineState.evalOpcode,tma_any_oracle O hmap]
+  rfl
+
+theorem poll_tick_wait (profile : MachineProfile) (O : Oracle) (i : Nat) (success : Bool)
+    (answer : O (pollState i).query = .scalar (.predicate success)) :
+    MachineState.tick program geometry coord profile memory O (pollState i) =
+      waitResult (pollState i) success := by
+  change (pollState i).step geometry coord profile memory O ⟨none,.mbarrier waitSpec⟩ = _
+  simp only [MachineState.step,poll_state_running,MachineState.evalOpcode,wait_eval_at_query _ O success answer]
+
+theorem poll_tick_branch (profile : MachineProfile) (O : Oracle) (i : Nat) (success : Bool) :
+    MachineState.tick program geometry coord profile memory O (waitResult (pollState i) success) =
+      (waitResult (pollState i) success).step geometry coord profile memory O
+        ⟨some ⟨0,true⟩,.scalar (.branch 3)⟩ := by
+  rfl
+
+theorem run_failed_prefix (profile : MachineProfile) (n i : Nat) (value : BitVec 64) (hi : i≤n) :
+    MachineState.run program geometry coord profile memory (pollOracle n value) (3+2*i) =
+      pollState i := by
+  induction i with
+  | zero =>
+    simpa [poll_state_zero] using run_three_any_oracle profile (pollOracle n value) (by simp [pollOracle])
+  | succ i ih =>
+    have hprev := ih (by omega)
+    have heq : 3+2*(i+1) = (3+2*i)+1+1 := by omega
+    rw [heq]
+    change MachineState.tick program geometry coord profile memory (pollOracle n value)
+      (MachineState.tick program geometry coord profile memory (pollOracle n value)
+        (MachineState.run program geometry coord profile memory (pollOracle n value) (3+2*i))) = _
+    rw [hprev,poll_tick_wait profile _ i false (failed_query n i value (by omega))]
+    rw [poll_tick_branch,wait_false_branch _ profile _ (poll_state_running i),failed_iteration_state]
+
+theorem run_final_wait (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (pollOracle n value) (4+2*n) =
+      waitResult (pollState n) true := by
+  have heq : 4+2*n = (3+2*n)+1 := by omega
+  rw [heq]
+  change MachineState.tick program geometry coord profile memory (pollOracle n value)
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (3+2*n)) = _
+  rw [run_failed_prefix profile n n value (by omega)]
+  exact poll_tick_wait profile _ n true (success_query n value)
+
+def reachedLoadState (n : Nat) : MachineState := (waitResult (pollState n) true).advance
+
+theorem run_reaches_load (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (pollOracle n value) (5+2*n) =
+      reachedLoadState n := by
+  have heq : 5+2*n = (4+2*n)+1 := by omega
+  rw [heq]
+  change MachineState.tick program geometry coord profile memory (pollOracle n value)
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (4+2*n)) = _
+  rw [run_final_wait,poll_tick_branch,wait_true_branch _ profile _ (poll_state_running n)]
+  rfl
+
+theorem reached_load_pc (n : Nat) : (reachedLoadState n).pc = 5 := rfl
+theorem reached_load_query (n : Nat) : (reachedLoadState n).query = n+2 := by
+  dsimp [reachedLoadState,waitResult,pollState,MachineState.advance,MachineState.write]
+  omega
+theorem reached_load_instruction (n : Nat) : (reachedLoadState n).instruction = 6+2*n := by
+  dsimp [reachedLoadState,waitResult,pollState,MachineState.advance,MachineState.write]
+  omega
+
+#print axioms run_failed_prefix
+#print axioms run_reaches_load
+
+def polledLoadEvent (instruction : Nat) (value : BitVec 64) : Event SymbolicByte :=
+  ⟨.program ⟨thread,instruction,0,0⟩,
+    .memory ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩⟩
+def polledStoreEvent (instruction : Nat) (value : BitVec 64) : Event SymbolicByte :=
+  ⟨.program ⟨thread,instruction,0,0⟩,
+    .memory ⟨.gpuThread thread,.store,⟨.weak,none,.generic⟩,none,some (outputAccess value)⟩⟩
+def polledLoadResult (s : MachineState) (value : BitVec 64) : MachineState :=
+  (({s with query := s.query+1, events := s.events++[polledLoadEvent s.instruction value]}).advance).write 1 (.bits 64 value)
+def polledStoreResult (s : MachineState) (value : BitVec 64) : MachineState :=
+  {s with events := s.events++[polledStoreEvent s.instruction value]}.advance
+
+theorem polled_load_eval (s : MachineState) (O : Oracle) (value : BitVec 64)
+    (answer : O s.query = .scalar (.bits 64 value)) :
+    s.evalLoad geometry coord memory O loadSpec = .ok (polledLoadResult s value) := by
+  have he : encodeMemoryValue (.unsigned .w64) (.bits 64 value) =
+      some ⟨8,by decide,integerBytes 8 value⟩ := rfl
+  have ha := read_access_valid value
+  dsimp [thread] at ha
+  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+    MachineState.operand,MachineState.readOracle,answer,MachineState.requireType,ScalarType.accepts,
+    he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
+    MemoryAttributes.wellFormed,polledLoadResult,polledLoadEvent,thread,
+    readAccess,ha,MachineState.emitMemory,MachineState.write,MachineState.advance,Except.mapError,
+    pure,bind,Except.bind,Except.pure]
+  try rfl
+
+theorem polled_store_eval (s : MachineState) (value : BitVec 64)
+    (reg : s.registers 1 = some (.bits 64 value)) :
+    s.evalStore geometry coord memory storeSpec = .ok (polledStoreResult s value) := by
+  have he : encodeMemoryValue (.unsigned .w64) (.bits 64 value) =
+      some ⟨8,by decide,integerBytes 8 value⟩ := rfl
+  have ha := output_access_valid value
+  dsimp [thread] at ha
+  simp [MachineState.evalStore,storeSpec,MachineState.memoryPointer,MachineState.pointerBits,
+    MachineState.operand,reg,MachineState.requireType,ScalarType.accepts,
+    he,IntegerWidth.bits,ordinaryMemorySemanticsIn,ordinaryStoreWritable,
+    MemoryOperation.wellFormed,MemoryAttributes.wellFormed,polledStoreResult,polledStoreEvent,
+    outputAccess,thread,ha,MachineState.emitMemory,pure,bind,Except.bind,Except.pure]
+  rfl
+
+def polledAfterLoad (n : Nat) (value : BitVec 64) : MachineState :=
+  polledLoadResult (reachedLoadState n) value
+def polledAfterStore (n : Nat) (value : BitVec 64) : MachineState :=
+  polledStoreResult (polledAfterLoad n value) value
+
+theorem run_polled_load (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (pollOracle n value) (6+2*n) =
+      polledAfterLoad n value := by
+  have heq : 6+2*n = (5+2*n)+1 := by omega
+  rw [heq]
+  change MachineState.tick program geometry coord profile memory (pollOracle n value)
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (5+2*n)) = _
+  rw [run_reaches_load]
+  change (reachedLoadState n).step geometry coord profile memory (pollOracle n value)
+    ⟨none,.load loadSpec⟩ = _
+  have hq : pollOracle n value (reachedLoadState n).query = .scalar (.bits 64 value) := by
+    rw [reached_load_query]
+    have hn0 : n+2≠0 := by omega
+    have hn : ¬n+2≤n := by omega
+    have hn1 : n+2≠n+1 := by omega
+    simp [pollOracle,hn0,hn,hn1]
+  simp only [MachineState.step,MachineState.evalOpcode,polled_load_eval _ _ value hq]
+  rfl
+
+theorem run_polled_store (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (pollOracle n value) (7+2*n) =
+      polledAfterStore n value := by
+  have heq : 7+2*n = (6+2*n)+1 := by omega
+  rw [heq]
+  change MachineState.tick program geometry coord profile memory (pollOracle n value)
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (6+2*n)) = _
+  rw [run_polled_load]
+  change (polledAfterLoad n value).step geometry coord profile memory (pollOracle n value)
+    ⟨none,.store storeSpec⟩ = _
+  have hr : (polledAfterLoad n value).registers 1 = some (.bits 64 value) := by
+    simp [polledAfterLoad,polledLoadResult,MachineState.write,put]
+  simp only [MachineState.step,MachineState.evalOpcode,polled_store_eval _ value hr]
+  rfl
+
+theorem run_polled_exit (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (8+2*n)).status = .exited := by
+  have heq : 8+2*n = (7+2*n)+1 := by omega
+  rw [heq]
+  change (MachineState.tick program geometry coord profile memory (pollOracle n value)
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (7+2*n))).status = _
+  rw [run_polled_store]
+  change ((polledAfterStore n value).step geometry coord profile memory (pollOracle n value)
+    ⟨none,.scalar .exit⟩).status = _
+  rfl
+
+def pollingExecution (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    ExecutionCandidate (kernel profile) :=
+  ⟨fun _ => pollOracle n value,fun _ => 8+2*n⟩
+
+theorem arbitrary_finite_polling_complete (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    (pollingExecution profile n value).Complete := by
+  intro t
+  have ht := only_thread t
+  subst t
+  exact run_polled_exit profile n value
+
+theorem reached_load_has_actual_success (n : Nat) :
+    controlEvent (4+2*n) .acquire (waitRecord true) ∈ (reachedLoadState n).events := by
+  simp [reachedLoadState,waitResult,pollState,MachineState.advance,MachineState.write]
+
+theorem reached_load_has_each_failed_wait (n i : Nat) (hi : i<n) :
+    failedWait i ∈ (reachedLoadState n).events := by
+  have hm : failedWait i ∈ (List.range n).map failedWait :=
+    List.mem_map.mpr ⟨i,List.mem_range.mpr hi,rfl⟩
+  simp only [reachedLoadState,waitResult,pollState,MachineState.advance,MachineState.write]
+  exact List.mem_append_left _ (List.mem_append_right _ hm)
+
+#print axioms arbitrary_finite_polling_complete
+#print axioms reached_load_has_actual_success
+
+theorem wait_eval_total (s : MachineState) (O : Oracle) :
+    s.evalMBarrier geometry coord memory O waitSpec =
+      match O s.query with
+      | .scalar (.predicate success) => .ok (waitResult s success)
+      | _ => .error .oracleType := by
+  cases h : O s.query with
+  | scalar value =>
+    cases value with
+    | predicate success => exact wait_eval_at_query s O success h
+    | bits width value | real format value | packedReal format lanes values =>
+      have hb := barrier_access_valid
+      dsimp [thread] at hb
+      simp [MachineState.evalMBarrier,waitSpec,pointer32,
+        MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+        MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+        MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+        MachineState.pointerBits,MachineState.bits,MachineState.readOracle,h,thread,
+        barrierAccess,hb,pure,bind,Except.bind,Except.pure]
+      first | rfl | (intro hfalse; cases hfalse)
+  | tensorMap2D map | bytes size payload | permutation size order =>
+    have hb := barrier_access_valid
+    dsimp [thread] at hb
+    simp [MachineState.evalMBarrier,waitSpec,pointer32,
+      MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+      MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+      MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+      MachineState.pointerBits,MachineState.bits,MachineState.readOracle,h,thread,
+      barrierAccess,hb,pure,bind,Except.bind,Except.pure]
+    first | rfl | (intro hfalse; cases hfalse)
+
+theorem load_eval_total (s : MachineState) (O : Oracle) :
+    (∃ value : BitVec 64, O s.query = .scalar (.bits 64 value) ∧
+      s.evalLoad geometry coord memory O loadSpec = .ok (polledLoadResult s value)) ∨
+      s.evalLoad geometry coord memory O loadSpec = .error .oracleType := by
+  cases h : O s.query with
+  | scalar value =>
+    cases value with
+    | bits width value =>
+      by_cases hw : width = 64
+      · subst width
+        exact Or.inl ⟨value,rfl,polled_load_eval s O value h⟩
+      · right
+        simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+          MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
+          IntegerWidth.bits,hw,Except.mapError,pure,bind,Except.bind,Except.pure]
+    | predicate value | real format value | packedReal format lanes values =>
+      right
+      simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+        MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
+        IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
+  | tensorMap2D map | bytes size payload | permutation size order =>
+    right
+    simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+      MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
+      IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
+
+def polledExitedState (n : Nat) (value : BitVec 64) : MachineState :=
+  { (polledAfterStore n value).advance with status := .exited, events := (polledAfterStore n value).events++
+        [⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩] }
+
+def PollingControlShape (s : MachineState) : Prop :=
+  s = state ∨ s = afterInit ∨ s = afterArrive ∨
+  (∃ n, s = pollState n) ∨
+  (∃ n b, s = waitResult (pollState n) b) ∨
+  (∃ n, s = reachedLoadState n) ∨
+  (∃ n v, s = polledAfterLoad n v) ∨
+  (∃ n v, s = polledAfterStore n v) ∨
+  (∃ n v, s = polledExitedState n v) ∨
+  (∃ fault, s.status = .fault fault)
+
+theorem exited_state_status (n : Nat) (v : BitVec 64) :
+    (polledExitedState n v).status = .exited := rfl
+theorem exited_state_pc (n : Nat) (v : BitVec 64) :
+    (polledExitedState n v).pc = 8 := rfl
+
+theorem actual_exit_state (profile : MachineProfile) (O : Oracle) (n : Nat) (v : BitVec 64) :
+    MachineState.tick program geometry coord profile memory O (polledAfterStore n v) =
+      polledExitedState n v := by
+  change (polledAfterStore n v).step geometry coord profile memory O ⟨none,.scalar .exit⟩ = _
+  have hs : (polledAfterStore n v).status = .running := rfl
+  have hi : (polledAfterStore n v).instruction = 8+2*n := by
+    dsimp [polledAfterStore,polledStoreResult,polledAfterLoad,polledLoadResult,
+      reachedLoadState,waitResult,pollState,MachineState.advance,MachineState.write]
+    omega
+  simp only [MachineState.step,hs,MachineState.evalOpcode,MachineState.evalScalar]
+  simp [polledExitedState,hi,thread,pure,Except.pure,MachineState.advance]
+
+#print axioms wait_eval_total
+#print axioms load_eval_total
+
+theorem poll_tick_outcomes (profile : MachineProfile) (O : Oracle) (n : Nat) :
+    (∃ b, MachineState.tick program geometry coord profile memory O (pollState n) =
+      waitResult (pollState n) b) ∨
+    (MachineState.tick program geometry coord profile memory O (pollState n)).status = .fault .oracleType := by
+  change (∃ b, (pollState n).step geometry coord profile memory O ⟨none,.mbarrier waitSpec⟩ =
+      waitResult (pollState n) b) ∨
+    ((pollState n).step geometry coord profile memory O ⟨none,.mbarrier waitSpec⟩).status = _
+  simp only [MachineState.step,poll_state_running,MachineState.evalOpcode,wait_eval_total]
+  cases h : O (pollState n).query with
+  | scalar val => cases val with
+    | predicate b => exact Or.inl ⟨b,rfl⟩
+    | bits _ _ | real _ _ | packedReal _ _ _ => exact Or.inr rfl
+  | tensorMap2D _ | bytes _ _ | permutation _ _ => exact Or.inr rfl
+
+theorem load_tick_outcomes (profile : MachineProfile) (O : Oracle) (n : Nat) :
+    (∃ v, MachineState.tick program geometry coord profile memory O (reachedLoadState n) =
+      polledAfterLoad n v) ∨
+    (MachineState.tick program geometry coord profile memory O (reachedLoadState n)).status = .fault .oracleType := by
+  change (∃ v, (reachedLoadState n).step geometry coord profile memory O ⟨none,.load loadSpec⟩ =
+      polledAfterLoad n v) ∨
+    ((reachedLoadState n).step geometry coord profile memory O ⟨none,.load loadSpec⟩).status = _
+  rcases load_eval_total (reachedLoadState n) O with ⟨v,_,he⟩ | he
+  · left
+    refine ⟨v,?_⟩
+    simp only [MachineState.step,MachineState.evalOpcode,he]
+    rfl
+  · right
+    simp only [MachineState.step,MachineState.evalOpcode,he]
+    rfl
+
+theorem store_tick_state (profile : MachineProfile) (O : Oracle) (n : Nat) (v : BitVec 64) :
+    MachineState.tick program geometry coord profile memory O (polledAfterLoad n v) =
+      polledAfterStore n v := by
+  change (polledAfterLoad n v).step geometry coord profile memory O ⟨none,.store storeSpec⟩ = _
+  have hr : (polledAfterLoad n v).registers 1 = some (.bits 64 v) := by
+    simp [polledAfterLoad,polledLoadResult,MachineState.write,put]
+  simp only [MachineState.step,MachineState.evalOpcode,polled_store_eval _ v hr]
+  rfl
+
+theorem polling_control_tick (profile : MachineProfile) (O : Oracle)
+    (hmap : O 0 = .tensorMap2D tile) (s : MachineState) (shape : PollingControlShape s) :
+    PollingControlShape (MachineState.tick program geometry coord profile memory O s) := by
+  unfold PollingControlShape at shape ⊢
+  rcases shape with h | h | h | ⟨n,h⟩ | ⟨n,b,h⟩ | ⟨n,h⟩ | ⟨n,v,h⟩ | ⟨n,v,h⟩ | ⟨n,v,h⟩ | ⟨fault,h⟩
+  · subst s
+    have he : MachineState.tick program geometry coord profile memory O state = afterInit := by
+      change state.step geometry coord profile memory O ⟨none,.mbarrier initializeSpec⟩ = afterInit
+      simp only [MachineState.step,MachineState.evalOpcode,initialize_any_oracle O]
+      rfl
+    rw [he]
+    exact Or.inr (Or.inl rfl)
+  · subst s
+    have he : MachineState.tick program geometry coord profile memory O afterInit = afterArrive := by
+      change afterInit.step geometry coord profile memory O ⟨none,.mbarrier arriveSpec⟩ = afterArrive
+      simp only [MachineState.step,MachineState.evalOpcode,arrive_any_oracle O]
+      rfl
+    rw [he]
+    exact Or.inr (Or.inr (Or.inl rfl))
+  · subst s
+    have he : MachineState.tick program geometry coord profile memory O afterArrive = afterTma := by
+      change afterArrive.step geometry coord profile memory O ⟨none,.tma2D spec⟩ = afterTma
+      simp only [MachineState.step,MachineState.evalOpcode,tma_any_oracle O hmap]
+      rfl
+    rw [he]
+    exact Or.inr (Or.inr (Or.inr (Or.inl ⟨0,rfl⟩)))
+  · subst s
+    rcases poll_tick_outcomes profile O n with ⟨b,he⟩ | he
+    · rw [he]
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n,b,rfl⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨.oracleType,he⟩))))))))
+  · subst s
+    rw [poll_tick_branch]
+    cases b with
+    | false =>
+      rw [wait_false_branch _ profile O (poll_state_running n),failed_iteration_state]
+      exact Or.inr (Or.inr (Or.inr (Or.inl ⟨n+1,rfl⟩)))
+    | true =>
+      rw [wait_true_branch _ profile O (poll_state_running n)]
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n,rfl⟩)))))
+  · subst s
+    rcases load_tick_outcomes profile O n with ⟨v,he⟩ | he
+    · rw [he]
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n,v,rfl⟩)))) ))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨.oracleType,he⟩))))))))
+  · subst s
+    rw [store_tick_state]
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n,v,rfl⟩)))))))
+  · subst s
+    rw [actual_exit_state]
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n,v,rfl⟩))))))))
+  · subst s
+    rw [MachineState.tick_exited _ _ _ _ _ _ _ (exited_state_status n v)]
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨n,v,rfl⟩))))))))
+  · have he : MachineState.tick program geometry coord profile memory O s = s := by
+      simp [MachineState.tick,h]
+    rw [he]
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨fault,h⟩))))))))
+
+theorem arbitrary_oracle_control_shape (profile : MachineProfile) (O : Oracle)
+    (hmap : O 0 = .tensorMap2D tile) (steps : Nat) :
+    PollingControlShape (MachineState.run program geometry coord profile memory O steps) := by
+  induction steps with
+  | zero => exact Or.inl rfl
+  | succ steps ih => exact polling_control_tick profile O hmap _ ih
+
+theorem complete_run_has_polled_exit (profile : MachineProfile) (O : Oracle)
+    (hmap : O 0 = .tensorMap2D tile) (steps : Nat)
+    (complete : (MachineState.run program geometry coord profile memory O steps).status = .exited) :
+    ∃ n v, MachineState.run program geometry coord profile memory O steps = polledExitedState n v := by
+  have shape := arbitrary_oracle_control_shape profile O hmap steps
+  unfold PollingControlShape at shape
+  rcases shape with h | h | h | ⟨n,h⟩ | ⟨n,b,h⟩ | ⟨n,h⟩ | ⟨n,v,h⟩ | ⟨n,v,h⟩ | ⟨n,v,h⟩ | ⟨fault,h⟩
+  all_goals try { rw [h] at complete; cases complete }
+  · exact ⟨n,v,h⟩
+
+#print axioms arbitrary_oracle_control_shape
+#print axioms complete_run_has_polled_exit
+
+def polledRawEvents (n : Nat) (value : BitVec 64) : List (Event SymbolicByte) :=
+  afterTma.events ++ (List.range n).map failedWait ++
+    [controlEvent (4+2*n) .acquire (waitRecord true),
+     polledLoadEvent (6+2*n) value,polledStoreEvent (7+2*n) value,
+     ⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩]
+
+theorem polled_exited_events (n : Nat) (value : BitVec 64) :
+    (polledExitedState n value).events = polledRawEvents n value := by
+  have hload : (reachedLoadState n).instruction = 6+2*n := reached_load_instruction n
+  have hstore : (polledAfterLoad n value).instruction = 7+2*n := by
+    dsimp [polledAfterLoad,polledLoadResult,MachineState.advance,MachineState.write]
+    rw [hload]
+    omega
+  change ((polledAfterLoad n value).events++
+    [polledStoreEvent (polledAfterLoad n value).instruction value])++
+    [⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩] = _
+  rw [hstore]
+  change (((reachedLoadState n).events++
+    [polledLoadEvent (reachedLoadState n).instruction value])++
+    [polledStoreEvent (7+2*n) value])++
+    [⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩] = _
+  rw [hload]
+  change (((afterTma.events++(List.range n).map failedWait)++
+    [controlEvent (4+2*n) .acquire (waitRecord true)])++
+    [polledLoadEvent (6+2*n) value])++[polledStoreEvent (7+2*n) value]++
+    [⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩] = _
+  simp [polledRawEvents,List.append_assoc]
+
+theorem polled_raw_length (n : Nat) (value : BitVec 64) :
+    (polledRawEvents n value).length = 13+n := by
+  have hlen : afterTma.events.length = 9 := by decide
+  simp only [polledRawEvents,List.length_append,List.length_map,List.length_range,hlen,
+    List.length_cons,List.length_nil]
+  omega
+
+theorem complete_run_event_normal_form (profile : MachineProfile) (O : Oracle)
+    (hmap : O 0 = .tensorMap2D tile) (steps : Nat)
+    (complete : (MachineState.run program geometry coord profile memory O steps).status = .exited) :
+    ∃ n v, (MachineState.run program geometry coord profile memory O steps).events =
+      polledRawEvents n v := by
+  obtain ⟨n,v,he⟩ := complete_run_has_polled_exit profile O hmap steps complete
+  exact ⟨n,v,congrArg MachineState.events he |>.trans (polled_exited_events n v)⟩
+
+theorem complete_candidate_event_normal_form (profile : MachineProfile)
+    (e : ExecutionCandidate (kernel profile))
+    (hmap : e.oracle coord 0 = .tensorMap2D tile) (complete : e.Complete) :
+    ∃ n v, e.events = polledRawEvents n v := by
+  obtain ⟨n,v,he⟩ := complete_run_event_normal_form profile (e.oracle coord) hmap (e.steps coord)
+    (complete coord)
+  refine ⟨n,v,?_⟩
+  change geometry.threadCoords.flatMap (fun t : ThreadCoord geometry =>
+    (MachineState.run program geometry t profile memory (e.oracle t) (e.steps t)).events) = _
+  have ht : geometry.threadCoords = [coord] := rfl
+  rw [ht,List.flatMap_cons,List.flatMap_nil,List.append_nil]
+  change (MachineState.run program geometry coord profile memory (e.oracle coord) (e.steps coord)).events = _
+  exact he
+
+theorem arbitrary_complete_run_has_success_event (profile : MachineProfile) (O : Oracle)
+    (hmap : O 0 = .tensorMap2D tile) (steps : Nat)
+    (complete : (MachineState.run program geometry coord profile memory O steps).status = .exited) :
+    ∃ n, controlEvent (4+2*n) .acquire (waitRecord true) ∈
+      (MachineState.run program geometry coord profile memory O steps).events := by
+  obtain ⟨n,v,he⟩ := complete_run_event_normal_form profile O hmap steps complete
+  refine ⟨n,?_⟩
+  rw [he]
+  simp [polledRawEvents]
+
+#print axioms complete_candidate_event_normal_form
+#print axioms arbitrary_complete_run_has_success_event
+
+theorem run_polled_exit_state (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (pollOracle n value) (8+2*n) =
+      polledExitedState n value := by
+  have heq : 8+2*n = (7+2*n)+1 := by omega
+  rw [heq]
+  change MachineState.tick program geometry coord profile memory (pollOracle n value)
+    (MachineState.run program geometry coord profile memory (pollOracle n value) (7+2*n)) = _
+  rw [run_polled_store]
+  exact actual_exit_state profile _ n value
+
+theorem polling_thread_events (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+    (t : ThreadCoord geometry) :
+    (pollingExecution profile n value).threadEvents t = polledRawEvents n value := by
+  have ht := only_thread t
+  subst t
+  change (MachineState.run program geometry coord profile memory (pollOracle n value) (8+2*n)).events = _
+  rw [run_polled_exit_state,polled_exited_events]
+
+theorem polling_execution_events (profile : MachineProfile) (n : Nat) (value : BitVec 64) :
+    (pollingExecution profile n value).events = polledRawEvents n value := by
+  change geometry.threadCoords.flatMap
+    (fun t : ThreadCoord geometry => (pollingExecution profile n value).threadEvents t) = _
+  have ht : geometry.threadCoords = [coord] := rfl
+  rw [ht]
+  simp [polling_thread_events]
+
+#print axioms polling_execution_events
+
+end PTX.Tests.TmaConsumer
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+def commonTmaPrefix : List (Event SymbolicByte) :=
+  [⟨.boundary geometry.launch,.boundary .kernelStart⟩]++afterTma.events
+
+def pollingObservedExecution (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+    (values : PhysicalByte → SymbolicByte) : ObservedExecution (kernel profile) :=
+  ⟨pollingExecution profile n value,observationDomain,values⟩
+def pollingPrefix (n : Nat) (value : BitVec 64) : List (Event SymbolicByte) :=
+  [⟨.boundary geometry.launch,.boundary .kernelStart⟩]++polledRawEvents n value++
+    [⟨.boundary geometry.launch,.boundary .kernelEnd⟩]
+noncomputable def pollingGraph (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+    (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat) :
+    ExecutionGraph SymbolicByte :=
+  (pollingObservedExecution profile n value values).toGraph rf co sc
+
+theorem polling_observed_events (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+    (values : PhysicalByte → SymbolicByte) :
+    (pollingObservedExecution profile n value values).events =
+      pollingPrefix n value++observationSites.map
+        (fun site => observerEvent geometry.launch site (values site.physical)) := by
+  simp only [ObservedExecution.events,ObservedExecution.observerEvents,pollingObservedExecution]
+  rw [polling_execution_events]
+  rfl
+
+theorem polling_prefix_length (n : Nat) (value : BitVec 64) :
+    (pollingPrefix n value).length = 15+n := by
+  simp only [pollingPrefix,List.length_append,List.length_cons,List.length_nil,polled_raw_length]
+  omega
+
+theorem polling_prefix_split (n : Nat) (value : BitVec 64) :
+    pollingPrefix n value =
+      commonTmaPrefix++
+      (List.range n).map failedWait ++
+      [controlEvent (4+2*n) .acquire (waitRecord true),
+       polledLoadEvent (6+2*n) value,polledStoreEvent (7+2*n) value,
+       ⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩,
+       ⟨.boundary geometry.launch,.boundary .kernelEnd⟩] := by
+  simp [pollingPrefix,polledRawEvents,commonTmaPrefix,List.append_assoc]
+
+theorem common_tma_prefix_length :
+    commonTmaPrefix.length = 10 := by
+  decide
+
+section PollingGraphFacts
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem polling_prefix_event (id : Nat) (hi : id < 15+n) :
+    (pg).event? id = (pollingPrefix n value)[id]? := by
+  change (pollingObservedExecution profile n value values).events[id]? = _
+  rw [polling_observed_events]
+  apply List.getElem?_append_left
+  rw [polling_prefix_length]
+  exact hi
+
+theorem polling_common_prefix (id : Nat) (hi : id<10) :
+    (pg).event? id =
+      commonTmaPrefix[id]? := by
+  rw [polling_prefix_event profile n value values rf co sc id (by omega),polling_prefix_split]
+  rw [List.getElem?_append_left (by simpa only [List.length_append,List.length_map,
+    List.length_range,common_tma_prefix_length] using (show id<10+n by omega))]
+  exact List.getElem?_append_left (by simpa only [common_tma_prefix_length] using hi)
+
+theorem polling_tail_event (i : Nat) :
+    (pg).event? (10+n+i) =
+      ([controlEvent (4+2*n) .acquire (waitRecord true),
+       polledLoadEvent (6+2*n) value,polledStoreEvent (7+2*n) value,
+       ⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩,
+       ⟨.boundary geometry.launch,.boundary .kernelEnd⟩]++
+       observationSites.map (fun site => observerEvent geometry.launch site (values site.physical)))[i]? := by
+  change (pollingObservedExecution profile n value values).events[10+n+i]? = _
+  rw [polling_observed_events,polling_prefix_split]
+  rw [List.append_assoc (commonTmaPrefix++(List.range n).map failedWait)]
+  have hl : (commonTmaPrefix++
+      (List.range n).map failedWait).length = 10+n := by
+    simp only [List.length_append,List.length_map,List.length_range,common_tma_prefix_length]
+  rw [List.getElem?_append_right (by rw [hl]; omega)]
+  rw [hl]
+  simp only [Nat.add_sub_cancel_left]
+
+end PollingGraphFacts
+
+def delayedLife (n index : Nat) : MBarrierLife :=
+  if index = 0 then lifeAt 0
+  else if index = 1 then lifeAt 1
+  else if index  ≤  n+2 then lifeAt 2 else lifeAt 3
+
+def delayedMatching (n : Nat) : MBarrierMatching :=
+  ⟨fun object => if object = barrierObject then
+      [2,3]++(List.range n).map (10+·)++[9,10+n] else [],
+    fun object index => if object = barrierObject then delayedLife n index
+      else MBarrierLife.initial,
+    fun _ => 0⟩
+
+theorem delayed_initial_state (n : Nat) : delayedLife n 0 = lifeAt 0 := by
+  simp [delayedLife]
+theorem delayed_arrived_state (n : Nat) : delayedLife n 2 = lifeAt 2 := by
+  simp [delayedLife]
+theorem delayed_before_complete_state (n : Nat) : delayedLife n (n+2) = lifeAt 2 := by
+  have h0 : n+2≠0 := by omega
+  have h1 : n+2≠1 := by omega
+  simp [delayedLife,h0,h1]
+theorem delayed_after_complete_state (n : Nat) : delayedLife n (n+3) = lifeAt 3 := by
+  have h0 : n+3≠0 := by omega
+  have h1 : n+3≠1 := by omega
+  have hn : ¬n+3 ≤ n+2 := by omega
+  simp [delayedLife,h0,h1,hn]
+theorem failed_wait_keeps_pending_phase :
+    (lifeAt 2).apply 0 (waitRecord false) = .ok (lifeAt 2) := rfl
+
+section PollingCompletionFacts
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem polling_failed_event (i : Nat) (hi : i< n) :
+    (pg).event? (10+i) = some (failedWait i) := by
+  rw [polling_prefix_event profile n value values rf co sc (10+i) (by omega),polling_prefix_split]
+  rw [List.getElem?_append_left (by simp only [List.length_append,
+    common_tma_prefix_length,List.length_map,List.length_range]; omega)]
+  rw [List.getElem?_append_right (by rw [common_tma_prefix_length]; omega)]
+  simp [common_tma_prefix_length,List.getElem?_map,List.getElem?_range,hi]
+
+theorem polling_success_event :
+    (pg).event? (10+n) = some (controlEvent (4+2*n) .acquire (waitRecord true)) := by
+  have h := polling_tail_event profile n value values rf co sc 0
+  simpa using h
+
+theorem polling_load_event :
+    (pg).event? (11+n) = some (polledLoadEvent (6+2*n) value) := by
+  have h := polling_tail_event profile n value values rf co sc 1
+  have heq : 10+n+1 = 11+n := by omega
+  rw [heq] at h
+  exact h
+
+theorem polling_store_event :
+    (pg).event? (12+n) = some (polledStoreEvent (7+2*n) value) := by
+  have h := polling_tail_event profile n value values rf co sc 2
+  have heq : 10+n+2 = 12+n := by omega
+  rw [heq] at h
+  exact h
+
+theorem polling_data_issue :
+    (pg).asyncIssue? 4 = some (⟨thread,3,0,0⟩,dataIssue) := by
+  unfold ExecutionGraph.asyncIssue?
+  rw [polling_common_prefix profile n value values rf co sc 4 (by decide)]
+  rfl
+
+theorem polling_implicit_complete_event :
+    (pg).event? 9 = some implicitCompleteEvent := by
+  rw [polling_common_prefix profile n value values rf co sc 9 (by decide)]
+  rfl
+
+theorem polling_own_complete_tx : (pg).bulkCompleteTxOf 4 9 := by
+  have hi := polling_data_issue profile n value values rf co sc
+  have hc := polling_implicit_complete_event profile n value values rf co sc
+  refine ⟨⟨thread,3,0,0⟩,dataIssue,barrierAddress,16,completion,hi,rfl,
+    ⟨⟨thread,3,0,0⟩,dataIssue,implicitCompleteEvent,hi,hc,rfl⟩,?_,rfl,rfl,rfl,rfl⟩
+  simp [ExecutionGraph.mbarrier?,hc,implicitCompleteEvent]
+
+theorem polling_completion_in_scope : (pg).strong 9 (10+n) := by
+  refine ⟨implicitCompleteEvent,controlEvent (4+2*n) .acquire (waitRecord true),
+    polling_implicit_complete_event profile n value values rf co sc,
+    polling_success_event profile n value values rf co sc,?_⟩
+  exact ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩
+
+theorem polling_wait_before_load : (pg).po (10+n) (11+n) := by
+  refine ⟨⟨thread,4+2*n,0,0⟩,⟨thread,6+2*n,0,0⟩,?_,?_,rfl,Or.inl (by change 4+2*n < 6+2*n; omega)⟩
+  · simp [ExecutionGraph.programPoint,polling_success_event profile n value values rf co sc,controlEvent,Event.programPoint,EventOrigin.programPoint]
+  · simp [ExecutionGraph.programPoint,polling_load_event profile n value values rf co sc,polledLoadEvent,Event.programPoint,EventOrigin.programPoint]
+
+theorem polling_wait_observes_delayed :
+    (pg).observesBulkCompletion (delayedMatching n) 4 (10+n) := by
+  refine ⟨9,barrierObject,n+2,n+3,completion,waiting,success,
+    ⟨.v0,0,0,1,0,16,false,0⟩,polling_own_complete_tx profile n value values rf co sc,
+    ?_,?_,by omega,?_,?_,rfl,rfl,?_,?_,Or.inl ⟨rfl,rfl⟩⟩
+  · simp [ExecutionGraph.mbarrierPosition,delayedMatching,List.getElem?_append_right,
+      List.getElem?_append_left,List.getElem?_map,List.getElem?_range]
+  · simp [ExecutionGraph.mbarrierPosition,delayedMatching,List.getElem?_append_right,
+      List.getElem?_append_left,List.getElem?_map,List.getElem?_range]
+  · simp [ExecutionGraph.mbarrier?,polling_implicit_complete_event profile n value values rf co sc,implicitCompleteEvent]
+  · simp [ExecutionGraph.mbarrier?,polling_success_event profile n value values rf co sc,
+      controlEvent,waiting,success,waitRecord]
+  · simp [delayedMatching,delayed_before_complete_state,lifeAt]
+  · simp [delayedMatching,delayed_before_complete_state,delayed_after_complete_state,lifeAt]
+
+end PollingCompletionFacts
+
+#print axioms polling_own_complete_tx
+#print axioms polling_wait_observes_delayed
+
+theorem delayed_history_positions (n : Nat) (object : PhysicalByte) (index id : Nat)
+    (h : ExecutionGraph.mbarrierPosition (delayedMatching n) object index id) :
+    object = barrierObject ∧
+      ((index = 0 ∧ id = 2) ∨ (index = 1 ∧ id = 3) ∨
+       (∃ i, i< n ∧ index=2+i ∧ id=10+i) ∨
+       (index=n+2 ∧ id=9) ∨ (index=n+3 ∧ id=10+n)) := by
+  by_cases ho : object = barrierObject
+  · refine ⟨ho,?_⟩
+    subst object
+    change (([2,3]++(List.range n).map (10+·))++[9,10+n])[index]? = some id at h
+    by_cases hi : index < 2
+    · have hindex : index=0 ∨ index=1 := by omega
+      rcases hindex with rfl | rfl
+      · simp at h
+        exact Or.inl ⟨rfl,h.symm⟩
+      · simp at h
+        exact Or.inr (Or.inl ⟨rfl,h.symm⟩)
+    · have h2 : 2 ≤ index := by omega
+      rw [List.append_assoc,List.getElem?_append_right (by exact h2)] at h
+      change (((List.range n).map (10+·))++[9,10+n])[index-2]? = some id at h
+      by_cases hr : index-2< n
+      · rw [List.getElem?_append_left (by simpa using hr)] at h
+        simp [List.getElem?_map,List.getElem?_range,hr] at h
+        exact Or.inr (Or.inr (Or.inl ⟨index-2,hr,by omega,h.symm⟩))
+      · rw [List.getElem?_append_right (by simpa using (show n  ≤  index - 2 by omega))] at h
+        simp only [List.length_map,List.length_range] at h
+        have he : index-2-n=0 ∨ index-2-n=1 ∨ 2  ≤  index - 2 - n := by omega
+        rcases he with he | he | he
+        · rw [he] at h
+          have hid : id=9 := Option.some.inj h.symm
+          exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega,hid⟩)))
+        · rw [he] at h
+          have hid : id=10+n := Option.some.inj h.symm
+          exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by omega,hid⟩)))
+        · have hn : ([9,10+n] : List Nat)[index-2-n]? = none :=
+            List.getElem?_eq_none (by simpa using he)
+          rw [hn] at h
+          cases h
+  · simp [ExecutionGraph.mbarrierPosition,delayedMatching,ho] at h
+
+theorem delayed_history_nodup (n : Nat) (object : PhysicalByte) :
+    ((delayedMatching n).history object).Nodup := by
+  by_cases ho : object = barrierObject
+  · simp only [delayedMatching,ho,↓reduceIte]
+    rw [List.nodup_append]
+    constructor
+    · rw [List.nodup_append]
+      refine ⟨by decide,?_,?_⟩
+      · apply (List.nodup_range (n := n)).map
+        intro i j hij
+        change 10+i = 10+j at hij
+        omega
+      · intro a ha b hb heq
+        simp at ha
+        obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hb
+        have hi := List.mem_range.mp hi
+        rcases ha with rfl | rfl <;> omega
+    · constructor
+      · simp
+        omega
+      · intro a ha b hb heq
+        rcases List.mem_append.mp ha with ha | ha
+        · simp at ha hb
+          rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> omega
+        · obtain ⟨i,hi,rfl⟩ := List.mem_map.mp ha
+          have hi := List.mem_range.mp hi
+          simp at hb
+          rcases hb with rfl | rfl <;> omega
+  · simp [delayedMatching,ho]
+
+theorem delayed_failure_state (n i : Nat) (hi : i< n) :
+    delayedLife n (2+i) = lifeAt 2 ∧ delayedLife n (2+i+1) = lifeAt 2 := by
+  have h0 : 2+i≠0 := by omega
+  have h1 : 2+i≠1 := by omega
+  have hle : 2+i ≤ n+2 := by omega
+  have h0' : 2+i+1≠0 := by omega
+  have h1' : 2+i+1≠1 := by omega
+  have hle' : 2+i+1 ≤ n+2 := by omega
+  simp [delayedLife,h0,h1,hle,h0',h1',hle']
+
+theorem delayed_failure_transition (n i : Nat) (hi : i< n) :
+    (delayedLife n (2+i)).apply 0 (waitRecord false) = .ok (delayedLife n (2+i+1)) := by
+  rw [(delayed_failure_state n i hi).1,(delayed_failure_state n i hi).2]
+  exact failed_wait_keeps_pending_phase
+
+theorem delayed_completion_transition (n : Nat) :
+    (delayedLife n (n+2)).apply 0 completion.operation = .ok (delayedLife n (n+3)) := by
+  rw [delayed_before_complete_state,delayed_after_complete_state]
+  exact implicit_complete_transition
+
+theorem delayed_success_transition (n : Nat) :
+    (delayedLife n (n+3)).apply 0 waiting.operation = .ok (delayedLife n (n+4)) := by
+  have hnext : delayedLife n (n+4) = lifeAt 3 := by
+    simp [delayedLife]
+  rw [delayed_after_complete_state,hnext]
+  exact acquire_wait_transition
+
+#print axioms delayed_history_positions
+#print axioms delayed_failure_transition
+#print axioms delayed_completion_transition
+
+def failedWaitRecord : MBarrierRecord := ⟨barrierAddress,.acquire,.cta,waitRecord false⟩
+
+section PollingControlInventory
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem polling_small_mbarrier_cases (id : Nat) (record : MBarrierRecord)
+    (hi : id<10) (hm : (pg).mbarrier? id = some record) :
+    (id=2 ∧ record=initRecord) ∨ (id=3 ∧ record=arrival) ∨ (id=9 ∧ record=completion) := by
+  have hg := polling_common_prefix profile n value values rf co sc id hi
+  unfold ExecutionGraph.mbarrier? at hm
+  rw [hg] at hm
+  have hc : id=0 ∨ id=1 ∨ id=2 ∨ id=3 ∨ id=4 ∨ id=5 ∨ id=6 ∨ id=7 ∨ id=8 ∨ id=9 := by omega
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp_all [commonTmaPrefix,afterTma,afterArrive,afterInit,state,MachineState.initial,
+      MachineState.advance,tma2DEvents,zeroData,descriptorEvent,controlEvent,initRecord,
+      arrival,completion,tile,TensorMap2D.transferBytes,TensorMap2D.elements,TensorMap2D.rows,
+      TensorElementType.bytes]
+
+theorem polling_failed_mbarrier (i : Nat) (hi : i< n) :
+    (pg).mbarrier? (10+i) = some failedWaitRecord := by
+  simp [ExecutionGraph.mbarrier?,polling_failed_event profile n value values rf co sc i hi,
+    failedWait,controlEvent,failedWaitRecord]
+
+theorem polling_true_mbarrier :
+    (pg).mbarrier? (10+n) = some waiting := by
+  simp [ExecutionGraph.mbarrier?,polling_success_event profile n value values rf co sc,
+    controlEvent,waiting,success,waitRecord]
+
+theorem polling_later_no_mbarrier (i : Nat) (hi : 0< i) :
+    (pg).mbarrier? (10+n+i) = none := by
+  unfold ExecutionGraph.mbarrier?
+  rw [polling_tail_event]
+  by_cases hsmall : i<5
+  · have hc : i=1 ∨ i=2 ∨ i=3 ∨ i=4 := by omega
+    rcases hc with rfl | rfl | rfl | rfl <;>
+      simp [polledLoadEvent,polledStoreEvent]
+  · rw [List.getElem?_append_right (by simpa using (show 5 ≤ i by omega))]
+    cases he : (observationSites.map
+      (fun site => observerEvent geometry.launch site (values site.physical)))[i-5]? with
+    | none => rfl
+    | some event =>
+      have hm := List.mem_of_getElem? he
+      obtain ⟨site,_,rfl⟩ := List.mem_map.mp hm
+      rfl
+
+theorem polling_all_mbarrier_cases (id : Nat) (record : MBarrierRecord)
+    (hm : (pg).mbarrier? id = some record) :
+    (id=2 ∧ record=initRecord) ∨ (id=3 ∧ record=arrival) ∨ (id=9 ∧ record=completion) ∨
+      (∃ i, i< n ∧ id=10+i ∧ record=failedWaitRecord) ∨ (id=10+n ∧ record=waiting) := by
+  by_cases hi : id<10
+  · rcases polling_small_mbarrier_cases profile n value values rf co sc id record hi hm with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+  · by_cases hmid : id<10+n
+    · have heq : id=10+(id-10) := by omega
+      have hr : record=failedWaitRecord := by
+        have he := polling_failed_mbarrier profile n value values rf co sc (id-10) (by omega)
+        rw [←heq] at he
+        exact Option.some.inj (hm.symm.trans he)
+      exact Or.inr (Or.inr (Or.inr (Or.inl ⟨id-10,by omega,heq,hr⟩)))
+    · by_cases heq : id=10+n
+      · rw [heq,polling_true_mbarrier] at hm
+        exact Or.inr (Or.inr (Or.inr (Or.inr ⟨heq,Option.some.inj hm.symm⟩)))
+      · have hdelta : 0< id-(10+n) := by omega
+        have he := polling_later_no_mbarrier profile n value values rf co sc (id-(10+n)) hdelta
+        have hindex : 10+n+(id-(10+n))=id := by omega
+        rw [hindex,hm] at he
+        cases he
+
+end PollingControlInventory
+
+#print axioms polling_all_mbarrier_cases
+
+theorem delayed_init_position (n : Nat) :
+    ExecutionGraph.mbarrierPosition (delayedMatching n) barrierObject 0 2 := by
+  simp [ExecutionGraph.mbarrierPosition,delayedMatching]
+theorem delayed_arrival_position (n : Nat) :
+    ExecutionGraph.mbarrierPosition (delayedMatching n) barrierObject 1 3 := by
+  simp [ExecutionGraph.mbarrierPosition,delayedMatching]
+theorem delayed_failed_position (n i : Nat) (hi : i< n) :
+    ExecutionGraph.mbarrierPosition (delayedMatching n) barrierObject (2+i) (10+i) := by
+  have heq : 2+i = i+1+1 := by omega
+  rw [heq]
+  simp [ExecutionGraph.mbarrierPosition,delayedMatching,List.getElem?_append,
+    List.getElem?_map,List.getElem?_range,hi]
+theorem delayed_complete_position (n : Nat) :
+    ExecutionGraph.mbarrierPosition (delayedMatching n) barrierObject (n+2) 9 := by
+  simp [ExecutionGraph.mbarrierPosition,delayedMatching,List.getElem?_append,
+    List.getElem?_map,List.getElem?_range]
+theorem delayed_true_position (n : Nat) :
+    ExecutionGraph.mbarrierPosition (delayedMatching n) barrierObject (n+3) (10+n) := by
+  simp [ExecutionGraph.mbarrierPosition,delayedMatching,List.getElem?_append,
+    List.getElem?_map,List.getElem?_range]
+
+section DelayedObjectProtocol
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem polling_init_mbarrier : (pg).mbarrier? 2 = some initRecord := by
+  unfold ExecutionGraph.mbarrier?
+  rw [polling_common_prefix profile n value values rf co sc 2 (by decide)]
+  rfl
+theorem polling_arrival_mbarrier : (pg).mbarrier? 3 = some arrival := by
+  unfold ExecutionGraph.mbarrier?
+  rw [polling_common_prefix profile n value values rf co sc 3 (by decide)]
+  rfl
+theorem polling_complete_mbarrier : (pg).mbarrier? 9 = some completion := by
+  simp [ExecutionGraph.mbarrier?,polling_implicit_complete_event profile n value values rf co sc,
+    implicitCompleteEvent]
+
+theorem delayed_protocol_covers (id : Nat) (record : MBarrierRecord)
+    (hm : (pg).mbarrier? id = some record) :
+    ∃ object index, (pg).layout record.address = some object ∧
+      ExecutionGraph.mbarrierPosition (delayedMatching n) object index id := by
+  rcases polling_all_mbarrier_cases profile n value values rf co sc id record hm with
+    ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact ⟨barrierObject,0,rfl,delayed_init_position n⟩
+  · exact ⟨barrierObject,1,rfl,delayed_arrival_position n⟩
+  · exact ⟨barrierObject,n+2,rfl,delayed_complete_position n⟩
+  · exact ⟨barrierObject,2+i,rfl,delayed_failed_position n i hi⟩
+  · exact ⟨barrierObject,n+3,rfl,delayed_true_position n⟩
+
+theorem delayed_protocol_entries (object : PhysicalByte) (index id : Nat)
+    (hp : ExecutionGraph.mbarrierPosition (delayedMatching n) object index id) :
+    ∃ record, (pg).mbarrier? id = some record ∧
+      (pg).layout record.address = some object ∧ record.qualifiersValid := by
+  obtain ⟨rfl,h⟩ := delayed_history_positions n object index id hp
+  rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact ⟨initRecord,polling_init_mbarrier profile n value values rf co sc,rfl,by decide⟩
+  · exact ⟨arrival,polling_arrival_mbarrier profile n value values rf co sc,rfl,by decide⟩
+  · exact ⟨failedWaitRecord,polling_failed_mbarrier profile n value values rf co sc i hi,rfl,by decide⟩
+  · exact ⟨completion,polling_complete_mbarrier profile n value values rf co sc,rfl,by decide⟩
+  · exact ⟨waiting,polling_true_mbarrier profile n value values rf co sc,rfl,by decide⟩
+
+theorem delayed_protocol_transition (object : PhysicalByte) (index id : Nat) (record : MBarrierRecord)
+    (hp : ExecutionGraph.mbarrierPosition (delayedMatching n) object index id)
+    (hr : (pg).mbarrier? id = some record) :
+    ((delayedMatching n).state object index).apply ((delayedMatching n).selectedPhase id) record.operation =
+      .ok ((delayedMatching n).state object (index+1)) := by
+  obtain ⟨rfl,h⟩ := delayed_history_positions n object index id hp
+  rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · rw [polling_init_mbarrier] at hr
+    have heq := Option.some.inj hr.symm
+    subst record
+    simp [delayedMatching,delayedLife,initialize_transition]
+  · rw [polling_arrival_mbarrier] at hr
+    have heq := Option.some.inj hr.symm
+    subst record
+    simp [delayedMatching,delayedLife,arrive_transition]
+  · rw [polling_failed_mbarrier profile n value values rf co sc i hi] at hr
+    have heq := Option.some.inj hr.symm
+    subst record
+    simpa [delayedMatching,failedWaitRecord] using delayed_failure_transition n i hi
+  · rw [polling_complete_mbarrier] at hr
+    have heq := Option.some.inj hr.symm
+    subst record
+    have heq : n+2+1=n+3 := by omega
+    simpa [delayedMatching,heq] using delayed_completion_transition n
+  · rw [polling_true_mbarrier] at hr
+    have heq := Option.some.inj hr.symm
+    subst record
+    have heq : n+3+1=n+4 := by omega
+    simpa [delayedMatching,heq] using delayed_success_transition n
+
+end DelayedObjectProtocol
+
+#print axioms delayed_protocol_transition
+
+def historyInstruction (n index : Nat) : Nat :=
+  if index<2 then index+1 else if index< n+2 then 2*index else 2*index-2
+
+theorem history_instruction_monotone (n i j : Nat) (hij : i ≤ j) :
+    historyInstruction n i ≤ historyInstruction n j := by
+  by_cases hi : i<2 <;> by_cases hj : j<2 <;>
+    by_cases hin : i< n+2 <;> by_cases hjn : j< n+2 <;>
+    simp [historyInstruction,hi,hj,hin,hjn] <;> omega
+
+section DelayedOrderFacts
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem delayed_program_point (object : PhysicalByte) (index id : Nat) (point : ProgramPoint)
+    (hp : ExecutionGraph.mbarrierPosition (delayedMatching n) object index id)
+    (hpoint : (pg).programPoint id = some point) :
+    point.phase=0 ∧ point.instruction=historyInstruction n index := by
+  obtain ⟨rfl,h⟩ := delayed_history_positions n object index id hp
+  rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · unfold ExecutionGraph.programPoint at hpoint
+    rw [polling_common_prefix profile n value values rf co sc 2 (by decide)] at hpoint
+    have he : point=⟨thread,1,0,0⟩ := Option.some.inj hpoint.symm
+    subst point
+    simp [historyInstruction]
+  · unfold ExecutionGraph.programPoint at hpoint
+    rw [polling_common_prefix profile n value values rf co sc 3 (by decide)] at hpoint
+    have he : point=⟨thread,2,0,0⟩ := Option.some.inj hpoint.symm
+    subst point
+    simp [historyInstruction]
+  · have he : (pg).programPoint (10+i) = some ⟨thread,4+2*i,0,0⟩ := by
+      simp [ExecutionGraph.programPoint,polling_failed_event profile n value values rf co sc i hi,
+        failedWait,controlEvent,Event.programPoint,EventOrigin.programPoint]
+    rw [he] at hpoint
+    have he := Option.some.inj hpoint.symm
+    subst point
+    constructor
+    · rfl
+    · have hlo : ¬2+i<2 := by omega
+      have hhi : 2+i< n+2 := by omega
+      simp [historyInstruction,hlo,hhi]
+      omega
+  · have he : (pg).programPoint 9 = none := by
+      simp [ExecutionGraph.programPoint,polling_implicit_complete_event profile n value values rf co sc,
+        implicitCompleteEvent,Event.programPoint,EventOrigin.programPoint]
+    rw [he] at hpoint
+    cases hpoint
+  · have he : (pg).programPoint (10+n) = some ⟨thread,4+2*n,0,0⟩ := by
+      simp [ExecutionGraph.programPoint,polling_success_event profile n value values rf co sc,
+        controlEvent,Event.programPoint,EventOrigin.programPoint]
+    rw [he] at hpoint
+    have he := Option.some.inj hpoint.symm
+    subst point
+    constructor
+    · rfl
+    · have hlo : ¬n+3<2 := by omega
+      have hhi : ¬n+3< n+2 := by omega
+      simp [historyInstruction,hlo,hhi]
+      omega
+
+theorem delayed_program_order (object : PhysicalByte) (i j a b : Nat)
+    (ha : ExecutionGraph.mbarrierPosition (delayedMatching n) object i a)
+    (hb : ExecutionGraph.mbarrierPosition (delayedMatching n) object j b)
+    (hpo : (pg).po a b) : i< j := by
+  obtain ⟨pa,pb,hpa,hpb,_,hp⟩ := hpo
+  have hai := delayed_program_point profile n value values rf co sc object i a pa ha hpa
+  have hbj := delayed_program_point profile n value values rf co sc object j b pb hb hpb
+  rcases hp with hp | ⟨heq,hphase⟩
+  · rw [hai.2,hbj.2] at hp
+    by_contra hn
+    have hm := history_instruction_monotone n j i (by omega)
+    omega
+  · rw [hai.1,hbj.1] at hphase
+    omega
+
+end DelayedOrderFacts
+
+#print axioms delayed_program_order
+
+theorem delayed_arrival_history (n : Nat) (object : PhysicalByte) (index : Nat)
+    (hp : ExecutionGraph.mbarrierPosition (delayedMatching n) object index 3) :
+    object=barrierObject ∧ index=1 := by
+  obtain ⟨ho,h⟩ := delayed_history_positions n object index 3 hp
+  refine ⟨ho,?_⟩
+  rcases h with ⟨he,hi⟩ | ⟨he,hi⟩ | ⟨i,_,he,hi⟩ | ⟨he,hi⟩ | ⟨he,hi⟩ <;> omega
+
+section DelayedProtocolAssembly
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem polling_delayed_mbarrier_protocol : (pg).MBarrierProtocol (delayedMatching n) := by
+  constructor
+  · exact delayed_history_nodup n
+  · exact delayed_protocol_covers profile n value values rf co sc
+  · exact delayed_protocol_entries profile n value values rf co sc
+  · intro object
+    by_cases ho : object=barrierObject <;>
+      simp [delayedMatching,ho,delayedLife,lifeAt]
+  · exact delayed_protocol_transition profile n value values rf co sc
+  · exact delayed_program_order profile n value values rf co sc
+  · intro object index id record wait token hp hr hop ht
+    rcases polling_all_mbarrier_cases profile n value values rf co sc id record hr with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+      simp_all [initRecord,arrival,completion,failedWaitRecord,waiting,success,waitRecord]
+    all_goals cases hop; cases ht
+  · intro object index id record count drop tx noComplete token active hp hr hop ha hgt
+    rcases polling_all_mbarrier_cases profile n value values rf co sc id record hr with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · cases hop
+    · obtain ⟨rfl,rfl⟩ := delayed_arrival_history n object index hp
+      have he : active=⟨.v0,0,0,1,1,0,false,0⟩ := by
+        simpa [delayedMatching,delayedLife,lifeAt] using ha.symm
+      subst active
+      change 0<0 at hgt
+      omega
+    · cases hop
+    · cases hop
+    · cases hop
+
+end DelayedProtocolAssembly
+
+#print axioms polling_delayed_mbarrier_protocol
+
+section PolledDataVisibility
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "pg" => pollingGraph profile n value values rf co sc
+
+theorem polling_zero0_acquired :
+    (pg).bulkAcquiringCompletion (delayedMatching n) 7 (10+n) := by
+  have hi := polling_data_issue profile n value values rf co sc
+  have he : (pg).event? 7 = some ((zeroData 3)[0]'(by decide)) := by
+    rw [polling_common_prefix profile n value values rf co sc 7 (by decide)]
+    rfl
+  refine ⟨4,waiting,
+    ⟨⟨thread,3,0,0⟩,dataIssue,(zeroData 3)[0]'(by decide),hi,he,rfl⟩,?_,
+    polling_wait_observes_delayed profile n value values rf co sc,
+    ⟨9,polling_own_complete_tx profile n value values rf co sc,
+      polling_completion_in_scope profile n value values rf co sc⟩,
+    polling_true_mbarrier profile n value values rf co sc,rfl⟩
+  simp [ExecutionGraph.memory?,he,zeroData,Event.memory?]
+
+theorem polling_zero0_to_load (barriers : BarrierMatching) (i : Fin 8) :
+    (pg).wgmmaAwareCause barriers (delayedMatching n) ⟨1,i.val⟩ 7 (11+n) := by
+  let address := zero0.footprint.byteAt i
+  have hwrite : (pg).memory? 7 =
+      some ⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero0⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [polling_common_prefix profile n value values rf co sc 7 (by decide)]
+    rfl
+  have hread : (pg).memory? (11+n) =
+      some ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩ := by
+    simp [ExecutionGraph.memory?,polling_load_event profile n value values rf co sc,
+      polledLoadEvent,Event.memory?]
+  have hlayout := shared_zero_byte_resolves i
+  have hx : (pg).accessesAddress 7 address ⟨1,i.val⟩ :=
+    ⟨hlayout,_,zero0,hwrite,Or.inr rfl,zero0.footprint.at_mem i⟩
+  have hy : (pg).accessesAddress (11+n) address ⟨1,i.val⟩ :=
+    ⟨hlayout,_,readAccess value,hread,Or.inl rfl,zero0.footprint.at_mem i⟩
+  have hb : (pg).bulkCompletionCause (delayedMatching n)
+      ((pg).wgmmaAwareBaseCausality barriers (delayedMatching n)) ⟨1,i.val⟩ 7 (11+n) :=
+    ⟨10+n,address,address,polling_zero0_acquired profile n value values rf co sc,hx,hy,
+      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,
+      Or.inl ⟨rfl,(pg).po_into_wgmma_base barriers (delayedMatching n)
+        (polling_wait_before_load profile n value values rf co sc)⟩⟩
+  exact Or.inl (Or.inr (Or.inl hb))
+
+theorem polling_failed_wait_cannot_observe (m : MBarrierMatching) (issue i : Nat) (hi : i< n) :
+    ¬ (pg).observesBulkCompletion m issue (10+i) := by
+  intro h
+  obtain ⟨record,wait,hr,hop,hs⟩ := (pg).bulk_completion_wait_is_true m issue (10+i) h
+  rw [polling_failed_mbarrier profile n value values rf co sc i hi] at hr
+  have heq := Option.some.inj hr.symm
+  subst record
+  have heq : wait = ⟨.primary,.parity 0,false,none⟩ :=
+    MBarrierOperation.wait.inj hop.symm
+  subst wait
+  cases hs
+
+theorem polling_failed_wait_cannot_acquire (m : MBarrierMatching) (effect i : Nat) (hi : i< n) :
+    ¬ (pg).bulkAcquiringCompletion m effect (10+i) := by
+  rintro ⟨issue,_,_,_,h,_⟩
+  exact polling_failed_wait_cannot_observe profile n value values rf co sc m issue i hi h
+
+end PolledDataVisibility
+
+#print axioms polling_zero0_to_load
+#print axioms polling_failed_wait_cannot_acquire
 
 end PTX.Tests.TmaConsumer

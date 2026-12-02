@@ -1399,6 +1399,25 @@
         "tensor-map answer, first successful wait and selected matching are fixed for this constructive witness; universal arbitrary-oracle and arbitrary finite-polling correctness remain unfinished",
         "ComponentConsistent is the implemented foundation, not final paper Consistent, source ABI/hardware correspondence or a migrated paper application"
       ]
+    },
+    {
+      "name": "unbounded polling control and delayed TMA completion protocol",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "arbitrary_n_failed_waits_real_interpreter_complete_execution_arbitrary_oracle_complete_control_and_event_normal_forms_checked_delayed_mbarrier_history_and_actual_byte_acquisition_causality",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "all natural-number finite polling lengths are supported; no fixed maximum loop count or first-success assumption is used by these control and object-protocol theorems",
+        "arbitrary-oracle complete run normal forms still require the correct tensor-map answer at query zero; deriving that answer from descriptor storage and common memory rules remains unfinished",
+        "actual delayed object history places failed waits before the asynchronous complete-tx even though their event identifiers are larger; event enumeration is not a synchronization order",
+        "same generated graph verifies mbarrier protocol and acquire-caused TMA write-to-generic-load visibility; failed waits cannot observe or acquire completion under any matching",
+        "full rf/co/MemoryAxioms and all CandidateConstraints assembly for arbitrary polling lengths remain unfinished; the earlier first-success constructive witness remains valid",
+        "not final paper Consistent, full source/ABI admission, hardware correspondence or an application migration"
+      ]
     }
   ]
 }
