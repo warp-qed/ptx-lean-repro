@@ -1810,6 +1810,31 @@
         "real-kernel source generic-to-async synchronization and complete source/ABI/target admission remain open",
         "final Consistent, semantic correspondence, sequential composition and all paper application migrations unfinished"
       ]
+    },
+    {
+      "name": "ordinary cp.async synchronized same-graph joint nonvacuity and observed fresh output",
+      "module": [
+        "Common/PTX/CopyWaitCausalityRules.lean",
+        "Tests/Execution/CpAsyncSynchronized.lean",
+        "Tests/Execution/CpAsyncSynchronized.ptx",
+        "Tests/Execution/CpAsyncSynchronized.md",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "138_actual_run_observer_RF_CO_all_candidate_constraints_no_mixed_race_computed_full_wait_byte_cause_and_joint_fresh_output_theorems_plus_two_copy_wait_family_cause_equivalences",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "one actual complete ObservedExecution and SAME relation/matching witness simultaneously satisfy every current CandidateConstraints field and explicit noMixedSizeRace",
+        "shared reads select actual copy writes; computed full wait derives per-byte cause; observed0 differs from shared initialization99",
+        "concrete fixed-input existence witness, not universal arbitrary-input/oracle correctness",
+        "copy-family waits/completion edges remain in full computed base; no SC scheduling or desired-output callback introduced",
+        "final Consistent, semantic correspondence, source/ABI/target/UB hardware admission, composition and all paper applications unfinished"
+      ]
     }
   ]
 }

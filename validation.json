@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T07:33:26.062488+00:00",
+  "checked_at_utc": "2026-12-02T08:00:14.974424+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -2141,7 +2141,17 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.ExecutionGraph.wgmmaAwareCause_iff_copy_waits_only": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.ExecutionGraph.wgmmaAwareCause_iff_without_completions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.wgmmaAwareProxyPreserved_iff_copy_waits_only": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -9500,6 +9510,965 @@
       "propext"
     ],
     "PTX.Tests.CpAsyncMBarrierExecution.waiting.eq_1": [],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_async_issue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_async_issue._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_async_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_async_wait._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_copy_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_load_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_memory_operations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_memory_operations._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_memory_operations._simp_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_read_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_store_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_write_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.actual_write_location": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.afterCommit.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.afterLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.afterStore.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.afterWait.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.all_candidate_constraints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_effect_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_event_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_event_id._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_identities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_issue_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_issue_cases._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_origin_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_slots._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.async_slots._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.barrier_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.base_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.bulk_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.causality_read_before_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.causality_read_before_write._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.causality_write_before_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.cause_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.chosen_source_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.coherence_axiom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.coherence_axiom._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.coherence_comparability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.coherence_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.coherence_races": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.coherence_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.commit_before_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.commit_present": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.commit_ranks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.communication_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.complete_component_execution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.completed_copy_to_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.completion_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.completion_forward._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.completion_forward._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.constructed_enabled_memory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.constructed_memory_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_base_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_completed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_first_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_mbarrier_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_memory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_order_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_order_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_read_write_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_read_write_cases._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_read_write_cases._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_read_write_cases._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.copy_read_write_cases._proof_1_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.emptyMatching.eq_1": [],
+    "PTX.Tests.CpAsyncSynchronizedExecution.end_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.event_ordinals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.event_ordinals._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.event_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.event_partition._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.execution_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.exit_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.eq_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.from_read_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.issue_present": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.kind_inventory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.kind_inventory._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.kind_inventory._simp_1_2": [
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.ldmatrix_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.loadAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.loadEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.load_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.load_memory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.load_physical_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.load_reads_actual_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.mbarrier_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.mbarrier_serialization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.mma_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_async_release_pattern": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_barrier_arrival": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_barrier_return": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_complete_tx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_copy_arrival": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_copy_reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_destination_bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_directional_fences": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_ld_matrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_mbarrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_mbarrier_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_mixed_size_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_mma16816": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_placement_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_proxy_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_proxy_fence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_release_pattern": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_sc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_shuffle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_source_bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_strong_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_wgmma_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_wgmma_issue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.no_wgmma_proxy_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observation_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observedExecution.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observedValues.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observed_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observed_output_is_fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observer_allocation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observer_not_racing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observer_not_racing._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.observer_physical_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.only_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.only_commit._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.only_copy_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.oracle.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.ordinalShape.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.ordinary_sw_is_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.ownership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.ownership._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.ownership._simp_1_2": [
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_forward._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_forward._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_forward._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_forward._proof_1_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.po_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.prefix_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.prefix_inventory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.prefix_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.prefix_program_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.programEventIndex.eq_1": [],
+    "PTX.Tests.CpAsyncSynchronizedExecution.program_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.program_ordinals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.program_ordinals._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.program_ordinals._simp_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.proxy_base_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.proxy_base_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.proxy_base_forward._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.proxy_base_forward._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.read_effect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.read_source_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.reads_from_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward._proof_1_6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rf_event_forward._proof_1_7": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.rmw_atomicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.run_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.run_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.run_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.run_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.run_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.run_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.sc_per_location": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.sc_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.selectedSource.eq_1": [],
+    "PTX.Tests.CpAsyncSynchronizedExecution.selected_source_of_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.shuffle_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.single_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.storeAccess._proof_1": [],
+    "PTX.Tests.CpAsyncSynchronizedExecution.storeAccess._proof_2": [],
+    "PTX.Tests.CpAsyncSynchronizedExecution.storeAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.storeEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.store_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.store_memory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.store_physical_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.store_to_observer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.value_agreement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.wait_present": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.wait_requires_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.wgmma_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.word_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.word_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.words_or_observers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.write_effect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.writes_unique_per_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.CpAsyncWaitExecution.actual_copy_byte": [
       "Classical.choice",
       "Quot.sound",
@@ -19455,6 +20424,88 @@
     "_private.Tests.Execution.CpAsyncMBarrier.0.PTX.Tests.CpAsyncMBarrierExecution.memory.match_1.eq_3": [
       "propext"
     ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.Event.barrierArrival?.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.Event.barrierArrival?.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.Event.barrierReturn?.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.Event.barrierReturn?.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.Event.shuffle?.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.Event.shuffle?.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.MachineState.step.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Model.MachineState.step.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncSynchronized.0.PTX.Tests.CpAsyncSynchronizedExecution.fixtureKind.match_1.eq_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Tests.Execution.CpAsyncWait.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
       "propext"
     ],
@@ -20214,7 +21265,7 @@
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "af4713135aea721751353981feba9e64cd08a5669ec8f1d6ec7576a745ceac3e",
+    "Common/PTX.lean": "b53d4e303dd5dbbabf4cfaa5a1eea51c060ccbe91176baabed5eacd0159fbddb",
     "Common/PTX/Address.lean": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
     "Common/PTX/Arithmetic.lean": "53061683f64e4705f00620c61bea8427fd323ea5e88767c585c5f89ad37156f3",
@@ -20240,6 +21291,7 @@
     "Common/PTX/CopyMBarrierDataRules.lean": "b5dbd2db5a336b1b7083fda44943a5a4c0805c8fa8cde7e006b1b785d4e753dd",
     "Common/PTX/CopyMBarrierProtocol.lean": "8341a5a2a03bee0d4547e2ac5db785004f528a709bd78e0c2922896dff251b39",
     "Common/PTX/CopyOrdering.lean": "fe418c0e2a5aa0405a944b865662c8e6d1d5533fe172a86f08463d46ce711464",
+    "Common/PTX/CopyWaitCausalityRules.lean": "de97c09bbb19aafe88800d96cc2c1e8700496811bb696d1806f4aa5f25661853",
     "Common/PTX/CpAsyncDataRules.lean": "53343d4be4d7470990e38060b5ac081e9fef1a50b37bcbb3ba8fbc12c6ac004b",
     "Common/PTX/CpAsyncVisibility.lean": "2be234b2720ab5d95bceb85870f40078cff76b995c0343fbfe730f28f9881e5f",
     "Common/PTX/Event.lean": "e9dbffd7ef44e6db00347afb969c693e9a2869c6ff2c139abb835880fc177dae",
@@ -20316,7 +21368,7 @@
     "Frontend/Verify.lean": "c1d6cb798aeda291d7b8581adc9a5e7b59274aa5f2e2065ed6319eecf4744484",
     "Frontend/audit_sources.py": "03e697ad3a558ecebd926c0d56ab48583d77b7deb18fa06f677760d42d5c79d1",
     "Frontend/export_source.py": "b60ffb0de105edd8783dba44a521d998417b7462da0b8aeb6fc1afbb3cecc3cb",
-    "Frontend/test_source_export.py": "addb8989fac243eea7ce79b1256489c96ee5bcc8191fd5f4d9d2e78cbc6a0986",
+    "Frontend/test_source_export.py": "c13b50a64e69fd3f9eafaba4fe19fda0a634e5644be796e9939faa780f471bb2",
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
     "Frontend/vendor/tx_verify/UPSTREAM.json": "203a02dd6df0322fa427fb2669d9c1bc9d296778cb5d5994517750b8d986b78c",
     "Frontend/vendor/tx_verify/export_lean.py": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
@@ -20343,9 +21395,9 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "7dc87a2d0efae8992bd99daeb761a81b4911eac000b361f23742290372763efc",
+    "MODEL_IMPLEMENTATION.md": "36f4046959de153849bae57cf9052aa561e0a51b51fc50584ba96ae0faa6522e",
     "README.md": "c52512a9784086ffec015128e21432e09622c2c8856c07e1f81e505412b69653",
-    "References/reviews/cp-async-data-and-groups.md": "64d4db676c58d865c63d903ebdf7e56df73efb04a43a512d7105236807769d7f",
+    "References/reviews/cp-async-data-and-groups.md": "e1e7d22fc4ac112f5a3e1ccaa2758ad2b9342f0a76deb3c8b962a40a07e345ca",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "8f1d66dda82b9dbfb82ec64480127e9909cc1b15211fcdad5d6a3a0d52b9c1e4",
@@ -20358,6 +21410,9 @@
     "Tests/Execution/CpAsyncMBarrier.lean": "6fe7fbfa39a6ca1da10d0ff8c47757c39082736aca1b91b1feb7eafa9f98c4e4",
     "Tests/Execution/CpAsyncMBarrier.md": "05b4e1f2acd7771adc94933d6d094d3a88fae9334090153a2e74188fc3e77e9a",
     "Tests/Execution/CpAsyncMBarrier.ptx": "0878f4bf596414042ebea14e8687546b3c9bc5d44344bbdc924168594d4aa20d",
+    "Tests/Execution/CpAsyncSynchronized.lean": "ed9af421c9eed85eed4dcd376a3a452c5cdd16df11bd9a26ed2e5c676c9898d0",
+    "Tests/Execution/CpAsyncSynchronized.md": "f968981627004f9b7c21ab15d05faecac5f7d1b68957bcd846f5568b4e68326f",
+    "Tests/Execution/CpAsyncSynchronized.ptx": "5246ea60a5ff8595949e554c2610a88cad2ad5ff18e2d3eabe1b369737fc4d7d",
     "Tests/Execution/CpAsyncWait.lean": "7182a8d4cee5f74e4a8fd9ba74e60797320d858d377e4597d5bd72bdd38ed676",
     "Tests/Execution/CpAsyncWait.md": "072b47e5069583083ba5192369e7a5dd08e2a6b7850d54585d6b7bc7f1c05dee",
     "Tests/Execution/CpAsyncWait.ptx": "3b82ec8e2e86d2c9bf331f9dc589d41749d26d56ad4988070a9d65e53a9ed107",
@@ -20399,7 +21454,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "d8ad63c1ad6c7ecaf99c15e75716e51a0ded6a891fba167ce6e40980d827e3e7",
+    "model-status.json": "408acb71b13c3d2b0cd23c8b471b78bc73d4e438cab2f5b091722f50329210a0",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -20419,7 +21474,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 999.1935588177294,
+  "check_seconds": 1116.5670614242554,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -20779,6 +21834,18 @@
   "actual_bulk_group_fixture": {
     "path": "Tests/Execution/BulkGroup.lean",
     "theorems": 22,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "copy_wait_causality": {
+    "path": "Common/PTX/CopyWaitCausalityRules.lean",
+    "theorems": 2,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "actual_cp_async_synchronized_fixture": {
+    "path": "Tests/Execution/CpAsyncSynchronized.lean",
+    "theorems": 138,
     "checked": true,
     "end_to_end_full_consistent": false
   }

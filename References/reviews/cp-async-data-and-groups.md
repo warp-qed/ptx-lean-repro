@@ -64,3 +64,8 @@ correspondence/admission gaps above remain open.
 ### Bulk-group .read 完成边界
 
 按PTX9.4 §9.7.10.28.6.2，.read仅等待源读（及可选descriptor读），不保证目标写完成/可见。新增实际outgoing 16字节PTX/step/group rank对照和逐字节公共来源引理。full/read使用相同数据传输，完成差异由actual wait记录和actual memory事件读字段推导；未加入mbarrier控制事件。真实kernel的source generic→async前置同步、联合RF/CO/Observer和完整准入尚未完成。
+
+
+### 同步消费者的联合非空回归
+
+实际ObservedExecution、全局Observer覆盖、rf/co、全部当前组件约束、独立noMixedSizeRace、computed group completion及逐字节cause与输出0在同一e/w上联合构造。与先前未等待可读99、等待后99被共同内存公理排除形成三项对照。普通copy wait不会因简化因果证明而被删除；新的条件等价引理完整保留其base completion边。本项仍非最终Consistent、任意输入正确性或硬件证明。

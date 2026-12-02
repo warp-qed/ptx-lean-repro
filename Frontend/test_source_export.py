@@ -214,6 +214,23 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.BulkGroupExecution.actual_completion_boundary\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_cp_async_synchronized_source_to_same_graph_joint_witness(self):
+        source=(ROOT/"Tests/Execution/CpAsyncSynchronized.ptx").read_text(encoding="utf-8")
+        proofs=[]
+        for name in ["CpAsyncWeak","CpAsyncSynchronized"]:
+            proof=(ROOT/f"Tests/Execution/{name}.lean").read_text(encoding="utf-8")
+            proofs.append("\n".join(line for line in proof.splitlines() if not line.startswith("import ")))
+        assertions="\n".join(proofs)+"\n"+(
+            "theorem ExportFixture.Test.source_synchronized_copy : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.CpAsyncSynchronizedExecution.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_synchronized_copy\n"
+            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.all_candidate_constraints\n"
+            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.wait_requires_copy\n"
+            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.completed_copy_to_load\n"
+            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

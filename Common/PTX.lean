@@ -58,3 +58,4 @@ import Common.PTX.CausalityAbsenceRules
 import Common.PTX.CpAsyncVisibility
 import Common.PTX.CopyMBarrierDataRules
 import Common.PTX.BulkByteTransport
+import Common.PTX.CopyWaitCausalityRules

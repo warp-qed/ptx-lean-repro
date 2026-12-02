@@ -622,3 +622,12 @@ Tests/Execution/CpAsyncMBarrier.lean/.ptx 构造.noinc的真实初始化、复�
 Common/PTX/BulkByteTransport.lean 的4条通用定理从同一次实际chunk求值提取源/目标访问、事件、16字节大小和逐字节传输，并连接实际outgoing evaluator的数据事件、同图issue和computed required bulk-group wait。read-only完成必须检查该事件含源读。
 
 Tests/Execution/BulkGroup.lean/.ptx 的22条定理检查真实复制、提交、等待与退出；.read完成源读而不完成纯目标写，full完成两者。两份PTX body经decoder与同一program相等。rf/co占位，未声称完整Observer联合一致性或应用迁移。
+
+
+## cp.async 完整同步消费者的同一联合见证
+
+Tests/Execution/CpAsyncSynchronized.lean/.ptx 从实际copy/commit/wait/load/store/exit生成完整ObservedExecution，并构造同一rf/co/匹配见证满足所有当前CandidateConstraints。独立noMixedSizeRace、实际load从copy write读取、computed required group/full wait造成的逐字节cause，以及Observer输出0区别于shared初值99，在一个最终存在性定理中同时成立。源码body对照同一program，非预设output进入Common约束。
+
+Common/PTX/CopyWaitCausalityRules.lean 的2条通用等价引理保留普通copy group wait的全部实际base completion边，仅从实际getter/family事实排除不可能的mbarrier/bulk/WGMMA publication分支。
+
+这只是具体输入上的联合组件存在性见证；任意输入正确性、最终论文Consistent及其语义复核、source/ABI/target准入、顺序组合与全部应用迁移仍未完成。
