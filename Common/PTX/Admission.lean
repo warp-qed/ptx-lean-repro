@@ -75,6 +75,12 @@ def foundationAtomicForm (spec : ScalarAtomic) : Bool :=
     (match spec.space with | .generic | .global | .sharedCTA | .sharedCluster => true | _ => false) &&
     (if spec.operation == .cas then spec.replacement.isSome else spec.replacement.isNone)
 
+def foundationMmaForm (spec : Mma16816Instruction) : Bool :=
+  spec.format.isHalf && decide (((List.finRange 4).map spec.destination).Nodup) &&
+    (List.finRange 4).all (fun i=>match spec.a i with | .register _=>true | _=>false) &&
+    (List.finRange 2).all (fun i=>match spec.b i with | .register _=>true | _=>false) &&
+    (List.finRange 4).all (fun i=>match spec.accumulator i with | .register _=>true | _=>false)
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -92,7 +98,8 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .bulkCopy .. | .copyMBarrier .. | .tma2D .. =>
       some "bulk/TMA/copy-mbarrier protocol admission has not been connected"
   | .wgmma .. | .wgmmaFence => some "WGMMA protocol admission has not been connected"
-  | .mma16816 .. => some "MMA protocol admission has not been connected"
+  | .mma16816 spec =>
+      if foundationMmaForm spec then none else some "unsupported synchronous m16n8k16 form"
   | .ldMatrix .. => some "ldmatrix protocol admission has not been connected"
   | .asyncCommit .. | .asyncWait .. => some "async group admission has not been connected"
   | .fence .. | .proxyFence .. | .aliasFence =>

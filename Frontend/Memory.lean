@@ -1,4 +1,5 @@
 import Frontend.Scalar
+import Frontend.Matrix
 import Frontend.MBarrier
 
 namespace PTX.Model.Source
@@ -135,6 +136,7 @@ def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
   match opcodeTokens opcode with
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
   | "atom" :: _ => decodeScalarAtomic env opcode operands
+  | "mma" :: _ => decodeMma16816Opcode env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands
   | "mbarrier" :: _ => decodeMBarrierOpcode env opcode operands
   | _ => decodeEntryScalarOpcode env labels opcode operands

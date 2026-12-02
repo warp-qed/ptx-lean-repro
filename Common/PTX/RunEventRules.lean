@@ -1,5 +1,6 @@
 import Common.PTX.Admission
 import Common.PTX.MemoryDataRules
+import Common.PTX.MmaDataRules
 
 namespace PTX.Model.MachineState
 
@@ -152,6 +153,16 @@ theorem evalAtomic_events_extend (s next : MachineState) (geometry : LaunchGeome
 #print axioms evalAtomic_events_extend
 
 
+theorem evalMma16816_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (O : Oracle) (spec : Mma16816Instruction)
+    (h : s.evalMma16816 geometry thread O spec=.ok next) : EventsExtend s next := by
+  obtain ⟨d,hd⟩:=evalMma16816_data_provenance s next geometry thread O spec h
+  refine ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,.mma16816 (d.record s spec)⟩],?_⟩
+  rw [hd.2.2.2.2.2.2]
+  exact d.emitted_event s geometry thread spec
+
+#print axioms evalMma16816_events_extend
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -162,6 +173,7 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
+  | mma16816 spec => exact evalMma16816_events_extend s next geometry thread O spec h
   | _ => simp [foundationOpcodeReason] at supported
 
 theorem step_events_extend (s : MachineState) (geometry : LaunchGeometry)

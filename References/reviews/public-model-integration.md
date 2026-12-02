@@ -285,3 +285,26 @@ pre_satisfiable 继续提供独立的合法参数/初始内存实例。原 Kerne
 
 
 完整隔离回归于 2026-12-02T12:35:40.185764+00:00 通过。TwoThreadAdd 与 SimpleMegakernel 在当前统一基础模型下均已完成全称正确性、逐 Pre 的共同非空洞性及 Pre 可满足性，正式迁移数量现为 2。此结论不等于完成论文全部 PTX 指令/协议、应用及语义对应认证。
+
+
+### 同步 MMA 接入及矩阵源码解码（本轮完整回归待确认）
+
+Common/PTX/MmaDataRules.lean 连接实际成功求值、逐片段 operand/oracle 查询、
+完整下一状态、真正发出的 MMA 事件和目标寄存器结果。共享 32-lane Mma16816Protocol
+给出的矩阵乘加结果约束直接连接到该事件的真实寄存器结果；未加入正确矩阵/输出回调。
+FiniteRules 与 MatrixRegisterRules 仅提供这次数据连接实际需要的通用有限遍历和寄存器更新事实。
+
+统一准入现接受后台支持的 sync.aligned.m16n8k16.row.col.f32.{f16,bf16}.{f16,bf16}.f32
+寄存器形式，仍保留 CandidateConstraints.mma 的全部参与、匹配和结果约束。
+RunEventRules 对真实 MMA 求值证明事件前缀保持，因此扩展准入没有破坏事件来源链。
+这不是完整矩阵 ISA 或整体 PTX 语义认证。
+
+Frontend/Matrix.lean 解码精确 MMA 形式，保留 D/A/B/C 片段寄存器与 f16/bf16 格式，
+拒绝错误形状、缺失 tuple、重复 D、字面数和未支持限定符。公共 entry 解码已连接 MMA。
+ldmatrix 的 m8n8.b16 x1/x2/x4 解码器也已准备，泛型/shared::cta 及 transpose 保留；
+由于 b16 本身不说明浮点格式，其符号 half 解释必须由显式模型元数据提供，缺失则报错。
+ldmatrix 的统一准入暂未开放，等待其真实读取/寄存器数据连接完成。
+WGMMA、其他尚未接入协议和顺序组合仍未完成；既有异步语义与回归全部保留。
+
+
+同步 MMA 的真实数据/寄存器/协议连接、固定形式准入和 entry 源码解码，以及原有全部组件与两个 Kernel 的闭环，已于 2026-12-02T13:02:25.784572+00:00 通过完整隔离回归。ldmatrix 仍未开放准入：在接入前须修正其对 sm_80+ 非供地址线程的额外地址检查；相关规范见 NVIDIA PTX 9.4 §9.7.16.5.15。完整论文覆盖及语义对应认证仍未完成。

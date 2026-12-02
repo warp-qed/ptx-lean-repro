@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "bd854f3acd3c376b55d3767f2b1d1765a0aa4b25",
+  "snapshot_base_commit": "c2ae6814922a8f8b05ead4350a3b71f5e4e75222",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -41,10 +41,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "3314baabe0642c7aa33b863b0c4e7e8d9d421c44de5f9d01f3c88f95dfd68d26",
+      "source_sha256": "b819de9fb2d76490cd81cbc4aa73f480d38d7d249c4c944fd8944f7a6f45f4c0",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "整数/谓词/标量访存/atomic接入；其他协议明确拒绝",
+      "assessment": "整数/谓词/标量访存/atomic 与支持的同步 m16n8k16 MMA 接入；其他未完成协议明确拒绝",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -295,7 +295,7 @@
     {
       "module": "Common.PTX.ComponentConsistency",
       "path": "Common/PTX/ComponentConsistency.lean",
-      "source_sha256": "81f65d873867f77d33978b4eccef4b45723599c6273afee85166a96465250c7f",
+      "source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
       "public_root_reachable": true,
       "integration_group": "同图内存/一致性",
       "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
@@ -317,7 +317,7 @@
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "整数/谓词/标量访存/atomic接入；其他协议明确拒绝",
+      "assessment": "整数/谓词/标量访存/atomic 与支持的同步 m16n8k16 MMA 接入；其他未完成协议明确拒绝",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Admission",
@@ -474,6 +474,18 @@
       ]
     },
     {
+      "module": "Common.PTX.FiniteRules",
+      "path": "Common/PTX/FiniteRules.lean",
+      "public_root_reachable": true,
+      "integration_group": "矩阵求值数据连接",
+      "assessment": "实际 MMA 数据、事件或寄存器连接需要的通用定义和引理；待本轮完整回归",
+      "semantic_correspondence_certified": false,
+      "source_sha256": "bf7704b8493114b97f7c3d6f43909291435df43462ef95b5a03009682da685ac",
+      "imports": [
+        "Common.PTX.Finite"
+      ]
+    },
+    {
       "module": "Common.PTX.Instruction",
       "path": "Common/PTX/Instruction.lean",
       "source_sha256": "175ee9b7f60f04326600430fee5bc0f85d35522173a5166cba9b551d9ddcfc0e",
@@ -618,6 +630,19 @@
       ]
     },
     {
+      "module": "Common.PTX.MatrixRegisterRules",
+      "path": "Common/PTX/MatrixRegisterRules.lean",
+      "public_root_reachable": true,
+      "integration_group": "矩阵求值数据连接",
+      "assessment": "实际 MMA 数据、事件或寄存器连接需要的通用定义和引理；待本轮完整回归",
+      "semantic_correspondence_certified": false,
+      "source_sha256": "73bd2bb898929a97de6cdba9ea13dc1548937b42eb263cf0d1950d2175816f39",
+      "imports": [
+        "Common.PTX.MmaMachine",
+        "Mathlib.Data.List.Nodup"
+      ]
+    },
+    {
       "module": "Common.PTX.Memory",
       "path": "Common/PTX/Memory.lean",
       "source_sha256": "c02512455a551931c4c0f1c1441519f3d129d886f09bdafc716219230550aaad",
@@ -694,12 +719,26 @@
       ]
     },
     {
+      "module": "Common.PTX.MmaDataRules",
+      "path": "Common/PTX/MmaDataRules.lean",
+      "public_root_reachable": true,
+      "integration_group": "矩阵求值数据连接",
+      "assessment": "实际 MMA 数据、事件或寄存器连接需要的通用定义和引理；待本轮完整回归",
+      "semantic_correspondence_certified": false,
+      "source_sha256": "2d0f5ccbca2264536a79890f8421dba0f1ae6f07fd7542753a8df56c0cfa5727",
+      "imports": [
+        "Common.PTX.MmaProtocol",
+        "Common.PTX.FiniteRules",
+        "Common.PTX.MatrixRegisterRules"
+      ]
+    },
+    {
       "module": "Common.PTX.MmaFragments",
       "path": "Common/PTX/MmaFragments.lean",
       "source_sha256": "671c28dc058eb786485c7a8c1d2b25110b1a31dbaed59a6f589c81e92c497a26",
       "public_root_reachable": true,
       "integration_group": "MMA",
-      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Packing"
@@ -711,7 +750,7 @@
       "source_sha256": "8c71b47ab4fc74443a3109590ea32bf9a75343c5da753026ef9167b70b9999d1",
       "public_root_reachable": true,
       "integration_group": "MMA",
-      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Machine",
@@ -724,7 +763,7 @@
       "source_sha256": "160be178156d533a58a7685222f3680afa10c50b07dea4ef1d301ef4a4040b83",
       "public_root_reachable": true,
       "integration_group": "MMA",
-      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Ordering",
@@ -737,7 +776,7 @@
       "source_sha256": "8a3dea99327b26a0fb9fce182e2befe3c0c1da05c95425798d12c520566c4df8",
       "public_root_reachable": true,
       "integration_group": "MMA",
-      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.MmaFragments"
@@ -886,11 +925,12 @@
       "integration_group": "来源引理",
       "assessment": "基础准入内真实step/run事件前缀与成员关系；TwoThreadAdd参数读取实际需要",
       "semantic_correspondence_certified": false,
-      "source_sha256": "280f7e30f697bf1b4feb942795191055dc9fe8eb277b94b93a8fe550d08a7045",
+      "source_sha256": "32c733b0f0e1104839b38c3a01cf03c1aeb694e98427008cdf4daf217e6697df",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
-        "Common.PTX.MemoryDataRules"
+        "Common.PTX.MemoryDataRules",
+        "Common.PTX.MmaDataRules"
       ]
     },
     {
@@ -1264,7 +1304,7 @@
     {
       "module": "Common.PTX",
       "path": "Common/PTX.lean",
-      "source_sha256": "d92afaef624d1648ee6ca6a5af28b1ce60e9f63936570df03f303a3f784262ef",
+      "source_sha256": "914d87866123d9743edd087e188af414cccef3ee64a1d7f8663675913ec474e0",
       "public_root_reachable": true,
       "integration_group": "公共入口",
       "assessment": "导入模型；不等于完成支持范围",
@@ -1336,7 +1376,10 @@
         "Common.PTX.RunEventRules",
         "Common.PTX.PlainEventRules",
         "Common.PTX.AtomicDataRules",
-        "Common.PTX.AtomicOrderingRules"
+        "Common.PTX.AtomicOrderingRules",
+        "Common.PTX.FiniteRules",
+        "Common.PTX.MatrixRegisterRules",
+        "Common.PTX.MmaDataRules"
       ]
     }
   ]

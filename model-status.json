@@ -1949,7 +1949,7 @@
   "unified_entry": {
     "module": "Common/PTX/Consistency.lean",
     "admission": "Common/PTX/Admission.lean",
-    "scope": "foundational integer/predicate/scalar ordinary memory/integer atomics",
+    "scope": "integer/predicate/scalar memory/integer atomics and supported synchronous m16n8k16 MMA register forms",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md"
@@ -1975,7 +1975,8 @@
       "locally_migration_closed": true,
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
-      "checked_at_utc": "2026-12-02T11:06:43.350675+00:00"
+      "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
+      "last_revalidated_at_utc": "2026-12-02T13:02:25.784572+00:00"
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
@@ -2001,7 +2002,8 @@
       "all_candidate_constraints": "same_observed_execution_and_relation_witness_full_regression_passed",
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
-      "checked_at_utc": "2026-12-02T12:35:40.185764+00:00"
+      "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
+      "last_revalidated_at_utc": "2026-12-02T13:02:25.784572+00:00"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2036,5 +2038,21 @@
     "regression": "Tests/MemoryModel/RMWCommunication.lean",
     "full_facet_refinement_certified": false,
     "validation": "full_regression_passed_2026-12-02T12:03:33Z"
+  },
+  "matrix_integration": {
+    "mma_data_protocol_link": "full_regression_passed_2026-12-02T13:02:25.784572+00:00",
+    "mma_frontend": "full_regression_passed_2026-12-02T13:02:25.784572+00:00",
+    "mma_admission": "full_regression_passed_2026-12-02T13:02:25.784572+00:00",
+    "ldmatrix_frontend": "explicit_half_metadata_decoder_locally_checked_entry_configuration_pending",
+    "ldmatrix_admission": false,
+    "ldmatrix_data_link": "pending",
+    "wgmma_admission": false,
+    "sequential_composition": "pending",
+    "ldmatrix_unused_row_review": {
+      "state": "core_correction_required_before_admission",
+      "source": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#warp-level-matrix-instructions-ldmatrix",
+      "finding": "Current backend requires all lane row operands to resolve/own shared storage. For x1/x2 on sm_80+ only supplier lanes consume rows; the all-thread valid-address requirement is stated for sm_75 and below.",
+      "planned_representation": "Preserve actual optional address resolution; require valid owned/aligned rows only for supplying lanes."
+    }
   }
 }

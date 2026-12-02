@@ -67,3 +67,6 @@ import Common.PTX.RunEventRules
 import Common.PTX.PlainEventRules
 import Common.PTX.AtomicDataRules
 import Common.PTX.AtomicOrderingRules
+import Common.PTX.FiniteRules
+import Common.PTX.MatrixRegisterRules
+import Common.PTX.MmaDataRules

@@ -47,7 +47,8 @@ predicate, not the finished paper Consistent API or a semantic certificate.
 Named-count/reduction barriers and other unsupported forms must not pass via
 the full-CTA readiness implication. Remaining protocol/ISA correspondence,
 directional proxy patterns, frontend coverage and composition still require
-implementation and review; all full-model/migration flags remain false. -/
+implementation and review; complete paper coverage and PTX semantic
+correspondence remain uncertified. -/
 structure CandidateConstraints {kernel : KernelLaunch}
     (e : ObservedExecution kernel) (w : ConsistencyWitness) : Prop where
   hardwarePlacement : (w.graph e).PlacementRules kernel.geometry.threads w.hardware

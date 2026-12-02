@@ -9,3 +9,4 @@ import Frontend.Memory
 import Frontend.Entry
 
 import Frontend.Parameters
+import Frontend.Matrix
