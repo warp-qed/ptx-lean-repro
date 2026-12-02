@@ -85,3 +85,5 @@ kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一
 只有通用且被实际证明需要的引理才放 Common；模型覆盖和完成状态见各目录 README 与 model-status.json。
 
 同一个 Kernel 的证明较长时，可以在其目录中分别保留 Proof.lean、CorrectnessProof.lean、NonvacuityProof.lean；PTX、模型、专用布局与所有证明仍同目录，不按证明阶段拆到 Common。
+
+[ScalarMatmul](ScalarMatmul/README.md) 正在接入：42 条实际 PTX、二维线程映射和 K=0 分支均保存在本目录；源码/准入/Pre/数学不变式检查不等于实际循环与端到端闭环，暂不计入迁移数量。

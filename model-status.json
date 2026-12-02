@@ -22,7 +22,8 @@
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "byte footprints and storage namespaces",
@@ -30,7 +31,8 @@
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "scope and memory attributes",
@@ -38,7 +40,8 @@
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "symbolic real byte fragments and typed scalars",
@@ -46,7 +49,8 @@
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "scalar byte codecs and register-value recovery",
@@ -54,7 +58,8 @@
       "implementation": "partial",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "bytewise memory graph and race/taint predicates",
@@ -62,7 +67,8 @@
       "implementation": "partial",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "common memory laws and applicability",
@@ -73,7 +79,8 @@
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "communication, observation and SC-per-location",
@@ -81,7 +88,8 @@
       "implementation": "partial",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "observer consequences",
@@ -89,7 +97,8 @@
       "implementation": "conditional_lemmas",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "full event identity and execution graph",
@@ -97,7 +106,8 @@
       "semantic_review": "pending",
       "module": "Common/PTX/Event.lean",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "launch configuration and allocations",
@@ -105,7 +115,8 @@
       "semantic_review": "pending",
       "module": "Common/PTX/Launch.lean",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "supported instruction inventory and small-step interpreter",
@@ -113,7 +124,8 @@
       "semantic_review": "pending",
       "module": "Common/PTX/Unified.lean",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "release/acquire synchronization",
@@ -121,7 +133,8 @@
       "semantic_review": "pending",
       "module": "Common/PTX/Ordering.lean",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "sc ordering and synchronization",
@@ -129,7 +142,8 @@
       "semantic_review": "pending",
       "module": "Common/PTX/Ordering.lean",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "API synchronization",
@@ -137,19 +151,22 @@
       "semantic_review": "pending",
       "module": "Common/PTX/Ordering.lean",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "base and proxy-preserved causality",
       "implementation": "partial",
       "semantic_review": "pending",
-      "module": "Common/PTX/ProxyOrdering.lean"
+      "module": "Common/PTX/ProxyOrdering.lean",
+      "known_limitations": []
     },
     {
       "name": "proxy and alias fences",
       "implementation": "partial",
       "semantic_review": "pending",
-      "module": "Common/PTX/ProxyOrdering.lean"
+      "module": "Common/PTX/ProxyOrdering.lean",
+      "known_limitations": []
     },
     {
       "name": "barrier and shuffle matching",
@@ -158,7 +175,8 @@
       "module": [
         "Common/PTX/Barrier.lean",
         "Common/PTX/Shuffle.lean"
-      ]
+      ],
+      "known_limitations": []
     },
     {
       "name": "async copy completion groups",
@@ -167,7 +185,8 @@
       "module": [
         "Common/PTX/AsyncCopy.lean",
         "Common/PTX/CopyOrdering.lean"
-      ]
+      ],
+      "known_limitations": []
     },
     {
       "name": "TMA and mbarrier",
@@ -177,7 +196,8 @@
         "Common/PTX/MBarrierLife.lean",
         "Common/PTX/MBarrierProtocol.lean",
         "Common/PTX/MBarrierMachine.lean"
-      ]
+      ],
+      "known_limitations": []
     },
     {
       "name": "WGMMA",
@@ -192,7 +212,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "lean_build_passed": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "complete consistency and observer assembly",
@@ -202,54 +223,63 @@
         "Common/PTX/Consistency.lean",
         "Common/PTX/Admission.lean"
       ],
-      "connected_to_consistent": true
+      "connected_to_consistent": true,
+      "known_limitations": []
     },
     {
       "name": "sequential kernel composition",
       "implementation": "actual_observed_global_handoff_and_stage_contract_composition_TMA_cross_launch_rejected",
       "semantic_review": "full_paper_correspondence_pending",
       "module": "Common/PTX/Sequential.lean",
-      "connected_to_consistent": true
+      "connected_to_consistent": true,
+      "known_limitations": []
     },
     {
       "name": "SimpleMegakernel migration",
       "implementation": "completed_in_current_unified_foundational_model",
-      "semantic_review": "full_paper_correspondence_pending"
+      "semantic_review": "full_paper_correspondence_pending",
+      "known_limitations": []
     },
     {
       "name": "TwoThreadAdd migration",
       "implementation": "completed_in_current_unified_foundational_model",
-      "semantic_review": "full_paper_correspondence_pending"
+      "semantic_review": "full_paper_correspondence_pending",
+      "known_limitations": []
     },
     {
       "name": "scalar arithmetic and unspecified integer outcomes",
       "module": "Common/PTX/Arithmetic.lean",
       "implementation": "partial",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "scalar instruction vocabulary",
       "module": "Common/PTX/Instruction.lean",
       "implementation": "partial",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "generic and state-space address resolution",
       "module": "Common/PTX/Addressing.lean",
       "implementation": "partial",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "oracle-driven scalar load/store events",
       "module": "Common/PTX/Memory.lean",
       "implementation": "partial",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "scalar atomic read-modify-write events",
       "module": "Common/PTX/Atomic.lean",
       "implementation": "partial",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "per-thread finite execution candidates",
@@ -257,7 +287,8 @@
       "implementation": "actual_candidates_connected_to_unified_consistency",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "observer domain and read-payload output map",
@@ -265,25 +296,29 @@
       "implementation": "implemented_construction_semantic_review_pending",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "async group identities and completion edges",
       "module": "Common/PTX/AsyncGroups.lean",
       "implementation": "partial_actual_copy_bulk_wgmma_identities_and_group_completion_edges_full_correspondence_pending",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "mbarrier count and primary/conditional phase algebra",
       "module": "Common/PTX/MBarrierCounts.lean",
       "implementation": "partial_count_algebra_with_successful_update_invariant",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "exact real exponential logarithm and square-root scalar backend",
       "module": "Common/PTX/RealFunctions.lean",
       "implementation": "partial_unary_backend_form_validation_and_domain_correspondence_pending",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "typed scalar and symbolic-byte oracle answers",
@@ -292,7 +327,8 @@
         "Common/PTX/Memory.lean"
       ],
       "implementation": "typed_transport_connected_to_cp_async",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "zero-fill compatible symbolic real byte encoding",
@@ -300,13 +336,15 @@
       "implementation": "canonical_zero_with_real_uniqueness_proof",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "symbolic half/bfloat packed registers",
       "module": "Common/PTX/Packing.lean",
       "implementation": "typed_packing_and_byte_injectivity",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "Ampere m16n8k16 floating MMA",
@@ -319,7 +357,8 @@
       "implementation": "backend_fragment_bijections_and_actual_warp_group_value_constraints_ldmatrix_pending",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "m8n8.b16 half/bfloat ldmatrix",
@@ -331,12 +370,14 @@
       "implementation": "backend_scalar_reads_explicit_order_permutations_and_actual_row_supplier_matching",
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "instruction qualifier target register-width and ABI validation",
       "implementation": "not_implemented_as_complete_layer",
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "linear bulk-copy data backend",
@@ -378,7 +419,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "async copy component regression tests",
@@ -389,7 +431,8 @@
       "connected_to_consistent": false,
       "lean_build_passed": true,
       "semantic_tests_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "byte-unit 16B-sector swizzle permutation",
@@ -399,7 +442,8 @@
       "connected_to_event_graph": false,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "WGMMA descriptor and canonical byte offsets",
@@ -423,7 +467,8 @@
       "module": "Tests/MemoryModel/SharedLayout.lean",
       "implementation": "eleven_unit_and_official_table_regressions_not_end_to_end",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "immutable 2D tiled tensor-map abstraction",
@@ -459,7 +504,8 @@
       "module": "Tests/MemoryModel/Tma2D.lean",
       "implementation": "nine_component_tests_not_end_to_end",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "integrated copy and mbarrier phase causality component",
@@ -484,7 +530,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "WGMMA sync aligned control protocol",
@@ -524,7 +571,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "WGMMA collective shared operand read partition",
@@ -533,7 +581,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "WGMMA actual input and symbolic result instruction backend",
@@ -559,7 +608,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "WGMMA actual fragment matrix arithmetic",
@@ -568,7 +618,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "WGMMA data component regressions",
@@ -577,7 +628,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "WGMMA computed register fence and group-wait lifetime guard",
@@ -588,7 +640,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "proxy fence instruction lowering and endpoint coverage",
@@ -609,7 +662,8 @@
       "module": "Tests/MemoryModel/ProxyFence.lean",
       "implementation": "twelve_direction_space_owner_range_register_tests_not_end_to_end",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "WGMMA register guard component regressions",
@@ -618,7 +672,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "connected_to_consistent": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "bulk own-completion event and validated phase-history regressions",
@@ -627,7 +682,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "WGMMA shared operand and completion causality",
@@ -666,7 +722,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "asynchronous API completion and observer causality",
@@ -688,7 +745,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "tensor-map read completion and generic descriptor storage reuse",
@@ -710,7 +768,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "actual rf co and async origin endpoint structure",
@@ -721,7 +780,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "single graph assembly of implemented execution constraints",
@@ -748,7 +808,8 @@
       "connected_to_component_consistency": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "cross CTA proxy fence regression",
@@ -757,7 +818,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "paired directional generic to tensormap publication",
@@ -782,7 +844,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "explicit mbarrier form and resolved object owner legality",
@@ -808,7 +871,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "cp.async actual backend event and query theorems",
@@ -850,7 +914,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified."
+      "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
+      "known_limitations": []
     },
     {
       "name": "actual executor generated exit component assembly witness",
@@ -878,7 +943,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "known_limitations": []
     },
     {
       "name": "remote bulk WGMMA completion scope and proxy regressions",
@@ -919,7 +985,8 @@
       "connected_to_step": false,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "volatile warp special-register sampling and placement constraints",
@@ -951,7 +1018,8 @@
       "connected_to_component_consistency": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "source operands and nonbulk async instruction decoding",
@@ -980,7 +1048,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "bulk copy and incoming tiled 2D TMA source decoding",
@@ -1006,7 +1075,8 @@
       "connected_to_component_consistency": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "bulk and tensor source completion regressions",
@@ -1016,7 +1086,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "pinned reusable PTX source syntax serialization",
@@ -1079,7 +1150,8 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "entry scalar integer branch and special-register source decoding",
@@ -1121,7 +1193,8 @@
       "connected_to_step": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "known_limitations": []
     },
     {
       "name": "partial flat entry-body indexing and proof-carrying extraction",
@@ -1988,7 +2061,7 @@
       "known_limitations": [
         "whole module/target/ABI admission still incomplete",
         "unconnected protocols explicitly rejected; existing extensions preserved",
-        "both old kernels still require common-model migration",
+        "Old TwoThreadAdd and SimpleMegakernel migrations are closed under current admitted unified scope; full paper applications and correspondence remain incomplete",
         "full paper correspondence and composition unfinished"
       ]
     },
@@ -2046,6 +2119,28 @@
       "semantic_review": "pending",
       "known_limitations": [
         "Full paper scope, application closures and semantic correspondence remain incomplete."
+      ]
+    },
+    {
+      "name": "plain integer conversion and actual placement-aware operand bridge",
+      "module": [
+        "Common/PTX/IntegerConversion.lean",
+        "Frontend/IntegerConversion.lean",
+        "Tests/Execution/IntegerConversion.lean",
+        "Tests/Frontend/IntegerConversion.lean"
+      ],
+      "implementation": "plain_integer_source_sign_extension_or_truncation_actual_source_operand_placement_query_event_and_typed_register_destination",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "full_regression_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/integer-conversion.md",
+      "known_limitations": [
+        "Supports exact physical register widths and signed/unsigned 16/32/64 instruction types only",
+        "Saturating, floating, byte and larger-physical-register conversions explicitly rejected",
+        "Full paper scalar ISA and hardware correspondence remain incomplete"
       ]
     }
   ],
@@ -2113,7 +2208,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T18:13:10.733181+00:00",
+      "last_revalidated_at_utc": "2026-12-02T18:54:58.826434+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
     },
     "SimpleMegakernel": {
@@ -2141,7 +2236,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T18:13:10.733181+00:00"
+      "last_revalidated_at_utc": "2026-12-02T18:54:58.826434+00:00"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2153,7 +2248,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-02T18:13:10.733181+00:00",
+      "last_revalidated_at_utc": "2026-12-02T18:54:58.826434+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2169,6 +2264,21 @@
       "all_candidate_constraints": "all_22_fields_one_final_graph_and_relation_witness_full_regression_passed",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T18:13:10.733181+00:00"
+    },
+    "ScalarMatmul": {
+      "model": "Kernels/ScalarMatmul/Kernel.lean",
+      "proof": "Kernels/ScalarMatmul/Proof.lean",
+      "source_and_parameter_layout": "full_regression_passed_2026-12-02T18:54:58.826434+00:00",
+      "unified_admission": "full_regression_passed_2026-12-02T18:54:58.826434+00:00",
+      "pre_satisfiable": "ordinary_K_and_K_zero_concrete_launch_arbitrary_real_inputs_full_regression_passed_2026-12-02T18:54:58.826434+00:00",
+      "thread_mapping_and_mathematical_accumulation": "full_regression_passed_2026-12-02T18:54:58.826434+00:00",
+      "actual_complete_trace_normal_form": "not_implemented",
+      "universal_correctness": false,
+      "joint_nonvacuity": false,
+      "migration_complete": false,
+      "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
+      "next_dependency": "Actual six-parameter prefix and finite FMA loop; same Consistent input reads and output Observer, per-Pre joint nonvacuity.",
+      "last_revalidated_at_utc": "2026-12-02T18:54:58.826434+00:00"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2193,6 +2303,21 @@
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
+      "complete_paper_semantic_correspondence_certified": false
+    },
+    "Elementwise": {
+      "model": "Kernels/Elementwise/Kernel.lean",
+      "proof": [
+        "Kernels/Elementwise/Proof.lean",
+        "Kernels/Elementwise/CorrectnessProof.lean",
+        "Kernels/Elementwise/NonvacuityProof.lean"
+      ],
+      "universal_correctness": "Elementwise.universal_correctness",
+      "joint_nonvacuity": "Elementwise.joint_nonvacuity",
+      "pre_satisfiable": "Elementwise.pre_satisfiable",
+      "combined": "Elementwise.correctness_and_nonvacuity",
+      "checked": true,
+      "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false
     }
   },
@@ -2234,6 +2359,8 @@
     "other_real_arithmetic": "explicitly_rejected_pending_connection",
     "float_atomics": "still_explicitly_rejected_by_unchanged_integer_raw_atomic_gate",
     "float_bit_reinterpretation": "unsupported; original raw/real codec boundary retained",
-    "numerical_scope": "paper exact-real abstraction; no IEEE numerical accuracy claim"
+    "numerical_scope": "paper exact-real abstraction; no IEEE numerical accuracy claim",
+    "integer_conversion": "plain_signed_unsigned_16_32_64_exact_register_width_backend_frontend_placement_events_and_admission_full_regression_passed_2026-12-02T18:54:58.826434+00:00",
+    "integer_conversion_review": "References/reviews/integer-conversion.md"
   }
 }

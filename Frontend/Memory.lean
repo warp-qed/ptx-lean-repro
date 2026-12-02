@@ -1,5 +1,6 @@
 import Frontend.Scalar
 import Frontend.Real
+import Frontend.IntegerConversion
 import Frontend.Matrix
 import Frontend.Wgmma
 import Frontend.MBarrier
@@ -143,6 +144,7 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   | "fma" :: _ => decodeEntryRealOpcode env opcode operands
   | ["mov","f32"] | ["mov","f64"] => decodeEntryRealOpcode env opcode operands
   | "mad" :: _ => decodeIntegerMadOpcode env opcode operands
+  | "cvt" :: _ => decodeIntegerConversionOpcode env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands
   | "mbarrier" :: _ => decodeMBarrierOpcode env opcode operands
   | _ => decodeEntryScalarOpcode env labels opcode operands

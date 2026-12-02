@@ -79,6 +79,13 @@ theorem evalScalar_events_extend (s next : MachineState) (geometry : LaunchGeome
     subst next
     obtain ⟨tail,he⟩ := readMoveOperand_events_extend s state geometry thread O source v hsource
     exact ⟨tail,he⟩
+  case integerConvert conversion dst source =>
+    obtain ⟨⟨v,state⟩,hsource,h⟩ := bind_success _ _ _ h
+    obtain ⟨checked,_,h⟩ := bind_success _ _ _ h
+    simp only [pure,Except.pure,Except.ok.injEq] at h
+    subst next
+    obtain ⟨tail,he⟩ := readMoveOperand_events_extend s state geometry thread O source v hsource
+    exact ⟨tail,he⟩
   case integerBinary op signed width dst a b =>
     obtain ⟨av,_,h⟩ := bind_success _ _ _ h
     obtain ⟨ab,_,h⟩ := bind_success _ _ _ h

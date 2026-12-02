@@ -135,6 +135,11 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
       let (value,state) ← s.readMoveOperand geometry thread oracle source
       let value ← requireType type value
       return state.advance.write dst value
+  | .integerConvert conversion dst source =>
+      let (value,state) ← s.readMoveOperand geometry thread oracle source
+      let bitsValue ← bits conversion.sourceWidth.bits value
+      return state.advance.write dst (.bits conversion.destinationWidth.bits
+        (conversion.apply bitsValue))
   | .integerBinary op signed width dst a b =>
       let av ← bits width.bits (← s.operand geometry thread a)
       let bv ← bits width.bits (← s.operand geometry thread b)

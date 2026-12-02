@@ -21,7 +21,7 @@ def optionalOperandRegisters (operand : Option Operand) : List Register :=
   operand.toList.flatMap Operand.registers
 
 def ScalarOpcode.registerFootprint : ScalarOpcode → RegisterFootprint
-  | .move _ dst source => ⟨source.registers, [dst]⟩
+  | .move _ dst source | .integerConvert _ dst source => ⟨source.registers, [dst]⟩
   | .integerBinary _ _ _ dst a b => ⟨a.registers ++ b.registers, [dst]⟩
   | .integerUnary _ _ dst source => ⟨source.registers, [dst]⟩
   | .shift _ _ _ dst a count => ⟨a.registers ++ count.registers, [dst]⟩

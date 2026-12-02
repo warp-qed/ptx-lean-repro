@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "8bb41fbbbdae22c5f016640fda4cf55b913f0d0a",
+  "snapshot_base_commit": "402a3a57d52bbddea16ac6603f9372764aaf34c4",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -127,7 +127,7 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "a4a480522c26eab868691a210e86de171c74ea47a69ce0aae49165a3707447ca",
+      "source_sha256": "350ece3786e6a1922bd61302907c3d65ea28552d37881a7332586b06483cc364",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
       "assessment": "基础指令、普通 f32/f64 访存、f32/f64 move/有舍入标签的普通 FMA、同步 MMA/ldmatrix/受保护 WGMMA 与控制；其余未连接形式明确拒绝，原全部组件约束保留；本轮完整回归待完成",
@@ -574,15 +574,27 @@
     {
       "module": "Common.PTX.Instruction",
       "path": "Common/PTX/Instruction.lean",
-      "source_sha256": "175ee9b7f60f04326600430fee5bc0f85d35522173a5166cba9b551d9ddcfc0e",
+      "source_sha256": "da43f767233acdc36ce4bc1d76d8b297d624e0236da86c0ab10d4e1e5d751913",
       "public_root_reachable": true,
       "integration_group": "统一执行",
       "assessment": "公共step/run已分派；未开放形式仍保留",
       "semantic_correspondence_certified": false,
       "imports": [
-        "Common.PTX.Arithmetic",
+        "Common.PTX.IntegerConversion",
         "Common.PTX.RealFunctions",
         "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.IntegerConversion",
+      "path": "Common/PTX/IntegerConversion.lean",
+      "source_sha256": "ca297edcd06605bd2e21955e23d3fe1c0be5670d478003cb39eccbf5d06a2a0e",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "实际整数 cvt 的指令宽度符号/零扩展及截断；特殊寄存器保持真实读取事件",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Arithmetic"
       ]
     },
     {
@@ -720,7 +732,7 @@
     {
       "module": "Common.PTX.Machine",
       "path": "Common/PTX/Machine.lean",
-      "source_sha256": "08b124bc0f85b39768dbada1c545f555761ae24272ceac6227384db45386384e",
+      "source_sha256": "325803059b86568ad47037685e33b61cb977273d8e70eab5d3eb4f2bae82f21d",
       "public_root_reachable": true,
       "integration_group": "统一执行",
       "assessment": "公共step/run已分派；未开放形式仍保留",
@@ -1003,7 +1015,7 @@
     {
       "module": "Common.PTX.RegisterAccess",
       "path": "Common/PTX/RegisterAccess.lean",
-      "source_sha256": "158a469f9179ca04bb09da32d6effb6007c4dde5af88ace25e682e2b8a1d8b97",
+      "source_sha256": "b950e83903145ecc2810419bf8b7c8083b3b54a8858b0bf83a6b0f8168a26f4e",
       "public_root_reachable": true,
       "integration_group": "寄存器依赖",
       "assessment": "真实寄存器访问描述，WGMMA保护使用；不生成同步",
@@ -1042,7 +1054,7 @@
       "integration_group": "来源引理",
       "assessment": "从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序",
       "semantic_correspondence_certified": false,
-      "source_sha256": "e88871ec8e5d3e1bf58fc41de906ddb7a3c44cb60694af0470423159962592dc",
+      "source_sha256": "1677e22fae19a636a7b30ba6ca9083f8b6d21210747e8292e9251c0031447975",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
@@ -1463,5 +1475,5 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T18:13:10.733181+00:00"
+  "last_full_regression_utc": "2026-12-02T18:54:58.826434+00:00"
 }

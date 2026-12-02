@@ -35,6 +35,10 @@ def foundationMoveType : ScalarType → Bool
 def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
   | .move type _ _ =>
       if foundationMoveType type then none else some "move type is outside foundational admission"
+  | .integerConvert conversion _ _ =>
+      if foundationIntegerWidth conversion.sourceWidth &&
+          foundationIntegerWidth conversion.destinationWidth then none
+      else some "integer conversion requires supported instruction widths"
   | .integerBinary op signed width _ _ _ =>
       if foundationIntegerWidth width &&
           (match op with | .bitAnd | .bitOr | .bitXor => !signed | _ => true)

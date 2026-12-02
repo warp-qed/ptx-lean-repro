@@ -889,3 +889,11 @@ NonvacuityProof.lean 构造每个 Pre 输入对应的实际 oracle、完成运�
 完整隔离回归于 2026-12-02T18:13:10.733181+00:00 通过，包含全部保留测试、七份 Kernel 证明文件及全项目公理依赖审计。Elementwise.universal_correctness、joint_nonvacuity 与 correctness_and_nonvacuity 均在同一公共模型下通过；见证满足完整 22 个 CandidateConstraints 字段，且对每个满足 Pre 的启动构造实际完整执行。Pre 的独立可满足性实例继续成立。
 
 当前正式迁移为 3 个 Kernel：自定义入门例 TwoThreadAdd，以及论文应用 SimpleMegakernel、Elementwise。论文七类应用中闭环 2 类，不把自定义例计为论文应用。全论文机制覆盖/语义对应标记仍为 false。后续实际依赖为 ScalarMatmul 的整数转换指令、实际循环与累积不变式；没有继续新增异步专题测试或见证。
+
+### ScalarMatmul 依赖与整数转换接入（完整回归待确认）
+
+Common/PTX/IntegerConversion.lean 保留源/目标符号与宽度，定义 plain integer cvt 的源符号扩展、零扩展与低位截断。实际 evalScalar 经 readMoveOperand 读取，保留 volatile placement oracle 和事件；寄存器访问足迹、事件前缀与统一准入同步接入。Frontend/IntegerConversion.lean 仅开放 exact physical width 的 16/32/64 位整数转换，其他类型和修饰符显式拒绝。原 22 个约束和所有异步语义不变。
+
+Kernels/ScalarMatmul 同目录保存 42 条源码、AST、真实公共指令列表、二维布局、Pre/Post 与专用证明。源码/参数布局/准入、普通 K 与 K=0 的 Pre 实例、二维覆盖/唯一性、数学累积不变式已单独检查；实际有限循环、全称正确性和每输入共同非空洞性仍缺失，正式闭环数保持 3。矩阵偏移使用 u64，没有额外施加矩阵总元素数小于 2^32 的限制。
+
+上述整数转换接入与 ScalarMatmul 源码/ABI/准入/Pre/数学不变式已于 2026-12-02T18:54:58.826434+00:00 通过完整隔离回归，包含既有全部异步测试、三项已闭环 Kernel、八份 Kernel 证明文件及全项目公理依赖审计。ScalarMatmul 的实际循环和端到端定理仍未完成，不计入正式迁移数量；数量仍为 3，其中论文应用 2 类。

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T18:13:10.733181+00:00",
+  "checked_at_utc": "2026-12-02T18:54:58.826434+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -4600,6 +4600,14 @@
     "PTX.Model.IntegerComparison.lt.sizeOf_spec": [],
     "PTX.Model.IntegerComparison.ne.sizeOf_spec": [],
     "PTX.Model.IntegerComparison.ofNat_ctorIdx": [],
+    "PTX.Model.IntegerConversion.apply.eq_1": [
+      "propext"
+    ],
+    "PTX.Model.IntegerConversion.mk.inj": [],
+    "PTX.Model.IntegerConversion.mk.injEq": [
+      "propext"
+    ],
+    "PTX.Model.IntegerConversion.mk.sizeOf_spec": [],
     "PTX.Model.IntegerOutcome.Allows.eq_1": [],
     "PTX.Model.IntegerOutcome.Allows.eq_2": [],
     "PTX.Model.IntegerOutcome.unspecified.sizeOf_spec": [],
@@ -6033,6 +6041,11 @@
       "propext"
     ],
     "PTX.Model.MachineState.evalScalar.eq_14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.evalScalar.eq_15": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -7747,6 +7760,21 @@
       "propext"
     ],
     "PTX.Model.ScalarOpcode.integerBinary.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarOpcode.integerConvert.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarOpcode.integerConvert.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarOpcode.integerConvert.sizeOf_spec": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -10551,6 +10579,11 @@
     "PTX.Model.instDecidableEqIntegerBinary._proof_2": [],
     "PTX.Model.instDecidableEqIntegerComparison._proof_1": [],
     "PTX.Model.instDecidableEqIntegerComparison._proof_2": [],
+    "PTX.Model.instDecidableEqIntegerConversion.decEq._proof_1": [],
+    "PTX.Model.instDecidableEqIntegerConversion.decEq._proof_2": [],
+    "PTX.Model.instDecidableEqIntegerConversion.decEq._proof_3": [],
+    "PTX.Model.instDecidableEqIntegerConversion.decEq._proof_4": [],
+    "PTX.Model.instDecidableEqIntegerConversion.decEq._proof_5": [],
     "PTX.Model.instDecidableEqIntegerOutcome.decEq._proof_1": [],
     "PTX.Model.instDecidableEqIntegerOutcome.decEq._proof_2": [],
     "PTX.Model.instDecidableEqIntegerOutcome.decEq._proof_3": [],
@@ -11475,6 +11508,9 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.signed_32_to_64_negative": [
+      "propext"
+    ],
     "PTX.Model.singletonFootprint._proof_1": [
       "Quot.sound",
       "propext"
@@ -11606,6 +11642,13 @@
     ],
     "PTX.Model.traverseFin_success": [
       "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.unsigned_32_to_64_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.unsigned_64_to_32_value": [
       "propext"
     ],
     "PTX.Model.unsupported_instruction_rejects_consistency": [
@@ -16724,6 +16767,50 @@
       "propext"
     ],
     "PTX.Tests.GeneratedExit.witness.eq_1": [],
+    "PTX.Tests.IntegerConversionExecution.ordinary_conversion_execution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionExecution.scalar_matmul_conversion_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionExecution.unsigned_conversion_preserves_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionExecution.unsupported_width_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionExecution.volatile_conversion_records_actual_sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionFrontend.scalar_matmul_widening_decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionFrontend.signed_source_preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionFrontend.unconnected_conversion_forms_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.IntegerConversionFrontend.volatile_special_register_retained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.MBarrierForms.conditional_parity_wait_valid": [
       "Classical.choice",
       "Quot.sound",
@@ -23370,6 +23457,304 @@
       "propext"
     ],
     "PTX.put.eq_1": [],
+    "ScalarMatmul.Buffer.a.sizeOf_spec": [],
+    "ScalarMatmul.Buffer.b.sizeOf_spec": [],
+    "ScalarMatmul.Buffer.c.sizeOf_spec": [],
+    "ScalarMatmul.Buffer.ofNat_ctorIdx": [],
+    "ScalarMatmul.Params.mk.inj": [],
+    "ScalarMatmul.Params.mk.injEq": [
+      "propext"
+    ],
+    "ScalarMatmul.Params.mk.sizeOf_spec": [],
+    "ScalarMatmul.Pre.aligned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.colCoverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.colNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.inputA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.inputB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.noWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.parameterBytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.rowCoverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.Pre.rowNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.col.eq_1": [],
+    "ScalarMatmul.col_lt_launch": [],
+    "ScalarMatmul.col_word_no_wrap": [
+      "propext"
+    ],
+    "ScalarMatmul.coordinates_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.coordinates_injective._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.coordinates_injective._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.demoParams.eq_1": [],
+    "ScalarMatmul.geometry.eq_1": [],
+    "ScalarMatmul.initialFor.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.initialFor_inputA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.initialFor_inputB": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.initialFor_parameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.initialFor_pre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.instDecidableEqBuffer._proof_1": [],
+    "ScalarMatmul.instDecidableEqBuffer._proof_2": [],
+    "ScalarMatmul.instruction_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.kernel.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_6": [
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte._proof_7": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrixByte.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrix_byte_at_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrix_byte_at_cell._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.matrix_byte_at_cell._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.memory._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "ScalarMatmul.memory.eq_1": [
+      "propext"
+    ],
+    "ScalarMatmul.outputThread._proof_1": [
+      "propext"
+    ],
+    "ScalarMatmul.outputThread._proof_2": [
+      "propext"
+    ],
+    "ScalarMatmul.outputThread._proof_3": [],
+    "ScalarMatmul.outputThread._proof_4": [],
+    "ScalarMatmul.outputThread._proof_5": [],
+    "ScalarMatmul.outputThread._proof_6": [],
+    "ScalarMatmul.output_thread_col": [
+      "propext"
+    ],
+    "ScalarMatmul.output_thread_row": [
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_10": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_7": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_8": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameterByte._proof_9": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameter_allocation_has_padding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.parameter_symbols_from_source_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.partialProduct.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.partial_product_final": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.partial_product_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.partial_product_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.pre_satisfiable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.product.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.program_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.row.eq_1": [],
+    "ScalarMatmul.row_lt_launch": [],
+    "ScalarMatmul.row_word_no_wrap": [
+      "propext"
+    ],
+    "ScalarMatmul.source_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.zeroInnerParams.eq_1": [],
+    "ScalarMatmul.zero_inner_pre_satisfiable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ScalarMatmul.zero_inner_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.AtomicOrderOK.eq_1": [
       "propext"
     ],
@@ -27379,6 +27764,11 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Common.PTX.RunEventRules.0.PTX.Model.MachineState.evalScalar.match_13.eq_15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Common.PTX.RunEventRules.0.PTX.Model.MachineState.evalScalar.match_13.eq_2": [
       "Classical.choice",
       "Quot.sound",
@@ -28143,6 +28533,27 @@
       "propext"
     ],
     "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_8": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.PTX.Model.Source.realSourceOperand.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.PTX.Model.Source.realSourceOperand.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.PTX.Model.Source.realSourceOperand.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.PTX.Model.Source.realSourceOperand.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.ScalarMatmul.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.ScalarMatmul.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.ScalarMatmul.Proof.0.ScalarMatmul.memory.match_1.eq_3": [
       "propext"
     ],
     "_private.Kernels.SimpleMegakernel.Proof.0.SimpleMegakernel.Earlier.match_1.eq_1": [],
@@ -28991,6 +29402,21 @@
     "_private.Tests.Execution.GeneratedExit.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
       "propext"
     ],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.MachineState.bits.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.MachineState.bits.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_1": [],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_2": [],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_3": [],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_4": [],
+    "_private.Tests.Execution.IntegerConversion.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_5": [],
     "_private.Tests.Execution.Placement.0.PTX.Model.ExecutionGraph.PlacementRules.match_1.eq_1": [],
     "_private.Tests.Execution.Placement.0.PTX.Model.ExecutionGraph.PlacementRules.match_1.eq_2": [],
     "_private.Tests.Execution.TmaZeroFill.0.Except.map.match_1.eq_1": [],
@@ -29510,7 +29936,7 @@
     "Common/PTX.lean": "54f1d330ca5651c27a38970e58f0dd848197e7068520c6de79113af9f884ee32",
     "Common/PTX/Address.lean": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
-    "Common/PTX/Admission.lean": "a4a480522c26eab868691a210e86de171c74ea47a69ce0aae49165a3707447ca",
+    "Common/PTX/Admission.lean": "350ece3786e6a1922bd61302907c3d65ea28552d37881a7332586b06483cc364",
     "Common/PTX/Arithmetic.lean": "53061683f64e4705f00620c61bea8427fd323ea5e88767c585c5f89ad37156f3",
     "Common/PTX/AsyncCompletionProvenance.lean": "54e229f733c3dde83e1bb9a8155613613a2eab4a70d8761750c04ae4226f8f49",
     "Common/PTX/AsyncCopy.lean": "91de37f24480c97e4162b2ea84c5480c1727291b186715a6e2a54be01a7a224c",
@@ -29544,7 +29970,8 @@
     "Common/PTX/Execution.lean": "6a98169f9e5ca6cc7e62759b9130c3f9dae21ddb81a4771e26243528c538c190",
     "Common/PTX/Finite.lean": "b6cbc1621c46ce6c707e5efc359a6c8357f5b851ff9266b1b1e3e07e15266e77",
     "Common/PTX/FiniteRules.lean": "bf7704b8493114b97f7c3d6f43909291435df43462ef95b5a03009682da685ac",
-    "Common/PTX/Instruction.lean": "175ee9b7f60f04326600430fee5bc0f85d35522173a5166cba9b551d9ddcfc0e",
+    "Common/PTX/Instruction.lean": "da43f767233acdc36ce4bc1d76d8b297d624e0236da86c0ab10d4e1e5d751913",
+    "Common/PTX/IntegerConversion.lean": "ca297edcd06605bd2e21955e23d3fe1c0be5670d478003cb39eccbf5d06a2a0e",
     "Common/PTX/Launch.lean": "594d181ddc743728a782695add860818aa9d43970efca6c82ffec113a9d45f9b",
     "Common/PTX/LdMatrixDataRules.lean": "47ba2a0b3b64997a508af3733c9069ad66c66db7b186dc7f481072815a5fa7e2",
     "Common/PTX/LdMatrixMachine.lean": "626fd946d789a18a3fdc039f5bef4eb4c6414d1a99e5e7b942fed84561c971bf",
@@ -29555,7 +29982,7 @@
     "Common/PTX/MBarrierMachine.lean": "3c16321e2c28ace2aa0fd758e6c115cc86b396ff64c4fa1d550a12c131efd9ec",
     "Common/PTX/MBarrierProtocol.lean": "495882741f3408716d2b17995f634f5308b5f5f8d670c7001003690104181aac",
     "Common/PTX/MBarrierTypes.lean": "d76bf54cc3885b655cace25045d368dbb7ff55b8bc46d426835027915429066d",
-    "Common/PTX/Machine.lean": "08b124bc0f85b39768dbada1c545f555761ae24272ceac6227384db45386384e",
+    "Common/PTX/Machine.lean": "325803059b86568ad47037685e33b61cb977273d8e70eab5d3eb4f2bae82f21d",
     "Common/PTX/MatrixRegisterRules.lean": "723ce3cc2deee856f06bdd9a45fc373576b5c616e0389b3adf7d508fb425f27f",
     "Common/PTX/Memory.lean": "c02512455a551931c4c0f1c1441519f3d129d886f09bdafc716219230550aaad",
     "Common/PTX/MemoryAccessRules.lean": "20fd350ba50bc43154b015b44acec6de38c0c5a0c076ac578ee08c06b6d321d1",
@@ -29577,10 +30004,10 @@
     "Common/PTX/ProxyFenceMachine.lean": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
     "Common/PTX/ProxyOrdering.lean": "4d73509f55cc30884b8863c68eadaee4de1734e3d5492a75dd753312968010cb",
     "Common/PTX/RealFunctions.lean": "9a65d6a3971dfa105c22dd5e389cc600a3fb54390937a2df8d8d29ba9325f4df",
-    "Common/PTX/RegisterAccess.lean": "158a469f9179ca04bb09da32d6effb6007c4dde5af88ace25e682e2b8a1d8b97",
+    "Common/PTX/RegisterAccess.lean": "b950e83903145ecc2810419bf8b7c8083b3b54a8858b0bf83a6b0f8168a26f4e",
     "Common/PTX/RelationWellFormed.lean": "d7aae71fd22c64d3c83053e8e051f07c921d2b41afb39753ba29475a8facf887",
     "Common/PTX/Relations.lean": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
-    "Common/PTX/RunEventRules.lean": "e88871ec8e5d3e1bf58fc41de906ddb7a3c44cb60694af0470423159962592dc",
+    "Common/PTX/RunEventRules.lean": "1677e22fae19a636a7b30ba6ca9083f8b6d21210747e8292e9251c0031447975",
     "Common/PTX/RunRules.lean": "b4235a75f6f17294fc9d4cc7e8c470068fa7384220682a4e0182e651ffebf16f",
     "Common/PTX/Scope.lean": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
     "Common/PTX/Sequential.lean": "d83c9ea215b0ed8818a5cbe98dbd945344b4c6be55424298d62d81b1750a8706",
@@ -29616,11 +30043,12 @@
     "Frontend/Async.lean": "fa0a17a2bfe182ebeb4604f5ecedc113069657b81a6fe0e97c1249d203faa516",
     "Frontend/Bulk.lean": "a9277b5efe8380ba173e950ab80d251db1c60d8205d789476cebf57cbbdce830",
     "Frontend/Entry.lean": "27dedf9fa417bdc3d3954905b769c95419ac7b5dde2005ac80b3f934267a1757",
+    "Frontend/IntegerConversion.lean": "1c45081cf42f4664cf6838c9153c624332bdb8753a4e04b7709f6a505e5e5e33",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
     "Frontend/MBarrier.lean": "9732f8a8d392bc5d681a5863e010b4100b673370a9fab7afcc7320f9ba58115d",
     "Frontend/Matrix.lean": "3c6607057f3c41d731bfe9ab1eed3c81e797fc650f77ad5fd92d5bde93d4e890",
     "Frontend/MatrixContext.lean": "75749e9042de471b44917307ab7389348fc1552efdf089bd2e45dab197b7a807",
-    "Frontend/Memory.lean": "ad496996c56de15f6f5abad4462caba7fd242281898854981e559a2fee2f6a69",
+    "Frontend/Memory.lean": "a1cfa25bc391aa8328391bee02bef12ca6c79effe18d3d3d82ef321777cb2dc2",
     "Frontend/Operands.lean": "af84b36af5e12a0c8ffea6d10e7bcc16bab11400bb3d3ab861c43508db6eadae",
     "Frontend/Parameters.lean": "709f76f763a7d9fbdc7115059f5f08af5e3fd933563219a1083e56e76e9946a9",
     "Frontend/README.md": "1c6db26fb1d6e5722af4be91d39aac6383df35fc71258cbabfb08a467d4fc608",
@@ -29637,7 +30065,7 @@
     "Frontend/vendor/tx_verify/export_lean.py": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
     "Frontend/vendor/tx_verify/lean_wrap.py": "a76dd75058f321ae95175be86a2fd8e4e1f30f74878652ef7d590decc5ffda39",
     "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
-    "Kernels.lean": "b8a082053066767617854f6ba6d3b9a23eb23294375b0e0ee996b6de48923cec",
+    "Kernels.lean": "ac33db66fddaa71ba34aa1004d5d1b562b32c7faa566985409899ed461a53d99",
     "Kernels/Elementwise/CorrectnessProof.lean": "2bdcdccc9296d210d1dba4b68a1b436a6d11745ef684c04fab129cd7fb638b87",
     "Kernels/Elementwise/Kernel.lean": "1f3e055238dafa7ebb9d0f0ea41418d0db54ca992343c43e2ef95bb8a1b652e8",
     "Kernels/Elementwise/NonvacuityProof.lean": "01ddf89bc9e791fe667199eec1aec011a2906be6c46bf46c74c0558020b33c30",
@@ -29646,7 +30074,13 @@
     "Kernels/Elementwise/README.md": "542eae340bc969a4dd427d6fbb1155e324348015ffd28269ef584311200d0f27",
     "Kernels/Elementwise/export_kernel.py": "488788bfada1d9a0d9f26a615ed9208d1f376503230e99fbdccf6b95a577fb52",
     "Kernels/Elementwise/kernel.ptx": "96de88851badc4db9a13c18fbbb7aeb0e94239c087f5aed291dd2ee7258321b3",
-    "Kernels/README.md": "d651688109933c4df1fee499f9b0e981e0b1c4e218e252c3c8238f5f14e2660e",
+    "Kernels/README.md": "254baba12c747f1cb15060a88e65a293b3f2ed742c83ef783f0247f9d810872c",
+    "Kernels/ScalarMatmul/Kernel.lean": "5c2c47e52a0c09eec9d6a7717d2728961662d543fe885ff7ede8cc643ffd6b1d",
+    "Kernels/ScalarMatmul/Proof.lean": "4ef42de7bea7e60a7111b8e7fe3c67aacd658cdb465f7511c98ce944657c706f",
+    "Kernels/ScalarMatmul/Ptx.lean": "79bb80859d7b4d47271fe145e5acdccd4335e98f62e5a93e71b88bda897a2162",
+    "Kernels/ScalarMatmul/README.md": "d3663096dde383567807b13549508e428cb3ffab28e082e8244020f2bae751e1",
+    "Kernels/ScalarMatmul/export_kernel.py": "ac4c41ff6c90be9ea73c89782fb65bcb1fbbbea04410a54d90767073e4355c31",
+    "Kernels/ScalarMatmul/kernel.ptx": "d702891cb0a49b2c583f49c9d5cc337bb9e3a0f0b3e4a9a9376d10ba1da9f19d",
     "Kernels/SimpleMegakernel/Kernel.lean": "90f92de642fb3771e208896b1f5c7c65804372bd8b1b82d43a160ca4d66d0354",
     "Kernels/SimpleMegakernel/PAPER_AUDIT.md": "4e15183d745c940a802c7cf41369ac38df271986de1d7fa2ac13756da3ab842a",
     "Kernels/SimpleMegakernel/Proof.lean": "5ef8f7b6eb71010b020dc3878537485ca6cd6851bdd09f4c7598b4bdd21043c9",
@@ -29670,12 +30104,13 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "a493809ece4dbad4c2aa99f4bdb39dd15b536ebed17f8320b455dd74b1608cbd",
-    "README.md": "78daf8d875c3dbc7ce130ab3bd493546e025bb0cfcc15a7987b0be89e5327a32",
-    "References/public-model-inventory.json": "817bbbf619f4799120d66281c1675d706a6f38879f05f670e11950de680d5bc2",
+    "MODEL_IMPLEMENTATION.md": "ef946eba08932d475105778c17c54aa944c77635d93ef3ed2026af991a6c2f2a",
+    "README.md": "5ff6d2db921e3e81aba62a2d667f17db0b47750ca36b12efcb4c9f99e86c4a2f",
+    "References/public-model-inventory.json": "d1bb3b310f261650d63c415452595923dbe13e848231d224a54a345d69c42c89",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
+    "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
-    "References/reviews/public-model-integration.md": "522cafa66a2f0f63d4fab87efe5ee99e83a3b25b00e692631be61ddb9cd979ee",
+    "References/reviews/public-model-integration.md": "d75728e385d6b38a12b8b8641735eb6296b8f8c8e23b00455dde382b31f51839",
     "References/reviews/unified-matrix-and-sequential.md": "c6d248b528a1d3ca38d5b43b2fa7fb9286168bcad2c669c65cfb8611b6941aac",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "6d24bf5c00df7d6606fc30635ec2c93ab4c370e9a59b4aafa9d67cb2ff8fc224",
@@ -29706,6 +30141,7 @@
     "Tests/Execution/CpAsyncWeak.md": "becd9a002203328af2efdb7b53e7d9caf7f628356ed012608ac0631d284b5ba1",
     "Tests/Execution/CpAsyncWeak.ptx": "4a2a96102c7458da2769aeb2ad05001621679196346baa7f849b4ed2d3bf6dee",
     "Tests/Execution/GeneratedExit.lean": "a60b207b9709d072ee323d623c6c378624d47dd1c147fb2850c862ba7f53766d",
+    "Tests/Execution/IntegerConversion.lean": "079b6c35f14ac1fa096fa272af187f4261e2bbd88f36488f6ac465ebf1fbfe46",
     "Tests/Execution/LdMatrixUnusedRow.lean": "5f3afd6fec18dac5aa7c81a86024ffdec38d87e44234bde77723b13995d5c77a",
     "Tests/Execution/Placement.lean": "4097990dc07ab7b00e43e684e52e429c264465d40acb260a6984b2c73afa82d2",
     "Tests/Execution/TmaData.lean": "b1ca8926527b0fdbf72eedd1a36cef7fc6e2dd096b6ff2ef558bd60b3937f050",
@@ -29715,6 +30151,7 @@
     "Tests/Frontend/Async.lean": "36d89465fb72a067f877807a4947fa938a64dbe90b7781a6395a4eb69143b4cf",
     "Tests/Frontend/Bulk.lean": "a74f7c512440b9561626ded19c2c14ed53f579ae3917f2cb61e19618293e238d",
     "Tests/Frontend/Entry.lean": "994adde8dec0fbb4f792579605ffea82bb2c508a9451490c0742b84c9a4bc451",
+    "Tests/Frontend/IntegerConversion.lean": "91ead53463ac524c1844ab014b482280baf950968b7e6d298f88aec7b66a1038",
     "Tests/Frontend/Lexical.lean": "f4f0ff2feeb0f21a2c99d3f32d3977856a4bdfe8a37504fdb6d8c2a94e850f25",
     "Tests/Frontend/MBarrier.lean": "b1893e6ba469415a76a3f00923791ec2a69c87d24cfae3db661c6b2e4b6b25b4",
     "Tests/Frontend/Matrix.lean": "27e10c98e93dd9b1d47c8c940a4a65d3d660462c973d61cbac135286a0706212",
@@ -29747,7 +30184,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "f55e27793fc7aee5f9badb1d8e6ec2beee8cebd7ec4e2b87d8b0d518c6d2b029",
+    "model-status.json": "80793b1397aeabea0668f9be777cda30f92918ee6cfd6c0e9945e70580346ba1",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -29767,7 +30204,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1464.3728553708643,
+  "check_seconds": 1525.1108652437106,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -30489,6 +30926,30 @@
   "elementwise_unified_closure": {
     "path": "Kernels/Elementwise/NonvacuityProof.lean",
     "theorems": 72,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "plain_integer_conversion": {
+    "path": "Common/PTX/IntegerConversion.lean",
+    "theorems": 3,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "integer_conversion_frontend": {
+    "path": "Tests/Frontend/IntegerConversion.lean",
+    "theorems": 4,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "integer_conversion_execution": {
+    "path": "Tests/Execution/IntegerConversion.lean",
+    "theorems": 5,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "scalar_matmul_source_spec_and_math": {
+    "path": "Kernels/ScalarMatmul/Proof.lean",
+    "theorems": 24,
     "checked": true,
     "end_to_end_full_consistent": false
   }

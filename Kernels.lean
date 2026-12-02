@@ -9,3 +9,6 @@ import Kernels.TwoThreadAdd.UnifiedKernel
 import Kernels.SimpleMegakernel.UnifiedKernel
 import Kernels.Elementwise.Kernel
 import Kernels.Elementwise.Ptx
+
+import Kernels.ScalarMatmul.Kernel
+import Kernels.ScalarMatmul.Ptx

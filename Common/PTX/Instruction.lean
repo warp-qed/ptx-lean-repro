@@ -1,4 +1,4 @@
-import Common.PTX.Arithmetic
+import Common.PTX.IntegerConversion
 import Common.PTX.RealFunctions
 import Common.PTX.Launch
 
@@ -66,6 +66,7 @@ Memory and collective instruction vocabulary is added before completing the
 unified interpreter; this is not an unsupported-opcode escape hatch. -/
 inductive ScalarOpcode where
   | move (type : ScalarType) (dst : Register) (source : Operand)
+  | integerConvert (conversion : IntegerConversion) (dst : Register) (source : Operand)
   | integerBinary (op : IntegerBinary) (signed : Bool) (width : IntegerWidth)
       (dst : Register) (a b : Operand)
   | integerUnary (op : IntegerUnary) (width : IntegerWidth)
