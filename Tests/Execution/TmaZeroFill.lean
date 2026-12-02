@@ -1,10 +1,11 @@
 import Common.PTX
 
-/- Actual finite-allocation TMA execution and object completion protocols.
-The original graph uses false rf/co for object-protocol checks only. The separate
-observed graph has all 128 allocated global bytes and arbitrary rf/co/sc. Its
-no-conflict/frame consequences are derived from the common memory laws; no
-complete consistency witness, full source/ABI admission or migration is claimed. -/
+/- Actual finite-allocation TMA execution, object completion protocols and
+an explicit joint CandidateConstraints witness with all global observers.
+The original graph still has false rf/co for object-protocol checks only;
+memoryWitnessGraph uses actual initialRF/initialCO and satisfies the implemented
+component assembly. Final paper Consistent, source/ABI admission, hardware
+correspondence and application migration remain outstanding. -/
 namespace PTX.Tests.TmaDataExecution
 open PTX.Model
 
@@ -1587,5 +1588,506 @@ theorem actual_memory_axioms (profile : MachineProfile) (barriers : BarrierMatch
     (actual_write_proxy_async profile write byte value hw)
 
 #print axioms actual_memory_axioms
+
+
+theorem no_placement_read (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).placementRead? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.placementRead?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.placementRead?,fixtureKind]
+
+theorem no_proxy_fence (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).proxyFence? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.proxyFence?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.proxyFence?,fixtureKind]
+
+theorem no_barrier_arrival (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).barrierArrival? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.barrierArrival?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.barrierArrival?,Event.barrierArrival?,fixtureKind]
+
+theorem no_barrier_return (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).barrierReturn? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.barrierReturn?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.barrierReturn?,Event.barrierReturn?,fixtureKind]
+
+theorem no_shuffle (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).shuffle? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.shuffle?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.shuffle?,Event.shuffle?,fixtureKind]
+
+theorem no_mma (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).mma16816? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.mma16816?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.mma16816?,fixtureKind]
+
+theorem no_ldmatrix (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).ldMatrix? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.ldMatrix?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.ldMatrix?,fixtureKind]
+
+theorem no_wgmma_issue (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).wgmmaIssue? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.wgmmaIssue?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.wgmmaIssue?,fixtureKind]
+
+theorem no_wgmma_control (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).wgmmaControl? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.wgmmaControl?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.wgmmaControl?,fixtureKind]
+
+
+theorem actual_ownership (profile : MachineProfile) :
+    (memoryWitnessGraph profile).eventOwnership := by
+  intro id event he operation hm
+  rcases actual_event_partition profile id event he with ⟨_,hraw⟩ | ⟨_,site,_,rfl⟩
+  · have hmem := List.mem_of_getElem? hraw
+    simp only [reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,state,
+      MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+      List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals simp only [Event.memory?,controlEvent,descriptorEvent] at hm
+    all_goals cases hm
+    all_goals rfl
+  · cases hm
+    rfl
+
+theorem actual_program_point_identity (profile : MachineProfile) :
+    (memoryWitnessGraph profile).uniqueProgramPoints := by
+  apply ExecutionGraph.uniqueProgramPoints_of_filterMap_nodup
+  change ((observedExecution profile initialBytes).events.filterMap Event.programPoint).Nodup
+  rw [actual_observed_events,List.filterMap_append]
+  have ho : (observationSites.map (fun site =>
+      observerEvent geometry.launch site (initialBytes site.physical))).filterMap Event.programPoint = [] := by
+    simp [List.filterMap_map,Function.comp_def,observerEvent,Event.programPoint,EventOrigin.programPoint]
+  rw [ho,List.append_nil]
+  decide
+
+
+theorem program_projection_unchanged (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).programPoint id = reducedGraph.programPoint id :=
+  control_projection_unchanged profile Event.programPoint (by intro site hs; rfl) id
+
+theorem po_projection_unchanged (profile : MachineProfile) (x y : Nat) :
+    (memoryWitnessGraph profile).po x y ↔ reducedGraph.po x y := by
+  simp only [ExecutionGraph.po,program_projection_unchanged]
+
+theorem actual_mbarrier_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).MBarrierProtocol matching := by
+  have h := generated_control_protocol
+  constructor
+  · exact h.uniqueHistory
+  · intro id record hr
+    rw [mbarrier_projection_unchanged] at hr
+    exact h.covers id record hr
+  · intro object index id hp
+    obtain ⟨record,hr,hl,hq⟩ := h.entries object index id hp
+    exact ⟨record,by rwa [mbarrier_projection_unchanged],hl,hq⟩
+  · exact h.initial
+  · intro object index id record hp hr
+    rw [mbarrier_projection_unchanged] at hr
+    exact h.transition object index id record hp hr
+  · intro object i j a b ha hb hpo
+    exact h.programOrder object i j a b ha hb ((po_projection_unchanged profile a b).mp hpo)
+  · intro object index id record wait token hp hr hop ht
+    rw [mbarrier_projection_unchanged] at hr
+    obtain ⟨arrivalIndex,arrival,arrivalRecord,count,drop,tx,noComplete,state,
+      hbefore,hpos,har,hao,hs,hepoch,hphase⟩ := h.tokenOrigin object index id record wait token hp hr hop ht
+    exact ⟨arrivalIndex,arrival,arrivalRecord,count,drop,tx,noComplete,state,hbefore,hpos,
+      by rwa [mbarrier_projection_unchanged],hao,hs,hepoch,hphase⟩
+  · intro object index id record count drop tx noComplete token state hp hr hop hs hpositive
+    rw [mbarrier_projection_unchanged] at hr
+    obtain ⟨wi,waitId,waitRecord,wait,waitState,hbefore,hpos,hwr,hwo,htrue,hobserves,hws,hepoch⟩ :=
+      h.primaryReuseWait object index id record count drop tx noComplete token state hp hr hop hs hpositive
+    exact ⟨wi,waitId,waitRecord,wait,waitState,hbefore,hpos,
+      by rwa [mbarrier_projection_unchanged],hwo,htrue,hobserves,hws,hepoch⟩
+
+theorem actual_mbarrier_serialization (profile : MachineProfile) (barriers : BarrierMatching) :
+    ExecutionGraph.mbarrierCausalityCompatible matching
+      ((memoryWitnessGraph profile).wgmmaAwareBaseCausality barriers matching) := by
+  intro object i j a b ha hb hbase
+  have hlt := actual_base_forward profile barriers a b hbase
+  have hca := control_history_positions object i a ha
+  have hcb := control_history_positions object j b hb
+  clear ha hb
+  obtain ⟨rfl,ha⟩ := hca
+  have hb := hcb.2
+  clear hcb
+  rcases ha with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    rcases hb with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> omega
+
+theorem async_effect_projection_unchanged (profile : MachineProfile) (issue effect : Nat) :
+    (memoryWitnessGraph profile).asyncEffectOf issue effect ↔ reducedGraph.asyncEffectOf issue effect := by
+  constructor
+  · rintro ⟨point,record,event,hi,he,hid⟩
+    rw [async_issue_projection_unchanged] at hi
+    have h : ((memoryWitnessGraph profile).event? effect).bind (fun e => e.origin.asyncIdentity?) =
+        some record.identity := by rw [he]; exact hid
+    rw [async_identity_projection_unchanged] at h
+    obtain ⟨event,he,hid⟩ := Option.bind_eq_some_iff.mp h
+    exact ⟨point,record,event,hi,he,hid⟩
+  · rintro ⟨point,record,event,hi,he,hid⟩
+    have hi' : (memoryWitnessGraph profile).asyncIssue? issue = some (point,record) := by
+      rwa [async_issue_projection_unchanged]
+    have h : (reducedGraph.event? effect).bind (fun e => e.origin.asyncIdentity?) =
+        some record.identity := by rw [he]; exact hid
+    rw [← async_identity_projection_unchanged profile] at h
+    obtain ⟨event,he,hid⟩ := Option.bind_eq_some_iff.mp h
+    exact ⟨point,record,event,hi',he,hid⟩
+
+theorem bulk_complete_tx_projection_unchanged (profile : MachineProfile) (issue complete : Nat) :
+    (memoryWitnessGraph profile).bulkCompleteTxOf issue complete ↔
+      reducedGraph.bulkCompleteTxOf issue complete := by
+  simp only [ExecutionGraph.bulkCompleteTxOf,async_issue_projection_unchanged,
+    async_effect_projection_unchanged,mbarrier_projection_unchanged]
+
+theorem actual_bulk_completion_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).BulkCompletionProtocol := by
+  constructor
+  · intro issue point record address bytes hi hc
+    rw [async_issue_projection_unchanged] at hi
+    obtain ⟨complete,hc⟩ := generated_bulk_completion_protocol.present issue point record address bytes hi hc
+    exact ⟨complete,(bulk_complete_tx_projection_unchanged profile issue complete).mpr hc⟩
+  · intro issue a b ha hb
+    exact generated_bulk_completion_protocol.unique issue a b
+      ((bulk_complete_tx_projection_unchanged profile issue a).mp ha)
+      ((bulk_complete_tx_projection_unchanged profile issue b).mp hb)
+  · intro id event record count he ha hk hop
+    have hm : (memoryWitnessGraph profile).mbarrier? id = some record := by
+      simp [ExecutionGraph.mbarrier?,he,hk]
+    rw [mbarrier_projection_unchanged] at hm
+    obtain ⟨rfl,rfl,rfl⟩ := only_actual_complete_tx id record count hm hop
+    exact ⟨4,(bulk_complete_tx_projection_unchanged profile 4 9).mpr own_complete_tx⟩
+
+
+theorem actual_async_origins (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (memoryWitnessGraph profile).event? id = some event)
+    (ha : event.origin.asyncIdentity?.isSome) :
+    (id = 6 ∧ event.origin = .asynchronous thread 3 1 0) ∨
+    (id = 7 ∧ event.origin = .asynchronous thread 3 0 2) ∨
+    (id = 8 ∧ event.origin = .asynchronous thread 3 0 4) ∨
+    (id = 9 ∧ event.origin = .asynchronous thread 3 0 5) := by
+  rcases actual_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨_,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | id))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [ExecutionGraph.event?,reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,
+        state,MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+        descriptorEvent,controlEvent,List.getElem?_append,List.length_cons,List.length_nil,
+        List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals simp_all [EventOrigin.asyncIdentity?,tile,TensorMap2D.elements,
+      TensorMap2D.rows]
+  · cases ha
+
+theorem actual_async_slots (profile : MachineProfile) :
+    (memoryWitnessGraph profile).uniqueAsyncOrigins := by
+  intro x y first last issuer instruction agent slot hx hy hoFirst hoLast
+  have hfirst : first.origin.asyncIdentity?.isSome := by
+    simp [hoFirst,EventOrigin.asyncIdentity?]
+  have hlast : last.origin.asyncIdentity?.isSome := by
+    simp [hoLast,EventOrigin.asyncIdentity?]
+  have hx := actual_async_origins profile x first hx hfirst
+  have hy := actual_async_origins profile y last hy hlast
+  rcases hx with ⟨rfl,hoX⟩ | ⟨rfl,hoX⟩ | ⟨rfl,hoX⟩ | ⟨rfl,hoX⟩ <;>
+    rcases hy with ⟨rfl,hoY⟩ | ⟨rfl,hoY⟩ | ⟨rfl,hoY⟩ | ⟨rfl,hoY⟩
+  all_goals
+    first
+    | rfl
+    | (have hfx := hoX.symm.trans hoFirst
+       have hfy := hoY.symm.trans hoLast
+       simp only [EventOrigin.asynchronous.injEq] at hfx hfy
+       omega)
+
+theorem actual_async_identity_rules (profile : MachineProfile) :
+    (memoryWitnessGraph profile).AsyncIdentityRules := by
+  constructor
+  · intro id point record hi
+    rw [async_issue_projection_unchanged] at hi
+    rcases actual_async_issues id point record hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+      exact ⟨rfl,rfl⟩
+  · intro a b p q ra rb ha hb hid
+    rw [async_issue_projection_unchanged] at ha hb
+    rcases actual_async_issues a p ra ha with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+      rcases actual_async_issues b q rb hb with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+      simp_all [dataIssue,descriptorIssue]
+  · intro id event identity he hid
+    have hsome : event.origin.asyncIdentity?.isSome := by rw [hid]; rfl
+    rcases actual_async_origins profile id event he hsome with
+      ⟨rfl,ho⟩ | ⟨rfl,ho⟩ | ⟨rfl,ho⟩ | ⟨rfl,ho⟩
+    · refine ⟨5,⟨thread,3,1,0⟩,descriptorIssue,event,?_,he,?_⟩
+      · rw [async_issue_projection_unchanged]; rfl
+      · simp [ho,EventOrigin.asyncIdentity?,descriptorIssue]
+    all_goals
+      refine ⟨4,⟨thread,3,0,0⟩,dataIssue,event,?_,he,?_⟩
+      · rw [async_issue_projection_unchanged]; rfl
+      · simp [ho,EventOrigin.asyncIdentity?,dataIssue]
+
+theorem actual_no_sc (profile : MachineProfile) (id : Nat) :
+    ¬ (memoryWitnessGraph profile).isSC id := by
+  rintro ⟨event,he,scope,hkind⟩
+  have hk := actual_kind_inventory profile id event he
+  simp [hkind,fixtureKind] at hk
+
+theorem actual_sc_structure (profile : MachineProfile) :
+    (memoryWitnessGraph profile).SCStructure := by
+  refine ⟨?_,?_,?_⟩
+  · intro id h
+    exact Rel.tc_of_transitive (r := (memoryWitnessGraph profile).sc)
+      (fun {_ _ _} h _ => False.elim h) h
+  · intro x y h; cases h
+  · intro x y _ hx _
+    exact False.elim (actual_no_sc profile x hx)
+
+
+theorem no_copy_mbarrier_family (profile : MachineProfile) (issue : Nat)
+    (point : ProgramPoint) (record : AsyncIssueRecord) (address : ByteAddress) (increment : Bool)
+    (hi : (memoryWitnessGraph profile).asyncIssue? issue = some (point,record)) :
+    record.completion ≠ .copyMBarrier address increment := by
+  rw [async_issue_projection_unchanged] at hi
+  rcases actual_async_issues issue point record hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+    intro h <;> cases h
+
+theorem no_copy_mbarrier_arrival (profile : MachineProfile) (issue arrival : Nat) :
+    ¬ (memoryWitnessGraph profile).copyMBarrierArrivalOf issue arrival := by
+  rintro ⟨point,record,address,increment,control,hi,hfamily,_⟩
+  exact no_copy_mbarrier_family profile issue point record address increment hi hfamily
+
+theorem no_copy_mbarrier_reserve (profile : MachineProfile) (issue reserve : Nat) :
+    ¬ (memoryWitnessGraph profile).copyMBarrierReserveOf issue reserve := by
+  rintro ⟨point,record,address,event,reservePoint,control,hi,hfamily,_⟩
+  exact no_copy_mbarrier_family profile issue point record address true hi hfamily
+
+theorem actual_copy_mbarrier_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).CopyMBarrierProtocol matching := by
+  constructor
+  · intro issue point record address increment hi hc
+    exact False.elim (no_copy_mbarrier_family profile issue point record address increment hi hc)
+  · intro issue a b ha _
+    exact False.elim (no_copy_mbarrier_arrival profile issue a ha)
+  · intro issue point record address hi hc
+    exact False.elim (no_copy_mbarrier_family profile issue point record address true hi hc)
+  · intro issue a b ha _
+    exact False.elim (no_copy_mbarrier_reserve profile issue a ha)
+  · intro issue reserve arrival hr _
+    exact False.elim (no_copy_mbarrier_reserve profile issue reserve hr)
+  · intro id event control count drop tx noComplete token he ha hk hop
+    have hm : (memoryWitnessGraph profile).mbarrier? id = some control := by
+      simp [ExecutionGraph.mbarrier?,he,hk]
+    rw [mbarrier_projection_unchanged] at hm
+    rcases actual_control_records id control hm with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · cases hop
+    · have heq : (memoryWitnessGraph profile).event? 3 =
+          some (controlEvent 2 .release arrival.operation) := by
+        rw [actual_prefix_event profile 3 (by decide)]
+        rfl
+      have heq := Option.some.inj (he.symm.trans heq)
+      subst event
+      cases ha
+    · cases hop
+    · cases hop
+  · intro id control count hm hop
+    rw [mbarrier_projection_unchanged] at hm
+    rcases actual_control_records id control hm with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> cases hop
+
+def candidateWitness (profile : MachineProfile) : ConsistencyWitness :=
+  { rf := initialRF profile
+    co := initialCO profile
+    sc := fun _ _ => False
+    barriers := ⟨fun _ => 0⟩
+    mbarriers := matching
+    shuffles := ⟨fun _ => 0⟩
+    mma := ⟨fun _ => 0⟩
+    ldMatrix := ⟨fun _ => 0⟩
+    wgmma := ⟨fun _ => 0⟩
+    wgmmaControls := ⟨fun _ => 0⟩ }
+
+theorem actual_barrier_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).FullCTABarrierRules geometry (candidateWitness profile).barriers := by
+  constructor <;> intros <;> simp_all [no_barrier_arrival profile,no_barrier_return profile]
+
+theorem actual_shuffle_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).ShuffleRules geometry (candidateWitness profile).shuffles := by
+  constructor <;> intros <;> simp_all [no_shuffle profile]
+
+theorem actual_mma_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).Mma16816Protocol geometry (candidateWitness profile).mma := by
+  constructor <;> intros <;> simp_all [no_mma profile]
+
+theorem actual_ldmatrix_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).LdMatrixProtocol geometry (candidateWitness profile).ldMatrix := by
+  constructor <;> intros <;> simp_all [no_ldmatrix profile]
+
+theorem actual_wgmma_protocol (profile : MachineProfile) :
+    (memoryWitnessGraph profile).WgmmaProtocol (execution profile) (candidateWitness profile).wgmma
+      (candidateWitness profile).wgmmaControls
+      ((candidateWitness profile).cause (observedExecution profile initialBytes)) := by
+  constructor
+  · constructor <;> intros <;> simp_all [no_wgmma_issue profile]
+  · constructor <;> intros <;> simp_all [no_wgmma_control profile]
+  · simp [ExecutionGraph.WgmmaResultRule,no_wgmma_issue profile]
+
+
+theorem actual_all_candidate_constraints (profile : MachineProfile) :
+    CandidateConstraints (observedExecution profile initialBytes) (candidateWitness profile) := by
+  refine
+    { hardwarePlacement := ExecutionGraph.placement_rules_of_no_reads _ _ _ (no_placement_read profile)
+      faultFree := ExecutionCandidate.complete_faultFree _ (actual_execution_complete profile)
+      ownership := actual_ownership profile
+      programPoints := actual_program_point_identity profile
+      asyncIdentities := actual_async_identity_rules profile
+      asyncSlots := actual_async_slots profile
+      readsFromEndpoints := initial_rf_endpoints profile
+      coherenceEndpoints := initial_co_endpoints profile
+      scStructure := actual_sc_structure profile
+      proxyFenceForms := ?_
+      fullBarrierArrivals := ?_
+      fullBarrierReturns := ?_
+      barriers := actual_barrier_protocol profile
+      mbarriers := actual_mbarrier_protocol profile
+      mbarrierSerialization := actual_mbarrier_serialization profile (candidateWitness profile).barriers
+      bulkCompletion := actual_bulk_completion_protocol profile
+      copyMBarrierCompletion := actual_copy_mbarrier_protocol profile
+      shuffles := actual_shuffle_protocol profile
+      mma := actual_mma_protocol profile
+      ldMatrix := actual_ldmatrix_protocol profile
+      wgmma := actual_wgmma_protocol profile
+      memory := actual_memory_axioms profile (candidateWitness profile).barriers }
+  · intro id point fence h
+    change (memoryWitnessGraph profile).proxyFence? id = some (point,fence) at h
+    rw [no_proxy_fence] at h
+    cases h
+  · intro id point use h
+    change (memoryWitnessGraph profile).barrierArrival? id = some (point,use) at h
+    rw [no_barrier_arrival] at h
+    cases h
+  · intro id point use h
+    change (memoryWitnessGraph profile).barrierReturn? id = some (point,use) at h
+    rw [no_barrier_return] at h
+    cases h
+
+/- A constructive joint witness for the implemented component assembly, not
+the final paper Consistent predicate, hardware correspondence or a migrated
+application. Every allocated global descriptor byte is observed. -/
+theorem generated_tma_complete_component_execution (profile : MachineProfile) :
+    ∃ e : ObservedExecution (kernel profile),
+      e.execution.Complete ∧ ComponentConsistent e :=
+  ⟨observedExecution profile initialBytes,actual_execution_complete profile,
+    candidateWitness profile,actual_all_candidate_constraints profile⟩
+
+theorem actual_candidate_global_frame (profile : MachineProfile) :
+    (observedExecution profile initialBytes).observe = initialBytes :=
+  actual_component_frame profile initialBytes
+    ⟨candidateWitness profile,actual_all_candidate_constraints profile⟩
+
+#print axioms actual_all_candidate_constraints
+#print axioms generated_tma_complete_component_execution
+
+
+theorem prefix_memory_projection (profile : MachineProfile) (id : Nat) (hi : id < 13) :
+    (memoryWitnessGraph profile).memory? id = reducedGraph.memory? id := by
+  simp only [ExecutionGraph.memory?,actual_prefix_event profile id hi]
+
+theorem actual_wait_observes_completed_phase (profile : MachineProfile) :
+    (memoryWitnessGraph profile).observesBulkCompletion matching 4 10 := by
+  simpa only [ExecutionGraph.observesBulkCompletion,bulk_complete_tx_projection_unchanged,
+    mbarrier_projection_unchanged] using wait_observes_actual_completed_phase
+
+theorem actual_completion_in_wait_scope (profile : MachineProfile) :
+    (memoryWitnessGraph profile).strong 9 10 := by
+  refine ⟨implicitCompleteEvent,acquireWaitEvent,?_,?_,?_⟩
+  · rw [actual_prefix_event profile 9 (by decide)]; rfl
+  · rw [actual_prefix_event profile 10 (by decide)]; rfl
+  · exact ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩
+
+theorem actual_acquired_data (profile : MachineProfile) (effect : Nat)
+    (heffect : reducedGraph.asyncEffectOf 4 effect) (hsmall : effect < 13)
+    (hmemory : (reducedGraph.memory? effect).isSome) :
+    (memoryWitnessGraph profile).bulkAcquiringCompletion matching effect 10 := by
+  refine ⟨4,waiting,(async_effect_projection_unchanged profile 4 effect).mpr heffect,?_,
+    actual_wait_observes_completed_phase profile,?_,?_,rfl⟩
+  · rwa [prefix_memory_projection profile effect hsmall]
+  · exact ⟨9,(bulk_complete_tx_projection_unchanged profile 4 9).mpr own_complete_tx,
+      actual_completion_in_wait_scope profile⟩
+  · rw [mbarrier_projection_unchanged]; rfl
+
+theorem actual_descriptor_read_pair (profile : MachineProfile) :
+    (memoryWitnessGraph profile).tmaDescriptorReadOf 4 6 := by
+  simpa only [ExecutionGraph.tmaDescriptorReadOf,async_issue_projection_unchanged,
+    async_effect_projection_unchanged,prefix_memory_projection profile 6 (by decide)] using
+    descriptor_pair_from_actual_tma
+
+theorem actual_observed_data_and_descriptor_complete (profile : MachineProfile) :
+    (memoryWitnessGraph profile).bulkAcquiringCompletion matching 7 10 ∧
+    (memoryWitnessGraph profile).bulkAcquiringCompletion matching 8 10 ∧
+    (memoryWitnessGraph profile).tmaDescriptorAcquiringCompletion matching 6 10 := by
+  refine ⟨?_,?_,4,waiting,actual_descriptor_read_pair profile,
+    actual_wait_observes_completed_phase profile,?_,?_,rfl⟩
+  · apply actual_acquired_data profile 7 _ (by decide) (by rfl)
+    exact ⟨⟨thread,3,0,0⟩,dataIssue,(zeroData 3)[0]'(by decide),rfl,rfl,rfl⟩
+  · apply actual_acquired_data profile 8 _ (by decide) (by rfl)
+    exact ⟨⟨thread,3,0,0⟩,dataIssue,(zeroData 3)[1]'(by decide),rfl,rfl,rfl⟩
+  · exact ⟨9,(bulk_complete_tx_projection_unchanged profile 4 9).mpr own_complete_tx,
+      actual_completion_in_wait_scope profile⟩
+  · rw [mbarrier_projection_unchanged]; rfl
+
+#print axioms actual_observed_data_and_descriptor_complete
+
 
 end PTX.Tests.TmaDataExecution

@@ -125,4 +125,138 @@ theorem zero_size_is_oracle_independent (left right : Oracle) :
     state.evalBulkCopy geometry coord memory right
       {outgoing with size := .immediate (.bits 32 0)} := rfl
 
+
+
+def incoming : BulkCopyInstruction :=
+  ⟨.globalToCTA,.weak,⟨.immediate (.bits 64 0),0⟩,
+    ⟨.immediate (.bits 64 64),0⟩,.immediate (.bits 32 16),
+    some (.sharedCTA,⟨.immediate (.bits 64 32),0⟩),none⟩
+def incomingOracle (bytes : Fin 16 → SymbolicByte) : Oracle :=
+  fun _ => .bytes 16 bytes
+def incomingBarrierAccess : MemoryAccess SymbolicByte :=
+  ⟨⟨.shared thread.cta,32,8,by decide,by decide⟩,fun _ => .bits 0⟩
+
+theorem incoming_barrier_access_valid :
+    MachineState.makeMemoryAccess memory thread .sharedCTA 32
+      ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok incomingBarrierAccess := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
+  all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
+
+theorem incoming_chunks_can_execute (bytes : Fin 16 → SymbolicByte) :
+    ∃ events, state.bulkCopyChunks geometry coord memory (incomingOracle bytes) incoming 0 64 1 =
+      .ok events := by
+  obtain ⟨read,hread,hreadspace⟩ :=
+    valid_access .global 0 bytes (Or.inl rfl) (by decide) (by decide)
+  obtain ⟨write,hwrite,hwritespace⟩ :=
+    valid_access .sharedCTA 64 bytes (Or.inr rfl) (by decide) (by decide)
+  dsimp [thread,AddressModel.directTarget] at hread hwrite hreadspace hwritespace
+  refine ⟨?_,?_⟩
+  swap
+  simp [MachineState.bulkCopyChunks,MachineState.bulkCopyChunk,List.mapM_cons,List.mapM_nil,
+    MachineState.readOracleBytes,incomingOracle,state,MachineState.initial,incoming,
+    BulkCopyRoute.source,BulkCopyRoute.destination,hread,hwrite,hreadspace,hwritespace,
+    pure,bind,Except.bind,Except.pure]
+  all_goals rfl
+
+theorem incoming_instruction_can_execute (bytes : Fin 16 → SymbolicByte) :
+    ∃ next, state.evalBulkCopy geometry coord memory (incomingOracle bytes) incoming = .ok next ∧
+      next.query = 1 ∧ next.events.length = 5 := by
+  obtain ⟨events,hevents⟩ := incoming_chunks_can_execute bytes
+  have hn := hevents
+  dsimp [state,incoming,MachineState.initial] at hn
+  have hb := incoming_barrier_access_valid
+  dsimp [thread] at hb
+  refine ⟨?_,?_,?_,?_⟩
+  rotate_left 1
+  · simp [MachineState.evalBulkCopy,incoming,state,MachineState.initial,
+      MachineState.uint32Operand,MachineState.operand,MachineState.bits,
+      MachineState.memoryPointer,MachineState.pointerBits,hn,
+      MachineState.mbarrierAddress,MBarrierInstruction.targetOwnerValid,
+      incomingBarrierAccess,hb,pure,bind,Except.bind,Except.pure]
+    rfl
+  · rfl
+  · have hc := MachineState.bulkCopyChunks_effect_count
+      state geometry coord memory (incomingOracle bytes) incoming 0 64 1 events hevents
+    simp [MachineState.advance,hc]
+
+theorem incoming_requires_barrier (bytes : Fin 16 → SymbolicByte) :
+    state.evalBulkCopy geometry coord memory (incomingOracle bytes)
+      {incoming with barrier := none} =
+        .error (.memory "incoming bulk copy requires an mbarrier operand") := by
+  obtain ⟨events,hevents⟩ := incoming_chunks_can_execute bytes
+  have hn := hevents
+  change state.bulkCopyChunks geometry coord memory (incomingOracle bytes)
+    {incoming with barrier := none} 0 64 1 = .ok events at hn
+  dsimp [state,incoming,MachineState.initial] at hn
+  simp [MachineState.evalBulkCopy,incoming,state,MachineState.initial,
+    MachineState.uint32Operand,MachineState.operand,MachineState.bits,
+    MachineState.memoryPointer,MachineState.pointerBits,hn,pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem incoming_wrong_size_rejected :
+    state.evalBulkCopy geometry coord memory (fun _ => .bytes 8 (fun _ => .bits 99)) incoming =
+      .error .oracleType := rfl
+
+
+theorem incoming_chunk_can_execute (bytes : Fin 16 → SymbolicByte) :
+    ∃ events, state.bulkCopyChunk geometry coord memory (incomingOracle bytes) incoming 0 64 0 =
+      .ok events := by
+  obtain ⟨read,hread,hreadspace⟩ :=
+    valid_access .global 0 bytes (Or.inl rfl) (by decide) (by decide)
+  obtain ⟨write,hwrite,hwritespace⟩ :=
+    valid_access .sharedCTA 64 bytes (Or.inr rfl) (by decide) (by decide)
+  dsimp [thread,AddressModel.directTarget] at hread hwrite hreadspace hwritespace
+  refine ⟨?_,?_⟩
+  swap
+  simp [MachineState.bulkCopyChunk,
+    MachineState.readOracleBytes,incomingOracle,state,MachineState.initial,incoming,
+    BulkCopyRoute.source,BulkCopyRoute.destination,hread,hwrite,hreadspace,hwritespace,
+    pure,bind,Except.bind,Except.pure]
+  all_goals rfl
+
+theorem incoming_actual_data_inventory (bytes : Fin 16 → SymbolicByte) :
+    ∃ (read write : MemoryAccess SymbolicByte) (events : List (Event SymbolicByte)),
+      state.bulkCopyChunk geometry coord memory (incomingOracle bytes) incoming 0 64 0 = .ok events ∧
+      HEq read.payload bytes ∧ HEq write.payload bytes ∧
+      MachineState.makeMemoryAccess memory thread .global 0 ⟨16,by decide,bytes⟩ 16 = .ok read ∧
+      MachineState.makeMemoryAccess memory thread .sharedCTA 64 ⟨16,by decide,bytes⟩ 16 = .ok write ∧
+      events =
+        [⟨.asynchronous thread 1 0 0,
+          .memory ⟨.gpuThread thread,.load,⟨.weak,none,.async⟩,some read,none⟩⟩,
+         ⟨.asynchronous thread 1 0 1,
+          .memory ⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some write⟩⟩] := by
+  obtain ⟨events,he⟩ := incoming_chunk_can_execute bytes
+  obtain ⟨p,read,write,hbytes,hr,hw,hevents⟩ :=
+    MachineState.bulkCopyChunk_event_provenance state geometry coord memory
+      (incomingOracle bytes) incoming 0 64 0 events he
+  change Except.ok ⟨16,by decide,bytes⟩ = .ok p at hbytes
+  cases hbytes
+  obtain ⟨_,_,_,_,_,hrBytes,_⟩ := MachineState.makeMemoryAccess_sound memory thread .global 0
+    ⟨16,by decide,bytes⟩ 16 read hr
+  obtain ⟨_,_,_,_,_,hwBytes,_⟩ := MachineState.makeMemoryAccess_sound memory thread .sharedCTA 64
+    ⟨16,by decide,bytes⟩ 16 write hw
+  exact ⟨read,write,events,he,hrBytes,hwBytes,hr,hw,hevents⟩
+
+/- Only local evaluator/completion ownership is tested here. False rf/co
+means this graph is not asserted Consistent, nor is a wait/lifetime assumed. -/
+noncomputable def incomingLocalGraph (next : MachineState) : ExecutionGraph SymbolicByte :=
+  ⟨next.events,memory.layout,(fun _ => .bits 0),(fun _ _ _ => False),
+    (fun _ _ _ => False),(fun _ _ => False)⟩
+
+theorem incoming_actual_completion_provenance (bytes : Fin 16 → SymbolicByte) :
+    ∃ next, state.evalBulkCopy geometry coord memory (incomingOracle bytes) incoming = .ok next ∧
+      (incomingLocalGraph next).bulkCompleteTxOf 1 4 := by
+  obtain ⟨next,he,hq,hlen⟩ := incoming_instruction_can_execute bytes
+  obtain ⟨size,hsize,hcomplete⟩ := ExecutionGraph.evalBulkCopy_incoming_completeTxOf_in_context
+    (incomingLocalGraph next) state next geometry coord memory (incomingOracle bytes) incoming [] []
+    (by decide) he (by simp [incomingLocalGraph])
+  have hs : size = 16 := by
+    change Except.ok 16 = .ok size at hsize
+    exact (Except.ok.inj hsize).symm
+  subst size
+  exact ⟨next,he,hcomplete⟩
+
+#print axioms incoming_actual_data_inventory
+#print axioms incoming_actual_completion_provenance
+
 end PTX.Tests.BulkExecution

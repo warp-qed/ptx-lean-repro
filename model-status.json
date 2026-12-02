@@ -1285,7 +1285,7 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "frame is derived conditionally from the common MemoryAxioms or ComponentConsistent; no full CandidateConstraints existence witness yet",
+        "conditional universal frame now accompanied by a separately constructed complete CandidateConstraints witness for initial-valued observers",
         "original object-protocol graph keeps false rf/co; observed graph is separately parameterized over arbitrary rf/co/sc and uses the same actual execution",
         "all-OOB fixture writes only shared memory; this frame result preserves allocated global descriptor bytes and frames other physical bytes by Observer definition",
         "not a migrated kernel, full source launch admission or paper application proof"
@@ -1304,8 +1304,42 @@
       "known_limitations": [
         "explicit rf/co/sc memory witness is checked for all implemented common MemoryAxioms under the actual computed wgmmaAwareCause",
         "noSelfWriteCause in an intermediate lemma is discharged by actual base/proxy/observation proofs, not added as a consistency assumption",
-        "whole CandidateConstraints joint object/protocol/identity assembly remains unfinished at this checkpoint",
+        "joint CandidateConstraints assembly with these relations and actual object protocols is now constructed in a subsequent component",
         "all-OOB incoming 2D fixture; not full TMA ISA, source-launch admission, hardware correspondence or paper application migration"
+      ]
+    },
+    {
+      "name": "generated observed TMA complete joint component consistency witness",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "forty_one_additional_actual_graph_ownership_program_and_async_identity_uniqueness_mbarrier_protocol_serialization_bulk_and_other_protocol_assembly_proofs_construct_Complete_and_ComponentConsistent",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "constructive witness covers every CandidateConstraints field on one actual interpreted execution and all 128 allocated global descriptor observers",
+        "data and descriptor acquiring-completion are additionally proved on the same observed graph, not only the historical false-rf/co protocol graph",
+        "component acceptance is not the final paper Consistent predicate or PTX/hardware correspondence",
+        "partial flat-body text decoding only; full module/target/ABI admission and all application migrations remain unfinished",
+        "all-OOB incoming 2D TMA fixture; global frame concerns descriptor storage while data writes are shared"
+      ]
+    },
+    {
+      "name": "arbitrary symbolic-byte incoming bulk execution and completion regressions",
+      "module": "Tests/Execution/BulkData.lean",
+      "implementation": "eight_added_finite_allocation_actual_incoming_chunk_and_instruction_success_payload_preservation_own_complete_tx_provenance_and_missing_barrier_wrong_oracle_size_rejection_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "universal over all sixteen symbolic input bytes; actual checked source and destination constructors preserve payloads",
+        "local instruction/provenance fixture with false rf/co, not full mbarrier lifecycle, Consistent or source-launch admission",
+        "no claim that presence of complete-tx alone proves an acquiring wait or full kernel correctness"
       ]
     }
   ]
