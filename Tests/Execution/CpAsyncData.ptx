@@ -8,3 +8,30 @@
   cp.async.wait_group 0;
   ret;
 }
+
+.visible .entry cp_async_pending_one() {
+  cp.async.cg.shared.global [0], [0], 16;
+  cp.async.commit_group;
+  cp.async.wait_group 1;
+  ret;
+}
+
+.visible .entry cp_async_uncommitted() {
+  cp.async.cg.shared.global [0], [0], 16;
+  cp.async.wait_group 0;
+  ret;
+}
+
+.visible .entry cp_async_empty_recent() {
+  cp.async.cg.shared.global [0], [0], 16;
+  cp.async.commit_group;
+  cp.async.commit_group;
+  cp.async.wait_group 1;
+  ret;
+}
+
+.visible .entry cp_async_wait_all() {
+  cp.async.cg.shared.global [0], [0], 16;
+  cp.async.wait_all;
+  ret;
+}

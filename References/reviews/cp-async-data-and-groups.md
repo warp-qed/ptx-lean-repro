@@ -1,0 +1,36 @@
+# cp.async data and group completion: targeted semantic review
+
+Baseline: PTX ISA 9.4, CUDA 13.4.2. The normative HTML hash is pinned in
+[sources.lock.json](../sources.lock.json). This is a partial review, not a
+full-model or hardware correspondence certificate.
+
+| Normative point | Implementation and checked distinction |
+| --- | --- |
+| Global-to-shared copies use sizes 4/8/16; cg requires 16. | AsyncCopy retains size/cache/operands. CpAsyncData tests all ca sizes and cg rejection. |
+| A short source is zero-padded; an ignored source is not read. | CpAsyncDataEvidence correlates the actual oracle/accesses. Partial-prefix, zero-tail and zero-source/no-query tests use symbolic bytes. |
+| Data operations are outside issuer po. | cpAsyncEvents uses asynchronous origins; issue/read/write identities are preserved in arbitrary graph contexts. |
+| Commit batches previous uncommitted issues, including an empty batch. | firstCommit uses actual po; commitsBefore counts actual commit events. |
+| Wait N completes older groups beyond the most recent N; wait_all commits then waits for zero pending. | Computed ranks distinguish wait0, wait1, empty recent groups, no commit, and same-instruction commit/wait phases. |
+
+Sources: [instruction and source extent](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cp-async),
+[commit](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cp-async-commit-group),
+[wait](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cp-async-wait-group-cp-async-wait-all),
+[asynchronous operations](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#asynchronous-operations).
+
+The common provenance theorems invert one actual evaluator success. They do
+not accept a desired output or a completed-transfer callback. The fixture
+programs have finite separate allocations. PTX export/body-decoding checks
+bind the positive and negative group cases to those interpreter programs.
+
+The uncommitted fixture additionally proves its write has no outgoing
+copy-base path, of any finite length. This excludes an accidental ordering
+shortcut from event enumeration. This is a copy-component statement, not a
+claim about every proxy-aware relation or a complete memory-consistent weak
+execution.
+
+Still open: review of byte-level interaction with overlapping accesses and
+taint/mixed-size rules; joint weak-memory witnesses; full source/ABI/target
+admission; remaining proxies/constructs; final paper Consistent and
+sequential-kernel composition. The local fixture graphs use placeholder
+rf/co. Lean source checking and axiom audit are recorded separately in
+validation.json. No application migration or UB/hardware proof is claimed.

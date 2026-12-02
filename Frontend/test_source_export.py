@@ -137,6 +137,7 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.CpAsyncExecution.actual_completion_from_evaluator\n"
             "#print axioms PTX.Tests.CpAsyncExecution.actual_write_not_completed_at_one\n"
             "#print axioms PTX.Tests.CpAsyncExecution.uncommitted_write_not_completed\n")
+        assertions += '\ntheorem ExportFixture.Test.source_pending_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction1 [] =\n      .ok (PTX.Tests.CpAsyncExecution.programWithPending 1) := rfl\ntheorem ExportFixture.Test.source_uncommitted_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction2 [] =\n      .ok PTX.Tests.CpAsyncExecution.uncommittedProgram := rfl\ntheorem ExportFixture.Test.source_empty_recent_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction3 [] =\n      .ok PTX.Tests.CpAsyncExecution.emptyGroupProgram := rfl\ntheorem ExportFixture.Test.source_wait_all_program :\n    PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction4 [] =\n      .ok PTX.Tests.CpAsyncExecution.waitAllProgram := rfl\n'
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
     def test_invalid_namespace_rejected(self):

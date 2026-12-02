@@ -1635,12 +1635,13 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
       "lean_build_passed": true,
-      "semantic_review": "pending",
+      "semantic_review": "partial",
       "known_limitations": [
         "source/destination/query/payload witnesses are correlated from one actual evaluator success; zero source consumes no query or source memory event",
         "full copy wait requires the existing computed requiredGroup and actual full wait record; no completion callback or synthetic cp.async complete-tx event is added",
         "byte-granularity PTX correspondence and full model admission remain pending"
-      ]
+      ],
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md"
     },
     {
       "name": "ordinary cp.async actual program and group completion boundary regressions",
@@ -1660,6 +1661,27 @@
         "wait0 completion, wait1 pending and uncommitted noncompletion are checked from computed firstCommit and group ranks",
         "local fixture graphs have placeholder rf/co; no joint ComponentConsistent or weak-memory stale-value witness is asserted",
         "final paper Consistent, semantic correspondence, sequential composition and paper application migrations remain unfinished"
+      ]
+    },
+    {
+      "name": "ordinary cp.async empty group wait_all and uncommitted no-base-path regressions",
+      "module": [
+        "Tests/Execution/CpAsyncData.lean",
+        "Tests/Execution/CpAsyncData.ptx",
+        "References/reviews/cp-async-data-and-groups.md"
+      ],
+      "implementation": "twenty_one_actual_empty_group_and_wait_all_rank_completion_and_uncommitted_memory_ordinary_sw_copy_step_and_arbitrary_finite_copy_base_path_exclusion_theorems_plus_five_source_entry_bodies",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "wait_all commit and wait share one dynamic instruction with checked phase ordering; empty recent groups count in actual committed-group ranks",
+        "uncommitted_write_no_copy_base excludes any outgoing copy-base path, not every full proxy-aware cause or a joint weak execution",
+        "local graphs retain placeholder rf/co; no full Consistent or application migration claim",
+        "byte-level interaction and complete source/ABI/target admission still require review"
       ]
     }
   ]
