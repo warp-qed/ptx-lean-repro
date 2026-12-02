@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | [TwoThreadAdd](Kernels/TwoThreadAdd/README.md) | `C[t] = A[t] + B[t]`，`t ∈ {0,1}` | 一个 CTA、两个线程；u32 模加法 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；历史附加证明保留 |
 | [SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 原子领取两个任务，得到 `(x,y,counter)=(1,2,2)` | 两个 CTA、各一个线程；u32 原子加法与数据相关分支 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；ticket 唯一性来自公共 RMW/CO 约束 |
-| [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位对应、统一准入和具体 Pre 实例已独立检查；全称正确性与逐 Pre 非空洞性未完成 |
+| [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位、统一准入、Pre 与实际轨迹已通过完整回归；全称正确性已通过完整回归；逐 Pre 非空洞性未完成 |
 
 两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通舍入 FMA 与 MAD 源码连接正在回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
 

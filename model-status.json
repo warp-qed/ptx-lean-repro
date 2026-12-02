@@ -195,7 +195,7 @@
     },
     {
       "name": "complete consistency and observer assembly",
-      "implementation": "unified_fail_closed_admission_and_all_23_same_graph_component_constraints",
+      "implementation": "unified_fail_closed_admission_and_all_22_same_graph_component_constraints",
       "semantic_review": "full_paper_correspondence_pending",
       "module": [
         "Common/PTX/Consistency.lean",
@@ -2062,7 +2062,33 @@
     "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
-    "audit": "References/reviews/public-model-integration.md"
+    "audit": "References/reviews/public-model-integration.md",
+    "candidate_constraint_field_count": 22,
+    "candidate_constraint_fields": [
+      "hardwarePlacement",
+      "faultFree",
+      "ownership",
+      "programPoints",
+      "asyncIdentities",
+      "asyncSlots",
+      "readsFromEndpoints",
+      "coherenceEndpoints",
+      "scStructure",
+      "proxyFenceForms",
+      "fullBarrierArrivals",
+      "fullBarrierReturns",
+      "barriers",
+      "mbarriers",
+      "mbarrierSerialization",
+      "bulkCompletion",
+      "copyMBarrierCompletion",
+      "shuffles",
+      "mma",
+      "ldMatrix",
+      "wgmma",
+      "memory"
+    ],
+    "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened."
   },
   "kernel_migration_progress": {
     "TwoThreadAdd": {
@@ -2086,7 +2112,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T17:14:36.771241+00:00",
+      "last_revalidated_at_utc": "2026-12-02T17:44:40.969903+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
     },
     "SimpleMegakernel": {
@@ -2114,7 +2140,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T17:14:36.771241+00:00"
+      "last_revalidated_at_utc": "2026-12-02T17:44:40.969903+00:00"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2122,15 +2148,20 @@
       "source_and_parameter_layout": "full_regression_passed",
       "unified_admission": "full_regression_passed",
       "pre_satisfiable": "one_concrete_launch_arbitrary_real_inputs_full_regression_passed",
-      "universal_correctness": false,
+      "universal_correctness": true,
       "joint_nonvacuity": false,
       "migration_complete": false,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-02T17:14:36.771241+00:00",
+      "last_revalidated_at_utc": "2026-12-02T17:44:40.969903+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
-      "next_dependency": "Classify actual graph accesses/no mixed-size race; infer ABI and X read values from original Consistent; prove Observer Post and per-Pre common-witness existence."
+      "next_dependency": "Construct a per-Pre actual complete execution and one common witness satisfying all 22 original CandidateConstraints.",
+      "correctness_proof": "Kernels/Elementwise/CorrectnessProof.lean",
+      "universal_correctness_validation": "full_regression_passed_2026-12-02T17:44:40.969903+00:00",
+      "universal_correctness_scope": "all Pre inputs/profiles, all arbitrary finite complete unified Consistent executions and all valid observation domains",
+      "unified_parameter_memory_values": "full_regression_passed_2026-12-02T17:44:40.969903+00:00",
+      "input_memory_values": "full_regression_passed_2026-12-02T17:44:40.969903+00:00"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",

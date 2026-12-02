@@ -2,7 +2,7 @@
 
 当前状态：**完整论文复现仍在进行；TwoThreadAdd 与 SimpleMegakernel 已在统一公共模型当前准入范围内完成全称正确性、每个 Pre 输入的非空洞性和 Pre 可满足性证明。**
 
-公共 Consistent 将静态 KernelAdmitted 与原 ComponentConsistent 组合，保留同一图上的全部 23 个 CandidateConstraints 字段；未接入的指令/协议明确拒绝。基础、MMA、ldmatrix、WGMMA 和顺序组合的已开放范围见 model-status.json，不能把这些范围等同于论文全部机制已完成。Elementwise 现已放入独立 Kernel 文件夹，源码/ABI/准入/Pre 可满足性已单独检查，全称正确性和每输入非空洞性仍未完成。
+公共 Consistent 将静态 KernelAdmitted 与原 ComponentConsistent 组合，保留同一图上的全部 22 个 CandidateConstraints 字段；未接入的指令/协议明确拒绝。基础、MMA、ldmatrix、WGMMA 和顺序组合的已开放范围见 model-status.json，不能把这些范围等同于论文全部机制已完成。Elementwise 的源码/ABI/准入/Pre 可满足性及实际轨迹已通过完整回归；全称正确性已通过完整回归，每输入非空洞性仍未完成。所有专用文件保存在其独立 Kernel 目录。
 
 下文按阶段保留实现记录；较早的“尚未迁移”“尚无 Consistent”等状态只描述当时进度，以本页当前状态和 model-status.json 为准。
 
@@ -64,7 +64,7 @@
 
 Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定源代码在项目内构建；不会借用其他项目的环境或构建目录。
 
-构建覆盖与语义覆盖分别记录在 [validation.json](validation.json) 和 [model-status.json](model-status.json)。当前没有任何 kernel 在新模型下通过端到端证明。Mathlib 公共缓存端点在 hina 返回 HTTP 403；已核验官方 Azure 缓存可访问，并使用其官方解包器处理对应固定源版本的产物。缓存缺失时 bootstrap 脚本仍会构建实际目标，不把缓存命令返回成功当作模型构建成功。
+构建覆盖与语义覆盖分别记录在 [validation.json](validation.json) 和 [model-status.json](model-status.json)。初建阶段尚无 kernel 在新模型下通过端到端证明（历史状态，当前见页首）。Mathlib 公共缓存端点在 hina 返回 HTTP 403；已核验官方 Azure 缓存可访问，并使用其官方解包器处理对应固定源版本的产物。缓存缺失时 bootstrap 脚本仍会构建实际目标，不把缓存命令返回成功当作模型构建成功。
 
 ## 2026-12-01 第二阶段检查点
 
@@ -871,3 +871,11 @@ Sequential 的公开执行对象携带静态 stream plan：同设备、不同启
 在本例目录内加入五个实际参数 load 的求值/逆向分解、完整运行的参数前缀与同一图参数读事件、u32 索引/覆盖/唯一性，以及两条真实完成轨迹。活动轨迹保留实际全局输入 load 的 oracle 回答和访问、实际 FMA、实际 store 的访问与字节、真实退出；非活动轨迹保留实际分支和退出。没有以 Pre 的参数值替代 oracle 回答；这些值与初始内存的相等性仍待从统一 Consistent 推出。尚未完成 Elementwise 全称正确性和逐输入非空洞性，已闭环迁移数仍为 2。所有新增定义和证明均留在 Kernels/Elementwise/，没有扩张异步专题。
 
 上述 Elementwise 实际运行轨迹接入已于 2026-12-02T17:14:36.771241+00:00 通过完整构建、源码对应、全部测试/五份 Kernel 证明文件和全项目公理依赖审计。早先源码审计因一个名为 admit 的准入证明变量触发保守文本规则而失败，已改名为 admission；失败日志保留在隔离记录，审计规则未放宽。全称正确性及非空洞性本检查点尚未完成，已闭环迁移数仍为 2。
+
+### Elementwise 全称正确性（已单独检查，待完整回归）
+
+CorrectnessProof.lean 在同一公共执行图上完成：真实内存事件分类、参数区无写入/无污染、无混合大小竞争、从原内存公理确定 ABI 参数、恢复实际 x/y 访问、以只读初值确定输入 load、由实际 FMA 得到结果、用索引及程序点唯一性确定唯一输出写入、通过真实退出/API 完成因果链确定任意合法 Observer 的字节。universal_correctness 覆盖任意 Pre 输入和任意统一 Consistent 且 Complete 的候选执行。逐 Pre 非空洞性仍需共同关系见证，迁移闭环数保持为 2；完整论文覆盖及语义对应认证仍未完成。
+
+上述 Elementwise 全称正确性已于 2026-12-02T17:44:40.969903+00:00 通过完整隔离构建、源码对应、全部测试/六份 Kernel 证明文件和全项目定理公理依赖审计。覆盖任意 Pre 输入、实际完成的统一 Consistent 执行及任意合法观察域。逐 Pre 非空洞性尚未接入该检查点，迁移闭环数仍为 2；论文整体覆盖/语义对应仍未认证。
+
+字段计数修正：直接枚举 ComponentConsistency.lean，CandidateConstraints 实际共有 22 个字段。此前进度文字中的 23 为计数错误；模型字段没有删除或削弱，完整字段名记录在 model-status.json 的 unified_entry。
