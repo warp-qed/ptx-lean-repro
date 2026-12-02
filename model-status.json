@@ -2208,7 +2208,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00",
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
     },
     "SimpleMegakernel": {
@@ -2236,7 +2236,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00"
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2248,7 +2248,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00",
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2277,8 +2277,8 @@
       "joint_nonvacuity": false,
       "migration_complete": false,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
-      "next_dependency": "Actual full event inventory and noMixedSizeRace; parameter bytes from unified Consistent; input read values and matrix sum/Post; per-Pre joint nonvacuity.",
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00",
+      "next_dependency": "Prove actual A/B read values from unchanged unified Consistent; identify iteration accumulation with matrix product/Post; construct a per-Pre joint nonvacuity witness.",
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2286,7 +2286,11 @@
       "actual_loop_iteration_and_history": "full_regression_passed_2026-12-02T20:11:16.168139+00:00",
       "actual_output_address_store_and_exit": "full_regression_passed_2026-12-02T20:11:16.168139+00:00",
       "actual_thread_data_normal_form": "full_regression_passed_2026-12-02T20:11:16.168139+00:00",
-      "actual_complete_trace_scope": "All arbitrary finite complete common-interpreter thread executions; six typed raw parameters; both inactive branches; arbitrary raw K history; actual store/ret and absorbing suffix. No memory-value assumptions."
+      "actual_complete_trace_scope": "All arbitrary finite complete common-interpreter thread executions; six typed raw parameters; both inactive branches; arbitrary raw K history; actual store/ret and absorbing suffix. No memory-value assumptions.",
+      "correctness_proof": "Kernels/ScalarMatmul/CorrectnessProof.lean",
+      "actual_complete_event_inventory": "full_regression_passed_2026-12-02T20:41:31.666608+00:00",
+      "complete_no_mixed_size_race": "full_regression_passed_2026-12-02T20:41:31.666608+00:00",
+      "parameter_values_from_unified_consistency": "full_regression_passed_2026-12-02T20:41:31.666608+00:00"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2301,7 +2305,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00"
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00"
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
@@ -2313,7 +2317,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00"
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2329,7 +2333,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T20:11:16.168139+00:00"
+      "last_revalidated_at_utc": "2026-12-02T20:41:31.666608+00:00"
     }
   },
   "rmw_communication_review": {
