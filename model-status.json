@@ -1702,6 +1702,23 @@
         "no expected output or synchronized-value callback is added; weak reads still require common RF/co/taint reasoning",
         "instruction granularity and racing access interaction, joint weak-memory witnesses, source/ABI admission and full model/migrations remain unfinished"
       ]
+    },
+    {
+      "name": "generic physical-byte indexing and absent-completion causality equivalence",
+      "module": [
+        "Common/PTX/MemoryAccessRules.lean",
+        "Common/PTX/CausalityAbsenceRules.lean"
+      ],
+      "implementation": "one_alias_permitting_physical_access_index_characterization_and_two_derived_completion_alternative_and_full_cause_equivalence_theorems",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "absence premises concern actual event getters, never an expected result or completion callback",
+        "all full computed base, explicit proxy, API completion and observation paths remain; no ordering rule is removed by assertion",
+        "does not itself construct a weak memory-consistent execution or complete any application migration"
+      ]
     }
   ]
 }

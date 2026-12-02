@@ -80,3 +80,38 @@ theorem payload_apply_of_heq (access : MemoryAccess Byte) {n : Nat}
   exact congrFun (eq_of_heq hp) i
 
 end PTX.Model.MemoryAccess
+
+namespace PTX.Model.MemoryAccess
+universe u
+variable {Byte : Type u}
+
+theorem atPhysical_iff_index (access : MemoryAccess Byte) (layout : Layout)
+    (byte : PhysicalByte) (value : Byte) :
+    access.atPhysical layout byte value ↔
+      ∃ i : Fin access.footprint.size,
+        layout (access.footprint.byteAt i)=some byte ∧ access.payload i=value := by
+  constructor
+  · rintro ⟨address,hvalue,hlayout⟩
+    have hc : access.footprint.contains address := by
+      by_contra hn
+      simp [atAddress,hn] at hvalue
+    let i : Fin access.footprint.size :=
+      ⟨address.offset.toNat-access.footprint.base.toNat,by have h:=hc.2; omega⟩
+    have hs : (access.footprint.byteAt i).space=address.space := hc.1.symm
+    have hoff : (access.footprint.byteAt i).offset=address.offset := by
+      apply BitVec.eq_of_toNat_eq
+      rw [access.footprint.at_toNat]
+      dsimp [i]
+      have h:=hc.2
+      omega
+    have ha : access.footprint.byteAt i=address := by
+      cases address
+      dsimp only at hs hoff
+      rw [←hs,←hoff]
+    refine ⟨i,by simpa only [ha] using hlayout,?_⟩
+    have hb := access.atAddress_byteAt i
+    rw [ha] at hb
+    exact Option.some.inj (hb.symm.trans hvalue)
+  · rintro ⟨i,hlayout,rfl⟩
+    exact ⟨access.footprint.byteAt i,access.atAddress_byteAt i,hlayout⟩
+end PTX.Model.MemoryAccess

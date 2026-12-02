@@ -194,3 +194,5 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.MachineState.CpAsyncDataEvidence.positive_byte_transport
 #print axioms PTX.Model.MachineState.CpAsyncDataEvidence.zero_byte_transport
 #print axioms PTX.Model.MachineState.evalCpAsync_byte_transport
+#print axioms PTX.Model.MemoryAccess.atPhysical_iff_index
+#print axioms PTX.Model.ExecutionGraph.wgmmaAwareCause_iff_without_completions
