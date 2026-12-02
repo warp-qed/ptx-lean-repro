@@ -601,3 +601,10 @@ The source/value, coherence, single-copy, RMW, SC-per-location and both causalit
 all_candidate_constraints verifies ALL current CandidateConstraints fields on this SAME graph and witness, including fault freedom, event/async identity, endpoints, placement, empty absent construct protocols and common memory laws. complete_joint_uniform_race_stale_output_exists combines Complete, those joint constraints, explicit noMixedSizeRace, the actual uniform race and observed stale99 different from copied0. Expected output has not been introduced into the common consistency definition; this is a concrete candidate subsequently checked by every existing rule.
 
 This closes one ordinary-copy weak joint-witness regression. It does NOT exhibit an outcome impossible under every SC interleaving of asynchronous agents and is not claimed as a classical non-SC litmus. The final paper Consistent, full source/ABI/target admission, UB/hardware correspondence, TMA relaxed-wait weak examples, sequential composition and paper application migrations remain unfinished. The new file is a foundation regression, not an application migration; all full-model and migration flags remain false. Explanation and memory/event layout are in Tests/Execution/CpAsyncWeak.md.
+
+
+## cp.async 等待后拒绝旧值（实际执行对照）
+
+Common/PTX/CpAsyncVisibility.lean 从一次真实 evalCpAsync 成功提取相关联的数据见证，连接实际 requiredGroup、full wait、后续访问和完整计算因果关系，逐字节给出完成可见性。
+
+Tests/Execution/CpAsyncWait.lean/.ptx 与弱例使用相同输入0及shared初值99，加入commit_group和wait_group0。旧值oracle的实际run可退出，但对任意rf/co，计算组完成、完整cause、独立noMixedSizeRace、未污染读取和共同内存公理共同排除该轨迹。源码body解码与同一program相等。本项仅为原始线程事件图上的内存约束否定测试；完整Observer同步存在性、最终Consistent、source/ABI/target准入与应用迁移尚未完成。

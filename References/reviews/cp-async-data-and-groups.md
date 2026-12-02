@@ -49,3 +49,8 @@ actual complete graph satisfies every current CandidateConstraints field
 and an independently proved noMixedSizeRace, with an actual uniform race and
 stale output. Other weak patterns, a classical non-SC litmus and the broader
 correspondence/admission gaps above remain open.
+
+
+### 等待后旧值否定回归
+
+新增 CpAsyncVisibility 通用引理和 CpAsyncWait 实际PTX/step对照。actual write → computed full group wait → post-wait generic load 对每字节生成既有完整cause。相同0/99数据布局下，独立noMixedSizeRace加上实际唯一写和未污染读取，使任何rf/co都不能令旧值轨迹满足当前MemoryAxioms。该结论不等同于完整Observer同步存在性或硬件对应验证，既有target/ABI/粒度复核缺口仍保留。

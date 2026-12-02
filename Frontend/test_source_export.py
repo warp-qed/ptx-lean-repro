@@ -157,6 +157,23 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.CpAsyncWeakExecution.complete_joint_uniform_race_stale_output_exists\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_cp_async_wait_source_to_actual_rejected_stale_run(self):
+        source=(ROOT/"Tests/Execution/CpAsyncWait.ptx").read_text(encoding="utf-8")
+        proofs=[]
+        for name in ["CpAsyncWeak","CpAsyncWait"]:
+            proof=(ROOT/f"Tests/Execution/{name}.lean").read_text(encoding="utf-8")
+            proofs.append("\n".join(line for line in proof.splitlines() if not line.startswith("import ")))
+        assertions="\n".join(proofs)+"\n"+(
+            "theorem ExportFixture.Test.source_program_is_wait_consumer : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.CpAsyncWaitExecution.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_program_is_wait_consumer\n"
+            "#print axioms PTX.Tests.CpAsyncWaitExecution.run_exit\n"
+            "#print axioms PTX.Tests.CpAsyncWaitExecution.copy_to_load\n"
+            "#print axioms PTX.Tests.CpAsyncWaitExecution.no_mixed_size_race\n"
+            "#print axioms PTX.Tests.CpAsyncWaitExecution.stale_execution_rejected\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

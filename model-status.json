@@ -1742,6 +1742,28 @@
         "literal addresses are finite model fixture coordinates; full module/ABI/target admission, ISA UB/hardware correspondence and final paper Consistent remain unfinished",
         "TMA relaxed-wait weak patterns, sequential composition and all paper application migrations remain unfinished"
       ]
+    },
+    {
+      "name": "ordinary cp.async actual full-wait byte visibility and stale run rejection",
+      "module": [
+        "Common/PTX/CpAsyncVisibility.lean",
+        "Tests/Execution/CpAsyncWait.lean",
+        "Tests/Execution/CpAsyncWait.ptx",
+        "Tests/Execution/CpAsyncWait.md",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "actual_evaluator_correlated_byte_visibility_and_actual_run_computed_group_full_cause_no_mixed_race_untainted_latest_write_arbitrary_RF_CO_stale_rejection",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "negative raw-thread-event-graph test, not a constructive full ObservedExecution synchronized witness",
+        "parser/export and full source/ABI/target admission remain trust boundaries",
+        "final paper Consistent, semantic correspondence, composition and all application migrations remain unfinished"
+      ]
     }
   ]
 }
