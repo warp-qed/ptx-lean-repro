@@ -194,6 +194,26 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.CpAsyncMBarrierExecution.actual_relaxed_wait_does_not_acquire\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_bulk_group_source_to_actual_read_completion_boundary(self):
+        source=(ROOT/"Tests/Execution/BulkGroup.ptx").read_text(encoding="utf-8")
+        proofs=[]
+        for name in ["CpAsyncData","BulkGroup"]:
+            proof=(ROOT/f"Tests/Execution/{name}.lean").read_text(encoding="utf-8")
+            proofs.append("\n".join(line for line in proof.splitlines() if not line.startswith("import ")))
+        assertions="\n".join(proofs)+"\n"+(
+            "theorem ExportFixture.Test.source_bulk_read_wait : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok (PTX.Tests.BulkGroupExecution.program .read) := rfl\n"
+            "theorem ExportFixture.Test.source_bulk_full_wait : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction1 [] = .ok (PTX.Tests.BulkGroupExecution.program .full) := rfl\n"
+            "#print axioms ExportFixture.Test.source_bulk_read_wait\n"
+            "#print axioms ExportFixture.Test.source_bulk_full_wait\n"
+            "#print axioms PTX.Tests.BulkGroupExecution.actual_copy\n"
+            "#print axioms PTX.Tests.BulkGroupExecution.source_completed_at_read_wait\n"
+            "#print axioms PTX.Tests.BulkGroupExecution.destination_not_completed_at_read_wait\n"
+            "#print axioms PTX.Tests.BulkGroupExecution.actual_completion_boundary\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

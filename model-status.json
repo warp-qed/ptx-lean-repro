@@ -1787,6 +1787,29 @@
         "relaxed test excludes this acquiring-completion relation, not all full computed cause alternatives",
         "full source/ABI/target admission, final Consistent, semantic correspondence, composition and all applications unfinished"
       ]
+    },
+    {
+      "name": "outgoing bulk exact byte provenance and read-only completion boundary",
+      "module": [
+        "Common/PTX/BulkByteTransport.lean",
+        "Tests/Execution/BulkGroup.lean",
+        "Tests/Execution/BulkGroup.ptx",
+        "Tests/Execution/BulkGroup.md",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "four_actual_chunk_byte_inventory_and_contextual_eval_group_completion_theorems_plus_twenty_two_actual_full_read_wait_boundary_regressions",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "raw actual graphs retain placeholder RF/CO; no joint ComponentConsistent or ObservedExecution witness is asserted",
+        "read-only wait completes source read, not pure destination write; full wait completes both from computed ranks",
+        "real-kernel source generic-to-async synchronization and complete source/ABI/target admission remain open",
+        "final Consistent, semantic correspondence, sequential composition and all paper application migrations unfinished"
+      ]
     }
   ]
 }

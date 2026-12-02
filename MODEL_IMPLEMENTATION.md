@@ -615,3 +615,10 @@ Tests/Execution/CpAsyncWait.lean/.ptx 与弱例使用相同输入0及shared初�
 Common/PTX/CopyMBarrierDataRules.lean 提供11条通用定理：从真实eval推导默认预留/异步arrival及状态框架，检查.noinc无预留和arrival不在po，再连接实际copy、追踪arrival、同phase成功acquire wait及逐字节完整cause。relaxed wait不能提供该acquire发布路径；没有加入data→control的全局可传递BC边。
 
 Tests/Execution/CpAsyncMBarrier.lean/.ptx 构造.noinc的真实初始化、复制、追踪、等待、读取和退出，以及同一图的MBarrierProtocol和CopyMBarrierProtocol历史。acquire逐字节发布与relaxed路径排除均经证明。默认形式也检查真实eval事件生成。原始图rf/co占位，尚非完整ObservedExecution联合一致性见证或应用迁移。
+
+
+## Outgoing bulk copy 的逐字节数据与完成边界
+
+Common/PTX/BulkByteTransport.lean 的4条通用定理从同一次实际chunk求值提取源/目标访问、事件、16字节大小和逐字节传输，并连接实际outgoing evaluator的数据事件、同图issue和computed required bulk-group wait。read-only完成必须检查该事件含源读。
+
+Tests/Execution/BulkGroup.lean/.ptx 的22条定理检查真实复制、提交、等待与退出；.read完成源读而不完成纯目标写，full完成两者。两份PTX body经decoder与同一program相等。rf/co占位，未声称完整Observer联合一致性或应用迁移。

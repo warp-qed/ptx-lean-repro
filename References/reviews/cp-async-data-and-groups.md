@@ -59,3 +59,8 @@ correspondence/admission gaps above remain open.
 ### 普通copy的mbarrier追踪
 
 依据PTX9.4 §8.9.1.1、§9.7.15.16.18–19：.noinc需预先计入到达数；默认形式只增加pending而非下期expected；arrival异步、仅发布被追踪copy。新增通用实际eval来源及发布引理和acquire/relaxed PTX对照，证明实际同对象历史与控制协议。relaxed结论仅排除特定acquire发布关系，不夸大为完整cause不存在。默认形式完整生命周期、轮询、联合RF/CO/Observer和source/ABI/target准入仍待完成。
+
+
+### Bulk-group .read 完成边界
+
+按PTX9.4 §9.7.10.28.6.2，.read仅等待源读（及可选descriptor读），不保证目标写完成/可见。新增实际outgoing 16字节PTX/step/group rank对照和逐字节公共来源引理。full/read使用相同数据传输，完成差异由actual wait记录和actual memory事件读字段推导；未加入mbarrier控制事件。真实kernel的source generic→async前置同步、联合RF/CO/Observer和完整准入尚未完成。
