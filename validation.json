@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T11:30:41.737379+00:00",
+  "checked_at_utc": "2026-12-02T12:03:33.417147+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -246,6 +246,10 @@
     "PTX.Model.ByteGraph.Observation.brecOn": [
       "propext"
     ],
+    "PTX.Model.ByteGraph.communication_iff_facets_of_separate": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.ByteGraph.initial_not_after_write": [
       "Quot.sound",
       "propext"
@@ -280,6 +284,9 @@
       "propext"
     ],
     "PTX.Model.ByteGraph.rmw_cannot_read_own_write": [
+      "propext"
+    ],
+    "PTX.Model.ByteGraph.strong_communication_two_cycle_forbidden": [
       "propext"
     ],
     "PTX.Model.ByteGraph.strong_writes_co_comparable": [
@@ -2387,6 +2394,11 @@
       "propext"
     ],
     "PTX.Model.ExecutionGraph.tma_descriptor_into_wgmma_cause": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.toByteGraph.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -6931,6 +6943,51 @@
       "propext"
     ],
     "PTX.Model.Tests.Placement.zero_capacity_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.access._proof_1": [],
+    "PTX.Model.Tests.RMWCommunication.access._proof_2": [],
+    "PTX.Model.Tests.RMWCommunication.atomic.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.atomic_is_rmw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.atomic_is_strong_with_itself": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.atomic_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.initialized_atomic_sc_per_location": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.internal_from_read_kept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.issuer._proof_1": [
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.no_operation_communication": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.RMWCommunication.own_write_still_forbidden": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20534,6 +20591,11 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.actual_global4_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.actual_parameter_load": [
       "Classical.choice",
       "Quot.sound",
@@ -20585,12 +20647,121 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.atomicEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.atomicOperation.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.atomic_pointer": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.cellAccess._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cellAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cellAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cellAddress_nat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cellAddress_nat._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cell_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cell_access_valid._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cell_byte_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cell_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.cell_physical_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_counter_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_event_memory_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_event_memory_cases._simp_1_2": [
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_event_memory_cases._simp_1_3": [
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_event_memory_cases._simp_1_5": [
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_event_memory_cases._simp_1_6": [
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_exit_event_for_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_memory_proxy_generic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_no_mixed_size_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_operation_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.complete_parameter_read_in_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_parameter_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_parameter_unwritten": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20642,6 +20813,41 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.complete_write_global_access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.complete_write_program_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.consistent_counter_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.consistent_counter_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.consistent_parameter_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.consistent_thread_accesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.consistent_thread_pointers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.coord._proof_1": [],
     "SimpleMegakernel.Unified.coord._proof_2": [],
     "SimpleMegakernel.Unified.coord._proof_3": [],
@@ -20651,8 +20857,58 @@
     "SimpleMegakernel.Unified.coord_normal_form": [
       "propext"
     ],
+    "SimpleMegakernel.Unified.counterEvent.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counterEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counter_event_ids_distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counter_event_rmw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counter_event_same_thread_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counter_events_strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counter_source_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.counter_write_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.demoParams.eq_1": [],
     "SimpleMegakernel.Unified.demo_pre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.end_event_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.exitEvent.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20668,6 +20924,9 @@
       "propext"
     ],
     "SimpleMegakernel.Unified.geometry.eq_1": [],
+    "SimpleMegakernel.Unified.global_byte_not_parameter": [
+      "propext"
+    ],
     "SimpleMegakernel.Unified.initialFor._proof_1": [
       "Quot.sound",
       "propext"
@@ -20696,6 +20955,11 @@
       "propext"
     ],
     "SimpleMegakernel.Unified.memory.eq_1": [
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.observer_operation_no_race": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "SimpleMegakernel.Unified.one_branch_fallthrough": [
@@ -20755,6 +21019,11 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.parameter_access_allocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.parameter_access_valid": [
       "Classical.choice",
       "Quot.sound",
@@ -20791,8 +21060,35 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.parameter_operation_no_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.parameter_symbols_from_source_layout": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.pre_cell_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.pre_cell_layout._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.pre_cell_layout._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.pre_cell_layout._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.pre_cell_layout._proof_1_4": [
       "Quot.sound",
       "propext"
     ],
@@ -20837,6 +21133,11 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.pre_parameter_slot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.pre_satisfiable": [
       "Classical.choice",
       "Quot.sound",
@@ -20849,6 +21150,11 @@
       "propext"
     ],
     "SimpleMegakernel.Unified.prefix_oracle_answer._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.raw_event_in_observed": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -20883,6 +21189,16 @@
       "Quot.sound",
       "propext"
     ],
+    "SimpleMegakernel.Unified.storeEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.storeOperation.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.storeResult.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -20904,6 +21220,15 @@
       "propext"
     ],
     "SimpleMegakernel.Unified.thread.eq_1": [],
+    "SimpleMegakernel.Unified.thread_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.tickets_of_co": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SimpleMegakernel.Unified.truncate64": [
       "propext"
     ],
@@ -20913,6 +21238,11 @@
       "propext"
     ],
     "SimpleMegakernel.Unified.unsigned64_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimpleMegakernel.Unified.write_cause_to_observer": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -23850,6 +24180,21 @@
     "_private.Kernels.SimpleMegakernel.UnifiedProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_4": [],
     "_private.Kernels.SimpleMegakernel.UnifiedProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_5": [],
     "_private.Kernels.SimpleMegakernel.UnifiedProof.0.PTX.Model.ordinaryStoreWritable.match_1.eq_6": [],
+    "_private.Kernels.SimpleMegakernel.UnifiedProof.0.SimpleMegakernel.Unified.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.SimpleMegakernel.UnifiedProof.0.SimpleMegakernel.Unified.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.SimpleMegakernel.UnifiedProof.0.SimpleMegakernel.Unified.ThreadData.valid.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Kernels.SimpleMegakernel.UnifiedProof.0.SimpleMegakernel.Unified.instReprCell.repr.match_1.eq_1": [],
     "_private.Kernels.SimpleMegakernel.UnifiedProof.0.SimpleMegakernel.Unified.instReprCell.repr.match_1.eq_2": [],
     "_private.Kernels.SimpleMegakernel.UnifiedProof.0.SimpleMegakernel.Unified.instReprCell.repr.match_1.eq_3": [],
@@ -25020,7 +25365,7 @@
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "1399378f6866aaeec9a38ea75a53fa16d47eb8d1eb9796ed7eae86bce9fdb401",
+    "Common/PTX.lean": "d92afaef624d1648ee6ca6a5af28b1ce60e9f63936570df03f303a3f784262ef",
     "Common/PTX/Address.lean": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
     "Common/PTX/Admission.lean": "3314baabe0642c7aa33b863b0c4e7e8d9d421c44de5f9d01f3c88f95dfd68d26",
@@ -25031,6 +25376,7 @@
     "Common/PTX/AsyncTypes.lean": "8e4b2b22436ddadcdc254fd7646a5e15cf5dc0040469310ffe5ba786cdec6247",
     "Common/PTX/Atomic.lean": "c0c383092489e6bf5e1118d2a682fe89a72b4e443cb3a2490d14323aeaf09ac5",
     "Common/PTX/AtomicDataRules.lean": "d5fab95c72e3ccc212bf1c9a50c2e170e4fb2e235f631a16bbcf3d6a3a244326",
+    "Common/PTX/AtomicOrderingRules.lean": "d231382eb7dca9fa99e8d8b56a77e7d3318919339f820ac5f20170a01170e1c0",
     "Common/PTX/Barrier.lean": "99ce65ec9877e8af546df175b56a4d678c2549a4009afa740b6869ee3ae2369b",
     "Common/PTX/BulkByteTransport.lean": "515a1cf9b1b0476a955435fb7cb57b661562bb9eb7be1171c1f4c6d3c3a0b534",
     "Common/PTX/BulkCompletion.lean": "dc5250b3a07b82c27eff2055fdcd35f1b627d773764c717ef3f494675da4a6a8",
@@ -25040,7 +25386,7 @@
     "Common/PTX/ByteGraph.lean": "736e6e1cbeb69a914e8e007f633741ce5ca99450e42da411d2248afd45eed991",
     "Common/PTX/CausalityAbsenceRules.lean": "3553ce939fea77d93b7dd7b8a92181ee73cf63c0e2ab9fb7795ab8dee26d9864",
     "Common/PTX/Codec.lean": "7257d2397fd4996153322ced9770ca7ac2a647726ef71d95c082af10032d019d",
-    "Common/PTX/Communication.lean": "4ee4492909c2198f30e192c88a5678a5296c1f60e37501ac3f3f02bee2ef4824",
+    "Common/PTX/Communication.lean": "64c0f73806f7ce6e8a9d5158e6bfdab09dc5609379935afdc229f34584e999ac",
     "Common/PTX/Completion.lean": "0e3f6dd6881b24642ea87a78690a943673d0a0db3dc7420ffee63e7afc381d5f",
     "Common/PTX/ComponentConsistency.lean": "81f65d873867f77d33978b4eccef4b45723599c6273afee85166a96465250c7f",
     "Common/PTX/Consistency.lean": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
@@ -25142,9 +25488,9 @@
     "Kernels/SimpleMegakernel/PAPER_AUDIT.md": "4e15183d745c940a802c7cf41369ac38df271986de1d7fa2ac13756da3ab842a",
     "Kernels/SimpleMegakernel/Proof.lean": "5ef8f7b6eb71010b020dc3878537485ca6cd6851bdd09f4c7598b4bdd21043c9",
     "Kernels/SimpleMegakernel/Ptx.lean": "f5136722e7bc2aff4b8410d390af01e0db0b5a2a3dffbb0aa7944515460f211c",
-    "Kernels/SimpleMegakernel/README.md": "2c5057d5ceafaa6db5c84934c372d36f33b4a552868329ab0b9eb0539b405c27",
-    "Kernels/SimpleMegakernel/UnifiedKernel.lean": "9dd4c3f43b3a2372a7df2e710852549e10745fef507500a2c83a2ea318ec93d3",
-    "Kernels/SimpleMegakernel/UnifiedProof.lean": "28c1e12fb7fbcd76d902eeebffaaf61df47a4ceac69aa8431e4db9c8d468ed64",
+    "Kernels/SimpleMegakernel/README.md": "27cc77a72f247dd5a62a48bca3599978543302e79d0638988803d4bf0d957262",
+    "Kernels/SimpleMegakernel/UnifiedKernel.lean": "4d817071041026a041621c2e5109e7e7846c9cde170b141614c1ccc44ca5d76b",
+    "Kernels/SimpleMegakernel/UnifiedProof.lean": "a6482957abb093533bd8e3898440cdccbf88574ae522dd1e4bf4041fc554ee2e",
     "Kernels/SimpleMegakernel/audit.py": "b96257bcaa1b9f0e8b6e2d61ef8ff0470952a3ddf0eae33e917cdcfd81817f4b",
     "Kernels/SimpleMegakernel/export_kernel.py": "9098e0f0e119e978da6e481cb3a2f5ce1df621b8743328d441b0410ef45a9fd0",
     "Kernels/SimpleMegakernel/kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be",
@@ -25157,16 +25503,16 @@
     "Kernels/TwoThreadAdd/Ptx.lean": "c6ec1f8a0d6b5f44c07aaf01e4e0ec287b66a5155bab2df22cb0eb71c2c761b7",
     "Kernels/TwoThreadAdd/README.md": "da17f5d30448786041abd24640b7f5c38e30eaef0033df977dde0d337a954763",
     "Kernels/TwoThreadAdd/UnifiedKernel.lean": "5455e622398b5ad248d6bbb5ba014bd9562c94e12336aee2e16f4325b6b7ae25",
-    "Kernels/TwoThreadAdd/UnifiedProof.lean": "1a5731abcaf5d3c22c70ce33761dcceb9bb071cd38bfca3d13013314c7315b41",
+    "Kernels/TwoThreadAdd/UnifiedProof.lean": "b4277c6d192c2f82509d4e68ff7482e4bcaf24ee3585002132a99b486e0bb9d3",
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "9cf7ad8ce8e55fa679ba75469906d73ba2278e1a45c64f43cdd6c9a05bbe4ca7",
+    "MODEL_IMPLEMENTATION.md": "81c8929a92a7211ba6ee6ad2b9a5c5a04bd19410dd6a37678d17b23bf9565e82",
     "README.md": "3bb66fa9af8b0da67d1df1b175588b8ae556d20a6dd129d6d67428031274fbac",
-    "References/public-model-inventory.json": "adb5c736bd7f477f976ee0d149a1ce77743fd6632ba0674cbf6e21b65333b95c",
+    "References/public-model-inventory.json": "0a9d66613c6a85f73d9e46a1b31fe195b0cec79b5832d593aa9b79769e2e071c",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
-    "References/reviews/public-model-integration.md": "8c224ec8500451f4cf4a743aedf536166904bb809d09827067a871b765fc4bbb",
+    "References/reviews/public-model-integration.md": "496aad39366cecbd8b11b52adc868ec01005dd3026c5aea7efd481b24a0980ce",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "8f1d66dda82b9dbfb82ec64480127e9909cc1b15211fcdad5d6a3a0d52b9c1e4",
     "Tests/Admission/Foundation.lean": "ab9d692d56b6c71f34e28a3fea78b0065182a5de8691d11a1fc5a41311de600f",
@@ -25182,20 +25528,20 @@
     "Tests/Execution/CpAsyncMBarrier.lean": "6fe7fbfa39a6ca1da10d0ff8c47757c39082736aca1b91b1feb7eafa9f98c4e4",
     "Tests/Execution/CpAsyncMBarrier.md": "05b4e1f2acd7771adc94933d6d094d3a88fae9334090153a2e74188fc3e77e9a",
     "Tests/Execution/CpAsyncMBarrier.ptx": "0878f4bf596414042ebea14e8687546b3c9bc5d44344bbdc924168594d4aa20d",
-    "Tests/Execution/CpAsyncSynchronized.lean": "ed9af421c9eed85eed4dcd376a3a452c5cdd16df11bd9a26ed2e5c676c9898d0",
+    "Tests/Execution/CpAsyncSynchronized.lean": "eec02038780bca68ad9f63006500b32829cf035fda69cd9ed0cfe3ce33d2cfa4",
     "Tests/Execution/CpAsyncSynchronized.md": "e9252719a864505c7364838e9f399bcd1608167011520afe4186df8e9f4214bf",
     "Tests/Execution/CpAsyncSynchronized.ptx": "5246ea60a5ff8595949e554c2610a88cad2ad5ff18e2d3eabe1b369737fc4d7d",
     "Tests/Execution/CpAsyncSynchronizedCorrectness.lean": "4b57170f67ef17034586c9f0684eb59e24ce1fe2cb00bfc7857a41cf3bbabde3",
     "Tests/Execution/CpAsyncWait.lean": "7182a8d4cee5f74e4a8fd9ba74e60797320d858d377e4597d5bd72bdd38ed676",
     "Tests/Execution/CpAsyncWait.md": "072b47e5069583083ba5192369e7a5dd08e2a6b7850d54585d6b7bc7f1c05dee",
     "Tests/Execution/CpAsyncWait.ptx": "3b82ec8e2e86d2c9bf331f9dc589d41749d26d56ad4988070a9d65e53a9ed107",
-    "Tests/Execution/CpAsyncWeak.lean": "98cca5bf5f180e199f6f75bcb43482ca1776cacd8343319de79146f22d179a20",
+    "Tests/Execution/CpAsyncWeak.lean": "7cb47dfe63ba6a10e74c3a199be94fe4bcf862e78a72f0a9a247dcba3c6921f9",
     "Tests/Execution/CpAsyncWeak.md": "becd9a002203328af2efdb7b53e7d9caf7f628356ed012608ac0631d284b5ba1",
     "Tests/Execution/CpAsyncWeak.ptx": "4a2a96102c7458da2769aeb2ad05001621679196346baa7f849b4ed2d3bf6dee",
     "Tests/Execution/GeneratedExit.lean": "a60b207b9709d072ee323d623c6c378624d47dd1c147fb2850c862ba7f53766d",
     "Tests/Execution/Placement.lean": "4097990dc07ab7b00e43e684e52e429c264465d40acb260a6984b2c73afa82d2",
     "Tests/Execution/TmaData.lean": "b1ca8926527b0fdbf72eedd1a36cef7fc6e2dd096b6ff2ef558bd60b3937f050",
-    "Tests/Execution/TmaZeroFill.lean": "47f7b84d4e3d4802b9c8dfc21dff6bfc217ece39e40e14f0600dd21c0db21f7f",
+    "Tests/Execution/TmaZeroFill.lean": "8496ff38eab766a7cbc377911b26ea054d1664c425e439702b179c22a29fbe76",
     "Tests/Execution/TmaZeroFill.ptx": "e3db865352d1a1752e6aa5fc0191fbae267f6d5291bf60743e2ef84046370591",
     "Tests/Execution/TmaZeroFillConsumer.ptx": "0d5c98322adf638fa31fb667b284a22894a31e7dae4f2bca5efe11e008b61708",
     "Tests/Frontend/Async.lean": "36d89465fb72a067f877807a4947fa938a64dbe90b7781a6395a4eb69143b4cf",
@@ -25214,6 +25560,7 @@
     "Tests/MemoryModel/OrdinarySpaces.lean": "7b12f5da9116e4f341f3d6290fb57c8789686ca64737cbfbd53b4cb619b79f6c",
     "Tests/MemoryModel/ProxyCTA.lean": "8640547e6124f51cf8a5465e33d8cc4f8a9be34d859e7c3c91472899b5501d2d",
     "Tests/MemoryModel/ProxyFence.lean": "369f993ffdf8614b96e5661d96542739cdd98a443b1298a3faa14b7513cb6915",
+    "Tests/MemoryModel/RMWCommunication.lean": "ce9a3e48c80aac824c8d84e1082c0f90eb901f28b591797b72d8a0a3e2928697",
     "Tests/MemoryModel/RemoteBulkWgmma.lean": "831c12a82c84b713a2052cdc1e70e08184e41617cdb25b823687d51e787936d5",
     "Tests/MemoryModel/SharedLayout.lean": "4562e7979eedf9bb8a976cb51d69e751becbbcb29cc4741c80f328305b1ad31e",
     "Tests/MemoryModel/TensorMapCompletion.lean": "c92db348b3e74f08d67bac09282a6a9d8033405c75052e8afcf9b5bc6e5a0a0b",
@@ -25227,7 +25574,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "806e8b00f7397e8c4a1a3e1832fca765a9228d2b3e7967847529162334a988ea",
+    "model-status.json": "7d734847dbf471323ebe5164bda33a6291131389bd044718d2bcb26851efb7c5",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -25247,7 +25594,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1230.758116687648,
+  "check_seconds": 1288.7571196602657,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -25680,16 +26027,21 @@
   },
   "kernel_migration_progress": {
     "TwoThreadAdd": {
+      "model": "Kernels/TwoThreadAdd/UnifiedKernel.lean",
+      "proof": "Kernels/TwoThreadAdd/UnifiedProof.lean",
+      "source_and_parameter_layout": "locally_checked",
+      "unified_admission": "locally_checked",
+      "pre_satisfiable": "full_regression_passed",
+      "actual_parameter_prefix_and_graph_membership": "locally_checked",
+      "universal_correctness": true,
+      "joint_nonvacuity": true,
+      "migration_complete": true,
       "actual_complete_run_normal_form": "locally_checked",
       "actual_parameter_nonwrite_and_untainted": "locally_checked",
       "complete_no_mixed_size_race": "locally_checked",
       "parameter_values_from_unified_consistency": "full_check_passed_2026-12-02T10:19:11Z",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "migration_complete": true,
       "universal_correctness_validation": "full_regression_passed",
       "universal_correctness_scope": "all Pre inputs, all admitted profile/memory launches, all arbitrary finite complete execution candidates, all observation domains and all unified Consistent witnesses",
-      "pre_satisfiable": "full_regression_passed",
       "all_candidate_constraints": "same_observed_execution_and_relation_witness_locally_checked",
       "locally_migration_closed": true,
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
@@ -25709,7 +26061,11 @@
       "next_dependency": "noMixed and parameter values under unified memory laws, bytewise RMW ordering/tickets, observed result, same-graph nonvacuity",
       "actual_atomic_prefix": "locally_checked",
       "all_complete_branch_traces": "locally_checked",
-      "all_complete_event_inventory": "locally_checked"
+      "all_complete_event_inventory": "locally_checked",
+      "actual_parameter_nonwrite_and_untainted": "full_regression_passed_2026-12-02T12:03:33Z",
+      "complete_no_mixed_size_race": "full_regression_passed_2026-12-02T12:03:33Z",
+      "parameter_values_from_unified_consistency": "full_regression_passed_2026-12-02T12:03:33Z",
+      "oriented_atomic_ticket_values": "full_regression_passed_2026-12-02T12:03:33Z"
     }
   },
   "two_thread_add_unified_parameter_correctness": {
@@ -25765,6 +26121,38 @@
   "simple_megakernel_complete_trace_normalization": {
     "path": "Kernels/SimpleMegakernel/UnifiedProof.lean",
     "theorems": 39,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "rmw_communication_review": {
+    "module": "Common/PTX/Communication.lean",
+    "change": "Keep raw FR; omit internal FR only when lifting split RMW facets to operation identities; own RF/CO retained",
+    "separate_event_graph_equivalence": "communication_iff_facets_of_separate",
+    "regression": "Tests/MemoryModel/RMWCommunication.lean",
+    "full_facet_refinement_certified": false,
+    "validation": "full_regression_passed_2026-12-02T12:03:33Z"
+  },
+  "rmw_operation_communication": {
+    "path": "Common/PTX/Communication.lean",
+    "theorems": 3,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "atomic_ordering_rules": {
+    "path": "Common/PTX/AtomicOrderingRules.lean",
+    "theorems": 1,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "rmw_communication_regression": {
+    "path": "Tests/MemoryModel/RMWCommunication.lean",
+    "theorems": 7,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "simple_megakernel_unified_memory_and_tickets": {
+    "path": "Kernels/SimpleMegakernel/UnifiedProof.lean",
+    "theorems": 76,
     "checked": true,
     "end_to_end_full_consistent": false
   }

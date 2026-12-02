@@ -1128,7 +1128,7 @@ theorem initial_coherence_structure (profile : MachineProfile) :
 
 theorem initial_no_communication (profile : MachineProfile) (x y : Nat) :
     ¬ (memoryWitnessGraph profile).toByteGraph.communication x y := by
-  rintro ⟨byte,hrf | hco | ⟨source,hrf,hco⟩⟩
+  rintro ⟨byte,hrf | hco | ⟨_,source,hrf,hco⟩⟩
   · cases hrf.1
   · cases hco.1
   · obtain ⟨rfl,hr⟩ := hrf
@@ -3688,7 +3688,7 @@ theorem consumer_communication_forward (profile : MachineProfile) (x y : Nat)
   rcases h with ⟨byte,hrf | hco | hfr⟩
   · exact consumer_rf_forward profile byte x y hrf
   · cases hco.1
-  · exact False.elim (consumer_no_from_read profile byte x y hfr)
+  · exact False.elim (consumer_no_from_read profile byte x y hfr.2)
 
 theorem consumer_observation_forward (profile : MachineProfile) (x y : Nat)
     (h : (consumerMemoryGraph profile).toByteGraph.Observation (consumerMemoryGraph profile).po x y) :

@@ -2075,7 +2075,7 @@ theorem witness_communication_forward (x y : Nat) (h : (graph).toByteGraph.commu
   rcases h with hr | hc | hf
   · exact witness_rf_event_forward p profile initial a b pre byte x y hr
   · cases hc.1
-  · exact False.elim (witness_from_read_empty p profile initial a b pre byte x y hf)
+  · exact False.elim (witness_from_read_empty p profile initial a b pre byte x y hf.2)
 
 theorem witness_sc_per_location : (graph).toByteGraph.SCPerLocation (graph).po := by
   intro slice _ id hpath

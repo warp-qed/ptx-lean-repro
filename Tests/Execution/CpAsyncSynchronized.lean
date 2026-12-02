@@ -660,7 +660,7 @@ theorem communication_forward (profile : MachineProfile) (x y : Nat)
   rcases h with hrf | hco | hfr
   · exact rf_event_forward profile byte x y hrf
   · cases hco.1
-  · exact False.elim (from_read_empty profile byte x y hfr)
+  · exact False.elim (from_read_empty profile byte x y hfr.2)
 
 theorem sc_per_location (profile : MachineProfile) :
     (graph profile).toByteGraph.SCPerLocation (graph profile).po := by

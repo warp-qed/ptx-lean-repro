@@ -5,11 +5,44 @@ universe u
 namespace ByteGraph
 variable {Byte : Type u}
 
-/-- One-byte communication edges, with initialization kept in rf/co rather
-than invented as an executed thread operation. -/
-def communication (g : ByteGraph Byte) (x y : Nat) : Prop :=
+/-- Facet-level communication before identifying an RMW's read/write facets.
+Kept explicitly for semantic comparison; `fr a a` can be the legal internal
+read-to-write edge of one RMW and is not an operation-level cycle. -/
+def facetCommunication (g : ByteGraph Byte) (x y : Nat) : Prop :=
   ∃ b, g.rf b (.event x) y ∨
     g.co b (.event x) (.event y) ∨ g.fr b x y
+
+/-- One-byte communication between operation identities. Initialization remains
+in rf/co. The two facets of one RMW share an identity in this representation:
+exclude only its internal from-read edge, not self-rf or self-co. In particular,
+an RMW reading its own write is still rejected by SC-per-location below.
+The raw byte-level `fr := rf⁻¹;co` is unchanged. -/
+def communication (g : ByteGraph Byte) (x y : Nat) : Prop :=
+  ∃ b, g.rf b (.event x) y ∨
+    g.co b (.event x) (.event y) ∨ (x ≠ y ∧ g.fr b x y)
+
+/-- Read/write-separated, well-typed byte graphs retain exactly the original
+communication relation. This includes separate copy load/store events:
+the change removes no communication edge on such a graph. -/
+theorem communication_iff_facets_of_separate (g : ByteGraph Byte)
+    (separate : ∀ id b, g.readsByte id b → ∀ v, ¬g.writes id b v)
+    (rfRead : ∀ b s r, g.rf b s r → g.readsByte r b)
+    (coWrite : ∀ b s w, g.co b s (.event w) → ∃ v, g.writes w b v)
+    (x y : Nat) : g.communication x y ↔ g.facetCommunication x y := by
+  constructor
+  · rintro ⟨b,hr | hc | ⟨_,hf⟩⟩
+    · exact ⟨b,Or.inl hr⟩
+    · exact ⟨b,Or.inr (Or.inl hc)⟩
+    · exact ⟨b,Or.inr (Or.inr hf)⟩
+  · rintro ⟨b,hr | hc | hf⟩
+    · exact ⟨b,Or.inl hr⟩
+    · exact ⟨b,Or.inr (Or.inl hc)⟩
+    · refine ⟨b,Or.inr (Or.inr ⟨?_,hf⟩)⟩
+      intro he
+      subst y
+      obtain ⟨source,hr,hc⟩ := hf
+      obtain ⟨v,hw⟩ := coWrite b source x hc
+      exact separate x b (rfRead b source x hr) v hw
 
 /-- A location slice is selected before checking SC-per-location.
 Pairwise moral strength is required for the whole slice, not only for edges
@@ -51,6 +84,7 @@ theorem initial_not_after_write (g : ByteGraph Byte)
   have hforward := hco.2.2.2 b w v hw
   exact hco.1 b .initial (hco.2.1 b hforward hback)
 
+#print axioms communication_iff_facets_of_separate
 #print axioms rmw_cannot_read_own_write
 #print axioms initial_not_after_write
 end ByteGraph

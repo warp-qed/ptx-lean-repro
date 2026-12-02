@@ -205,3 +205,29 @@ steps 仍量化任意 Nat，10/11 条指令的路径只用于证明完成状态�
 
 目前尚未由统一内存公理排除非法 ticket 组合，也未证明 SimpleMegakernel 的 Post 或共同非空洞性。
 这些是接下来的实际依赖；TwoThreadAdd 已完成的闭环与全部异步实现/验证保持不变。
+
+
+### RMW 通信修正与 Megakernel 内存约束（待本轮完整回归）
+
+任意完成执行的全部读写事件已从真实轨迹分类，参数读取和值恢复、对齐访存的
+noMixedSizeRace 以及 Observer 的退出/API 因果路径均接入统一公共图。
+tickets_of_co 根据共同 CandidateConstraints 推出：若两个实际 RMW 在 byte 0 上按
+co 排序，其旧值依次为 0、1；尚未用它完成最终 Post 和共同非空洞性，迁移数量仍为 1。
+
+构造合法 RMW 见证时发现公共通信关系中的表示错误：当前一个原子操作含读、写两个 facet，
+raw fr = rf⁻¹;co 因此含合法的内部 read→write 边。将它折叠为操作身份的自环会错误拒绝
+读取初始化的 RMW。Common/PTX/Communication.lean 保留 raw fr，以 facetCommunication
+记录原关系，在操作级 communication 中仅排除内部 FR；自身 RF 和自身 CO 不排除。
+communication_iff_facets_of_separate 证明对读写分离、关系端点合法的图新旧关系完全相同。
+已有异步协议和求值定义不变；其回归仅调整 FR 假设的解包形式，所有原定理保留。
+Tests/MemoryModel/RMWCommunication.lean 使用真实 4 字节 GPU relaxed 原子访存形状，
+检查合法内部 FR 保留、SC 可满足，以及自身写 RF 仍被禁止。
+
+此处是针对合并 RMW 表示的语义修正，不是论文级语义对应认证；
+一般 split-facet 模型精化和其他公共机制复核仍待完成。
+依据：
+[NVIDIA PTX 9.4 §8.9.7/§8.10.3/§8.10.5](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#communication-order)
+及 [Lustig 等 ASPLOS 2019 §3.5.3](https://d1qx31qr3h6wln.cloudfront.net/publications/ASPLOS_2019_PTXMemoryModel.pdf)。
+
+
+本轮完整隔离检查于 2026-12-02T12:03:33Z 通过：保留的全部异步回归、RMW 通信回归、统一模型和四份历史/迁移证明文件均重新检查。TwoThreadAdd 闭环在修正模型下保持成立，迁移名单仍只有该 Kernel。SimpleMegakernel 的 Post 与非空洞性尚未纳入本轮检查。

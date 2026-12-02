@@ -173,13 +173,13 @@
     },
     {
       "name": "SimpleMegakernel migration",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "actual_trace_memory_regime_parameter_values_and_oriented_tickets_integrated",
+      "semantic_review": "full_paper_correspondence_pending"
     },
     {
       "name": "TwoThreadAdd migration",
-      "implementation": "not_implemented",
-      "semantic_review": "not_applicable"
+      "implementation": "completed_in_current_unified_foundational_model",
+      "semantic_review": "full_paper_correspondence_pending"
     },
     {
       "name": "scalar arithmetic and unspecified integer outcomes",
@@ -1989,7 +1989,11 @@
       "next_dependency": "noMixed and parameter values under unified memory laws, bytewise RMW ordering/tickets, observed result, same-graph nonvacuity",
       "actual_atomic_prefix": "locally_checked",
       "all_complete_branch_traces": "locally_checked",
-      "all_complete_event_inventory": "locally_checked"
+      "all_complete_event_inventory": "locally_checked",
+      "actual_parameter_nonwrite_and_untainted": "full_regression_passed_2026-12-02T12:03:33Z",
+      "complete_no_mixed_size_race": "full_regression_passed_2026-12-02T12:03:33Z",
+      "parameter_values_from_unified_consistency": "full_regression_passed_2026-12-02T12:03:33Z",
+      "oriented_atomic_ticket_values": "full_regression_passed_2026-12-02T12:03:33Z"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2005,5 +2009,13 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false
     }
+  },
+  "rmw_communication_review": {
+    "module": "Common/PTX/Communication.lean",
+    "change": "Keep raw FR; omit internal FR only when lifting split RMW facets to operation identities; own RF/CO retained",
+    "separate_event_graph_equivalence": "communication_iff_facets_of_separate",
+    "regression": "Tests/MemoryModel/RMWCommunication.lean",
+    "full_facet_refinement_certified": false,
+    "validation": "full_regression_passed_2026-12-02T12:03:33Z"
   }
 }

@@ -1203,7 +1203,7 @@ theorem strong_communication_forward (profile : MachineProfile) (x y : Nat)
   rcases h with ⟨byte,hrf | hco | hfr⟩
   · exact rf_event_forward profile byte x y hrf
   · cases hco.1
-  · obtain ⟨rfl,rfl⟩ := from_read_cases profile byte x y hfr
+  · obtain ⟨rfl,rfl⟩ := from_read_cases profile byte x y hfr.2
     exact False.elim (shared_load_copy_not_strong profile hs)
 
 theorem sc_per_location (profile : MachineProfile) :

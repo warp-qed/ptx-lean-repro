@@ -314,4 +314,27 @@ def ThreadData.events (d : ThreadData) (t : Tid) : List (Event SymbolicByte):=
     | .y access=>[storeEvent t 10 access]
     | .noJob=>[])++[exitEvent t d.exitIndex]
 
+
+def parameterOperation (t : Tid) (slot : Fin 3) (value : BitVec 64) : MemoryOperation SymbolicByte:=
+  ⟨.gpuThread (thread t),.load,⟨.weak,none,.generic⟩,some (parameterAccess slot value),none⟩
+
+
+def AlignedGlobal4 (access : MemoryAccess SymbolicByte) : Prop :=
+  access.footprint.space=.global 0 ∧ access.footprint.size=4 ∧ access.footprint.base.toNat%4=0
+
+
+def cellAddress (p : Params) (cell : Cell) : BitVec 64:=BitVec.ofNat 64 (p.base cell)
+
+theorem cellAddress_nat (p : Params) (cell : Cell) (bound : p.base cell+4 ≤ 2^64) :
+    (cellAddress p cell).toNat=p.base cell := Nat.mod_eq_of_lt (by omega)
+
+def cellAccess (p : Params) (cell : Cell) (value : Word) (bound : p.base cell+4 ≤ 2^64) : MemoryAccess SymbolicByte:=
+  ⟨⟨.global 0,cellAddress p cell,4,by decide,by rw [cellAddress_nat p cell bound];exact bound⟩,integerBytes 4 value⟩
+
+
+def counterEvent (p : Params) (initial : InitialMemory) (pre : Pre p initial) (t : Tid) (ticket : Word) : Event SymbolicByte:=
+  atomicEvent t (cellAccess p .counter ticket (pre.noWrap .counter))
+    (cellAccess p .counter (ticket+1) (pre.noWrap .counter))
+
+
 end SimpleMegakernel.Unified
