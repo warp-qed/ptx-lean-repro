@@ -677,3 +677,23 @@ Observer 通过真实退出/API 同步收到所有实际写入，因此统一完
 
 此阶段仍没有输入值/最终 Post 的全称定理，也没有逐 Pre 的共同一致性存在见证。
 迁移完成数量保持 0；SimpleMegakernel 尚未迁移。异步实现和验证均保留，未新增异步程序。
+
+
+### TwoThreadAdd 全称正确性（统一模型）
+
+UnifiedProof.universal_correctness 量化任意 a、b、初始总内存、满足 Pre 的参数、
+公共 MachineProfile、任意有限步数/oracle 的 ObservedExecution、任意合法观察域及共同一致性见证：
+
+    Pre p initial a b →
+      ∀ e : ObservedExecution (kernel p profile initial),
+        Consistent e → e.execution.Complete → Post a b e.observe
+
+从真实参数字节约束推出指针后，使用实际访存构造器及 Pre 的互不相交布局确定访问对象。
+所有实际写入仅落在输出分配；输入读取无写源和 taint，故其 payload 必为 Pre 中的初值。
+每个输出字节只有对应线程的一次写入；用程序点唯一性确定事件身份。
+退出/API 完成边和完整公共 cause 给出该写入对 Observer 的可见性，
+再由普通源/值/因果公理推出观察结果。没有将正确读值、最终状态或 Post 放进一致性定义。
+
+Pre 可满足性已证明；此阶段共同一致性非空洞性仍在构造，迁移完成数保持 0。
+Common/PTX/PlainEventRules.lean 是当前见证和随后 SimpleMegakernel 实际需要的共享引理：
+从实际事件清单证明无扩展事件时原协议成立，不删除协议字段，也不改写原因果语义。

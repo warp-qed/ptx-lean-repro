@@ -1959,13 +1959,15 @@
       "unified_admission": "locally_checked",
       "pre_satisfiable": "locally_checked",
       "actual_parameter_prefix_and_graph_membership": "locally_checked",
-      "universal_correctness": false,
+      "universal_correctness": true,
       "joint_nonvacuity": false,
       "migration_complete": false,
       "actual_complete_run_normal_form": "locally_checked",
       "actual_parameter_nonwrite_and_untainted": "locally_checked",
       "complete_no_mixed_size_race": "locally_checked",
-      "parameter_values_from_unified_consistency": "locally_checked"
+      "parameter_values_from_unified_consistency": "full_check_passed_2026-12-02T10:19:11Z",
+      "universal_correctness_validation": "locally_checked_full_regression_pending",
+      "universal_correctness_scope": "all Pre inputs, all admitted profile/memory launches, all arbitrary finite complete execution candidates, all observation domains and all unified Consistent witnesses"
     },
     "SimpleMegakernel": {
       "migration_complete": false,

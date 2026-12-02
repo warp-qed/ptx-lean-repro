@@ -980,4 +980,484 @@ theorem consistent_parameter_oracle (p : Params) (profile : MachineProfile) (ini
 #print axioms complete_parameter_untainted
 #print axioms complete_no_mixed_size_race
 #print axioms consistent_parameter_oracle
+
+
+theorem buffer_byte_address (p : Params) (buffer : Buffer) (t : Tid) (value : Word)
+    (bound : p.base buffer+8≤2^64) (i : Fin 4) :
+    (bufferAccess p buffer t value bound).footprint.byteAt i=
+      ⟨.global 0,BitVec.ofNat 64 (p.base buffer+4*t.val+i.val)⟩ := by
+  simp only [bufferAccess,Footprint.byteAt,bufferAddress_nat p buffer t bound]
+
+
+theorem pre_buffer_layout (p : Params) (initial : InitialMemory) (a b : Tid → Word)
+    (pre : Pre p initial a b) (buffer : Buffer) (delta : Nat) (hdelta : delta<8) :
+    (memory p).layout ⟨.global 0,BitVec.ofNat 64 (p.base buffer+delta)⟩=
+      some ⟨allocation buffer,delta⟩ := by
+  have hn:=pre.noWrap buffer
+  have hmod : (p.base buffer+delta)%18446744073709551616=p.base buffer+delta :=
+    Nat.mod_eq_of_lt (by omega)
+  have hmem : p.base buffer≤p.base buffer+delta ∧ p.base buffer+delta<p.base buffer+8 := by omega
+  have hother : ∀ other,other≠buffer →
+      ¬(p.base other≤p.base buffer+delta ∧ p.base buffer+delta<p.base other+8) := by
+    intro other hne hbad
+    have hd:=pre.disjoint other buffer hne
+    rcases hd with hd | hd <;> omega
+  cases buffer with
+  | a =>
+    simp only [Params.base] at hmod hmem
+    simp [memory,Params.base,allocation,BitVec.toNat_ofNat,hmod,hmem]
+  | b =>
+    have hnot:=hother .a (by decide)
+    simp only [Params.base] at hmod hmem hnot
+    simp [memory,Params.base,allocation,BitVec.toNat_ofNat,hmod,hmem,hnot]
+  | c =>
+    have hnota:=hother .a (by decide)
+    have hnotb:=hother .b (by decide)
+    simp only [Params.base] at hmod hmem hnota hnotb
+    simp [memory,Params.base,allocation,BitVec.toNat_ofNat,hmod,hmem,hnota,hnotb]
+
+
+theorem buffer_byte_resolves (p : Params) (initial : InitialMemory) (a b : Tid → Word)
+    (pre : Pre p initial a b) (buffer : Buffer) (t : Tid) (value : Word) (i : Fin 4) :
+    (memory p).layout ((bufferAccess p buffer t value (pre.noWrap buffer)).footprint.byteAt i)=
+      some ⟨allocation buffer,4*t.val+i.val⟩ := by
+  rw [buffer_byte_address]
+  simpa [Nat.add_assoc] using pre_buffer_layout p initial a b pre buffer (4*t.val+i.val) (by have ht:=t.isLt;have hi:=i.isLt;omega)
+
+
+theorem bufferAddress_eq_add (p : Params) (buffer : Buffer) (t : Tid) :
+    bufferAddress p buffer t=BitVec.ofNat 64 (p.base buffer)+offset t :=
+  BitVec.ofNat_add (p.base buffer) (4*t.val)
+
+
+theorem buffer_access_valid (p : Params) (initial : InitialMemory) (a b : Tid → Word)
+    (pre : Pre p initial a b) (buffer : Buffer) (t : Tid) (value : Word) :
+    MachineState.makeMemoryAccess (memory p) (thread t) .global
+      (BitVec.ofNat 64 (p.base buffer)+offset t) ⟨4,by decide,integerBytes 4 value⟩ 4=
+      .ok (bufferAccess p buffer t value (pre.noWrap buffer)) := by
+  rw [←bufferAddress_eq_add]
+  apply MachineState.makeMemoryAccess_of_valid (memory p) (thread t) .global
+    (bufferAddress p buffer t) _ 4 ⟨.global 0,bufferAddress p buffer t⟩
+  · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
+      thread,geometry,coord,LaunchGeometry.threadId]
+  · decide
+  · rw [bufferAddress_nat p buffer t (pre.noWrap buffer)]
+    simp [Nat.add_mod,pre.aligned buffer]
+  · rw [bufferAddress_nat p buffer t (pre.noWrap buffer)]
+    simp [Nat.add_mod,pre.aligned buffer]
+  · intro i
+    have hi : i.val<4 := i.isLt
+    have ht:=t.isLt
+    have hp:=pre.noWrap buffer
+    have hmod : (p.base buffer+4*t.val+i.val)%18446744073709551616=p.base buffer+4*t.val+i.val :=
+      Nat.mod_eq_of_lt (by omega)
+    have himod : i.val%18446744073709551616=i.val := Nat.mod_eq_of_lt (by omega)
+    simp [memory,AddressModel.footprintMatches,AddressModel.resolve,AddressModel.directTarget,
+      AddressWidths.forSpace,truncate64,Footprint.byteAt,bufferAddress_nat p buffer t (pre.noWrap buffer),
+      thread,geometry,coord,LaunchGeometry.threadId,BitVec.add_def,hmod,himod]
+  · intro i
+    change ((memory p).layout ((bufferAccess p buffer t value (pre.noWrap buffer)).footprint.byteAt i)).isSome=true
+    rw [buffer_byte_resolves p initial a b pre buffer t value i]
+    rfl
+
+
+theorem consistent_thread_pointers (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (t : Tid) (d : ThreadData)
+    (answers : d.answers (e.execution.oracle (coord t))) :
+    d.a=BitVec.ofNat 64 p.a ∧ d.b=BitVec.ofNat 64 p.b ∧ d.c=BitVec.ofNat 64 p.c := by
+  have ha:=consistent_parameter_oracle p profile initial a b pre e consistent complete t 0
+  have hb:=consistent_parameter_oracle p profile initial a b pre e consistent complete t 1
+  have hc:=consistent_parameter_oracle p profile initial a b pre e consistent complete t 2
+  refine ⟨?_,?_,?_⟩
+  · simpa [OracleValue.scalar.injEq,Scalar.bits.injEq,heq_eq_eq,parameterPointer] using answers.1.symm.trans ha
+  · simpa [OracleValue.scalar.injEq,Scalar.bits.injEq,heq_eq_eq,parameterPointer] using answers.2.1.symm.trans hb
+  · simpa [OracleValue.scalar.injEq,Scalar.bits.injEq,heq_eq_eq,parameterPointer] using answers.2.2.1.symm.trans hc
+
+
+theorem consistent_thread_accesses (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (t : Tid) (d : ThreadData) (valid : d.valid p t)
+    (answers : d.answers (e.execution.oracle (coord t))) :
+    d.readA=bufferAccess p .a t d.left (pre.noWrap .a) ∧
+    d.readB=bufferAccess p .b t d.right (pre.noWrap .b) ∧
+    d.writeC=bufferAccess p .c t (d.left+d.right) (pre.noWrap .c) := by
+  obtain ⟨ha,hb,hc⟩:=consistent_thread_pointers p profile initial a b pre e consistent complete t d answers
+  obtain ⟨hA,hB,hC⟩:=valid
+  rw [ha] at hA
+  rw [hb] at hB
+  rw [hc] at hC
+  exact ⟨Except.ok.inj (hA.symm.trans (buffer_access_valid p initial a b pre .a t d.left)),
+    Except.ok.inj (hB.symm.trans (buffer_access_valid p initial a b pre .b t d.right)),
+    Except.ok.inj (hC.symm.trans (buffer_access_valid p initial a b pre .c t (d.left+d.right)))⟩
+
+
+theorem complete_execution_event_normal_form (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (e : ObservedExecution (kernel p profile initial)) (complete : e.execution.Complete) :
+    ∃ d : Tid → ThreadData,
+      (∀ t,(d t).valid p t ∧ (d t).answers (e.execution.oracle (coord t)) ∧
+        e.execution.finalState (coord t)=(d t).final t) ∧
+      e.execution.events=(d 0).events 0++(d 1).events 1 := by
+  classical
+  have h:=fun t : Tid=>complete_run_normal_form p profile t
+    (e.execution.oracle (coord t)) (e.execution.steps (coord t)) (complete (coord t))
+  choose d hvalid hanswers hbound hr13 hrfinal using h
+  refine ⟨d,fun t=>⟨hvalid t,hanswers t,hrfinal t⟩,?_⟩
+  change (MachineState.run program geometry (coord 0) profile (memory p)
+      (e.execution.oracle (coord 0)) (e.execution.steps (coord 0))).events++
+    ((MachineState.run program geometry (coord 1) profile (memory p)
+      (e.execution.oracle (coord 1)) (e.execution.steps (coord 1))).events++[])=_
+  rw [List.append_nil,hrfinal 0,hrfinal 1]
+  rfl
+
+
+theorem thread_store_only (d : ThreadData) (t : Tid) (event : Event SymbolicByte)
+    (op : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
+    (hmem : event ∈ d.events t) (hm : event.memory?=some op) (hw : op.write=some access) :
+    event=dataEvent t 12 .store none (some d.writeC) ∧ access=d.writeC := by
+  simp only [ThreadData.events,List.mem_cons,List.not_mem_nil,or_false] at hmem
+  rcases hmem with h | h | h | h | h | h | h | h
+  all_goals subst event
+  all_goals simp only [parameterEvent,dataEvent,Event.memory?] at hm
+  all_goals cases hm
+  all_goals cases hw
+  exact ⟨rfl,rfl⟩
+
+
+theorem complete_actual_write (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (e : ObservedExecution (kernel p profile initial)) (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (e.toGraph rf co sc).toByteGraph.writes id byte value) :
+    ∃ (t : Tid) (d : ThreadData),d.valid p t ∧ d.answers (e.execution.oracle (coord t)) ∧
+      (e.toGraph rf co sc).event? id=some (dataEvent t 12 .store none (some d.writeC)) ∧
+      d.writeC.atPhysical (memory p).layout byte value := by
+  obtain ⟨op,hop,access,hw,hphysical⟩:=h
+  change (e.toGraph rf co sc).memory? id=some op at hop
+  cases he : (e.toGraph rf co sc).event? id with
+  | none => simp [ExecutionGraph.memory?,he] at hop
+  | some event =>
+    have hm : event.memory?=some op := by simpa [ExecutionGraph.memory?,he] using hop
+    have hmem : event ∈ e.events := List.mem_of_getElem? he
+    simp only [ObservedExecution.events,List.mem_append,List.mem_singleton] at hmem
+    rcases hmem with ((hstart | hraw) | hend) | hobs
+    · subst event;cases hm
+    · obtain ⟨d,hd,hevents⟩:=complete_execution_event_normal_form p profile initial e complete
+      rw [hevents,List.mem_append] at hraw
+      rcases hraw with h0 | h1
+      · obtain ⟨rfl,rfl⟩:=thread_store_only (d 0) 0 event op access h0 hm hw
+        exact ⟨0,d 0,(hd 0).1,(hd 0).2.1,rfl,hphysical⟩
+      · obtain ⟨rfl,rfl⟩:=thread_store_only (d 1) 1 event op access h1 hm hw
+        exact ⟨1,d 1,(hd 1).1,(hd 1).2.1,rfl,hphysical⟩
+    · subst event;cases hm
+    · obtain ⟨site,_,rfl⟩:=List.mem_map.mp hobs
+      cases hm
+      cases hw
+
+
+theorem buffer_physical_index (p : Params) (initial : InitialMemory) (a b : Tid → Word)
+    (pre : Pre p initial a b) (buffer : Buffer) (t : Tid) (word : Word)
+    (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (bufferAccess p buffer t word (pre.noWrap buffer)).atPhysical (memory p).layout byte value) :
+    ∃ i : Fin 4,byte=⟨allocation buffer,4*t.val+i.val⟩ ∧ value=integerBytes 4 word i := by
+  obtain ⟨i,hlayout,hvalue⟩:=MemoryAccess.atPhysical_iff_index _ _ _ _ |>.mp h
+  rw [buffer_byte_resolves p initial a b pre buffer t word i] at hlayout
+  exact ⟨i,(Option.some.inj hlayout).symm,hvalue.symm⟩
+
+
+theorem consistent_write_output_only (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (e.toGraph rf co sc).toByteGraph.writes id byte value) : byte.allocation=2 := by
+  obtain ⟨t,d,hd,ha,_,hphysical⟩:=complete_actual_write p profile initial e complete rf co sc id byte value h
+  obtain ⟨_,_,hc⟩:=consistent_thread_accesses p profile initial a b pre e consistent complete t d hd ha
+  rw [hc] at hphysical
+  obtain ⟨i,heq,_⟩:=buffer_physical_index p initial a b pre .c t (d.left+d.right) byte value hphysical
+  exact congrArg PhysicalByte.allocation heq
+
+
+theorem consistent_untouched_untainted (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (cause : PhysicalByte → Rel Nat) (id : Nat) (byte : PhysicalByte) (halloc : byte.allocation≠2) :
+    ¬(e.toGraph rf co sc).toByteGraph.tainted (e.toGraph rf co sc).po cause id byte := by
+  rintro (⟨w,v,hw,_,_⟩ | ⟨w,z,v,u,hw,_,_,_⟩)
+  all_goals exact halloc (consistent_write_output_only p profile initial a b pre e consistent complete rf co sc w byte v hw)
+
+
+theorem consistent_initial_read (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (w : ConsistencyWitness) (hw : CandidateConstraints e w)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte) (halloc : byte.allocation≠2)
+    (hr : (w.graph e).toByteGraph.reads id byte value) : value=initial byte := by
+  have hnomixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+  have laws:=hw.enabled_memory_laws hnomixed
+  exact ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
+    laws.sources laws.values id byte value hr
+    (consistent_untouched_untainted p profile initial a b pre e consistent complete w.rf w.co w.sc (w.cause e) id byte halloc)
+    (fun write written h=>halloc (consistent_write_output_only p profile initial a b pre e consistent complete
+      w.rf w.co w.sc write byte written h))
+
+
+theorem actual_buffer_read_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial))
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (t : Tid) (index : Nat) (buffer : Buffer) (word : Word)
+    (hmem : dataEvent t index .load (some (bufferAccess p buffer t word (pre.noWrap buffer))) none ∈
+      e.execution.threadEvents (coord t)) :
+    ∃ id,∀ i : Fin 4,(e.toGraph rf co sc).toByteGraph.reads id
+      ⟨allocation buffer,4*t.val+i.val⟩ (integerBytes 4 word i) := by
+  have hevent:=raw_event_in_observed p profile initial e _ ((e.execution.event_mem _).mpr ⟨coord t,hmem⟩)
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp hevent
+  refine ⟨id,?_⟩
+  intro i
+  refine ⟨dataOperation t .load (some (bufferAccess p buffer t word (pre.noWrap buffer))) none,?_,
+    bufferAccess p buffer t word (pre.noWrap buffer),rfl,
+    (bufferAccess p buffer t word (pre.noWrap buffer)).footprint.byteAt i,
+    MemoryAccess.atAddress_byteAt (bufferAccess p buffer t word (pre.noWrap buffer)) i,buffer_byte_resolves p initial a b pre buffer t word i⟩
+  change e.events[id]?.bind Event.memory?=_
+  rw [hid]
+  rfl
+
+
+theorem consistent_input_values (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (t : Tid) (d : ThreadData) (valid : d.valid p t)
+    (answers : d.answers (e.execution.oracle (coord t)))
+    (hfinal : e.execution.finalState (coord t)=d.final t) : d.left=a t ∧ d.right=b t := by
+  obtain ⟨ha,hb,_⟩:=consistent_thread_accesses p profile initial a b pre e consistent complete t d valid answers
+  obtain ⟨w,hw⟩:=consistent.witness
+  have hA : dataEvent t 9 .load (some (bufferAccess p .a t d.left (pre.noWrap .a))) none ∈
+      e.execution.threadEvents (coord t) := by
+    change _ ∈ (e.execution.finalState (coord t)).events
+    rw [hfinal,final_events]
+    rw [←ha]
+    simp [ThreadData.events]
+  have hB : dataEvent t 10 .load (some (bufferAccess p .b t d.right (pre.noWrap .b))) none ∈
+      e.execution.threadEvents (coord t) := by
+    change _ ∈ (e.execution.finalState (coord t)).events
+    rw [hfinal,final_events]
+    rw [←hb]
+    simp [ThreadData.events]
+  obtain ⟨ia,hreadsA⟩:=actual_buffer_read_bytes p profile initial a b pre e w.rf w.co w.sc t 9 .a d.left hA
+  obtain ⟨ib,hreadsB⟩:=actual_buffer_read_bytes p profile initial a b pre e w.rf w.co w.sc t 10 .b d.right hB
+  constructor
+  · apply integerBytes_injective 4
+    intro i
+    have hv:=consistent_initial_read p profile initial a b pre e consistent complete w hw ia
+      ⟨0,4*t.val+i.val⟩ (integerBytes 4 d.left i) (by change 0≠2;decide) (hreadsA i)
+    exact hv.trans (pre.inputA t i)
+  · apply integerBytes_injective 4
+    intro i
+    have hv:=consistent_initial_read p profile initial a b pre e consistent complete w hw ib
+      ⟨1,4*t.val+i.val⟩ (integerBytes 4 d.right i) (by change 1≠2;decide) (hreadsB i)
+    exact hv.trans (pre.inputB t i)
+
+
+theorem run_thread_data (p : Params) (profile : MachineProfile) (t : Tid) (d : ThreadData)
+    (O : Oracle) (valid : d.valid p t) (answers : d.answers O) :
+    MachineState.run program geometry (coord t) profile (memory p) O 13=d.final t := by
+  obtain ⟨ha,hb,hc,hl,hr⟩:=answers
+  have h8:=run_address_c p profile t O d.a d.b d.c ha hb hc
+  have h9:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 8 _ _
+    (.load (dataLoad 1 9)) h8 rfl rfl
+    (actual_data_load p _ t O 1 9 (d.a+offset t) d.left d.readA
+      (input_a_pointer t d.a d.b d.c) hl valid.1)
+  have h10:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 9 _ _
+    (.load (dataLoad 2 10)) h9 rfl rfl
+    (actual_data_load p _ t O 2 10 (d.b+offset t) d.right d.readB
+      (input_b_pointer t d.a d.b d.c d.left d.readA) hr valid.2.1)
+  have h11:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 10 _ _
+    (.scalar (.integerBinary .add false .w32 3 (.register 1) (.register 2))) h10 rfl rfl
+    (actual_sum t d.a d.b d.c d.left d.right d.readA d.readB profile O)
+  have h12:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 11 _ _
+    (.store ⟨.unsigned .w32,.global,⟨.weak,none,.generic⟩,.register 3,⟨.register 11,0⟩⟩) h11 rfl rfl
+    (actual_output p t d.a d.b d.c d.left d.right d.readA d.readB d.writeC valid.2.2)
+  exact MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 12 _ _
+    (.scalar .exit) h12 rfl rfl (actual_exit t d profile O)
+
+
+theorem complete_final_of_data (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (e : ObservedExecution (kernel p profile initial)) (complete : e.execution.Complete)
+    (t : Tid) (d : ThreadData) (valid : d.valid p t)
+    (answers : d.answers (e.execution.oracle (coord t))) : e.execution.finalState (coord t)=d.final t := by
+  obtain ⟨_,_,_,hbound,_,_⟩:=complete_run_normal_form p profile t
+    (e.execution.oracle (coord t)) (e.execution.steps (coord t)) (complete (coord t))
+  have h13:=run_thread_data p profile t d (e.execution.oracle (coord t)) valid answers
+  have hs : (MachineState.run program geometry (coord t) profile (memory p) (e.execution.oracle (coord t)) 13).status=.exited := by
+    rw [h13];rfl
+  have hf:=MachineState.run_after_exit program geometry (coord t) profile (memory p) (e.execution.oracle (coord t))
+    13 (e.execution.steps (coord t)-13) hs
+  have heq : 13+(e.execution.steps (coord t)-13)=e.execution.steps (coord t) := by omega
+  rw [heq] at hf
+  exact hf.trans h13
+
+
+theorem consistent_data_inputs (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (t : Tid) (d : ThreadData) (valid : d.valid p t)
+    (answers : d.answers (e.execution.oracle (coord t))) : d.left=a t ∧ d.right=b t :=
+  consistent_input_values p profile initial a b pre e consistent complete t d valid answers
+    (complete_final_of_data p profile initial e complete t d valid answers)
+
+
+theorem consistent_output_event (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat) (t : Tid) :
+    ∃ id,(e.toGraph rf co sc).event? id=some
+      (dataEvent t 12 .store none (some (bufferAccess p .c t (a t+b t) (pre.noWrap .c)))) ∧
+      ∀ i : Fin 4,(e.toGraph rf co sc).toByteGraph.writes id ⟨2,4*t.val+i.val⟩ (integerBytes 4 (a t+b t) i) := by
+  obtain ⟨d,hd,ha,_,_,hfinal⟩:=complete_run_normal_form p profile t
+    (e.execution.oracle (coord t)) (e.execution.steps (coord t)) (complete (coord t))
+  obtain ⟨_,_,hc⟩:=consistent_thread_accesses p profile initial a b pre e consistent complete t d hd ha
+  obtain ⟨hl,hr⟩:=consistent_data_inputs p profile initial a b pre e consistent complete t d hd ha
+  have ht : dataEvent t 12 .store none (some (bufferAccess p .c t (a t+b t) (pre.noWrap .c))) ∈
+      e.execution.threadEvents (coord t) := by
+    change _ ∈ (MachineState.run program geometry (coord t) profile (memory p)
+      (e.execution.oracle (coord t)) (e.execution.steps (coord t))).events
+    rw [hfinal,final_events]
+    rw [←hl,←hr,←hc]
+    simp [ThreadData.events]
+  have he:=raw_event_in_observed p profile initial e _ ((e.execution.event_mem _).mpr ⟨coord t,ht⟩)
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp he
+  refine ⟨id,hid,?_⟩
+  intro i
+  refine ⟨dataOperation t .store none (some (bufferAccess p .c t (a t+b t) (pre.noWrap .c))),?_,
+    bufferAccess p .c t (a t+b t) (pre.noWrap .c),rfl,
+    (bufferAccess p .c t (a t+b t) (pre.noWrap .c)).footprint.byteAt i,
+    MemoryAccess.atAddress_byteAt (bufferAccess p .c t (a t+b t) (pre.noWrap .c)) i,
+    buffer_byte_resolves p initial a b pre .c t (a t+b t) i⟩
+  change e.events[id]?.bind Event.memory?=_
+  rw [hid]
+  rfl
+
+
+theorem consistent_output_write_unique (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) (w : ConsistencyWitness) (hw : CandidateConstraints e w)
+    (t : Tid) (i : Fin 4) (id : Nat)
+    (hid : (w.graph e).event? id=some
+      (dataEvent t 12 .store none (some (bufferAccess p .c t (a t+b t) (pre.noWrap .c)))))
+    (other : Nat) (value : SymbolicByte)
+    (hwrite : (w.graph e).toByteGraph.writes other ⟨2,4*t.val+i.val⟩ value) :
+    other=id ∧ value=integerBytes 4 (a t+b t) i := by
+  obtain ⟨threadIndex,d,hd,ha,hevent,hphysical⟩:=complete_actual_write p profile initial e complete w.rf w.co w.sc
+    other ⟨2,4*t.val+i.val⟩ value hwrite
+  obtain ⟨_,_,hc⟩:=consistent_thread_accesses p profile initial a b pre e consistent complete threadIndex d hd ha
+  obtain ⟨hl,hr⟩:=consistent_data_inputs p profile initial a b pre e consistent complete threadIndex d hd ha
+  rw [hc] at hphysical
+  obtain ⟨j,hbyte,hvalue⟩:=buffer_physical_index p initial a b pre .c threadIndex (d.left+d.right)
+    ⟨2,4*t.val+i.val⟩ value hphysical
+  have hoff:=congrArg PhysicalByte.offset hbyte
+  have htx : threadIndex=t := by
+    apply Fin.ext
+    have hi:=i.isLt
+    have hj:=j.isLt
+    change 4*t.val+i.val=4*threadIndex.val+j.val at hoff
+    omega
+  subst threadIndex
+  have hij : j=i := by
+    apply Fin.ext
+    change 4*t.val+i.val=4*t.val+j.val at hoff
+    omega
+  subst j
+  constructor
+  · apply hw.programPoints other id ⟨thread t,12,0,0⟩
+    · change (w.graph e).programPoint other=_
+      simp [ConsistencyWitness.graph,ExecutionGraph.programPoint,hevent,dataEvent,Event.programPoint,EventOrigin.programPoint]
+    · simp [ExecutionGraph.programPoint,hid,dataEvent,Event.programPoint,EventOrigin.programPoint]
+  · simpa only [hl,hr] using hvalue
+
+
+theorem output_observer_read (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial))
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat) (t : Tid) (i : Fin 4) :
+    ∃ site ∈ e.domain.sites,site.physical=⟨2,4*t.val+i.val⟩ ∧
+      ∃ id,(e.toGraph rf co sc).event? id=some (observerEvent geometry.launch site (e.observed site.physical)) ∧
+      (e.toGraph rf co sc).toByteGraph.reads id ⟨2,4*t.val+i.val⟩ (e.observed ⟨2,4*t.val+i.val⟩) := by
+  have hlayout:=pre_buffer_layout p initial a b pre .c (4*t.val+i.val)
+    (by have ht:=t.isLt;have hi:=i.isLt;omega)
+  have hcover:=e.domain.covers 0 (BitVec.ofNat 64 (p.c+(4*t.val+i.val))) ⟨2,4*t.val+i.val⟩ hlayout
+  obtain ⟨site,hs,hphysical⟩:=List.mem_map.mp hcover
+  have hmem : observerEvent geometry.launch site (e.observed site.physical) ∈ e.observerEvents :=
+    List.mem_map.mpr ⟨site,hs,rfl⟩
+  have hglobal : observerEvent geometry.launch site (e.observed site.physical) ∈ e.events :=
+    List.mem_append_right _ hmem
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp hglobal
+  refine ⟨site,hs,hphysical,id,hid,?_⟩
+  obtain ⟨op,access,hm,hr,hphysicalRead⟩:=e.observer_reads_site site hs
+  refine ⟨op,?_,access,hr,?_⟩
+  · change e.events[id]?.bind Event.memory?=some op
+    rw [hid]
+    exact hm
+  · change access.atPhysical (memory p).layout ⟨2,4*t.val+i.val⟩ (e.observed ⟨2,4*t.val+i.val⟩)
+    change access.atPhysical (memory p).layout site.physical (e.observed site.physical) at hphysicalRead
+    simpa only [hphysical] using hphysicalRead
+
+
+theorem universal_correctness (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (a b : Tid → Word) (pre : Pre p initial a b)
+    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
+    (complete : e.execution.Complete) : Post a b e.observe := by
+  obtain ⟨w,hw⟩:=consistent.witness
+  have hnomixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+  have laws:=hw.enabled_memory_laws hnomixed
+  intro t i
+  let byte : PhysicalByte:=⟨2,4*t.val+i.val⟩
+  let value:=integerBytes 4 (a t+b t) i
+  obtain ⟨write,hwriteEvent,hwriteBytes⟩:=consistent_output_event p profile initial a b pre e consistent complete w.rf w.co w.sc t
+  have hwrite : (w.graph e).toByteGraph.writes write byte value := hwriteBytes i
+  have hunique:=consistent_output_write_unique p profile initial a b pre e consistent complete w hw t i write hwriteEvent
+  obtain ⟨site,hs,hphysical,read,hreadEvent,hread⟩:=output_observer_read p profile initial a b pre e w.rf w.co w.sc t i
+  have hfree:=observer_operation_no_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers read site hs hreadEvent
+  have huntainted : ¬(w.graph e).toByteGraph.tainted (w.graph e).po (w.cause e) read byte := by
+    rintro (⟨other,written,_,hrace,_⟩ | ⟨other,last,written,lastValue,ho,hl,hrace,_⟩)
+    · exact (hfree other).1 hrace
+    · have heq: other=last := (hunique other written ho).1.trans (hunique last lastValue hl).1.symm
+      obtain ⟨_,hconflict,_,_,_⟩:=hrace
+      exact hconflict.1 heq
+  have hvis : (w.cause e) byte write read := by
+    have hws : (w.graph e).toByteGraph.writes write site.physical value := by simpa only [hphysical] using hwrite
+    have hv:=write_cause_to_observer p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+      read write site hs hreadEvent value hws
+    change (e.toGraph w.rf w.co w.sc).wgmmaAwareCause w.barriers w.mbarriers
+      ⟨2,4*t.val+i.val⟩ write read
+    simpa only [hphysical] using hv
+  have hlatest : ∀ source,(w.graph e).toByteGraph.sourceExists byte source →
+      source=.event write ∨ (w.graph e).toByteGraph.co byte source (.event write) := by
+    intro source hsource
+    cases source with
+    | initial => exact Or.inr (laws.coherenceStructure.2.2.2 byte write value hwrite)
+    | event other =>
+      obtain ⟨written,hwritten⟩:=hsource
+      exact Or.inl (congrArg WriteSource.event (hunique other written hwritten).1)
+  have hv:=ByteGraph.observer_value_of_latest (w.graph e).toByteGraph (w.graph e).po (w.cause e)
+    laws.sources laws.values laws.writeBeforeRead read write byte (e.observed byte) value hread huntainted hwrite
+    (fun written h=>(hunique write written h).2) hvis hlatest
+  have hlayout:=pre_buffer_layout p initial a b pre .c (4*t.val+i.val)
+    (by have ht:=t.isLt;have hi:=i.isLt;omega)
+  exact (e.observe_allocated 0 (BitVec.ofNat 64 (p.c+(4*t.val+i.val))) byte hlayout).trans hv
+
+#print axioms universal_correctness
 end TwoThreadAdd.Unified

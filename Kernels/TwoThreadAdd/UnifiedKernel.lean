@@ -280,4 +280,22 @@ def ThreadData.events (d : ThreadData) (t : Tid) : List (Event SymbolicByte) :=
 def AlignedGlobal4 (access : MemoryAccess SymbolicByte) : Prop :=
   access.footprint.space=.global 0 ∧ access.footprint.size=4 ∧ access.footprint.base.toNat%4=0
 
+
+
+def bufferAddress (p : Params) (buffer : Buffer) (t : Tid) : BitVec 64 :=
+  BitVec.ofNat 64 (p.base buffer+4*t.val)
+
+
+theorem bufferAddress_nat (p : Params) (buffer : Buffer) (t : Tid)
+    (bound : p.base buffer+8≤2^64) :
+    (bufferAddress p buffer t).toNat=p.base buffer+4*t.val := by
+  have ht:=t.isLt
+  exact Nat.mod_eq_of_lt (by omega)
+
+
+def bufferAccess (p : Params) (buffer : Buffer) (t : Tid) (value : Word)
+    (bound : p.base buffer+8≤2^64) : MemoryAccess SymbolicByte :=
+  ⟨⟨.global 0,bufferAddress p buffer t,4,by decide,
+    by rw [bufferAddress_nat p buffer t bound];have ht:=t.isLt;omega⟩,integerBytes 4 value⟩
+
 end TwoThreadAdd.Unified

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T10:19:11.322131+00:00",
+  "checked_at_utc": "2026-12-02T10:43:50.296079+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -1243,6 +1243,213 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.ExecutionGraph.PlainEvents.async_identities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.async_origins_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.barriers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.base_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.bulk_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.cause_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.copy_base_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.copy_mbarrier_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.copy_order_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.ldMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.mbarriers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.mma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_asyncIssue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_asyncWait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_async_effect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_async_release": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_asynchronous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_barrierArrival": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_barrierReturn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_complete_tx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_copy_arrival": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_copy_reserve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_ldMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_mbarrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_mbarrier_kind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_mma16816": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_placementRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_proxyFence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_proxy_kind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_release_fence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_release_pattern": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_shuffle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_wgmmaControl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_wgmmaIssue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.no_wgmma_proxy_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.ordinary_sw_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.proxy_base_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.proxy_base_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.proxy_base_forward._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.proxy_base_forward._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.shuffles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.PlainEvents.wgmma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.ExecutionGraph.ShuffleRules.generationOrder": [
       "Classical.choice",
       "Quot.sound",
@@ -1673,6 +1880,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.ExecutionGraph.emptyMBarrierMatching.eq_1": [],
+    "PTX.Model.ExecutionGraph.empty_mbarrier_serialization": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.ExecutionGraph.evalBulkCopy_incoming_completeTxOf_in_context": [
       "Classical.choice",
       "Quot.sound",
@@ -1895,6 +2107,11 @@
       "propext"
     ],
     "PTX.Model.ExecutionGraph.nonexempt_thread_synchronizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ExecutionGraph.observation_forward_of_rf_forward": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4670,6 +4887,19 @@
     "PTX.Model.PlacementRegister.nwarpId.sizeOf_spec": [],
     "PTX.Model.PlacementRegister.ofNat_ctorIdx": [],
     "PTX.Model.PlacementRegister.warpId.sizeOf_spec": [],
+    "PTX.Model.PlainEvent._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "PTX.Model.PlainEvent._sparseCasesOn_4.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.PlainEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.PredicateBinary.and.sizeOf_spec": [],
     "PTX.Model.PredicateBinary.ofNat_ctorIdx": [],
     "PTX.Model.PredicateBinary.or.sizeOf_spec": [],
@@ -6546,7 +6776,7 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Model.Tests.Placement.fixture_placement_rules._proof_1_10": [
+    "PTX.Model.Tests.Placement.fixture_placement_rules._proof_1_9": [
       "Quot.sound",
       "propext"
     ],
@@ -11845,7 +12075,7 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.CpAsyncWeakExecution.async_event_id._proof_1_5": [
+    "PTX.Tests.CpAsyncWeakExecution.async_event_id._proof_1_2": [
       "Quot.sound",
       "propext"
     ],
@@ -14178,6 +14408,10 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Tests.TmaConsumer.AnyHistory.history_state_summary._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.TmaConsumer.AnyHistory.history_state_summary._proof_1_4": [
       "Quot.sound",
       "propext"
@@ -14195,10 +14429,6 @@
       "propext"
     ],
     "PTX.Tests.TmaConsumer.AnyHistory.history_state_summary._proof_1_8": [
-      "Quot.sound",
-      "propext"
-    ],
-    "PTX.Tests.TmaConsumer.AnyHistory.history_state_summary._proof_1_9": [
       "Quot.sound",
       "propext"
     ],
@@ -17229,11 +17459,11 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaConsumer.witness_async_event_in_old_graph._proof_1_5": [
+    "PTX.Tests.TmaConsumer.witness_async_event_in_old_graph._proof_1_2": [
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaConsumer.witness_async_event_in_old_graph._proof_1_6": [
+    "PTX.Tests.TmaConsumer.witness_async_event_in_old_graph._proof_1_3": [
       "Quot.sound",
       "propext"
     ],
@@ -17247,11 +17477,11 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaConsumer.witness_async_issue_forward._proof_1_7": [
+    "PTX.Tests.TmaConsumer.witness_async_issue_forward._proof_1_4": [
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaConsumer.witness_async_issue_forward._proof_1_8": [
+    "PTX.Tests.TmaConsumer.witness_async_issue_forward._proof_1_5": [
       "Quot.sound",
       "propext"
     ],
@@ -18157,11 +18387,11 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaDataExecution.actual_async_issue_forward._proof_1_7": [
+    "PTX.Tests.TmaDataExecution.actual_async_issue_forward._proof_1_4": [
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaDataExecution.actual_async_issue_forward._proof_1_8": [
+    "PTX.Tests.TmaDataExecution.actual_async_issue_forward._proof_1_5": [
       "Quot.sound",
       "propext"
     ],
@@ -18184,6 +18414,10 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_10": [
       "Quot.sound",
       "propext"
@@ -18196,15 +18430,11 @@
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_13": [
+    "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_2": [
       "Quot.sound",
       "propext"
     ],
-    "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_14": [
-      "Quot.sound",
-      "propext"
-    ],
-    "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_15": [
+    "PTX.Tests.TmaDataExecution.actual_async_slots._proof_1_3": [
       "Quot.sound",
       "propext"
     ],
@@ -20628,6 +20858,11 @@
       "Quot.sound",
       "propext"
     ],
+    "TwoThreadAdd.Unified.actual_buffer_read_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "TwoThreadAdd.Unified.actual_data_load": [
       "Classical.choice",
       "Quot.sound",
@@ -20700,6 +20935,83 @@
       "Quot.sound",
       "propext"
     ],
+    "TwoThreadAdd.Unified.allocation.eq_1": [],
+    "TwoThreadAdd.Unified.allocation.eq_2": [],
+    "TwoThreadAdd.Unified.allocation.eq_3": [],
+    "TwoThreadAdd.Unified.bufferAccess._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.bufferAccess._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.bufferAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.bufferAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.bufferAddress_eq_add": [
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.bufferAddress_nat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.bufferAddress_nat._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_access_valid._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_access_valid._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_byte_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_byte_resolves._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.buffer_physical_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.complete_actual_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.complete_actual_write._simp_1_2": [
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.complete_actual_write._simp_1_3": [
+      "propext"
+    ],
     "TwoThreadAdd.Unified.complete_event_memory_cases": [
       "Classical.choice",
       "Quot.sound",
@@ -20717,7 +21029,22 @@
     "TwoThreadAdd.Unified.complete_event_memory_cases._simp_1_6": [
       "propext"
     ],
+    "TwoThreadAdd.Unified.complete_execution_event_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "TwoThreadAdd.Unified.complete_exit_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.complete_final_of_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.complete_final_of_data._proof_1_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20786,7 +21113,60 @@
       "Quot.sound",
       "propext"
     ],
+    "TwoThreadAdd.Unified.consistent_data_inputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_initial_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_input_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_output_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_output_write_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_output_write_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_output_write_unique._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
     "TwoThreadAdd.Unified.consistent_parameter_oracle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_thread_accesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_thread_pointers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_untouched_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.consistent_write_output_only": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20923,6 +21303,15 @@
       "Quot.sound",
       "propext"
     ],
+    "TwoThreadAdd.Unified.output_observer_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.output_observer_read._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "TwoThreadAdd.Unified.parameterAccess._proof_1": [
       "Quot.sound",
       "propext"
@@ -21013,6 +21402,28 @@
     ],
     "TwoThreadAdd.Unified.parameter_symbols_from_source_layout": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.pre_buffer_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.pre_buffer_layout._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.pre_buffer_layout._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.pre_buffer_layout._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.pre_buffer_layout._proof_1_4": [
       "Quot.sound",
       "propext"
     ],
@@ -21117,6 +21528,11 @@
       "Quot.sound",
       "propext"
     ],
+    "TwoThreadAdd.Unified.run_thread_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "TwoThreadAdd.Unified.run_tid": [
       "Classical.choice",
       "Quot.sound",
@@ -21154,7 +21570,27 @@
       "propext"
     ],
     "TwoThreadAdd.Unified.thread.eq_1": [],
+    "TwoThreadAdd.Unified.thread_store_only": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.thread_store_only._simp_1_2": [
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.thread_store_only._simp_1_3": [
+      "propext"
+    ],
     "TwoThreadAdd.Unified.truncate64": [
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.universal_correctness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoThreadAdd.Unified.universal_correctness._proof_1_1": [
+      "Quot.sound",
       "propext"
     ],
     "TwoThreadAdd.Unified.unsigned32_shape": [
@@ -21659,6 +22095,73 @@
     "_private.Common.PTX.MemoryDataRules.0.PTX.Model.MachineState.memoryData_throw": [],
     "_private.Common.PTX.MemorySpaceRules.0.Except.map.match_1.eq_1": [],
     "_private.Common.PTX.MemorySpaceRules.0.Except.map.match_1.eq_2": [],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.Event.barrierArrival?.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.Event.barrierArrival?.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.Event.barrierReturn?.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.Event.barrierReturn?.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.Event.shuffle?.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.Event.shuffle?.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.EventOrigin.asyncIdentity?.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.EventOrigin.asyncIdentity?.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_4.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_4.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_4.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_4.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.PlainEventRules.0.PTX.Model.PlainEvent.match_4.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_1": [],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_2": [],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_3": [],
@@ -22719,12 +23222,6 @@
       "Quot.sound",
       "propext"
     ],
-    "_private.Tests.Execution.CpAsyncWeak.0.PTX.Model.EventOrigin.asyncIdentity?.match_1.eq_1": [
-      "propext"
-    ],
-    "_private.Tests.Execution.CpAsyncWeak.0.PTX.Model.EventOrigin.asyncIdentity?.match_1.eq_2": [
-      "propext"
-    ],
     "_private.Tests.Execution.CpAsyncWeak.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
       "propext"
     ],
@@ -22924,12 +23421,6 @@
     "_private.Tests.Execution.TmaZeroFill.0.PTX.Model.Event.shuffle?.match_1.eq_2": [
       "Classical.choice",
       "Quot.sound",
-      "propext"
-    ],
-    "_private.Tests.Execution.TmaZeroFill.0.PTX.Model.EventOrigin.asyncIdentity?.match_1.eq_1": [
-      "propext"
-    ],
-    "_private.Tests.Execution.TmaZeroFill.0.PTX.Model.EventOrigin.asyncIdentity?.match_1.eq_2": [
       "propext"
     ],
     "_private.Tests.Execution.TmaZeroFill.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
@@ -23366,7 +23857,7 @@
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "f5e17b1ff275226d7fbf414f4b48ae9844a7e8cf21d7f7ca3c30dd2a48ea1606",
+    "Common/PTX.lean": "a75586a2607574c93bd3fb303a091c253f8b7bdcddf5deb390629461b45dd03c",
     "Common/PTX/Address.lean": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
     "Common/PTX/Admission.lean": "3314baabe0642c7aa33b863b0c4e7e8d9d421c44de5f9d01f3c88f95dfd68d26",
@@ -23425,6 +23916,7 @@
     "Common/PTX/Observer.lean": "cea11e8dd46dbd07ce16cc5e983c247d58c895facf69630ce2f7d002b18c231a",
     "Common/PTX/Ordering.lean": "837659a96db2da566761d3d9dd880caf474a048def21ade2dd8c4e064d867327",
     "Common/PTX/Packing.lean": "7328957c0fe5be3a064bc3007fe2ebb12d4214f6e41a3cc4967d8096b6f77aad",
+    "Common/PTX/PlainEventRules.lean": "3907921df9ecec760d759d20544b5c440987405ef495044ddd92e8ba020017f3",
     "Common/PTX/ProxyFenceMachine.lean": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
     "Common/PTX/ProxyOrdering.lean": "4d73509f55cc30884b8863c68eadaee4de1734e3d5492a75dd753312968010cb",
     "Common/PTX/RealFunctions.lean": "9a65d6a3971dfa105c22dd5e389cc600a3fb54390937a2df8d8d29ba9325f4df",
@@ -23497,18 +23989,18 @@
     "Kernels/TwoThreadAdd/Kernel.lean": "26a7c46b9c86bc7f2c548729b0f2a7a5c1aebf93c5c6c0a7b4e838ccb2661ae9",
     "Kernels/TwoThreadAdd/Proof.lean": "100cf6a8b4725298ebdd473789b0f03dd7175da8180c076e6bdc1e7c5eb6a10b",
     "Kernels/TwoThreadAdd/Ptx.lean": "c6ec1f8a0d6b5f44c07aaf01e4e0ec287b66a5155bab2df22cb0eb71c2c761b7",
-    "Kernels/TwoThreadAdd/README.md": "75d4db281d9dd8d376c5c65a37ad8977de7a7de181f4c7b973f2f8aee6b89bb0",
-    "Kernels/TwoThreadAdd/UnifiedKernel.lean": "0e148561f72012de547393bed40f86f670cd2b88c433115b315b04f256180409",
-    "Kernels/TwoThreadAdd/UnifiedProof.lean": "7abae8ebf2bc6f51890fa2ef1f11aa1fb1b471e3165c1e2eb4e5feb9903c7828",
+    "Kernels/TwoThreadAdd/README.md": "d429b692891a26c23c78a1c1b90ba97cb6366a1b60a71e0abf694cb0e2f8759c",
+    "Kernels/TwoThreadAdd/UnifiedKernel.lean": "5455e622398b5ad248d6bbb5ba014bd9562c94e12336aee2e16f4325b6b7ae25",
+    "Kernels/TwoThreadAdd/UnifiedProof.lean": "549f9ced2b11d8129e46a9e91331cf01b8b4f975b0fb0e66a75b7bdea77a76dc",
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "c28fd01282c5c11ba6beee84df0ced00b8c2eb170e02a1c2683bace6b26a6436",
-    "README.md": "de6f19b116046c6bc28b99ff5e84b2aafa50296133dd2c40b7c91b1a6a6a9ddb",
-    "References/public-model-inventory.json": "42ba4830062dc97410de38781ed46c71816801e6eb8a72cb88826e0576074d34",
+    "MODEL_IMPLEMENTATION.md": "7a6b0a0eb6ff1ec6157810928e943e60f9e3c64f4a3b12ad4b1c220bf9ede9bd",
+    "README.md": "4bf260f695d3b0015727b5f8e2befb9dad09b35c53d8b7bea63bc3bc174233c4",
+    "References/public-model-inventory.json": "17e59fe600b14d5e743297823b21c6222694c3d19fd0a170492418d8034d50dc",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
-    "References/reviews/public-model-integration.md": "0c7bda6a3ca4ab9d0c669acb76df4eb8b74a6a470a263c296933514344fffea6",
+    "References/reviews/public-model-integration.md": "04cc9956a64d94dcafe415a2a4e8a5a0c9badfb30ae8d12989c67b18b8845041",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "8f1d66dda82b9dbfb82ec64480127e9909cc1b15211fcdad5d6a3a0d52b9c1e4",
     "Tests/Admission/Foundation.lean": "ab9d692d56b6c71f34e28a3fea78b0065182a5de8691d11a1fc5a41311de600f",
@@ -23569,7 +24061,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "8428f6938aa425a27bd0999302613df2dd1c6c62fe71fb92e95abb6eaeaa5bdd",
+    "model-status.json": "b1b41c85ced368ff5aaaf9270c5b352f494c550b3c9547ede5bc31f09b493017",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -23589,7 +24081,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1209.5125114489347,
+  "check_seconds": 1227.6491379030049,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -24023,15 +24515,29 @@
       "actual_complete_run_normal_form": "locally_checked",
       "actual_parameter_nonwrite_and_untainted": "locally_checked",
       "complete_no_mixed_size_race": "locally_checked",
-      "parameter_values_from_unified_consistency": "locally_checked",
-      "universal_correctness": false,
+      "parameter_values_from_unified_consistency": "full_check_passed_2026-12-02T10:19:11Z",
+      "universal_correctness": true,
       "joint_nonvacuity": false,
-      "migration_complete": false
+      "migration_complete": false,
+      "universal_correctness_validation": "locally_checked_full_regression_pending",
+      "universal_correctness_scope": "all Pre inputs, all admitted profile/memory launches, all arbitrary finite complete execution candidates, all observation domains and all unified Consistent witnesses"
     }
   },
   "two_thread_add_unified_parameter_correctness": {
     "path": "Kernels/TwoThreadAdd/UnifiedProof.lean",
     "theorems": 60,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "foundation_plain_event_rules": {
+    "path": "Common/PTX/PlainEventRules.lean",
+    "theorems": 41,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "two_thread_add_unified_universal_correctness": {
+    "path": "Kernels/TwoThreadAdd/UnifiedProof.lean",
+    "theorems": 83,
     "checked": true,
     "end_to_end_full_consistent": false
   }
