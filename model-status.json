@@ -1230,9 +1230,25 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "local interpreter success, not a complete mbarrier/rf/co/Observer consistency witness",
-        "generated control-sequence and lifecycle matching are being developed",
+        "the generated initialized/arrived/copied/acquired/exited typed-IR sequence and object protocols are now proved",
+        "rf/co/Observer full consistency and source/ABI admission remain unfinished",
         "not a parsed kernel or paper application migration"
+      ]
+    },
+    {
+      "name": "actual unified TMA execution and object completion protocols",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "forty_additional_typed_five_instruction_unified_run_complete_exact_graph_normal_form_lifecycle_complete_tx_ownership_phase_observation_and_data_descriptor_completion_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "typed IR fixture, not parsed-source or target/ABI admission",
+        "graph uses false rf/co solely for object-protocol checks; not full CandidateConstraints or Observer consistency",
+        "no migrated kernel or paper application result"
       ]
     }
   ]
