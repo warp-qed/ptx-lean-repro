@@ -1555,8 +1555,43 @@
         "actual descriptor event is at position6; data effects retain their actual arbitrary length; output/exit/API event positions are derived from that length and polling count",
         "actual writes can only reach shared allocation1 or output allocation2, independently of the map answer or synchronization matching; descriptor allocation0 is untouched and untainted",
         "descriptor_map_from_enabled_memory uses actual ReadSourceLaw and ValueAgreement to derive map=initialized tile from its symbolic descriptor byte, not from Post or an oracle callback",
-        "independent whole-graph noMixedSizeRace bootstrap remains unfinished, so this conditional identity theorem is not yet a universal complete-candidate value theorem",
+        "this EnabledMemoryLaws identity theorem is now accompanied by a subsequent independent unknown-map noMixedSizeRace bootstrap and Complete/CandidateConstraints map-answer theorem; arbitrary-matching output remains unfinished",
         "arbitrary-matching phase-history induction, full polled joint consistency and final model/migrations remain unfinished"
+      ]
+    },
+    {
+      "name": "generic read-only race exclusion and observer physical uniqueness",
+      "module": [
+        "Common/PTX/ByteGraph.lean",
+        "Common/PTX/Observation.lean"
+      ],
+      "implementation": "two_polymorphic_readonly_race_exclusion_lemmas_from_actual_incoming_causes_or_unwritten_reads_and_one_singleton_observer_physical_value_uniqueness_proof",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "derived proof lemmas over the existing graph, not new Consistent constraints or synchronization callbacks",
+        "observer uniqueness follows its single virtual byte and actual layout resolution; arbitrary virtual aliases remain permitted by the shared model"
+      ]
+    },
+    {
+      "name": "unknown-map memory-law applicability bootstrap and complete-component map identity",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "fifteen_actual_operation_classification_word_alignment_global_write_identity_descriptor_observer_race_exclusion_noMixedSizeRace_map_from_MemoryAxioms_and_universal_complete_current_component_map_and_event_normal_form_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "unknown-map noMixedSizeRace is proved for arbitrary legal Observer domains and arbitrary rf/co/sc/barrier/mbarrier fields, using actual interpreter shape and existing uniqueProgramPoints",
+        "uniform naturally aligned eight-byte data races are allowed; descriptor reads have no physical writers, and actual output-to-Observer API causality excludes observer races",
+        "complete_component_oracle_map derives the query-zero tensor-map answer from Complete and ComponentConsistent alone, without an expected map or successful-first-wait premise",
+        "complete_component_polled_event_normal_form derives a real polled event normal form for every such candidate",
+        "ComponentConsistent is still the provisional implemented assembly; arbitrary-matching phase/acquiring-completion reasoning and universal observed output correctness remain unfinished",
+        "full paper Consistent, source/launch ABI admission, semantic correspondence, sequential composition and all application migrations remain unfinished"
       ]
     }
   ]

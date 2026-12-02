@@ -113,3 +113,35 @@ theorem observer_reads_site (e : ObservedExecution kernel)
 
 end ObservedExecution
 end PTX.Model
+
+namespace PTX.Model
+
+theorem observer_access_physical_unique (layout : Layout) (site : GlobalObservationSite)
+    (value : SymbolicByte) (byte : PhysicalByte) (readValue : SymbolicByte)
+    (resolved : layout site.address=some site.physical)
+    (h : (MemoryAccess.mk (singletonFootprint site.address) (fun _ => value)).atPhysical layout byte readValue) :
+    byte=site.physical ∧ readValue=value := by
+  obtain ⟨address,hv,hl⟩ := h
+  have hc : (singletonFootprint site.address).contains address := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have ha : address=site.address := by
+    have hb := hc.2
+    change site.address.offset.toNat ≤ address.offset.toNat ∧
+      address.offset.toNat<site.address.offset.toNat+1 at hb
+    have hoff : address.offset=site.address.offset := BitVec.eq_of_toNat_eq (by omega)
+    have hs : address.space=site.address.space := hc.1
+    cases address
+    cases hs
+    cases hoff
+    rfl
+  subst address
+  refine ⟨Option.some.inj (hl.symm.trans resolved),?_⟩
+  have hcanonical := MemoryAccess.atAddress_byteAt
+    (MemoryAccess.mk (singletonFootprint site.address) (fun _ => value))
+    ⟨0,by simp [singletonFootprint]⟩
+  rw [singletonFootprint_byte] at hcanonical
+  exact Option.some.inj (hv.symm.trans hcanonical)
+
+#print axioms observer_access_physical_unique
+end PTX.Model

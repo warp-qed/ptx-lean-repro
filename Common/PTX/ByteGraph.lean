@@ -245,3 +245,36 @@ theorem uniformSize_of_aligned_overlap {Byte : Type} (g : ByteGraph Byte)
 
 #print axioms uniformSize_of_aligned_overlap
 end PTX.Model.ByteGraph
+
+namespace PTX.Model.ByteGraph
+universe uReadOnly
+
+theorem readonly_no_race_of_incoming_causes {Byte : Type uReadOnly} (g : ByteGraph Byte)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) (read : Nat)
+    (readonly : ∀ byte value,¬g.writes read byte value)
+    (incoming : ∀ byte readValue,g.reads read byte readValue →
+      ∀ write written,g.writes write byte written → cause byte write read) :
+    ∀ other,¬g.dataRace po cause read other ∧ ¬g.dataRace po cause other read := by
+  intro other
+  constructor
+  · rintro ⟨byte,hconflict,hforward,hbackward,_⟩
+    rcases hconflict.2.2 with ⟨⟨written,hw⟩,_⟩ | ⟨⟨value,hr⟩,⟨written,hw⟩⟩
+    · exact readonly byte written hw
+    · exact hbackward (incoming byte value hr other written hw)
+  · rintro ⟨byte,hconflict,hforward,hbackward,_⟩
+    rcases hconflict.2.2 with ⟨⟨written,hw⟩,(⟨value,hr⟩ | ⟨value,hr⟩)⟩ | ⟨_,⟨written,hw⟩⟩
+    · exact hforward (incoming byte value hr other written hw)
+    · exact readonly byte value hr
+    · exact readonly byte written hw
+
+theorem readonly_no_race_of_unwritten_reads {Byte : Type uReadOnly} (g : ByteGraph Byte)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) (read : Nat)
+    (readonly : ∀ byte value,¬g.writes read byte value)
+    (unwritten : ∀ byte readValue,g.reads read byte readValue →
+      ∀ write written,¬g.writes write byte written) :
+    ∀ other,¬g.dataRace po cause read other ∧ ¬g.dataRace po cause other read :=
+  readonly_no_race_of_incoming_causes g po cause read readonly
+    (fun byte value hr write written hw => False.elim (unwritten byte value hr write written hw))
+
+#print axioms readonly_no_race_of_incoming_causes
+end PTX.Model.ByteGraph

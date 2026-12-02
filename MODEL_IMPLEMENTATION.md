@@ -521,3 +521,17 @@ The actual memory-event inventory covers every memory operation in that graph. o
 descriptor_map_from_enabled_memory then applies the COMMON ReadSourceLaw and ValueAgreement, via observer_value_of_no_write, to the actual symbolic descriptor byte. Initial storage contains the initialized tile fragment; constructor injectivity forces the actually read map to equal tile. This is a derived map identity, not an expected-map oracle premise, Post assertion or extra consistency callback.
 
 The theorem currently takes EnabledMemoryLaws. The independent whole-graph noMixedSizeRace argument needed to enable those laws for every accepted unknown-map candidate remains unfinished. Arbitrary-matching phase-history reasoning and universal output/full joint witness assembly also remain unfinished. The fixture now has 505 theorem declarations; no full-model or migration flag changes.
+
+### Independent unknown-map no-mixed-race bootstrap
+
+Three general proof lemmas support this step. A read-only operation cannot race if every actual writer to its read bytes is causally before it; untouched read bytes give the corresponding special case. A synthetic singleton observer read has exactly its resolved physical byte and payload. These facts follow the existing definitions and add no synchronization rule, alias restriction or consistency premise.
+
+Fifteen fixture proofs classify EVERY actual memory operation of the unknown-map graph as the descriptor read, a well-formed naturally aligned eight-byte data/load/store operation, or an actual observer in an arbitrary legal domain. ByteGraph.uniformSize_of_aligned_overlap derives uniform intervals for overlapping word-operation pairs. Such uniform data races are permitted; the proof does not assume noDataRace.
+
+Descriptor reads cannot race because allocation0 has no actual writes. Observers read only allocated global bytes, and any actual writer to an observed byte must be the register-fed output store. Its real program point is identified using the existing CandidateConstraints.programPoints field and the actual store event. The proved store/exit/API/observer path gives incoming causality for arbitrary selected matching fields. Hence observer races are excluded independently of any acquiring-copy argument.
+
+unknown_map_no_mixed_size_race consequently establishes the WHOLE graph's MemoryAxioms applicability condition before assuming the map is correct. map_from_common_memory enables those axioms and derives map=tile from the actual untouched descriptor read. complete_constraints_no_mixed and complete_constraints_oracle_map connect this reasoning to every actual Complete candidate satisfying CandidateConstraints.
+
+complete_component_oracle_map therefore derives the real query-zero map answer from Complete and ComponentConsistent ALONE, with any execution oracle and any legal Observer domain. complete_component_polled_event_normal_form then obtains its real finite-poll/load/store/exit trace without assuming map identity, first-iteration success or an expected scalar result.
+
+The fixture now has 520 theorem declarations. This closes the earlier descriptor-map/bootstrap premise for the implemented component assembly. It does not yet prove universal observed output under every legal mbarrier history: arbitrary-matching phase-state induction and acquiring-completion still remain. ComponentConsistent retains its provisional scope; final paper Consistent, semantic correspondence, source/ABI admission, sequential composition and application migrations remain unfinished.
