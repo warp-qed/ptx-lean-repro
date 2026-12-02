@@ -36,3 +36,7 @@ The actual runtime still validates resolved memory spaces: source generic qualif
 
 
 Entry.lean indexes flat entry-body register declarations and source labels, then decodes the instruction list with one shared register environment and label table. checkedDecodedProgram requires a Lean proof of successful decoding; no error path supplies a default empty program. Device functions, duplicate labels/registers, nested scopes, storage declarations and entry directives outside this implemented pass are rejected. This is body decoding only. The symbol table is still an input whose complete ABI derivation/validation must be implemented, and header target/version/launch validation remains separate. Tests/Frontend/Entry.lean adds 11 checks. Isolated checks also decode the two existing preserved kernel source trees into 13/15 common instructions, without claiming ABI admission or proof migration.
+
+CTABarrier.lean decodes verified full-CTA sync spellings and preserves the aligned flag and u32 resource. Named-count/arrive/reduction and unsupported forms fail explicitly; the same public entry dispatcher and whole-program admission are checked. Generation readiness and same-invocation return pairing are enforced by the unified component constraints, not by the parser. Targeted integration and full isolated regression passed.
+
+full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723851+00:00 通过完整隔离回归。4 个已迁移 Kernel 的全称正确性、逐 Pre 同图非空洞性及 Pre 可满足性全部重新检查通过；完整论文模型仍未完成。

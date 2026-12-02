@@ -151,7 +151,7 @@ def emptyMBarrierMatching : MBarrierMatching :=
 
 theorem PlainEvents.barriers (geometry : LaunchGeometry) (matching : BarrierMatching) :
     g.FullCTABarrierRules geometry matching := by
-  constructor <;> intros <;> simp_all [PlainEvents.no_barrierArrival g plain,PlainEvents.no_barrierReturn g plain]
+  constructor <;> intros <;> simp_all [ExecutionGraph.PairedBarrierReturns,PlainEvents.no_barrierArrival g plain,PlainEvents.no_barrierReturn g plain]
 
 theorem PlainEvents.mbarriers : g.MBarrierProtocol emptyMBarrierMatching := by
   constructor

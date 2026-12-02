@@ -1184,7 +1184,7 @@ def emptyMatching : MBarrierMatching :=
 
 theorem barrier_protocol (profile : MachineProfile) (barriers : BarrierMatching) :
     (graph profile).FullCTABarrierRules geometry barriers := by
-  constructor <;> intros <;> simp_all [no_barrier_arrival profile,no_barrier_return profile]
+  constructor <;> intros <;> simp_all [ExecutionGraph.PairedBarrierReturns,no_barrier_arrival profile,no_barrier_return profile]
 
 theorem mbarrier_protocol (profile : MachineProfile) : (graph profile).MBarrierProtocol emptyMatching := by
   constructor

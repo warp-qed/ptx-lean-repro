@@ -29,7 +29,7 @@
     {
       "module": "Common.PTX",
       "path": "Common/PTX.lean",
-      "source_sha256": "54f1d330ca5651c27a38970e58f0dd848197e7068520c6de79113af9f884ee32",
+      "source_sha256": "0d75a084b65614da771a1468c674cf5c3f6247fb39ae42fc58816a6b734bb72e",
       "public_root_reachable": true,
       "integration_group": "公共入口",
       "assessment": "导入模型；不等于完成支持范围",
@@ -109,7 +109,8 @@
         "Common.PTX.MmaExecutionRules",
         "Common.PTX.Sequential",
         "Common.PTX.WgmmaDataRules",
-        "Common.PTX.WgmmaExecutionRules"
+        "Common.PTX.WgmmaExecutionRules",
+        "Common.PTX.BarrierDataRules"
       ]
     },
     {
@@ -139,7 +140,7 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "350ece3786e6a1922bd61302907c3d65ea28552d37881a7332586b06483cc364",
+      "source_sha256": "849f420c5e6a8328c3992d5808e23255a9b1eaac8188c3c14c47628f8db9c38a",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
       "assessment": "基础指令、普通 f32/f64 访存、f32/f64 move/有舍入标签的普通 FMA、同步 MMA/ldmatrix/受保护 WGMMA 与控制；其余未连接形式明确拒绝，原全部组件约束保留；本轮完整回归待完成",
@@ -251,15 +252,27 @@
     {
       "module": "Common.PTX.Barrier",
       "path": "Common/PTX/Barrier.lean",
-      "source_sha256": "99ce65ec9877e8af546df175b56a4d678c2549a4009afa740b6869ee3ae2369b",
+      "source_sha256": "8a04432592e7375f331e1bfb68e390f06b5c711f5ea52849d42e93b1bda9d137",
       "public_root_reachable": true,
       "integration_group": "同步通信",
-      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "assessment": "全 CTA sync 的原有 readiness/退出豁免与同次调用代次绑定已接入；其他 barrier 形式拒绝，shuffle 独立未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Launch",
         "Common.PTX.Ordering"
       ]
+    },
+    {
+      "module": "Common.PTX.BarrierDataRules",
+      "path": "Common/PTX/BarrierDataRules.lean",
+      "integration_group": "同步通信",
+      "assessment": "实际全 CTA sync 操作数、事件对与帧性质；已连接准入及 run 事件保留，目标/UB 语义认证未完成",
+      "semantic_correspondence_certified": false,
+      "source_sha256": "7b44aab91bc5140c4c2dbae3f5a5aaf3fee61dc258e4259f625253f6759a2f06",
+      "imports": [
+        "Common.PTX.Unified"
+      ],
+      "public_root_reachable": true
     },
     {
       "module": "Common.PTX.BulkByteTransport",
@@ -976,7 +989,7 @@
     {
       "module": "Common.PTX.PlainEventRules",
       "path": "Common/PTX/PlainEventRules.lean",
-      "source_sha256": "3907921df9ecec760d759d20544b5c440987405ef495044ddd92e8ba020017f3",
+      "source_sha256": "b1b52abc3797f0eb7e652d3a6eaee92d7e8db2e57a096c797d0d40309ebcc80d",
       "public_root_reachable": true,
       "integration_group": "按需共享引理",
       "assessment": "基础 Kernel 共同见证所需：从实际事件类别证明未使用扩展的全部协议，保留完整 cause 并在实际 PO/API/RF 界条件下证明方向界；未修改或省略任何一致性字段",
@@ -1066,10 +1079,11 @@
       "integration_group": "来源引理",
       "assessment": "从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序",
       "semantic_correspondence_certified": false,
-      "source_sha256": "1677e22fae19a636a7b30ba6ca9083f8b6d21210747e8292e9251c0031447975",
+      "source_sha256": "b2381e55e761d7611bc5d0104c3873e48b50639a4df6a0395389055e3ffbfb5d",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
+        "Common.PTX.BarrierDataRules",
         "Common.PTX.MemoryDataRules",
         "Common.PTX.MmaDataRules",
         "Common.PTX.LdMatrixDataRules",
@@ -1487,5 +1501,6 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T21:31:52.534670+00:00"
+  "last_full_regression_utc": "2026-12-02T22:00:21.723851+00:00",
+  "current_tree_revalidation_pending": false
 }

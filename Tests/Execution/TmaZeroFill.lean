@@ -1960,7 +1960,7 @@ def candidateWitness (profile : MachineProfile) : ConsistencyWitness :=
 
 theorem actual_barrier_protocol (profile : MachineProfile) :
     (memoryWitnessGraph profile).FullCTABarrierRules geometry (candidateWitness profile).barriers := by
-  constructor <;> intros <;> simp_all [no_barrier_arrival profile,no_barrier_return profile]
+  constructor <;> intros <;> simp_all [ExecutionGraph.PairedBarrierReturns,no_barrier_arrival profile,no_barrier_return profile]
 
 theorem actual_shuffle_protocol (profile : MachineProfile) :
     (memoryWitnessGraph profile).ShuffleRules geometry (candidateWitness profile).shuffles := by
@@ -4328,7 +4328,7 @@ theorem witness_mbarrier_serialization (profile : MachineProfile) (barriers : Ba
 
 theorem witness_barrier_protocol (profile : MachineProfile) :
     (consumerMemoryGraph profile).FullCTABarrierRules geometry (consumerWitness profile).barriers := by
-  constructor <;> intros <;> simp_all [witness_no_barrier_arrival profile,witness_no_barrier_return profile]
+  constructor <;> intros <;> simp_all [ExecutionGraph.PairedBarrierReturns,witness_no_barrier_arrival profile,witness_no_barrier_return profile]
 
 theorem witness_shuffle_protocol (profile : MachineProfile) :
     (consumerMemoryGraph profile).ShuffleRules geometry (consumerWitness profile).shuffles := by

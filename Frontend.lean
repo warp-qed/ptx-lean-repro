@@ -14,3 +14,5 @@ import Frontend.MatrixContext
 import Frontend.Wgmma
 import Frontend.RealLiteral
 import Frontend.Real
+
+import Frontend.CTABarrier

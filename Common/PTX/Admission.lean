@@ -117,6 +117,19 @@ def foundationWgmmaForm (spec : WgmmaInstruction) : Bool :=
 def foundationWgmmaWaitForm (wait : AsyncWait) : Bool :=
   wait.family==.wgmma && wait.completion==.full && decide (wait.pending<8)
 
+def foundationFullCTABarrierForm (spec : BarrierInstruction) : Bool :=
+  spec.mode==.sync && spec.count.isNone &&
+    (match spec.resource with
+      | .register _=>true
+      | .immediate (.bits 32 value)=>decide (value.toNat<16)
+      | _=>false)
+
+theorem full_cta_barrier_form_implies (spec : BarrierInstruction)
+    (h : foundationFullCTABarrierForm spec=true) :
+    spec.mode=.sync ∧ spec.count=none := by
+  rcases spec with ⟨mode,resource,count,aligned⟩
+  cases mode <;> cases count <;> simp_all [foundationFullCTABarrierForm]
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -147,7 +160,9 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       else some "unsupported async-wait family, completion mode or pending count"
   | .fence .. | .proxyFence .. | .aliasFence =>
       some "fence/proxy/alias admission has not been connected"
-  | .barrier .. => some "CTA barrier protocol admission has not been connected"
+  | .barrier spec =>
+      if foundationFullCTABarrierForm spec then none
+      else some "only supported full-CTA sync barrier forms are admitted"
 
 structure ProgramAdmissionFailure where
   instruction : Nat

@@ -5,6 +5,8 @@ import Frontend.Matrix
 import Frontend.Wgmma
 import Frontend.MBarrier
 
+import Frontend.CTABarrier
+
 namespace PTX.Model.Source
 
 def sourceAddressSpace : String → M AddressSpace
@@ -147,6 +149,7 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   | "cvt" :: _ => decodeIntegerConversionOpcode env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands
   | "mbarrier" :: _ => decodeMBarrierOpcode env opcode operands
+  | "bar" :: _ | "barrier" :: _ => decodeFullCTABarrierOpcode env opcode operands
   | _ => decodeEntryScalarOpcode env labels opcode operands
 
 noncomputable def decodeEntryInstruction (env : OperandEnvironment) (labels : List (String × Nat)) :

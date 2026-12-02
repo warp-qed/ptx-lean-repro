@@ -1,4 +1,5 @@
 import Common.PTX.Admission
+import Common.PTX.BarrierDataRules
 import Common.PTX.MemoryDataRules
 import Common.PTX.MmaDataRules
 import Common.PTX.LdMatrixDataRules
@@ -225,6 +226,17 @@ theorem evalWgmmaWait_events_extend (s next : MachineState) (geometry : LaunchGe
 
 
 
+theorem evalBarrier_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (spec : BarrierInstruction)
+    (supported : foundationFullCTABarrierForm spec=true)
+    (h : s.evalBarrier geometry thread spec=.ok next) : EventsExtend s next := by
+  obtain ⟨hmode,hcount⟩:=full_cta_barrier_form_implies spec supported
+  rcases spec with ⟨mode,resource,count,aligned⟩
+  cases hmode
+  cases hcount
+  obtain ⟨resourceValue,hr,hbound,rfl⟩:=full_cta_barrier_success s next geometry thread resource aligned h
+  exact ⟨_,rfl⟩
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -250,6 +262,10 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
         | simp [foundationOpcodeReason,foundationWgmmaWaitForm] at supported
   | mma16816 spec => exact evalMma16816_events_extend s next geometry thread O spec h
   | ldMatrix spec => exact evalLdMatrix_events_extend s next geometry thread environment O spec h
+  | barrier spec =>
+      have hform : foundationFullCTABarrierForm spec=true := by
+        simpa [foundationOpcodeReason] using supported
+      exact evalBarrier_events_extend s next geometry thread spec hform h
   | _ => simp [foundationOpcodeReason] at supported
 
 theorem step_events_extend (s : MachineState) (geometry : LaunchGeometry)

@@ -255,6 +255,11 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.BulkReadReuse.actual_read_wait_buffer_reuse\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+    def test_full_cta_sync_source_to_unified_admission(self):
+        source=(ROOT/"Tests/Frontend/fixtures/FullCTABarrier.ptx").read_text(encoding="utf-8")
+        assertions="open PTX.Model\ndef ExportFixture.Test.fullCTAProgram : List Instruction :=\n  [⟨none,.barrier ⟨.sync,.immediate (.bits 32 0),none,true⟩⟩,\n   ⟨none,.barrier ⟨.sync,.immediate (.bits 32 0),none,true⟩⟩,\n   ⟨none,.scalar .exit⟩]\ntheorem ExportFixture.Test.source_full_cta_sync :\n    Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []=.ok ExportFixture.Test.fullCTAProgram := rfl\ntheorem ExportFixture.Test.full_cta_source_admitted :\n    checkFoundationProgram ExportFixture.Test.fullCTAProgram=.ok () := rfl\n#print axioms ExportFixture.Test.source_full_cta_sync\n#print axioms ExportFixture.Test.full_cta_source_admitted\n"
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

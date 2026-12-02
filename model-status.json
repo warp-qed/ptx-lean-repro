@@ -171,13 +171,21 @@
     },
     {
       "name": "barrier and shuffle matching",
-      "implementation": "partial_fullCTA_and_shuffle_protocols",
+      "implementation": "full_CTA_sync_same_invocation_generation_and_readiness_connected_shuffle_admission_still_rejected",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/Barrier.lean",
         "Common/PTX/Shuffle.lean"
       ],
-      "known_limitations": []
+      "known_limitations": [
+        "named-count, arrive and reduction barriers explicitly rejected",
+        "shuffle source/admission remains disconnected",
+        "whole-target and UB correspondence not certified"
+      ],
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "connection_scope": "Full-CTA sync only: source aliases, actual u32 resource/event provenance and retained readiness plus paired return generation. Shuffle remains unadmitted."
     },
     {
       "name": "async copy completion groups",
@@ -355,7 +363,7 @@
         "Common/PTX/MmaMachine.lean",
         "Common/PTX/MmaProtocol.lean"
       ],
-      "implementation": "backend_fragment_bijections_and_actual_warp_group_value_constraints_ldmatrix_pending",
+      "implementation": "actual_half_bfloat_fragment_data_and_protocol_connected_with_ldmatrix_support",
       "semantic_review": "pending",
       "connected_to_consistent": true,
       "connection_scope": "Current unified admitted instructions with all same-graph CandidateConstraints. Full paper semantic correspondence remains uncertified.",
@@ -2156,7 +2164,7 @@
   "unified_entry": {
     "module": "Common/PTX/Consistency.lean",
     "admission": "Common/PTX/Admission.lean",
-    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control",
+    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, full-CTA sync with same-invocation arrival/return generation, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md",
@@ -2185,7 +2193,9 @@
       "wgmma",
       "memory"
     ],
-    "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened."
+    "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened.",
+    "current_tree_revalidation_pending": false,
+    "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00"
   },
   "kernel_migration_progress": {
     "TwoThreadAdd": {
@@ -2209,8 +2219,9 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00",
-      "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
+      "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
@@ -2237,7 +2248,8 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00"
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "current_tree_revalidation_pending": false
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2249,7 +2261,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2264,7 +2276,8 @@
       "locally_migration_closed": true,
       "all_candidate_constraints": "all_22_fields_one_final_graph_and_relation_witness_full_regression_passed",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
-      "checked_at_utc": "2026-12-02T18:13:10.733181+00:00"
+      "checked_at_utc": "2026-12-02T18:13:10.733181+00:00",
+      "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
       "model": "Kernels/ScalarMatmul/Kernel.lean",
@@ -2279,7 +2292,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2302,7 +2315,8 @@
       "all_candidate_constraints": "all_22_fields_one_final_graph_and_relation_witness_full_regression_passed",
       "locally_migration_closed": true,
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
-      "checked_at_utc": "2026-12-02T21:31:52.534670+00:00"
+      "checked_at_utc": "2026-12-02T21:31:52.534670+00:00",
+      "current_tree_revalidation_pending": false
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2317,7 +2331,8 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00"
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
@@ -2329,7 +2344,8 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00"
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "current_tree_revalidation_pending": false
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2345,7 +2361,8 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00"
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
       "model": "Kernels/ScalarMatmul/Kernel.lean",
@@ -2364,7 +2381,8 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T21:31:52.534670+00:00"
+      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "current_tree_revalidation_pending": false
     }
   },
   "rmw_communication_review": {
@@ -2426,5 +2444,24 @@
       "TwoThreadAdd"
     ],
     "note": "Independent reconstructions in the current unified model; not certification of full paper PTX/model correspondence."
+  },
+  "barrier_integration": {
+    "scope": "full-CTA sync with omitted count; supported immediate/u32 resource register; aligned flag retained",
+    "source": "Frontend/CTABarrier.lean",
+    "actual_data": "Common/PTX/BarrierDataRules.lean",
+    "protocol": "Common/PTX/Barrier.lean",
+    "review": "References/reviews/cta-barrier-generation.md",
+    "same_invocation_generation": "checked_in_public_targeted_regression",
+    "all_existing_constraints_retained": true,
+    "candidate_constraint_field_count": 22,
+    "validation": "full_regression_passed_2026-12-02T22:00:21.723851+00:00",
+    "still_rejected": [
+      "named-count",
+      "arrive",
+      "reduction",
+      "unsupported qualifiers/resources"
+    ],
+    "semantic_correspondence_certified": false,
+    "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00"
   }
 }

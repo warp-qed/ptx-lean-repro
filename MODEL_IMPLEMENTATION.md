@@ -931,3 +931,11 @@ Kernels/ScalarMatmul 同目录保存 42 条源码、AST、真实公共指令列�
 同一候选图的真实读取来源、初始到唯一实际写入的部分 CO、空 SC、程序点唯一性与 API 因果已建立，并逐项验证全部 22 项 CandidateConstraints。joint_nonvacuity 对每个 Pre 输入和 profile 构造统一 Consistent 且 Complete 的执行；组合定理连同独立 Pre 实例已专项检查。正式全量回归完成前仍维持迁移数量 3。没有修改公共模型或任何已验证的异步语义。
 
 ScalarMatmul 完整同图闭环于 2026-12-02T21:31:52.534670+00:00 通过全部隔离构建、源码导出、十份 Kernel 证明文件及全项目公理依赖审计。全称正确性、逐 Pre 共同非空洞性、普通 K 和 K=0 的独立 Pre 可满足实例均成立。正式迁移 4 个 Kernel，其中论文应用 3 类；完整论文模型和剩余应用仍未完成。公共语义、22 项约束与所有已验证异步代码保持不变。
+
+### full-CTA sync：实际调用配对与统一接入（完整回归已通过）
+
+bar.sync/barrier.sync 的受支持 full-CTA 源码形式、u32 资源、对齐标签、真实 arrival/return 事件对、事件保留和全程序准入已连接。同次调用的 arrival 与 return 必须具有同一 generation；保留原有所有 bounds、ownArrival、uniqueArrival、generationOrder、readiness/退出豁免。错误旧代次匹配被公共协议拒绝，正常两代匹配仍通过。CandidateConstraints 保持 22 字段。
+
+构建与必要源代码/准入/实际执行/代次专项检查均通过。原无 barrier 事件的通用和异步测试只显式展开新条件以证明空事件情形，未改其陈述、程序或数据/完成语义。全部四个 Kernel 闭环及所有保留测试正在完整回归；完整模型和其余机制/应用仍未完成。
+
+full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723851+00:00 通过完整隔离回归。4 个已迁移 Kernel 的全称正确性、逐 Pre 同图非空洞性及 Pre 可满足性全部重新检查通过；完整论文模型仍未完成。

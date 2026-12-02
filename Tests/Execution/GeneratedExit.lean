@@ -302,7 +302,7 @@ theorem barrier_protocol (geometry : LaunchGeometry) (profile : MachineProfile)
     (initial : InitialMemory) :
     (graph geometry profile initial).FullCTABarrierRules geometry witness.barriers := by
   constructor <;> intros <;>
-    simp_all [no_barrier_arrival geometry profile initial,no_barrier_return geometry profile initial]
+    simp_all [ExecutionGraph.PairedBarrierReturns,no_barrier_arrival geometry profile initial,no_barrier_return geometry profile initial]
 
 theorem mbarrier_protocol (geometry : LaunchGeometry) (profile : MachineProfile)
     (initial : InitialMemory) :

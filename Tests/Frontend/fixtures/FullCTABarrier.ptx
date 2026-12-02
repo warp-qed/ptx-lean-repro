@@ -1,0 +1,8 @@
+.version 8.0
+.target sm_80
+.address_size 64
+.visible .entry full_cta_sync() {
+  bar.sync 0;
+  barrier.cta.sync.aligned 0;
+  ret;
+}

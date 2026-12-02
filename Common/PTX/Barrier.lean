@@ -42,6 +42,13 @@ def exitedBeforeGeneration (g : ExecutionGraph Byte) (matching : BarrierMatching
     p.thread = thread → use.resource = resource →
     matching.generation a < generation
 
+def PairedBarrierReturns (g : ExecutionGraph Byte)
+    (matching : BarrierMatching) : Prop :=
+  ∀ ret point use,g.barrierReturn? ret=some (point,use) →
+    point.slot=1 ∧ point.phase=1 ∧
+      ∃ arrival,g.barrierArrival? arrival=some (⟨point.thread,point.instruction,0,0⟩,use) ∧
+        matching.generation arrival=matching.generation ret
+
 /-- Rules for the full-CTA case described in §3.5. Named-count and reduction
 barriers need additional readiness rules. This component by itself is not
 an acceptance predicate for either named-count or reduction barriers. -/
@@ -65,6 +72,9 @@ structure FullCTABarrierRules (g : ExecutionGraph Byte)
     ∀ thread, thread ∈ geometry.threads → thread.cta = p.thread.cta →
       (∃ a, g.arrivalOf matching thread use.resource (matching.generation ret) a) ∨
       g.exitedBeforeGeneration matching thread use.resource (matching.generation ret)
+
+  /-- A return uses its same-invocation emitted arrival generation. -/
+  pairedReturn : g.PairedBarrierReturns matching
 
 theorem arrival_info (g : ExecutionGraph Byte) (id : Nat) (p : ProgramPoint)
     (use : BarrierUse) (h : g.barrierArrival? id = some (p, use)) :

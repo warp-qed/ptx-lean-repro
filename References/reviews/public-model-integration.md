@@ -8,7 +8,8 @@
 | Consistent / ComponentConsistent | Consistent = KernelAdmitted ∧ ComponentConsistent；全部 CandidateConstraints 字段保留 | 完整论文能力和 PTX/硬件语义对应仍未认证 |
 | 同步 MMA | half/bfloat m16n8k16、真实寄存器/Oracle/32 线程协议、完成执行中的实际事件已接入 | Ampere 应用尚需同步/复制准入与完整 Kernel 证明 |
 | ldmatrix | m8n8.b16 x1/x2/x4、转置、显式 half 解释、实际读源与供应者协议已接入 | sm80+ 目标范围已记录；完整 source/target/UB 对应仍待复核 |
-| CTA barrier、shuffle、fence/proxy | 组件执行及协议保留 | 尚未准入；不得省略协议后放行 |
+| full-CTA sync barrier | 源码、实际事件、ready 与同次调用代次约束 | 已接入统一准入；专项及完整回归通过 |
+| shuffle、fence/proxy | 组件执行及协议保留 | 尚未准入；不得省略协议后放行 |
 | cp.async、bulk、TMA、mbarrier | 既有已验证执行/数据/完成语义和测试全部保留 | 暂停非必要扩展；应用实际依赖时接入 |
 | WGMMA | 实际求值/图、128 线程原保护协议、fence/commit/full-wait 与源码准入已接入；针对性检查通过 | 描述符/布局语义对应及 Hopper 端到端证明待完成 |
 | 多 Kernel 顺序组合 | 携带检查后 plan 的实际 history、全局字节交接、独立 ABI 初始化及全称/逐输入非空洞性契约组合已接入 | MoE 应用与跨启动 tensormap 协议待完成；当前明确拒绝 TMA |
@@ -371,3 +372,7 @@ global 空间，实际读取仍分别解析到已分配 shared 字节；lane 7 �
 截至 2026-12-02T18:13:10.733181+00:00，TwoThreadAdd、SimpleMegakernel、Elementwise 已在同一准入公共模型下通过完整隔离回归及三项义务：任意 Consistent 且 Complete 执行的全称正确性、逐 Pre 的共同非空洞性、Pre 可满足性。Elementwise 的专用代码和三份证明均位于 Kernels/Elementwise；全部 22 项约束仍使用同一观察执行图和关系见证。正式迁移 3 个，其中论文应用 2 个。以上各节的待验收说明为当时检查点历史；当前准入及未完成范围以 model-status.json 为准，完整论文对应尚未认证。
 
 当前公共模块清单已加入 IntegerConversion，完整路径及可达性见 References/public-model-inventory.json。当前共有 107 个清单模块；整数转换固定范围接入及三个已迁移 Kernel 已于 2026-12-02T18:54:58.826434+00:00 通过完整回归。此数量仅为审计清单大小，不能视为论文机制覆盖率。
+
+必要 CTA sync 接入见 [cta-barrier-generation.md](cta-barrier-generation.md)。全部 22 项 CandidateConstraints 保留，barriers 字段增加同次调用 arrival/return 代次条件；普通异步组件和测试陈述不变。完整回归已通过。
+
+full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723851+00:00 通过完整隔离回归。4 个已迁移 Kernel 的全称正确性、逐 Pre 同图非空洞性及 Pre 可满足性全部重新检查通过；完整论文模型仍未完成。
