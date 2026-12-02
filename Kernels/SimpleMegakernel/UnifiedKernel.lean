@@ -337,4 +337,11 @@ def counterEvent (p : Params) (initial : InitialMemory) (pre : Pre p initial) (t
     (cellAccess p .counter (ticket+1) (pre.noWrap .counter))
 
 
+def jobTicket : Cell → Word | .x=>0 | _=>1
+def jobValue : Cell → Word | .x=>1 | _=>2
+def jobIndex : Cell → Nat | .x=>8 | _=>10
+def jobOutcome (cell : Cell) (access : MemoryAccess SymbolicByte) : JobOutcome :=
+  if cell=.x then .x access else .y access
+
+
 end SimpleMegakernel.Unified

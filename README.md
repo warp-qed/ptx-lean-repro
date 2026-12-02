@@ -62,3 +62,6 @@ PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/
 
 
 统一基础模型迁移已完成 1 个 Kernel：TwoThreadAdd 的全称正确性、逐 Pre 的共同一致性非空洞性和 Pre 可满足性均已通过完整隔离回归。SimpleMegakernel 已接入源码、启动及参数前缀，尚未完成迁移。论文完整 PTX 模型仍未完成；所有已验证异步成果保留。
+
+
+完整隔离回归于 2026-12-02T12:35:40.185764+00:00 通过。TwoThreadAdd 与 SimpleMegakernel 在当前统一基础模型下均已完成全称正确性、逐 Pre 的共同非空洞性及 Pre 可满足性，正式迁移数量现为 2。此结论不等于完成论文全部 PTX 指令/协议、应用及语义对应认证。

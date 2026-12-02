@@ -261,3 +261,27 @@ Tests/MemoryModel/RMWCommunication.lean 使用真实 4 字节 GPU relaxed 原子
 
 
 本轮完整隔离检查于 2026-12-02T12:03:33Z 通过：保留的全部异步回归、RMW 通信回归、统一模型和四份历史/迁移证明文件均重新检查。TwoThreadAdd 闭环在修正模型下保持成立，迁移名单仍只有该 Kernel。SimpleMegakernel 的 Post 与非空洞性尚未纳入本轮检查。
+
+
+### SimpleMegakernel 统一基础模型闭环（完整回归待确认）
+
+UnifiedProof.universal_correctness 量化任意满足 Pre 的参数与总初始内存、任意公共
+MachineProfile、任意有限步数/oracle 的完成执行、任意合法观察域和统一 Consistent：
+首先从真实 ld.param 与字节公理恢复指针，从全部完成路径提取 RMW 和实际任务写入；
+再由共用 RF/CO、SC-per-location、RMW Atomicity 推出票号恰为 (0,1) 或 (1,0)。
+counter 的所有字节采用同一 CO 方向，最终 Observer 通过退出/API 同步和普通因果/值规则
+读取最后的 2；x/y 则由票号唯一性与实际程序点唯一性分别得到唯一写入 1、2。
+
+joint_nonvacuity 对每个满足 Pre 的启动构造真实的参数读取、RMW、分支和写回执行，
+两个线程都运行 11 步（较早退出的路径由退出吸收性延长）。它在同一个 ObservedExecution
+和同一个 relationWitness 上证明全部 CandidateConstraints，包括所有协议字段；
+非空洞性不依赖最终 Post 作为假设。co 仅按同一物理字节的实际修改构造部分序，
+没有使用全局 SC 执行调度来替代 PTX 允许执行。
+
+pre_satisfiable 继续提供独立的合法参数/初始内存实例。原 Kernel.lean/Proof.lean
+保留为历史局部模型，本次闭环使用 UnifiedKernel.lean/UnifiedProof.lean 与公共模型。
+此时局部检查已通过，正式迁移名单在完整隔离回归通过后才更新；
+完整论文机制覆盖和 PTX 语义对应认证仍未完成。
+
+
+完整隔离回归于 2026-12-02T12:35:40.185764+00:00 通过。TwoThreadAdd 与 SimpleMegakernel 在当前统一基础模型下均已完成全称正确性、逐 Pre 的共同非空洞性及 Pre 可满足性，正式迁移数量现为 2。此结论不等于完成论文全部 PTX 指令/协议、应用及语义对应认证。

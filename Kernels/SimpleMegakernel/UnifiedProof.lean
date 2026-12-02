@@ -1436,3 +1436,1482 @@ theorem tickets_of_co (p : Params) (profile : MachineProfile) (initial : Initial
 #print axioms counter_source_cases
 #print axioms tickets_of_co
 end SimpleMegakernel.Unified
+
+namespace SimpleMegakernel.Unified
+open PTX.Model
+
+/-- Atomic ordering is selected by the common byte graph, never by CTA number. -/
+theorem consistent_ticket_pair (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete) :
+    (e.execution.oracle (coord 0) 3=.scalar (.bits 32 (0 : Word)) ∧
+      e.execution.oracle (coord 1) 3=.scalar (.bits 32 (1 : Word))) ∨
+    (e.execution.oracle (coord 0) 3=.scalar (.bits 32 (1 : Word)) ∧
+      e.execution.oracle (coord 1) 3=.scalar (.bits 32 (0 : Word))) := by
+  obtain ⟨w,hw⟩:=Consistent.witness consistent
+  obtain ⟨vx,x,hox,hx,rx,wx⟩:=complete_counter_event p profile initial pre e consistent complete w.rf w.co w.sc 0
+  obtain ⟨vy,y,hoy,hy,ry,wy⟩:=complete_counter_event p profile initial pre e consistent complete w.rf w.co w.sc 1
+  have hne : (0 : Tid)≠1 := by decide
+  have hid:=counter_event_ids_distinct p initial pre (w.graph e) 0 1 vx vy x y hne hx hy
+  have strong:=counter_events_strong p initial pre (w.graph e) 0 1 vx vy x y hx hy
+  have noMixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+  have laws:=hw.enabled_memory_laws noMixed
+  rcases laws.coherenceComparability ⟨0,0⟩ x y (integerBytes 4 (vx+1) 0) (integerBytes 4 (vy+1) 0)
+      hid (wx 0) (wy 0) strong with hxy | hyx
+  · obtain ⟨rfl,rfl⟩:=tickets_of_co p profile initial pre e consistent complete w hw 0 1 vx vy x y hne hx hy rx ry wx wy hxy
+    exact Or.inl ⟨hox,hoy⟩
+  · obtain ⟨rfl,rfl⟩:=tickets_of_co p profile initial pre e consistent complete w hw 1 0 vy vx y x
+      (Ne.symm hne) hy hx ry rx wy wx hyx
+    exact Or.inr ⟨hox,hoy⟩
+
+theorem counter_co_all_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (w : ConsistencyWitness) (hw : CandidateConstraints e w)
+    (tx ty : Tid) (vx vy : Word) (x y : Nat) (hne : tx≠ty)
+    (hx : (w.graph e).event? x=some (counterEvent p initial pre tx vx))
+    (hy : (w.graph e).event? y=some (counterEvent p initial pre ty vy))
+    (wx : ∀ i : Fin 4,(w.graph e).toByteGraph.writes x ⟨0,i.val⟩ (integerBytes 4 (vx+1) i))
+    (wy : ∀ i : Fin 4,(w.graph e).toByteGraph.writes y ⟨0,i.val⟩ (integerBytes 4 (vy+1) i))
+    (co : (w.graph e).co ⟨0,0⟩ (.event x) (.event y)) :
+    ∀ i : Fin 4,(w.graph e).co ⟨0,i.val⟩ (.event x) (.event y) := by
+  let g:=w.graph e
+  have laws:=hw.enabled_memory_laws
+    (complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers)
+  have sxy:=counter_events_strong p initial pre g tx ty vx vy x y hx hy
+  have syx:=counter_events_strong p initial pre g ty tx vy vx y x hy hx
+  have hid:=counter_event_ids_distinct p initial pre g tx ty vx vy x y hne hx hy
+  intro i
+  rcases laws.coherenceComparability ⟨0,i.val⟩ x y _ _ hid (wx i) (wy i) sxy with hxy | hyx
+  · exact hxy
+  · exact False.elim (ByteGraph.strong_communication_two_cycle_forbidden g.toByteGraph g.po
+      laws.scPerLocation x y sxy syx ⟨⟨0,0⟩,Or.inr (Or.inl co)⟩ ⟨⟨0,i.val⟩,Or.inr (Or.inl hyx)⟩)
+
+
+theorem consistent_counter_order (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (w : ConsistencyWitness) (hw : CandidateConstraints e w) :
+    ∃ (first last : Tid) (x y : Nat),first≠last ∧
+      (w.graph e).event? x=some (counterEvent p initial pre first 0) ∧
+      (w.graph e).event? y=some (counterEvent p initial pre last 1) ∧
+      (∀ i : Fin 4,(w.graph e).co ⟨0,i.val⟩ (.event x) (.event y)) ∧
+      (∀ i : Fin 4,(w.graph e).toByteGraph.writes x ⟨0,i.val⟩ (integerBytes 4 1 i)) ∧
+      (∀ i : Fin 4,(w.graph e).toByteGraph.writes y ⟨0,i.val⟩ (integerBytes 4 2 i)) := by
+  obtain ⟨vx,x,_,hx,rx,wx⟩:=complete_counter_event p profile initial pre e consistent complete w.rf w.co w.sc 0
+  obtain ⟨vy,y,_,hy,ry,wy⟩:=complete_counter_event p profile initial pre e consistent complete w.rf w.co w.sc 1
+  have hne : (0 : Tid)≠1 := by decide
+  have hid:=counter_event_ids_distinct p initial pre (w.graph e) 0 1 vx vy x y hne hx hy
+  have strong:=counter_events_strong p initial pre (w.graph e) 0 1 vx vy x y hx hy
+  have laws:=hw.enabled_memory_laws
+    (complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers)
+  rcases laws.coherenceComparability ⟨0,0⟩ x y _ _ hid (wx 0) (wy 0) strong with hxy | hyx
+  · have all:=counter_co_all_bytes p profile initial pre e consistent complete w hw 0 1 vx vy x y hne hx hy wx wy hxy
+    obtain ⟨rfl,rfl⟩:=tickets_of_co p profile initial pre e consistent complete w hw 0 1 vx vy x y hne hx hy rx ry wx wy hxy
+    exact ⟨0,1,x,y,hne,hx,hy,all,wx,wy⟩
+  · have all:=counter_co_all_bytes p profile initial pre e consistent complete w hw 1 0 vy vx y x (Ne.symm hne) hy hx wy wx hyx
+    obtain ⟨rfl,rfl⟩:=tickets_of_co p profile initial pre e consistent complete w hw 1 0 vy vx y x (Ne.symm hne) hy hx ry rx wy wx hyx
+    exact ⟨1,0,y,x,Ne.symm hne,hy,hx,all,wy,wx⟩
+
+theorem cell_observer_read (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (cell : Cell) (i : Fin 4) :
+    ∃ site ∈ e.domain.sites,site.physical=⟨allocation cell,i.val⟩ ∧
+      ∃ id,(e.toGraph rf co sc).event? id=some (observerEvent geometry.launch site (e.observed site.physical)) ∧
+      (e.toGraph rf co sc).toByteGraph.reads id ⟨allocation cell,i.val⟩ (e.observed ⟨allocation cell,i.val⟩) := by
+  have hlayout:=pre_cell_layout p initial pre cell i.val i.isLt
+  have hcover:=e.domain.covers 0 (BitVec.ofNat 64 (p.base cell+i.val)) ⟨allocation cell,i.val⟩ hlayout
+  obtain ⟨site,hs,hphysical⟩:=List.mem_map.mp hcover
+  have hmem : observerEvent geometry.launch site (e.observed site.physical) ∈ e.observerEvents :=
+    List.mem_map.mpr ⟨site,hs,rfl⟩
+  have hglobal : observerEvent geometry.launch site (e.observed site.physical) ∈ e.events :=
+    List.mem_append_right _ hmem
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp hglobal
+  refine ⟨site,hs,hphysical,id,hid,?_⟩
+  obtain ⟨op,access,hm,hr,hphysicalRead⟩:=e.observer_reads_site site hs
+  refine ⟨op,?_,access,hr,?_⟩
+  · change e.events[id]?.bind Event.memory?=some op
+    rw [hid]
+    exact hm
+  · change access.atPhysical (memory p).layout ⟨allocation cell,i.val⟩ (e.observed ⟨allocation cell,i.val⟩)
+    change access.atPhysical (memory p).layout site.physical (e.observed site.physical) at hphysicalRead
+    simpa only [hphysical] using hphysicalRead
+
+theorem consistent_counter_final (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete) (i : Fin 4) :
+    e.observe ⟨0,i.val⟩=integerBytes 4 2 i := by
+  obtain ⟨w,hw⟩:=consistent.witness
+  let g:=w.graph e
+  have laws:=hw.enabled_memory_laws
+    (complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers)
+  obtain ⟨first,last,x,y,hne,hx,hy,hco,wx,wy⟩:=consistent_counter_order p profile initial pre e consistent complete w hw
+  obtain ⟨site,hs,hphysical,read,hreadEvent,hread⟩:=cell_observer_read p profile initial pre e w.rf w.co w.sc .counter i
+  have hfree:=observer_operation_no_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers read site hs hreadEvent
+  have huntainted : ¬g.toByteGraph.tainted g.po (w.cause e) read ⟨0,i.val⟩ := by
+    rintro (⟨other,written,_,hrace,_⟩ | ⟨other,latest,written,lastValue,ho,hl,hrace,_⟩)
+    · exact (hfree other).1 hrace
+    · obtain ⟨tw,dw,_,_,_,hew,_⟩:=consistent_counter_write p profile initial pre e consistent complete w.rf w.co w.sc other i written ho
+      obtain ⟨tl,dl,_,_,_,hel,_⟩:=consistent_counter_write p profile initial pre e consistent complete w.rf w.co w.sc latest i lastValue hl
+      obtain ⟨_,_,_,_,hnotstrong⟩:=hrace
+      exact hnotstrong (counter_events_strong p initial pre g tw tl dw.ticket dl.ticket other latest hew hel)
+  have hvis : (w.cause e) ⟨0,i.val⟩ y read := by
+    have hws : g.toByteGraph.writes y site.physical (integerBytes 4 2 i) := by simpa only [hphysical,allocation] using wy i
+    have hv:=write_cause_to_observer p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+      read y site hs hreadEvent (integerBytes 4 2 i) hws
+    change (e.toGraph w.rf w.co w.sc).wgmmaAwareCause w.barriers w.mbarriers ⟨0,i.val⟩ y read
+    simpa only [hphysical,allocation] using hv
+  have hlatest : ∀ source,g.toByteGraph.sourceExists ⟨0,i.val⟩ source →
+      source=.event y ∨ g.co ⟨0,i.val⟩ source (.event y) := by
+    intro source hsource
+    rcases counter_source_cases p profile initial pre e consistent complete w hw first last 0 1 x y hne hx hy i source hsource with
+      rfl | rfl | rfl
+    · exact Or.inr (laws.coherenceStructure.2.2.2 ⟨0,i.val⟩ y _ (wy i))
+    · exact Or.inr (hco i)
+    · exact Or.inl rfl
+  have hv:=ByteGraph.observer_value_of_latest g.toByteGraph g.po (w.cause e)
+    laws.sources laws.values laws.writeBeforeRead read y ⟨0,i.val⟩ (e.observed ⟨0,i.val⟩)
+    (integerBytes 4 2 i) hread huntainted (wy i)
+    (fun value h=>counter_write_value p initial pre g rfl last 1 y hy i value h) hvis hlatest
+  exact (e.observe_allocated 0 (BitVec.ofNat 64 (p.counter+i.val)) ⟨0,i.val⟩
+    (pre_cell_layout p initial pre .counter i.val i.isLt)).trans hv
+
+#print axioms consistent_ticket_pair
+#print axioms counter_co_all_bytes
+#print axioms consistent_counter_order
+#print axioms cell_observer_read
+#print axioms consistent_counter_final
+
+theorem consistent_equal_ticket_thread (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (t u : Tid) (ticket : Word)
+    (ht : e.execution.oracle (coord t) 3=.scalar (.bits 32 ticket))
+    (hu : e.execution.oracle (coord u) 3=.scalar (.bits 32 ticket)) : t=u := by
+  rcases consistent_ticket_pair p profile initial pre e consistent complete with ⟨h0,h1⟩ | ⟨h0,h1⟩
+  all_goals fin_cases t <;> fin_cases u <;>
+    simp_all [OracleValue.scalar.injEq,Scalar.bits.injEq,heq_eq_eq]
+  all_goals
+    have hbad:=congrArg BitVec.toNat (ht.trans hu.symm)
+    norm_num at hbad
+
+theorem consistent_job_ticket_exists (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (cell : Cell) (hc : cell=.x ∨ cell=.y) :
+    ∃ t : Tid,e.execution.oracle (coord t) 3=.scalar (.bits 32 (jobTicket cell)) := by
+  rcases consistent_ticket_pair p profile initial pre e consistent complete with ⟨h0,h1⟩ | ⟨h0,h1⟩
+  · rcases hc with rfl | rfl
+    · exact ⟨0,h0⟩
+    · exact ⟨1,h1⟩
+  · rcases hc with rfl | rfl
+    · exact ⟨1,h1⟩
+    · exact ⟨0,h0⟩
+
+theorem consistent_job_outcome (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (t : Tid) (d : ThreadData) (hd : d.valid p t)
+    (ha : d.answers (e.execution.oracle (coord t))) (cell : Cell) (hc : cell=.x ∨ cell=.y)
+    (ticket : d.ticket=jobTicket cell) :
+    d.outcome=jobOutcome cell (cellAccess p cell (jobValue cell) (pre.noWrap cell)) := by
+  have haccess:=consistent_thread_accesses p profile initial pre e consistent complete t d hd ha
+  have hvalid:=hd.2.2
+  rcases hc with rfl | rfl
+  · change d.ticket=0 at ticket
+    cases ho : d.outcome with
+    | x access=>
+      rw [ho] at haccess
+      change JobOutcome.x access=JobOutcome.x (cellAccess p .x 1 (pre.noWrap .x))
+      exact congrArg JobOutcome.x haccess.2.2
+    | y access=>
+      rw [ho] at hvalid
+      have bad : (0 : Word)=1 := ticket.symm.trans hvalid.1
+      exact False.elim ((by decide : (0 : Word)≠1) bad)
+    | noJob=>
+      rw [ho] at hvalid
+      exact False.elim (hvalid.1 ticket)
+  · change d.ticket=1 at ticket
+    cases ho : d.outcome with
+    | x access=>
+      rw [ho] at hvalid
+      have bad : (1 : Word)=0 := ticket.symm.trans hvalid.1
+      exact False.elim ((by decide : (1 : Word)≠0) bad)
+    | y access=>
+      rw [ho] at haccess
+      change JobOutcome.y access=JobOutcome.y (cellAccess p .y 2 (pre.noWrap .y))
+      exact congrArg JobOutcome.y haccess.2.2
+    | noJob=>
+      rw [ho] at hvalid
+      exact False.elim (hvalid.2 ticket)
+
+theorem consistent_job_event (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (cell : Cell) (hc : cell=.x ∨ cell=.y) :
+    ∃ (t : Tid) (id : Nat),e.execution.oracle (coord t) 3=.scalar (.bits 32 (jobTicket cell)) ∧
+      (e.toGraph rf co sc).event? id=some (storeEvent t (jobIndex cell)
+        (cellAccess p cell (jobValue cell) (pre.noWrap cell))) ∧
+      ∀ i : Fin 4,(e.toGraph rf co sc).toByteGraph.writes id ⟨allocation cell,i.val⟩ (integerBytes 4 (jobValue cell) i) := by
+  obtain ⟨t,ht⟩:=consistent_job_ticket_exists p profile initial pre e consistent complete cell hc
+  obtain ⟨d,hd,ha,hfinal⟩:=complete_run_normal_form p profile t
+    (e.execution.oracle (coord t)) (e.execution.steps (coord t)) (complete (coord t))
+  have ticket : d.ticket=jobTicket cell := by
+    simpa [OracleValue.scalar.injEq,Scalar.bits.injEq,heq_eq_eq] using ha.2.2.2.symm.trans ht
+  have outcome:=consistent_job_outcome p profile initial pre e consistent complete t d hd ha cell hc ticket
+  have hmem : storeEvent t (jobIndex cell) (cellAccess p cell (jobValue cell) (pre.noWrap cell)) ∈
+      e.execution.threadEvents (coord t) := by
+    change _ ∈ (MachineState.run program geometry (coord t) profile (memory p)
+      (e.execution.oracle (coord t)) (e.execution.steps (coord t))).events
+    rw [hfinal,final_events]
+    rcases hc with rfl | rfl <;> simp [ThreadData.events,outcome,jobOutcome,jobIndex]
+  have hevent:=raw_event_in_observed p profile initial e _ ((e.execution.event_mem _).mpr ⟨coord t,hmem⟩)
+  obtain ⟨id,hid⟩:=List.mem_iff_getElem?.mp hevent
+  refine ⟨t,id,ht,hid,?_⟩
+  intro i
+  refine ⟨storeOperation t (cellAccess p cell (jobValue cell) (pre.noWrap cell)),?_,
+    cellAccess p cell (jobValue cell) (pre.noWrap cell),rfl,
+    (cellAccess p cell (jobValue cell) (pre.noWrap cell)).footprint.byteAt i,
+    MemoryAccess.atAddress_byteAt (cellAccess p cell (jobValue cell) (pre.noWrap cell)) i,cell_byte_resolves p initial pre cell (jobValue cell) i⟩
+  change e.events[id]?.bind Event.memory?=_
+  rw [hid]
+  rfl
+
+#print axioms consistent_equal_ticket_thread
+#print axioms consistent_job_ticket_exists
+#print axioms consistent_job_outcome
+#print axioms consistent_job_event
+
+
+theorem allocation_injective : Function.Injective allocation := by
+  intro x y h
+  cases x <;> cases y <;> simp_all [allocation]
+
+theorem consistent_job_write (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (cell : Cell) (hc : cell=.x ∨ cell=.y) (id : Nat) (i : Fin 4) (value : SymbolicByte)
+    (h : (e.toGraph rf co sc).toByteGraph.writes id ⟨allocation cell,i.val⟩ value) :
+    ∃ t : Tid,e.execution.oracle (coord t) 3=.scalar (.bits 32 (jobTicket cell)) ∧
+      (e.toGraph rf co sc).event? id=some (storeEvent t (jobIndex cell)
+        (cellAccess p cell (jobValue cell) (pre.noWrap cell))) ∧
+      value=integerBytes 4 (jobValue cell) i := by
+  obtain ⟨op,hm,access,hw,hphysical⟩:=h
+  change (e.toGraph rf co sc).memory? id=some op at hm
+  change access.atPhysical (memory p).layout ⟨allocation cell,i.val⟩ value at hphysical
+  rcases complete_event_memory_cases p profile initial e complete rf co sc id op hm with
+    ⟨t,slot,v,rfl⟩ | ⟨t,d,hd,ha,hf,hkind⟩ | ⟨site,hs,rfl,_⟩
+  · cases hw
+  · obtain ⟨hread,hwrite,hjob⟩:=consistent_thread_accesses p profile initial pre e consistent complete t d hd ha
+    rcases hkind with ⟨rfl,he⟩ | ⟨job,ho,rfl,he⟩ | ⟨job,ho,rfl,he⟩
+    · have heq:=Option.some.inj hw
+      rw [←heq,hwrite] at hphysical
+      obtain ⟨j,hbyte,_⟩:=cell_physical_index p initial pre .counter (d.ticket+1) _ value hphysical
+      have bad:=congrArg PhysicalByte.allocation hbyte
+      rcases hc with rfl | rfl <;> simp [allocation] at bad
+    · have heq:=Option.some.inj hw
+      rw [←heq] at hphysical
+      rw [ho] at hjob
+      rw [hjob] at hphysical he
+      obtain ⟨j,hbyte,hvalue⟩:=cell_physical_index p initial pre .x 1 _ value hphysical
+      have hcell : cell=.x := allocation_injective (congrArg PhysicalByte.allocation hbyte)
+      subst cell
+      have hij : j=i := Fin.ext (congrArg PhysicalByte.offset hbyte).symm
+      subst j
+      have hvalid:=hd.2.2
+      rw [ho] at hvalid
+      refine ⟨t,?_,he,hvalue⟩
+      change e.execution.oracle (coord t) 3=.scalar (.bits 32 (0 : Word))
+      rw [←hvalid.1]
+      exact ha.2.2.2
+    · have heq:=Option.some.inj hw
+      rw [←heq] at hphysical
+      rw [ho] at hjob
+      rw [hjob] at hphysical he
+      obtain ⟨j,hbyte,hvalue⟩:=cell_physical_index p initial pre .y 2 _ value hphysical
+      have hcell : cell=.y := allocation_injective (congrArg PhysicalByte.allocation hbyte)
+      subst cell
+      have hij : j=i := Fin.ext (congrArg PhysicalByte.offset hbyte).symm
+      subst j
+      have hvalid:=hd.2.2
+      rw [ho] at hvalid
+      refine ⟨t,?_,he,hvalue⟩
+      change e.execution.oracle (coord t) 3=.scalar (.bits 32 (1 : Word))
+      rw [←hvalid.1]
+      exact ha.2.2.2
+  · cases hw
+
+theorem consistent_job_write_unique (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (w : ConsistencyWitness) (hw : CandidateConstraints e w)
+    (cell : Cell) (hc : cell=.x ∨ cell=.y) (t : Tid) (write : Nat)
+    (ticket : e.execution.oracle (coord t) 3=.scalar (.bits 32 (jobTicket cell)))
+    (he : (w.graph e).event? write=some (storeEvent t (jobIndex cell)
+      (cellAccess p cell (jobValue cell) (pre.noWrap cell))))
+    (i : Fin 4) (other : Nat) (value : SymbolicByte)
+    (h : (w.graph e).toByteGraph.writes other ⟨allocation cell,i.val⟩ value) :
+    other=write ∧ value=integerBytes 4 (jobValue cell) i := by
+  obtain ⟨u,hu,heo,hvalue⟩:=consistent_job_write p profile initial pre e consistent complete w.rf w.co w.sc cell hc other i value h
+  change (w.graph e).event? other=some (storeEvent u (jobIndex cell)
+    (cellAccess p cell (jobValue cell) (pre.noWrap cell))) at heo
+  have hut:=consistent_equal_ticket_thread p profile initial pre e consistent complete u t (jobTicket cell) hu ticket
+  subst u
+  refine ⟨?_,hvalue⟩
+  apply hw.programPoints other write ⟨thread t,jobIndex cell,0,0⟩
+  · simp [ExecutionGraph.programPoint,heo,storeEvent,Event.programPoint,EventOrigin.programPoint]
+  · simp [ExecutionGraph.programPoint,he,storeEvent,Event.programPoint,EventOrigin.programPoint]
+
+theorem consistent_job_final (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (cell : Cell) (hc : cell=.x ∨ cell=.y) (i : Fin 4) :
+    e.observe ⟨allocation cell,i.val⟩=integerBytes 4 (jobValue cell) i := by
+  obtain ⟨w,hw⟩:=consistent.witness
+  let g:=w.graph e
+  have laws:=hw.enabled_memory_laws
+    (complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers)
+  obtain ⟨t,write,ticket,he,hbytes⟩:=consistent_job_event p profile initial pre e consistent complete w.rf w.co w.sc cell hc
+  have unique:=consistent_job_write_unique p profile initial pre e consistent complete w hw cell hc t write ticket he i
+  obtain ⟨site,hs,hphysical,read,hreadEvent,hread⟩:=cell_observer_read p profile initial pre e w.rf w.co w.sc cell i
+  have hfree:=observer_operation_no_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers read site hs hreadEvent
+  have huntainted : ¬g.toByteGraph.tainted g.po (w.cause e) read ⟨allocation cell,i.val⟩ := by
+    rintro (⟨other,written,_,hrace,_⟩ | ⟨other,last,written,lastValue,ho,hl,hrace,_⟩)
+    · exact (hfree other).1 hrace
+    · have heq:other=last := (unique other written ho).1.trans (unique last lastValue hl).1.symm
+      obtain ⟨_,hconflict,_,_,_⟩:=hrace
+      exact hconflict.1 heq
+  have hvis : (w.cause e) ⟨allocation cell,i.val⟩ write read := by
+    have hws : g.toByteGraph.writes write site.physical (integerBytes 4 (jobValue cell) i) := by
+      have hb : g.toByteGraph.writes write ⟨allocation cell,i.val⟩ (integerBytes 4 (jobValue cell) i) := hbytes i
+      simpa only [hphysical] using hb
+    have hv:=write_cause_to_observer p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
+      read write site hs hreadEvent _ hws
+    change (e.toGraph w.rf w.co w.sc).wgmmaAwareCause w.barriers w.mbarriers ⟨allocation cell,i.val⟩ write read
+    simpa only [hphysical] using hv
+  have hlatest : ∀ source,g.toByteGraph.sourceExists ⟨allocation cell,i.val⟩ source →
+      source=.event write ∨ g.co ⟨allocation cell,i.val⟩ source (.event write) := by
+    intro source hsource
+    cases source with
+    | initial=>exact Or.inr (laws.coherenceStructure.2.2.2 _ write _ (hbytes i))
+    | event other=>
+      obtain ⟨value,hwrite⟩:=hsource
+      exact Or.inl (congrArg WriteSource.event (unique other value hwrite).1)
+  have hv:=ByteGraph.observer_value_of_latest g.toByteGraph g.po (w.cause e)
+    laws.sources laws.values laws.writeBeforeRead read write ⟨allocation cell,i.val⟩ (e.observed ⟨allocation cell,i.val⟩)
+    (integerBytes 4 (jobValue cell) i) hread huntainted (hbytes i) (fun value h=>(unique write value h).2) hvis hlatest
+  exact (e.observe_allocated 0 (BitVec.ofNat 64 (p.base cell+i.val)) ⟨allocation cell,i.val⟩
+    (pre_cell_layout p initial pre cell i.val i.isLt)).trans hv
+
+theorem universal_correctness (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete) : Post e.observe := by
+  exact ⟨consistent_counter_final p profile initial pre e consistent complete,
+    consistent_job_final p profile initial pre e consistent complete .x (Or.inl rfl),
+    consistent_job_final p profile initial pre e consistent complete .y (Or.inr rfl)⟩
+
+#print axioms consistent_job_write
+#print axioms consistent_job_write_unique
+#print axioms consistent_job_final
+#print axioms universal_correctness
+
+end SimpleMegakernel.Unified
+
+namespace SimpleMegakernel.Unified
+open PTX.Model
+
+theorem run_job_data (p : Params) (profile : MachineProfile) (t : Tid)
+    (d : ThreadData) (O : Oracle) (hd : d.valid p t) (ha : d.answers O)
+    (job : d.ticket=0 ∨ d.ticket=1) :
+    MachineState.run program geometry (coord t) profile (memory p) O 11=d.final t := by
+  rcases d with ⟨a,b,c,ticket,read,write,outcome⟩
+  obtain ⟨ha,hb,hc,ho⟩:=ha
+  obtain ⟨hr,hw,hj⟩:=hd
+  have h4:=run_atomic_four p profile t O a b c ticket read write ha hb hc ho hr hw
+  cases outcome with
+  | x access=>
+    obtain ⟨ht,haccess⟩:=hj
+    dsimp only at ht
+    subst ticket
+    have h7 : MachineState.run program geometry (coord t) profile (memory p) O 7=beforeJobX t a b c 0 read write := by
+      change MachineState.tick program geometry (coord t) profile (memory p) O
+        (MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.run program geometry (coord t) profile (memory p) O 4)))=_
+      rw [h4]
+      exact zero_control_steps p profile t O a b c read write
+    have hptr : (beforeJobX t a b c 0 read write).memoryPointer geometry (coord t) (jobStore 1 4).address=.ok b := by
+      change Except.ok (b.setWidth 64+0)=_
+      simp
+    have h8:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 7 _ _ (.store (jobStore 1 4))
+      h7 rfl rfl (actual_store p _ t 1 4 b 1 access hptr rfl haccess)
+    have h9:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 8 _ _ (.scalar (.branch 14))
+      h8 rfl rfl (show (afterXStore t a b c 0 read write access).evalScalar geometry (coord t) profile O (.branch 14)=
+        .ok (afterXJump t a b c 0 read write access) from rfl)
+    have h10:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 9 _ _ (.scalar .exit)
+      h9 rfl rfl (actual_exit _ t profile O)
+    have frozen:=MachineState.run_after_exit program geometry (coord t) profile (memory p) O 10 1
+      (by rw [h10];rfl)
+    exact frozen.trans h10
+  | y access=>
+    obtain ⟨ht,haccess⟩:=hj
+    dsimp only at ht
+    subst ticket
+    have h9 : MachineState.run program geometry (coord t) profile (memory p) O 9=beforeJobY t a b c 1 read write := by
+      change MachineState.tick program geometry (coord t) profile (memory p) O
+        (MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.tick program geometry (coord t) profile (memory p) O
+              (MachineState.tick program geometry (coord t) profile (memory p) O
+                (MachineState.run program geometry (coord t) profile (memory p) O 4)))))=_
+      rw [h4]
+      exact one_control_steps p profile t O a b c read write
+    have hptr : (beforeJobY t a b c 1 read write).memoryPointer geometry (coord t) (jobStore 2 5).address=.ok c := by
+      change Except.ok (c.setWidth 64+0)=_
+      simp
+    have h10:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 9 _ _ (.store (jobStore 2 5))
+      h9 rfl rfl (actual_store p _ t 2 5 c 2 access hptr rfl haccess)
+    exact MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 10 _ _ (.scalar .exit)
+      h10 rfl rfl (actual_exit _ t profile O)
+  | noJob=>
+    rcases job with hz | hone
+    · exact False.elim (hj.1 hz)
+    · exact False.elim (hj.2 hone)
+
+def witnessTicket (t : Tid) : Word:=if t=0 then 0 else 1
+def witnessOracle (p : Params) (t : Tid) : Oracle := fun query=>
+  match query with
+  | 0=>.scalar (.bits 64 (cellAddress p .counter))
+  | 1=>.scalar (.bits 64 (cellAddress p .x))
+  | 2=>.scalar (.bits 64 (cellAddress p .y))
+  | 3=>.scalar (.bits 32 (witnessTicket t))
+  | _=>.scalar (.bits 32 0)
+
+def witnessData (p : Params) (initial : InitialMemory) (pre : Pre p initial) (t : Tid) : ThreadData :=
+  ⟨cellAddress p .counter,cellAddress p .x,cellAddress p .y,witnessTicket t,
+    cellAccess p .counter (witnessTicket t) (pre.noWrap .counter),
+    cellAccess p .counter (witnessTicket t+1) (pre.noWrap .counter),
+    if t=0 then .x (cellAccess p .x 1 (pre.noWrap .x)) else .y (cellAccess p .y 2 (pre.noWrap .y))⟩
+
+theorem witness_data_valid (p : Params) (initial : InitialMemory) (pre : Pre p initial) (t : Tid) :
+    (witnessData p initial pre t).valid p t := by
+  refine ⟨cell_access_valid p initial pre .counter t (witnessTicket t),
+    cell_access_valid p initial pre .counter t (witnessTicket t+1),?_⟩
+  fin_cases t
+  · exact ⟨rfl,cell_access_valid p initial pre .x 0 1⟩
+  · exact ⟨rfl,cell_access_valid p initial pre .y 1 2⟩
+
+theorem witness_data_answers (p : Params) (initial : InitialMemory) (pre : Pre p initial) (t : Tid) :
+    (witnessData p initial pre t).answers (witnessOracle p t) := ⟨rfl,rfl,rfl,rfl⟩
+
+def witnessExecution (p : Params) (profile : MachineProfile) (initial : InitialMemory) :
+    ExecutionCandidate (kernel p profile initial) := ⟨fun tc=>witnessOracle p tc.block.x,fun _=>11⟩
+
+theorem witness_run (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) (t : Tid) :
+    MachineState.run program geometry (coord t) profile (memory p) (witnessOracle p t) 11=
+      (witnessData p initial pre t).final t :=
+  run_job_data p profile t (witnessData p initial pre t) (witnessOracle p t)
+    (witness_data_valid p initial pre t) (witness_data_answers p initial pre t)
+    (by fin_cases t <;> simp [witnessData,witnessTicket])
+
+theorem witness_execution_complete (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) : (witnessExecution p profile initial).Complete := by
+  intro tc
+  change ThreadCoord geometry at tc
+  rw [coord_normal_form tc]
+  change (MachineState.run program geometry (coord tc.block.x) profile (memory p)
+    (witnessOracle p tc.block.x) 11).status=.exited
+  rw [witness_run p profile initial pre tc.block.x]
+  generalize tc.block.x=t
+  fin_cases t <;> rfl
+
+#print axioms run_job_data
+#print axioms witness_run
+#print axioms witness_execution_complete
+def observationSite (p : Params) (pair : Cell × Fin 4) : GlobalObservationSite :=
+  ⟨⟨.global 0,BitVec.ofNat 64 (p.base pair.1+pair.2.val)⟩,⟨allocation pair.1,pair.2.val⟩⟩
+
+def observationPairs : List (Cell × Fin 4) :=
+  ([.counter,.x,.y] : List Cell).product (List.finRange 4)
+
+def observationSites (p : Params) : List GlobalObservationSite := observationPairs.map (observationSite p)
+
+theorem observation_pair_mem (buffer : Cell) (i : Fin 4) : (buffer,i) ∈ observationPairs := by
+  cases buffer <;> simp [observationPairs]
+
+theorem observation_physical_injective (p : Params) :
+    Function.Injective (fun pair : Cell × Fin 4=>(observationSite p pair).physical) := by
+  intro x y h
+  have ha:=congrArg PhysicalByte.allocation h
+  have ho:=congrArg PhysicalByte.offset h
+  rcases x with ⟨xb,xi⟩
+  rcases y with ⟨yb,yi⟩
+  have hi : xi=yi := Fin.ext ho
+  subst yi
+  have hb : xb=yb := by
+    cases xb <;> cases yb <;> simp_all [observationSite,allocation]
+  subst yb
+  rfl
+
+theorem observation_sites_unique (p : Params) :
+    ((observationSites p).map GlobalObservationSite.physical).Nodup := by
+  have hb : ([Cell.counter,.x,.y] : List Cell).Nodup := by decide
+  have hp:=hb.product (List.nodup_finRange 4)
+  simp only [observationSites,List.map_map]
+  exact hp.map (observation_physical_injective p)
+
+theorem observation_sites_cover (p : Params) (device : Nat) (offset : BitVec 64) (physical : PhysicalByte)
+    (h : (memory p).layout ⟨.global device,offset⟩=some physical) :
+    physical ∈ (observationSites p).map GlobalObservationSite.physical := by
+  cases device with
+  | succ device => simp [memory] at h
+  | zero =>
+    simp only [memory] at h
+    split at h
+    · rename_i ha
+      have hi : offset.toNat-p.counter<4 := by omega
+      let i : Fin 4:=⟨offset.toNat-p.counter,hi⟩
+      cases h
+      exact List.mem_map.mpr ⟨observationSite p (.counter,i),List.mem_map.mpr ⟨(.counter,i),observation_pair_mem .counter i,rfl⟩,rfl⟩
+    · split at h
+      · rename_i hb
+        have hi : offset.toNat-p.x<4 := by omega
+        let i : Fin 4:=⟨offset.toNat-p.x,hi⟩
+        cases h
+        exact List.mem_map.mpr ⟨observationSite p (.x,i),List.mem_map.mpr ⟨(.x,i),observation_pair_mem .x i,rfl⟩,rfl⟩
+      · split at h
+        · rename_i hc
+          have hi : offset.toNat-p.y<4 := by omega
+          let i : Fin 4:=⟨offset.toNat-p.y,hi⟩
+          cases h
+          exact List.mem_map.mpr ⟨observationSite p (.y,i),List.mem_map.mpr ⟨(.y,i),observation_pair_mem .y i,rfl⟩,rfl⟩
+        · cases h
+
+def observationDomain (p : Params) (initial : InitialMemory) (pre : Pre p initial) : GlobalObservationDomain (memory p).layout where
+  sites := observationSites p
+  global := by
+    intro site hs
+    obtain ⟨pair,_,rfl⟩:=List.mem_map.mp hs
+    exact ⟨0,rfl⟩
+  resolved := by
+    intro site hs
+    obtain ⟨⟨buffer,i⟩,_,rfl⟩:=List.mem_map.mp hs
+    exact pre_cell_layout p initial pre buffer i.val i.isLt
+  unique := observation_sites_unique p
+  covers := observation_sites_cover p
+
+
+
+
+def resultMemory (initial : InitialMemory) : InitialMemory := fun byte=>
+  if h : byte.offset<4 then
+    match byte.allocation with
+    | 0=>integerBytes 4 2 ⟨byte.offset,h⟩
+    | 1=>integerBytes 4 1 ⟨byte.offset,h⟩
+    | 2=>integerBytes 4 2 ⟨byte.offset,h⟩
+    | _=>initial byte
+  else initial byte
+
+def witnessObserved (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) : ObservedExecution (kernel p profile initial) :=
+  ⟨witnessExecution p profile initial,observationDomain p initial pre,resultMemory initial⟩
+
+theorem witness_raw_events (p : Params) (profile : MachineProfile) (initial : InitialMemory)
+    (pre : Pre p initial) :
+    (witnessExecution p profile initial).events=
+      (witnessData p initial pre 0).events 0++(witnessData p initial pre 1).events 1 := by
+  change (MachineState.run program geometry (coord 0) profile (memory p) (witnessOracle p 0) 11).events++
+    ((MachineState.run program geometry (coord 1) profile (memory p) (witnessOracle p 1) 11).events++[])=_
+  rw [List.append_nil,witness_run p profile initial pre 0,witness_run p profile initial pre 1,final_events,final_events]
+
+def witnessPrefix (p : Params) (initial : InitialMemory) (pre : Pre p initial) :
+    List (Event SymbolicByte) :=
+  [⟨.boundary geometry.launch,.boundary .kernelStart⟩]++
+  (witnessData p initial pre 0).events 0++(witnessData p initial pre 1).events 1++
+  [⟨.boundary geometry.launch,.boundary .kernelEnd⟩]
+
+def dynamicAt (t : Tid) (slot : Fin 7) : Nat :=
+  match slot.val with
+  | 0=>0 | 1=>1 | 2=>2 | 3=>3 | 4=>4
+  | 5=>if t=0 then 8 else 10
+  | _=>if t=0 then 10 else 11
+
+theorem dynamicAt_lt_iff (t : Tid) (i j : Fin 7) :
+    dynamicAt t i<dynamicAt t j ↔ i.val<j.val := by
+  fin_cases t <;> fin_cases i <;> fin_cases j <;> decide
+
+section WitnessInventory
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "fixture" => witnessObserved p profile initial pre
+local notation "g" => ObservedExecution.toGraph (witnessObserved p profile initial pre) rf co sc
+
+theorem witness_events : (fixture).events=witnessPrefix p initial pre++(fixture).observerEvents := by
+  change [⟨.boundary geometry.launch,.boundary .kernelStart⟩]++
+    (witnessExecution p profile initial).events++[⟨.boundary geometry.launch,.boundary .kernelEnd⟩]++
+    (fixture).observerEvents=_
+  rw [witness_raw_events p profile initial pre]
+  simp only [witnessPrefix,List.append_assoc]
+
+theorem witness_prefix_length : (witnessPrefix p initial pre).length=16 := by
+  simp [witnessPrefix,ThreadData.events,witnessData]
+
+theorem witness_prefix_event (id : Nat) (hi : id<16) :
+    (g).event? id=(witnessPrefix p initial pre)[id]? := by
+  change (fixture).events[id]?=_
+  rw [witness_events]
+  exact List.getElem?_append_left (by rw [witness_prefix_length];exact hi)
+
+theorem witness_event_partition (id : Nat) (event : Event SymbolicByte) (he : (g).event? id=some event) :
+    (id<16 ∧ (witnessPrefix p initial pre)[id]?=some event) ∨
+    (16 ≤ id ∧ ∃ site ∈ observationSites p,event=observerEvent geometry.launch site (resultMemory initial site.physical)) := by
+  by_cases hi : id<16
+  · exact Or.inl ⟨hi,(witness_prefix_event p profile initial pre rf co sc id hi).symm.trans he⟩
+  · right
+    refine ⟨by omega,?_⟩
+    change (fixture).events[id]?=some event at he
+    rw [witness_events,List.getElem?_append_right (by rw [witness_prefix_length];omega)] at he
+    have hm:=List.mem_of_getElem? he
+    obtain ⟨site,hs,heq⟩:=List.mem_map.mp hm
+    exact ⟨site,hs,heq.symm⟩
+
+def witnessPosition (id : Nat) (event : Event SymbolicByte) : Prop :=
+  (match event.kind with
+    | .threadStart=>id=1 ∨ id=8
+    | .threadExit=>id=7 ∨ id=14
+    | .boundary .kernelStart=>id=0
+    | .boundary .kernelEnd=>id=15
+    | .memory _=>True
+    | _=>False) ∧
+  (match event.origin with
+    | .observer _ _=>16 ≤ id
+    | .asynchronous _ _ _ _=>False
+    | _=>True)
+
+theorem witness_event_position (id : Nat) (event : Event SymbolicByte) (he : (g).event? id=some event) :
+    witnessPosition id event := by
+  rcases witness_event_partition p profile initial pre rf co sc id event he with ⟨hi,hp⟩ | ⟨hi,site,hs,rfl⟩
+  · have hc : id=0 ∨ id=1 ∨ id=2 ∨ id=3 ∨ id=4 ∨ id=5 ∨ id=6 ∨ id=7 ∨
+      id=8 ∨ id=9 ∨ id=10 ∨ id=11 ∨ id=12 ∨ id=13 ∨ id=14 ∨ id=15 := by omega
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals simp [witnessPrefix,ThreadData.events,witnessData,witnessTicket] at hp
+    all_goals cases hp
+    all_goals simp [witnessPosition,parameterEvent,atomicEvent,storeEvent,exitEvent,ThreadData.exitIndex]
+  · simpa [witnessPosition,observerEvent] using hi
+
+theorem witness_plain_events : (g).PlainEvents := by
+  intro id event he
+  have h:=witness_event_position p profile initial pre rf co sc id event he
+  rcases event with ⟨origin,kind⟩
+  cases origin <;> cases kind <;> simp_all [witnessPosition,PlainEvent]
+
+end WitnessInventory
+#print axioms witness_raw_events
+#print axioms witness_event_position
+#print axioms witness_plain_events
+
+section WitnessInventoryMore
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "fixture" => witnessObserved p profile initial pre
+local notation "g" => ObservedExecution.toGraph (witnessObserved p profile initial pre) rf co sc
+theorem witness_program_point_cases (id : Nat) (point : ProgramPoint) (h : (g).programPoint id=some point) :
+    ∃ (t : Tid) (slot : Fin 7),id=1+7*t.val+slot.val ∧ point=⟨thread t,dynamicAt t slot,0,0⟩ := by
+  cases he : (g).event? id with
+  | none => simp [ExecutionGraph.programPoint,he] at h
+  | some event =>
+    have hp : event.programPoint=some point := by simpa [ExecutionGraph.programPoint,he] using h
+    rcases witness_event_partition p profile initial pre rf co sc id event he with ⟨hi,hprefix⟩ | ⟨_,site,_,rfl⟩
+    · have hc : id=0 ∨ id=1 ∨ id=2 ∨ id=3 ∨ id=4 ∨ id=5 ∨ id=6 ∨ id=7 ∨ id=8 ∨ id=9 ∨ id=10 ∨ id=11 ∨ id=12 ∨ id=13 ∨ id=14 ∨ id=15 := by omega
+      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      all_goals simp [witnessPrefix,ThreadData.events,witnessData,witnessTicket] at hprefix
+      all_goals cases hprefix
+      all_goals simp only [Event.programPoint,EventOrigin.programPoint,parameterEvent,atomicEvent,storeEvent,exitEvent] at hp
+      all_goals cases hp
+      all_goals first
+        | exact ⟨0,0,rfl,rfl⟩
+        | exact ⟨0,1,rfl,rfl⟩
+        | exact ⟨0,2,rfl,rfl⟩
+        | exact ⟨0,3,rfl,rfl⟩
+        | exact ⟨0,4,rfl,rfl⟩
+        | exact ⟨0,5,rfl,rfl⟩
+        | exact ⟨0,6,rfl,rfl⟩
+        | exact ⟨1,0,rfl,rfl⟩
+        | exact ⟨1,1,rfl,rfl⟩
+        | exact ⟨1,2,rfl,rfl⟩
+        | exact ⟨1,3,rfl,rfl⟩
+        | exact ⟨1,4,rfl,rfl⟩
+        | exact ⟨1,5,rfl,rfl⟩
+        | exact ⟨1,6,rfl,rfl⟩
+    · cases hp
+
+theorem witness_po_forward (x y : Nat) (h : (g).po x y) : x<y := by
+  obtain ⟨px,py,hx,hy,hthread,horder⟩:=h
+  obtain ⟨tx,sx,hidx,rfl⟩:=witness_program_point_cases p profile initial pre rf co sc x px hx
+  obtain ⟨ty,sy,hidy,rfl⟩:=witness_program_point_cases p profile initial pre rf co sc y py hy
+  have ht : tx=ty := thread_injective hthread
+  subst ty
+  have hi : dynamicAt tx sx<dynamicAt tx sy := by simpa using horder
+  have hslot:=(dynamicAt_lt_iff tx sx sy).mp hi
+  omega
+
+theorem witness_program_points_unique : (g).uniqueProgramPoints := by
+  intro x y point hx hy
+  obtain ⟨tx,sx,hidx,hpx⟩:=witness_program_point_cases p profile initial pre rf co sc x point hx
+  obtain ⟨ty,sy,hidy,hpy⟩:=witness_program_point_cases p profile initial pre rf co sc y point hy
+  have hthread : thread tx=thread ty := congrArg ProgramPoint.thread (hpx.symm.trans hpy)
+  have ht:=thread_injective hthread
+  subst ty
+  have hinst : dynamicAt tx sx=dynamicAt tx sy := congrArg ProgramPoint.instruction (hpx.symm.trans hpy)
+  have hinj : ∀ (t : Tid) (i j : Fin 7),dynamicAt t i=dynamicAt t j → i=j := by decide
+  have hslot:=hinj tx sx sy hinst
+  subst sy
+  omega
+
+theorem witness_completion_forward (x y : Nat) (h : (g).completionSW x y) : x<y := by
+  rcases h with ⟨ea,eb,point,launch,hx,hy,ho,hk,hbo,hbk,_⟩ |
+    ⟨ea,eb,launch,address,hx,hy,ho,hk,hbo,_⟩ |
+    ⟨ea,eb,point,launch,hx,hy,ho,hk,hbo,hbk,_⟩ |
+    ⟨ea,eb,issuer,instruction,agent,slot,launch,hx,hy,ho,hbo,hbk,_⟩
+  all_goals
+    have hxs:=witness_event_position p profile initial pre rf co sc x ea hx
+    have hys:=witness_event_position p profile initial pre rf co sc y eb hy
+    simp_all [witnessPosition]
+  all_goals omega
+
+theorem witness_no_release (id : Nat) (event : Event SymbolicByte) (he : (g).event? id=some event) :
+    event.hasRelease=false := by
+  rcases witness_event_partition p profile initial pre rf co sc id event he with ⟨hi,hp⟩ | ⟨hi,site,hs,rfl⟩
+  · have hc : id=0 ∨ id=1 ∨ id=2 ∨ id=3 ∨ id=4 ∨ id=5 ∨ id=6 ∨ id=7 ∨ id=8 ∨ id=9 ∨ id=10 ∨ id=11 ∨ id=12 ∨ id=13 ∨ id=14 ∨ id=15 := by omega
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals simp [witnessPrefix,ThreadData.events,witnessData,witnessTicket] at hp
+    all_goals cases hp
+    all_goals simp [Event.hasRelease,parameterEvent,atomicEvent,atomicOperation,storeEvent,storeOperation,exitEvent]
+  · simp [observerEvent,Event.hasRelease]
+
+theorem witness_ownership : (g).eventOwnership := by
+  intro id event he
+  rcases witness_event_partition p profile initial pre rf co sc id event he with ⟨hi,hp⟩ | ⟨hi,site,hs,rfl⟩
+  · have hc : id=0 ∨ id=1 ∨ id=2 ∨ id=3 ∨ id=4 ∨ id=5 ∨ id=6 ∨ id=7 ∨ id=8 ∨ id=9 ∨ id=10 ∨ id=11 ∨ id=12 ∨ id=13 ∨ id=14 ∨ id=15 := by omega
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals simp [witnessPrefix,ThreadData.events,witnessData,witnessTicket] at hp
+    all_goals cases hp
+    all_goals simp [Event.ownershipOK,Event.memory?,parameterEvent,atomicEvent,atomicOperation,storeEvent,storeOperation,exitEvent,EventOrigin.participant]
+  · simp [Event.ownershipOK,Event.memory?,observerEvent,EventOrigin.participant]
+
+
+
+end WitnessInventoryMore
+#print axioms witness_program_points_unique
+#print axioms witness_ownership
+
+def witnessJobCell (t : Tid) : Cell:=if t=0 then .x else .y
+
+section WitnessMemoryInventory
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "fixture" => witnessObserved p profile initial pre
+local notation "g" => ObservedExecution.toGraph (witnessObserved p profile initial pre) rf co sc
+
+theorem witness_memory_cases (id : Nat) (op : MemoryOperation SymbolicByte) (h : (g).memory? id=some op) :
+    (∃ (t : Tid) (slot : Fin 3),id=2+7*t.val+slot.val ∧
+      op=parameterOperation t slot (parameterPointer p slot.val)) ∨
+    (∃ t : Tid,id=5+7*t.val ∧
+      op=atomicOperation t (cellAccess p .counter (witnessTicket t) (pre.noWrap .counter))
+        (cellAccess p .counter (witnessTicket t+1) (pre.noWrap .counter))) ∨
+    (∃ t : Tid,id=6+7*t.val ∧ op=storeOperation t
+      (cellAccess p (witnessJobCell t) (jobValue (witnessJobCell t)) (pre.noWrap (witnessJobCell t)))) ∨
+    (∃ site ∈ observationSites p,16 ≤ id ∧
+      op=⟨.observer geometry.launch,.load,⟨.relaxed,some .sys,.generic⟩,
+        some ⟨singletonFootprint site.address,fun _=>resultMemory initial site.physical⟩,none⟩) := by
+  cases he : (g).event? id with
+  | none=>simp [ExecutionGraph.memory?,he] at h
+  | some event=>
+    have hm : event.memory?=some op := by simpa [ExecutionGraph.memory?,he] using h
+    rcases witness_event_partition p profile initial pre rf co sc id event he with ⟨hi,hp⟩ | ⟨hi,site,hs,rfl⟩
+    · have hc : id=0 ∨ id=1 ∨ id=2 ∨ id=3 ∨ id=4 ∨ id=5 ∨ id=6 ∨ id=7 ∨
+        id=8 ∨ id=9 ∨ id=10 ∨ id=11 ∨ id=12 ∨ id=13 ∨ id=14 ∨ id=15 := by omega
+      rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      all_goals simp [witnessPrefix,ThreadData.events,witnessData,witnessTicket] at hp
+      all_goals cases hp
+      all_goals simp only [Event.memory?,parameterEvent,atomicEvent,storeEvent,exitEvent] at hm
+      all_goals cases hm
+      all_goals first
+        | exact Or.inl ⟨0,0,rfl,rfl⟩
+        | exact Or.inl ⟨0,1,rfl,rfl⟩
+        | exact Or.inl ⟨0,2,rfl,rfl⟩
+        | exact Or.inl ⟨1,0,rfl,rfl⟩
+        | exact Or.inl ⟨1,1,rfl,rfl⟩
+        | exact Or.inl ⟨1,2,rfl,rfl⟩
+        | exact Or.inr (Or.inl ⟨0,rfl,rfl⟩)
+        | exact Or.inr (Or.inl ⟨1,rfl,rfl⟩)
+        | exact Or.inr (Or.inr (Or.inl ⟨0,rfl,rfl⟩))
+        | exact Or.inr (Or.inr (Or.inl ⟨1,rfl,rfl⟩))
+    · exact Or.inr (Or.inr (Or.inr ⟨site,hs,hi,(Option.some.inj hm).symm⟩))
+
+theorem witness_atomic_event (t : Tid) :
+    (g).event? (5+7*t.val)=some (counterEvent p initial pre t (witnessTicket t)) := by
+  fin_cases t
+  · exact (witness_prefix_event p profile initial pre rf co sc 5 (by decide)).trans rfl
+  · exact (witness_prefix_event p profile initial pre rf co sc 12 (by decide)).trans rfl
+
+theorem witness_store_event (t : Tid) :
+    (g).event? (6+7*t.val)=some (storeEvent t (jobIndex (witnessJobCell t))
+      (cellAccess p (witnessJobCell t) (jobValue (witnessJobCell t)) (pre.noWrap (witnessJobCell t)))) := by
+  fin_cases t
+  · exact (witness_prefix_event p profile initial pre rf co sc 6 (by decide)).trans rfl
+  · exact (witness_prefix_event p profile initial pre rf co sc 13 (by decide)).trans rfl
+
+theorem witness_cell_write (cell : Cell) (word : Word) (t : Tid) (id : Nat)
+    (hm : (g).memory? id=some (storeOperation t (cellAccess p cell word (pre.noWrap cell))) ∨
+      (g).memory? id=some (atomicOperation t (cellAccess p cell (word-1) (pre.noWrap cell))
+        (cellAccess p cell word (pre.noWrap cell))))
+    (i : Fin 4) : (g).toByteGraph.writes id ⟨allocation cell,i.val⟩ (integerBytes 4 word i) := by
+  rcases hm with hm | hm
+  all_goals
+    refine ⟨_,hm,cellAccess p cell word (pre.noWrap cell),rfl,
+      (cellAccess p cell word (pre.noWrap cell)).footprint.byteAt i,
+      MemoryAccess.atAddress_byteAt (cellAccess p cell word (pre.noWrap cell)) i,
+      cell_byte_resolves p initial pre cell word i⟩
+
+theorem witness_write_bytes (t : Tid) (i : Fin 4) :
+    (g).toByteGraph.writes (5+7*t.val) ⟨0,i.val⟩ (integerBytes 4 (witnessTicket t+1) i) ∧
+    (g).toByteGraph.writes (6+7*t.val) ⟨allocation (witnessJobCell t),i.val⟩
+      (integerBytes 4 (jobValue (witnessJobCell t)) i) := by
+  constructor
+  · have hm : (g).memory? (5+7*t.val)=some
+        (atomicOperation t (cellAccess p .counter (witnessTicket t) (pre.noWrap .counter))
+          (cellAccess p .counter (witnessTicket t+1) (pre.noWrap .counter))) := by
+      simp [ExecutionGraph.memory?,witness_atomic_event p profile initial pre rf co sc t,counterEvent,atomicEvent,Event.memory?]
+    refine ⟨_,hm,cellAccess p .counter (witnessTicket t+1) (pre.noWrap .counter),rfl,
+      (cellAccess p .counter (witnessTicket t+1) (pre.noWrap .counter)).footprint.byteAt i,
+      MemoryAccess.atAddress_byteAt (cellAccess p .counter (witnessTicket t+1) (pre.noWrap .counter)) i,
+      cell_byte_resolves p initial pre .counter (witnessTicket t+1) i⟩
+  · apply witness_cell_write p profile initial pre rf co sc (witnessJobCell t) (jobValue (witnessJobCell t)) t (6+7*t.val)
+    exact Or.inl (by simp [ExecutionGraph.memory?,witness_store_event p profile initial pre rf co sc t,storeEvent,Event.memory?])
+
+theorem witness_write_cases (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (g).toByteGraph.writes id byte value) :
+    ∃ i : Fin 4,byte.offset=i.val ∧
+      ((byte.allocation=0 ∧ id=5 ∧ value=integerBytes 4 1 i) ∨
+       (byte.allocation=0 ∧ id=12 ∧ value=integerBytes 4 2 i) ∨
+       (byte.allocation=1 ∧ id=6 ∧ value=integerBytes 4 1 i) ∨
+       (byte.allocation=2 ∧ id=13 ∧ value=integerBytes 4 2 i)) := by
+  obtain ⟨op,hm,access,hw,hphysical⟩:=h
+  rcases witness_memory_cases p profile initial pre rf co sc id op hm with
+    ⟨t,slot,hid,rfl⟩ | ⟨t,hid,rfl⟩ | ⟨t,hid,rfl⟩ | ⟨site,hs,hid,rfl⟩
+  · cases hw
+  · have he:=Option.some.inj hw
+    subst access
+    obtain ⟨i,hbyte,rfl⟩:=cell_physical_index p initial pre .counter (witnessTicket t+1) byte value hphysical
+    subst byte
+    fin_cases t
+    · exact ⟨i,rfl,Or.inl ⟨rfl,hid,rfl⟩⟩
+    · exact ⟨i,rfl,Or.inr (Or.inl ⟨rfl,hid,rfl⟩)⟩
+  · have he:=Option.some.inj hw
+    subst access
+    obtain ⟨i,hbyte,rfl⟩:=cell_physical_index p initial pre (witnessJobCell t) (jobValue (witnessJobCell t)) byte value hphysical
+    subst byte
+    fin_cases t
+    · exact ⟨i,rfl,Or.inr (Or.inr (Or.inl ⟨rfl,hid,rfl⟩))⟩
+    · exact ⟨i,rfl,Or.inr (Or.inr (Or.inr ⟨rfl,hid,rfl⟩))⟩
+  · cases hw
+
+end WitnessMemoryInventory
+#print axioms witness_memory_cases
+#print axioms witness_write_bytes
+#print axioms witness_write_cases
+
+
+/-- Ranks are local to one physical byte. No global SC schedule is imposed. -/
+def witnessSourceRank (byte : PhysicalByte) (source : WriteSource) (rank : Nat) : Prop :=
+  (source=.initial ∧ rank=0) ∨
+  (byte.offset<4 ∧
+    ((byte.allocation=0 ∧ source=.event 5 ∧ rank=1) ∨
+     (byte.allocation=0 ∧ source=.event 12 ∧ rank=2) ∨
+     (byte.allocation=1 ∧ source=.event 6 ∧ rank=1) ∨
+     (byte.allocation=2 ∧ source=.event 13 ∧ rank=1)))
+
+def witnessCo (byte : PhysicalByte) (left right : WriteSource) : Prop :=
+  ∃ low high,witnessSourceRank byte left low ∧ witnessSourceRank byte right high ∧ low<high
+
+def selectedSource (byte : PhysicalByte) (read : Nat) : WriteSource :=
+  if byte.allocation=0 then
+    if read=5 then .initial else if read=12 then .event 5 else .event 12
+  else if byte.allocation=1 then .event 6
+  else if byte.allocation=2 then .event 13 else .initial
+
+theorem witness_rank_unique (byte : PhysicalByte) (source : WriteSource) (x y : Nat)
+    (hx : witnessSourceRank byte source x) (hy : witnessSourceRank byte source y) : x=y := by
+  rcases hx with ⟨rfl,rfl⟩ | ⟨_,hx⟩
+  · rcases hy with ⟨_,rfl⟩ | ⟨_,hy⟩
+    · rfl
+    · rcases hy with ⟨_,h,_⟩ | ⟨_,h,_⟩ | ⟨_,h,_⟩ | ⟨_,h,_⟩ <;> cases h
+  · rcases hx with ⟨ha,rfl,rfl⟩ | ⟨ha,rfl,rfl⟩ | ⟨ha,rfl,rfl⟩ | ⟨ha,rfl,rfl⟩ <;>
+      simp_all [witnessSourceRank]
+
+section WitnessReadValues
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "fixture" => witnessObserved p profile initial pre
+local notation "g" => ObservedExecution.toGraph (witnessObserved p profile initial pre) rf co sc
+
+theorem witness_parameter_physical_index (slot : Fin 3) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (parameterAccess slot (parameterPointer p slot.val)).atPhysical (memory p).layout byte value) :
+    ∃ i : Fin 8,byte=⟨3,8*slot.val+i.val⟩ ∧ value=integerBytes 8 (parameterPointer p slot.val) i := by
+  obtain ⟨i,hlayout,hvalue⟩:=MemoryAccess.atPhysical_iff_index _ _ _ _ |>.mp h
+  rw [parameter_byte_resolves p slot (parameterPointer p slot.val) i] at hlayout
+  exact ⟨i,(Option.some.inj hlayout).symm,hvalue.symm⟩
+
+theorem witness_read_values (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (g).toByteGraph.reads id byte value) :
+    (selectedSource byte id=.initial ∧ initial byte=value) ∨
+    (∃ write,selectedSource byte id=.event write ∧ (g).toByteGraph.writes write byte value) := by
+  obtain ⟨op,hop,access,hr,hphysical⟩:=h
+  rcases witness_memory_cases p profile initial pre rf co sc id op hop with
+    ⟨t,slot,hid,rfl⟩ | ⟨t,hid,rfl⟩ | ⟨t,hid,rfl⟩ | ⟨site,hs,hid,rfl⟩
+  · cases hr
+    obtain ⟨i,rfl,rfl⟩:=witness_parameter_physical_index p slot byte value hphysical
+    exact Or.inl ⟨rfl,pre_parameter_slot p initial pre slot i⟩
+  · have he:=Option.some.inj hr
+    subst access
+    obtain ⟨i,rfl,rfl⟩:=cell_physical_index p initial pre .counter (witnessTicket t) byte value hphysical
+    fin_cases t
+    · subst id
+      exact Or.inl ⟨rfl,pre.counterZero i⟩
+    · subst id
+      exact Or.inr ⟨5,rfl,(witness_write_bytes p profile initial pre rf co sc 0 i).1⟩
+  · cases hr
+  · cases hr
+    have hb:=observer_access_physical_unique (memory p).layout site (resultMemory initial site.physical)
+      byte value (observationDomain p initial pre |>.resolved site hs) hphysical
+    obtain ⟨⟨cell,i⟩,hpair,rfl⟩:=List.mem_map.mp hs
+    obtain ⟨rfl,rfl⟩:=hb
+    cases cell with
+    | counter=>
+      refine Or.inr ⟨12,?_,?_⟩
+      · change (if id=5 then WriteSource.initial else if id=12 then .event 5 else .event 12)=.event 12
+        rw [if_neg (by omega : id≠5),if_neg (by omega : id≠12)]
+      · simpa [resultMemory,observationSite,allocation,i.isLt,witnessTicket,witnessJobCell,jobValue] using (witness_write_bytes p profile initial pre rf co sc 1 i).1
+    | x=>
+      exact Or.inr ⟨6,rfl,by simpa [resultMemory,observationSite,allocation,i.isLt,witnessTicket,witnessJobCell,jobValue] using
+        (witness_write_bytes p profile initial pre rf co sc 0 i).2⟩
+    | y=>
+      exact Or.inr ⟨13,rfl,by simpa [resultMemory,observationSite,allocation,i.isLt,witnessTicket,witnessJobCell,jobValue] using
+        (witness_write_bytes p profile initial pre rf co sc 1 i).2⟩
+
+theorem witness_rank_source_exists (byte : PhysicalByte) (source : WriteSource) (rank : Nat)
+    (h : witnessSourceRank byte source rank) : (g).toByteGraph.sourceExists byte source := by
+  rcases h with ⟨rfl,_⟩ | ⟨hi,h⟩
+  · exact ⟨initial byte,rfl⟩
+  · let i : Fin 4:=⟨byte.offset,hi⟩
+    rcases byte with ⟨allocation,offset⟩
+    rcases h with ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩
+    all_goals dsimp only at ha;subst allocation
+    · exact ⟨_,(witness_write_bytes p profile initial pre rf co sc 0 i).1⟩
+    · exact ⟨_,(witness_write_bytes p profile initial pre rf co sc 1 i).1⟩
+    · exact ⟨_,(witness_write_bytes p profile initial pre rf co sc 0 i).2⟩
+    · exact ⟨_,(witness_write_bytes p profile initial pre rf co sc 1 i).2⟩
+
+theorem witness_write_rank (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (g).toByteGraph.writes id byte value) :
+    ∃ rank,0<rank ∧ witnessSourceRank byte (.event id) rank := by
+  obtain ⟨i,hi,h⟩:=witness_write_cases p profile initial pre rf co sc id byte value h
+  have hbound : byte.offset<4 := by rw [hi];exact i.isLt
+  rcases h with ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩
+  · exact ⟨1,by decide,Or.inr ⟨hbound,Or.inl ⟨ha,rfl,rfl⟩⟩⟩
+  · exact ⟨2,by decide,Or.inr ⟨hbound,Or.inr (Or.inl ⟨ha,rfl,rfl⟩)⟩⟩
+  · exact ⟨1,by decide,Or.inr ⟨hbound,Or.inr (Or.inr (Or.inl ⟨ha,rfl,rfl⟩))⟩⟩
+  · exact ⟨1,by decide,Or.inr ⟨hbound,Or.inr (Or.inr (Or.inr ⟨ha,rfl,rfl⟩))⟩⟩
+
+end WitnessReadValues
+#print axioms witness_rank_unique
+#print axioms witness_read_values
+#print axioms witness_rank_source_exists
+#print axioms witness_write_rank
+
+
+noncomputable def witnessReadsFrom (p : Params) (profile : MachineProfile)
+    (initial : InitialMemory) (pre : Pre p initial) (byte : PhysicalByte)
+    (source : WriteSource) (read : Nat) : Prop :=
+  source=selectedSource byte read ∧
+    ((witnessObserved p profile initial pre).toGraph (fun _ _ _=>False)
+      (fun _ _ _=>False) (fun _ _=>False)).toByteGraph.readsByte read byte
+
+noncomputable def relationWitness (p : Params) (profile : MachineProfile)
+    (initial : InitialMemory) (pre : Pre p initial) : ConsistencyWitness :=
+  { rf:=witnessReadsFrom p profile initial pre
+    co:=witnessCo
+    sc:=fun _ _=>False
+    barriers:=⟨fun _=>0⟩
+    mbarriers:=ExecutionGraph.emptyMBarrierMatching
+    shuffles:=⟨fun _=>0⟩
+    mma:=⟨fun _=>0⟩
+    ldMatrix:=⟨fun _=>0⟩
+    wgmma:=⟨fun _=>0⟩
+    wgmmaControls:=⟨fun _=>0⟩ }
+
+noncomputable def witnessGraph (p : Params) (profile : MachineProfile)
+    (initial : InitialMemory) (pre : Pre p initial) : ExecutionGraph SymbolicByte :=
+  (relationWitness p profile initial pre).graph (witnessObserved p profile initial pre)
+
+section WitnessMemory
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+local notation "rwitness" => relationWitness p profile initial pre
+local notation "observation" => witnessObserved p profile initial pre
+local notation "graph" => witnessGraph p profile initial pre
+
+theorem witness_selected_exists (read : Nat) (byte : PhysicalByte) (h : (graph).toByteGraph.readsByte read byte) :
+    (graph).toByteGraph.sourceExists byte (selectedSource byte read) := by
+  obtain ⟨value,hr⟩:=h
+  rcases witness_read_values p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc read byte value hr with
+    ⟨hs,hv⟩ | ⟨write,hs,hw⟩
+  · rw [hs];exact ⟨initial byte,rfl⟩
+  · rw [hs];exact ⟨value,hw⟩
+
+theorem witness_read_source_law (po : Rel Nat) (cause : PhysicalByte → Rel Nat) :
+    (graph).toByteGraph.ReadSourceLaw po cause := by
+  intro read byte hr _
+  refine ⟨selectedSource byte read,witness_selected_exists p profile initial pre read byte hr,⟨rfl,hr⟩,?_⟩
+  intro source hs
+  exact hs.1
+
+theorem witness_value_agreement (po : Rel Nat) (cause : PhysicalByte → Rel Nat) :
+    (graph).toByteGraph.ValueAgreement po cause := by
+  intro read byte source value hr _ hrf
+  have hs : source=selectedSource byte read := hrf.1
+  rw [hs]
+  rcases witness_read_values p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc read byte value hr with
+    ⟨he,hv⟩ | ⟨write,he,hw⟩
+  · rw [he];exact hv
+  · rw [he];exact hw
+
+theorem witness_rf_endpoints : (graph).rfEndpoints := by
+  intro byte source read h
+  refine ⟨h.2,?_⟩
+  have hs : source=selectedSource byte read := h.1
+  rw [hs]
+  exact witness_selected_exists p profile initial pre read byte h.2
+
+theorem witness_co_endpoints : (graph).coEndpoints := by
+  rintro byte source target ⟨lo,hi,hs,ht,_⟩
+  exact ⟨witness_rank_source_exists p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc byte source lo hs,
+    witness_rank_source_exists p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc byte target hi ht⟩
+
+theorem witness_coherence_structure : (graph).toByteGraph.CoherenceStructure := by
+  refine ⟨?_,?_,witness_co_endpoints p profile initial pre,?_⟩
+  · rintro byte source ⟨lo,hi,hl,hh,hlt⟩
+    have he:=witness_rank_unique byte source lo hi hl hh
+    omega
+  · rintro byte x y z ⟨lo,mid,hl,hm,hlt⟩ ⟨mid2,hi,hm2,hh,hlt2⟩
+    have he:=witness_rank_unique byte y mid mid2 hm hm2
+    exact ⟨lo,hi,hl,hh,by omega⟩
+  · intro byte write value hw
+    obtain ⟨rank,hr,hw⟩:=witness_write_rank p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc write byte value hw
+    exact ⟨0,rank,Or.inl ⟨rfl,rfl⟩,hw,hr⟩
+
+end WitnessMemory
+#print axioms witness_selected_exists
+#print axioms witness_read_source_law
+#print axioms witness_value_agreement
+#print axioms witness_rf_endpoints
+#print axioms witness_co_endpoints
+#print axioms witness_coherence_structure
+
+
+section WitnessPositions
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "g" => ObservedExecution.toGraph (witnessObserved p profile initial pre) rf co sc
+
+theorem witness_read_position (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (h : (g).toByteGraph.reads id byte value) :
+    byte.allocation=3 ∨ (byte.allocation=0 ∧ id=5) ∨
+      (byte.allocation=0 ∧ id=12) ∨
+      (16 ≤ id ∧ (byte.allocation=0 ∨ byte.allocation=1 ∨ byte.allocation=2)) := by
+  obtain ⟨op,hop,access,hr,hphysical⟩:=h
+  rcases witness_memory_cases p profile initial pre rf co sc id op hop with
+    ⟨t,slot,hid,rfl⟩ | ⟨t,hid,rfl⟩ | ⟨t,hid,rfl⟩ | ⟨site,hs,hid,rfl⟩
+  · cases hr
+    exact Or.inl (parameter_access_allocation p slot (parameterPointer p slot.val) byte value hphysical)
+  · have he:=Option.some.inj hr
+    subst access
+    obtain ⟨i,hbyte,_⟩:=cell_physical_index p initial pre .counter (witnessTicket t) byte value hphysical
+    have ha : byte.allocation=0 := congrArg PhysicalByte.allocation hbyte
+    fin_cases t
+    · exact Or.inr (Or.inl ⟨ha,hid⟩)
+    · exact Or.inr (Or.inr (Or.inl ⟨ha,hid⟩))
+  · cases hr
+  · cases hr
+    have hb:=observer_access_physical_unique (memory p).layout site (resultMemory initial site.physical)
+      byte value (observationDomain p initial pre |>.resolved site hs) hphysical
+    obtain ⟨⟨cell,i⟩,hpair,rfl⟩:=List.mem_map.mp hs
+    have ha:=congrArg PhysicalByte.allocation hb.1
+    refine Or.inr (Or.inr (Or.inr ⟨hid,?_⟩))
+    cases cell <;> simp_all [observationSite,allocation]
+end WitnessPositions
+
+theorem witness_co_event_cases (byte : PhysicalByte) (x y : Nat)
+    (h : witnessCo byte (.event x) (.event y)) :
+    byte.allocation=0 ∧ x=5 ∧ y=12 := by
+  obtain ⟨lo,hi,hl,hh,hlt⟩:=h
+  rcases hl with ⟨bad,_⟩ | ⟨_,hl⟩
+  · cases bad
+  rcases hh with ⟨bad,_⟩ | ⟨_,hh⟩
+  · cases bad
+  rcases hl with ⟨ha,he,hr⟩ | ⟨ha,he,hr⟩ | ⟨ha,he,hr⟩ | ⟨ha,he,hr⟩ <;>
+    rcases hh with ⟨hb,hf,hs⟩ | ⟨hb,hf,hs⟩ | ⟨hb,hf,hs⟩ | ⟨hb,hf,hs⟩ <;>
+    simp_all <;> omega
+
+section WitnessCommunication
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+local notation "rwitness" => relationWitness p profile initial pre
+local notation "observation" => witnessObserved p profile initial pre
+local notation "graph" => witnessGraph p profile initial pre
+
+theorem witness_rf_event_forward (byte : PhysicalByte) (write read : Nat)
+    (h : (graph).rf byte (.event write) read) : write<read := by
+  obtain ⟨value,hr⟩:=h.2
+  have hs : WriteSource.event write=selectedSource byte read := h.1
+  rcases witness_read_position p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc read byte value hr with
+    hp | ⟨ha,rfl⟩ | ⟨ha,rfl⟩ | ⟨hid,ha⟩
+  · simp [selectedSource,hp] at hs
+  · simp [selectedSource,ha] at hs
+  · simp [selectedSource,ha] at hs
+    omega
+  · rcases ha with ha | ha | ha
+    all_goals simp [selectedSource,ha,show read≠5 by omega,show read≠12 by omega] at hs
+    all_goals omega
+
+theorem witness_co_event_forward (byte : PhysicalByte) (x y : Nat)
+    (h : (graph).co byte (.event x) (.event y)) : x<y := by
+  obtain ⟨_,rfl,rfl⟩:=witness_co_event_cases byte x y h
+  decide
+
+end WitnessCommunication
+#print axioms witness_read_position
+#print axioms witness_co_event_cases
+#print axioms witness_rf_event_forward
+#print axioms witness_co_event_forward
+
+
+section WitnessWriteRelations
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+local notation "rwitness" => relationWitness p profile initial pre
+local notation "observation" => witnessObserved p profile initial pre
+local notation "graph" => witnessGraph p profile initial pre
+
+theorem witness_writes_strong_or_equal (x y : Nat) (byte : PhysicalByte) (vx vy : SymbolicByte)
+    (hx : (graph).toByteGraph.writes x byte vx) (hy : (graph).toByteGraph.writes y byte vy) :
+    x=y ∨ (graph).toByteGraph.strong (graph).po x y := by
+  have h01 : (graph).toByteGraph.strong (graph).po 5 12 :=
+    counter_events_strong p initial pre (graph) 0 1 0 1 5 12
+      (witness_atomic_event p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc 0)
+      (witness_atomic_event p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc 1)
+  have h10 : (graph).toByteGraph.strong (graph).po 12 5 :=
+    counter_events_strong p initial pre (graph) 1 0 1 0 12 5
+      (witness_atomic_event p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc 1)
+      (witness_atomic_event p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc 0)
+  obtain ⟨i,hi,hx⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc x byte vx hx
+  obtain ⟨j,hj,hy⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc y byte vy hy
+  rcases hx with ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ <;>
+    rcases hy with ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩
+  all_goals first | exact Or.inl rfl | omega | exact Or.inr h01 | exact Or.inr h10
+
+theorem witness_no_ww_race (cause : PhysicalByte → Rel Nat)
+    (x y : Nat) (byte : PhysicalByte) (vx vy : SymbolicByte)
+    (hx : (graph).toByteGraph.writes x byte vx) (hy : (graph).toByteGraph.writes y byte vy) :
+    ¬(graph).toByteGraph.raceAt (graph).po cause byte x y := by
+  rintro ⟨hconflict,_,_,hnotstrong⟩
+  rcases witness_writes_strong_or_equal p profile initial pre x y byte vx vy hx hy with heq | hs
+  · exact hconflict.1 heq
+  · exact hnotstrong hs
+
+theorem witness_co_of_writes_forward (x y : Nat) (byte : PhysicalByte) (vx vy : SymbolicByte)
+    (hx : (graph).toByteGraph.writes x byte vx) (hy : (graph).toByteGraph.writes y byte vy)
+    (hxy : x<y) : (graph).co byte (.event x) (.event y) := by
+  obtain ⟨i,hi,hx⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc x byte vx hx
+  obtain ⟨j,hj,hy⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc y byte vy hy
+  rcases hx with ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ | ⟨ha,rfl,_⟩ <;>
+    rcases hy with ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩
+  all_goals try omega
+  exact ⟨1,2,Or.inr ⟨by rw [hi];exact i.isLt,Or.inl ⟨ha,rfl,rfl⟩⟩,
+    Or.inr ⟨by rw [hi];exact i.isLt,Or.inr (Or.inl ⟨ha,rfl,rfl⟩)⟩,by decide⟩
+
+theorem witness_co_comparability : (graph).toByteGraph.CoherenceComparability (graph).po := by
+  intro byte x y vx vy hne hx hy _
+  rcases Nat.lt_or_gt_of_ne hne with hxy | hyx
+  · exact Or.inl (witness_co_of_writes_forward p profile initial pre x y byte vx vy hx hy hxy)
+  · exact Or.inr (witness_co_of_writes_forward p profile initial pre y x byte vy vx hy hx hyx)
+
+theorem witness_co_races (cause : PhysicalByte → Rel Nat) :
+    (graph).toByteGraph.CoherenceRaceFreedom (graph).po cause := by
+  intro byte x y hrace
+  constructor <;> intro hco
+  · obtain ⟨⟨vx,hx⟩,⟨vy,hy⟩⟩:=witness_co_endpoints p profile initial pre byte (.event x) (.event y) hco
+    exact witness_no_ww_race p profile initial pre cause x y byte vx vy hx hy hrace
+  · obtain ⟨⟨vy,hy⟩,⟨vx,hx⟩⟩:=witness_co_endpoints p profile initial pre byte (.event y) (.event x) hco
+    exact witness_no_ww_race p profile initial pre cause x y byte vx vy hx hy hrace
+
+end WitnessWriteRelations
+#print axioms witness_writes_strong_or_equal
+#print axioms witness_no_ww_race
+#print axioms witness_co_of_writes_forward
+#print axioms witness_co_comparability
+#print axioms witness_co_races
+
+
+section WitnessCommunicationMore
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+local notation "rwitness" => relationWitness p profile initial pre
+local notation "observation" => witnessObserved p profile initial pre
+local notation "graph" => witnessGraph p profile initial pre
+
+theorem witness_fr_forward (byte : PhysicalByte) (read write : Nat) (hne : read≠write)
+    (h : (graph).toByteGraph.fr byte read write) : read<write := by
+  obtain ⟨source,hrf,hco⟩:=h
+  obtain ⟨value,hr⟩:=hrf.2
+  obtain ⟨_,written,hw⟩:=witness_co_endpoints p profile initial pre byte source (.event write) hco
+  have hs : source=selectedSource byte read := hrf.1
+  rw [hs] at hco
+  change witnessCo byte (selectedSource byte read) (.event write) at hco
+  obtain ⟨i,hi,hwrite⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc write byte written hw
+  rcases witness_read_position p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc read byte value hr with
+    hp | ⟨ha,rfl⟩ | ⟨ha,rfl⟩ | ⟨hid,ha⟩
+  · rcases hwrite with ⟨hb,_,_⟩ | ⟨hb,_,_⟩ | ⟨hb,_,_⟩ | ⟨hb,_,_⟩ <;> omega
+  · rcases hwrite with ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ | ⟨hb,rfl,_⟩ <;> omega
+  · have hco' : witnessCo byte (.event 5) (.event write) := by simpa [selectedSource,ha] using hco
+    obtain ⟨_,_,hy⟩:=witness_co_event_cases byte 5 write hco'
+    omega
+  · rcases ha with ha | ha | ha
+    all_goals
+      have hn5 : read≠5 := by omega
+      have hn12 : read≠12 := by omega
+    · have hco' : witnessCo byte (.event 12) (.event write) := by simpa [selectedSource,ha,hn5,hn12] using hco
+      obtain ⟨_,bad,_⟩:=witness_co_event_cases byte 12 write hco'
+      omega
+    · have hco' : witnessCo byte (.event 6) (.event write) := by simpa [selectedSource,ha] using hco
+      obtain ⟨_,bad,_⟩:=witness_co_event_cases byte 6 write hco'
+      omega
+    · have hco' : witnessCo byte (.event 13) (.event write) := by simpa [selectedSource,ha] using hco
+      obtain ⟨_,bad,_⟩:=witness_co_event_cases byte 13 write hco'
+      omega
+
+theorem witness_communication_forward (x y : Nat) (h : (graph).toByteGraph.communication x y) : x<y := by
+  obtain ⟨byte,hr | hc | ⟨hne,hf⟩⟩:=h
+  · exact witness_rf_event_forward p profile initial pre byte x y hr
+  · exact witness_co_event_forward p profile initial pre byte x y hc
+  · exact witness_fr_forward p profile initial pre byte x y hne hf
+
+theorem witness_sc_per_location : (graph).toByteGraph.SCPerLocation (graph).po := by
+  intro slice _ id hpath
+  apply Nat.lt_irrefl id
+  apply Rel.tc_of_transitive (r:=fun x y : Nat=>x<y) (fun {_ _ _} h k=>Nat.lt_trans h k)
+  apply Rel.tc_mono (s:=fun x y : Nat=>x<y) _ hpath
+  rintro x y ⟨_,h,_⟩
+  rcases h with hpo | ⟨_,hc⟩
+  · exact witness_po_forward p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc x y hpo
+  · exact witness_communication_forward p profile initial pre x y hc
+
+theorem witness_cause_forward (byte : PhysicalByte) (x y : Nat)
+    (h : (graph).wgmmaAwareCause (rwitness).barriers (rwitness).mbarriers byte x y) : x<y := by
+  exact ExecutionGraph.PlainEvents.cause_forward (graph)
+    (witness_plain_events p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc)
+    (witness_no_release p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc)
+    (fun _ _ h=>h)
+    (witness_po_forward p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc)
+    (witness_completion_forward p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc)
+    (witness_rf_event_forward p profile initial pre) (rwitness).barriers (rwitness).mbarriers byte x y h
+
+theorem witness_coherence_axiom :
+    (graph).toByteGraph.CoherenceAxiom ((rwitness).cause (observation)) := by
+  intro x y byte vx vy hx hy hc
+  exact witness_co_of_writes_forward p profile initial pre x y byte vx vy hx hy
+    (witness_cause_forward p profile initial pre byte x y hc)
+
+theorem witness_read_before_write :
+    (graph).toByteGraph.CausalityReadBeforeWrite ((rwitness).cause (observation)) := by
+  intro read write byte _ _ hc hrf
+  have hf:=witness_cause_forward p profile initial pre byte read write hc
+  have hb:=witness_rf_event_forward p profile initial pre byte write read hrf
+  omega
+
+theorem witness_write_before_read :
+    (graph).toByteGraph.CausalityWriteBeforeRead ((rwitness).cause (observation)) := by
+  intro write read byte source value _ _ hc hco hrf
+  have hw:=witness_cause_forward p profile initial pre byte write read hc
+  have hr:=witness_fr_forward p profile initial pre byte read write (by omega) ⟨source,hrf,hco⟩
+  omega
+
+end WitnessCommunicationMore
+#print axioms witness_fr_forward
+#print axioms witness_communication_forward
+#print axioms witness_sc_per_location
+#print axioms witness_cause_forward
+#print axioms witness_coherence_axiom
+#print axioms witness_read_before_write
+#print axioms witness_write_before_read
+
+
+theorem witness_co_to_first (byte : PhysicalByte) (source : WriteSource)
+    (h : witnessCo byte source (.event 5)) : source=.initial := by
+  obtain ⟨lo,hi,hl,hh,hlt⟩:=h
+  rcases hh with ⟨bad,_⟩ | ⟨_,hh⟩
+  · cases bad
+  rcases hh with ⟨ha,he,rfl⟩ | ⟨ha,he,rfl⟩ | ⟨ha,he,rfl⟩ | ⟨ha,he,rfl⟩
+  · rcases hl with ⟨he,_⟩ | ⟨_,hl⟩
+    · exact he
+    · rcases hl with ⟨_,_,rfl⟩ | ⟨_,_,rfl⟩ | ⟨_,_,rfl⟩ | ⟨_,_,rfl⟩ <;> omega
+  all_goals cases he
+
+section WitnessAtomicity
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+local notation "rwitness" => relationWitness p profile initial pre
+local notation "observation" => witnessObserved p profile initial pre
+local notation "graph" => witnessGraph p profile initial pre
+
+theorem witness_write_allocation_unique (id : Nat) (b c : PhysicalByte) (vx vy : SymbolicByte)
+    (hx : (graph).toByteGraph.writes id b vx) (hy : (graph).toByteGraph.writes id c vy) :
+    b.allocation=c.allocation := by
+  obtain ⟨i,hi,hx⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc id b vx hx
+  obtain ⟨j,hj,hy⟩:=witness_write_cases p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc id c vy hy
+  rcases hx with ⟨ha,hx,_⟩ | ⟨ha,hx,_⟩ | ⟨ha,hx,_⟩ | ⟨ha,hx,_⟩ <;>
+    rcases hy with ⟨hb,hy,_⟩ | ⟨hb,hy,_⟩ | ⟨hb,hy,_⟩ | ⟨hb,hy,_⟩ <;> omega
+
+theorem witness_single_copy : (graph).toByteGraph.SingleCopyAtomicity (graph).po := by
+  intro read write b c source _ ⟨vb,hwb⟩ ⟨vc,hwc⟩ hrf hco hother
+  have ha:=witness_write_allocation_unique p profile initial pre write b c vb vc hwb hwc
+  have hs : source=selectedSource c read := hother.1
+  have hw : WriteSource.event write=selectedSource b read := hrf.1
+  have he : selectedSource b read=selectedSource c read := by simp only [selectedSource,ha]
+  have heq : source=.event write := hs.trans (he.symm.trans hw.symm)
+  rw [heq] at hco
+  exact (witness_coherence_structure p profile initial pre).1 c (.event write) hco
+
+theorem witness_rmw_atomicity : (graph).toByteGraph.RMWAtomicity (graph).po := by
+  intro atom write b c source _ _ _ _ hco _ hbefore hrf
+  obtain ⟨_,hw,ha⟩:=witness_co_event_cases b write atom hco
+  subst write
+  subst atom
+  have hs:=witness_co_to_first c source hbefore
+  subst source
+  have hselected : WriteSource.initial=selectedSource c 12 := hrf.1
+  have hc : witnessCo c .initial (.event 5) := hbefore
+  obtain ⟨lo,hi,_,h5,_⟩:=hc
+  have alloc : c.allocation=0 := by
+    rcases h5 with ⟨bad,_⟩ | ⟨_,h5⟩
+    · cases bad
+    · rcases h5 with ⟨ha,_,_⟩ | ⟨_,bad,_⟩ | ⟨_,bad,_⟩ | ⟨_,bad,_⟩
+      · exact ha
+      all_goals cases bad
+  simp [selectedSource,alloc] at hselected
+
+end WitnessAtomicity
+#print axioms witness_co_to_first
+#print axioms witness_write_allocation_unique
+#print axioms witness_single_copy
+#print axioms witness_rmw_atomicity
+
+section WitnessClosure
+variable (p : Params) (profile : MachineProfile) (initial : InitialMemory) (pre : Pre p initial)
+local notation "rwitness" => relationWitness p profile initial pre
+local notation "observation" => witnessObserved p profile initial pre
+local notation "graph" => witnessGraph p profile initial pre
+theorem witness_memory_axioms :
+    (graph).toByteGraph.MemoryAxioms (graph).po ((rwitness).cause (observation)) := by
+  intro _
+  exact ⟨witness_read_source_law p profile initial pre _ _,witness_value_agreement p profile initial pre _ _,
+    witness_coherence_structure p profile initial pre,witness_co_comparability p profile initial pre,
+    witness_co_races p profile initial pre _,witness_coherence_axiom p profile initial pre,
+    witness_single_copy p profile initial pre,witness_rmw_atomicity p profile initial pre,
+    witness_sc_per_location p profile initial pre,witness_read_before_write p profile initial pre,
+    witness_write_before_read p profile initial pre⟩
+
+
+theorem witness_sc_structure : (graph).SCStructure := by
+  have plain:=witness_plain_events p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc
+  have noSC : ∀ id,¬(graph).isSC id := by
+    rintro id ⟨event,he,scope,hkind⟩
+    have hp:=plain id event he
+    simp [PlainEvent,hkind] at hp
+  refine ⟨?_,?_,?_⟩
+  · have hempty : ∀ x y : Nat,¬Rel.TC (fun _ _ : Nat=>False) x y := by
+      intro x y h
+      induction h with
+      | edge h => cases h
+      | tail _ h _ => cases h
+    exact fun id h=>hempty id id h
+  · intro x y h;cases h
+  · intro x y _ hx _ _
+    exact False.elim (noSC x hx)
+
+theorem all_candidate_constraints : CandidateConstraints (observation) (rwitness) := by
+  have plain:=witness_plain_events p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc
+  refine
+    { hardwarePlacement:=ExecutionGraph.placement_rules_of_no_reads _ _ _
+        (ExecutionGraph.PlainEvents.no_placementRead (graph) plain)
+      faultFree:=ExecutionCandidate.complete_faultFree _ (witness_execution_complete p profile initial pre)
+      ownership:=witness_ownership p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc
+      programPoints:=witness_program_points_unique p profile initial pre (rwitness).rf (rwitness).co (rwitness).sc
+      asyncIdentities:=ExecutionGraph.PlainEvents.async_identities (graph) plain
+      asyncSlots:=ExecutionGraph.PlainEvents.async_origins_unique (graph) plain
+      readsFromEndpoints:=witness_rf_endpoints p profile initial pre
+      coherenceEndpoints:=witness_co_endpoints p profile initial pre
+      scStructure:=witness_sc_structure p profile initial pre
+      proxyFenceForms:=?_
+      fullBarrierArrivals:=?_
+      fullBarrierReturns:=?_
+      barriers:=ExecutionGraph.PlainEvents.barriers (graph) plain geometry (rwitness).barriers
+      mbarriers:=ExecutionGraph.PlainEvents.mbarriers (graph) plain
+      mbarrierSerialization:=ExecutionGraph.empty_mbarrier_serialization ((rwitness).base (observation))
+      bulkCompletion:=ExecutionGraph.PlainEvents.bulk_completion (graph) plain
+      copyMBarrierCompletion:=ExecutionGraph.PlainEvents.copy_mbarrier_completion (graph) plain
+      shuffles:=ExecutionGraph.PlainEvents.shuffles (graph) plain geometry (rwitness).shuffles
+      mma:=ExecutionGraph.PlainEvents.mma (graph) plain geometry (rwitness).mma
+      ldMatrix:=ExecutionGraph.PlainEvents.ldMatrix (graph) plain geometry (rwitness).ldMatrix
+      wgmma:=ExecutionGraph.PlainEvents.wgmma (graph) plain (observation).execution
+        (rwitness).wgmma (rwitness).wgmmaControls ((rwitness).cause (observation))
+      memory:=witness_memory_axioms p profile initial pre }
+  · intro id point fence h
+    change (graph).proxyFence? id=some (point,fence) at h
+    rw [ExecutionGraph.PlainEvents.no_proxyFence (graph) plain] at h
+    cases h
+  · intro id point use h
+    change (graph).barrierArrival? id=some (point,use) at h
+    rw [ExecutionGraph.PlainEvents.no_barrierArrival (graph) plain] at h
+    cases h
+  · intro id point use h
+    change (graph).barrierReturn? id=some (point,use) at h
+    rw [ExecutionGraph.PlainEvents.no_barrierReturn (graph) plain] at h
+    cases h
+
+include pre in
+theorem joint_nonvacuity : ∃ e : ObservedExecution (kernel p profile initial),Consistent e ∧ e.execution.Complete :=
+  ⟨observation,⟨admitted p profile initial,⟨rwitness,all_candidate_constraints p profile initial pre⟩⟩,
+    witness_execution_complete p profile initial pre⟩
+
+include pre in
+theorem correctness_and_nonvacuity :
+    (∀ e : ObservedExecution (kernel p profile initial),Consistent e → e.execution.Complete → Post e.observe) ∧
+    (∃ e : ObservedExecution (kernel p profile initial),Consistent e ∧ e.execution.Complete) :=
+  ⟨fun e hcons hcomplete=>universal_correctness p profile initial pre e hcons hcomplete,
+    joint_nonvacuity p profile initial pre⟩
+
+
+end WitnessClosure
+#print axioms all_candidate_constraints
+#print axioms joint_nonvacuity
+#print axioms correctness_and_nonvacuity
+end SimpleMegakernel.Unified
