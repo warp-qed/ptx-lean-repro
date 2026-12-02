@@ -413,4 +413,215 @@ def inputReadResult (p : Params) (thread : ThreadCoord (geometry p))
       ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,some access,none⟩).advance
       with query:=s.query+1}).write (inputLoad input).dst (.real .f32 value)
 
+
+
+def tailDst (i : Fin 4) : Register :=
+  match i.val with | 0=>18 | 1=>14 | 2=>15 | _=>9
+
+def tailValue (a b acc : ℝ) (aPtr bPtr stride : BitVec 64) (j : Nat) (i : Fin 4) : Scalar :=
+  match i.val with
+  | 0=>.real .f32 (a*b+acc)
+  | 1=>.bits 64 (aPtr+4)
+  | 2=>.bits 64 (bPtr+stride)
+  | _=>.bits 32 (BitVec.ofNat 32 (j+1))
+
+def tailOpcode (i : Fin 5) : ScalarOpcode :=
+  match i.val with
+  | 0=>.realFma .f32 ⟨some .rn,.precise,false,false⟩ 18
+      (.register 19) (.register 20) (.register 18)
+  | 1=>.integerBinary .add false .w64 14 (.register 14) (.immediate (.bits 64 4))
+  | 2=>.integerBinary .add false .w64 15 (.register 15) (.register 16)
+  | 3=>.integerBinary .add false .w32 9 (.register 9) (.immediate (.bits 32 1))
+  | _=>.branch 27
+
+def tailPrefix (s : MachineState) (a b acc : ℝ) (aPtr bPtr stride : BitVec 64) (j : Nat) :
+    Nat → MachineState
+  | 0=>s
+  | count+1=>
+    let previous := tailPrefix s a b acc aPtr bPtr stride j count
+    if h : count<4 then previous.advance.write (tailDst ⟨count,h⟩)
+      (tailValue a b acc aPtr bPtr stride j ⟨count,h⟩)
+    else if count=4 then {previous.advance with pc:=27}
+    else previous
+
+def inputPointerRegister : MatrixInput → Register
+  | .a=>14 | .b=>15
+
+structure IterationData where
+  a : ℝ
+  b : ℝ
+  readA : MemoryAccess SymbolicByte
+  readB : MemoryAccess SymbolicByte
+
+structure LoopInvariant (s : MachineState) (k : BitVec 32) (j : Nat)
+    (acc : ℝ) (aPtr bPtr stride : BitVec 64) : Prop where
+  pc : s.pc=27
+  running : s.status=.running
+  counter : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j))
+  inner : s.registers 3=some (.bits 32 k)
+  accumulator : s.registers 18=some (.real .f32 acc)
+  aPointer : s.registers 14=some (.bits 64 aPtr)
+  bPointer : s.registers 15=some (.bits 64 bPtr)
+  stride : s.registers 16=some (.bits 64 stride)
+
+def iterationResult (p : Params) (thread : ThreadCoord (geometry p))
+    (s : MachineState) (k : BitVec 32) (j : Nat) (data : IterationData)
+    (acc : ℝ) (aPtr bPtr stride : BitVec 64) : MachineState :=
+  tailPrefix (inputReadResult p thread
+    (inputReadResult p thread (loopGuarded s k j) .a data.a data.readA) .b data.b data.readB)
+    data.a data.b acc aPtr bPtr stride j 5
+
+def pointerAfter (pointer increment : BitVec 64) : Nat → BitVec 64
+  | 0=>pointer
+  | n+1=>pointerAfter pointer increment n+increment
+
+/-- History is newest first. These are state normal forms, admitted only when
+the following actual-query/access facts and the common-run equality are proved. -/
+
+def historyAccumulator : List IterationData → ℝ
+  | []=>0
+  | data::earlier=>data.a*data.b+historyAccumulator earlier
+
+def historyState (p : Params) (thread : ThreadCoord (geometry p))
+    (entry : MachineState) (k : BitVec 32) (a0 b0 stride : BitVec 64) :
+    List IterationData → MachineState
+  | []=>entry
+  | data::earlier=>
+      iterationResult p thread (historyState p thread entry k a0 b0 stride earlier)
+        k earlier.length data (historyAccumulator earlier)
+        (pointerAfter a0 4 earlier.length) (pointerAfter b0 stride earlier.length) stride
+
+def HistoryValid (p : Params) (thread : ThreadCoord (geometry p))
+    (O : Oracle) (entry : MachineState) (k : BitVec 32) (a0 b0 stride : BitVec 64) :
+    List IterationData → Prop
+  | []=>True
+  | data::earlier=>
+      HistoryValid p thread O entry k a0 b0 stride earlier ∧ earlier.length<k.toNat ∧
+      O (historyState p thread entry k a0 b0 stride earlier).query=.scalar (.real .f32 data.a) ∧
+      O ((historyState p thread entry k a0 b0 stride earlier).query+1)=.scalar (.real .f32 data.b) ∧
+      MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+        (pointerAfter a0 4 earlier.length) ⟨4,by decide,realBytes .f32 data.a⟩ 4=.ok data.readA ∧
+      MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+        (pointerAfter b0 stride earlier.length) ⟨4,by decide,realBytes .f32 data.b⟩ 4=.ok data.readB
+
+def inputEvent (p : Params) (thread : ThreadCoord (geometry p))
+    (instruction : Nat) (access : MemoryAccess SymbolicByte) : Event SymbolicByte :=
+  ⟨.program ⟨(geometry p).threadId thread,instruction,0,0⟩,
+    .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,some access,none⟩⟩
+
+def historyEvents (p : Params) (thread : ThreadCoord (geometry p)) (instruction : Nat) :
+    List IterationData → List (Event SymbolicByte)
+  | []=>[]
+  | data::earlier=>historyEvents p thread instruction earlier++
+      [inputEvent p thread (instruction+9*earlier.length+2) data.readA,
+       inputEvent p thread (instruction+9*earlier.length+3) data.readB]
+
+def outputAddress (row : BitVec 32) (stride colOffset cPtr : BitVec 64) : BitVec 64 :=
+  cPtr+(row.setWidth 64*stride+colOffset)
+
+def outputValue (row : BitVec 32) (stride colOffset cPtr : BitVec 64) (i : Fin 4) : BitVec 64 :=
+  match i.val with
+  | 0=>row.setWidth 64
+  | 1=>row.setWidth 64*stride
+  | 2=>row.setWidth 64*stride+colOffset
+  | _=>outputAddress row stride colOffset cPtr
+
+def outputOpcode (i : Fin 4) : ScalarOpcode :=
+  match i.val with
+  | 0=>.integerConvert ⟨false,.w32,false,.w64⟩ 17 (.register 8)
+  | 1=>.product .low false .w64 17 (.register 17) (.register 16)
+  | 2=>.integerBinary .add false .w64 17 (.register 17) (.register 13)
+  | _=>.integerBinary .add false .w64 17 (.register 12) (.register 17)
+
+def outputPrefix (s : MachineState) (row : BitVec 32) (stride colOffset cPtr : BitVec 64) :
+    Nat → MachineState
+  | 0=>s
+  | count+1=>
+    let previous:=outputPrefix s row stride colOffset cPtr count
+    if h : count<4 then previous.advance.write 17 (.bits 64 (outputValue row stride colOffset cPtr ⟨count,h⟩))
+    else previous
+
+def outputStore : ScalarStore :=
+  ⟨.float .f32,.global,⟨.weak,none,.generic⟩,.register 18,⟨.register 17,0⟩⟩
+
+def outputResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (access : MemoryAccess SymbolicByte) : MachineState :=
+  (s.emitMemory (geometry p) thread
+    ⟨.gpuThread ((geometry p).threadId thread),.store,⟨.weak,none,.generic⟩,none,some access⟩).advance
+
+structure RawParameters where
+  answers : ∀ slot,ParameterAnswer slot
+  aPtr : BitVec 64
+  bPtr : BitVec 64
+  cPtr : BitVec 64
+  m : BitVec 32
+  n : BitVec 32
+  k : BitVec 32
+  aValue : (answers 0).value=.bits 64 aPtr
+  bValue : (answers 1).value=.bits 64 bPtr
+  cValue : (answers 2).value=.bits 64 cPtr
+  mValue : (answers 3).value=.bits 32 m
+  nValue : (answers 4).value=.bits 32 n
+  kValue : (answers 5).value=.bits 32 k
+
+def RawParameters.state (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p)) :
+    MachineState := parameterPrefix p thread raw.answers 6
+
+def RawParameters.entry (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p)) :
+    MachineState := initialPrefix p thread (raw.state p thread) raw.m raw.n raw.k raw.aPtr raw.bPtr 9
+
+def RawParameters.a0 (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 64 :=
+  raw.aPtr+rowProduct p thread raw.k*4
+
+def RawParameters.b0 (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 64 :=
+  raw.bPtr+colBytes p thread
+
+def RawParameters.stride (raw : RawParameters) : BitVec 64 := strideBytes raw.n
+
+def RawParameters.finalAddress (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p)) :
+    BitVec 64 := outputAddress (rowWord p thread) raw.stride (colBytes p thread) raw.cPtr
+
+def RawParameters.loopEnd (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p))
+    (history : List IterationData) : MachineState :=
+  historyState p thread (raw.entry p thread) raw.k (raw.a0 p thread) (raw.b0 p thread) raw.stride history
+
+inductive ThreadOutcome where
+  | rowOut
+  | colOut
+  | active (history : List IterationData) (write : MemoryAccess SymbolicByte)
+
+structure ThreadData where
+  parameters : RawParameters
+  outcome : ThreadOutcome
+
+def ThreadData.steps (data : ThreadData) : Nat :=
+  match data.outcome with
+  | .rowOut=>17 | .colOut=>19 | .active ..=>35+9*data.parameters.k.toNat
+
+def ThreadData.finalState (data : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) :
+    MachineState :=
+  let raw:=data.parameters
+  match data.outcome with
+  | .rowOut=>exitResult p thread (afterRowGuard p thread (raw.state p thread) raw.m)
+  | .colOut=>exitResult p thread (afterColGuard p thread (raw.state p thread) raw.m raw.n)
+  | .active history write=>exitResult p thread (outputResult p thread
+      (outputPrefix (loopGuarded (raw.loopEnd p thread history) raw.k raw.k.toNat)
+        (rowWord p thread) raw.stride (colBytes p thread) raw.cPtr 4) write)
+
+def ThreadData.Valid (data : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle) : Prop :=
+  let raw:=data.parameters
+  match data.outcome with
+  | .rowOut=>rowInactive p thread raw.m=true
+  | .colOut=>rowInactive p thread raw.m=false ∧ colInactive p thread raw.n=true
+  | .active history write=>
+      rowInactive p thread raw.m=false ∧ colInactive p thread raw.n=false ∧
+      history.length=raw.k.toNat ∧
+      HistoryValid p thread O (raw.entry p thread) raw.k
+        (raw.a0 p thread) (raw.b0 p thread) raw.stride history ∧
+      MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+        (raw.finalAddress p thread) ⟨4,by decide,realBytes .f32 (historyAccumulator history)⟩ 4=.ok write
+
+def ThreadData.ParameterOracle (data : ThreadData) (O : Oracle) : Prop :=
+  ∀ slot,O slot.val=.scalar (data.parameters.answers slot).value
+
 end ScalarMatmul
