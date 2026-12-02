@@ -1360,8 +1360,26 @@
         "actual candidate family fixes tensor map and first successful wait but leaves the bits64 load result arbitrary",
         "polling PTX body with backedge decodes to the exact eight-instruction typed program; this does not prove correctness for arbitrary oracles or finite loop lengths",
         "load/store events carry the actual computed register value; byte causality is derived from actual complete-tx/phase/acquire and po, not supplied output",
-        "no output-value theorem or full CandidateConstraints witness for this consumer at this checkpoint",
+        "first-success load/output zero and descriptor frame are now derived from computed MemoryAxioms in a subsequent component; full consumer witness and arbitrary finite polling remain unfinished",
         "all 136 allocated global bytes remain in the Observer domain; no kernel migration, full source ABI admission or hardware certificate"
+      ]
+    },
+    {
+      "name": "first-success TMA consumer memory-law output and descriptor frame",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "forty_three_additional_actual_read_write_inventory_physical_ranges_source_uniqueness_API_observation_order_no_data_or_mixed_races_byte_and_scalar_zero_output_descriptor_frame_and_valid_actual_object_protocol_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "universal over scalar load value and rf/co/sc/observed payloads in the fixed-map first-success candidate family under computed MemoryAxioms with the checked selected mbarrier matching",
+        "noDataRace and noMixedSizeRace are independently proved, so the memory-law applicability guard is discharged rather than assumed",
+        "consumer MBarrierProtocol and BulkCompletionProtocol are checked on the same observed graph",
+        "consumer memory-law/full CandidateConstraints constructive witness and arbitrary-oracle/finite-loop universal correctness remain unfinished at this checkpoint",
+        "not a migrated kernel, final Consistent predicate, full launch/ABI admission or hardware certificate"
       ]
     }
   ]

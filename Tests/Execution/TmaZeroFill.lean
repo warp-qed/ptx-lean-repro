@@ -2094,7 +2094,8 @@ end PTX.Tests.TmaDataExecution
 
 /- Polling consumer variant: actual first-success candidate family, full
 136-byte observation domain, and computed async-to-generic byte causality.
-Arbitrary-oracle/loop correctness and output-value proof remain unfinished. -/
+First-success output values are proved below from computed memory laws;
+arbitrary-oracle/loop correctness and joint consumer consistency remain open. -/
 
 namespace PTX.Tests.TmaConsumer
 open PTX.Model PTX.Tests.TmaDataExecution
@@ -2605,4 +2606,749 @@ theorem actual_zero0_to_load (barriers : BarrierMatching) (i : Fin 8) :
 #print axioms actual_zero0_to_load
 end GraphFacts
 
+end PTX.Tests.TmaConsumer
+
+/- First-success memory-law consequences. Actual read/write provenance,
+computed copy/API causality and independently proved no-mixed races force
+scalar/output zero and descriptor preservation. Arbitrary-oracle polling
+correctness and this consumer's joint consistency witness remain open. -/
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+section ValueFacts
+variable (profile : MachineProfile) (value : BitVec 64) (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "g" => graph profile value values rf co sc
+
+theorem actual_event_partition (id : Nat) (event : Event SymbolicByte)
+    (he : (g).event? id = some event) :
+    (id < 15 ∧ (prefixEvents value)[id]? = some event) ∨
+    (15 ≤ id ∧ ∃ site ∈ observationSites,
+      event = observerEvent geometry.launch site (values site.physical)) := by
+  change (observedExecution profile value values).events[id]? = some event at he
+  rw [actual_observed_events] at he
+  by_cases hi : id < 15
+  · exact Or.inl ⟨hi,by rwa [List.getElem?_append_left (by exact hi)] at he⟩
+  · rw [List.getElem?_append_right (by change 15 ≤ id; omega)] at he
+    obtain ⟨site,hs,rfl⟩ := List.mem_map.mp (List.mem_of_getElem? he)
+    exact Or.inr ⟨by omega,site,hs,rfl⟩
+
+theorem actual_write_cases (id : Nat) (byte : PhysicalByte) (written : SymbolicByte)
+    (hw : (g).toByteGraph.writes id byte written) :
+    (id = 7 ∧ zero0.atPhysical memory.layout byte written) ∨
+    (id = 8 ∧ zero8.atPhysical memory.layout byte written) ∨
+    (id = 12 ∧ (outputAccess value).atPhysical memory.layout byte written) := by
+  obtain ⟨operation,hm,access,hw,hphysical⟩ := hw
+  change (g).memory? id = some operation at hm
+  change access.atPhysical memory.layout byte written at hphysical
+  obtain ⟨event,he,hop⟩ : ∃ event, (g).event? id = some event ∧ event.memory? = some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  rcases actual_event_partition profile value values rf co sc id event he with ⟨hi,hraw⟩ | ⟨_,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+        afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+        MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+        List.getElem?_append,List.length_cons,List.length_nil,
+        List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals simp only [Event.memory?] at hop
+    all_goals cases hop
+    all_goals cases hw
+    all_goals first
+      | exact Or.inl ⟨rfl,hphysical⟩
+      | exact Or.inr (Or.inl ⟨rfl,hphysical⟩)
+      | exact Or.inr (Or.inr ⟨rfl,hphysical⟩)
+  · cases hop
+    cases hw
+
+theorem zero_physical_bounds (access : MemoryAccess SymbolicByte)
+    (ha : access = zero0 ∨ access = zero8) (byte : PhysicalByte) (written : SymbolicByte)
+    (h : access.atPhysical memory.layout byte written) :
+    byte.allocation = 1 ∧ access.footprint.base.toNat ≤ byte.offset ∧
+      byte.offset < access.footprint.base.toNat + access.footprint.size := by
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := h
+  have hc : access.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .shared thread.cta := by
+    rcases ha with rfl | rfl <;> exact hc.1
+  subst space
+  simp only [memory,PTX.Tests.TmaDataExecution.memory] at hl
+  split at hl
+  · cases hl
+    exact ⟨rfl,hc.2⟩
+  · cases hl
+
+theorem output_physical_bounds (byte : PhysicalByte) (written : SymbolicByte)
+    (h : (outputAccess value).atPhysical memory.layout byte written) :
+    byte.allocation = 2 ∧ byte.offset < 8 := by
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := h
+  have hc : (outputAccess value).footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .global 0 := hc.1
+  have hb : offset.toNat < 8 := hc.2.2
+  subst space
+  simp [memory,hb] at hl
+  cases hl
+  exact ⟨rfl,hb⟩
+
+theorem zero_write_payload (access : MemoryAccess SymbolicByte)
+    (ha : access = zero0 ∨ access = zero8) (byte : PhysicalByte) (written : SymbolicByte)
+    (h : access.atPhysical memory.layout byte written) : written = .bits 0 := by
+  obtain ⟨address,hv,_⟩ := h
+  unfold MemoryAccess.atAddress at hv
+  split at hv
+  · rcases ha with rfl | rfl <;> exact (Option.some.inj hv).symm
+  · cases hv
+
+
+theorem shared0_writer_unique (id : Nat) (byte : PhysicalByte) (written : SymbolicByte)
+    (hb : byte.allocation = 1 ∧ byte.offset < 8)
+    (hw : (g).toByteGraph.writes id byte written) : id = 7 ∧ written = .bits 0 := by
+  rcases actual_write_cases profile value values rf co sc id byte written hw with
+    ⟨hid,hzero⟩ | ⟨hid,hzero⟩ | ⟨hid,hout⟩
+  · exact ⟨hid,zero_write_payload zero0 (Or.inl rfl) byte written hzero⟩
+  · have hbounds := zero_physical_bounds zero8 (Or.inr rfl) byte written hzero
+    norm_num [zero8] at hbounds
+    omega
+  · have hbounds := output_physical_bounds value byte written hout
+    omega
+
+theorem actual_no_load_write (byte : PhysicalByte) (written : SymbolicByte) :
+    ¬ (g).toByteGraph.writes 11 byte written := by
+  intro hw
+  rcases actual_write_cases profile value values rf co sc 11 byte written hw with
+    ⟨h,_⟩ | ⟨h,_⟩ | ⟨h,_⟩ <;> omega
+
+theorem actual_load_zero_write_no_race (barriers : BarrierMatching) :
+    ¬ (g).toByteGraph.dataRace (g).po ((g).wgmmaAwareCause barriers matching) 11 7 := by
+  rintro ⟨byte,hconflict,hforward,hbackward,hstrong⟩
+  rcases hconflict with ⟨_,_,(⟨⟨written,hw⟩,_⟩ | ⟨_,⟨written,hw⟩⟩)⟩
+  · exact actual_no_load_write profile value values rf co sc byte written hw
+  · have hz : zero0.atPhysical memory.layout byte written := by
+      rcases actual_write_cases profile value values rf co sc 7 byte written hw with
+        ⟨_,hz⟩ | ⟨h,_⟩ | ⟨h,_⟩
+      · exact hz
+      · omega
+      · omega
+    have hb := zero_physical_bounds zero0 (Or.inl rfl) byte written hz
+    rcases byte with ⟨allocation,offset⟩
+    have ha : allocation = 1 := hb.1
+    have hi : offset < 8 := hb.2.2
+    subst allocation
+    exact hbackward (actual_zero0_to_load profile value values rf co sc barriers ⟨offset,hi⟩)
+
+theorem actual_load_untainted (barriers : BarrierMatching) (i : Fin 8) :
+    ¬ (g).toByteGraph.tainted (g).po ((g).wgmmaAwareCause barriers matching) 11 ⟨1,i.val⟩ := by
+  rintro (⟨write,written,hw,hrace,_⟩ | ⟨first,last,a,b,ha,hb,hrace,_⟩)
+  · obtain ⟨hwrite,_⟩ := shared0_writer_unique profile value values rf co sc write ⟨1,i.val⟩ written
+      ⟨rfl,i.isLt⟩ hw
+    subst write
+    exact actual_load_zero_write_no_race profile value values rf co sc barriers hrace
+  · obtain ⟨hfirst,_⟩ := shared0_writer_unique profile value values rf co sc first ⟨1,i.val⟩ a
+      ⟨rfl,i.isLt⟩ ha
+    obtain ⟨hlast,_⟩ := shared0_writer_unique profile value values rf co sc last ⟨1,i.val⟩ b
+      ⟨rfl,i.isLt⟩ hb
+    subst first; subst last
+    obtain ⟨byte,hconflict,_⟩ := hrace
+    exact hconflict.1 rfl
+
+theorem actual_zero_write_byte (i : Fin 8) :
+    (g).toByteGraph.writes 7 ⟨1,i.val⟩ (.bits 0) := by
+  refine ⟨⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero0⟩,?_,
+    zero0,rfl,zero0.footprint.byteAt i,MemoryAccess.atAddress_byteAt zero0 i,shared_zero_byte_resolves i⟩
+  change ((g).event? 7).bind Event.memory? = _
+  rw [actual_prefix_event profile value values rf co sc 7 (by decide)]
+  rfl
+
+theorem actual_load_read_byte (i : Fin 8) :
+    (g).toByteGraph.reads 11 ⟨1,i.val⟩ (integerBytes 8 value i) := by
+  refine ⟨⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩,?_,
+    readAccess value,rfl,(readAccess value).footprint.byteAt i,
+    MemoryAccess.atAddress_byteAt (readAccess value) i,shared_zero_byte_resolves i⟩
+  change ((g).event? 11).bind Event.memory? = _
+  rw [actual_prefix_event profile value values rf co sc 11 (by decide)]
+  rfl
+
+theorem first_success_load_value_from_enabled_laws (barriers : BarrierMatching)
+    (laws : (g).toByteGraph.EnabledMemoryLaws (g).po ((g).wgmmaAwareCause barriers matching)) :
+    value = 0 := by
+  apply integerBytes_injective 8 value 0
+  intro i
+  have hread := actual_load_read_byte profile value values rf co sc i
+  have hwrite := actual_zero_write_byte profile value values rf co sc i
+  have hz : integerBytes 8 value i = .bits 0 :=
+    ByteGraph.observer_value_of_latest _ (g).po ((g).wgmmaAwareCause barriers matching)
+      laws.sources laws.values laws.writeBeforeRead 11 7 ⟨1,i.val⟩
+      (integerBytes 8 value i) (.bits 0) hread
+      (actual_load_untainted profile value values rf co sc barriers i) hwrite
+      (fun written hw => (shared0_writer_unique profile value values rf co sc 7 ⟨1,i.val⟩ written
+        ⟨rfl,i.isLt⟩ hw).2)
+      (actual_zero0_to_load profile value values rf co sc barriers i)
+      (by
+        intro source hs
+        cases source with
+        | initial => exact Or.inr (laws.coherenceStructure.2.2.2 ⟨1,i.val⟩ 7 (.bits 0) hwrite)
+        | event write =>
+          obtain ⟨written,hw⟩ := hs
+          have heq := (shared0_writer_unique profile value values rf co sc write ⟨1,i.val⟩ written
+            ⟨rfl,i.isLt⟩ hw).1
+          subst write
+          exact Or.inl rfl)
+  rw [hz]
+  simp [integerBytes,bitBytes]
+
+#print axioms first_success_load_value_from_enabled_laws
+
+
+theorem actual_read_cases (id : Nat) (byte : PhysicalByte) (readValue : SymbolicByte)
+    (hr : (g).toByteGraph.reads id byte readValue) :
+    (id = 6 ∧ descriptorAccess.atPhysical memory.layout byte readValue) ∨
+    (id = 11 ∧ (readAccess value).atPhysical memory.layout byte readValue) ∨
+    (∃ site ∈ observationSites,
+      (g).event? id = some (observerEvent geometry.launch site (values site.physical)) ∧
+      (MemoryAccess.mk (singletonFootprint site.address) (fun _ => values site.physical)).atPhysical
+        memory.layout byte readValue) := by
+  obtain ⟨operation,hm,access,hr,hphysical⟩ := hr
+  change (g).memory? id = some operation at hm
+  change access.atPhysical memory.layout byte readValue at hphysical
+  obtain ⟨event,he,hop⟩ : ∃ event, (g).event? id = some event ∧ event.memory? = some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  rcases actual_event_partition profile value values rf co sc id event he with ⟨hi,hraw⟩ | ⟨_,site,hs,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+        afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+        MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+        List.getElem?_append,List.length_cons,List.length_nil,
+        List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals simp only [Event.memory?] at hop
+    all_goals cases hop
+    all_goals cases hr
+    all_goals first
+      | exact Or.inl ⟨rfl,hphysical⟩
+      | exact Or.inr (Or.inl ⟨rfl,hphysical⟩)
+  · cases hop
+    cases hr
+    exact Or.inr (Or.inr ⟨site,hs,he,hphysical⟩)
+
+theorem descriptor_physical_allocation (byte : PhysicalByte) (readValue : SymbolicByte)
+    (h : descriptorAccess.atPhysical memory.layout byte readValue) : byte.allocation = 0 := by
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := h
+  have hc : descriptorAccess.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .global 0 := hc.1
+  have hb : 256 ≤ offset.toNat ∧ offset.toNat < 384 := hc.2
+  have hsmall : ¬ offset.toNat < 8 := by omega
+  subst space
+  have heq : byte = ⟨0,offset.toNat-256⟩ := by
+    simpa [memory,PTX.Tests.TmaDataExecution.memory,hsmall,hb] using hl.symm
+  subst byte
+  rfl
+
+theorem shared_load_physical_bounds (byte : PhysicalByte) (readValue : SymbolicByte)
+    (h : (readAccess value).atPhysical memory.layout byte readValue) :
+    byte.allocation = 1 ∧ byte.offset < 8 := by
+  obtain ⟨address,hv,hl⟩ := h
+  have hc : (readAccess value).footprint.contains address := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hcz : zero0.footprint.contains address := hc
+  have hz : zero0.atPhysical memory.layout byte (.bits 0) :=
+    ⟨address,by unfold MemoryAccess.atAddress; rw [dite_eq_left hcz]; rfl,hl⟩
+  have hb := zero_physical_bounds zero0 (Or.inl rfl) byte (.bits 0) hz
+  exact ⟨hb.1,hb.2.2⟩
+
+theorem observer_physical_shape (site : GlobalObservationSite) (hs : site ∈ observationSites)
+    (byte : PhysicalByte) (readValue : SymbolicByte)
+    (h : (MemoryAccess.mk (singletonFootprint site.address) (fun _ => values site.physical)).atPhysical
+      memory.layout byte readValue) :
+    byte = site.physical ∧ readValue = values site.physical := by
+  obtain ⟨address,hv,hl⟩ := h
+  have hc : (singletonFootprint site.address).contains address := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have ho : address.offset = site.address.offset := by
+    apply BitVec.eq_of_toNat_eq
+    have hn := hc.2
+    dsimp [singletonFootprint] at hn
+    omega
+  have heq : address = site.address := by
+    have hspace := hc.1
+    cases address
+    cases ha : site.address
+    simp_all [singletonFootprint]
+  subst address
+  have hsite := observationDomain.resolved site hs
+  have hbyte := Option.some.inj (hl.symm.trans hsite)
+  unfold MemoryAccess.atAddress at hv
+  rw [dite_eq_left hc] at hv
+  exact ⟨hbyte,(Option.some.inj hv).symm⟩
+
+theorem observer_allocation (site : GlobalObservationSite) (hs : site ∈ observationSites) :
+    site.physical.allocation = 2 ∨ site.physical.allocation = 0 := by
+  rcases List.mem_append.mp hs with hout | hdesc
+  · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hout
+    exact Or.inl rfl
+  · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hdesc
+    exact Or.inr rfl
+
+
+theorem output_store_to_observer (barriers : BarrierMatching) (id : Nat)
+    (site : GlobalObservationSite) (hs : site ∈ observationSites)
+    (he : (g).event? id = some (observerEvent geometry.launch site (values site.physical)))
+    (byte : PhysicalByte) (written : SymbolicByte)
+    (hw : (outputAccess value).atPhysical memory.layout byte written)
+    (hsite : byte = site.physical) :
+    (g).wgmmaAwareCause barriers matching byte 12 id := by
+  obtain ⟨address,hv,hl⟩ := hw
+  have hc : (outputAccess value).footprint.contains address := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hstore : (g).memory? 12 =
+      some ⟨.gpuThread thread,.store,⟨.weak,none,.generic⟩,none,some (outputAccess value)⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [actual_prefix_event profile value values rf co sc 12 (by decide)]
+    rfl
+  have hread : (g).memory? id =
+      some ⟨.observer geometry.launch,.load,⟨.relaxed,some .sys,.generic⟩,
+        some ⟨singletonFootprint site.address,fun _ => values site.physical⟩,none⟩ := by
+    simp [ExecutionGraph.memory?,he,observerEvent,Event.memory?]
+  have hsiteLayout : memory.layout site.address = some byte := by
+    simpa [hsite] using observationDomain.resolved site hs
+  have hreadContains : (singletonFootprint site.address).contains site.address := by
+    simp [Footprint.contains,singletonFootprint]
+  have hstoreAddress : (g).accessesAddress 12 address byte :=
+    ⟨hl,_,outputAccess value,hstore,Or.inr rfl,hc⟩
+  have hreadAddress : (g).accessesAddress id site.address byte :=
+    ⟨hsiteLayout,_,⟨singletonFootprint site.address,fun _ => values site.physical⟩,
+      hread,Or.inl rfl,hreadContains⟩
+  let exitEvent : Event SymbolicByte := ⟨.program ⟨thread,8,0,0⟩,.threadExit⟩
+  let endEvent : Event SymbolicByte := ⟨.boundary geometry.launch,.boundary .kernelEnd⟩
+  have hx : (g).event? 13 = some exitEvent := by
+    rw [actual_prefix_event profile value values rf co sc 13 (by decide)]
+    rfl
+  have hf : (g).event? 14 = some endEvent := by
+    rw [actual_prefix_event profile value values rf co sc 14 (by decide)]
+    rfl
+  have hp : (g).po 12 13 := by
+    refine ⟨⟨thread,7,0,0⟩,⟨thread,8,0,0⟩,?_,?_,rfl,Or.inl (by decide)⟩
+    · unfold ExecutionGraph.programPoint
+      rw [actual_prefix_event profile value values rf co sc 12 (by decide)]
+      rfl
+    · simp [ExecutionGraph.programPoint,hx,exitEvent,Event.programPoint,EventOrigin.programPoint]
+  have hfinish : (g).completionSW 13 14 :=
+    Or.inl ⟨exitEvent,endEvent,⟨thread,8,0,0⟩,geometry.launch,hx,hf,rfl,rfl,rfl,rfl,rfl⟩
+  have hobserve : (g).completionSW 14 id :=
+    (g).boundary_observer_completion_sw 14 id endEvent _ geometry.launch site.address
+      hf rfl rfl he rfl ⟨_,rfl⟩
+  have hord := (g).completion_cause_from_exit barriers byte 12 13 14 id address site.address
+    .generic .generic hstoreAddress hreadAddress ⟨_,hstore,rfl⟩ ⟨_,hread,rfl⟩ (by decide)
+    hp hfinish hobserve
+  exact (g).copy_aware_cause_subset_wgmma_cause barriers matching byte
+    ((g).ordinary_cause_subset_copy_aware_cause barriers matching byte hord)
+
+#print axioms output_store_to_observer
+
+
+theorem actual_write_location (id : Nat) (byte : PhysicalByte) (written : SymbolicByte)
+    (hw : (g).toByteGraph.writes id byte written) :
+    (id = 7 ∧ byte.allocation = 1 ∧ byte.offset < 8) ∨
+    (id = 8 ∧ byte.allocation = 1 ∧ 8 ≤ byte.offset ∧ byte.offset < 16) ∨
+    (id = 12 ∧ byte.allocation = 2 ∧ byte.offset < 8) := by
+  rcases actual_write_cases profile value values rf co sc id byte written hw with
+    ⟨hid,hz⟩ | ⟨hid,hz⟩ | ⟨hid,ho⟩
+  · have hb := zero_physical_bounds zero0 (Or.inl rfl) byte written hz
+    exact Or.inl ⟨hid,hb.1,hb.2.2⟩
+  · have hb := zero_physical_bounds zero8 (Or.inr rfl) byte written hz
+    exact Or.inr (Or.inl ⟨hid,hb.1,hb.2.1,hb.2.2⟩)
+  · exact Or.inr (Or.inr ⟨hid,output_physical_bounds value byte written ho⟩)
+
+theorem actual_writes_unique_per_byte (x y : Nat) (byte : PhysicalByte) (a b : SymbolicByte)
+    (hx : (g).toByteGraph.writes x byte a) (hy : (g).toByteGraph.writes y byte b) : x = y := by
+  have hx := actual_write_location profile value values rf co sc x byte a hx
+  have hy := actual_write_location profile value values rf co sc y byte b hy
+  rcases hx with ⟨_,_,_⟩ | ⟨_,_,_,_⟩ | ⟨_,_,_⟩ <;>
+    rcases hy with ⟨_,_,_⟩ | ⟨_,_,_,_⟩ | ⟨_,_,_⟩ <;> omega
+
+theorem actual_write_read_ordered (barriers : BarrierMatching) (write read : Nat)
+    (byte : PhysicalByte) (a b : SymbolicByte)
+    (hw : (g).toByteGraph.writes write byte a) (hr : (g).toByteGraph.reads read byte b) :
+    (g).wgmmaAwareCause barriers matching byte write read := by
+  have hwrite := actual_write_location profile value values rf co sc write byte a hw
+  rcases actual_read_cases profile value values rf co sc read byte b hr with
+    ⟨rfl,hd⟩ | ⟨rfl,hl⟩ | ⟨site,hs,he,hobs⟩
+  · have hd := descriptor_physical_allocation byte b hd
+    rcases hwrite with ⟨_,_,_⟩ | ⟨_,_,_,_⟩ | ⟨_,_,_⟩ <;> omega
+  · have hload := shared_load_physical_bounds value byte b hl
+    have hid : write = 7 := by
+      rcases hwrite with ⟨hid,_,_⟩ | ⟨_,_,_,_⟩ | ⟨_,_,_⟩
+      · exact hid
+      · omega
+      · omega
+    subst write
+    rcases byte with ⟨allocation,offset⟩
+    have ha : allocation = 1 := hload.1
+    have hi : offset < 8 := hload.2
+    subst allocation
+    exact actual_zero0_to_load profile value values rf co sc barriers ⟨offset,hi⟩
+  · have hbyte := (observer_physical_shape values site hs byte b hobs).1
+    have halloc := observer_allocation site hs
+    have hid : write = 12 := by
+      rcases hwrite with ⟨_,ha,_⟩ | ⟨_,ha,_,_⟩ | ⟨hid,_,_⟩
+      · have hb := congrArg PhysicalByte.allocation hbyte
+        omega
+      · have hb := congrArg PhysicalByte.allocation hbyte
+        omega
+      · exact hid
+    subst write
+    have hout : (outputAccess value).atPhysical memory.layout byte a := by
+      rcases actual_write_cases profile value values rf co sc 12 byte a hw with
+        ⟨h,_⟩ | ⟨h,_⟩ | ⟨_,hout⟩
+      · omega
+      · omega
+      · exact hout
+    exact output_store_to_observer profile value values rf co sc barriers read site hs he byte a hout hbyte
+
+theorem actual_no_data_races (barriers : BarrierMatching) (x y : Nat) :
+    ¬ (g).toByteGraph.dataRace (g).po ((g).wgmmaAwareCause barriers matching) x y := by
+  rintro ⟨byte,⟨hne,_,(⟨⟨a,hx⟩,(⟨b,hy⟩ | ⟨b,hy⟩)⟩ | ⟨⟨a,hx⟩,⟨b,hy⟩⟩)⟩,hxy,hyx,_⟩
+  · exact hxy (actual_write_read_ordered profile value values rf co sc barriers x y byte a b hx hy)
+  · exact hne (actual_writes_unique_per_byte profile value values rf co sc x y byte a b hx hy)
+  · exact hyx (actual_write_read_ordered profile value values rf co sc barriers y x byte b a hy hx)
+
+theorem actual_no_mixed_size_race (barriers : BarrierMatching) :
+    (g).toByteGraph.noMixedSizeRace (g).po ((g).wgmmaAwareCause barriers matching) := by
+  intro x y hr
+  exact False.elim (actual_no_data_races profile value values rf co sc barriers x y hr)
+
+theorem first_success_load_value_from_memory_axioms (barriers : BarrierMatching)
+    (laws : (g).toByteGraph.MemoryAxioms (g).po ((g).wgmmaAwareCause barriers matching)) :
+    value = 0 :=
+  first_success_load_value_from_enabled_laws profile value values rf co sc barriers
+    (laws (actual_no_mixed_size_race profile value values rf co sc barriers))
+
+#print axioms actual_no_mixed_size_race
+#print axioms first_success_load_value_from_memory_axioms
+
+
+theorem output_access_byte_resolves (i : Fin 8) :
+    memory.layout ((outputAccess value).footprint.byteAt i) = some ⟨2,i.val⟩ := by
+  have heq : (outputAccess value).footprint.byteAt i = (outputSite i).address := by
+    simp [outputAccess,outputFootprint,outputSite,Footprint.byteAt]
+  rw [heq]
+  exact output_site_resolves i
+
+theorem actual_output_write_byte (i : Fin 8) :
+    (g).toByteGraph.writes 12 ⟨2,i.val⟩ (integerBytes 8 value i) := by
+  refine ⟨⟨.gpuThread thread,.store,⟨.weak,none,.generic⟩,none,some (outputAccess value)⟩,?_,
+    outputAccess value,rfl,(outputAccess value).footprint.byteAt i,
+    MemoryAccess.atAddress_byteAt (outputAccess value) i,output_access_byte_resolves value i⟩
+  change ((g).event? 12).bind Event.memory? = _
+  rw [actual_prefix_event profile value values rf co sc 12 (by decide)]
+  rfl
+
+theorem actual_observer_read (site : GlobalObservationSite) (hs : site ∈ observationSites) :
+    ∃ id, (g).event? id = some (observerEvent geometry.launch site (values site.physical)) ∧
+      (g).toByteGraph.reads id site.physical (values site.physical) := by
+  have hm : observerEvent geometry.launch site (values site.physical) ∈
+      (observedExecution profile value values).events := by
+    rw [actual_observed_events]
+    exact List.mem_append_right _ (List.mem_map.mpr ⟨site,hs,rfl⟩)
+  obtain ⟨id,hid⟩ := List.mem_iff_getElem?.mp hm
+  obtain ⟨operation,access,hop,hr,hphysical⟩ :=
+    (observedExecution profile value values).observer_reads_site site hs
+  refine ⟨id,hid,operation,?_,access,hr,hphysical⟩
+  change ((observedExecution profile value values).events[id]?.bind Event.memory?) = some operation
+  rw [hid]
+  exact hop
+
+theorem actual_untainted (barriers : BarrierMatching) (id : Nat) (byte : PhysicalByte) :
+    ¬ (g).toByteGraph.tainted (g).po ((g).wgmmaAwareCause barriers matching) id byte := by
+  rintro (⟨write,v,_,hrace,_⟩ | ⟨first,last,a,b,_,_,hrace,_⟩)
+  · exact actual_no_data_races profile value values rf co sc barriers id write hrace
+  · exact actual_no_data_races profile value values rf co sc barriers first last hrace
+
+theorem output_writer_unique (id : Nat) (byte : PhysicalByte) (written : SymbolicByte)
+    (hb : byte.allocation = 2) (hw : (g).toByteGraph.writes id byte written) : id = 12 := by
+  rcases actual_write_location profile value values rf co sc id byte written hw with
+    ⟨_,ha,_⟩ | ⟨_,ha,_,_⟩ | ⟨hid,_,_⟩
+  · omega
+  · omega
+  · exact hid
+
+theorem output_payload_unique (i : Fin 8) (written : SymbolicByte)
+    (h : (outputAccess value).atPhysical memory.layout ⟨2,i.val⟩ written) :
+    written = integerBytes 8 value i := by
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := h
+  have hc : (outputAccess value).footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .global 0 := hc.1
+  have hb : offset.toNat < 8 := hc.2.2
+  subst space
+  have hp : (PhysicalByte.mk 2 offset.toNat) = ⟨2,i.val⟩ := by
+    simpa [memory,hb] using hl
+  have hoffset := congrArg PhysicalByte.offset hp
+  have haddr : (ByteAddress.mk (.global 0) offset) = outputFootprint.byteAt i := by
+    have ho : offset = BitVec.ofNat 64 i.val := by
+      apply BitVec.eq_of_toNat_eq
+      have hm : i.val % 18446744073709551616 = i.val := Nat.mod_eq_of_lt (by have hi := i.isLt; omega)
+      simpa [BitVec.toNat_ofNat,hm] using hoffset
+    simp [outputFootprint,Footprint.byteAt,ho]
+  have hcanonical := MemoryAccess.atAddress_byteAt (outputAccess value) i
+  change (outputAccess value).atAddress (outputFootprint.byteAt i) = _ at hcanonical
+  rw [← haddr] at hcanonical
+  exact Option.some.inj (hv.symm.trans hcanonical)
+
+theorem output_matches_actual_store (barriers : BarrierMatching)
+    (laws : (g).toByteGraph.EnabledMemoryLaws (g).po ((g).wgmmaAwareCause barriers matching))
+    (i : Fin 8) : values ⟨2,i.val⟩ = integerBytes 8 value i := by
+  have hs : outputSite i ∈ observationSites :=
+    List.mem_append_left _ (List.mem_map.mpr ⟨i,by simp,rfl⟩)
+  obtain ⟨id,he,hr⟩ := actual_observer_read profile value values rf co sc (outputSite i) hs
+  have hw := actual_output_write_byte profile value values rf co sc i
+  have hphysical : (outputAccess value).atPhysical memory.layout ⟨2,i.val⟩ (integerBytes 8 value i) :=
+    ⟨(outputAccess value).footprint.byteAt i,
+      MemoryAccess.atAddress_byteAt (outputAccess value) i,output_access_byte_resolves value i⟩
+  apply ByteGraph.observer_value_of_latest _ (g).po ((g).wgmmaAwareCause barriers matching)
+    laws.sources laws.values laws.writeBeforeRead id 12 ⟨2,i.val⟩
+    (values ⟨2,i.val⟩) (integerBytes 8 value i) hr
+    (actual_untainted profile value values rf co sc barriers id _) hw
+  · intro written hwrite
+    have hp : (outputAccess value).atPhysical memory.layout ⟨2,i.val⟩ written := by
+      rcases actual_write_cases profile value values rf co sc 12 ⟨2,i.val⟩ written hwrite with
+        ⟨h,_⟩ | ⟨h,_⟩ | ⟨_,hp⟩
+      · omega
+      · omega
+      · exact hp
+    exact output_payload_unique value i written hp
+  · exact output_store_to_observer profile value values rf co sc barriers id (outputSite i) hs he
+      ⟨2,i.val⟩ _ hphysical rfl
+  · intro source hsource
+    cases source with
+    | initial => exact Or.inr (laws.coherenceStructure.2.2.2 ⟨2,i.val⟩ 12 _ hw)
+    | event write =>
+      obtain ⟨written,hwrite⟩ := hsource
+      have hid := output_writer_unique profile value values rf co sc write ⟨2,i.val⟩ written rfl hwrite
+      subst write
+      exact Or.inl rfl
+
+theorem first_success_observed_output_zero (barriers : BarrierMatching)
+    (laws : (g).toByteGraph.MemoryAxioms (g).po ((g).wgmmaAwareCause barriers matching))
+    (i : Fin 8) :
+    (observedExecution profile value values).observe ⟨2,i.val⟩ = .bits 0 := by
+  have enabled := laws (actual_no_mixed_size_race profile value values rf co sc barriers)
+  have hv := first_success_load_value_from_enabled_laws profile value values rf co sc barriers enabled
+  have hout := output_matches_actual_store profile value values rf co sc barriers enabled i
+  rw [(observedExecution profile value values).observe_allocated 0 (BitVec.ofNat 64 i.val)
+    ⟨2,i.val⟩ (output_site_resolves i)]
+  simpa [hv,integerBytes,bitBytes,observedExecution] using hout
+
+#print axioms first_success_observed_output_zero
+
+
+theorem first_success_descriptor_frame (barriers : BarrierMatching)
+    (laws : (g).toByteGraph.MemoryAxioms (g).po ((g).wgmmaAwareCause barriers matching))
+    (i : Fin 128) :
+    (observedExecution profile value values).observe ⟨0,i.val⟩ = initialBytes ⟨0,i.val⟩ := by
+  have enabled := laws (actual_no_mixed_size_race profile value values rf co sc barriers)
+  have hs : observationSite i ∈ observationSites :=
+    List.mem_append_right _ (List.mem_map.mpr ⟨i,by simp,rfl⟩)
+  obtain ⟨id,he,hr⟩ := actual_observer_read profile value values rf co sc (observationSite i) hs
+  have hframe : values ⟨0,i.val⟩ = initialBytes ⟨0,i.val⟩ :=
+    ByteGraph.observer_value_of_no_write _ (g).po ((g).wgmmaAwareCause barriers matching)
+      enabled.sources enabled.values id ⟨0,i.val⟩ (values ⟨0,i.val⟩) hr
+      (actual_untainted profile value values rf co sc barriers id _)
+      (by
+        intro write written hw
+        rcases actual_write_location profile value values rf co sc write ⟨0,i.val⟩ written hw with
+          ⟨_,h,_⟩ | ⟨_,h,_,_⟩ | ⟨_,h,_⟩ <;> cases h)
+  rw [(observedExecution profile value values).observe_allocated 0
+    (BitVec.ofNat 64 (256+i.val)) ⟨0,i.val⟩ (descriptor_site_resolves i)]
+  exact hframe
+
+theorem first_success_nonzero_load_is_excluded (barriers : BarrierMatching)
+    (hne : value ≠ 0) :
+    ¬ (g).toByteGraph.MemoryAxioms (g).po ((g).wgmmaAwareCause barriers matching) := by
+  intro laws
+  exact hne (first_success_load_value_from_memory_axioms profile value values rf co sc barriers laws)
+
+#print axioms first_success_descriptor_frame
+#print axioms first_success_nonzero_load_is_excluded
+
+
+theorem first_eleven_events_unchanged (id : Nat) (hi : id < 11) :
+    (g).event? id = PTX.Tests.TmaDataExecution.reducedGraph.event? id := by
+  rw [actual_prefix_event profile value values rf co sc id (by omega)]
+  rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))
+  all_goals first | rfl | omega
+
+theorem mbarrier_getter_unchanged (id : Nat) :
+    (g).mbarrier? id = PTX.Tests.TmaDataExecution.reducedGraph.mbarrier? id := by
+  unfold ExecutionGraph.mbarrier?
+  by_cases hi : id < 15
+  · rw [actual_prefix_event profile value values rf co sc id hi]
+    rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals rfl
+  · have hold : PTX.Tests.TmaDataExecution.reducedGraph.event? id = none := by
+      simp only [ExecutionGraph.event?,List.getElem?_eq_none_iff]
+      change 13 ≤ id
+      omega
+    rw [hold]
+    cases he : (g).event? id with
+    | none => rfl
+    | some event =>
+      rcases actual_event_partition profile value values rf co sc id event he with
+        ⟨h,_⟩ | ⟨_,site,_,rfl⟩
+      · omega
+      · rfl
+
+theorem mbarrier_layout_same (id : Nat) (record : MBarrierRecord)
+    (hm : (g).mbarrier? id = some record) :
+    (g).layout record.address = PTX.Tests.TmaDataExecution.reducedGraph.layout record.address := by
+  rw [mbarrier_getter_unchanged] at hm
+  rcases actual_control_records id record hm with
+    ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> rfl
+
+theorem consumer_mbarrier_protocol :
+    (g).MBarrierProtocol matching := by
+  have h := generated_control_protocol
+  constructor
+  · exact h.uniqueHistory
+  · intro id record hr
+    have hold := hr
+    rw [mbarrier_getter_unchanged] at hold
+    obtain ⟨object,index,hl,hp⟩ := h.covers id record hold
+    exact ⟨object,index,by rwa [mbarrier_layout_same profile value values rf co sc id record hr],hp⟩
+  · intro object index id hp
+    obtain ⟨record,hr,hl,hq⟩ := h.entries object index id hp
+    have hrnew : (g).mbarrier? id = some record := by rwa [mbarrier_getter_unchanged]
+    exact ⟨record,hrnew,by rwa [mbarrier_layout_same profile value values rf co sc id record hrnew],hq⟩
+  · exact h.initial
+  · intro object index id record hp hr
+    rw [mbarrier_getter_unchanged] at hr
+    exact h.transition object index id record hp hr
+  · intro object i j a b ha hb hpo
+    have hca := (control_history_positions object i a ha).2
+    have hcb := (control_history_positions object j b hb).2
+    have hsmallA : a < 11 := by rcases hca with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ <;> decide
+    have hsmallB : b < 11 := by rcases hcb with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ <;> decide
+    have hpa : (g).programPoint a = PTX.Tests.TmaDataExecution.reducedGraph.programPoint a := by
+      unfold ExecutionGraph.programPoint
+      rw [first_eleven_events_unchanged profile value values rf co sc a hsmallA]
+    have hpb : (g).programPoint b = PTX.Tests.TmaDataExecution.reducedGraph.programPoint b := by
+      unfold ExecutionGraph.programPoint
+      rw [first_eleven_events_unchanged profile value values rf co sc b hsmallB]
+    exact h.programOrder object i j a b ha hb (by simpa only [ExecutionGraph.po,hpa,hpb] using hpo)
+  · intro object index id record wait token hp hr hop ht
+    rw [mbarrier_getter_unchanged] at hr
+    obtain ⟨ai,arrival,ar,count,drop,tx,nc,state,hbefore,hpos,har,hao,hs,hepoch,hphase⟩ :=
+      h.tokenOrigin object index id record wait token hp hr hop ht
+    exact ⟨ai,arrival,ar,count,drop,tx,nc,state,hbefore,hpos,
+      by rwa [mbarrier_getter_unchanged],hao,hs,hepoch,hphase⟩
+  · intro object index id record count drop tx noComplete token state hp hr hop hs hpositive
+    rw [mbarrier_getter_unchanged] at hr
+    obtain ⟨wi,waitId,wr,wait,waitState,hbefore,hpos,hwr,hwo,htrue,hobserves,hws,hepoch⟩ :=
+      h.primaryReuseWait object index id record count drop tx noComplete token state hp hr hop hs hpositive
+    exact ⟨wi,waitId,wr,wait,waitState,hbefore,hpos,
+      by rwa [mbarrier_getter_unchanged],hwo,htrue,hobserves,hws,hepoch⟩
+
+#print axioms consumer_mbarrier_protocol
+
+
+theorem async_issue_getter_unchanged (id : Nat) :
+    (g).asyncIssue? id = PTX.Tests.TmaDataExecution.reducedGraph.asyncIssue? id := by
+  unfold ExecutionGraph.asyncIssue?
+  by_cases hi : id < 15
+  · rw [actual_prefix_event profile value values rf co sc id hi]
+    rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals rfl
+  · have hold : PTX.Tests.TmaDataExecution.reducedGraph.event? id = none := by
+      simp only [ExecutionGraph.event?,List.getElem?_eq_none_iff]
+      change 13 ≤ id
+      omega
+    rw [hold]
+    cases he : (g).event? id with
+    | none => rfl
+    | some event =>
+      rcases actual_event_partition profile value values rf co sc id event he with
+        ⟨h,_⟩ | ⟨_,site,_,rfl⟩
+      · omega
+      · rfl
+
+theorem async_identity_getter_unchanged (id : Nat) :
+    ((g).event? id).bind (fun e => e.origin.asyncIdentity?) =
+      (PTX.Tests.TmaDataExecution.reducedGraph.event? id).bind (fun e => e.origin.asyncIdentity?) := by
+  by_cases hi : id < 15
+  · rw [actual_prefix_event profile value values rf co sc id hi]
+    rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals rfl
+  · have hold : PTX.Tests.TmaDataExecution.reducedGraph.event? id = none := by
+      simp only [ExecutionGraph.event?,List.getElem?_eq_none_iff]
+      change 13 ≤ id
+      omega
+    rw [hold]
+    cases he : (g).event? id with
+    | none => rfl
+    | some event =>
+      rcases actual_event_partition profile value values rf co sc id event he with
+        ⟨h,_⟩ | ⟨_,site,_,rfl⟩
+      · omega
+      · rfl
+
+theorem async_effects_unchanged (issue effect : Nat) :
+    (g).asyncEffectOf issue effect ↔ PTX.Tests.TmaDataExecution.reducedGraph.asyncEffectOf issue effect := by
+  constructor
+  · rintro ⟨point,record,event,hi,he,hid⟩
+    rw [async_issue_getter_unchanged] at hi
+    have h : ((g).event? effect).bind (fun e => e.origin.asyncIdentity?) = some record.identity := by
+      rw [he]; exact hid
+    rw [async_identity_getter_unchanged] at h
+    obtain ⟨event,he,hid⟩ := Option.bind_eq_some_iff.mp h
+    exact ⟨point,record,event,hi,he,hid⟩
+  · rintro ⟨point,record,event,hi,he,hid⟩
+    have hi' : (g).asyncIssue? issue = some (point,record) := by rwa [async_issue_getter_unchanged]
+    have h : (PTX.Tests.TmaDataExecution.reducedGraph.event? effect).bind
+        (fun e => e.origin.asyncIdentity?) = some record.identity := by rw [he]; exact hid
+    rw [← async_identity_getter_unchanged profile value values rf co sc] at h
+    obtain ⟨event,he,hid⟩ := Option.bind_eq_some_iff.mp h
+    exact ⟨point,record,event,hi',he,hid⟩
+
+theorem bulk_complete_tx_unchanged (issue complete : Nat) :
+    (g).bulkCompleteTxOf issue complete ↔
+      PTX.Tests.TmaDataExecution.reducedGraph.bulkCompleteTxOf issue complete := by
+  simp only [ExecutionGraph.bulkCompleteTxOf,async_issue_getter_unchanged,
+    async_effects_unchanged,mbarrier_getter_unchanged]
+
+theorem consumer_bulk_completion_protocol :
+    (g).BulkCompletionProtocol := by
+  constructor
+  · intro issue point record address bytes hi hc
+    rw [async_issue_getter_unchanged] at hi
+    obtain ⟨complete,hc⟩ := generated_bulk_completion_protocol.present issue point record address bytes hi hc
+    exact ⟨complete,(bulk_complete_tx_unchanged profile value values rf co sc issue complete).mpr hc⟩
+  · intro issue a b ha hb
+    exact generated_bulk_completion_protocol.unique issue a b
+      ((bulk_complete_tx_unchanged profile value values rf co sc issue a).mp ha)
+      ((bulk_complete_tx_unchanged profile value values rf co sc issue b).mp hb)
+  · intro id event record count he ha hk hop
+    have hm : (g).mbarrier? id = some record := by simp [ExecutionGraph.mbarrier?,he,hk]
+    rw [mbarrier_getter_unchanged] at hm
+    obtain ⟨rfl,rfl,rfl⟩ := only_actual_complete_tx id record count hm hop
+    exact ⟨4,actual_own_complete_tx profile value values rf co sc⟩
+
+#print axioms consumer_bulk_completion_protocol
+
+end ValueFacts
 end PTX.Tests.TmaConsumer
