@@ -284,4 +284,359 @@ theorem complete_parameter_read_in_graph (p : Params) (profile : MachineProfile)
 #print axioms source_decodes_to_same_program
 #print axioms pre_satisfiable
 #print axioms complete_parameter_read_in_graph
+
+
+theorem unsigned32_shape (value : Scalar) (h : (ScalarType.unsigned .w32).accepts value) :
+    ∃ bits : Word,value=.bits 32 bits := by
+  cases value with
+  | predicate p=>cases h
+  | real format value=>cases h
+  | packedReal format lanes values=>cases h
+  | bits width bits=>
+    change width=32 at h
+    cases h
+    exact ⟨bits,rfl⟩
+
+
+theorem successful_atomic_add (p : Params) (s next : MachineState) (t : Tid) (O : Oracle)
+    (h : s.evalAtomic geometry (coord t) (memory p) O atomicAdd=.ok next) :
+    ∃ (raw : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte),
+      s.memoryPointer geometry (coord t) atomicAdd.address=.ok raw ∧
+      O s.query=.scalar (.bits 32 ticket) ∧
+      MachineState.makeMemoryAccess (memory p) (thread t) .global raw
+        ⟨4,by decide,integerBytes 4 ticket⟩ 4=.ok read ∧
+      MachineState.makeMemoryAccess (memory p) (thread t) .global raw
+        ⟨4,by decide,integerBytes 4 (ticket+1)⟩ 4=.ok write ∧
+      next=atomicResult s t ticket read write := by
+  obtain ⟨⟨raw,old,argument,replacement,newValue,oldBytes,newBytes,read,write⟩,
+    hraw,ho,htold,harg,htarg,hreplacement,hnew,hold,hnewBytes,hread,hwrite,_,_,_,hn⟩:=
+    MachineState.evalAtomic_data_provenance s next geometry (coord t) (memory p) O atomicAdd h
+  dsimp only at hraw ho htold harg htarg hreplacement hnew hold hnewBytes hread hwrite hn
+  obtain ⟨ticket,rfl⟩:=unsigned32_shape old htold
+  have hargValue : argument=.bits 32 (1 : Word) := Except.ok.inj harg.symm
+  subst argument
+  have hrep : replacement=none := Except.ok.inj hreplacement.symm
+  subst replacement
+  have hcomputed : MachineState.atomicNewValue atomicAdd (.bits 32 ticket) (.bits 32 (1 : Word)) none=
+      .ok (.bits 32 (ticket+1)) := rfl
+  have hnewEq:=Except.ok.inj (hnew.symm.trans hcomputed)
+  subst newValue
+  change some (⟨4,by decide,integerBytes 4 ticket⟩ : EncodedScalar)=some oldBytes at hold
+  cases hold
+  change some (⟨4,by decide,integerBytes 4 (ticket+1)⟩ : EncodedScalar)=some newBytes at hnewBytes
+  cases hnewBytes
+  exact ⟨raw,ticket,read,write,hraw,ho,hread,hwrite,hn⟩
+
+
+theorem actual_atomic_add (p : Params) (s : MachineState) (t : Tid) (O : Oracle)
+    (raw : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte)
+    (hraw : s.memoryPointer geometry (coord t) atomicAdd.address=.ok raw)
+    (ho : O s.query=.scalar (.bits 32 ticket))
+    (hread : MachineState.makeMemoryAccess (memory p) (thread t) .global raw
+      ⟨4,by decide,integerBytes 4 ticket⟩ 4=.ok read)
+    (hwrite : MachineState.makeMemoryAccess (memory p) (thread t) .global raw
+      ⟨4,by decide,integerBytes 4 (ticket+1)⟩ 4=.ok write) :
+    s.evalAtomic geometry (coord t) (memory p) O atomicAdd=.ok (atomicResult s t ticket read write) := by
+  have hoverlap:=MachineState.makeMemoryAccess_same_interval (memory p) (thread t) .global raw
+    ⟨4,by decide,integerBytes 4 ticket⟩ ⟨4,by decide,integerBytes 4 (ticket+1)⟩ 4 read write rfl hread hwrite
+  have hwf : (MemoryOperation.mk (.gpuThread (thread t)) .atomic atomicAdd.attributes (some read) (some write)).wellFormed := by
+    simp [MemoryOperation.wellFormed,MemoryAttributes.wellFormed,MemoryOperation.isRMW,atomicAdd,hoverlap]
+  obtain ⟨address,hr,hs,_⟩:=MachineState.makeMemoryAccess_sound (memory p) (thread t) .global raw
+    ⟨4,by decide,integerBytes 4 ticket⟩ 4 read hread
+  have hm:=congrArg (Option.map ByteAddress.space) hr
+  change some (MemorySpace.global 0)=some address.space at hm
+  have hspace : read.footprint.space=.global 0 := hs.trans (Option.some.inj hm).symm
+  let d : MachineState.AtomicData:=⟨raw,.bits 32 ticket,.bits 32 (1 : Word),none,.bits 32 (ticket+1),
+    ⟨4,by decide,integerBytes 4 ticket⟩,⟨4,by decide,integerBytes 4 (ticket+1)⟩,read,write⟩
+  apply MachineState.evalAtomic_of_data s (atomicResult s t ticket read write) geometry (coord t) (memory p) O atomicAdd d
+  exact ⟨hraw,ho,rfl,rfl,rfl,rfl,rfl,rfl,rfl,hread,hwrite,Or.inl ⟨0,hspace⟩,rfl,hwf,rfl⟩
+
+
+theorem atomic_pointer (t : Tid) (a b c : BitVec 64) :
+    (afterC t a b c).memoryPointer geometry (coord t) atomicAdd.address=.ok a := by
+  change Except.ok (a.setWidth 64+0)=_
+  simp
+
+
+theorem run_atomic_four (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte)
+    (ha : O 0=.scalar (.bits 64 a)) (hb : O 1=.scalar (.bits 64 b)) (hc : O 2=.scalar (.bits 64 c))
+    (ho : O 3=.scalar (.bits 32 ticket))
+    (hread : MachineState.makeMemoryAccess (memory p) (thread t) .global a
+      ⟨4,by decide,integerBytes 4 ticket⟩ 4=.ok read)
+    (hwrite : MachineState.makeMemoryAccess (memory p) (thread t) .global a
+      ⟨4,by decide,integerBytes 4 (ticket+1)⟩ 4=.ok write) :
+    MachineState.run program geometry (coord t) profile (memory p) O 4=afterAtomic t a b c ticket read write :=
+  MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 3 _ _ (.atomic atomicAdd)
+    (run_parameter_c p profile t O a b c ha hb hc) rfl rfl
+    (actual_atomic_add p _ t O a ticket read write (atomic_pointer t a b c) ho hread hwrite)
+
+
+theorem complete_run_has_atomic_prefix (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (steps : Nat) (hexit : (MachineState.run program geometry (coord t) profile (memory p) O steps).status=.exited) :
+    ∃ (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte),
+      O 0=.scalar (.bits 64 a) ∧ O 1=.scalar (.bits 64 b) ∧ O 2=.scalar (.bits 64 c) ∧
+      O 3=.scalar (.bits 32 ticket) ∧
+      MachineState.makeMemoryAccess (memory p) (thread t) .global a ⟨4,by decide,integerBytes 4 ticket⟩ 4=.ok read ∧
+      MachineState.makeMemoryAccess (memory p) (thread t) .global a ⟨4,by decide,integerBytes 4 (ticket+1)⟩ 4=.ok write ∧
+      4 ≤ steps ∧ MachineState.run program geometry (coord t) profile (memory p) O 4=afterAtomic t a b c ticket read write := by
+  obtain ⟨a,b,c,ha,hb,hc,_,h3⟩:=complete_run_has_parameter_prefix p profile t O steps hexit
+  have hbound:=MachineState.running_index_before_exit program geometry (coord t) profile (memory p) O steps 3 hexit
+    (by rw [h3];rfl)
+  obtain ⟨next,he,hr4⟩:=MachineState.run_unconditional_opcode_success_of_exit program geometry (coord t)
+    profile (memory p) O steps 3 (.atomic atomicAdd) hexit hbound (by rw [h3];rfl) (by rw [h3];rfl)
+  rw [h3] at he
+  obtain ⟨raw,ticket,read,write,hraw,ho,hread,hwrite,hn⟩:=successful_atomic_add p _ next t O he
+  have hreq:=Except.ok.inj (hraw.symm.trans (atomic_pointer t a b c))
+  subst raw
+  exact ⟨a,b,c,ticket,read,write,ha,hb,hc,ho,hread,hwrite,by omega,hr4.trans hn⟩
+
+
+theorem zero_control_steps (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (a b c : BitVec 64) (read write : MemoryAccess SymbolicByte) :
+    MachineState.tick program geometry (coord t) profile (memory p) O
+      (MachineState.tick program geometry (coord t) profile (memory p) O
+        (MachineState.tick program geometry (coord t) profile (memory p) O (afterAtomic t a b c 0 read write)))=
+      beforeJobX t a b c 0 read write := rfl
+
+
+theorem one_control_steps (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (a b c : BitVec 64) (read write : MemoryAccess SymbolicByte) :
+    MachineState.tick program geometry (coord t) profile (memory p) O
+      (MachineState.tick program geometry (coord t) profile (memory p) O
+        (MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.tick program geometry (coord t) profile (memory p) O (afterAtomic t a b c 1 read write)))))=
+      beforeJobY t a b c 1 read write := rfl
+
+
+theorem actual_test_zero (t : Tid) (a b c : BitVec 64) (ticket : Word)
+    (read write : MemoryAccess SymbolicByte) (profile : MachineProfile) (O : Oracle) :
+    (afterAtomic t a b c ticket read write).evalScalar geometry (coord t) profile O
+      (.compare .eq (.unsigned .w32) 6 none (.register 0) (.immediate (.bits 32 0)) none)=
+      .ok (afterZeroTest t a b c ticket read write) := rfl
+
+
+theorem actual_test_one (t : Tid) (a b c : BitVec 64) (ticket : Word)
+    (read write : MemoryAccess SymbolicByte) (profile : MachineProfile) (O : Oracle) :
+    (afterZeroFallthrough t a b c ticket read write).evalScalar geometry (coord t) profile O
+      (.compare .eq (.unsigned .w32) 7 none (.register 0) (.immediate (.bits 32 1)) none)=
+      .ok (afterOneTest t a b c ticket read write) := rfl
+
+
+theorem zero_branch_fallthrough (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) (h0 : ticket≠0) :
+    (afterZeroTest t a b c ticket read write).step geometry (coord t) profile (memory p) O
+      ⟨some ⟨6,false⟩,.scalar (.branch 9)⟩=afterZeroFallthrough t a b c ticket read write := by
+  have hp : (afterZeroTest t a b c ticket read write).predicate ⟨6,false⟩=.ok false := by
+    change Except.ok (ticket==0)=Except.ok false
+    simp only [Except.ok.injEq,beq_eq_false_iff_ne]
+    exact h0
+  exact MachineState.step_false_guard _ geometry (coord t) profile (memory p) O ⟨6,false⟩ (.scalar (.branch 9)) rfl hp
+
+
+theorem one_branch_fallthrough (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) (h1 : ticket≠1) :
+    (afterOneTest t a b c ticket read write).step geometry (coord t) profile (memory p) O
+      ⟨some ⟨7,false⟩,.scalar (.branch 12)⟩=afterOneFallthrough t a b c ticket read write := by
+  have hp : (afterOneTest t a b c ticket read write).predicate ⟨7,false⟩=.ok false := by
+    change Except.ok (ticket==1)=Except.ok false
+    simp only [Except.ok.injEq,beq_eq_false_iff_ne]
+    exact h1
+  exact MachineState.step_false_guard _ geometry (coord t) profile (memory p) O ⟨7,false⟩ (.scalar (.branch 12)) rfl hp
+
+
+theorem other_control_steps (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte)
+    (h0 : ticket≠0) (h1 : ticket≠1) :
+    MachineState.tick program geometry (coord t) profile (memory p) O
+      (MachineState.tick program geometry (coord t) profile (memory p) O
+        (MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.tick program geometry (coord t) profile (memory p) O (afterAtomic t a b c ticket read write)))))=
+      beforeNoJobExit t a b c ticket read write := by
+  have h4 : MachineState.tick program geometry (coord t) profile (memory p) O (afterAtomic t a b c ticket read write)=
+      afterZeroTest t a b c ticket read write := by
+    change (afterAtomic t a b c ticket read write).step geometry (coord t) profile (memory p) O
+      ⟨none,.scalar (.compare .eq (.unsigned .w32) 6 none (.register 0) (.immediate (.bits 32 0)) none)⟩=_
+    simp only [MachineState.step,MachineState.evalOpcode,actual_test_zero]
+    rfl
+  have h5 : MachineState.tick program geometry (coord t) profile (memory p) O (afterZeroTest t a b c ticket read write)=
+      afterZeroFallthrough t a b c ticket read write := zero_branch_fallthrough p profile t O a b c ticket read write h0
+  have h6 : MachineState.tick program geometry (coord t) profile (memory p) O (afterZeroFallthrough t a b c ticket read write)=
+      afterOneTest t a b c ticket read write := by
+    change (afterZeroFallthrough t a b c ticket read write).step geometry (coord t) profile (memory p) O
+      ⟨none,.scalar (.compare .eq (.unsigned .w32) 7 none (.register 0) (.immediate (.bits 32 1)) none)⟩=_
+    simp only [MachineState.step,MachineState.evalOpcode,actual_test_one]
+    rfl
+  have h7 : MachineState.tick program geometry (coord t) profile (memory p) O (afterOneTest t a b c ticket read write)=
+      afterOneFallthrough t a b c ticket read write := one_branch_fallthrough p profile t O a b c ticket read write h1
+  have h8 : MachineState.tick program geometry (coord t) profile (memory p) O (afterOneFallthrough t a b c ticket read write)=
+      beforeNoJobExit t a b c ticket read write := rfl
+  rw [h4,h5,h6,h7,h8]
+
+
+theorem actual_exit (s : MachineState) (t : Tid) (profile : MachineProfile) (O : Oracle) :
+    s.evalScalar geometry (coord t) profile O .exit=.ok (exitResult s t) := rfl
+
+
+theorem successful_store (p : Params) (s next : MachineState) (t : Tid) (src ptr : Register)
+    (raw : BitVec 64) (value : Word)
+    (hraw : s.memoryPointer geometry (coord t) (jobStore src ptr).address=.ok raw)
+    (hv : s.operand geometry (coord t) (.register src)=.ok (.bits 32 value))
+    (h : s.evalStore geometry (coord t) (memory p) (jobStore src ptr)=.ok next) :
+    ∃ access : MemoryAccess SymbolicByte,
+      MachineState.makeMemoryAccess (memory p) (thread t) .global raw ⟨4,by decide,integerBytes 4 value⟩ 4=.ok access ∧
+      next=storeResult s t access := by
+  obtain ⟨actualRaw,actualValue,encoded,access,hr,hvalue,_,hencode,_,_,_,_,haccess,_,_,_,hn⟩:=
+    MachineState.evalStore_data_provenance s next geometry (coord t) (memory p) (jobStore src ptr) h
+  have heq:=Except.ok.inj (hr.symm.trans hraw)
+  subst actualRaw
+  have heq:=Except.ok.inj (hvalue.symm.trans hv)
+  subst actualValue
+  change some (⟨4,by decide,integerBytes 4 value⟩ : EncodedScalar)=some encoded at hencode
+  cases hencode
+  exact ⟨access,haccess,hn⟩
+
+
+theorem actual_store (p : Params) (s : MachineState) (t : Tid) (src ptr : Register)
+    (raw : BitVec 64) (value : Word) (access : MemoryAccess SymbolicByte)
+    (hraw : s.memoryPointer geometry (coord t) (jobStore src ptr).address=.ok raw)
+    (hv : s.operand geometry (coord t) (.register src)=.ok (.bits 32 value))
+    (haccess : MachineState.makeMemoryAccess (memory p) (thread t) .global raw
+      ⟨4,by decide,integerBytes 4 value⟩ 4=.ok access) :
+    s.evalStore geometry (coord t) (memory p) (jobStore src ptr)=.ok (storeResult s t access) := by
+  obtain ⟨address,hr,hs,_⟩:=MachineState.makeMemoryAccess_sound (memory p) (thread t) .global raw
+    ⟨4,by decide,integerBytes 4 value⟩ 4 access haccess
+  have hm:=congrArg (Option.map ByteAddress.space) hr
+  change some (MemorySpace.global 0)=some address.space at hm
+  have hspace : access.footprint.space=.global 0 := hs.trans (Option.some.inj hm).symm
+  have ha:=haccess
+  dsimp [thread] at ha
+  change s.memoryPointer geometry (coord t) ⟨.register ptr,0⟩=.ok raw at hraw
+  have he : encodeMemoryValue (.unsigned .w32) (.bits 32 value)=some ⟨4,by decide,integerBytes 4 value⟩ := rfl
+  change s.evalStore geometry (coord t) (memory p)
+    ⟨.unsigned .w32,.global,⟨.weak,none,.generic⟩,.register src,⟨.register ptr,0⟩⟩=_
+  simp only [MachineState.evalStore]
+  rw [hraw]
+  simp only [bind,Except.bind]
+  rw [hv]
+  simp [MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,
+    ha,ordinaryStoreWritable,hspace,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
+    storeResult,thread,MachineState.emitMemory,MachineState.advance,pure,bind,Except.bind,Except.pure]
+
+
+theorem complete_run_normal_form (p : Params) (profile : MachineProfile) (t : Tid) (O : Oracle)
+    (steps : Nat) (hexit : (MachineState.run program geometry (coord t) profile (memory p) O steps).status=.exited) :
+    ∃ d : ThreadData,d.valid p t ∧ d.answers O ∧
+      MachineState.run program geometry (coord t) profile (memory p) O steps=d.final t := by
+  have finish (n : Nat) (d : ThreadData) (hd : d.valid p t) (ha : d.answers O) (hbound : n ≤ steps)
+      (hrun : MachineState.run program geometry (coord t) profile (memory p) O n=d.final t) :
+      ∃ d : ThreadData,d.valid p t ∧ d.answers O ∧
+        MachineState.run program geometry (coord t) profile (memory p) O steps=d.final t := by
+    refine ⟨d,hd,ha,?_⟩
+    have hs : (MachineState.run program geometry (coord t) profile (memory p) O n).status=.exited := by
+      rw [hrun]
+      cases ho : d.outcome <;> simp [ThreadData.final,ho,exitResult]
+    have hf:=MachineState.run_after_exit program geometry (coord t) profile (memory p) O n (steps-n) hs
+    have hn : n+(steps-n)=steps := by omega
+    rw [hn] at hf
+    exact hf.trans hrun
+  obtain ⟨a,b,c,ticket,read,write,ha,hb,hc,ho,hread,hwrite,_,h4⟩:=
+    complete_run_has_atomic_prefix p profile t O steps hexit
+  by_cases h0 : ticket=0
+  · subst ticket
+    have h7 : MachineState.run program geometry (coord t) profile (memory p) O 7=beforeJobX t a b c 0 read write := by
+      change MachineState.tick program geometry (coord t) profile (memory p) O
+        (MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.run program geometry (coord t) profile (memory p) O 4)))=_
+      rw [h4]
+      exact zero_control_steps p profile t O a b c read write
+    have b7:=MachineState.running_index_before_exit program geometry (coord t) profile (memory p) O steps 7 hexit
+      (by rw [h7];rfl)
+    obtain ⟨next,he,hr8⟩:=MachineState.run_unconditional_opcode_success_of_exit program geometry (coord t)
+      profile (memory p) O steps 7 (.store (jobStore 1 4)) hexit b7 (by rw [h7];rfl) (by rw [h7];rfl)
+    rw [h7] at he
+    have hptr : (beforeJobX t a b c 0 read write).memoryPointer geometry (coord t) (jobStore 1 4).address=.ok b := by
+      change Except.ok (b.setWidth 64+0)=_
+      simp
+    obtain ⟨access,haccess,hn⟩:=successful_store p _ next t 1 4 b 1 hptr rfl he
+    have h8 : MachineState.run program geometry (coord t) profile (memory p) O 8=afterXStore t a b c 0 read write access :=
+      hr8.trans hn
+    have h9:=MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 8 _ _ (.scalar (.branch 14))
+      h8 rfl rfl (show (afterXStore t a b c 0 read write access).evalScalar geometry (coord t) profile O (.branch 14)=
+        .ok (afterXJump t a b c 0 read write access) from rfl)
+    have b9:=MachineState.running_index_before_exit program geometry (coord t) profile (memory p) O steps 9 hexit
+      (by rw [h9];rfl)
+    let d : ThreadData:=⟨a,b,c,0,read,write,.x access⟩
+    have h10 : MachineState.run program geometry (coord t) profile (memory p) O 10=d.final t :=
+      MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 9 _ _ (.scalar .exit)
+        h9 rfl rfl (actual_exit _ t profile O)
+    exact finish 10 d ⟨hread,hwrite,rfl,haccess⟩ ⟨ha,hb,hc,ho⟩ (by omega) h10
+  · by_cases h1 : ticket=1
+    · subst ticket
+      have h9 : MachineState.run program geometry (coord t) profile (memory p) O 9=beforeJobY t a b c 1 read write := by
+        change MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.tick program geometry (coord t) profile (memory p) O
+              (MachineState.tick program geometry (coord t) profile (memory p) O
+                (MachineState.tick program geometry (coord t) profile (memory p) O
+                  (MachineState.run program geometry (coord t) profile (memory p) O 4)))))=_
+        rw [h4]
+        exact one_control_steps p profile t O a b c read write
+      have b9:=MachineState.running_index_before_exit program geometry (coord t) profile (memory p) O steps 9 hexit
+        (by rw [h9];rfl)
+      obtain ⟨next,he,hr10⟩:=MachineState.run_unconditional_opcode_success_of_exit program geometry (coord t)
+        profile (memory p) O steps 9 (.store (jobStore 2 5)) hexit b9 (by rw [h9];rfl) (by rw [h9];rfl)
+      rw [h9] at he
+      have hptr : (beforeJobY t a b c 1 read write).memoryPointer geometry (coord t) (jobStore 2 5).address=.ok c := by
+        change Except.ok (c.setWidth 64+0)=_
+        simp
+      obtain ⟨access,haccess,hn⟩:=successful_store p _ next t 2 5 c 2 hptr rfl he
+      have h10 : MachineState.run program geometry (coord t) profile (memory p) O 10=afterYStore t a b c 1 read write access :=
+        hr10.trans hn
+      have b10:=MachineState.running_index_before_exit program geometry (coord t) profile (memory p) O steps 10 hexit
+        (by rw [h10];rfl)
+      let d : ThreadData:=⟨a,b,c,1,read,write,.y access⟩
+      have h11 : MachineState.run program geometry (coord t) profile (memory p) O 11=d.final t :=
+        MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 10 _ _ (.scalar .exit)
+          h10 rfl rfl (actual_exit _ t profile O)
+      exact finish 11 d ⟨hread,hwrite,rfl,haccess⟩ ⟨ha,hb,hc,ho⟩ (by omega) h11
+    · have h9 : MachineState.run program geometry (coord t) profile (memory p) O 9=beforeNoJobExit t a b c ticket read write := by
+        change MachineState.tick program geometry (coord t) profile (memory p) O
+          (MachineState.tick program geometry (coord t) profile (memory p) O
+            (MachineState.tick program geometry (coord t) profile (memory p) O
+              (MachineState.tick program geometry (coord t) profile (memory p) O
+                (MachineState.tick program geometry (coord t) profile (memory p) O
+                  (MachineState.run program geometry (coord t) profile (memory p) O 4)))))=_
+        rw [h4]
+        exact other_control_steps p profile t O a b c ticket read write h0 h1
+      have b9:=MachineState.running_index_before_exit program geometry (coord t) profile (memory p) O steps 9 hexit
+        (by rw [h9];rfl)
+      let d : ThreadData:=⟨a,b,c,ticket,read,write,.noJob⟩
+      have h10 : MachineState.run program geometry (coord t) profile (memory p) O 10=d.final t :=
+        MachineState.run_step_of_eval program geometry (coord t) profile (memory p) O 9 _ _ (.scalar .exit)
+          h9 rfl rfl (actual_exit _ t profile O)
+      exact finish 10 d ⟨hread,hwrite,h0,h1⟩ ⟨ha,hb,hc,ho⟩ (by omega) h10
+
+
+theorem final_events (d : ThreadData) (t : Tid) : (d.final t).events=d.events t := by
+  cases ho : d.outcome <;> simp only [ThreadData.final,ThreadData.events,ThreadData.exitIndex,ho] <;> rfl
+
+
+theorem coord_normal_form (tc : ThreadCoord geometry) : tc=coord tc.block.x := by
+  change ThreadCoord ⟨⟨0,0⟩,⟨2,1,1⟩,⟨1,1,1⟩,⟨1,1,1⟩⟩ at tc
+  rcases tc with ⟨⟨tx,byy,bz⟩,⟨lx,ly,lz⟩⟩
+  have hby : byy=0 := Subsingleton.elim _ _
+  have hbz : bz=0 := Subsingleton.elim _ _
+  have hlx : lx=0 := Subsingleton.elim _ _
+  have hly : ly=0 := Subsingleton.elim _ _
+  have hlz : lz=0 := Subsingleton.elim _ _
+  subst byy;subst bz;subst lx;subst ly;subst lz
+  rfl
+
+#print axioms complete_run_has_atomic_prefix
+#print axioms complete_run_normal_form
+#print axioms final_events
 end SimpleMegakernel.Unified

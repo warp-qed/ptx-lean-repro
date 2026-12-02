@@ -1979,14 +1979,17 @@
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
       "proof": "Kernels/SimpleMegakernel/UnifiedProof.lean",
-      "source_and_parameter_layout": "locally_checked",
-      "unified_admission": "locally_checked",
-      "pre_satisfiable": "locally_checked",
-      "actual_parameter_prefix_and_graph_membership": "locally_checked",
+      "source_and_parameter_layout": "full_check_passed_2026-12-02T11:06:43Z",
+      "unified_admission": "full_check_passed_2026-12-02T11:06:43Z",
+      "pre_satisfiable": "full_check_passed_2026-12-02T11:06:43Z",
+      "actual_parameter_prefix_and_graph_membership": "full_check_passed_2026-12-02T11:06:43Z",
       "universal_correctness": false,
       "joint_nonvacuity": false,
       "migration_complete": false,
-      "next_dependency": "actual atomic evaluator data provenance, complete branch traces, bytewise atomic order and result"
+      "next_dependency": "noMixed and parameter values under unified memory laws, bytewise RMW ordering/tickets, observed result, same-graph nonvacuity",
+      "actual_atomic_prefix": "locally_checked",
+      "all_complete_branch_traces": "locally_checked",
+      "all_complete_event_inventory": "locally_checked"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",

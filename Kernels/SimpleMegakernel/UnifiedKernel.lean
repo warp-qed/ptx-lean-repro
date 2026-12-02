@@ -159,4 +159,159 @@ def parameterEvent (t : Tid) (slot : Fin 3) (value : BitVec 64) : Event Symbolic
   ⟨.program ⟨thread t,slot.val+1,0,0⟩,.memory
     ⟨.gpuThread (thread t),.load,⟨.weak,none,.generic⟩,some (parameterAccess slot value),none⟩⟩
 
+
+
+def atomicResult (s : MachineState) (t : Tid) (ticket : Word)
+    (read write : MemoryAccess SymbolicByte) : MachineState:=
+  let result:=(s.emitMemory geometry (coord t)
+    ⟨.gpuThread (thread t),.atomic,⟨.relaxed,some .gpu,.generic⟩,some read,some write⟩).advance
+  {result with query:=s.query+1}.write 0 (.bits 32 ticket)
+
+
+def afterAtomic (t : Tid) (a b c : BitVec 64) (ticket : Word)
+    (read write : MemoryAccess SymbolicByte) : MachineState:=
+  atomicResult (afterC t a b c) t ticket read write
+
+
+def beforeJobX (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  let tested:=(afterAtomic t a b c ticket read write).advance.write 6 (.predicate true)
+  let taken:={tested.advance with pc:=9}
+  taken.advance.write 1 (.bits 32 (1 : Word))
+
+
+def beforeJobY (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  let testedZero:=(afterAtomic t a b c ticket read write).advance.write 6 (.predicate false)
+  let notTaken:=testedZero.advance
+  let testedOne:=notTaken.advance.write 7 (.predicate true)
+  let taken:={testedOne.advance with pc:=12}
+  taken.advance.write 2 (.bits 32 (2 : Word))
+
+
+def beforeNoJobExit (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  let testedZero:=(afterAtomic t a b c ticket read write).advance.write 6 (.predicate (ticket==0))
+  let notTaken:=testedZero.advance
+  let testedOne:=notTaken.advance.write 7 (.predicate (ticket==1))
+  let notTakenOne:=testedOne.advance
+  {notTakenOne.advance with pc:=14}
+
+
+def afterZeroTest (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  (afterAtomic t a b c ticket read write).advance.write 6 (.predicate (ticket==0))
+
+
+def afterZeroFallthrough (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  (afterZeroTest t a b c ticket read write).advance
+
+
+def afterOneTest (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  (afterZeroFallthrough t a b c ticket read write).advance.write 7 (.predicate (ticket==1))
+
+
+def afterOneFallthrough (t : Tid) (a b c : BitVec 64) (ticket : Word) (read write : MemoryAccess SymbolicByte) : MachineState:=
+  (afterOneTest t a b c ticket read write).advance
+
+
+def jobStore (src ptr : Register) : ScalarStore:=
+  ⟨.unsigned .w32,.global,⟨.weak,none,.generic⟩,.register src,⟨.register ptr,0⟩⟩
+
+
+def storeResult (s : MachineState) (t : Tid) (access : MemoryAccess SymbolicByte) : MachineState:=
+  (s.emitMemory geometry (coord t)
+    ⟨.gpuThread (thread t),.store,⟨.weak,none,.generic⟩,none,some access⟩).advance
+
+
+def exitResult (s : MachineState) (t : Tid) : MachineState:=
+  {s.advance with
+    status:=.exited
+    events:=s.events++[⟨.program ⟨thread t,s.instruction,0,0⟩,.threadExit⟩]}
+
+
+inductive JobOutcome where
+  | x (access : MemoryAccess SymbolicByte)
+  | y (access : MemoryAccess SymbolicByte)
+  | noJob
+
+
+structure ThreadData where
+  a : BitVec 64
+  b : BitVec 64
+  c : BitVec 64
+  ticket : Word
+  read : MemoryAccess SymbolicByte
+  write : MemoryAccess SymbolicByte
+  outcome : JobOutcome
+
+
+def ThreadData.valid (d : ThreadData) (p : Params) (t : Tid) : Prop:=
+  MachineState.makeMemoryAccess (memory p) (thread t) .global d.a
+    ⟨4,by decide,integerBytes 4 d.ticket⟩ 4=.ok d.read ∧
+  MachineState.makeMemoryAccess (memory p) (thread t) .global d.a
+    ⟨4,by decide,integerBytes 4 (d.ticket+1)⟩ 4=.ok d.write ∧
+  match d.outcome with
+  | .x access=>d.ticket=0 ∧ MachineState.makeMemoryAccess (memory p) (thread t) .global d.b
+      ⟨4,by decide,integerBytes 4 (1 : Word)⟩ 4=.ok access
+  | .y access=>d.ticket=1 ∧ MachineState.makeMemoryAccess (memory p) (thread t) .global d.c
+      ⟨4,by decide,integerBytes 4 (2 : Word)⟩ 4=.ok access
+  | .noJob=>d.ticket≠0 ∧ d.ticket≠1
+
+
+def ThreadData.answers (d : ThreadData) (O : Oracle) : Prop:=
+  O 0=.scalar (.bits 64 d.a) ∧ O 1=.scalar (.bits 64 d.b) ∧ O 2=.scalar (.bits 64 d.c) ∧
+  O 3=.scalar (.bits 32 d.ticket)
+
+
+def afterXStore (t : Tid) (a b c : BitVec 64) (ticket : Word)
+    (read write access : MemoryAccess SymbolicByte) : MachineState:=
+  storeResult (beforeJobX t a b c ticket read write) t access
+
+
+def afterXJump (t : Tid) (a b c : BitVec 64) (ticket : Word)
+    (read write access : MemoryAccess SymbolicByte) : MachineState:=
+  {(afterXStore t a b c ticket read write access).advance with pc:=14}
+
+
+def afterYStore (t : Tid) (a b c : BitVec 64) (ticket : Word)
+    (read write access : MemoryAccess SymbolicByte) : MachineState:=
+  storeResult (beforeJobY t a b c ticket read write) t access
+
+
+def ThreadData.final (d : ThreadData) (t : Tid) : MachineState:=
+  match d.outcome with
+  | .x access=>exitResult (afterXJump t d.a d.b d.c d.ticket d.read d.write access) t
+  | .y access=>exitResult (afterYStore t d.a d.b d.c d.ticket d.read d.write access) t
+  | .noJob=>exitResult (beforeNoJobExit t d.a d.b d.c d.ticket d.read d.write) t
+
+
+def atomicOperation (t : Tid) (read write : MemoryAccess SymbolicByte) : MemoryOperation SymbolicByte:=
+  ⟨.gpuThread (thread t),.atomic,⟨.relaxed,some .gpu,.generic⟩,some read,some write⟩
+
+
+def atomicEvent (t : Tid) (read write : MemoryAccess SymbolicByte) : Event SymbolicByte:=
+  ⟨.program ⟨thread t,4,0,0⟩,.memory (atomicOperation t read write)⟩
+
+
+def storeOperation (t : Tid) (access : MemoryAccess SymbolicByte) : MemoryOperation SymbolicByte:=
+  ⟨.gpuThread (thread t),.store,⟨.weak,none,.generic⟩,none,some access⟩
+
+
+def storeEvent (t : Tid) (index : Nat) (access : MemoryAccess SymbolicByte) : Event SymbolicByte:=
+  ⟨.program ⟨thread t,index,0,0⟩,.memory (storeOperation t access)⟩
+
+
+def ThreadData.exitIndex (d : ThreadData) : Nat:=
+  match d.outcome with | .y _=>11 | _=>10
+
+
+def exitEvent (t : Tid) (index : Nat) : Event SymbolicByte:=
+  ⟨.program ⟨thread t,index,0,0⟩,.threadExit⟩
+
+
+def ThreadData.events (d : ThreadData) (t : Tid) : List (Event SymbolicByte):=
+  [⟨.program ⟨thread t,0,0,0⟩,.threadStart⟩,parameterEvent t 0 d.a,parameterEvent t 1 d.b,
+    parameterEvent t 2 d.c,atomicEvent t d.read d.write]++
+  (match d.outcome with
+    | .x access=>[storeEvent t 8 access]
+    | .y access=>[storeEvent t 10 access]
+    | .noJob=>[])++[exitEvent t d.exitIndex]
+
 end SimpleMegakernel.Unified

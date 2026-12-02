@@ -189,3 +189,19 @@ x/y 和其余初始内存保持任意。Post 要求 counter=2、x=1、y=2。
 
 接下来从公共原子求值器提取实际 RMW 事件，证明所有完成分支的轨迹；
 再从公共字节 RF/CO、Atomicity 和 SC-per-location 推出票号，而非假定先后或正确 ticket。
+
+
+### SimpleMegakernel：实际原子事件与所有完成分支
+
+Common/PTX/AtomicDataRules.lean 从成功 evalAtomic 提取实际旧值、操作数、替换值、newValue、
+读写编码、实际 makeMemoryAccess 结果、状态空间与属性守卫、RMW 形状和下一状态；
+反向定理证明这些事实重建同一次公共求值。它不假定原子读源、ticket 数值或跨线程顺序。
+
+SimpleMegakernel/UnifiedProof.lean 据此证明任意完成执行的参数 + RMW 前缀。
+完整轨迹归约逐一处理 ticket=0 的 JOB_X、ticket=1 的 JOB_Y 和其他 ticket 的无任务退出路径。
+每条写入均来自真实成功的公共 store 构造；失败访存不能在 Complete 执行中被跳过。
+steps 仍量化任意 Nat，10/11 条指令的路径只用于证明完成状态后的吸收性质，
+并未将执行候选限制在固定步数集合。
+
+目前尚未由统一内存公理排除非法 ticket 组合，也未证明 SimpleMegakernel 的 Post 或共同非空洞性。
+这些是接下来的实际依赖；TwoThreadAdd 已完成的闭环与全部异步实现/验证保持不变。

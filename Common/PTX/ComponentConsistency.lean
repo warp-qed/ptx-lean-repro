@@ -77,7 +77,8 @@ structure CandidateConstraints {kernel : KernelLaunch}
   memory : (w.graph e).toByteGraph.MemoryAxioms (w.graph e).po (w.cause e)
 
 /-- Existence of one common relation/matching witness for the implemented
-component assembly. No complete-kernel proof has been migrated to this API. -/
+component assembly. Concrete kernel proofs may establish this predicate using
+the same generated graph and witness; complete paper coverage is a separate obligation. -/
 def ComponentConsistent {kernel : KernelLaunch} (e : ObservedExecution kernel) : Prop :=
   ∃ w : ConsistencyWitness, CandidateConstraints e w
 

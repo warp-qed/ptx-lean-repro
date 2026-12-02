@@ -65,3 +65,4 @@ import Common.PTX.Admission
 import Common.PTX.Consistency
 import Common.PTX.RunEventRules
 import Common.PTX.PlainEventRules
+import Common.PTX.AtomicDataRules

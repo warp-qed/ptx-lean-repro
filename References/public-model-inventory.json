@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "d1b12b2bd0a5e334599c4d5d1b662bc3c9dc79f1",
+  "snapshot_base_commit": "f8aaed3114ac0fc6f55c8515ff6939b324e190c5",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -17,7 +17,7 @@
     {
       "module": "Common.PTX",
       "path": "Common/PTX.lean",
-      "source_sha256": "a75586a2607574c93bd3fb303a091c253f8b7bdcddf5deb390629461b45dd03c",
+      "source_sha256": "1399378f6866aaeec9a38ea75a53fa16d47eb8d1eb9796ed7eae86bce9fdb401",
       "public_root_reachable": true,
       "integration_group": "公共入口",
       "assessment": "导入模型；不等于完成支持范围",
@@ -201,6 +201,19 @@
       ]
     },
     {
+      "module": "Common.PTX.AtomicDataRules",
+      "path": "Common/PTX/AtomicDataRules.lean",
+      "source_sha256": "d5fab95c72e3ccc212bf1c9a50c2e170e4fb2e235f631a16bbcf3d6a3a244326",
+      "public_root_reachable": true,
+      "integration_group": "来源引理",
+      "assessment": "SimpleMegakernel 实际依赖：任意成功公共原子求值的原始地址、oracle 旧值/类型、实际参数/替换操作数、newValue 计算、字节编码、RMW 读写构造器、空间/属性/形状守卫及下一状态；并证明这些条件重建同一次求值。未新增语义假设。",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Atomic",
+        "Common.PTX.MemoryDataRules"
+      ]
+    },
+    {
       "module": "Common.PTX.Barrier",
       "path": "Common/PTX/Barrier.lean",
       "source_sha256": "99ce65ec9877e8af546df175b56a4d678c2549a4009afa740b6869ee3ae2369b",
@@ -345,7 +358,7 @@
     {
       "module": "Common.PTX.ComponentConsistency",
       "path": "Common/PTX/ComponentConsistency.lean",
-      "source_sha256": "be1135dcc7782d0c4de7e9fdad3a4df57fc107a074e58d7accde4c909a028309",
+      "source_sha256": "81f65d873867f77d33978b4eccef4b45723599c6273afee85166a96465250c7f",
       "public_root_reachable": true,
       "integration_group": "同图内存/一致性",
       "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
