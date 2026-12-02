@@ -263,6 +263,12 @@ class SourceExport(unittest.TestCase):
         assertions="open PTX.Model\ndef ExportFixture.Test.fullCTAProgram : List Instruction :=\n  [⟨none,.barrier ⟨.sync,.immediate (.bits 32 0),none,true⟩⟩,\n   ⟨none,.barrier ⟨.sync,.immediate (.bits 32 0),none,true⟩⟩,\n   ⟨none,.scalar .exit⟩]\ntheorem ExportFixture.Test.source_full_cta_sync :\n    Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []=.ok ExportFixture.Test.fullCTAProgram := rfl\ntheorem ExportFixture.Test.full_cta_source_admitted :\n    checkFoundationProgram ExportFixture.Test.fullCTAProgram=.ok () := rfl\n#print axioms ExportFixture.Test.source_full_cta_sync\n#print axioms ExportFixture.Test.full_cta_source_admitted\n"
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_real_arithmetic_source_to_unified_admission(self):
+        source=(ROOT/"Tests/Frontend/fixtures/RealArithmetic.ptx").read_text(encoding="utf-8")
+        assertions='open PTX.Model\ndef ExportFixture.Test.realArithmeticProgram : List Instruction :=\n  [⟨none,.scalar (.realBinary .sub .f32 ⟨none,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar (.realBinary .mul .f32 ⟨some .rn,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar (.realBinary .max .f32 ⟨none,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar (.realUnary .exp2 .f32 ⟨none,.approx,false,false⟩ 0 (.register 1))⟩,\n   ⟨none,.scalar (.realBinary .div .f32 ⟨some .rn,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar .exit⟩]\ntheorem ExportFixture.Test.real_arithmetic_source_decoded :\n    Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []=.ok ExportFixture.Test.realArithmeticProgram := rfl\ntheorem ExportFixture.Test.real_arithmetic_source_admitted :\n    checkFoundationProgram ExportFixture.Test.realArithmeticProgram=.ok () := rfl\n#print axioms ExportFixture.Test.real_arithmetic_source_decoded\n#print axioms ExportFixture.Test.real_arithmetic_source_admitted\n'
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

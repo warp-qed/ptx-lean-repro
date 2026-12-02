@@ -8,7 +8,7 @@
 | 机制 | 公共实现与统一入口 | 当前缺口 |
 | --- | --- | --- |
 | oracle、任意有限 step/run、谓词与数据相关分支 | 同一解释器/执行候选/实际事件；支持的整数、谓词、普通访存与整数原子已准入 | 尚无综合 module/target/ABI/ISA 对应认证 |
-| 浮点标量 | f32/f64 普通访存、move 常量及 rounded FMA 的精确实数解释已准入 | 其他浮点算术与指数等后台存在，源码/准入未全部接通；FlashAttention 需要时补齐 |
+| 浮点标量 | f32/f64 普通访存、move、FMA、add/sub/mul/min/max、显式舍入 div，以及 ex2.approx.f32 已接通 | 其他 unary、FTZ/NaN 等修饰符与浮点比较尚未准入；FlashAttention 应用仍未闭环 |
 | Consistent / ComponentConsistent | Consistent = KernelAdmitted ∧ ComponentConsistent；全部 22 项 CandidateConstraints 作用于同一图和见证 | 完整论文能力与 PTX/硬件语义对应仍未完成 |
 | 字节内存/同步 Observer | RF、部分 CO、SC、完整现有 cause、内存公理适用条件及全局观察域已装配 | 每个应用必须独立证明 noMixed、无 taint 和实际输出；不得预设正确读取 |
 | 同步 MMA | half/BF16 m16n8k16、实际寄存器/Oracle、32 lane 参与协议、完成执行事件已接通 | Ampere 应用的真实循环/数据及同图证明尚未完成 |
@@ -400,3 +400,7 @@ full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723
 Ampere 独立源码及实际参数前缀接入中，尚未迁移；参数初值/noMixed 依赖见[专门审查](parameter-bootstrap.md)。没有取消全局内存保护条件或预设正确的 oracle 参数。
 
 AmpereTiledMatmul 的独立109指令源码、规约/准入、Pre 可满足性、片段布局及任意完成线程的真实参数前缀于 2026-12-02T22:57:13.287130+00:00 通过完整隔离回归。它尚无全称 Post 或逐 Pre 同图非空洞性，不计入迁移数；正式闭环仍为4个，论文应用3/7类。参数/noMixed 审查仍未解决，公共 Consistent、全部22项约束及异步语义没有因此更改。
+
+论文 FlashAttention 所需的普通 f32/f64 二元算术、显式舍入 div 和 ex2.approx.f32 已接通公共前端与统一准入，沿用既有精确实数后台；完整回归于 2026-12-02T23:24:53.138750+00:00 通过。未接通修饰符显式拒绝，未改变内存保护条件、参数绑定或异步语义。应用尚未迁移，数量仍为4。
+
+标量实数扩展于 2026-12-02T23:24:53.138750+00:00 通过完整隔离回归。原有4个闭环 Kernel 及 Ampere 的既有源码/Pre/参数前缀阶段均重新检查通过。全部22项同图约束、全局混合尺寸竞争保护、参数规则和异步实现保持不变；完整论文模型及其他应用仍未完成。

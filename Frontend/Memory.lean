@@ -143,8 +143,13 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   | "atom" :: _ => decodeScalarAtomic env opcode operands
   | "mma" :: _ => decodeMma16816Opcode env opcode operands
   | "wgmma" :: _ => decodeWgmmaOpcode env opcode operands
-  | "fma" :: _ => decodeEntryRealOpcode env opcode operands
+  | "fma" :: _ | "ex2" :: _ => decodeEntryRealOpcode env opcode operands
   | ["mov","f32"] | ["mov","f64"] => decodeEntryRealOpcode env opcode operands
+  | [_,"f32"] | [_,"f64"]=>decodeEntryRealOpcode env opcode operands
+  | ["add",rounding,type] | ["sub",rounding,type]
+  | ["mul",rounding,type] | ["div",rounding,type]=>
+      if type="f32" ∨ type="f64" then decodeEntryRealOpcode env opcode operands
+      else decodeEntryScalarOpcode env labels opcode operands
   | "mad" :: _ => decodeIntegerMadOpcode env opcode operands
   | "cvt" :: _ => decodeIntegerConversionOpcode env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands

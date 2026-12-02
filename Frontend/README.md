@@ -40,3 +40,7 @@ Entry.lean indexes flat entry-body register declarations and source labels, then
 CTABarrier.lean decodes verified full-CTA sync spellings and preserves the aligned flag and u32 resource. Named-count/arrive/reduction and unsupported forms fail explicitly; the same public entry dispatcher and whole-program admission are checked. Generation readiness and same-invocation return pairing are enforced by the unified component constraints, not by the parser. Targeted integration and full isolated regression passed.
 
 full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723851+00:00 通过完整隔离回归。4 个已迁移 Kernel 的全称正确性、逐 Pre 同图非空洞性及 Pre 可满足性全部重新检查通过；完整论文模型仍未完成。
+
+论文 FlashAttention 所需的普通 f32/f64 二元算术、显式舍入 div 和 ex2.approx.f32 已接通公共前端与统一准入，沿用既有精确实数后台；完整回归于 2026-12-02T23:24:53.138750+00:00 通过。未接通修饰符显式拒绝，未改变内存保护条件、参数绑定或异步语义。应用尚未迁移，数量仍为4。
+
+标量实数扩展于 2026-12-02T23:24:53.138750+00:00 通过完整隔离回归。原有4个闭环 Kernel 及 Ampere 的既有源码/Pre/参数前缀阶段均重新检查通过。全部22项同图约束、全局混合尺寸竞争保护、参数规则和异步实现保持不变；完整论文模型及其他应用仍未完成。

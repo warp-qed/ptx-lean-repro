@@ -1,0 +1,13 @@
+.version 8.0
+.target sm_80
+.address_size 64
+// Syntax/capability fixture only: no execution-existence claim.
+.visible .entry real_arithmetic_profile() {
+  .reg .f32 %f<3>;
+  sub.f32 %f0, %f1, %f2;
+  mul.rn.f32 %f0, %f1, %f2;
+  max.f32 %f0, %f1, %f2;
+  ex2.approx.f32 %f0, %f1;
+  div.rn.f32 %f0, %f1, %f2;
+  ret;
+}

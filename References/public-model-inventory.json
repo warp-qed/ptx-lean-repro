@@ -140,10 +140,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "0d33c2f5ca30ae6d967aadcd6cec1830e516a992f40f7a57fda701902582da98",
+      "source_sha256": "a854e165b0ab8553e7c489213a8a7e4c193451a164e1097410301c59ad8cd5d8",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝",
+      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝；普通 f32/f64 二元算术、显式舍入 div 与 ex2.approx.f32 源码及准入完整回归已通过",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -428,7 +428,7 @@
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝",
+      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝；普通 f32/f64 二元算术、显式舍入 div 与 ex2.approx.f32 源码及准入完整回归已通过",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Admission",
@@ -1029,7 +1029,7 @@
       "source_sha256": "9a65d6a3971dfa105c22dd5e389cc600a3fb54390937a2df8d8d29ba9325f4df",
       "public_root_reachable": true,
       "integration_group": "统一执行",
-      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "assessment": "exp2 的既有精确实数后台已接通 ex2.approx.f32 源码和准入；其他 unary 形式仍需按论文必要范围接入，未声称 IEEE 数值性质",
       "semantic_correspondence_certified": false,
       "imports": [
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -1502,6 +1502,6 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T22:57:13.287130+00:00",
+  "last_full_regression_utc": "2026-12-02T23:24:53.138750+00:00",
   "current_tree_revalidation_pending": false
 }

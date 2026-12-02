@@ -32,6 +32,18 @@ def foundationMoveType : ScalarType → Bool
   | .raw width | .unsigned width | .signed width => foundationIntegerWidth width
   | _ => false
 
+def foundationRealBinaryForm (op : RealBinary) (format : FloatFormat) (mode : FloatMode) : Bool :=
+  (format==.f32 || format==.f64) && mode.approximation==.precise &&
+    !mode.flushToZero && !mode.saturate &&
+    (match op with
+      | .add | .sub | .mul=>true
+      | .div=>mode.rounding.isSome
+      | .min | .max=>mode.rounding.isNone)
+
+def foundationRealUnaryForm (op : RealUnary) (format : FloatFormat) (mode : FloatMode) : Bool :=
+  op==.exp2 && format==.f32 && mode.rounding.isNone &&
+    mode.approximation==.approx && !mode.flushToZero && !mode.saturate
+
 def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
   | .move type _ _ =>
       if foundationMoveType type then none else some "move type is outside foundational admission"
@@ -66,8 +78,12 @@ def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
   | .realFma format mode .. =>
       if foundationRealFmaForm format mode then none
       else some "unsupported floating FMA format or qualifiers"
-  | .realUnary .. | .realBinary .. =>
-      some "remaining floating arithmetic admission has not been connected"
+  | .realUnary op format mode .. =>
+      if foundationRealUnaryForm op format mode then none
+      else some "unsupported floating unary format or qualifiers"
+  | .realBinary op format mode .. =>
+      if foundationRealBinaryForm op format mode then none
+      else some "unsupported floating binary format or qualifiers"
 
 def foundationAttributeForm (attributes : MemoryAttributes) : Bool :=
   attributes.proxy == .generic &&
