@@ -1835,6 +1835,48 @@
         "copy-family waits/completion edges remain in full computed base; no SC scheduling or desired-output callback introduced",
         "final Consistent, semantic correspondence, source/ABI/target/UB hardware admission, composition and all paper applications unfinished"
       ]
+    },
+    {
+      "name": "ordinary load/store actual data and state provenance plus exited-run evaluator success",
+      "module": [
+        "Common/PTX/MemoryDataRules.lean",
+        "Common/PTX/RunRules.lean"
+      ],
+      "implementation": "eight_typed_value_actual_evaluator_exact_state_frame_and_contextual_byte_event_theorems_plus_three_absorbing_fault_exit_success_rules",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "lemmas invert existing scalar backend, do not implement missing wide/vector/ABI instruction forms",
+        "finite exited-run results do not establish termination or expected return values",
+        "full semantic correspondence and complete admission remain unfinished"
+      ]
+    },
+    {
+      "name": "bulk read wait actual shared buffer reuse and store register-source admission",
+      "module": [
+        "Tests/Execution/BulkReadReuse.lean",
+        "Tests/Execution/BulkReadReuse.ptx",
+        "Tests/Execution/BulkReadReuse.md",
+        "Frontend/Memory.lean",
+        "Tests/Frontend/Memory.lean",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "19_actual_mov_register_store_read_wait_completion_byte_cause_and_nonrace_theorems_plus_three_store_source_admission_regressions",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "raw execution graph retains placeholder RF/CO; no joint ComponentConsistent/Observer witness",
+        "read-only wait orders actual source read before generic shared overwrite for every overwritten byte, not destination write completion",
+        "frontend store immediates rejected; internal general Operand representation and complete source/ABI/target admission still require review",
+        "source initialization and pre-copy generic-to-async synchronization, final Consistent, composition and applications unfinished"
+      ]
     }
   ]
 }

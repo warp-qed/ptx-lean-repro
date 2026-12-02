@@ -231,6 +231,22 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+
+    def test_bulk_read_reuse_source_to_actual_buffer_order(self):
+        source=(ROOT/"Tests/Execution/BulkReadReuse.ptx").read_text(encoding="utf-8")
+        proofs=[]
+        for name in ["CpAsyncData","BulkGroup","BulkReadReuse"]:
+            proof=(ROOT/f"Tests/Execution/{name}.lean").read_text(encoding="utf-8")
+            proofs.append("\n".join(line for line in proof.splitlines() if not line.startswith("import ")))
+        assertions="\n".join(proofs)+"\n"+(
+            "theorem ExportFixture.Test.source_bulk_read_reuse : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.BulkReadReuse.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_bulk_read_reuse\n"
+            "#print axioms PTX.Tests.BulkReadReuse.run_exit\n"
+            "#print axioms PTX.Tests.BulkReadReuse.destination_not_completed\n"
+            "#print axioms PTX.Tests.BulkReadReuse.actual_read_wait_buffer_reuse\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

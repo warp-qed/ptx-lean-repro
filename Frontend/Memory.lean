@@ -65,8 +65,11 @@ def decodeEntryOrdinaryMemory (env : OperandEnvironment) (opcode : String)
         ← memoryOperand env address⟩
   | "st" :: tokens,[address,value] =>
       let (attributes,space,type) ← ordinaryQualifiers false tokens
-      return .store ⟨type,space,attributes,← typedSourceOperand env type value,
-        ← memoryOperand env address⟩
+      let source ← typedSourceOperand env type value
+      match source with
+      | .register _ =>
+          return .store ⟨type,space,attributes,source,← memoryOperand env address⟩
+      | _ => throw "ordinary store source must be a declared register"
   | _,_ => throw "unsupported entry scalar memory form"
 
 def sourceAtomicOperator : String → M AtomicOperator

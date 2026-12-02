@@ -93,4 +93,16 @@ theorem predicated_atomic_keeps_source_guard :
       .ok ⟨some ⟨12,true⟩,.atomic ⟨.unsigned .w32,.global,⟨.relaxed,some .gpu,.generic⟩,false,
         some 0,⟨.register 4,0⟩,.immediate (.bits 32 1),none,.add⟩⟩ := rfl
 
+
+/-- PTX ISA 9.4 §9.7.10.11 requires .reg source storage. -/
+theorem immediate_u32_store_source_rejected :
+    (decodeEntryOpcode env [] "st.global.u32" [address,.literal "1"]).toOption=none := rfl
+theorem immediate_u64_store_source_rejected :
+    (decodeEntryOpcode env [] "st.shared.u64" [address,.literal "0"]).toOption=none := rfl
+theorem named_register_store_source_preserved :
+    decodeEntryOpcode ⟨[⟨"value".toList,0,64⟩],[]⟩ [] "st.shared.u64"
+      [.address [.literal "0"],.symbol "value"] =
+      .ok (.store ⟨.unsigned .w64,.sharedCTA,⟨.weak,none,.generic⟩,
+        .register 0,⟨.immediate (.bits 64 0),0⟩⟩) := rfl
+
 end PTX.Model.Tests.MemorySource

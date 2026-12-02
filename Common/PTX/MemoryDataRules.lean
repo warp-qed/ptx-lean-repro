@@ -1,0 +1,249 @@
+import Common.PTX.Memory
+import Common.PTX.Event
+import Common.PTX.MemoryAccessRules
+
+namespace PTX.Model.MachineState
+private theorem memoryData_error_bind {α β : Type} (fault : MachineFault)
+    (f : α → Except MachineFault β) : (Except.error fault >>= f)=.error fault := rfl
+private theorem memoryData_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α)=.error fault := rfl
+private theorem memoryData_bind_success {α β : Type} (x : Except MachineFault α)
+    (f : α → Except MachineFault β) (b : β) (h : (x >>= f)=.ok b) :
+    ∃ a,x=.ok a ∧ f a=.ok b := by
+  cases x with
+  | error fault => cases h
+  | ok a => exact ⟨a,rfl,h⟩
+
+theorem typed_oracle_value_sound (oracle : Oracle) (query : Nat)
+    (type : ScalarType) (value : Scalar)
+    (h : (readOracle oracle query >>= requireType type).mapError (fun _ => MachineFault.oracleType)=.ok value) :
+    oracle query=.scalar value ∧ type.accepts value := by
+  cases ho : oracle query <;> simp only [readOracle,ho,bind,Except.bind,Except.mapError] at h
+  all_goals try cases h
+  rename_i result
+  by_cases ht : type.accepts result <;>
+    simp [requireType,ht] at h
+  cases h
+  exact ⟨rfl,ht⟩
+
+theorem typed_operand_value_sound (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (operand : Operand) (type : ScalarType) (value : Scalar)
+    (h : (s.operand geometry thread operand >>= requireType type)=.ok value) :
+    s.operand geometry thread operand=.ok value ∧ type.accepts value := by
+  cases ho : s.operand geometry thread operand with
+  | error fault => simp [ho,bind,Except.bind] at h
+  | ok result =>
+    by_cases ht : type.accepts result <;> simp [ho,requireType,ht,bind,Except.bind] at h
+    cases h
+    exact ⟨rfl,ht⟩
+
+#print axioms typed_oracle_value_sound
+#print axioms typed_operand_value_sound
+
+theorem evalLoad_data_provenance
+    (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
+    (h : s.evalLoad geometry thread environment oracle load=.ok next) :
+    ∃ raw value encoded access,
+      s.memoryPointer geometry thread load.address=.ok raw ∧
+      oracle s.query=.scalar value ∧ load.type.accepts value ∧
+      encodeMemoryValue load.type value=some encoded ∧ encoded.size ≤ 8 ∧
+      load.attributes.proxy=.generic ∧
+      makeMemoryAccess environment (geometry.threadId thread) load.space raw encoded=.ok access ∧
+      ordinaryMemorySemanticsIn load.attributes.semantics access.footprint.space=true ∧
+      (MemoryOperation.mk (.gpuThread (geometry.threadId thread)) .load load.attributes (some access) none).wellFormed ∧
+      next=({(s.emitMemory geometry thread
+        ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩).advance with
+          query := s.query+1}).write load.dst value := by
+  classical
+  unfold evalLoad at h
+  obtain ⟨raw,hraw,h⟩ := memoryData_bind_success _ _ _ h
+  obtain ⟨value,hvalue,h⟩ := memoryData_bind_success _ _ _ h
+  obtain ⟨horacle,htype⟩ := typed_oracle_value_sound oracle s.query load.type value hvalue
+  cases hencode : encodeMemoryValue load.type value with
+  | none => simp [hencode,memoryData_throw,bind,Except.bind] at h
+  | some encoded =>
+    simp only [hencode,pure,Except.pure,bind,Except.bind] at h
+    split at h
+    · cases h
+    · rename_i hwide
+      split at h
+      · cases h
+      · rename_i hproxy
+        obtain ⟨access,haccess,h⟩ := memoryData_bind_success _ _ _ h
+        split at h
+        · cases h
+        · rename_i hsem
+          split at h
+          · rename_i hwellformed
+            cases h
+            refine ⟨raw,value,encoded,access,hraw,horacle,htype,hencode,by omega,?_,haccess,?_,hwellformed,rfl⟩
+            · simpa using hproxy
+            · simpa using hsem
+          · cases h
+
+#print axioms evalLoad_data_provenance
+
+
+theorem evalStore_data_provenance
+    (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (store : ScalarStore)
+    (h : s.evalStore geometry thread environment store=.ok next) :
+    ∃ raw value encoded access,
+      s.memoryPointer geometry thread store.address=.ok raw ∧
+      s.operand geometry thread store.value=.ok value ∧ store.type.accepts value ∧
+      encodeMemoryValue store.type value=some encoded ∧ encoded.size ≤ 8 ∧
+      store.attributes.proxy=.generic ∧ store.space ≠ .constant ∧ store.space ≠ .param ∧
+      makeMemoryAccess environment (geometry.threadId thread) store.space raw encoded=.ok access ∧
+      ordinaryStoreWritable access.footprint.space=true ∧
+      ordinaryMemorySemanticsIn store.attributes.semantics access.footprint.space=true ∧
+      (MemoryOperation.mk (.gpuThread (geometry.threadId thread)) .store store.attributes none (some access)).wellFormed ∧
+      next=(s.emitMemory geometry thread
+        ⟨.gpuThread (geometry.threadId thread),.store,store.attributes,none,some access⟩).advance := by
+  classical
+  unfold evalStore at h
+  obtain ⟨raw,hraw,h⟩ := memoryData_bind_success _ _ _ h
+  obtain ⟨operandValue,hoperand,h⟩ := memoryData_bind_success _ _ _ h
+  obtain ⟨value,hvalue,h⟩ := memoryData_bind_success _ _ _ h
+  have htyped : (s.operand geometry thread store.value >>= requireType store.type)=.ok value := by
+    simp only [hoperand,bind,Except.bind]
+    exact hvalue
+  obtain ⟨hactual,htype⟩ := typed_operand_value_sound s geometry thread store.value store.type value htyped
+  cases hencode : encodeMemoryValue store.type value with
+  | none => simp [hencode,memoryData_throw,bind,Except.bind] at h
+  | some encoded =>
+    simp only [hencode,pure,Except.pure,bind,Except.bind] at h
+    split at h
+    · cases h
+    · rename_i hwide
+      split at h
+      · cases h
+      · rename_i hproxy
+        split at h
+        · cases h
+        · rename_i hspace
+          obtain ⟨access,haccess,h⟩ := memoryData_bind_success _ _ _ h
+          split at h
+          · cases h
+          · rename_i hwritable
+            split at h
+            · cases h
+            · rename_i hsem
+              split at h
+              · rename_i hwellformed
+                cases h
+                refine ⟨raw,value,encoded,access,hraw,hactual,htype,hencode,by omega,?_,
+                  (not_or.mp hspace).1,(not_or.mp hspace).2,haccess,?_,?_,hwellformed,rfl⟩
+                · simpa using hproxy
+                · simpa using hwritable
+                · simpa using hsem
+              · cases h
+
+theorem evalLoad_state_frame
+    (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
+    (h : s.evalLoad geometry thread environment oracle load=.ok next) :
+    ∃ value,oracle s.query=.scalar value ∧ next.pc=s.pc+1 ∧
+      next.instruction=s.instruction+1 ∧ next.query=s.query+1 ∧ next.status=s.status ∧
+      next.registers load.dst=some value ∧
+      ∀ reg,reg ≠ load.dst → next.registers reg=s.registers reg := by
+  obtain ⟨_,value,_,_,_,ho,_,_,_,_,_,_,_,hn⟩ :=
+    evalLoad_data_provenance s next geometry thread environment oracle load h
+  subst next
+  refine ⟨value,ho,rfl,rfl,rfl,rfl,?_,?_⟩
+  · simp [write,put]
+  · intro reg hreg
+    simp [write,put,hreg,advance,emitMemory]
+
+theorem evalStore_state_frame
+    (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (store : ScalarStore)
+    (h : s.evalStore geometry thread environment store=.ok next) :
+    next.pc=s.pc+1 ∧ next.instruction=s.instruction+1 ∧ next.query=s.query ∧
+      next.status=s.status ∧ next.registers=s.registers := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hn⟩ :=
+    evalStore_data_provenance s next geometry thread environment store h
+  subst next
+  exact ⟨rfl,rfl,rfl,rfl,rfl⟩
+
+#print axioms evalStore_data_provenance
+#print axioms evalLoad_state_frame
+#print axioms evalStore_state_frame
+
+end PTX.Model.MachineState
+
+
+namespace PTX.Model.ExecutionGraph
+open MachineState
+
+theorem evalLoad_data_event_in_context
+    (g : ExecutionGraph SymbolicByte) (s next : MachineState)
+    (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
+    (before after : List (Event SymbolicByte))
+    (heval : s.evalLoad geometry thread environment oracle load=.ok next)
+    (hevents : g.events=before++next.events++after) :
+    ∃ raw value encoded access,
+      s.memoryPointer geometry thread load.address=.ok raw ∧
+      oracle s.query=.scalar value ∧ encodeMemoryValue load.type value=some encoded ∧
+      makeMemoryAccess environment (geometry.threadId thread) load.space raw encoded=.ok access ∧
+      access.footprint.size=encoded.size ∧
+      (∀ i : Fin access.footprint.size,∃ j : Fin encoded.size,
+        j.val=i.val ∧ access.payload i=encoded.bytes j) ∧
+      g.memory? (before.length+s.events.length)=some
+        ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩ := by
+  obtain ⟨raw,value,encoded,access,hraw,ho,_,hencode,_,_,haccess,_,_,hn⟩ :=
+    evalLoad_data_provenance s next geometry thread environment oracle load heval
+  obtain ⟨_,_,_,_,hsize,hpayload,_⟩ :=
+    makeMemoryAccess_sound environment (geometry.threadId thread) load.space raw encoded encoded.size access haccess
+  have he : next.events=s.events++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+      .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩] := by
+    rw [hn]
+    rfl
+  have hc : g.events=(before++s.events)++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+      .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩]++after := by
+    simpa only [he,List.append_assoc] using hevents
+  refine ⟨raw,value,encoded,access,hraw,ho,hencode,haccess,hsize,?_,?_⟩
+  · intro i
+    exact ⟨i.cast hsize,rfl,MemoryAccess.payload_apply_of_heq access encoded.bytes hsize hpayload i⟩
+  · have hid : before.length+s.events.length=(before++s.events).length := by simp
+    rw [hid]
+    simp [memory?,event?,hc,List.append_assoc,Event.memory?]
+
+theorem evalStore_data_event_in_context
+    (g : ExecutionGraph SymbolicByte) (s next : MachineState)
+    (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (store : ScalarStore)
+    (before after : List (Event SymbolicByte))
+    (heval : s.evalStore geometry thread environment store=.ok next)
+    (hevents : g.events=before++next.events++after) :
+    ∃ raw value encoded access,
+      s.memoryPointer geometry thread store.address=.ok raw ∧
+      s.operand geometry thread store.value=.ok value ∧ encodeMemoryValue store.type value=some encoded ∧
+      makeMemoryAccess environment (geometry.threadId thread) store.space raw encoded=.ok access ∧
+      access.footprint.size=encoded.size ∧
+      (∀ i : Fin access.footprint.size,∃ j : Fin encoded.size,
+        j.val=i.val ∧ access.payload i=encoded.bytes j) ∧
+      g.memory? (before.length+s.events.length)=some
+        ⟨.gpuThread (geometry.threadId thread),.store,store.attributes,none,some access⟩ := by
+  obtain ⟨raw,value,encoded,access,hraw,hvalue,_,hencode,_,_,_,_,haccess,_,_,_,hn⟩ :=
+    evalStore_data_provenance s next geometry thread environment store heval
+  obtain ⟨_,_,_,_,hsize,hpayload,_⟩ :=
+    makeMemoryAccess_sound environment (geometry.threadId thread) store.space raw encoded encoded.size access haccess
+  have he : next.events=s.events++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+      .memory ⟨.gpuThread (geometry.threadId thread),.store,store.attributes,none,some access⟩⟩] := by
+    rw [hn]
+    rfl
+  have hc : g.events=(before++s.events)++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
+      .memory ⟨.gpuThread (geometry.threadId thread),.store,store.attributes,none,some access⟩⟩]++after := by
+    simpa only [he,List.append_assoc] using hevents
+  refine ⟨raw,value,encoded,access,hraw,hvalue,hencode,haccess,hsize,?_,?_⟩
+  · intro i
+    exact ⟨i.cast hsize,rfl,MemoryAccess.payload_apply_of_heq access encoded.bytes hsize hpayload i⟩
+  · have hid : before.length+s.events.length=(before++s.events).length := by simp
+    rw [hid]
+    simp [memory?,event?,hc,List.append_assoc,Event.memory?]
+
+#print axioms evalLoad_data_event_in_context
+#print axioms evalStore_data_event_in_context
+end PTX.Model.ExecutionGraph

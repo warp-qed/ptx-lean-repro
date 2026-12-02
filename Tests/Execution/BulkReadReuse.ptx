@@ -1,0 +1,13 @@
+.version 8.0
+.target sm_90
+.address_size 64
+
+.visible .entry bulk_read_wait_buffer_reuse() {
+  .reg .u64 %rd0;
+  cp.async.bulk.global.shared::cta.bulk_group [0], [0], 16;
+  cp.async.bulk.commit_group;
+  cp.async.bulk.wait_group.read 0;
+  mov.u64 %rd0, 0;
+  st.shared.u64 [0], %rd0;
+  ret;
+}

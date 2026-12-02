@@ -59,3 +59,5 @@ import Common.PTX.CpAsyncVisibility
 import Common.PTX.CopyMBarrierDataRules
 import Common.PTX.BulkByteTransport
 import Common.PTX.CopyWaitCausalityRules
+import Common.PTX.MemoryDataRules
+import Common.PTX.RunRules

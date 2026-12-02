@@ -69,3 +69,8 @@ correspondence/admission gaps above remain open.
 ### 同步消费者的联合非空回归
 
 实际ObservedExecution、全局Observer覆盖、rf/co、全部当前组件约束、独立noMixedSizeRace、computed group completion及逐字节cause与输出0在同一e/w上联合构造。与先前未等待可读99、等待后99被共同内存公理排除形成三项对照。普通copy wait不会因简化因果证明而被删除；新的条件等价引理完整保留其base completion边。本项仍非最终Consistent、任意输入正确性或硬件证明。
+
+
+### 实际 bulk.read buffer 重用与 store 源准入
+
+按PTX9.4 §9.7.10.28.6.2及§9.7.10.11：源读完成后，可对已读取shared字节做后续generic覆盖，需使用实际bulk完成的async→generic规则；.read不完成目标写。新增实际mov+寄存器st路径和逐字节cause/非raceAt对照。核对发现前端曾接受立即数store；现拒绝该AST，保留合法命名寄存器，并提供u32/u64负例。内部ScalarStore构造器仍使用一般Operand，完整kernel/source准入尚未完成；本次修正不代表全部ISA形式已审计。

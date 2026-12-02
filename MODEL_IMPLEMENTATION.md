@@ -631,3 +631,10 @@ Tests/Execution/CpAsyncSynchronized.lean/.ptx 从实际copy/commit/wait/load/sto
 Common/PTX/CopyWaitCausalityRules.lean 的2条通用等价引理保留普通copy group wait的全部实际base completion边，仅从实际getter/family事实排除不可能的mbarrier/bulk/WGMMA publication分支。
 
 这只是具体输入上的联合组件存在性见证；任意输入正确性、最终论文Consistent及其语义复核、source/ABI/target准入、顺序组合与全部应用迁移仍未完成。
+
+
+## 普通读写求值来源及 bulk.read 源 buffer 重用
+
+Common/PTX/MemoryDataRules.lean 的8条通用定理从真实load/store成功求值提取原始地址、实际typed oracle/operand值、编码、经过验证的访问、完整next state与逐字节数据事件。load只更新目标寄存器并查询一次，store保持寄存器和query；状态及eventID均由求值推导。Common/PTX/RunRules.lean的3条定理用故障吸收性证明：最终退出的run中，实际running且fetch到的无条件指令必须成功求值；并提供load特化。它们不证明终止或期望输出。
+
+Tests/Execution/BulkReadReuse.lean/.ptx 验证.read等待源读后重用8字节shared buffer，逐字节计算完整async→generic cause及非raceAt，同时不宣称目标写完成。PTX显式mov到寄存器再st，前端新增拒绝立即数store的ISA约束及正负回归。原始图rf/co仍占位；最终Consistent、联合buffer-reuse见证、通用正确性、source/ABI/target准入和应用迁移仍未完成。
