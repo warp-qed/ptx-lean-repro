@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T05:12:19.169167+00:00",
+  "checked_at_utc": "2026-12-02T05:27:29.272114+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -17,6 +17,9 @@
     "PTX.Model.AddressModel.directTarget.eq_5": [],
     "PTX.Model.AddressModel.directTarget.eq_6": [],
     "PTX.Model.AddressModel.directTarget.eq_7": [],
+    "PTX.Model.AddressModel.footprintMatches.eq_1": [
+      "propext"
+    ],
     "PTX.Model.AddressModel.mk.inj": [],
     "PTX.Model.AddressModel.mk.injEq": [
       "propext"
@@ -2857,6 +2860,11 @@
       "propext"
     ],
     "PTX.Model.MachineState.cpAsyncSourceCount_ignore_true": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.emitKinds.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -8598,6 +8606,221 @@
       "propext"
     ],
     "PTX.Tests.Completion.writeOperation.eq_1": [],
+    "PTX.Tests.CpAsyncExecution.actual_completion_from_evaluator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.actual_event_inventory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.actual_write_completed_at_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.actual_write_not_completed_at_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.afterCopy.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.ca_all_sizes_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.cg_small_size_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.commit_ranks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.coord._proof_1": [],
+    "PTX.Tests.CpAsyncExecution.coord._proof_2": [],
+    "PTX.Tests.CpAsyncExecution.coord._proof_3": [],
+    "PTX.Tests.CpAsyncExecution.coord._proof_4": [],
+    "PTX.Tests.CpAsyncExecution.coord._proof_5": [],
+    "PTX.Tests.CpAsyncExecution.coord._proof_6": [],
+    "PTX.Tests.CpAsyncExecution.copy_first_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.destination_write_outside_po": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.full_copy_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.only_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.only_issue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.own_read_write_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.partial_source_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.partial_source_prefix_preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.partial_source_tail_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.read16._proof_1": [],
+    "PTX.Tests.CpAsyncExecution.read16._proof_2": [],
+    "PTX.Tests.CpAsyncExecution.read16_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.read7._proof_1": [],
+    "PTX.Tests.CpAsyncExecution.read7._proof_2": [],
+    "PTX.Tests.CpAsyncExecution.read7_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.run_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.run_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.run_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.run_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.run_with_pending_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.sizedOracle.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.sizedRead._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.sized_read_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.sized_write_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.source_extent_overflow_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.source_read_outside_po": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.state.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.uncommittedGraph.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.uncommittedWaitedState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.uncommitted_has_no_commit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.uncommitted_requires_no_group": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.uncommitted_run_wait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.uncommitted_write_not_completed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.wait_one_does_not_require_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.wait_zero_requires_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.write16_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncExecution.zero_source_actual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.DirectionalProxy.Aliased.Placement.consumer.sizeOf_spec": [],
     "PTX.Tests.DirectionalProxy.Aliased.Placement.late.sizeOf_spec": [],
     "PTX.Tests.DirectionalProxy.Aliased.Placement.missing.sizeOf_spec": [],
@@ -17108,6 +17331,18 @@
     "_private.Tests.Execution.BulkData.0.PTX.Tests.BulkExecution.layout.match_1.eq_3": [
       "propext"
     ],
+    "_private.Tests.Execution.CpAsyncData.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncData.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncData.0.PTX.Model.MachineState.step.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Tests.Execution.CpAsyncData.0.PTX.Model.MachineState.step.match_1.eq_2": [
+      "propext"
+    ],
     "_private.Tests.Execution.GeneratedExit.0.PTX.Model.Event.barrierArrival?.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -17821,7 +18056,7 @@
     "Frontend/Verify.lean": "c1d6cb798aeda291d7b8581adc9a5e7b59274aa5f2e2065ed6319eecf4744484",
     "Frontend/audit_sources.py": "03e697ad3a558ecebd926c0d56ab48583d77b7deb18fa06f677760d42d5c79d1",
     "Frontend/export_source.py": "b60ffb0de105edd8783dba44a521d998417b7462da0b8aeb6fc1afbb3cecc3cb",
-    "Frontend/test_source_export.py": "0cd223ee7d404d0ca2d99b64201ac91df2d48be50733e8dcfb79100d190bfe65",
+    "Frontend/test_source_export.py": "a5430feb15c9e40dae02a564c263b9251047a017aa86537c23e6ec8875316629",
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
     "Frontend/vendor/tx_verify/UPSTREAM.json": "203a02dd6df0322fa427fb2669d9c1bc9d296778cb5d5994517750b8d986b78c",
     "Frontend/vendor/tx_verify/export_lean.py": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
@@ -17848,12 +18083,14 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "541c35983605830c26679dc6319e5a1b96b4c9d30f3281967a900b8e546c235a",
+    "MODEL_IMPLEMENTATION.md": "a6119d56012259257ee0a1d145bf7b44072af3df838a7d50d66e7919d0089387",
     "README.md": "c52512a9784086ffec015128e21432e09622c2c8856c07e1f81e505412b69653",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "8f1d66dda82b9dbfb82ec64480127e9909cc1b15211fcdad5d6a3a0d52b9c1e4",
     "Tests/Execution/BulkData.lean": "2d3fecc97ba390f23debacb9bc2c95fe53d5ec9c6b588552f74a2257b6106a58",
+    "Tests/Execution/CpAsyncData.lean": "9f03bb83ca70fecbde1f57b8e7097054facaddbe0cb2c903328f5931b6256820",
+    "Tests/Execution/CpAsyncData.ptx": "6f6e2a6115a3a0f6486b88a2edb49c17b476c80ed6182afcb2364c60eaf4baee",
     "Tests/Execution/GeneratedExit.lean": "a60b207b9709d072ee323d623c6c378624d47dd1c147fb2850c862ba7f53766d",
     "Tests/Execution/Placement.lean": "4097990dc07ab7b00e43e684e52e429c264465d40acb260a6984b2c73afa82d2",
     "Tests/Execution/TmaData.lean": "b1ca8926527b0fdbf72eedd1a36cef7fc6e2dd096b6ff2ef558bd60b3937f050",
@@ -17889,7 +18126,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "7cfe7c9328b46b61208d8d0c5dc096abee9ffe79e7c1521c06e4ac7b3abfa245",
+    "model-status.json": "8833b95ae94d58696f168188f1727112d355235405570ec086e0ad4563d1c668",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -17909,7 +18146,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 662.3529393849894,
+  "check_seconds": 671.5176843227819,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -18074,9 +18311,9 @@
   },
   "source_exporter_tests": {
     "path": "Frontend/test_source_export.py",
-    "tests": 7,
+    "tests": 10,
     "checked": true,
-    "cross_language_lean_fixtures": 4,
+    "cross_language_lean_fixtures": 7,
     "verified_parser": false,
     "end_to_end_full_consistent": false
   },
@@ -18213,6 +18450,12 @@
   "cp_async_data_provenance": {
     "path": "Common/PTX/CpAsyncDataRules.lean",
     "theorems": 9,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "actual_cp_async_data_fixture": {
+    "path": "Tests/Execution/CpAsyncData.lean",
+    "theorems": 35,
     "checked": true,
     "end_to_end_full_consistent": false
   }

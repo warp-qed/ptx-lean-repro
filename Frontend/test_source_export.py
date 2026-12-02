@@ -108,7 +108,7 @@ class SourceExport(unittest.TestCase):
     def test_tma_polling_consumer_source_to_actual_execution(self):
         # A separate real body decodes to the polling consumer, including the
         # backedge, register numbering and guarded branch. The proved run is
-        # the first-success family; arbitrary loop/oracle correctness is open.
+        # universal component correctness is also checked; final Consistent is open.
         source=(ROOT/"Tests/Execution/TmaZeroFillConsumer.ptx").read_text(encoding="utf-8")
         proof=(ROOT/"Tests/Execution/TmaZeroFill.lean").read_text(encoding="utf-8")
         proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
@@ -117,7 +117,26 @@ class SourceExport(unittest.TestCase):
             "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.TmaConsumer.program := rfl\n"
             "#print axioms ExportFixture.Test.source_program_is_consumer_program\n"
             "#print axioms PTX.Tests.TmaConsumer.actual_complete\n"
-            "#print axioms PTX.Tests.TmaConsumer.actual_zero0_to_load\n")
+            "#print axioms PTX.Tests.TmaConsumer.actual_zero0_to_load\n"
+            "#print axioms PTX.Tests.TmaConsumer.ObservedValues.complete_component_observed_output_zero\n"
+            "#print axioms PTX.Tests.TmaConsumer.ObservedValues.complete_component_descriptor_frame\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
+
+    def test_cp_async_source_to_actual_data_and_completion(self):
+        # Parsing/export remains a trust boundary; Lean checks the exported
+        # body against the actual interpreter program and its group rules.
+        source=(ROOT/"Tests/Execution/CpAsyncData.ptx").read_text(encoding="utf-8")
+        proof=(ROOT/"Tests/Execution/CpAsyncData.lean").read_text(encoding="utf-8")
+        proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
+        assertions=proof+"\n"+(
+            "theorem ExportFixture.Test.source_program_is_cp_async_program : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.CpAsyncExecution.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_program_is_cp_async_program\n"
+            "#print axioms PTX.Tests.CpAsyncExecution.full_copy_actual\n"
+            "#print axioms PTX.Tests.CpAsyncExecution.actual_completion_from_evaluator\n"
+            "#print axioms PTX.Tests.CpAsyncExecution.actual_write_not_completed_at_one\n"
+            "#print axioms PTX.Tests.CpAsyncExecution.uncommitted_write_not_completed\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
     def test_invalid_namespace_rejected(self):

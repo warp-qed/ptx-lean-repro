@@ -1641,6 +1641,26 @@
         "full copy wait requires the existing computed requiredGroup and actual full wait record; no completion callback or synthetic cp.async complete-tx event is added",
         "byte-granularity PTX correspondence and full model admission remain pending"
       ]
+    },
+    {
+      "name": "ordinary cp.async actual program and group completion boundary regressions",
+      "module": [
+        "Tests/Execution/CpAsyncData.lean",
+        "Tests/Execution/CpAsyncData.ptx",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "thirty_five_finite_allocation_symbolic_full_partial_zero_source_ca_all_sizes_actual_runs_data_order_computed_group_rank_completion_and_pending_uncommitted_exclusion_theorems_plus_source_bridge",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "actual source/export body is checked against the same interpreter program; parser/export and full module/ABI admission remain trust boundaries",
+        "wait0 completion, wait1 pending and uncommitted noncompletion are checked from computed firstCommit and group ranks",
+        "local fixture graphs have placeholder rf/co; no joint ComponentConsistent or weak-memory stale-value witness is asserted",
+        "final paper Consistent, semantic correspondence, sequential composition and paper application migrations remain unfinished"
+      ]
     }
   ]
 }
