@@ -2,6 +2,7 @@ import Common.PTX.Admission
 import Common.PTX.MemoryDataRules
 import Common.PTX.MmaDataRules
 import Common.PTX.LdMatrixDataRules
+import Common.PTX.WgmmaDataRules
 
 namespace PTX.Model.MachineState
 
@@ -175,6 +176,48 @@ theorem evalLdMatrix_events_extend (s next : MachineState) (geometry : LaunchGeo
 
 #print axioms evalLdMatrix_events_extend
 
+theorem evalWgmma_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
+    (spec : WgmmaInstruction) (h : s.evalWgmma geometry thread environment oracle spec=.ok next) :
+    EventsExtend s next := by
+  obtain ⟨d,hd⟩:=evalWgmma_data_provenance s next geometry thread environment oracle spec h
+  refine ⟨[d.operation s geometry thread,WgmmaData.issue s geometry thread]++
+    d.a.events++d.bEvents s geometry thread,?_⟩
+  rw [hd.nextState,d.emitted_events]
+  simp only [List.append_assoc]
+
+theorem evalWgmmaFence_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle) (h : s.evalOpcode geometry thread profile environment oracle .wgmmaFence=.ok next) :
+    EventsExtend s next := by
+  simp only [evalOpcode,Except.ok.injEq] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+theorem evalWgmmaCommit_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle) (h : s.evalOpcode geometry thread profile environment oracle (.asyncCommit .wgmma)=.ok next) :
+    EventsExtend s next := by
+  simp only [evalOpcode,Except.ok.injEq] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+theorem evalWgmmaWait_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle) (pending : Nat)
+    (h : s.evalOpcode geometry thread profile environment oracle (.asyncWait ⟨.wgmma,pending,.full⟩)=.ok next) :
+    EventsExtend s next := by
+  simp [evalOpcode] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+#print axioms evalWgmma_events_extend
+#print axioms evalWgmmaFence_events_extend
+#print axioms evalWgmmaCommit_events_extend
+#print axioms evalWgmmaWait_events_extend
+
+
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -185,6 +228,19 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
+  | wgmma spec => exact evalWgmma_events_extend s next geometry thread environment O spec h
+  | wgmmaFence => exact evalWgmmaFence_events_extend s next geometry thread profile environment O h
+  | asyncCommit family =>
+      cases family
+      all_goals first
+        | exact evalWgmmaCommit_events_extend s next geometry thread profile environment O h
+        | simp [foundationOpcodeReason] at supported
+  | asyncWait wait =>
+      rcases wait with ⟨family,pending,completion⟩
+      cases family <;> cases completion
+      all_goals first
+        | exact evalWgmmaWait_events_extend s next geometry thread profile environment O pending h
+        | simp [foundationOpcodeReason,foundationWgmmaWaitForm] at supported
   | mma16816 spec => exact evalMma16816_events_extend s next geometry thread O spec h
   | ldMatrix spec => exact evalLdMatrix_events_extend s next geometry thread environment O spec h
   | _ => simp [foundationOpcodeReason] at supported

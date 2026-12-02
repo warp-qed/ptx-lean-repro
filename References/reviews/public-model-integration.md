@@ -1,6 +1,6 @@
 # 当前公共模型接入与证明闭环
 
-核验时间：2026-12-02T14:50:16.278669+00:00。完整隔离回归通过；以下是当前状态。后文保留早期阶段的审计记录，出现的“迁移 0”或“尚无全称证明”仅描述当时阶段。
+核验时间：2026-12-02T15:31:09.756666+00:00。WGMMA 与顺序组合接入后完整隔离回归通过；以下是当前状态。后文保留早期阶段的审计记录，出现的“迁移 0”或“尚无全称证明”仅描述当时阶段。
 
 | 机制 | 当前统一入口 | 实际缺口 |
 | --- | --- | --- |
@@ -10,10 +10,10 @@
 | ldmatrix | m8n8.b16 x1/x2/x4、转置、显式 half 解释、实际读源与供应者协议已接入 | sm80+ 目标范围已记录；完整 source/target/UB 对应仍待复核 |
 | CTA barrier、shuffle、fence/proxy | 组件执行及协议保留 | 尚未准入；不得省略协议后放行 |
 | cp.async、bulk、TMA、mbarrier | 既有已验证执行/数据/完成语义和测试全部保留 | 暂停非必要扩展；应用实际依赖时接入 |
-| WGMMA | 后台、描述符/布局、128 线程协议、实际同步保护及结果规则保留 | 统一准入、实际求值/图连接与 Hopper 端到端证明未闭环 |
-| 多 Kernel 顺序组合 | 尚无已验证公共实现 | 独立草稿不计入已完成覆盖；须保留 tensormap 边界例外 |
+| WGMMA | 实际求值/图、128 线程原保护协议、fence/commit/full-wait 与源码准入已接入；针对性检查通过 | 描述符/布局语义对应及 Hopper 端到端证明待完成 |
+| 多 Kernel 顺序组合 | 携带检查后 plan 的实际 history、全局字节交接、独立 ABI 初始化及全称/逐输入非空洞性契约组合已接入 | MoE 应用与跨启动 tensormap 协议待完成；当前明确拒绝 TMA |
 
-已迁移 **2 个 Kernel**：TwoThreadAdd、SimpleMegakernel。两者各自具备全称正确性、每个满足 Pre 的启动的同图一致且完成执行见证，以及 Pre 可满足性；本次模型扩展后已重新检查。旧 Kernel 的各部分仍放在各自目录。
+已迁移 **2 个 Kernel**：TwoThreadAdd、SimpleMegakernel。两者各自具备全称正确性、每个满足 Pre 的启动的同图一致且完成执行见证，以及 Pre 可满足性；本轮新增接入后已再次通过完整回归。旧 Kernel 的各部分仍放在各自目录。
 
 ldmatrix 核心修正：未供应行地址的 sm80+ 线程保留真实可选地址解析，允许闲置操作数不是 shared 地址；所有被实际使用的数据访问继续检查分配、空间、所有权和对齐。此修正不开放 sm75，也不声称已经证明外部 UB 前提。
 
@@ -90,7 +90,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.Functions](../../Common/Functions.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Address](../../Common/PTX/Address.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Addressing](../../Common/PTX/Addressing.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
-| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留 |
+| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 基础指令与同步 MMA、ldmatrix、受保护 WGMMA 及其 fence/commit/full-wait 控制；未完成的同步/proxy/异步复制协议仍明确拒绝；所有组件约束保留 |
 | [Common.PTX.Arithmetic](../../Common/PTX/Arithmetic.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
 | [Common.PTX.AsyncCompletionProvenance](../../Common/PTX/AsyncCompletionProvenance.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.AsyncCopy](../../Common/PTX/AsyncCopy.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
@@ -109,7 +109,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.Communication](../../Common/PTX/Communication.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Completion](../../Common/PTX/Completion.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.ComponentConsistency](../../Common/PTX/ComponentConsistency.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
-| [Common.PTX.Consistency](../../Common/PTX/Consistency.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留 |
+| [Common.PTX.Consistency](../../Common/PTX/Consistency.lean) | 是 | 统一基础准入 | 基础指令与同步 MMA、ldmatrix、受保护 WGMMA 及其 fence/commit/full-wait 控制；未完成的同步/proxy/异步复制协议仍明确拒绝；所有组件约束保留 |
 | [Common.PTX.CopyAwareCausality](../../Common/PTX/CopyAwareCausality.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.CopyMBarrier](../../Common/PTX/CopyMBarrier.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.CopyMBarrierDataRules](../../Common/PTX/CopyMBarrierDataRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
@@ -169,18 +169,29 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.Unified](../../Common/PTX/Unified.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
 | [Common.PTX.Value](../../Common/PTX/Value.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Verify](../../Common/PTX/Verify.lean) | 独立检查 | 审计 | 脚本独立检查，不是运行语义 |
-| [Common.PTX.WgmmaControl](../../Common/PTX/WgmmaControl.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaDescriptor](../../Common/PTX/WgmmaDescriptor.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaFragments](../../Common/PTX/WgmmaFragments.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaLayout](../../Common/PTX/WgmmaLayout.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaMachine](../../Common/PTX/WgmmaMachine.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaMatrices](../../Common/PTX/WgmmaMatrices.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaOperandMap](../../Common/PTX/WgmmaOperandMap.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaOrdering](../../Common/PTX/WgmmaOrdering.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaProtocol](../../Common/PTX/WgmmaProtocol.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaProtocolCore](../../Common/PTX/WgmmaProtocolCore.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaRegisters](../../Common/PTX/WgmmaRegisters.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
-| [Common.PTX.WgmmaTypes](../../Common/PTX/WgmmaTypes.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaControl](../../Common/PTX/WgmmaControl.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaDescriptor](../../Common/PTX/WgmmaDescriptor.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaFragments](../../Common/PTX/WgmmaFragments.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaLayout](../../Common/PTX/WgmmaLayout.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaMachine](../../Common/PTX/WgmmaMachine.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaMatrices](../../Common/PTX/WgmmaMatrices.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaOperandMap](../../Common/PTX/WgmmaOperandMap.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaOrdering](../../Common/PTX/WgmmaOrdering.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaProtocol](../../Common/PTX/WgmmaProtocol.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaProtocolCore](../../Common/PTX/WgmmaProtocolCore.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaRegisters](../../Common/PTX/WgmmaRegisters.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaTypes](../../Common/PTX/WgmmaTypes.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.AtomicDataRules](../../Common/PTX/AtomicDataRules.lean) | 是 | 来源引理 | SimpleMegakernel 实际依赖：任意成功公共原子求值的原始地址、oracle 旧值/类型、实际参数/替换操作数、newValue 计算、字节编码、RMW 读写构造器、空间/属性/形状守卫及下一状态；并证明这些条件重建同一次求值。未新增语义假设。 |
+| [Common.PTX.AtomicOrderingRules](../../Common/PTX/AtomicOrderingRules.lean) | 是 | 需求驱动共享证明 | 当前具体 Kernel 原子证明所需通用顺序引理 |
+| [Common.PTX.FiniteRules](../../Common/PTX/FiniteRules.lean) | 是 | 矩阵求值数据连接 | 实际 MMA 数据、事件或寄存器连接需要的通用定义和引理；待本轮完整回归 |
+| [Common.PTX.LdMatrixDataRules](../../Common/PTX/LdMatrixDataRules.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.MatrixRegisterRules](../../Common/PTX/MatrixRegisterRules.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.MmaDataRules](../../Common/PTX/MmaDataRules.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.MmaExecutionRules](../../Common/PTX/MmaExecutionRules.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.PlainEventRules](../../Common/PTX/PlainEventRules.lean) | 是 | 按需共享引理 | 基础 Kernel 共同见证所需：从实际事件类别证明未使用扩展的全部协议，保留完整 cause 并在实际 PO/API/RF 界条件下证明方向界；未修改或省略任何一致性字段 |
+| [Common.PTX.Sequential](../../Common/PTX/Sequential.lean) | 是 | 顺序组合 | 同一统一 Consistent/Complete 的顺序 history、实际 Observer 全局交接、独立 ABI 初始化与契约组合；TMA 明确拒绝，完整回归已通过 |
+| [Common.PTX.WgmmaDataRules](../../Common/PTX/WgmmaDataRules.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
+| [Common.PTX.WgmmaExecutionRules](../../Common/PTX/WgmmaExecutionRules.lean) | 是 | 统一矩阵机制 | dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证 |
 | [Common.PTX](../../Common/PTX.lean) | 是 | 公共入口 | 导入模型；不等于完成支持范围 |
 
 

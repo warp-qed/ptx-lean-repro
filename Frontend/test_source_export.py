@@ -86,6 +86,13 @@ class SourceExport(unittest.TestCase):
 
 
 
+    def test_wgmma_register_and_shared_forms_to_unified_admission(self):
+        # Syntax decoding and capability admission only; this is not a kernel
+        # correctness or execution-existence claim.
+        source=(ROOT/"Tests/Frontend/fixtures/Wgmma.ptx").read_text(encoding="utf-8")
+        assertions="open PTX.Model\ndef ExportFixture.Test.wgmmaTags (program : List Instruction) : List Nat :=\n  program.map (fun instruction=>match instruction.opcode with\n    | .wgmmaFence=>0\n    | .wgmma spec=>match spec.a with | .registers _=>1 | .shared ..=>2\n    | .asyncCommit .wgmma=>3\n    | .asyncWait wait=>if wait.family==.wgmma && wait.completion==.full && wait.pending==0 then 4 else 9\n    | .scalar .exit=>5\n    | _=>9)\ntheorem ExportFixture.Test.source_wgmma_forms_preserved :\n    (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).map\n      ExportFixture.Test.wgmmaTags=.ok [0,1,2,3,4,5] := rfl\ntheorem ExportFixture.Test.source_wgmma_program_admitted :\n    (match PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 [] with\n      | .ok program=>(checkFoundationProgram program).toOption.isSome=true\n      | .error _=>False) := by\n  rfl\n#print axioms ExportFixture.Test.source_wgmma_forms_preserved\n#print axioms ExportFixture.Test.source_wgmma_program_admitted\n"
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_tma_source_body_to_actual_execution_and_object_protocols(self):
         # Source parsing/export remains an external trust boundary. Lean checks
         # the resulting body against the same program whose real execution and

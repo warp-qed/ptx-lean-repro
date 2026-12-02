@@ -49,7 +49,7 @@
     {
       "repository": "https://github.com/NVIDIA/cutlass",
       "revision": "3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc",
-      "role": "Auxiliary reference for descriptor/swizzle unit checks; PTX ISA 9.4 remains normative",
+      "role": "Auxiliary NVIDIA descriptor/swizzle and WGMMA operand/control reference; PTX ISA 9.4 remains normative",
       "files": [
         {
           "path": "include/cute/swizzle.hpp",
@@ -80,6 +80,12 @@
           "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/pointer_swizzle.hpp",
           "sha256": "2ad82140e2596ce418c91c64ee0b1dd0c823233ba36cc961e0fc32ac421fa751",
           "file": "cutlass-include_cute_pointer_swizzle.hpp"
+        },
+        {
+          "path": "include/cute/arch/mma_sm90_gmma.hpp",
+          "url": "https://raw.githubusercontent.com/NVIDIA/cutlass/3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc/include/cute/arch/mma_sm90_gmma.hpp",
+          "sha256": "3c7eb20a05841cb2e8ebf6de16c1c2451b1a315e9398a66f9ef45f5b69639108",
+          "file": "cutlass-include_cute_arch_mma_sm90_gmma.hpp"
         }
       ],
       "name": "NVIDIA CUTLASS descriptor and CuTe swizzle reference"

@@ -1,0 +1,17 @@
+.version 8.0
+.target sm_90a
+.address_size 64
+.visible .entry wgmma_decode_fixture() {
+.reg .f32 %d<4>;
+.reg .b32 %a<4>;
+.reg .b64 %da, %db;
+.reg .pred %p;
+wgmma.fence.sync.aligned;
+wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16
+  {%d0,%d1,%d2,%d3},{%a0,%a1,%a2,%a3},%db,%p,1,-1,1;
+wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16
+  {%d0,%d1,%d2,%d3},%da,%db,0,-1,1,1,0;
+wgmma.commit_group.sync.aligned;
+wgmma.wait_group.sync.aligned 0;
+ret;
+}

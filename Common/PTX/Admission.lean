@@ -86,6 +86,17 @@ def foundationLdMatrixForm (spec : LdMatrixInstruction) : Bool :=
     (spec.space == .generic || spec.space == .sharedCTA) &&
     decide (((List.finRange spec.count.registers).map spec.destination).Nodup)
 
+def foundationWgmmaForm (spec : WgmmaInstruction) : Bool :=
+  spec.format.isHalf &&
+    decide (((List.finRange spec.n.accumulators).map spec.destination).Nodup) &&
+    (match spec.scaleD with
+      | .register _ | .immediate (.predicate _)=>true
+      | .immediate (.bits _ value)=>value.toNat=0 || value.toNat=1
+      | _=>false)
+
+def foundationWgmmaWaitForm (wait : AsyncWait) : Bool :=
+  wait.family==.wgmma && wait.completion==.full && decide (wait.pending<8)
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -102,12 +113,18 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .cpAsync .. | .copyWaitAll => some "ordinary async-copy protocol admission has not been connected"
   | .bulkCopy .. | .copyMBarrier .. | .tma2D .. =>
       some "bulk/TMA/copy-mbarrier protocol admission has not been connected"
-  | .wgmma .. | .wgmmaFence => some "WGMMA protocol admission has not been connected"
+  | .wgmma spec =>
+      if foundationWgmmaForm spec then none else some "unsupported dense half-to-f32 WGMMA form"
+  | .wgmmaFence => none
   | .mma16816 spec =>
       if foundationMmaForm spec then none else some "unsupported synchronous m16n8k16 form"
   | .ldMatrix spec =>
       if foundationLdMatrixForm spec then none else some "unsupported m8n8.b16 ldmatrix form"
-  | .asyncCommit .. | .asyncWait .. => some "async group admission has not been connected"
+  | .asyncCommit .wgmma => none
+  | .asyncCommit _ => some "non-WGMMA async group admission has not been connected"
+  | .asyncWait wait =>
+      if foundationWgmmaWaitForm wait then none
+      else some "unsupported async-wait family, completion mode or pending count"
   | .fence .. | .proxyFence .. | .aliasFence =>
       some "fence/proxy/alias admission has not been connected"
   | .barrier .. => some "CTA barrier protocol admission has not been connected"

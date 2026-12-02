@@ -11,3 +11,4 @@ import Frontend.Entry
 import Frontend.Parameters
 import Frontend.Matrix
 import Frontend.MatrixContext
+import Frontend.Wgmma

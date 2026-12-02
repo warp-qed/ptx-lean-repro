@@ -189,8 +189,9 @@
       ],
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
-      "lean_build_passed": true
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "complete consistency and observer assembly",
@@ -401,13 +402,13 @@
       "implementation": "partial_raw_fields_canonical_offsets_position_dependent_byte_address_formula",
       "connected_to_step": false,
       "connected_to_event_graph": false,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "nonzero base pattern-origin interpretation requires semantic review",
-        "no complete WGMMA data/result protocol"
-      ]
+        "nonzero base pattern-origin interpretation requires semantic review"
+      ],
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "shared layout component regression tests",
@@ -472,9 +473,10 @@
       "implementation": "all_32_N_shapes_cover_and_unique_via_kernel_checked_inverse",
       "connected_to_step": false,
       "connected_to_event_graph": false,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA sync aligned control protocol",
@@ -485,13 +487,13 @@
       "implementation": "partial_actual_fence_commit_wait_control_backend_and_group_participation",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "guarded product and full Consistent not connected",
         "semantic correspondence pending"
-      ]
+      ],
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "unified execution register operand-use reconstruction",
@@ -512,14 +514,18 @@
       "module": "Tests/MemoryModel/Wgmma.lean",
       "implementation": "ten_boundary_raw_pointer_guard_and_control_tests_not_end_to_end",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connected_to_consistent": true,
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA collective shared operand read partition",
       "module": "Common/PTX/WgmmaOperandMap.lean",
       "implementation": "cover_and_unique_logical_B_read_partition_all_N_shapes",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connected_to_consistent": true,
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA actual input and symbolic result instruction backend",
@@ -527,14 +533,14 @@
       "implementation": "partial_half_bfloat_f32_accum_register_or_shared_A_shared_B_real_reads_oracle_D",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "guarded result component not connected to full Consistent",
         "nonzero base address correspondence pending",
         "other dtype and K-shape families not implemented"
-      ]
+      ],
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA input group and recorded byte-read protocol",
@@ -542,23 +548,28 @@
       "implementation": "partial_actual_group_descriptors_input_reads_no_result_constraint",
       "connected_to_step": null,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA actual fragment matrix arithmetic",
       "module": "Common/PTX/WgmmaMatrices.lean",
       "implementation": "real_input_reconstruction_sign_scale_and_product_theorem",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connected_to_consistent": true,
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA data component regressions",
       "module": "Tests/MemoryModel/WgmmaData.lean",
       "implementation": "eight_register_metadata_and_matrix_arithmetic_component_tests",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connected_to_consistent": true,
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA computed register fence and group-wait lifetime guard",
@@ -566,9 +577,10 @@
       "implementation": "partial_actual_register_uses_fence_and_required_group_same_shape_accumulator_exception",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "proxy fence instruction lowering and endpoint coverage",
@@ -596,7 +608,9 @@
       "module": "Tests/MemoryModel/WgmmaRegisters.lean",
       "implementation": "six_shape_fragment_alias_and_register_set_tests_not_end_to_end",
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connected_to_consistent": true,
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "bulk own-completion event and validated phase-history regressions",
@@ -613,13 +627,14 @@
       "implementation": "partial_same_cta_or_explicit_destination_proxy_bridge_bulk_to_wgmma_completion_reuse_and_copy_cause_inclusion",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
         "full cross-CTA async operand correspondence pending; explicit completion/generic/local-fence path implemented",
         "full directional proxy-pattern assembly pending"
-      ]
+      ],
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA guarded matrix result protocol",
@@ -627,22 +642,23 @@
       "implementation": "partial_actual_collectives_computed_register_and_memory_guard_and_real_fragment_product",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "guard correspondence and full Consistent pending",
         "m64nNk16 f16/bf16 to f32 forms only in this backend"
-      ]
+      ],
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "WGMMA event-path and wait-rank regressions",
       "module": "Tests/MemoryModel/WgmmaOrdering.lean",
       "implementation": "twelve_component_proofs_not_full_consistent",
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "asynchronous API completion and observer causality",
@@ -851,9 +867,10 @@
       "implementation": "partial_nontransitive_copy_completion_generic_suffix_and_actual_reader_cta_proxy_bridge_with_scope_and_byte_coverage",
       "connected_to_event_graph": true,
       "connected_to_component_consistency": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
-      "semantic_review": "pending"
+      "semantic_review": "pending",
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "remote bulk WGMMA completion scope and proxy regressions",
@@ -1141,14 +1158,15 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_component_consistency": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
         "actual evaluator and contextual graph provenance are proved",
         "not a descriptor-cache refresh or transitive data-to-control BC edge",
         "full ISA correspondence final Consistent and kernel migration pending"
-      ]
+      ],
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending."
     },
     {
       "name": "TMA descriptor completion and reuse regressions",
@@ -1979,6 +1997,48 @@
         "supports the admitted foundational opcode families; no new extension semantics or memory consistency assumptions",
         "needed by TwoThreadAdd real parameter read membership and subsequent kernel migration"
       ]
+    },
+    {
+      "name": "WGMMA actual data and guarded protocol bridge",
+      "module": "Common/PTX/WgmmaDataRules.lean",
+      "implementation": "actual_bidirectional_operand_oracle_event_register_snapshot_and_original_guarded_result",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "full_regression_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "Full paper scope, application closures and semantic correspondence remain incomplete."
+      ]
+    },
+    {
+      "name": "WGMMA complete-run graph bridge",
+      "module": "Common/PTX/WgmmaExecutionRules.lean",
+      "implementation": "actual_complete_run_event_and_same_consistent_group_guarded_result",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "full_regression_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "Full paper scope, application closures and semantic correspondence remain incomplete."
+      ]
+    },
+    {
+      "name": "single-stream sequential execution",
+      "module": "Common/PTX/Sequential.lean",
+      "implementation": "checked_static_plan_actual_global_handoff_separate_private_initialization_and_contract_composition_TMA_rejected",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "full_regression_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "Full paper scope, application closures and semantic correspondence remain incomplete."
+      ]
     }
   ],
   "development_priority": [
@@ -1992,7 +2052,7 @@
   "unified_entry": {
     "module": "Common/PTX/Consistency.lean",
     "admission": "Common/PTX/Admission.lean",
-    "scope": "integer/predicate/scalar memory/integer atomics, supported synchronous m16n8k16 MMA and m8n8.b16 ldmatrix forms",
+    "scope": "integer/predicate/scalar integer memory/atomics, supported synchronous MMA, ldmatrix and dense half-to-f32 WGMMA with fence/commit/full-wait controls",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md"
@@ -2019,7 +2079,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T14:50:16.278669+00:00",
+      "last_revalidated_at_utc": "2026-12-02T15:31:09.756666+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
     },
     "SimpleMegakernel": {
@@ -2047,7 +2107,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T14:50:16.278669+00:00"
+      "last_revalidated_at_utc": "2026-12-02T15:31:09.756666+00:00"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2090,8 +2150,8 @@
     "ldmatrix_frontend": "full_regression_passed_2026-12-02T14:50:16.278669+00:00",
     "ldmatrix_admission": "full_regression_passed_2026-12-02T14:50:16.278669+00:00",
     "ldmatrix_data_link": "full_regression_passed_2026-12-02T14:50:16.278669+00:00",
-    "wgmma_admission": false,
-    "sequential_composition": "pending",
+    "wgmma_admission": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
+    "sequential_composition": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
     "ldmatrix_unused_row_review": {
       "state": "corrected_core_and_concrete_regressions_full_regression_passed_2026-12-02T14:50:16.278669+00:00",
       "source": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#warp-level-matrix-instructions-ldmatrix",
@@ -2099,6 +2159,13 @@
       "representation": "Actual Option ByteAddress; resolve/own/align only supplying lanes; all used scalar data accesses remain validated",
       "target_scope": "paper Ampere/Hopper sm_80+; sm_75 UB premise and whole-target inclusion not certified"
     },
-    "mma_actual_completed_execution_link": "full_regression_passed_2026-12-02T14:50:16.278669+00:00"
+    "mma_actual_completed_execution_link": "full_regression_passed_2026-12-02T14:50:16.278669+00:00",
+    "wgmma_actual_data_protocol": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
+    "wgmma_frontend": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
+    "sequential_scope": "same stream, distinct launches, stable global allocation mapping, actual observer byte handoff and private ABI initialization; TMA instructions explicitly rejected until separate cross-launch tensormap protocol exists",
+    "wgmma_complete_run_link": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
+    "scalar_float_admission": "pending",
+    "wgmma_source_correspondence": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
+    "wgmma_pending_profile_reference": "CUTLASS 3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc mma_sm90_gmma.hpp:54-65; wrapper-supported N=0..7, distinct from the PTX prose which only says integer constant"
   }
 }

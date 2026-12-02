@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "0de8bf8b2e0b15a9315979aca2f8204555d23b0c",
+  "snapshot_base_commit": "215b9138ed3c6e215ebb0cdf2152804305bf94f6",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -12,6 +12,92 @@
       "semantic_correspondence_certified": false,
       "imports": [
         "Std"
+      ]
+    },
+    {
+      "module": "Common.PTX",
+      "path": "Common/PTX.lean",
+      "source_sha256": "54f1d330ca5651c27a38970e58f0dd848197e7068520c6de79113af9f884ee32",
+      "public_root_reachable": true,
+      "integration_group": "公共入口",
+      "assessment": "导入模型；不等于完成支持范围",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Relations",
+        "Common.PTX.Address",
+        "Common.PTX.Scope",
+        "Common.PTX.Value",
+        "Common.PTX.ByteGraph",
+        "Common.PTX.MemoryLaws",
+        "Common.PTX.Communication",
+        "Common.PTX.Observer",
+        "Common.PTX.Launch",
+        "Common.PTX.Event",
+        "Common.PTX.Ordering",
+        "Common.PTX.ProxyOrdering",
+        "Common.PTX.Barrier",
+        "Common.PTX.Codec",
+        "Common.PTX.Arithmetic",
+        "Common.PTX.Instruction",
+        "Common.PTX.Machine",
+        "Common.PTX.Addressing",
+        "Common.PTX.Memory",
+        "Common.PTX.Atomic",
+        "Common.PTX.Unified",
+        "Common.PTX.Execution",
+        "Common.PTX.Observation",
+        "Common.PTX.Shuffle",
+        "Common.PTX.AsyncGroups",
+        "Common.PTX.MBarrierCounts",
+        "Common.PTX.MBarrierLife",
+        "Common.PTX.MBarrierProtocol",
+        "Common.PTX.MemoryAxioms",
+        "Common.PTX.CopyOrdering",
+        "Common.PTX.MmaFragments",
+        "Common.PTX.MmaProtocol",
+        "Common.PTX.LdMatrixProtocol",
+        "Common.PTX.BulkCompletion",
+        "Common.PTX.CopyMBarrierProtocol",
+        "Common.PTX.WgmmaLayout",
+        "Common.PTX.CopyAwareCausality",
+        "Common.PTX.WgmmaControl",
+        "Common.PTX.RegisterAccess",
+        "Common.PTX.WgmmaProtocolCore",
+        "Common.PTX.WgmmaRegisters",
+        "Common.PTX.WgmmaProtocol",
+        "Common.PTX.Completion",
+        "Common.PTX.ComponentConsistency",
+        "Common.PTX.SpecialRegisters",
+        "Common.PTX.MemorySpaceRules",
+        "Common.PTX.MemoryAccessRules",
+        "Common.PTX.TmaExecutionRules",
+        "Common.PTX.BulkExecutionRules",
+        "Common.PTX.BulkDataRules",
+        "Common.PTX.TmaEventProvenance",
+        "Common.PTX.AsyncCompletionProvenance",
+        "Common.PTX.TmaDataRules",
+        "Common.PTX.CpAsyncDataRules",
+        "Common.PTX.CausalityAbsenceRules",
+        "Common.PTX.CpAsyncVisibility",
+        "Common.PTX.CopyMBarrierDataRules",
+        "Common.PTX.BulkByteTransport",
+        "Common.PTX.CopyWaitCausalityRules",
+        "Common.PTX.MemoryDataRules",
+        "Common.PTX.RunRules",
+        "Common.PTX.Admission",
+        "Common.PTX.Consistency",
+        "Common.PTX.RunEventRules",
+        "Common.PTX.PlainEventRules",
+        "Common.PTX.AtomicDataRules",
+        "Common.PTX.AtomicOrderingRules",
+        "Common.PTX.FiniteRules",
+        "Common.PTX.MatrixRegisterRules",
+        "Common.PTX.MmaDataRules",
+        "Common.PTX.LdMatrixDataRules",
+        "Common.PTX.MmaExecutionRules",
+        "Common.PTX.Sequential",
+        "Common.PTX.WgmmaDataRules",
+        "Common.PTX.WgmmaExecutionRules"
       ]
     },
     {
@@ -41,10 +127,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "a1aba59b5dc0199f803211b77e3f8479dc22f0ab3e43436426444ba36f627027",
+      "source_sha256": "636610e281d5bd07cc7a68e2b5480ca5914c49fc37a392fd8de12c070995ec02",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留",
+      "assessment": "基础指令与同步 MMA、ldmatrix、受保护 WGMMA 及其 fence/commit/full-wait 控制；未完成的同步/proxy/异步复制协议仍明确拒绝；所有组件约束保留",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -317,7 +403,7 @@
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留",
+      "assessment": "基础指令与同步 MMA、ldmatrix、受保护 WGMMA 及其 fence/commit/full-wait 控制；未完成的同步/proxy/异步复制协议仍明确拒绝；所有组件约束保留",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Admission",
@@ -956,13 +1042,14 @@
       "integration_group": "来源引理",
       "assessment": "从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序",
       "semantic_correspondence_certified": false,
-      "source_sha256": "3e66ae3fd293efc9c67de2598d52622b1d03cdf2fad39e7bd5cd3b9e49bdb595",
+      "source_sha256": "e88871ec8e5d3e1bf58fc41de906ddb7a3c44cb60694af0470423159962592dc",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
         "Common.PTX.MemoryDataRules",
         "Common.PTX.MmaDataRules",
-        "Common.PTX.LdMatrixDataRules"
+        "Common.PTX.LdMatrixDataRules",
+        "Common.PTX.WgmmaDataRules"
       ]
     },
     {
@@ -987,6 +1074,18 @@
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Address"
+      ]
+    },
+    {
+      "module": "Common.PTX.Sequential",
+      "path": "Common/PTX/Sequential.lean",
+      "source_sha256": "d83c9ea215b0ed8818a5cbe98dbd945344b4c6be55424298d62d81b1750a8706",
+      "public_root_reachable": true,
+      "integration_group": "顺序组合",
+      "assessment": "同一统一 Consistent/Complete 的顺序 history、实际 Observer 全局交接、独立 ABI 初始化与契约组合；TMA 明确拒绝，完整回归已通过",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Consistency"
       ]
     },
     {
@@ -1179,8 +1278,8 @@
       "path": "Common/PTX/WgmmaControl.lean",
       "source_sha256": "e3274a97b9648c5b03e8a9e0da6781ed2739fd8f95f91c01c06ecc818640a906",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Ordering",
@@ -1188,15 +1287,45 @@
       ]
     },
     {
+      "module": "Common.PTX.WgmmaDataRules",
+      "path": "Common/PTX/WgmmaDataRules.lean",
+      "source_sha256": "e5d68918315abdb34400c28057c53939c9efd98f44406ba4e0e6382658d10eba",
+      "public_root_reachable": true,
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaMachine",
+        "Common.PTX.WgmmaProtocol",
+        "Common.PTX.FiniteRules",
+        "Common.PTX.MatrixRegisterRules"
+      ]
+    },
+    {
       "module": "Common.PTX.WgmmaDescriptor",
       "path": "Common/PTX/WgmmaDescriptor.lean",
       "source_sha256": "7c48dc245db478f17e8d028f0daea6b0cb45df82f66d379ef6fc792691168b77",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Swizzle"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaExecutionRules",
+      "path": "Common/PTX/WgmmaExecutionRules.lean",
+      "source_sha256": "e7790b3121476fbb5cd4dbcf6130daac808f3f8e519ed2edde337c61566efaf5",
+      "public_root_reachable": true,
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Consistency",
+        "Common.PTX.RunRules",
+        "Common.PTX.RunEventRules",
+        "Common.PTX.WgmmaDataRules"
       ]
     },
     {
@@ -1204,8 +1333,8 @@
       "path": "Common/PTX/WgmmaFragments.lean",
       "source_sha256": "e85322ac6b0b1e285f747b850845df01b98fcf69da6a8ceb0220f65f80b97799",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.MmaFragments"
@@ -1216,8 +1345,8 @@
       "path": "Common/PTX/WgmmaLayout.lean",
       "source_sha256": "18a0b43f0d370e3e5e18c45976f942d59c9ec9bceecbfca309d09784eb13fa1f",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaDescriptor"
@@ -1228,8 +1357,8 @@
       "path": "Common/PTX/WgmmaMachine.lean",
       "source_sha256": "5e404c2fc43585b6d79b6894d7bf42b6237d16a6d399cb2e1318cf15c40e518c",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Memory",
@@ -1243,8 +1372,8 @@
       "path": "Common/PTX/WgmmaMatrices.lean",
       "source_sha256": "ed49672b891cc29df140f4c3a66a20c8b9d306adb1247038c6ace06b017913bf",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaTypes",
@@ -1257,8 +1386,8 @@
       "path": "Common/PTX/WgmmaOperandMap.lean",
       "source_sha256": "fe697e595fd81cea1d3b8cda482397cf9c96d896461f3b5f091cdcaf2bec9b7f",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaFragments"
@@ -1269,8 +1398,8 @@
       "path": "Common/PTX/WgmmaOrdering.lean",
       "source_sha256": "0c6037af5023ca29d3946a6eb5e32a8e24b00179b81e5ae2a41aa589f97fcf89",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.CopyAwareCausality",
@@ -1282,8 +1411,8 @@
       "path": "Common/PTX/WgmmaProtocol.lean",
       "source_sha256": "e9dd5b1fc8ae3a109991f5063da6b72de9c7b19dfe63203ee832be130c042114",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaRegisters",
@@ -1296,8 +1425,8 @@
       "path": "Common/PTX/WgmmaProtocolCore.lean",
       "source_sha256": "c872b13d8cdd0d5c6c3939791886a30fa08142b6c8b3bbd6a5702c76f8bca948",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaControl",
@@ -1311,8 +1440,8 @@
       "path": "Common/PTX/WgmmaRegisters.lean",
       "source_sha256": "23d3178ff2586560e1521e204a3c48bba8aec52c9bb428d780324f7e8152f771",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaProtocolCore",
@@ -1324,98 +1453,15 @@
       "path": "Common/PTX/WgmmaTypes.lean",
       "source_sha256": "7bf8b2c054b9b13bd990c9fbd0123110e19abaa6a3632efd0b11aa7bf14bef7b",
       "public_root_reachable": true,
-      "integration_group": "WGMMA",
-      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "integration_group": "统一矩阵机制",
+      "assessment": "dense half/BF16-to-f32 m64nNk16、原保护结果规则与实际执行/图已接入；fence/commit/full-wait 统一控制；完整回归已通过；语义对应仍未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaFragments",
         "Common.PTX.WgmmaDescriptor",
         "Common.PTX.Instruction"
       ]
-    },
-    {
-      "module": "Common.PTX",
-      "path": "Common/PTX.lean",
-      "source_sha256": "6d99b4cafbd6516304431cfd2e3c96acccd6c360e37d29279fda330a45e4b54e",
-      "public_root_reachable": true,
-      "integration_group": "公共入口",
-      "assessment": "导入模型；不等于完成支持范围",
-      "semantic_correspondence_certified": false,
-      "imports": [
-        "Common.PTX.Relations",
-        "Common.PTX.Address",
-        "Common.PTX.Scope",
-        "Common.PTX.Value",
-        "Common.PTX.ByteGraph",
-        "Common.PTX.MemoryLaws",
-        "Common.PTX.Communication",
-        "Common.PTX.Observer",
-        "Common.PTX.Launch",
-        "Common.PTX.Event",
-        "Common.PTX.Ordering",
-        "Common.PTX.ProxyOrdering",
-        "Common.PTX.Barrier",
-        "Common.PTX.Codec",
-        "Common.PTX.Arithmetic",
-        "Common.PTX.Instruction",
-        "Common.PTX.Machine",
-        "Common.PTX.Addressing",
-        "Common.PTX.Memory",
-        "Common.PTX.Atomic",
-        "Common.PTX.Unified",
-        "Common.PTX.Execution",
-        "Common.PTX.Observation",
-        "Common.PTX.Shuffle",
-        "Common.PTX.AsyncGroups",
-        "Common.PTX.MBarrierCounts",
-        "Common.PTX.MBarrierLife",
-        "Common.PTX.MBarrierProtocol",
-        "Common.PTX.MemoryAxioms",
-        "Common.PTX.CopyOrdering",
-        "Common.PTX.MmaFragments",
-        "Common.PTX.MmaProtocol",
-        "Common.PTX.LdMatrixProtocol",
-        "Common.PTX.BulkCompletion",
-        "Common.PTX.CopyMBarrierProtocol",
-        "Common.PTX.WgmmaLayout",
-        "Common.PTX.CopyAwareCausality",
-        "Common.PTX.WgmmaControl",
-        "Common.PTX.RegisterAccess",
-        "Common.PTX.WgmmaProtocolCore",
-        "Common.PTX.WgmmaRegisters",
-        "Common.PTX.WgmmaProtocol",
-        "Common.PTX.Completion",
-        "Common.PTX.ComponentConsistency",
-        "Common.PTX.SpecialRegisters",
-        "Common.PTX.MemorySpaceRules",
-        "Common.PTX.MemoryAccessRules",
-        "Common.PTX.TmaExecutionRules",
-        "Common.PTX.BulkExecutionRules",
-        "Common.PTX.BulkDataRules",
-        "Common.PTX.TmaEventProvenance",
-        "Common.PTX.AsyncCompletionProvenance",
-        "Common.PTX.TmaDataRules",
-        "Common.PTX.CpAsyncDataRules",
-        "Common.PTX.CausalityAbsenceRules",
-        "Common.PTX.CpAsyncVisibility",
-        "Common.PTX.CopyMBarrierDataRules",
-        "Common.PTX.BulkByteTransport",
-        "Common.PTX.CopyWaitCausalityRules",
-        "Common.PTX.MemoryDataRules",
-        "Common.PTX.RunRules",
-        "Common.PTX.Admission",
-        "Common.PTX.Consistency",
-        "Common.PTX.RunEventRules",
-        "Common.PTX.PlainEventRules",
-        "Common.PTX.AtomicDataRules",
-        "Common.PTX.AtomicOrderingRules",
-        "Common.PTX.FiniteRules",
-        "Common.PTX.MatrixRegisterRules",
-        "Common.PTX.MmaDataRules",
-        "Common.PTX.LdMatrixDataRules",
-        "Common.PTX.MmaExecutionRules"
-      ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T14:50:16.278669+00:00"
+  "last_full_regression_utc": "2026-12-02T15:31:09.756666+00:00"
 }

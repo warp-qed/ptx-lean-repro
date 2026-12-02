@@ -72,3 +72,6 @@ import Common.PTX.MatrixRegisterRules
 import Common.PTX.MmaDataRules
 import Common.PTX.LdMatrixDataRules
 import Common.PTX.MmaExecutionRules
+import Common.PTX.Sequential
+import Common.PTX.WgmmaDataRules
+import Common.PTX.WgmmaExecutionRules
