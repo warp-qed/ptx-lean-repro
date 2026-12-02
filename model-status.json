@@ -189,13 +189,17 @@
     },
     {
       "name": "async copy completion groups",
-      "implementation": "partial_actual_cp_async_backend_event_query_and_zero_padding_theorems_with_group_ordering",
+      "implementation": "ordinary_cp_async_actual_data_groups_cause_and_fail_closed_admission_full_regression_passed",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/AsyncCopy.lean",
         "Common/PTX/CopyOrdering.lean"
       ],
-      "known_limitations": []
+      "known_limitations": [],
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "connection_scope": "Ordinary cp.async only; bulk/TMA/copy-mbarrier remain explicitly unadmitted. All 22 original constraints retained."
     },
     {
       "name": "TMA and mbarrier",
@@ -221,7 +225,7 @@
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "lean_build_passed": true,
-      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
+      "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; latest full regression passed 2026-12-02T22:00:21.723851+00:00. Full semantic correspondence remains uncertified.",
       "known_limitations": []
     },
     {
@@ -2164,7 +2168,7 @@
   "unified_entry": {
     "module": "Common/PTX/Consistency.lean",
     "admission": "Common/PTX/Admission.lean",
-    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, full-CTA sync with same-invocation arrival/return generation, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control",
+    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, full-CTA sync with same-invocation arrival/return generation, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control, ordinary cp.async ca/cg and copy-family commit/full-wait/wait_all",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md",
@@ -2195,7 +2199,7 @@
     ],
     "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened.",
     "current_tree_revalidation_pending": false,
-    "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00"
+    "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00"
   },
   "kernel_migration_progress": {
     "TwoThreadAdd": {
@@ -2219,7 +2223,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
       "current_tree_revalidation_pending": false
     },
@@ -2248,7 +2252,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2261,7 +2265,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2292,7 +2296,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2331,7 +2335,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -2344,7 +2348,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2361,7 +2365,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -2381,7 +2385,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -2463,5 +2467,26 @@
     ],
     "semantic_correspondence_certified": false,
     "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00"
+  },
+  "ordinary_copy_integration": {
+    "dependency": "paper Ampere tiled matmul; reuse existing actual data, group and causality rules",
+    "scope": "ca 4/8/16 or cg16; copy commit/full wait with Nat pending count; wait_all emits actual commit then wait0",
+    "admission": "Common/PTX/Admission.lean",
+    "actual_event_preservation": "Common/PTX/RunEventRules.lean",
+    "retained_proof_bridge": "Tests/Admission/OrdinaryCopyIntegration.lean",
+    "all_existing_constraints_retained": true,
+    "candidate_constraint_field_count": 22,
+    "no_new_observer_or_existence_witness": true,
+    "no_new_wait_count_bound": "Do not transplant the distinct WGMMA wrapper pending<8 condition into ordinary copy.",
+    "validation": "full_regression_passed_2026-12-02T22:29:58.493594+00:00",
+    "semantic_correspondence_certified": false,
+    "still_rejected": [
+      "copy read-only completion",
+      "bulk/TMA/mbarrier admission",
+      "unsupported copy cache/size"
+    ],
+    "next_application": "Ampere tiled matmul",
+    "source_application_dependency": "Ampere lane masks and address shifts; strict b16/b32/b64 logic and ISA-compatible shift types/count widths decoded in Frontend/Scalar.lean.",
+    "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00"
   }
 }

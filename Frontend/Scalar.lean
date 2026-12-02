@@ -27,6 +27,24 @@ def sourceIntegerType (token : String) : M (Bool × IntegerWidth) := do
   | .unsigned .w64 => pure (false,.w64)
   | _ => throw "integer arithmetic requires signed/unsigned 16, 32 or 64 bits"
 
+/-- PTX ISA 9.4 logic/shift types. Counts always use a 32-bit operand;
+left shift accepts raw bit types, and right shift also accepts signed/unsigned. -/
+def sourceBitWidth (token : String) : M IntegerWidth := do
+  match ← sourceScalarType token with
+  | .raw .w16=>pure .w16 | .raw .w32=>pure .w32 | .raw .w64=>pure .w64
+  | _=>throw "bitwise operation requires .b16, .b32 or .b64"
+
+def sourceShiftType (left : Bool) (token : String) : M (Bool × IntegerWidth) := do
+  if left then return (false,← sourceBitWidth token)
+  match ← sourceScalarType token with
+  | .raw .w16 | .unsigned .w16=>pure (false,.w16)
+  | .raw .w32 | .unsigned .w32=>pure (false,.w32)
+  | .raw .w64 | .unsigned .w64=>pure (false,.w64)
+  | .signed .w16=>pure (true,.w16)
+  | .signed .w32=>pure (true,.w32)
+  | .signed .w64=>pure (true,.w64)
+  | _=>throw "right shift requires supported raw/signed/unsigned type"
+
 def destinationRegister (env : OperandEnvironment) (width : Nat) :
     PTX.Syntax.Operand → M Register
   | .register name | .symbol name => typedRegister env.registers width name
@@ -146,6 +164,19 @@ def decodeEntryScalarOpcode (env : OperandEnvironment) (labels : List (String ×
       return .scalar (.compare (← sourceComparison comparison) type dst other
         (← typedSourceOperand env type a) (← typedSourceOperand env type b) none)
   | [operation,ty],[dst,a,b] =>
+      if operation="and" ∨ operation="or" ∨ operation="xor" then
+        let width ← sourceBitWidth ty
+        let op := if operation="and" then IntegerBinary.bitAnd
+          else if operation="or" then .bitOr else .bitXor
+        return .scalar (.integerBinary op false width
+          (← destinationRegister env width.bits dst)
+          (← bitOperand env width.bits a) (← bitOperand env width.bits b))
+      if operation="shl" ∨ operation="shr" then
+        let left := operation=="shl"
+        let (signed,width) ← sourceShiftType left ty
+        return .scalar (.shift left signed width
+          (← destinationRegister env width.bits dst)
+          (← bitOperand env width.bits a) (← bitOperand env 32 b))
       let (signed,width) ← sourceIntegerType ty
       return .scalar (.integerBinary (← integerBinaryName operation) signed width
         (← destinationRegister env width.bits dst)

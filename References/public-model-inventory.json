@@ -140,10 +140,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "849f420c5e6a8328c3992d5808e23255a9b1eaac8188c3c14c47628f8db9c38a",
+      "source_sha256": "0d33c2f5ca30ae6d967aadcd6cec1830e516a992f40f7a57fda701902582da98",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "基础指令、普通 f32/f64 访存、f32/f64 move/有舍入标签的普通 FMA、同步 MMA/ldmatrix/受保护 WGMMA 与控制；其余未连接形式明确拒绝，原全部组件约束保留；本轮完整回归待完成",
+      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -181,7 +181,7 @@
       "source_sha256": "91de37f24480c97e4162b2ea84c5480c1727291b186715a6e2a54be01a7a224c",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "assessment": "普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Memory",
@@ -194,7 +194,7 @@
       "source_sha256": "cb40c998e8159449fb105cd64bd83dea286f4dd3e29f2bb9755b2239c43cb7bb",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "assessment": "普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Ordering"
@@ -255,7 +255,7 @@
       "source_sha256": "8a04432592e7375f331e1bfb68e390f06b5c711f5ea52849d42e93b1bda9d137",
       "public_root_reachable": true,
       "integration_group": "同步通信",
-      "assessment": "全 CTA sync 的原有 readiness/退出豁免与同次调用代次绑定已接入；其他 barrier 形式拒绝，shuffle 独立未准入",
+      "assessment": "full-CTA sync 实际事件、ready、同次调用代次约束已接通并经全量回归；其他 barrier 形式仍拒绝",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Launch",
@@ -428,7 +428,7 @@
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "基础指令、普通 f32/f64 访存、f32/f64 move/有舍入标签的普通 FMA、同步 MMA/ldmatrix/受保护 WGMMA 与控制；其余未连接形式明确拒绝，原全部组件约束保留；本轮完整回归待完成",
+      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Admission",
@@ -495,7 +495,7 @@
       "source_sha256": "fe418c0e2a5aa0405a944b865662c8e6d1d5533fe172a86f08463d46ce711464",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "assessment": "普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.AsyncGroups",
@@ -508,7 +508,7 @@
       "source_sha256": "de97c09bbb19aafe88800d96cc2c1e8700496811bb696d1806f4aa5f25661853",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "assessment": "普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.WgmmaOrdering"
@@ -520,7 +520,7 @@
       "source_sha256": "53343d4be4d7470990e38060b5ac081e9fef1a50b37bcbb3ba8fbc12c6ac004b",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "assessment": "普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.AsyncCopy",
@@ -534,7 +534,7 @@
       "source_sha256": "2be234b2720ab5d95bceb85870f40078cff76b995c0343fbfe730f28f9881e5f",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "assessment": "普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.CpAsyncDataRules",
@@ -1079,10 +1079,11 @@
       "integration_group": "来源引理",
       "assessment": "从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序",
       "semantic_correspondence_certified": false,
-      "source_sha256": "b2381e55e761d7611bc5d0104c3873e48b50639a4df6a0395389055e3ffbfb5d",
+      "source_sha256": "7ce2295081a710c049104f241582da0f522ae406a67ed8ca28a538713747145b",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
+        "Common.PTX.CpAsyncDataRules",
         "Common.PTX.BarrierDataRules",
         "Common.PTX.MemoryDataRules",
         "Common.PTX.MmaDataRules",
@@ -1501,6 +1502,6 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T22:00:21.723851+00:00",
+  "last_full_regression_utc": "2026-12-02T22:29:58.493594+00:00",
   "current_tree_revalidation_pending": false
 }

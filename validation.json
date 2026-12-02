@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T22:00:21.723851+00:00",
+  "checked_at_utc": "2026-12-02T22:29:58.493594+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -6451,6 +6451,26 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.ordinary_copy_commit_events_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.ordinary_copy_events_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.ordinary_copy_wait_all_events_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.ordinary_copy_wait_events_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.pointerBits._sparseCasesOn_1.else_eq": [
       "Classical.choice",
       "Quot.sound",
@@ -8835,6 +8855,36 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.Tests.BitShiftSource.address_shift_decodes_with_32_bit_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.BitShiftSource.lane_mask_decodes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.BitShiftSource.left_shift_integer_suffix_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.BitShiftSource.signed_right_shift_retains_sign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.BitShiftSource.warp_rank_shift_decodes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.Tests.BitShiftSource.wide_shift_count_register_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.Tests.BulkSource.bulk_cache_policy_retained": [
       "Classical.choice",
       "Quot.sound",
@@ -10584,6 +10634,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.foundationOpcodeReason.eq_23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.foundationOpcodeReason.eq_3": [
       "Classical.choice",
       "Quot.sound",
@@ -10619,6 +10674,7 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.foundationOrdinaryCopyWaitForm.eq_1": [],
     "PTX.Model.foundationWgmmaForm._sparseCasesOn_1.else_eq": [
       "Classical.choice",
       "Quot.sound",
@@ -14650,6 +14706,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Tests.CpAsyncSynchronizedExecution.kernel.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Tests.CpAsyncSynchronizedExecution.kind_inventory": [
       "Classical.choice",
       "Quot.sound",
@@ -15779,6 +15840,7 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Tests.CpAsyncWeakExecution.geometry.eq_1": [],
     "PTX.Tests.CpAsyncWeakExecution.graph.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -15819,6 +15881,11 @@
       "propext"
     ],
     "PTX.Tests.CpAsyncWeakExecution.input_site_resolves._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.CpAsyncWeakExecution.kernel.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17241,6 +17308,41 @@
       "propext"
     ],
     "PTX.Tests.MBarrierForms.wait_shared_cluster_qualifier_invalid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.bulk_still_explicitly_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.copy_read_completion_rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.synchronized_kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.synchronized_retained_witness_consistent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.synchronized_universal_correctness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.weak_kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Tests.OrdinaryCopyUnifiedAdmission.weak_retained_witness_consistent": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -31146,6 +31248,11 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Common.PTX.RunEventRules.0.PTX.Model.foundationOpcodeReason.match_1.eq_23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Common.PTX.RunEventRules.0.PTX.Model.foundationOpcodeReason.match_1.eq_3": [
       "Classical.choice",
       "Quot.sound",
@@ -32450,6 +32557,15 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Tests.Admission.OrdinaryCopyIntegration.0.PTX.Tests.CpAsyncWeakExecution.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Tests.Admission.OrdinaryCopyIntegration.0.PTX.Tests.CpAsyncWeakExecution.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Tests.Admission.OrdinaryCopyIntegration.0.PTX.Tests.CpAsyncWeakExecution.memory.match_1.eq_3": [
+      "propext"
+    ],
     "_private.Tests.Execution.BulkData.0.Except.map.match_1.eq_1": [],
     "_private.Tests.Execution.BulkData.0.Except.map.match_1.eq_2": [],
     "_private.Tests.Execution.BulkData.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
@@ -33513,7 +33629,7 @@
     "Common/PTX.lean": "0d75a084b65614da771a1468c674cf5c3f6247fb39ae42fc58816a6b734bb72e",
     "Common/PTX/Address.lean": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
-    "Common/PTX/Admission.lean": "849f420c5e6a8328c3992d5808e23255a9b1eaac8188c3c14c47628f8db9c38a",
+    "Common/PTX/Admission.lean": "0d33c2f5ca30ae6d967aadcd6cec1830e516a992f40f7a57fda701902582da98",
     "Common/PTX/Arithmetic.lean": "53061683f64e4705f00620c61bea8427fd323ea5e88767c585c5f89ad37156f3",
     "Common/PTX/AsyncCompletionProvenance.lean": "54e229f733c3dde83e1bb9a8155613613a2eab4a70d8761750c04ae4226f8f49",
     "Common/PTX/AsyncCopy.lean": "91de37f24480c97e4162b2ea84c5480c1727291b186715a6e2a54be01a7a224c",
@@ -33585,7 +33701,7 @@
     "Common/PTX/RegisterAccess.lean": "b950e83903145ecc2810419bf8b7c8083b3b54a8858b0bf83a6b0f8168a26f4e",
     "Common/PTX/RelationWellFormed.lean": "d7aae71fd22c64d3c83053e8e051f07c921d2b41afb39753ba29475a8facf887",
     "Common/PTX/Relations.lean": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
-    "Common/PTX/RunEventRules.lean": "b2381e55e761d7611bc5d0104c3873e48b50639a4df6a0395389055e3ffbfb5d",
+    "Common/PTX/RunEventRules.lean": "7ce2295081a710c049104f241582da0f522ae406a67ed8ca28a538713747145b",
     "Common/PTX/RunRules.lean": "b4235a75f6f17294fc9d4cc7e8c470068fa7384220682a4e0182e651ffebf16f",
     "Common/PTX/Scope.lean": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
     "Common/PTX/Sequential.lean": "d83c9ea215b0ed8818a5cbe98dbd945344b4c6be55424298d62d81b1750a8706",
@@ -33633,12 +33749,12 @@
     "Frontend/README.md": "caa62e2ee3ccd9084c762f393de30701bf57fee075cc56575d8c4acc751b84c2",
     "Frontend/Real.lean": "905bae81c2cc0d717eafa10e0c6819d852b9651e4e136d6d8e46b821bd2ce308",
     "Frontend/RealLiteral.lean": "925d781f9957f2483a1acc1e769dd149486cc54b22c930f482b686ff2cab10ba",
-    "Frontend/Scalar.lean": "f82f6a8a6a1d82af93e5eaa6c9bb129a3b54f61017ad348094a0b3518becd687",
+    "Frontend/Scalar.lean": "33eaf3ac528a689fd4c8c1fc2a469b0d05040e879a48014b10b7db7fd34fe632",
     "Frontend/Verify.lean": "c1d6cb798aeda291d7b8581adc9a5e7b59274aa5f2e2065ed6319eecf4744484",
     "Frontend/Wgmma.lean": "5851e4f097ae73c832b8e865806ae975ced32bd0d32190a5d1fe4b2d733fb1bf",
     "Frontend/audit_sources.py": "03e697ad3a558ecebd926c0d56ab48583d77b7deb18fa06f677760d42d5c79d1",
     "Frontend/export_source.py": "b60ffb0de105edd8783dba44a521d998417b7462da0b8aeb6fc1afbb3cecc3cb",
-    "Frontend/test_source_export.py": "9dbb6a39ad58589d374f7301e3eedc234447985521b40e6906b657524c666715",
+    "Frontend/test_source_export.py": "61756807865c12822e3b9b084d421c64fafa3e48b6f5d46ffe982cac2946f19a",
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
     "Frontend/vendor/tx_verify/UPSTREAM.json": "203a02dd6df0322fa427fb2669d9c1bc9d296778cb5d5994517750b8d986b78c",
     "Frontend/vendor/tx_verify/export_lean.py": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
@@ -33685,20 +33801,21 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "1f29758f91eba10c65aa92eacd36bf21eecb883f9dcccd1e7da119d0f037d968",
-    "README.md": "0a105388f516c96492c67e887906eab4c6471f245fad8f188a8012ca64e504f5",
-    "References/public-model-inventory.json": "0bb76b82bb3daeef5608a9fcce27d7ec182c786d19fdf6d4f1b3f16edfa19144",
+    "MODEL_IMPLEMENTATION.md": "aff4029536288620b16f96dec6ce637439fcb358dc57a4a96e5fd84efbd1d297",
+    "README.md": "eac9c18512537582de36601a9af680462ac35b5b849346599f45a0430bd64aff",
+    "References/public-model-inventory.json": "410cc542ac3e2ad18d4037d60c2d9266a0ebd9cfa9fa47e9105c7a08c7a9ac92",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/cta-barrier-generation.md": "5e8045e31f61c1f0f76348eb582e9ccb2e718f0e7c0bd6ea672e75d7b521f882",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
-    "References/reviews/public-model-integration.md": "fc0ddcda137cbaa3b183b8b6a6e1906fcc25983dd9d4fa8554fe44905c30cbbc",
+    "References/reviews/public-model-integration.md": "64c0effe29fe2fd52473405288c764e5eb1a861543da697da3848719a1571597",
     "References/reviews/unified-matrix-and-sequential.md": "c6d248b528a1d3ca38d5b43b2fa7fb9286168bcad2c669c65cfb8611b6941aac",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "6d24bf5c00df7d6606fc30635ec2c93ab4c370e9a59b4aafa9d67cb2ff8fc224",
     "Tests/Admission/CTABarrier.lean": "5cd6ae5390a8938a8ee18fcb4f802eb206e08d58620922a1c77a9dedb5c14e84",
     "Tests/Admission/Foundation.lean": "b7d131d4550b102576eb6a5ed91a48d61e00c50ab245c40930a44aafb8e582fa",
     "Tests/Admission/Matrix.lean": "6527eef87ce52839252858b37ea479760272a754c73f3bbf36a175a43450798a",
+    "Tests/Admission/OrdinaryCopyIntegration.lean": "3cb9ebaaa6d8660def3af9556327e2e3d593b556aebbe0f3f56e011b0230d5aa",
     "Tests/Admission/Real.lean": "e7c273f175e19f2e94a5c35cb97c0c651037f58b9eb1291d1aa418e39ea7c8ab",
     "Tests/Admission/Wgmma.lean": "283268be40d9276b148006ef302824f083716aee595063a8af2294bfda5d9510",
     "Tests/Execution/BulkData.lean": "2d3fecc97ba390f23debacb9bc2c95fe53d5ec9c6b588552f74a2257b6106a58",
@@ -33733,6 +33850,7 @@
     "Tests/Execution/TmaZeroFill.ptx": "e3db865352d1a1752e6aa5fc0191fbae267f6d5291bf60743e2ef84046370591",
     "Tests/Execution/TmaZeroFillConsumer.ptx": "0d5c98322adf638fa31fb667b284a22894a31e7dae4f2bca5efe11e008b61708",
     "Tests/Frontend/Async.lean": "36d89465fb72a067f877807a4947fa938a64dbe90b7781a6395a4eb69143b4cf",
+    "Tests/Frontend/BitShift.lean": "c54dfab6767fd3f724520dc59eee13f3b95689e1d4b126f17478c5805b66317b",
     "Tests/Frontend/Bulk.lean": "a74f7c512440b9561626ded19c2c14ed53f579ae3917f2cb61e19618293e238d",
     "Tests/Frontend/CTABarrier.lean": "2f8ec1380ad9c961351fa384c088ef27dd5d68a4f8234f5ce92272c0fc773930",
     "Tests/Frontend/Entry.lean": "994adde8dec0fbb4f792579605ffea82bb2c508a9451490c0742b84c9a4bc451",
@@ -33771,7 +33889,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "0e4cead3c5762952589fd7f46b529a9a5384ea4f634d7083f5adb827b4a5c6eb",
+    "model-status.json": "a0f2bd3c31fc74799bb2f73d71c0301c5b806bb6a751334f283df4d0dc028836",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -33791,7 +33909,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1397.0746267633513,
+  "check_seconds": 1374.604401288554,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -34305,7 +34423,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -34318,7 +34436,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -34335,7 +34453,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -34355,7 +34473,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-02T22:00:21.723851+00:00",
+      "last_revalidated_at_utc": "2026-12-02T22:29:58.493594+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -34645,6 +34763,24 @@
   "full_cta_invocation_matching": {
     "path": "Tests/MemoryModel/BarrierInvocation.lean",
     "theorems": 9,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ordinary_copy_actual_event_preservation": {
+    "path": "Common/PTX/RunEventRules.lean",
+    "theorems": 4,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ordinary_copy_unified_retained_proof_bridge": {
+    "path": "Tests/Admission/OrdinaryCopyIntegration.lean",
+    "theorems": 7,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "bit_shift_source_application_dependency": {
+    "path": "Tests/Frontend/BitShift.lean",
+    "theorems": 6,
     "checked": true,
     "end_to_end_full_consistent": false
   }

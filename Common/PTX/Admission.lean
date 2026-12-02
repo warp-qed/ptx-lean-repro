@@ -130,6 +130,13 @@ theorem full_cta_barrier_form_implies (spec : BarrierInstruction)
   rcases spec with ⟨mode,resource,count,aligned⟩
   cases mode <;> cases count <;> simp_all [foundationFullCTABarrierForm]
 
+def foundationOrdinaryCopyForm (spec : CpAsyncInstruction) : Bool :=
+  !(spec.cache==.global && spec.size != .b16)
+
+def foundationOrdinaryCopyWaitForm (wait : AsyncWait) : Bool :=
+  wait.family==.copy && wait.completion==.full
+
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -143,7 +150,10 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationAtomicForm spec then none else some "scalar atomic form is outside foundational admission"
   | .shuffle .. => some "shuffle protocol admission has not been connected"
   | .mbarrier .. => some "mbarrier protocol admission has not been connected"
-  | .cpAsync .. | .copyWaitAll => some "ordinary async-copy protocol admission has not been connected"
+  | .cpAsync spec =>
+      if foundationOrdinaryCopyForm spec then none
+      else some "unsupported ordinary cp.async cache/size combination"
+  | .copyWaitAll => none
   | .bulkCopy .. | .copyMBarrier .. | .tma2D .. =>
       some "bulk/TMA/copy-mbarrier protocol admission has not been connected"
   | .wgmma spec =>
@@ -153,10 +163,10 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationMmaForm spec then none else some "unsupported synchronous m16n8k16 form"
   | .ldMatrix spec =>
       if foundationLdMatrixForm spec then none else some "unsupported m8n8.b16 ldmatrix form"
-  | .asyncCommit .wgmma => none
-  | .asyncCommit _ => some "non-WGMMA async group admission has not been connected"
+  | .asyncCommit .wgmma | .asyncCommit .copy => none
+  | .asyncCommit _ => some "bulk async group admission has not been connected"
   | .asyncWait wait =>
-      if foundationWgmmaWaitForm wait then none
+      if foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait then none
       else some "unsupported async-wait family, completion mode or pending count"
   | .fence .. | .proxyFence .. | .aliasFence =>
       some "fence/proxy/alias admission has not been connected"

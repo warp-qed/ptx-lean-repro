@@ -1,22 +1,38 @@
 # 当前公共模型接入与证明闭环
 
-核验时间：2026-12-02T15:31:09.756666+00:00。WGMMA 与顺序组合接入后完整隔离回归通过；以下是当前状态。后文保留早期阶段的审计记录，出现的“迁移 0”或“尚无全称证明”仅描述当时阶段。
+最近完整核验：2026-12-02T22:00:21.723851+00:00（full-CTA sync 接入）。
+普通 cp.async 统一准入及 Ampere 所需按位/移位源码解码于 2026-12-02T22:29:58.493594+00:00 通过完整隔离回归；4 个既有 Kernel 的三项闭环义务重新检查通过。
+以下表格区分现有公共实现、统一准入和实际缺口；后文的早期记录仅作历史证据。
+全部公共模块的源码哈希与导入关系见[机器清单](../public-model-inventory.json)。
 
-| 机制 | 当前统一入口 | 实际缺口 |
+| 机制 | 公共实现与统一入口 | 当前缺口 |
 | --- | --- | --- |
-| 整数/谓词、普通标量访存、整数原子 | 已准入，共享同一 step/run、图与一致性见证 | 标量浮点准入及浮点常量前端尚待接入 |
-| Consistent / ComponentConsistent | Consistent = KernelAdmitted ∧ ComponentConsistent；全部 CandidateConstraints 字段保留 | 完整论文能力和 PTX/硬件语义对应仍未认证 |
-| 同步 MMA | half/bfloat m16n8k16、真实寄存器/Oracle/32 线程协议、完成执行中的实际事件已接入 | Ampere 应用尚需同步/复制准入与完整 Kernel 证明 |
-| ldmatrix | m8n8.b16 x1/x2/x4、转置、显式 half 解释、实际读源与供应者协议已接入 | sm80+ 目标范围已记录；完整 source/target/UB 对应仍待复核 |
-| full-CTA sync barrier | 源码、实际事件、ready 与同次调用代次约束 | 已接入统一准入；专项及完整回归通过 |
-| shuffle、fence/proxy | 组件执行及协议保留 | 尚未准入；不得省略协议后放行 |
-| cp.async、bulk、TMA、mbarrier | 既有已验证执行/数据/完成语义和测试全部保留 | 暂停非必要扩展；应用实际依赖时接入 |
-| WGMMA | 实际求值/图、128 线程原保护协议、fence/commit/full-wait 与源码准入已接入；针对性检查通过 | 描述符/布局语义对应及 Hopper 端到端证明待完成 |
-| 多 Kernel 顺序组合 | 携带检查后 plan 的实际 history、全局字节交接、独立 ABI 初始化及全称/逐输入非空洞性契约组合已接入 | MoE 应用与跨启动 tensormap 协议待完成；当前明确拒绝 TMA |
+| oracle、任意有限 step/run、谓词与数据相关分支 | 同一解释器/执行候选/实际事件；支持的整数、谓词、普通访存与整数原子已准入 | 尚无综合 module/target/ABI/ISA 对应认证 |
+| 浮点标量 | f32/f64 普通访存、move 常量及 rounded FMA 的精确实数解释已准入 | 其他浮点算术与指数等后台存在，源码/准入未全部接通；FlashAttention 需要时补齐 |
+| Consistent / ComponentConsistent | Consistent = KernelAdmitted ∧ ComponentConsistent；全部 22 项 CandidateConstraints 作用于同一图和见证 | 完整论文能力与 PTX/硬件语义对应仍未完成 |
+| 字节内存/同步 Observer | RF、部分 CO、SC、完整现有 cause、内存公理适用条件及全局观察域已装配 | 每个应用必须独立证明 noMixed、无 taint 和实际输出；不得预设正确读取 |
+| 同步 MMA | half/BF16 m16n8k16、实际寄存器/Oracle、32 lane 参与协议、完成执行事件已接通 | Ampere 应用的真实循环/数据及同图证明尚未完成 |
+| ldmatrix | m8n8.b16 x1/x2/x4、转置、显式 half 解释、实际读源与 row supplier 协议已准入 | sm80+ 行地址处理已修正；整体 source/target/UB 对应未认证 |
+| full-CTA sync barrier | 源码、真实 arrival/return、ready、同次调用代次已接入并通过全量回归 | named-count、arrive、reduction 尚未准入，显式拒绝 |
+| 普通 cp.async | 数据、真实异步身份、copy commit/full wait/wait_all、完成及 cause 组件已有验证；统一准入及真实事件保持已接通 | 完整回归已通过；不新增 Observer 或存在性见证，不改变允许的弱同步结果 |
+| bulk / TMA / mbarrier | 保留已有实际数据、事务计数、生命周期、分组完成与代表性组件证明 | 尚未统一准入；只有 Hopper 应用的必要协议才继续开发 |
+| shuffle、fence/proxy/alias | 公共事件、匹配、同步及 proxy cause 后台存在 | 源码/统一准入未闭环，继续明确拒绝 |
+| WGMMA | dense half/BF16 m64nNk16、实际数据、128 线程保护协议、fence/commit/full-wait 源码与准入已接通 | 描述符/布局的整体语义复核和 Hopper 应用端到端证明未完成 |
+| 多 Kernel 顺序组合 | 实际 history、同 stream 全局字节交接、独立 ABI 初始化及契约组合已接通 | MoE 三阶段应用未完成；跨启动 tensormap/TMA 仍明确拒绝 |
+| 其他普通 wide/vector 访存 | 不支持的形式显式报错，无空程序或默认值回退 | 尚需依据论文所用指令清单补全必要形式 |
+| 论文明确省略的范围 | NTA、Fence-SC、终止性、UB-freedom、数值误差、并发 host/多 GPU 等沿用论文边界 | 不把这些未来工作伪装为当前已证明结果 |
 
-已迁移 **2 个 Kernel**：TwoThreadAdd、SimpleMegakernel。两者各自具备全称正确性、每个满足 Pre 的启动的同图一致且完成执行见证，以及 Pre 可满足性；本轮新增接入后已再次通过完整回归。旧 Kernel 的各部分仍放在各自目录。
+**已迁移 4 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul。
+四者在上述最近完整核验中均通过全称正确性、每个满足 Pre 启动的同图一致且完成执行见证，
+以及独立 Pre 可满足性检查。它们是当前准入模型下的结果，不是完整论文模型认证。
+论文应用完成 3/7 类；Ampere、Hopper、FlashAttention、三 Kernel MoE 尚未闭环。
+Kernel 专用 PTX、模型、源码对应和证明全部保留在各自目录。
 
-ldmatrix 核心修正：未供应行地址的 sm80+ 线程保留真实可选地址解析，允许闲置操作数不是 shared 地址；所有被实际使用的数据访问继续检查分配、空间、所有权和对齐。此修正不开放 sm75，也不声称已经证明外部 UB 前提。
+ComponentConsistent 的现有证明无需改换事件图即可复用：有 KernelAdmitted 才能提升为最终 Consistent。
+新指令接入不会删除其他组件约束；无法支持的指令/协议，包括不可达分支上的形式，仍拒绝。
+
+原论文机制及应用依据：[§3–§5](https://arxiv.org/html/2611.04447v1)。
+下方历史中“迁移 0/2/3”“暂拒绝浮点/CTA/MMA”等均为当时状态；当前以本节及 model-status.json 为准。
 
 ## 历史审计与实现证据
 
@@ -376,3 +392,7 @@ global 空间，实际读取仍分别解析到已分配 shared 字节；lane 7 �
 必要 CTA sync 接入见 [cta-barrier-generation.md](cta-barrier-generation.md)。全部 22 项 CandidateConstraints 保留，barriers 字段增加同次调用 arrival/return 代次条件；普通异步组件和测试陈述不变。完整回归已通过。
 
 full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723851+00:00 通过完整隔离回归。4 个已迁移 Kernel 的全称正确性、逐 Pre 同图非空洞性及 Pre 可满足性全部重新检查通过；完整论文模型仍未完成。
+
+普通 cp.async 与 copy-family commit/full-wait/wait_all 已连接统一准入及实际事件保持。复用已有异步数据、分组完成、因果关系和组件证明，不新增 Observer 或存在性见证；copy 的 .read 及 bulk/TMA/mbarrier 仍明确拒绝。此接入服务于论文 Ampere 应用；完整回归已通过，完整论文模型仍未完成。
+
+普通 copy-family 准入、真实事件保持、保留组件证明提升及必要 bit/shift 源码连接于 2026-12-02T22:29:58.493594+00:00 通过完整隔离构建、源码边界、全部 Kernel 证明及标准公理审计。未新增异步程序、Observer 或存在性见证；迁移数量仍为 4，完整论文模型仍未完成。

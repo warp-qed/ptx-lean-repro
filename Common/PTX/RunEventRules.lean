@@ -1,4 +1,5 @@
 import Common.PTX.Admission
+import Common.PTX.CpAsyncDataRules
 import Common.PTX.BarrierDataRules
 import Common.PTX.MemoryDataRules
 import Common.PTX.MmaDataRules
@@ -237,6 +238,47 @@ theorem evalBarrier_events_extend (s next : MachineState) (geometry : LaunchGeom
   obtain ⟨resourceValue,hr,hbound,rfl⟩:=full_cta_barrier_success s next geometry thread resource aligned h
   exact ⟨_,rfl⟩
 
+theorem ordinary_copy_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
+    (spec : CpAsyncInstruction)
+    (h : s.evalCpAsync geometry thread environment oracle spec=.ok next) : EventsExtend s next := by
+  obtain ⟨source,destination,count,read,write,query,hs,hd,hc,hbound,hdata,he,_⟩:=
+    evalCpAsync_inputs_and_data_provenance s next geometry thread environment oracle spec h
+  exact ⟨cpAsyncEvents (geometry.threadId thread) s.instruction read write,he⟩
+
+theorem ordinary_copy_commit_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle)
+    (h : s.evalOpcode geometry thread profile environment oracle (.asyncCommit .copy)=.ok next) :
+    EventsExtend s next := by
+  change (Except.ok ((s.emitKinds geometry thread [.asyncCommit .copy]).advance) : Except MachineFault MachineState)=Except.ok next at h
+  cases h
+  exact ⟨_,rfl⟩
+
+theorem ordinary_copy_wait_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle) (pending : Nat)
+    (h : s.evalOpcode geometry thread profile environment oracle (.asyncWait ⟨.copy,pending,.full⟩)=.ok next) :
+    EventsExtend s next := by
+  change (Except.ok ((s.emitKinds geometry thread [.asyncWait ⟨.copy,pending,.full⟩]).advance) : Except MachineFault MachineState)=Except.ok next at h
+  cases h
+  exact ⟨_,rfl⟩
+
+theorem ordinary_copy_wait_all_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle)
+    (h : s.evalOpcode geometry thread profile environment oracle .copyWaitAll=.ok next) :
+    EventsExtend s next := by
+  change (Except.ok ((s.emitKinds geometry thread [.asyncCommit .copy,.asyncWait ⟨.copy,0,.full⟩]).advance) : Except MachineFault MachineState)=Except.ok next at h
+  cases h
+  exact ⟨_,rfl⟩
+
+
+#print axioms ordinary_copy_events_extend
+#print axioms ordinary_copy_commit_events_extend
+#print axioms ordinary_copy_wait_events_extend
+#print axioms ordinary_copy_wait_all_events_extend
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -247,19 +289,23 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
+  | cpAsync spec => exact ordinary_copy_events_extend s next geometry thread environment O spec h
+  | copyWaitAll => exact ordinary_copy_wait_all_events_extend s next geometry thread profile environment O h
   | wgmma spec => exact evalWgmma_events_extend s next geometry thread environment O spec h
   | wgmmaFence => exact evalWgmmaFence_events_extend s next geometry thread profile environment O h
   | asyncCommit family =>
       cases family
       all_goals first
         | exact evalWgmmaCommit_events_extend s next geometry thread profile environment O h
+        | exact ordinary_copy_commit_events_extend s next geometry thread profile environment O h
         | simp [foundationOpcodeReason] at supported
   | asyncWait wait =>
       rcases wait with ⟨family,pending,completion⟩
       cases family <;> cases completion
       all_goals first
         | exact evalWgmmaWait_events_extend s next geometry thread profile environment O pending h
-        | simp [foundationOpcodeReason,foundationWgmmaWaitForm] at supported
+        | exact ordinary_copy_wait_events_extend s next geometry thread profile environment O pending h
+        | simp [foundationOpcodeReason,foundationWgmmaWaitForm,foundationOrdinaryCopyWaitForm] at supported
   | mma16816 spec => exact evalMma16816_events_extend s next geometry thread O spec h
   | ldMatrix spec => exact evalLdMatrix_events_extend s next geometry thread environment O spec h
   | barrier spec =>

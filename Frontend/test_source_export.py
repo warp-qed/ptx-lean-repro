@@ -231,6 +231,9 @@ class SourceExport(unittest.TestCase):
         assertions="\n".join(proofs)+"\n"+(
             "theorem ExportFixture.Test.source_synchronized_copy : PTX.Model.Source.decodeFlatEntryBody "
             "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.CpAsyncSynchronizedExecution.program := rfl\n"
+            "theorem ExportFixture.Test.synchronized_copy_unified_admitted : "
+            "PTX.Model.checkFoundationProgram PTX.Tests.CpAsyncSynchronizedExecution.program=.ok () := rfl\n"
+            "#print axioms ExportFixture.Test.synchronized_copy_unified_admitted\n"
             "#print axioms ExportFixture.Test.source_synchronized_copy\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.all_candidate_constraints\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.wait_requires_copy\n"
