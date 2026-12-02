@@ -1961,7 +1961,11 @@
       "actual_parameter_prefix_and_graph_membership": "locally_checked",
       "universal_correctness": false,
       "joint_nonvacuity": false,
-      "migration_complete": false
+      "migration_complete": false,
+      "actual_complete_run_normal_form": "locally_checked",
+      "actual_parameter_nonwrite_and_untainted": "locally_checked",
+      "complete_no_mixed_size_race": "locally_checked",
+      "parameter_values_from_unified_consistency": "locally_checked"
     },
     "SimpleMegakernel": {
       "migration_complete": false,

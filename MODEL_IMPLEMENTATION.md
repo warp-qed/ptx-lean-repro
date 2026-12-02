@@ -661,3 +661,19 @@ Common/PTX/Admission.lean和Consistency.lean保留全部CandidateConstraints，�
 从实际完成run反推前三次typed load成功，未知指针仍为变量，未预设正确oracle；每次读取的实际事件及字节读进入同一ObservedExecution图。地址计算也由公共标量后台逐步导出。Common/PTX/RunEventRules.lean仅因该实际事件成员关系需求增加基础指令的事件前缀保持引理。尚未证明全称输出或联合非空见证，迁移数仍0。
 
 检查器现逐份检查各Kernel目录所有*Proof.lean，包含历史与迁移证明，并统一执行公理审计。
+
+
+### 统一迁移：完成轨迹与参数值约束
+
+TwoThreadAdd 的 UnifiedKernel/UnifiedProof 保留同一 PTX、真实 ld.param 字节读取和任意总初始内存。
+已从任意 oracle、任意有限步数的完成执行提取完整 13 条指令轨迹；
+输入读值仍由 oracle 产生，未预先设成期望值。实际生成的事件只有参数读取、普通 4 字节访存和线程起止。
+证明参数区不存在执行写入；参数读取不受 taint 影响；
+任意完成执行的普通访存均为对齐 4 字节区间，参数区与全局地址空间不同，
+Observer 通过真实退出/API 同步收到所有实际写入，因此统一完整 cause 下不存在混合大小竞争。
+随后用 SAME CandidateConstraints 的启用内存公理、初始参数字节和编码单射性，
+推出任意统一 Consistent 且 Complete 执行的三个参数读取值符合 Pre。
+参数正确性不是新定义、读值回调或执行候选的前置假设。
+
+此阶段仍没有输入值/最终 Post 的全称定理，也没有逐 Pre 的共同一致性存在见证。
+迁移完成数量保持 0；SimpleMegakernel 尚未迁移。异步实现和验证均保留，未新增异步程序。

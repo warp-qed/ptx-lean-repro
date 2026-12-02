@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "21addc50aeed7993cd143f6fdb85a050756aef62",
+  "snapshot_base_commit": "efea8a85bff422e516043e266bade06168e367a9",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -858,7 +858,7 @@
     {
       "module": "Common.PTX.RunRules",
       "path": "Common/PTX/RunRules.lean",
-      "source_sha256": "fbc14248c2f867566849a1292131135e01e22cad5c428c7388733e2d15ca9a13",
+      "source_sha256": "b4235a75f6f17294fc9d4cc7e8c470068fa7384220682a4e0182e651ffebf16f",
       "public_root_reachable": true,
       "integration_group": "来源引理",
       "assessment": "从实际求值提取数据与状态，迁移按需复用",

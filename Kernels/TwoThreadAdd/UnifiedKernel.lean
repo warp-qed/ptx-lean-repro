@@ -182,4 +182,102 @@ def afterAddressC (t : Tid) (a b c : BitVec 64) : MachineState :=
   (afterAddressB t a b c).advance.write 11 (.bits 64 (c+offset t))
 
 
+
+
+def dataLoad (dst ptr : Register) : ScalarLoad :=
+  ⟨.unsigned .w32,.global,⟨.weak,none,.generic⟩,dst,⟨.register ptr,0⟩⟩
+
+
+def loadResult (s : MachineState) (t : Tid) (dst : Register) (value : Word)
+    (access : MemoryAccess SymbolicByte) : MachineState :=
+  let op : MemoryOperation SymbolicByte :=
+    ⟨.gpuThread (thread t),.load,⟨.weak,none,.generic⟩,some access,none⟩
+  let result := (s.emitMemory geometry (coord t) op).advance
+  {result with query := s.query+1}.write dst (.bits 32 value)
+
+
+def afterInputA (t : Tid) (a b c : BitVec 64) (left : Word)
+    (readA : MemoryAccess SymbolicByte) : MachineState :=
+  loadResult (afterAddressC t a b c) t 1 left readA
+
+
+def afterInputB (t : Tid) (a b c : BitVec 64) (left right : Word)
+    (readA readB : MemoryAccess SymbolicByte) : MachineState :=
+  loadResult (afterInputA t a b c left readA) t 2 right readB
+
+
+def afterSum (t : Tid) (a b c : BitVec 64) (left right : Word)
+    (readA readB : MemoryAccess SymbolicByte) : MachineState :=
+  (afterInputB t a b c left right readA readB).advance.write 3 (.bits 32 (left+right))
+
+
+def storeResult (s : MachineState) (t : Tid) (access : MemoryAccess SymbolicByte) : MachineState :=
+  (s.emitMemory geometry (coord t)
+    ⟨.gpuThread (thread t),.store,⟨.weak,none,.generic⟩,none,some access⟩).advance
+
+
+def afterOutput (t : Tid) (a b c : BitVec 64) (left right : Word)
+    (readA readB writeC : MemoryAccess SymbolicByte) : MachineState :=
+  storeResult (afterSum t a b c left right readA readB) t writeC
+
+
+def afterExit (t : Tid) (a b c : BitVec 64) (left right : Word)
+    (readA readB writeC : MemoryAccess SymbolicByte) : MachineState :=
+  let s:=afterOutput t a b c left right readA readB writeC
+  {s.advance with
+    status := .exited
+    events := s.events++[⟨.program ⟨thread t,13,0,0⟩,.threadExit⟩]}
+
+
+structure ThreadData where
+  a : BitVec 64
+  b : BitVec 64
+  c : BitVec 64
+  left : Word
+  right : Word
+  readA : MemoryAccess SymbolicByte
+  readB : MemoryAccess SymbolicByte
+  writeC : MemoryAccess SymbolicByte
+
+
+def ThreadData.valid (d : ThreadData) (p : Params) (t : Tid) : Prop :=
+  MachineState.makeMemoryAccess (memory p) (thread t) .global (d.a+offset t)
+    ⟨4,by decide,integerBytes 4 d.left⟩ 4=.ok d.readA ∧
+  MachineState.makeMemoryAccess (memory p) (thread t) .global (d.b+offset t)
+    ⟨4,by decide,integerBytes 4 d.right⟩ 4=.ok d.readB ∧
+  MachineState.makeMemoryAccess (memory p) (thread t) .global (d.c+offset t)
+    ⟨4,by decide,integerBytes 4 (d.left+d.right)⟩ 4=.ok d.writeC
+
+
+def ThreadData.answers (d : ThreadData) (O : Oracle) : Prop :=
+  O 0=.scalar (.bits 64 d.a) ∧ O 1=.scalar (.bits 64 d.b) ∧ O 2=.scalar (.bits 64 d.c) ∧
+  O 3=.scalar (.bits 32 d.left) ∧ O 4=.scalar (.bits 32 d.right)
+
+
+def ThreadData.final (d : ThreadData) (t : Tid) : MachineState :=
+  afterExit t d.a d.b d.c d.left d.right d.readA d.readB d.writeC
+
+
+def dataOperation (t : Tid) (kind : MemoryOperationKind)
+    (read write : Option (MemoryAccess SymbolicByte)) : MemoryOperation SymbolicByte :=
+  ⟨.gpuThread (thread t),kind,⟨.weak,none,.generic⟩,read,write⟩
+
+
+def dataEvent (t : Tid) (index : Nat) (kind : MemoryOperationKind)
+    (read write : Option (MemoryAccess SymbolicByte)) : Event SymbolicByte :=
+  ⟨.program ⟨thread t,index,0,0⟩,.memory (dataOperation t kind read write)⟩
+
+
+def ThreadData.events (d : ThreadData) (t : Tid) : List (Event SymbolicByte) :=
+  [⟨.program ⟨thread t,0,0,0⟩,.threadStart⟩,
+   parameterEvent t 0 d.a,parameterEvent t 1 d.b,parameterEvent t 2 d.c,
+   dataEvent t 9 .load (some d.readA) none,
+   dataEvent t 10 .load (some d.readB) none,
+   dataEvent t 12 .store none (some d.writeC),
+   ⟨.program ⟨thread t,13,0,0⟩,.threadExit⟩]
+
+
+def AlignedGlobal4 (access : MemoryAccess SymbolicByte) : Prop :=
+  access.footprint.space=.global 0 ∧ access.footprint.size=4 ∧ access.footprint.base.toNat%4=0
+
 end TwoThreadAdd.Unified

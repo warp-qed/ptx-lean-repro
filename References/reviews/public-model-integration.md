@@ -161,3 +161,19 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.WgmmaRegisters](../../Common/PTX/WgmmaRegisters.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
 | [Common.PTX.WgmmaTypes](../../Common/PTX/WgmmaTypes.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
 | [Common.PTX](../../Common/PTX.lean) | 是 | 公共入口 | 导入模型；不等于完成支持范围 |
+
+
+### 统一迁移：完成轨迹与参数值约束
+
+TwoThreadAdd 的 UnifiedKernel/UnifiedProof 保留同一 PTX、真实 ld.param 字节读取和任意总初始内存。
+已从任意 oracle、任意有限步数的完成执行提取完整 13 条指令轨迹；
+输入读值仍由 oracle 产生，未预先设成期望值。实际生成的事件只有参数读取、普通 4 字节访存和线程起止。
+证明参数区不存在执行写入；参数读取不受 taint 影响；
+任意完成执行的普通访存均为对齐 4 字节区间，参数区与全局地址空间不同，
+Observer 通过真实退出/API 同步收到所有实际写入，因此统一完整 cause 下不存在混合大小竞争。
+随后用 SAME CandidateConstraints 的启用内存公理、初始参数字节和编码单射性，
+推出任意统一 Consistent 且 Complete 执行的三个参数读取值符合 Pre。
+参数正确性不是新定义、读值回调或执行候选的前置假设。
+
+此阶段仍没有输入值/最终 Post 的全称定理，也没有逐 Pre 的共同一致性存在见证。
+迁移完成数量保持 0；SimpleMegakernel 尚未迁移。异步实现和验证均保留，未新增异步程序。

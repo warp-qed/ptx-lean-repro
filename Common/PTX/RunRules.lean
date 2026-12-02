@@ -73,4 +73,32 @@ theorem run_unconditional_load_success_of_exit
 #print axioms exited_run_no_fault_prefix
 #print axioms run_unconditional_opcode_success_of_exit
 #print axioms run_unconditional_load_success_of_exit
+
+
+theorem running_index_before_exit (P : List Instruction) (G : LaunchGeometry)
+    (t : ThreadCoord G) (profile : MachineProfile) (memory : MemoryEnvironment)
+    (O : Oracle) (steps index : Nat)
+    (hexit : (MachineState.run P G t profile memory O steps).status=.exited)
+    (hrunning : (MachineState.run P G t profile memory O index).status=.running) : index<steps := by
+  by_contra hn
+  have hfreeze:=MachineState.run_after_exit P G t profile memory O steps (index-steps) hexit
+  have hsum : steps+(index-steps)=index := by omega
+  rw [hsum] at hfreeze
+  have hstatus:=congrArg MachineState.status hfreeze
+  rw [hrunning,hexit] at hstatus
+  cases hstatus
+
+
+theorem run_step_of_eval (P : List Instruction) (G : LaunchGeometry) (t : ThreadCoord G)
+    (profile : MachineProfile) (memory : MemoryEnvironment) (O : Oracle) (index : Nat)
+    (s next : MachineState) (op : Opcode)
+    (hs : MachineState.run P G t profile memory O index=s) (hrunning : s.status=.running)
+    (hfetch : P[s.pc]?=some ⟨none,op⟩)
+    (heval : s.evalOpcode G t profile memory O op=.ok next) :
+    MachineState.run P G t profile memory O (index+1)=next := by
+  change MachineState.tick P G t profile memory O (MachineState.run P G t profile memory O index)=_
+  simp [hs,MachineState.tick,hrunning,hfetch,MachineState.step,heval]
+
+#print axioms running_index_before_exit
+#print axioms run_step_of_eval
 end PTX.Model.MachineState
