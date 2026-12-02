@@ -89,3 +89,5 @@ kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一
 同一个 Kernel 的证明较长时，可以在其目录中分别保留 Proof.lean、CorrectnessProof.lean、NonvacuityProof.lean；PTX、模型、专用布局与所有证明仍同目录，不按证明阶段拆到 Common。
 
 [ScalarMatmul](ScalarMatmul/README.md) 的 42 条实际 PTX、二维线程映射、任意 K 循环和 K=0 路径已在统一模型下完成闭环，并通过完整回归。正式迁移共 4 个 Kernel，其中论文应用 3 类；完整论文模型和剩余应用仍未完成。
+
+[AmpereTiledMatmul](AmpereTiledMatmul/README.md) 接入中。它的 PTX、Ptx.lean、Kernel.lean、Proof.lean、导出/检查脚本和说明全部位于该目录；源码/准入/Pre/布局及实际参数事件的阶段检查不等于端到端闭环。正式迁移仍为4个。

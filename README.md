@@ -81,3 +81,5 @@ full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723
 普通 cp.async 与 copy-family commit/full-wait/wait_all 已连接统一准入及实际事件保持。复用已有异步数据、分组完成、因果关系和组件证明，不新增 Observer 或存在性见证；copy 的 .read 及 bulk/TMA/mbarrier 仍明确拒绝。此接入服务于论文 Ampere 应用；完整回归已通过，完整论文模型仍未完成。
 
 普通 copy-family 准入、真实事件保持、保留组件证明提升及必要 bit/shift 源码连接于 2026-12-02T22:29:58.493594+00:00 通过完整隔离构建、源码边界、全部 Kernel 证明及标准公理审计。未新增异步程序、Observer 或存在性见证；迁移数量仍为 4，完整论文模型仍未完成。
+
+[AmpereTiledMatmul](Kernels/AmpereTiledMatmul/README.md) 已加入本地工作树：独立109指令 PTX、公共模型、源码对应、Pre 和真实参数前缀均在其目录中。尚无全称正确性或逐 Pre 非空洞性，不计入迁移数。实际参数/noMixed 证明依赖见[审查](References/reviews/parameter-bootstrap.md)。本轮完整回归已通过；完整论文模型仍未完成。
