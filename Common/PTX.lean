@@ -61,3 +61,5 @@ import Common.PTX.BulkByteTransport
 import Common.PTX.CopyWaitCausalityRules
 import Common.PTX.MemoryDataRules
 import Common.PTX.RunRules
+import Common.PTX.Admission
+import Common.PTX.Consistency

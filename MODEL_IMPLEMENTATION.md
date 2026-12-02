@@ -645,3 +645,10 @@ Tests/Execution/BulkReadReuse.lean/.ptx 验证.read等待源读后重用8字节s
 Tests/Execution/CpAsyncSynchronizedCorrectness.lean 复用同一PTX/program/有限布局，不增加Common规则或特化一致性定义。实际退出反推成功copy/load，未知payload/值的正规形覆盖任意oracle、任意有限步数和任意合法Observer域。实际事件分类独立排除mixed-size race；输入无写入加共同来源/值规则强制copy payload为输入0，computed requiredGroup/full wait cause加未污染读取和共同因果规则强制load值为0；任意覆盖域的输出Observer从实际store得到0，并导出输入frame。component_correct_and_nonvacuous同时连接全称正确性与同图联合存在性。
 
 本回归仍固定输入/初值；不证明终止或任意输入参数化。最终Consistent、语义对应、完整source/ABI/target/UB准入、顺序组合和全部应用迁移仍未完成，所有full-model/migration标志保持false/空。
+
+
+## 优先级调整：统一基础入口及两个旧Kernel
+
+Common/PTX/Admission.lean和Consistency.lean保留全部CandidateConstraints，加入整个程序的明确能力准入；不可达的未支持指令也拒绝。Consistent与ComponentConsistent的关系已通过Lean检查，原异步实现和证明不变。公共模块逐项审查见References/reviews/public-model-integration.md。
+
+后续优先实际字节参数与公共图上的TwoThreadAdd/SimpleMegakernel全称正确性、联合非空见证和Pre实例；当前迁移仍0。复杂机制按后续实际依赖接入，不继续非必要异步专题扩展，不降低完整论文范围要求。

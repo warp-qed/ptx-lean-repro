@@ -1,0 +1,162 @@
+# 公共 PTX 模型接入审查与迁移优先级
+
+范围：全部 Common/**/*.lean，逐项见下表和[机器清单](../public-model-inventory.json)。
+检查了公共导入闭包、Unified.evalOpcode分派、CandidateConstraints字段及主要协议定义。
+“参与构建”“接入组件”“开放统一准入”“完成论文语义对应”是不同状态。
+
+## 统一入口及与组件的关系
+
+Common/PTX/Consistency.lean 定义：
+
+    def Consistent (e : ObservedExecution kernel) : Prop :=
+      KernelAdmitted kernel ∧ ComponentConsistent e
+
+KernelAdmitted要求各启动维度为正且几何结构有效、整个程序通过能力准入、地址窗口一致。
+程序检查包括不可达分支；失败给出PC/原因，不用空程序或默认语义替代。
+基础准入开放已实现的16/32/64位整数/谓词控制、普通标量访存及integer atomic；
+普通访存也支持合法8位类型。宽乘法不接受64位源，128位/向量访存仍拒绝。
+
+Consistent保留CandidateConstraints全部字段：放置、FaultFree、事件所有权/身份/唯一性、
+RF/CO端点、SC结构、proxy形式、CTA barrier、mbarrier及序列化、bulk/copy-mbarrier完成、
+shuffle、MMA、ldmatrix、WGMMA和MemoryAxioms。仍使用同一w.graph e及完整w.cause e。
+没有为两个Kernel另建一致性或Observer定义。
+
+已证明Consistent⇒ComponentConsistent；有KernelAdmitted时，ComponentConsistent⇒Consistent。
+旧组件证明及同图见证因而可以复用。浮点和未接入扩展暂被准入拒绝，
+原后台/因果规则/全部组件约束与异步验证保持不变。
+基础入口不是完整论文覆盖或PTX/硬件语义认证。
+
+## 已实现、未接入与缺失
+
+| 机制 | 已有实现 | 实际缺口/处理 |
+| --- | --- | --- |
+| oracle、任意有限step/run、谓词/数据相关分支 | 公共Machine/Unified/Execution | 基础准入连接；旧Kernel尚未迁移 |
+| 字节RF/部分CO/atomicity/SC-per-location/cause、Observer | 同图组件装配 | 每个Kernel需独立证明noMixed/无taint及输出，不得预设正确读取 |
+| 参数区 | kernelParam地址空间、参数声明/槽位解码、ld.param后台 | 旧Kernel仍直接注入参数值，需实际字节读取和Pre初始化约束 |
+| 源码前端 | 固定parser/AST导出、flat-body decoder、参数布局 | 综合module/target/ABI准入缺失；各Kernel源/launch对应需明确证明 |
+| 普通整数/标量atom | 实际后台与前端检查 | 新入口已开放实现范围；优先两个旧Kernel |
+| CTA/shuffle | 后台/匹配/组件约束 | 准入暂拒绝，后续按应用依赖接入 |
+| TMA/mbarrier/cp.async/bulk | 数据/完成/协议与代表性验证 | 保留；暂停非必要专题新增，基础准入暂拒绝 |
+| MMA/ldmatrix | 后台、fragment/供应者与32线程协议 | decoder和统一准入未接入，应用未迁移；并非完全没有实现 |
+| WGMMA | 描述符/布局、数据、128线程协议与寄存器保护 | 语义对应和准入未闭环，两个基础Kernel后推进 |
+| 多Kernel顺序组合 | Observer输出表示 | 联合history/顺序launch及tensormap例外尚无实现，不能仅I₂=observe(e₁)宣称完成 |
+| wide/vector普通访存 | >8字节明确拒绝 | 标量分解/oracle/event粒度实现缺失 |
+| NTA、Fence-SC、终止性、ld.global.nc、并发host/多GPU | 论文明确省略或列未来工作 | 保持论文边界，不把它们当成新增验收要求 |
+
+依据：[论文§3.3–3.5及§5](https://arxiv.org/html/2611.04447v1#S3.SS3)。
+本表是实现接入审查，未完成所有规范对应的语义认证。
+
+## 两个旧Kernel闭环
+
+当前公共模型迁移数0。历史私有ReadSource/ObserverOK及Earlier/NoSkipped/
+CounterObservation不能代替公共PTX约束。历史证明保留供核对。
+新证明必须接通实际PTX→公共decoder/step→真实参数与数据字节→同图约束/Observer→Consistent。
+
+先完成TwoThreadAdd任意合法输入/初值的全称正确性、每个Pre启动的联合非空见证、
+具体Pre可满足实例；再以公共RMW/CO推导SimpleMegakernel的ticket，
+以公共API/cause推导counter最终值，完成相同三项闭环。
+实际证明需要公共引理时再补，全部Kernel特化内容留在各自目录。
+
+后续汇报以统一接入、论文机制覆盖、迁移数、全称/非空/Pre状态和实际阻碍为主；
+不以新增定理或专题测试数量代替端到端进度。
+
+## 全部公共模块
+
+“根导入”指Common.PTX传递依赖；Verify由脚本独立检查。
+
+| 模块 | 根导入 | 归类 | 判断 |
+| --- | --- | --- | --- |
+| [Common.Functions](../../Common/Functions.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.Address](../../Common/PTX/Address.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.Addressing](../../Common/PTX/Addressing.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/atomic接入；其他协议明确拒绝 |
+| [Common.PTX.Arithmetic](../../Common/PTX/Arithmetic.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.AsyncCompletionProvenance](../../Common/PTX/AsyncCompletionProvenance.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.AsyncCopy](../../Common/PTX/AsyncCopy.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.AsyncGroups](../../Common/PTX/AsyncGroups.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.AsyncTypes](../../Common/PTX/AsyncTypes.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.Atomic](../../Common/PTX/Atomic.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.Barrier](../../Common/PTX/Barrier.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
+| [Common.PTX.BulkByteTransport](../../Common/PTX/BulkByteTransport.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.BulkCompletion](../../Common/PTX/BulkCompletion.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.BulkCopy](../../Common/PTX/BulkCopy.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.BulkDataRules](../../Common/PTX/BulkDataRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.BulkExecutionRules](../../Common/PTX/BulkExecutionRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.ByteGraph](../../Common/PTX/ByteGraph.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.CausalityAbsenceRules](../../Common/PTX/CausalityAbsenceRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.Codec](../../Common/PTX/Codec.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.Communication](../../Common/PTX/Communication.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Completion](../../Common/PTX/Completion.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.ComponentConsistency](../../Common/PTX/ComponentConsistency.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Consistency](../../Common/PTX/Consistency.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/atomic接入；其他协议明确拒绝 |
+| [Common.PTX.CopyAwareCausality](../../Common/PTX/CopyAwareCausality.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CopyMBarrier](../../Common/PTX/CopyMBarrier.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CopyMBarrierDataRules](../../Common/PTX/CopyMBarrierDataRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CopyMBarrierProtocol](../../Common/PTX/CopyMBarrierProtocol.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CopyOrdering](../../Common/PTX/CopyOrdering.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CopyWaitCausalityRules](../../Common/PTX/CopyWaitCausalityRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CpAsyncDataRules](../../Common/PTX/CpAsyncDataRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.CpAsyncVisibility](../../Common/PTX/CpAsyncVisibility.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.Event](../../Common/PTX/Event.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Execution](../../Common/PTX/Execution.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.Finite](../../Common/PTX/Finite.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.Instruction](../../Common/PTX/Instruction.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.Launch](../../Common/PTX/Launch.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.LdMatrixMachine](../../Common/PTX/LdMatrixMachine.lean) | 是 | ldmatrix | 后台/供应者与32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.LdMatrixProtocol](../../Common/PTX/LdMatrixProtocol.lean) | 是 | ldmatrix | 后台/供应者与32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.LdMatrixTypes](../../Common/PTX/LdMatrixTypes.lean) | 是 | ldmatrix | 后台/供应者与32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.MBarrierCounts](../../Common/PTX/MBarrierCounts.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.MBarrierLife](../../Common/PTX/MBarrierLife.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.MBarrierMachine](../../Common/PTX/MBarrierMachine.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.MBarrierProtocol](../../Common/PTX/MBarrierProtocol.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.MBarrierTypes](../../Common/PTX/MBarrierTypes.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.Machine](../../Common/PTX/Machine.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.Memory](../../Common/PTX/Memory.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.MemoryAccessRules](../../Common/PTX/MemoryAccessRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
+| [Common.PTX.MemoryAxioms](../../Common/PTX/MemoryAxioms.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.MemoryDataRules](../../Common/PTX/MemoryDataRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
+| [Common.PTX.MemoryLaws](../../Common/PTX/MemoryLaws.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.MemorySpaceRules](../../Common/PTX/MemorySpaceRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
+| [Common.PTX.MmaFragments](../../Common/PTX/MmaFragments.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.MmaMachine](../../Common/PTX/MmaMachine.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.MmaProtocol](../../Common/PTX/MmaProtocol.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.MmaTypes](../../Common/PTX/MmaTypes.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.Observation](../../Common/PTX/Observation.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Observer](../../Common/PTX/Observer.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Ordering](../../Common/PTX/Ordering.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Packing](../../Common/PTX/Packing.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.ProxyFenceMachine](../../Common/PTX/ProxyFenceMachine.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
+| [Common.PTX.ProxyOrdering](../../Common/PTX/ProxyOrdering.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.RealFunctions](../../Common/PTX/RealFunctions.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.RegisterAccess](../../Common/PTX/RegisterAccess.lean) | 是 | 寄存器依赖 | 真实寄存器访问描述，WGMMA保护使用；不生成同步 |
+| [Common.PTX.RelationWellFormed](../../Common/PTX/RelationWellFormed.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
+| [Common.PTX.Relations](../../Common/PTX/Relations.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.RunRules](../../Common/PTX/RunRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
+| [Common.PTX.Scope](../../Common/PTX/Scope.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.Shuffle](../../Common/PTX/Shuffle.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
+| [Common.PTX.ShuffleTypes](../../Common/PTX/ShuffleTypes.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
+| [Common.PTX.SpecialRegisterTypes](../../Common/PTX/SpecialRegisterTypes.lean) | 是 | 硬件放置 | 几何/采样放置规则已入组件；完整target校验仍分离 |
+| [Common.PTX.SpecialRegisters](../../Common/PTX/SpecialRegisters.lean) | 是 | 硬件放置 | 几何/采样放置规则已入组件；完整target校验仍分离 |
+| [Common.PTX.Swizzle](../../Common/PTX/Swizzle.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.TensorMap](../../Common/PTX/TensorMap.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.Tma2D](../../Common/PTX/Tma2D.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.TmaCompletion](../../Common/PTX/TmaCompletion.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.TmaDataRules](../../Common/PTX/TmaDataRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.TmaEventProvenance](../../Common/PTX/TmaEventProvenance.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.TmaExecutionRules](../../Common/PTX/TmaExecutionRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
+| [Common.PTX.Unified](../../Common/PTX/Unified.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
+| [Common.PTX.Value](../../Common/PTX/Value.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
+| [Common.PTX.Verify](../../Common/PTX/Verify.lean) | 独立检查 | 审计 | 脚本独立检查，不是运行语义 |
+| [Common.PTX.WgmmaControl](../../Common/PTX/WgmmaControl.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaDescriptor](../../Common/PTX/WgmmaDescriptor.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaFragments](../../Common/PTX/WgmmaFragments.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaLayout](../../Common/PTX/WgmmaLayout.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaMachine](../../Common/PTX/WgmmaMachine.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaMatrices](../../Common/PTX/WgmmaMatrices.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaOperandMap](../../Common/PTX/WgmmaOperandMap.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaOrdering](../../Common/PTX/WgmmaOrdering.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaProtocol](../../Common/PTX/WgmmaProtocol.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaProtocolCore](../../Common/PTX/WgmmaProtocolCore.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaRegisters](../../Common/PTX/WgmmaRegisters.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX.WgmmaTypes](../../Common/PTX/WgmmaTypes.lean) | 是 | WGMMA | 后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环 |
+| [Common.PTX](../../Common/PTX.lean) | 是 | 公共入口 | 导入模型；不等于完成支持范围 |

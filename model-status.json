@@ -1899,6 +1899,42 @@
         "no desired oracle/return value, canonical observation domain or special consistency premise",
         "final paper Consistent, semantic/source/ABI/target/UB correspondence, sequential composition and all applications unfinished"
       ]
+    },
+    {
+      "name": "unified foundation admission and same-component consistency entry",
+      "module": [
+        "Common/PTX/Admission.lean",
+        "Common/PTX/Consistency.lean",
+        "Tests/Admission/Foundation.lean"
+      ],
+      "implementation": "whole_program_fail_closed_admission_with_all_existing_same_graph_CandidateConstraints",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "whole module/target/ABI admission still incomplete",
+        "unconnected protocols explicitly rejected; existing extensions preserved",
+        "both old kernels still require common-model migration",
+        "full paper correspondence and composition unfinished"
+      ]
     }
-  ]
+  ],
+  "development_priority": [
+    "public model audit",
+    "foundational unified Consistent",
+    "TwoThreadAdd universal/nonvacuity/Pre closure",
+    "SimpleMegakernel universal/nonvacuity/Pre closure",
+    "necessary MMA/ldmatrix/WGMMA and sequential composition"
+  ],
+  "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
+  "unified_entry": {
+    "module": "Common/PTX/Consistency.lean",
+    "admission": "Common/PTX/Admission.lean",
+    "scope": "foundational integer/predicate/scalar ordinary memory/integer atomics",
+    "all_candidate_constraints_retained": true,
+    "full_paper_scope": false,
+    "audit": "References/reviews/public-model-integration.md"
+  }
 }

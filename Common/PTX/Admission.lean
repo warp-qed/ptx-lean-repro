@@ -1,0 +1,143 @@
+import Common.PTX.Execution
+
+namespace PTX.Model
+
+/-- Admission is a capability boundary, not an alternative execution or
+memory model. Unsupported extensions remain implemented and tested, but do
+not enter the foundational unified API until their admission obligations
+have been connected. -/
+def foundationIntegerWidth : IntegerWidth → Bool
+  | .w16 | .w32 | .w64 => true
+  | _ => false
+
+def foundationMemoryType : ScalarType → Bool
+  | .raw .w8 | .raw .w16 | .raw .w32 | .raw .w64
+  | .unsigned .w8 | .unsigned .w16 | .unsigned .w32 | .unsigned .w64
+  | .signed .w8 | .signed .w16 | .signed .w32 | .signed .w64 => true
+  | _ => false
+
+def foundationMoveType : ScalarType → Bool
+  | .pred => true
+  | .raw width | .unsigned width | .signed width => foundationIntegerWidth width
+  | _ => false
+
+def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
+  | .move type _ _ =>
+      if foundationMoveType type then none else some "move type is outside foundational admission"
+  | .integerBinary op signed width _ _ _ =>
+      if foundationIntegerWidth width &&
+          (match op with | .bitAnd | .bitOr | .bitXor => !signed | _ => true)
+      then none else some "integer binary form is outside foundational admission"
+  | .integerUnary _ width _ _ | .shift _ _ width _ _ _ =>
+      if foundationIntegerWidth width then none else some "integer unary/shift width is unsupported"
+  | .product part _ width _ _ _ | .integerMad part _ width _ _ _ _ =>
+      if foundationIntegerWidth width && !(part == .wide && width == .w64)
+      then none else some "integer product/mad width or product part is unsupported"
+  | .compare comparison type dst complement _ _ _ =>
+      let typeOK := match type with
+        | .raw width => foundationIntegerWidth width && (comparison == .eq || comparison == .ne)
+        | .unsigned width | .signed width => foundationIntegerWidth width
+        | _ => false
+      if typeOK && (match complement with | none => true | some other => other != dst)
+      then none else some "comparison type or destinations are unsupported"
+  | .select type _ _ _ _ =>
+      if foundationMoveType type && (match type with | .pred => false | _ => true)
+      then none else some "select type is unsupported"
+  | .predicateBinary .. => none
+  | .branch target => if target < length then none else some "branch target lies outside the program"
+  | .exit => none
+  | .realUnary .. | .realBinary .. | .realFma .. =>
+      some "floating instruction admission has not been connected"
+
+def foundationAttributeForm (attributes : MemoryAttributes) : Bool :=
+  attributes.proxy == .generic &&
+    match attributes.semantics with
+    | .weak | .volatile => attributes.scope.isNone
+    | _ => attributes.scope.isSome
+
+def foundationOrdinaryForm (isLoad : Bool) (type : ScalarType)
+    (space : AddressSpace) (attributes : MemoryAttributes) : Bool :=
+  foundationMemoryType type && foundationAttributeForm attributes &&
+    (match attributes.semantics with
+      | .acqRel => false
+      | .release => !isLoad
+      | .acquire => isLoad
+      | _ => true) &&
+    (match space with
+      | .global | .generic | .sharedCTA | .sharedCluster => true
+      | .local => attributes.semantics == .weak || attributes.semantics == .volatile
+      | .constant | .param => isLoad && attributes.semantics == .weak)
+
+def foundationAtomicForm (spec : ScalarAtomic) : Bool :=
+  foundationMemoryType spec.type && scalarAtomicForm spec.operation spec.type spec.noFTZ &&
+    foundationAttributeForm spec.attributes &&
+    (match spec.attributes.semantics with | .weak | .volatile => false | _ => true) &&
+    (match spec.space with | .generic | .global | .sharedCTA | .sharedCluster => true | _ => false) &&
+    (if spec.operation == .cas then spec.replacement.isSome else spec.replacement.isNone)
+
+def foundationOpcodeReason (length : Nat) : Opcode → Option String
+  | .scalar opcode => foundationScalarReason length opcode
+  | .load spec =>
+      if foundationOrdinaryForm true spec.type spec.space spec.attributes
+      then none else some "ordinary load form is outside foundational admission"
+  | .store spec =>
+      if foundationOrdinaryForm false spec.type spec.space spec.attributes &&
+          (match spec.value with | .register _ => true | _ => false)
+      then none else some "ordinary store requires a supported form and register source"
+  | .atomic spec =>
+      if foundationAtomicForm spec then none else some "scalar atomic form is outside foundational admission"
+  | .shuffle .. => some "shuffle protocol admission has not been connected"
+  | .mbarrier .. => some "mbarrier protocol admission has not been connected"
+  | .cpAsync .. | .copyWaitAll => some "ordinary async-copy protocol admission has not been connected"
+  | .bulkCopy .. | .copyMBarrier .. | .tma2D .. =>
+      some "bulk/TMA/copy-mbarrier protocol admission has not been connected"
+  | .wgmma .. | .wgmmaFence => some "WGMMA protocol admission has not been connected"
+  | .mma16816 .. => some "MMA protocol admission has not been connected"
+  | .ldMatrix .. => some "ldmatrix protocol admission has not been connected"
+  | .asyncCommit .. | .asyncWait .. => some "async group admission has not been connected"
+  | .fence .. | .proxyFence .. | .aliasFence =>
+      some "fence/proxy/alias admission has not been connected"
+  | .barrier .. => some "CTA barrier protocol admission has not been connected"
+
+structure ProgramAdmissionFailure where
+  instruction : Nat
+  reason : String
+  deriving DecidableEq, Repr
+
+/-- Check the whole program, including instructions on unreachable branches.
+Failure reports an instruction index and never yields an empty fallback. -/
+def checkFoundationInstructions (length index : Nat) :
+    List Instruction → Except ProgramAdmissionFailure Unit
+  | [] => .ok ()
+  | instruction::rest =>
+      match foundationOpcodeReason length instruction.opcode with
+      | some reason => .error ⟨index,reason⟩
+      | none => checkFoundationInstructions length (index+1) rest
+
+def checkFoundationProgram (program : List Instruction) : Except ProgramAdmissionFailure Unit :=
+  checkFoundationInstructions program.length 0 program
+
+theorem checkFoundationInstructions_ok_iff (length index : Nat) (program : List Instruction) :
+    checkFoundationInstructions length index program=.ok () ↔
+      ∀ instruction ∈ program,foundationOpcodeReason length instruction.opcode=none := by
+  induction program generalizing index with
+  | nil => simp [checkFoundationInstructions]
+  | cons instruction rest ih =>
+    cases h : foundationOpcodeReason length instruction.opcode with
+    | none => simp [checkFoundationInstructions,h,ih]
+    | some reason => simp [checkFoundationInstructions,h]
+
+theorem checkFoundationProgram_ok_iff (program : List Instruction) :
+    checkFoundationProgram program=.ok () ↔
+      ∀ instruction ∈ program,foundationOpcodeReason program.length instruction.opcode=none :=
+  checkFoundationInstructions_ok_iff program.length 0 program
+
+/-- Static model admission. Source decoding, ABI parameter-byte contents,
+initialized inputs and any external PTX UB assumption belong to launch Pre
+and its separately checked source correspondence, never to an output oracle. -/
+structure KernelAdmitted (kernel : KernelLaunch) : Prop where
+  geometry : kernel.geometry.structuralValidity
+  instructions : checkFoundationProgram kernel.program=.ok ()
+  addressWindows : kernel.memory.addressing.compatibleWindows
+
+end PTX.Model

@@ -4,6 +4,8 @@
 
 实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
 
+当前优先完成基础统一Consistent及两个旧Kernel的迁移闭环；见[公共模型接入审查](References/reviews/public-model-integration.md)。
+
 以 [Formalizing PTX in Lean to Prove GPU Kernel Correctness](https://arxiv.org/abs/2611.04447) 为方法背景，逐个实现 PTX kernel 的 Lean 证明。各 kernel 的说明围绕具体计算、程序约束和证明步骤展开。
 
 ## 现有局部模型实例（待迁移）

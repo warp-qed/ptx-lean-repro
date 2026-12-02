@@ -1,0 +1,1288 @@
+{
+  "snapshot_base_commit": "226e887c8026b53bbdff5aa3c01501ed2ee811c2",
+  "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
+  "modules": [
+    {
+      "module": "Common.Functions",
+      "path": "Common/Functions.lean",
+      "source_sha256": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Std"
+      ]
+    },
+    {
+      "module": "Common.PTX.Address",
+      "path": "Common/PTX/Address.lean",
+      "source_sha256": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Relations"
+      ]
+    },
+    {
+      "module": "Common.PTX.Addressing",
+      "path": "Common/PTX/Addressing.lean",
+      "source_sha256": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.Admission",
+      "path": "Common/PTX/Admission.lean",
+      "source_sha256": "3314baabe0642c7aa33b863b0c4e7e8d9d421c44de5f9d01f3c88f95dfd68d26",
+      "public_root_reachable": true,
+      "integration_group": "统一基础准入",
+      "assessment": "整数/谓词/标量访存/atomic接入；其他协议明确拒绝",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Execution"
+      ]
+    },
+    {
+      "module": "Common.PTX.Arithmetic",
+      "path": "Common/PTX/Arithmetic.lean",
+      "source_sha256": "53061683f64e4705f00620c61bea8427fd323ea5e88767c585c5f89ad37156f3",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Codec"
+      ]
+    },
+    {
+      "module": "Common.PTX.AsyncCompletionProvenance",
+      "path": "Common/PTX/AsyncCompletionProvenance.lean",
+      "source_sha256": "54e229f733c3dde83e1bb9a8155613613a2eab4a70d8761750c04ae4226f8f49",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.TmaEventProvenance",
+        "Common.PTX.BulkExecutionRules",
+        "Common.PTX.BulkDataRules"
+      ]
+    },
+    {
+      "module": "Common.PTX.AsyncCopy",
+      "path": "Common/PTX/AsyncCopy.lean",
+      "source_sha256": "91de37f24480c97e4162b2ea84c5480c1727291b186715a6e2a54be01a7a224c",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.AsyncTypes"
+      ]
+    },
+    {
+      "module": "Common.PTX.AsyncGroups",
+      "path": "Common/PTX/AsyncGroups.lean",
+      "source_sha256": "cb40c998e8159449fb105cd64bd83dea286f4dd3e29f2bb9755b2239c43cb7bb",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Ordering"
+      ]
+    },
+    {
+      "module": "Common.PTX.AsyncTypes",
+      "path": "Common/PTX/AsyncTypes.lean",
+      "source_sha256": "8e4b2b22436ddadcdc254fd7646a5e15cf5dc0040469310ffe5ba786cdec6247",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Address"
+      ]
+    },
+    {
+      "module": "Common.PTX.Atomic",
+      "path": "Common/PTX/Atomic.lean",
+      "source_sha256": "c0c383092489e6bf5e1118d2a682fe89a72b4e443cb3a2490d14323aeaf09ac5",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory"
+      ]
+    },
+    {
+      "module": "Common.PTX.Barrier",
+      "path": "Common/PTX/Barrier.lean",
+      "source_sha256": "99ce65ec9877e8af546df175b56a4d678c2549a4009afa740b6869ee3ae2369b",
+      "public_root_reachable": true,
+      "integration_group": "同步通信",
+      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Launch",
+        "Common.PTX.Ordering"
+      ]
+    },
+    {
+      "module": "Common.PTX.BulkByteTransport",
+      "path": "Common/PTX/BulkByteTransport.lean",
+      "source_sha256": "515a1cf9b1b0476a955435fb7cb57b661562bb9eb7be1171c1f4c6d3c3a0b534",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.BulkDataRules",
+        "Common.PTX.BulkExecutionRules",
+        "Common.PTX.AsyncGroups"
+      ]
+    },
+    {
+      "module": "Common.PTX.BulkCompletion",
+      "path": "Common/PTX/BulkCompletion.lean",
+      "source_sha256": "dc5250b3a07b82c27eff2055fdcd35f1b627d773764c717ef3f494675da4a6a8",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.AsyncGroups",
+        "Common.PTX.MBarrierProtocol",
+        "Common.PTX.ProxyOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.BulkCopy",
+      "path": "Common/PTX/BulkCopy.lean",
+      "source_sha256": "3eaeb26c9428bef9e7ee6aea1b81103e432b537097191fd4f020591be6aa57e6",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.AsyncTypes",
+        "Common.PTX.MBarrierMachine"
+      ]
+    },
+    {
+      "module": "Common.PTX.BulkDataRules",
+      "path": "Common/PTX/BulkDataRules.lean",
+      "source_sha256": "a40aac58248adf7df9dbdb16d733c94db679c7ff699a6fa3bdaf0e59b957f560",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.BulkCopy",
+        "Common.PTX.MemoryAccessRules"
+      ]
+    },
+    {
+      "module": "Common.PTX.BulkExecutionRules",
+      "path": "Common/PTX/BulkExecutionRules.lean",
+      "source_sha256": "f176992102a071e38f1884bf9dc88404b23c906cf3e8d0301595fa76262aa88d",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.BulkCopy"
+      ]
+    },
+    {
+      "module": "Common.PTX.ByteGraph",
+      "path": "Common/PTX/ByteGraph.lean",
+      "source_sha256": "736e6e1cbeb69a914e8e007f633741ce5ca99450e42da411d2248afd45eed991",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Scope"
+      ]
+    },
+    {
+      "module": "Common.PTX.CausalityAbsenceRules",
+      "path": "Common/PTX/CausalityAbsenceRules.lean",
+      "source_sha256": "3553ce939fea77d93b7dd7b8a92181ee73cf63c0e2ab9fb7795ab8dee26d9864",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.Codec",
+      "path": "Common/PTX/Codec.lean",
+      "source_sha256": "7257d2397fd4996153322ced9770ca7ac2a647726ef71d95c082af10032d019d",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Value",
+        "Common.PTX.Packing"
+      ]
+    },
+    {
+      "module": "Common.PTX.Communication",
+      "path": "Common/PTX/Communication.lean",
+      "source_sha256": "4ee4492909c2198f30e192c88a5678a5296c1f60e37501ac3f3f02bee2ef4824",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MemoryLaws"
+      ]
+    },
+    {
+      "module": "Common.PTX.Completion",
+      "path": "Common/PTX/Completion.lean",
+      "source_sha256": "0e3f6dd6881b24642ea87a78690a943673d0a0db3dc7420ffee63e7afc381d5f",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaOrdering",
+        "Common.PTX.Observation"
+      ]
+    },
+    {
+      "module": "Common.PTX.ComponentConsistency",
+      "path": "Common/PTX/ComponentConsistency.lean",
+      "source_sha256": "be1135dcc7782d0c4de7e9fdad3a4df57fc107a074e58d7accde4c909a028309",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.SpecialRegisters",
+        "Common.PTX.Completion",
+        "Common.PTX.RelationWellFormed",
+        "Common.PTX.Barrier",
+        "Common.PTX.MmaProtocol",
+        "Common.PTX.LdMatrixProtocol",
+        "Common.PTX.WgmmaProtocol",
+        "Common.PTX.MemoryAxioms"
+      ]
+    },
+    {
+      "module": "Common.PTX.Consistency",
+      "path": "Common/PTX/Consistency.lean",
+      "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
+      "public_root_reachable": true,
+      "integration_group": "统一基础准入",
+      "assessment": "整数/谓词/标量访存/atomic接入；其他协议明确拒绝",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Admission",
+        "Common.PTX.ComponentConsistency"
+      ]
+    },
+    {
+      "module": "Common.PTX.CopyAwareCausality",
+      "path": "Common/PTX/CopyAwareCausality.lean",
+      "source_sha256": "9dc305a04e2b35eb80d2a85e1509f28ba0d108ac815986613ffcedbfdf003826",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.TmaCompletion",
+        "Common.PTX.CopyOrdering",
+        "Common.PTX.CopyMBarrierProtocol"
+      ]
+    },
+    {
+      "module": "Common.PTX.CopyMBarrier",
+      "path": "Common/PTX/CopyMBarrier.lean",
+      "source_sha256": "4000106f21ab17bed357c734f6a462745b41ae45d36c85eaebc9a0d33f531acf",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MBarrierMachine",
+        "Common.PTX.AsyncTypes"
+      ]
+    },
+    {
+      "module": "Common.PTX.CopyMBarrierDataRules",
+      "path": "Common/PTX/CopyMBarrierDataRules.lean",
+      "source_sha256": "b5dbd2db5a336b1b7083fda44943a5a4c0805c8fa8cde7e006b1b785d4e753dd",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.CpAsyncDataRules",
+        "Common.PTX.CopyMBarrier",
+        "Common.PTX.CopyMBarrierProtocol",
+        "Common.PTX.WgmmaOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.CopyMBarrierProtocol",
+      "path": "Common/PTX/CopyMBarrierProtocol.lean",
+      "source_sha256": "8341a5a2a03bee0d4547e2ac5db785004f528a709bd78e0c2922896dff251b39",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.BulkCompletion"
+      ]
+    },
+    {
+      "module": "Common.PTX.CopyOrdering",
+      "path": "Common/PTX/CopyOrdering.lean",
+      "source_sha256": "fe418c0e2a5aa0405a944b865662c8e6d1d5533fe172a86f08463d46ce711464",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.AsyncGroups",
+        "Common.PTX.ProxyOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.CopyWaitCausalityRules",
+      "path": "Common/PTX/CopyWaitCausalityRules.lean",
+      "source_sha256": "de97c09bbb19aafe88800d96cc2c1e8700496811bb696d1806f4aa5f25661853",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.CpAsyncDataRules",
+      "path": "Common/PTX/CpAsyncDataRules.lean",
+      "source_sha256": "53343d4be4d7470990e38060b5ac081e9fef1a50b37bcbb3ba8fbc12c6ac004b",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.AsyncCopy",
+        "Common.PTX.CopyOrdering",
+        "Common.PTX.MemoryAccessRules"
+      ]
+    },
+    {
+      "module": "Common.PTX.CpAsyncVisibility",
+      "path": "Common/PTX/CpAsyncVisibility.lean",
+      "source_sha256": "2be234b2720ab5d95bceb85870f40078cff76b995c0343fbfe730f28f9881e5f",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.CpAsyncDataRules",
+        "Common.PTX.WgmmaOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.Event",
+      "path": "Common/PTX/Event.lean",
+      "source_sha256": "e9dbffd7ef44e6db00347afb969c693e9a2869c6ff2c139abb835880fc177dae",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.SpecialRegisterTypes",
+        "Common.PTX.ByteGraph",
+        "Common.PTX.ShuffleTypes",
+        "Common.PTX.AsyncTypes",
+        "Common.PTX.MBarrierTypes",
+        "Common.PTX.MmaTypes",
+        "Common.PTX.LdMatrixTypes",
+        "Common.PTX.WgmmaTypes"
+      ]
+    },
+    {
+      "module": "Common.PTX.Execution",
+      "path": "Common/PTX/Execution.lean",
+      "source_sha256": "6a98169f9e5ca6cc7e62759b9130c3f9dae21ddb81a4771e26243528c538c190",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Unified"
+      ]
+    },
+    {
+      "module": "Common.PTX.Finite",
+      "path": "Common/PTX/Finite.lean",
+      "source_sha256": "b6cbc1621c46ce6c707e5efc359a6c8357f5b851ff9266b1b1e3e07e15266e77",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Std"
+      ]
+    },
+    {
+      "module": "Common.PTX.Instruction",
+      "path": "Common/PTX/Instruction.lean",
+      "source_sha256": "175ee9b7f60f04326600430fee5bc0f85d35522173a5166cba9b551d9ddcfc0e",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Arithmetic",
+        "Common.PTX.RealFunctions",
+        "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.Launch",
+      "path": "Common/PTX/Launch.lean",
+      "source_sha256": "594d181ddc743728a782695add860818aa9d43970efca6c82ffec113a9d45f9b",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Address",
+        "Mathlib.Data.List.Nodup"
+      ]
+    },
+    {
+      "module": "Common.PTX.LdMatrixMachine",
+      "path": "Common/PTX/LdMatrixMachine.lean",
+      "source_sha256": "1f9c9e4c7cb8aeb5ca1f080e15d8e478a9f36ba1487bb4d2d21b3df1ad160ff0",
+      "public_root_reachable": true,
+      "integration_group": "ldmatrix",
+      "assessment": "后台/供应者与32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.MmaMachine"
+      ]
+    },
+    {
+      "module": "Common.PTX.LdMatrixProtocol",
+      "path": "Common/PTX/LdMatrixProtocol.lean",
+      "source_sha256": "e33c432a779e217d0b218e77d1e442aaed8e2229ac1beec072f82bc8504b3a38",
+      "public_root_reachable": true,
+      "integration_group": "ldmatrix",
+      "assessment": "后台/供应者与32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Ordering",
+        "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.LdMatrixTypes",
+      "path": "Common/PTX/LdMatrixTypes.lean",
+      "source_sha256": "c9563051fa1c9ddd94a4f647e53254c95ca9658214ed3c833c8cecfaf9f81e18",
+      "public_root_reachable": true,
+      "integration_group": "ldmatrix",
+      "assessment": "后台/供应者与32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Packing",
+        "Common.PTX.Address"
+      ]
+    },
+    {
+      "module": "Common.PTX.MBarrierCounts",
+      "path": "Common/PTX/MBarrierCounts.lean",
+      "source_sha256": "ab21a3675cce2362a3d149bacd6ff268a64b96ee8da4321262c92f4ea1c63739",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Address"
+      ]
+    },
+    {
+      "module": "Common.PTX.MBarrierLife",
+      "path": "Common/PTX/MBarrierLife.lean",
+      "source_sha256": "44eaabcfe12581a33da32729d03984abd73f146a7c0d0205b08b47063e7d3851",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MBarrierTypes",
+        "Common.Functions"
+      ]
+    },
+    {
+      "module": "Common.PTX.MBarrierMachine",
+      "path": "Common/PTX/MBarrierMachine.lean",
+      "source_sha256": "3c16321e2c28ace2aa0fd758e6c115cc86b396ff64c4fa1d550a12c131efd9ec",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.MBarrierLife"
+      ]
+    },
+    {
+      "module": "Common.PTX.MBarrierProtocol",
+      "path": "Common/PTX/MBarrierProtocol.lean",
+      "source_sha256": "495882741f3408716d2b17995f634f5308b5f5f8d670c7001003690104181aac",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MBarrierLife",
+        "Common.PTX.Ordering"
+      ]
+    },
+    {
+      "module": "Common.PTX.MBarrierTypes",
+      "path": "Common/PTX/MBarrierTypes.lean",
+      "source_sha256": "d76bf54cc3885b655cace25045d368dbb7ff55b8bc46d426835027915429066d",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MBarrierCounts",
+        "Common.PTX.Scope"
+      ]
+    },
+    {
+      "module": "Common.PTX.Machine",
+      "path": "Common/PTX/Machine.lean",
+      "source_sha256": "08b124bc0f85b39768dbada1c545f555761ae24272ceac6227384db45386384e",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Instruction",
+        "Common.PTX.Event",
+        "Common.Functions"
+      ]
+    },
+    {
+      "module": "Common.PTX.Memory",
+      "path": "Common/PTX/Memory.lean",
+      "source_sha256": "c02512455a551931c4c0f1c1441519f3d129d886f09bdafc716219230550aaad",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Machine",
+        "Common.PTX.Addressing"
+      ]
+    },
+    {
+      "module": "Common.PTX.MemoryAccessRules",
+      "path": "Common/PTX/MemoryAccessRules.lean",
+      "source_sha256": "20fd350ba50bc43154b015b44acec6de38c0c5a0c076ac578ee08c06b6d321d1",
+      "public_root_reachable": true,
+      "integration_group": "来源引理",
+      "assessment": "从实际求值提取数据与状态，迁移按需复用",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory"
+      ]
+    },
+    {
+      "module": "Common.PTX.MemoryAxioms",
+      "path": "Common/PTX/MemoryAxioms.lean",
+      "source_sha256": "fe99749067cae7c5e03349a64d2b47c41dbf15d3a1b629a93752c729996e1fae",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MemoryLaws",
+        "Common.PTX.Communication"
+      ]
+    },
+    {
+      "module": "Common.PTX.MemoryDataRules",
+      "path": "Common/PTX/MemoryDataRules.lean",
+      "source_sha256": "abc16624f1be06008f737e453217816bcce44a95d65ee9a763f3a2e95ce9a678",
+      "public_root_reachable": true,
+      "integration_group": "来源引理",
+      "assessment": "从实际求值提取数据与状态，迁移按需复用",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.Event",
+        "Common.PTX.MemoryAccessRules"
+      ]
+    },
+    {
+      "module": "Common.PTX.MemoryLaws",
+      "path": "Common/PTX/MemoryLaws.lean",
+      "source_sha256": "d982de18d9a1b188fca2ae4f026bce1b8b721f5b5b5c595040bdaf59070e7311",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.ByteGraph"
+      ]
+    },
+    {
+      "module": "Common.PTX.MemorySpaceRules",
+      "path": "Common/PTX/MemorySpaceRules.lean",
+      "source_sha256": "42312da9def5ed22d5d8736574bd55674f7979bb50575c6d46553a44e334d825",
+      "public_root_reachable": true,
+      "integration_group": "来源引理",
+      "assessment": "从实际求值提取数据与状态，迁移按需复用",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory"
+      ]
+    },
+    {
+      "module": "Common.PTX.MmaFragments",
+      "path": "Common/PTX/MmaFragments.lean",
+      "source_sha256": "671c28dc058eb786485c7a8c1d2b25110b1a31dbaed59a6f589c81e92c497a26",
+      "public_root_reachable": true,
+      "integration_group": "MMA",
+      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Packing"
+      ]
+    },
+    {
+      "module": "Common.PTX.MmaMachine",
+      "path": "Common/PTX/MmaMachine.lean",
+      "source_sha256": "8c71b47ab4fc74443a3109590ea32bf9a75343c5da753026ef9167b70b9999d1",
+      "public_root_reachable": true,
+      "integration_group": "MMA",
+      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Machine",
+        "Common.PTX.Finite"
+      ]
+    },
+    {
+      "module": "Common.PTX.MmaProtocol",
+      "path": "Common/PTX/MmaProtocol.lean",
+      "source_sha256": "160be178156d533a58a7685222f3680afa10c50b07dea4ef1d301ef4a4040b83",
+      "public_root_reachable": true,
+      "integration_group": "MMA",
+      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Ordering",
+        "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.MmaTypes",
+      "path": "Common/PTX/MmaTypes.lean",
+      "source_sha256": "8a3dea99327b26a0fb9fce182e2befe3c0c1da05c95425798d12c520566c4df8",
+      "public_root_reachable": true,
+      "integration_group": "MMA",
+      "assessment": "后台/fragment/32线程协议存在；decoder与统一准入未接入",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MmaFragments"
+      ]
+    },
+    {
+      "module": "Common.PTX.Observation",
+      "path": "Common/PTX/Observation.lean",
+      "source_sha256": "8ac92ba804665803015b3b8d7ac27d68b921b7d7e21daf4d43d84fb24bcd218c",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Execution",
+        "Common.PTX.ProxyOrdering"
+      ]
+    },
+    {
+      "module": "Common.PTX.Observer",
+      "path": "Common/PTX/Observer.lean",
+      "source_sha256": "cea11e8dd46dbd07ce16cc5e983c247d58c895facf69630ce2f7d002b18c231a",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MemoryLaws"
+      ]
+    },
+    {
+      "module": "Common.PTX.Ordering",
+      "path": "Common/PTX/Ordering.lean",
+      "source_sha256": "837659a96db2da566761d3d9dd880caf474a048def21ade2dd8c4e064d867327",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Event",
+        "Common.PTX.Communication"
+      ]
+    },
+    {
+      "module": "Common.PTX.Packing",
+      "path": "Common/PTX/Packing.lean",
+      "source_sha256": "7328957c0fe5be3a064bc3007fe2ebb12d4214f6e41a3cc4967d8096b6f77aad",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Value"
+      ]
+    },
+    {
+      "module": "Common.PTX.ProxyFenceMachine",
+      "path": "Common/PTX/ProxyFenceMachine.lean",
+      "source_sha256": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
+      "public_root_reachable": true,
+      "integration_group": "同步通信",
+      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory"
+      ]
+    },
+    {
+      "module": "Common.PTX.ProxyOrdering",
+      "path": "Common/PTX/ProxyOrdering.lean",
+      "source_sha256": "4d73509f55cc30884b8863c68eadaee4de1734e3d5492a75dd753312968010cb",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Ordering"
+      ]
+    },
+    {
+      "module": "Common.PTX.RealFunctions",
+      "path": "Common/PTX/RealFunctions.lean",
+      "source_sha256": "9a65d6a3971dfa105c22dd5e389cc600a3fb54390937a2df8d8d29ba9325f4df",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Analysis.Real.Sqrt"
+      ]
+    },
+    {
+      "module": "Common.PTX.RegisterAccess",
+      "path": "Common/PTX/RegisterAccess.lean",
+      "source_sha256": "158a469f9179ca04bb09da32d6effb6007c4dde5af88ace25e682e2b8a1d8b97",
+      "public_root_reachable": true,
+      "integration_group": "寄存器依赖",
+      "assessment": "真实寄存器访问描述，WGMMA保护使用；不生成同步",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Execution"
+      ]
+    },
+    {
+      "module": "Common.PTX.RelationWellFormed",
+      "path": "Common/PTX/RelationWellFormed.lean",
+      "source_sha256": "d7aae71fd22c64d3c83053e8e051f07c921d2b41afb39753ba29475a8facf887",
+      "public_root_reachable": true,
+      "integration_group": "同图内存/一致性",
+      "assessment": "CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.AsyncGroups"
+      ]
+    },
+    {
+      "module": "Common.PTX.Relations",
+      "path": "Common/PTX/Relations.lean",
+      "source_sha256": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Std"
+      ]
+    },
+    {
+      "module": "Common.PTX.RunRules",
+      "path": "Common/PTX/RunRules.lean",
+      "source_sha256": "fbc14248c2f867566849a1292131135e01e22cad5c428c7388733e2d15ca9a13",
+      "public_root_reachable": true,
+      "integration_group": "来源引理",
+      "assessment": "从实际求值提取数据与状态，迁移按需复用",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Unified"
+      ]
+    },
+    {
+      "module": "Common.PTX.Scope",
+      "path": "Common/PTX/Scope.lean",
+      "source_sha256": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Address"
+      ]
+    },
+    {
+      "module": "Common.PTX.Shuffle",
+      "path": "Common/PTX/Shuffle.lean",
+      "source_sha256": "70dde19dec7f981f5db0acbed1d6279d59ae872ac24526c96b8e93f16404bdbd",
+      "public_root_reachable": true,
+      "integration_group": "同步通信",
+      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Machine",
+        "Common.PTX.Ordering"
+      ]
+    },
+    {
+      "module": "Common.PTX.ShuffleTypes",
+      "path": "Common/PTX/ShuffleTypes.lean",
+      "source_sha256": "05407a401229a9568b5cc2e782ce8e4bbd52e8dc12a70ab422874e589686c1f0",
+      "public_root_reachable": true,
+      "integration_group": "同步通信",
+      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Packing"
+      ]
+    },
+    {
+      "module": "Common.PTX.SpecialRegisterTypes",
+      "path": "Common/PTX/SpecialRegisterTypes.lean",
+      "source_sha256": "2868f2ec874fe2eb8044bf5b97b38dea5fef7f69c7dbd0268bf637f77c9ceea7",
+      "public_root_reachable": true,
+      "integration_group": "硬件放置",
+      "assessment": "几何/采样放置规则已入组件；完整target校验仍分离",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.SpecialRegisters",
+      "path": "Common/PTX/SpecialRegisters.lean",
+      "source_sha256": "9f730f492af96de2b886a8faf12cd31c9a641a808e1a14e53c68c44464c6acb1",
+      "public_root_reachable": true,
+      "integration_group": "硬件放置",
+      "assessment": "几何/采样放置规则已入组件；完整target校验仍分离",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Event"
+      ]
+    },
+    {
+      "module": "Common.PTX.Swizzle",
+      "path": "Common/PTX/Swizzle.lean",
+      "source_sha256": "684f7d07485eb58d816ba719dbf4f6cf0abdef5706fd9c0d2df7c2794532b0f6",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Std"
+      ]
+    },
+    {
+      "module": "Common.PTX.TensorMap",
+      "path": "Common/PTX/TensorMap.lean",
+      "source_sha256": "3768f4ff86f2030503e9bc8743ff19f756bfa18b5c00ecde52c63b76b4504c0a",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Swizzle"
+      ]
+    },
+    {
+      "module": "Common.PTX.Tma2D",
+      "path": "Common/PTX/Tma2D.lean",
+      "source_sha256": "f009a9c0ecfeb7af264047010b9b0eb78c7272206ef63fac2e277c8590eeae83",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.BulkCopy"
+      ]
+    },
+    {
+      "module": "Common.PTX.TmaCompletion",
+      "path": "Common/PTX/TmaCompletion.lean",
+      "source_sha256": "14f449d0bf50fe02258e29833fa02874eade7ebe29bfe4aaa0baf66034b2a06b",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.BulkCompletion",
+        "Common.PTX.Tma2D"
+      ]
+    },
+    {
+      "module": "Common.PTX.TmaDataRules",
+      "path": "Common/PTX/TmaDataRules.lean",
+      "source_sha256": "f7540c7d10f96f76a944db9ce23984226b6e646d5ca3c9b0f164f04ca79d0660",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.TmaExecutionRules",
+        "Common.PTX.MemoryAccessRules"
+      ]
+    },
+    {
+      "module": "Common.PTX.TmaEventProvenance",
+      "path": "Common/PTX/TmaEventProvenance.lean",
+      "source_sha256": "b15432e790cad70d6dc86e65f6fe6f44c727a54f95ac22d1564013e1500ed39e",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.TmaCompletion",
+        "Common.PTX.TmaExecutionRules"
+      ]
+    },
+    {
+      "module": "Common.PTX.TmaExecutionRules",
+      "path": "Common/PTX/TmaExecutionRules.lean",
+      "source_sha256": "ac8917e58b47ce5bd98f6e2cea82efb17ad6abe881ba21325f1746238cac9054",
+      "public_root_reachable": true,
+      "integration_group": "保留异步扩展",
+      "assessment": "执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Tma2D"
+      ]
+    },
+    {
+      "module": "Common.PTX.Unified",
+      "path": "Common/PTX/Unified.lean",
+      "source_sha256": "434c398de98b1188a433c0e3d3b883d0f0c10048041716c9e905295851f92764",
+      "public_root_reachable": true,
+      "integration_group": "统一执行",
+      "assessment": "公共step/run已分派；未开放形式仍保留",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Atomic",
+        "Common.PTX.ProxyFenceMachine",
+        "Common.PTX.Shuffle",
+        "Common.PTX.MBarrierMachine",
+        "Common.PTX.AsyncCopy",
+        "Common.PTX.BulkCopy",
+        "Common.PTX.CopyMBarrier",
+        "Common.PTX.Tma2D",
+        "Common.PTX.WgmmaMachine",
+        "Common.PTX.MmaMachine",
+        "Common.PTX.LdMatrixMachine"
+      ]
+    },
+    {
+      "module": "Common.PTX.Value",
+      "path": "Common/PTX/Value.lean",
+      "source_sha256": "d1d9c862abc9aa8bb4950f76ad3eb40f3c0e76099e7885336683f8882a740331",
+      "public_root_reachable": true,
+      "integration_group": "基础结构",
+      "assessment": "被执行/字节模型使用；浮点按论文精确实数抽象",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Mathlib.Basic.Real.Basic",
+        "Common.PTX.Address",
+        "Common.PTX.Finite",
+        "Common.PTX.TensorMap"
+      ]
+    },
+    {
+      "module": "Common.PTX.Verify",
+      "path": "Common/PTX/Verify.lean",
+      "source_sha256": "212282d31a50ef5da7a8d80b7d5265bb5d9cdf48eadba4349f6dd5aa818f133d",
+      "public_root_reachable": false,
+      "integration_group": "审计",
+      "assessment": "脚本独立检查，不是运行语义",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaControl",
+      "path": "Common/PTX/WgmmaControl.lean",
+      "source_sha256": "e3274a97b9648c5b03e8a9e0da6781ed2739fd8f95f91c01c06ecc818640a906",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Ordering",
+        "Common.PTX.Launch"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaDescriptor",
+      "path": "Common/PTX/WgmmaDescriptor.lean",
+      "source_sha256": "7c48dc245db478f17e8d028f0daea6b0cb45df82f66d379ef6fc792691168b77",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Swizzle"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaFragments",
+      "path": "Common/PTX/WgmmaFragments.lean",
+      "source_sha256": "e85322ac6b0b1e285f747b850845df01b98fcf69da6a8ceb0220f65f80b97799",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.MmaFragments"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaLayout",
+      "path": "Common/PTX/WgmmaLayout.lean",
+      "source_sha256": "18a0b43f0d370e3e5e18c45976f942d59c9ec9bceecbfca309d09784eb13fa1f",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaDescriptor"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaMachine",
+      "path": "Common/PTX/WgmmaMachine.lean",
+      "source_sha256": "5e404c2fc43585b6d79b6894d7bf42b6237d16a6d399cb2e1318cf15c40e518c",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.MmaMachine",
+        "Common.PTX.WgmmaLayout",
+        "Common.PTX.WgmmaOperandMap"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaMatrices",
+      "path": "Common/PTX/WgmmaMatrices.lean",
+      "source_sha256": "ed49672b891cc29df140f4c3a66a20c8b9d306adb1247038c6ace06b017913bf",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaTypes",
+        "Common.PTX.WgmmaOperandMap",
+        "Common.PTX.MmaTypes"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaOperandMap",
+      "path": "Common/PTX/WgmmaOperandMap.lean",
+      "source_sha256": "fe697e595fd81cea1d3b8cda482397cf9c96d896461f3b5f091cdcaf2bec9b7f",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaFragments"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaOrdering",
+      "path": "Common/PTX/WgmmaOrdering.lean",
+      "source_sha256": "0c6037af5023ca29d3946a6eb5e32a8e24b00179b81e5ae2a41aa589f97fcf89",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.CopyAwareCausality",
+        "Common.PTX.WgmmaProtocolCore"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaProtocol",
+      "path": "Common/PTX/WgmmaProtocol.lean",
+      "source_sha256": "e9dd5b1fc8ae3a109991f5063da6b72de9c7b19dfe63203ee832be130c042114",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaRegisters",
+        "Common.PTX.WgmmaOrdering",
+        "Common.PTX.MemoryAxioms"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaProtocolCore",
+      "path": "Common/PTX/WgmmaProtocolCore.lean",
+      "source_sha256": "c872b13d8cdd0d5c6c3939791886a30fa08142b6c8b3bbd6a5702c76f8bca948",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaControl",
+        "Common.PTX.WgmmaMatrices",
+        "Common.PTX.AsyncGroups",
+        "Common.PTX.WgmmaLayout"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaRegisters",
+      "path": "Common/PTX/WgmmaRegisters.lean",
+      "source_sha256": "23d3178ff2586560e1521e204a3c48bba8aec52c9bb428d780324f7e8152f771",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaProtocolCore",
+        "Common.PTX.RegisterAccess"
+      ]
+    },
+    {
+      "module": "Common.PTX.WgmmaTypes",
+      "path": "Common/PTX/WgmmaTypes.lean",
+      "source_sha256": "7bf8b2c054b9b13bd990c9fbd0123110e19abaa6a3632efd0b11aa7bf14bef7b",
+      "public_root_reachable": true,
+      "integration_group": "WGMMA",
+      "assessment": "后台/描述符/128线程协议/保护规则存在；准入及语义对应未闭环",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.WgmmaFragments",
+        "Common.PTX.WgmmaDescriptor",
+        "Common.PTX.Instruction"
+      ]
+    },
+    {
+      "module": "Common.PTX",
+      "path": "Common/PTX.lean",
+      "source_sha256": "22191ce1cc8ebc156647d516b036ec9d0ea7363a1e7397186ea82a62f4260629",
+      "public_root_reachable": true,
+      "integration_group": "公共入口",
+      "assessment": "导入模型；不等于完成支持范围",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.Relations",
+        "Common.PTX.Address",
+        "Common.PTX.Scope",
+        "Common.PTX.Value",
+        "Common.PTX.ByteGraph",
+        "Common.PTX.MemoryLaws",
+        "Common.PTX.Communication",
+        "Common.PTX.Observer",
+        "Common.PTX.Launch",
+        "Common.PTX.Event",
+        "Common.PTX.Ordering",
+        "Common.PTX.ProxyOrdering",
+        "Common.PTX.Barrier",
+        "Common.PTX.Codec",
+        "Common.PTX.Arithmetic",
+        "Common.PTX.Instruction",
+        "Common.PTX.Machine",
+        "Common.PTX.Addressing",
+        "Common.PTX.Memory",
+        "Common.PTX.Atomic",
+        "Common.PTX.Unified",
+        "Common.PTX.Execution",
+        "Common.PTX.Observation",
+        "Common.PTX.Shuffle",
+        "Common.PTX.AsyncGroups",
+        "Common.PTX.MBarrierCounts",
+        "Common.PTX.MBarrierLife",
+        "Common.PTX.MBarrierProtocol",
+        "Common.PTX.MemoryAxioms",
+        "Common.PTX.CopyOrdering",
+        "Common.PTX.MmaFragments",
+        "Common.PTX.MmaProtocol",
+        "Common.PTX.LdMatrixProtocol",
+        "Common.PTX.BulkCompletion",
+        "Common.PTX.CopyMBarrierProtocol",
+        "Common.PTX.WgmmaLayout",
+        "Common.PTX.CopyAwareCausality",
+        "Common.PTX.WgmmaControl",
+        "Common.PTX.RegisterAccess",
+        "Common.PTX.WgmmaProtocolCore",
+        "Common.PTX.WgmmaRegisters",
+        "Common.PTX.WgmmaProtocol",
+        "Common.PTX.Completion",
+        "Common.PTX.ComponentConsistency",
+        "Common.PTX.SpecialRegisters",
+        "Common.PTX.MemorySpaceRules",
+        "Common.PTX.MemoryAccessRules",
+        "Common.PTX.TmaExecutionRules",
+        "Common.PTX.BulkExecutionRules",
+        "Common.PTX.BulkDataRules",
+        "Common.PTX.TmaEventProvenance",
+        "Common.PTX.AsyncCompletionProvenance",
+        "Common.PTX.TmaDataRules",
+        "Common.PTX.CpAsyncDataRules",
+        "Common.PTX.CausalityAbsenceRules",
+        "Common.PTX.CpAsyncVisibility",
+        "Common.PTX.CopyMBarrierDataRules",
+        "Common.PTX.BulkByteTransport",
+        "Common.PTX.CopyWaitCausalityRules",
+        "Common.PTX.MemoryDataRules",
+        "Common.PTX.RunRules",
+        "Common.PTX.Admission",
+        "Common.PTX.Consistency"
+      ]
+    }
+  ]
+}
