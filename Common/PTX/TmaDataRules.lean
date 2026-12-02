@@ -489,3 +489,90 @@ theorem tma2DElements_access_shape
 #print axioms tmaElementStep_access_shape
 #print axioms tma2DElements_access_shape
 end PTX.Model.MachineState
+
+namespace PTX.Model.MachineState
+
+theorem tmaElementStep_memory_form
+    (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
+    (x y : Int) (destination : BitVec 64) (query nextQuery element : Nat)
+    (reversed : List (List (Event SymbolicByte))) (piece : List (Event SymbolicByte))
+    (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (h : s.tmaElementStep geometry thread environment oracle spec map x y destination
+      (query,reversed) element=.ok (nextQuery,piece::reversed))
+    (he : event ∈ piece) (hm : event.memory?=some operation) :
+    ∃ payload : EncodedScalar,payload.size=map.element.bytes ∧
+      ((∃ (raw : BitVec 64) (access : MemoryAccess SymbolicByte),
+        makeMemoryAccess environment (geometry.threadId thread) .global raw payload payload.size=.ok access ∧
+        operation=⟨.gpuThread (geometry.threadId thread),.load,⟨.weak,none,.async⟩,some access,none⟩) ∨
+       (∃ access : MemoryAccess SymbolicByte,
+        makeMemoryAccess environment (geometry.threadId thread) spec.destinationSpace
+          (map.sharedByte destination element) payload payload.size=.ok access ∧
+        operation=⟨.gpuThread (geometry.threadId thread),.store,⟨.weak,none,.async⟩,none,some access⟩)) := by
+  cases hs : map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth) with
+  | none =>
+    obtain ⟨access,ha,_,hp⟩ := tmaElementStep_oob_provenance s geometry thread environment oracle spec map
+      x y destination query nextQuery element reversed (piece::reversed) hs h
+    have hp := (List.cons.inj hp).1
+    rw [hp] at he
+    have heq := List.mem_singleton.mp he
+    subst event
+    cases hm
+    exact ⟨⟨map.element.bytes,map.element.bytes_positive,fun _ => .bits 0⟩,rfl,Or.inr ⟨access,ha,rfl⟩⟩
+  | some address =>
+    obtain ⟨payload,read,write,hpayload,hr,hw,_,hp⟩ := tmaElementStep_inbounds_provenance
+      s geometry thread environment oracle spec map x y destination query nextQuery element
+      address reversed (piece::reversed) hs h
+    have hsize := (readOracleBytes_sound oracle query map.element.bytes map.element.bytes_positive payload hpayload).1
+    have hp := (List.cons.inj hp).1
+    rw [hp] at he
+    rcases List.mem_cons.mp he with he | he
+    · subst event
+      cases hm
+      exact ⟨payload,hsize,Or.inl ⟨BitVec.ofNat 64 address,read,hr,rfl⟩⟩
+    · have heq := List.mem_singleton.mp he
+      subst event
+      cases hm
+      exact ⟨payload,hsize,Or.inr ⟨write,hw,rfl⟩⟩
+
+theorem tma2DElements_memory_form
+    (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
+    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination=.ok (query,events))
+    (he : event ∈ events) (hm : event.memory?=some operation) :
+    ∃ (element : Nat) (payload : EncodedScalar),
+      element< map.elements ∧ payload.size=map.element.bytes ∧
+      ((∃ (raw : BitVec 64) (access : MemoryAccess SymbolicByte),
+        makeMemoryAccess environment (geometry.threadId thread) .global raw payload payload.size=.ok access ∧
+        operation=⟨.gpuThread (geometry.threadId thread),.load,⟨.weak,none,.async⟩,some access,none⟩) ∨
+       (∃ access : MemoryAccess SymbolicByte,
+        makeMemoryAccess environment (geometry.threadId thread) spec.destinationSpace
+          (map.sharedByte destination element) payload payload.size=.ok access ∧
+        operation=⟨.gpuThread (geometry.threadId thread),.store,⟨.weak,none,.async⟩,none,some access⟩)) := by
+  obtain ⟨element,q,reversed,n,piece,hel,hstep,hin⟩ :=
+    tma2DElements_event_provenance s geometry thread environment oracle spec map x y destination query events h event he
+  obtain ⟨payload,hsize,hform⟩ := tmaElementStep_memory_form s geometry thread environment oracle spec map x y destination
+    q n element reversed piece event operation hstep hin hm
+  exact ⟨element,payload,hel,hsize,hform⟩
+
+theorem tma2DElements_memory_wellFormed
+    (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
+    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination=.ok (query,events))
+    (he : event ∈ events) (hm : event.memory?=some operation) : operation.wellFormed := by
+  obtain ⟨_,_,_,_,hform⟩ := tma2DElements_memory_form s geometry thread environment oracle spec map x y destination
+    query events event operation h he hm
+  rcases hform with ⟨raw,access,_,rfl⟩ | ⟨access,_,rfl⟩
+  all_goals simp [MemoryOperation.wellFormed,MemoryAttributes.wellFormed]
+
+#print axioms tmaElementStep_memory_form
+#print axioms tma2DElements_memory_form
+#print axioms tma2DElements_memory_wellFormed
+end PTX.Model.MachineState

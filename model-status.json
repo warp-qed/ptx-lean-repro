@@ -1524,6 +1524,40 @@
         "true parity-zero wait in the proved phase-state family requires both updates; deriving that family for every legal graph matching still requires history induction",
         "these are lemmas about actual existing state transitions, not a new object-history ordering or stronger Consistent constraint"
       ]
+    },
+    {
+      "name": "actual TMA data memory forms and well-formedness",
+      "module": "Common/PTX/TmaDataRules.lean",
+      "implementation": "three_generic_actual_element_and_loop_memory_form_and_well_formedness_proofs_recover_checked_source_or_destination_access_constructor_and_same_payload",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "in-bounds data reads and writes and OOB zero stores retain actual makeMemoryAccess/readOracleBytes provenance",
+        "does not impose execution order between data events or introduce DATA-to-complete base edges",
+        "implemented incoming noninterleaved tiled 2D scope; not full PTX ISA or hardware correspondence"
+      ]
+    },
+    {
+      "name": "arbitrary-observed unknown-map event graph and conditional descriptor identity",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "seventeen_unknown_map_actual_event_normal_form_memory_inventory_API_store_to_any_observer_shared_write_allocation_no_descriptor_writes_untainted_read_and_enabled_memory_law_map_identity_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "same actual graph has arbitrary legal Observer domain and arbitrary selected rf/co/sc/barrier/mbarrier fields; no fixed domain enumeration or expected map assumption is used",
+        "actual descriptor event is at position6; data effects retain their actual arbitrary length; output/exit/API event positions are derived from that length and polling count",
+        "actual writes can only reach shared allocation1 or output allocation2, independently of the map answer or synchronization matching; descriptor allocation0 is untouched and untainted",
+        "descriptor_map_from_enabled_memory uses actual ReadSourceLaw and ValueAgreement to derive map=initialized tile from its symbolic descriptor byte, not from Post or an oracle callback",
+        "independent whole-graph noMixedSizeRace bootstrap remains unfinished, so this conditional identity theorem is not yet a universal complete-candidate value theorem",
+        "arbitrary-matching phase-history induction, full polled joint consistency and final model/migrations remain unfinished"
+      ]
     }
   ]
 }

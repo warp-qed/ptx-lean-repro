@@ -6824,3 +6824,358 @@ theorem unknown_seed_data_access_shape (O : Oracle) (query : Nat)
 #print axioms unknown_seed_tma_inventory
 #print axioms unknown_seed_data_access_shape
 end PTX.Tests.TmaConsumer
+
+namespace PTX.Tests.TmaConsumer.UnknownGraph
+open PTX.Model PTX.Tests.TmaDataExecution PTX.Tests.TmaConsumer
+
+def dataPrefix (map : TensorMap2D) : List (Event SymbolicByte) :=
+  [⟨.boundary geometry.launch,.boundary .kernelStart⟩]++afterArrive.events++
+    [⟨.program ⟨thread,3,0,0⟩,
+       .asyncIssue ⟨⟨thread,3,0⟩,.mbarrier barrierAddress map.transferBytes⟩⟩,
+     ⟨.program ⟨thread,3,1,0⟩,.asyncIssue ⟨⟨thread,3,1⟩,.group .bulkCopy⟩⟩,
+     mapDescriptorEvent map]
+def copyCompleteEvent (map : TensorMap2D) : Event SymbolicByte :=
+  ⟨.asynchronous thread 3 0 (2*map.elements+1),
+    .mbarrier ⟨barrierAddress,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩
+
+theorem data_prefix_length (map : TensorMap2D) : (dataPrefix map).length=7 := by
+  simp [dataPrefix,afterArrive,afterInit,state,MachineState.initial,MachineState.advance]
+
+theorem observed_events_from_seed (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+    (seedEvents : List (Event SymbolicByte)) (n : Nat) (value : BitVec 64)
+    (map : TensorMap2D) (effects : List (Event SymbolicByte))
+    (hshape : e.execution.events=UnknownMap.rawEvents seedEvents n value)
+    (hseed : seedEvents=afterArrive.events++
+      tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects) :
+    e.events=dataPrefix map++effects++[copyCompleteEvent map]++
+      (List.range n).map failedWait++pollingTail n value++e.observerEvents := by
+  change ([⟨.boundary geometry.launch,.boundary .kernelStart⟩]++e.execution.events++
+    [⟨.boundary geometry.launch,.boundary .kernelEnd⟩]++e.observerEvents)=_
+  rw [hshape]
+  simp [UnknownMap.rawEvents,hseed,tma2DEvents,dataPrefix,copyCompleteEvent,pollingTail,List.append_assoc]
+
+section ActualGraph
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+  (seedEvents : List (Event SymbolicByte)) (n : Nat) (value : BitVec 64)
+  (map : TensorMap2D) (effects : List (Event SymbolicByte))
+  (hshape : e.execution.events=UnknownMap.rawEvents seedEvents n value)
+  (hseed : seedEvents=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "g" => e.toGraph rf co sc
+include hshape hseed
+
+theorem actual_descriptor_event : (g).event? 6=some (mapDescriptorEvent map) := by
+  change e.events[6]?=_
+  rw [observed_events_from_seed profile e seedEvents n value map effects hshape hseed]
+  simp only [List.append_assoc]
+  rw [List.getElem?_append_left (by rw [data_prefix_length]; decide)]
+  rfl
+
+theorem actual_tail_event (i : Nat) :
+    (g).event? (8+effects.length+n+i)=(pollingTail n value++e.observerEvents)[i]? := by
+  change e.events[8+effects.length+n+i]?=_
+  rw [observed_events_from_seed profile e seedEvents n value map effects hshape hseed]
+  let head := dataPrefix map++effects++[copyCompleteEvent map]++(List.range n).map failedWait
+  change ((head++pollingTail n value)++e.observerEvents)[8+effects.length+n+i]?=_
+  rw [List.append_assoc]
+  have hlen : head.length=8+effects.length+n := by
+    simp only [head,List.length_append,data_prefix_length,List.length_cons,List.length_nil,
+      List.length_map,List.length_range]
+    omega
+  rw [List.getElem?_append_right (by rw [hlen]; omega),hlen]
+  simp only [Nat.add_sub_cancel_left]
+
+end ActualGraph
+#print axioms observed_events_from_seed
+#print axioms actual_descriptor_event
+#print axioms actual_tail_event
+theorem prefix_memory_event (map : TensorMap2D) (event : Event SymbolicByte)
+    (operation : MemoryOperation SymbolicByte) (he : event ∈ dataPrefix map)
+    (hm : event.memory?=some operation) : event=mapDescriptorEvent map := by
+  change event ∈ [
+    ⟨.boundary geometry.launch,.boundary .kernelStart⟩,
+    ⟨.program ⟨thread,0,0,0⟩,.threadStart⟩,
+    controlEvent 1 .relaxed (.initialize .v0 1),
+    controlEvent 2 .release (.update (.arrive 1 false 16 false) none),
+    ⟨.program ⟨thread,3,0,0⟩,.asyncIssue ⟨⟨thread,3,0⟩,.mbarrier barrierAddress map.transferBytes⟩⟩,
+    ⟨.program ⟨thread,3,1,0⟩,.asyncIssue ⟨⟨thread,3,1⟩,.group .bulkCopy⟩⟩,
+    mapDescriptorEvent map] at he
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals first | rfl | cases hm
+
+section MemoryInventory
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+  (seedEvents : List (Event SymbolicByte)) (n : Nat) (value : BitVec 64)
+  (map : TensorMap2D) (effects : List (Event SymbolicByte))
+  (hshape : e.execution.events=UnknownMap.rawEvents seedEvents n value)
+  (hseed : seedEvents=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "g" => e.toGraph rf co sc
+include hshape hseed
+
+theorem actual_memory_event_form (id : Nat) (event : Event SymbolicByte)
+    (operation : MemoryOperation SymbolicByte)
+    (he : (g).event? id=some event) (hm : event.memory?=some operation) :
+    event=mapDescriptorEvent map ∨ event ∈ effects ∨
+    event=polledLoadEvent (6+2*n) value ∨ event=polledStoreEvent (7+2*n) value ∨
+    (∃ site ∈ e.domain.sites,event=observerEvent geometry.launch site (e.observed site.physical)) := by
+  have hin : event ∈ e.events := List.mem_of_getElem? he
+  rw [observed_events_from_seed profile e seedEvents n value map effects hshape hseed] at hin
+  simp only [List.mem_append,List.mem_singleton] at hin
+  rcases hin with (((((hp | hd) | hc) | hf) | ht) | ho)
+  · exact Or.inl (prefix_memory_event map event operation hp hm)
+  · exact Or.inr (Or.inl hd)
+  · subst event
+    cases hm
+  · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hf
+    cases hm
+  · change event ∈ [
+      controlEvent (4+2*n) .acquire (waitRecord true),
+      polledLoadEvent (6+2*n) value,polledStoreEvent (7+2*n) value,
+      ⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩,
+      ⟨.boundary geometry.launch,.boundary .kernelEnd⟩] at ht
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl | rfl | rfl | rfl | rfl
+    · cases hm
+    · exact Or.inr (Or.inr (Or.inl rfl))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+    · cases hm
+    · cases hm
+  · change event ∈ e.domain.sites.map (fun site =>
+      observerEvent geometry.launch site (e.observed site.physical)) at ho
+    obtain ⟨site,hs,heq⟩ := List.mem_map.mp ho
+    exact Or.inr (Or.inr (Or.inr (Or.inr ⟨site,hs,heq.symm⟩)))
+
+end MemoryInventory
+#print axioms actual_memory_event_form
+
+section APITailFacts
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+  (seedEvents : List (Event SymbolicByte)) (n : Nat) (value : BitVec 64)
+  (map : TensorMap2D) (effects : List (Event SymbolicByte))
+  (hshape : e.execution.events=UnknownMap.rawEvents seedEvents n value)
+  (hseed : seedEvents=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "g" => e.toGraph rf co sc
+include hshape hseed
+
+theorem actual_store_event :
+    (g).event? (10+effects.length+n)=some (polledStoreEvent (7+2*n) value) := by
+  have h := actual_tail_event profile e seedEvents n value map effects hshape hseed rf co sc 2
+  have hi : 8+effects.length+n+2=10+effects.length+n := by omega
+  rw [hi] at h
+  exact h
+
+theorem actual_exit_event :
+    (g).event? (11+effects.length+n)=some ⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩ := by
+  have h := actual_tail_event profile e seedEvents n value map effects hshape hseed rf co sc 3
+  have hi : 8+effects.length+n+3=11+effects.length+n := by omega
+  rw [hi] at h
+  exact h
+
+theorem actual_end_event :
+    (g).event? (12+effects.length+n)=some ⟨.boundary geometry.launch,.boundary .kernelEnd⟩ := by
+  have h := actual_tail_event profile e seedEvents n value map effects hshape hseed rf co sc 4
+  have hi : 8+effects.length+n+4=12+effects.length+n := by omega
+  rw [hi] at h
+  exact h
+
+theorem output_to_any_observer (barriers : BarrierMatching) (matching : MBarrierMatching) (id : Nat)
+    (site : GlobalObservationSite) (hs : site ∈ e.domain.sites)
+    (he : (g).event? id=some (observerEvent geometry.launch site (e.observed site.physical)))
+    (byte : PhysicalByte) (written : SymbolicByte)
+    (hw : (outputAccess value).atPhysical memory.layout byte written)
+    (hsite : byte=site.physical) :
+    (g).wgmmaAwareCause barriers matching byte (10+effects.length+n) id := by
+  obtain ⟨address,hv,hl⟩ := hw
+  have hc : (outputAccess value).footprint.contains address := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hstore : (g).memory? (10+effects.length+n)=
+      some ⟨.gpuThread thread,.store,⟨.weak,none,.generic⟩,none,some (outputAccess value)⟩ := by
+    simp [ExecutionGraph.memory?,actual_store_event profile e seedEvents n value map effects hshape hseed rf co sc,
+      polledStoreEvent,Event.memory?]
+  have hread : (g).memory? id=
+      some ⟨.observer geometry.launch,.load,⟨.relaxed,some .sys,.generic⟩,
+        some ⟨singletonFootprint site.address,fun _ => e.observed site.physical⟩,none⟩ := by
+    simp [ExecutionGraph.memory?,he,observerEvent,Event.memory?]
+  have hsiteLayout : memory.layout site.address=some byte := by
+    simpa [hsite,kernel] using e.domain.resolved site hs
+  have hreadContains : (singletonFootprint site.address).contains site.address := by
+    simp [Footprint.contains,singletonFootprint]
+  have hstoreAddress : (g).accessesAddress (10+effects.length+n) address byte :=
+    ⟨hl,_,outputAccess value,hstore,Or.inr rfl,hc⟩
+  have hreadAddress : (g).accessesAddress id site.address byte :=
+    ⟨hsiteLayout,_,⟨singletonFootprint site.address,fun _ => e.observed site.physical⟩,
+      hread,Or.inl rfl,hreadContains⟩
+  let exitEvent : Event SymbolicByte := ⟨.program ⟨thread,8+2*n,0,0⟩,.threadExit⟩
+  let endEvent : Event SymbolicByte := ⟨.boundary geometry.launch,.boundary .kernelEnd⟩
+  have hx := actual_exit_event profile e seedEvents n value map effects hshape hseed rf co sc
+  have hf := actual_end_event profile e seedEvents n value map effects hshape hseed rf co sc
+  have hp : (g).po (10+effects.length+n) (11+effects.length+n) := by
+    refine ⟨⟨thread,7+2*n,0,0⟩,⟨thread,8+2*n,0,0⟩,?_,?_,rfl,
+      Or.inl (by change 7+2*n<8+2*n; omega)⟩
+    · simp [ExecutionGraph.programPoint,
+        actual_store_event profile e seedEvents n value map effects hshape hseed rf co sc,
+        polledStoreEvent,Event.programPoint,EventOrigin.programPoint]
+    · simp [ExecutionGraph.programPoint,hx,Event.programPoint,EventOrigin.programPoint]
+  have hfinish : (g).completionSW (11+effects.length+n) (12+effects.length+n) :=
+    Or.inl ⟨exitEvent,endEvent,⟨thread,8+2*n,0,0⟩,geometry.launch,hx,hf,rfl,rfl,rfl,rfl,rfl⟩
+  have hobserve : (g).completionSW (12+effects.length+n) id :=
+    (g).boundary_observer_completion_sw _ id endEvent _ geometry.launch site.address
+      hf rfl rfl he rfl ⟨_,rfl⟩
+  have hord := (g).completion_cause_from_exit barriers byte (10+effects.length+n)
+    (11+effects.length+n) (12+effects.length+n) id address site.address
+    .generic .generic hstoreAddress hreadAddress ⟨_,hstore,rfl⟩ ⟨_,hread,rfl⟩ (by decide)
+    hp hfinish hobserve
+  exact (g).copy_aware_cause_subset_wgmma_cause barriers matching byte
+    ((g).ordinary_cause_subset_copy_aware_cause barriers matching byte hord)
+
+end APITailFacts
+#print axioms output_to_any_observer
+
+theorem checked_shared_access_physical (raw : BitVec 64) (payload : EncodedScalar)
+    (access : MemoryAccess SymbolicByte) (byte : PhysicalByte) (written : SymbolicByte)
+    (hm : MachineState.makeMemoryAccess memory thread .sharedCTA raw payload payload.size=.ok access)
+    (hp : access.atPhysical memory.layout byte written) : byte.allocation=1 := by
+  obtain ⟨address,hresolve,hspace,_⟩ :=
+    MachineState.makeMemoryAccess_sound memory thread .sharedCTA raw payload payload.size access hm
+  simp only [AddressModel.resolve,AddressModel.directTarget] at hresolve
+  have hs : address.space=.shared thread.cta :=
+    congrArg ByteAddress.space (Option.some.inj hresolve).symm
+  have haccess : access.footprint.space=.shared thread.cta := hspace.trans hs
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := hp
+  have hc : access.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space=.shared thread.cta := hc.1.trans haccess
+  subst space
+  simp only [memory,PTX.Tests.TmaDataExecution.memory] at hl
+  split at hl
+  · cases hl
+    rfl
+  · cases hl
+
+theorem effect_write_physical_shared (O : Oracle) (map : TensorMap2D) (query : Nat)
+    (effects : List (Event SymbolicByte)) (event : Event SymbolicByte)
+    (operation : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
+    (byte : PhysicalByte) (written : SymbolicByte)
+    (hloop : afterArrive.tma2DElements geometry coord memory O spec map (-2) 0 0=.ok (query,effects))
+    (hin : event ∈ effects) (hm : event.memory?=some operation) (hw : operation.write=some access)
+    (hp : access.atPhysical memory.layout byte written) : byte.allocation=1 := by
+  obtain ⟨element,payload,_,_,hform⟩ :=
+    MachineState.tma2DElements_memory_form afterArrive geometry coord memory O spec map
+      (-2) 0 0 query effects event operation hloop hin hm
+  rcases hform with ⟨raw,other,_,rfl⟩ | ⟨other,hmake,rfl⟩
+  · cases hw
+  · cases hw
+    exact checked_shared_access_physical (map.sharedByte 0 element) payload _ byte written hmake hp
+
+section UntouchedDescriptor
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+  (seedEvents : List (Event SymbolicByte)) (n : Nat) (value : BitVec 64)
+  (map : TensorMap2D) (effects : List (Event SymbolicByte))
+  (hshape : e.execution.events=UnknownMap.rawEvents seedEvents n value)
+  (hseed : seedEvents=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (O : Oracle) (query : Nat)
+  (hloop : afterArrive.tma2DElements geometry coord memory O spec map (-2) 0 0=.ok (query,effects))
+local notation "g" => e.toGraph rf co sc
+include hshape hseed hloop
+
+theorem actual_write_allocation (id : Nat) (byte : PhysicalByte) (written : SymbolicByte)
+    (hw : (g).toByteGraph.writes id byte written) :
+    byte.allocation=1 ∨ byte.allocation=2 := by
+  obtain ⟨operation,hm,access,hw,hphysical⟩ := hw
+  change (g).memory? id=some operation at hm
+  change access.atPhysical memory.layout byte written at hphysical
+  obtain ⟨event,he,hop⟩ : ∃ event,(g).event? id=some event ∧ event.memory?=some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  rcases actual_memory_event_form profile e seedEvents n value map effects hshape hseed rf co sc
+      id event operation he hop with rfl | hin | rfl | rfl | ⟨site,hs,rfl⟩
+  · cases hop
+    cases hw
+  · exact Or.inl (effect_write_physical_shared O map query effects event operation access byte written
+      hloop hin hop hw hphysical)
+  · cases hop
+    cases hw
+  · cases hop
+    cases hw
+    exact Or.inr (output_physical_bounds value byte written hphysical).1
+  · cases hop
+    cases hw
+
+theorem no_descriptor_write (id : Nat) (byte : PhysicalByte) (written : SymbolicByte)
+    (hb : byte.allocation=0) : ¬ (g).toByteGraph.writes id byte written := by
+  intro hw
+  rcases actual_write_allocation profile e seedEvents n value map effects hshape hseed rf co sc O query hloop
+    id byte written hw with ha | ha <;> omega
+
+end UntouchedDescriptor
+#print axioms actual_write_allocation
+#print axioms no_descriptor_write
+
+section DescriptorValue
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+  (seedEvents : List (Event SymbolicByte)) (n : Nat) (value : BitVec 64)
+  (map : TensorMap2D) (effects : List (Event SymbolicByte))
+  (hshape : e.execution.events=UnknownMap.rawEvents seedEvents n value)
+  (hseed : seedEvents=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (O : Oracle) (query : Nat)
+  (hloop : afterArrive.tma2DElements geometry coord memory O spec map (-2) 0 0=.ok (query,effects))
+local notation "g" => e.toGraph rf co sc
+include hshape hseed
+
+theorem descriptor_byte_read (i : Fin 128) :
+    (g).toByteGraph.reads 6 ⟨0,i.val⟩ (.tensorMapFragment map i) := by
+  have hi := i.isLt
+  have hmod : (256+i.val)%18446744073709551616=256+i.val := Nat.mod_eq_of_lt (by omega)
+  have hsmall : ¬256+i.val<8 := by omega
+  have hvalid : 256 ≤ 256+i.val ∧ 256+i.val<384 := by omega
+  have hl : memory.layout ((mapDescriptorAccess map).footprint.byteAt i)=some ⟨0,i.val⟩ := by
+    simp [mapDescriptorAccess,descriptorAccess,Footprint.byteAt,memory,PTX.Tests.TmaDataExecution.memory,
+      BitVec.toNat_ofNat,hmod,hsmall,hvalid]
+  refine ⟨⟨.gpuThread thread,.load,⟨.weak,none,.tensormap⟩,some (mapDescriptorAccess map),none⟩,?_,
+    mapDescriptorAccess map,rfl,(mapDescriptorAccess map).footprint.byteAt i,
+    MemoryAccess.atAddress_byteAt (mapDescriptorAccess map) i,hl⟩
+  change ((g).event? 6).bind Event.memory?=_
+  rw [actual_descriptor_event profile e seedEvents n value map effects hshape hseed rf co sc]
+  rfl
+
+include hloop
+theorem descriptor_untainted (barriers : BarrierMatching) (matching : MBarrierMatching)
+    (id : Nat) (byte : PhysicalByte) (hb : byte.allocation=0) :
+    ¬ (g).toByteGraph.tainted (g).po ((g).wgmmaAwareCause barriers matching) id byte := by
+  rintro (⟨write,written,hw,_⟩ | ⟨first,last,a,b,hw,_⟩)
+  · exact no_descriptor_write profile e seedEvents n value map effects hshape hseed rf co sc O query hloop
+      write byte written hb hw
+  · exact no_descriptor_write profile e seedEvents n value map effects hshape hseed rf co sc O query hloop
+      first byte a hb hw
+
+theorem descriptor_map_from_enabled_memory (barriers : BarrierMatching) (matching : MBarrierMatching)
+    (laws : (g).toByteGraph.EnabledMemoryLaws (g).po ((g).wgmmaAwareCause barriers matching)) :
+    map=tile := by
+  let i : Fin 128 := ⟨0,by decide⟩
+  have hread := descriptor_byte_read profile e seedEvents n value map effects hshape hseed rf co sc i
+  have hval := ByteGraph.observer_value_of_no_write (g).toByteGraph (g).po
+    ((g).wgmmaAwareCause barriers matching) laws.sources laws.values 6 ⟨0,0⟩
+    (.tensorMapFragment map i) hread
+    (descriptor_untainted profile e seedEvents n value map effects hshape hseed rf co sc O query hloop
+      barriers matching 6 ⟨0,0⟩ rfl)
+    (fun write written => no_descriptor_write profile e seedEvents n value map effects hshape hseed
+      rf co sc O query hloop write ⟨0,0⟩ written rfl)
+  have hinit : (g).toByteGraph.initial ⟨0,0⟩=.tensorMapFragment tile i := rfl
+  rw [hinit] at hval
+  exact (SymbolicByte.tensorMapFragment.inj hval).1
+
+end DescriptorValue
+#print axioms descriptor_map_from_enabled_memory
+
+end PTX.Tests.TmaConsumer.UnknownGraph
