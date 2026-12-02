@@ -1474,6 +1474,56 @@
         "baseline comparison found no missing public theorem or canonical private theorem; 182 old stdin-private names map to real project modules",
         "Lean checking and dependency coverage are not PTX or hardware semantic correspondence certificates"
       ]
+    },
+    {
+      "name": "linked actual TMA operand descriptor and data execution provenance",
+      "module": "Common/PTX/TmaExecutionRules.lean",
+      "implementation": "one_generic_success_inversion_returns_the_same_map_typed_coordinates_destination_barrier_descriptor_real_element_loop_and_emitted_events_with_four_private_Except_proof_helpers",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "all correlated witnesses come from one actual evaluator success; no expected payload map or output assumption is introduced",
+        "full module/launch ABI admission and PTX/hardware semantic correspondence remain unfinished"
+      ]
+    },
+    {
+      "name": "actual unknown-map TMA seed inventory and arbitrary observer-domain fixture coverage",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "four_any_valid_Observer_domain_layout_and_coverage_proofs_plus_five_any_actual_successful_TMA_seed_descriptor_map_data_loop_and_eight_byte_access_shape_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "every valid Observer domain contains each of the eight output sites and all 128 descriptor sites, independent of enumeration order",
+        "global-layout injectivity is proved for this concrete allocation layout only; the common PTX model continues to permit virtual aliases",
+        "unknown_seed_tma_inventory correlates the actual map answer typed coordinates literal addresses descriptor read element loop and emitted events without assuming map=tile",
+        "actual data facets are eight-byte naturally aligned for this fixture, derived from its checked signed-coordinate requirement",
+        "descriptor-identity bootstrap from generic memory rules remains unfinished; arbitrary-matching universal output and full polled joint consistency remain unfinished"
+      ]
+    },
+    {
+      "name": "general mbarrier wait inversions and early-complete phase accounting",
+      "module": [
+        "Common/PTX/MBarrierLife.lean",
+        "Tests/Execution/TmaZeroFill.lean"
+      ],
+      "implementation": "two_generic_wait_transition_and_result_inversions_plus_seven_concrete_first_phase_initial_arrival_early_or_late_completion_and_wait_necessity_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "generic checked wait results distinguish current-phase false from immediately completed-phase true and preserve object state",
+        "the fixture permits complete_tx16 before arrive.expect_tx16 with intermediate transaction count -16; both update orders are checked",
+        "true parity-zero wait in the proved phase-state family requires both updates; deriving that family for every legal graph matching still requires history induction",
+        "these are lemmas about actual existing state transitions, not a new object-history ordering or stronger Consistent constraint"
+      ]
     }
   ]
 }

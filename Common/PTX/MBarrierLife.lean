@@ -131,3 +131,51 @@ theorem MBarrierLife.successful_primary_wait_precedes_current
       · simp [checkWait, hp, hkind, hcurrent, hprevious] at h
 
 end PTX.Model
+
+namespace PTX.Model
+
+theorem MBarrierLife.primary_wait_check_result
+    (life : MBarrierLife) (state : MBarrierCounts) (phase : Nat) (wait : MBarrierWaitRecord)
+    (hkind : wait.phaseKind=.primary) (h : life.checkWait state phase wait=.ok ()) :
+    wait.targetParityValid phase=true ∧
+      ((phase=state.primary ∧ wait.success=false) ∨
+       (phase+1=state.primary ∧ wait.success=true)) := by
+  cases hp : wait.targetParityValid phase
+  · simp [MBarrierLife.checkWait,hp] at h
+    cases h
+  · refine ⟨rfl,?_⟩
+    by_cases hc : phase=state.primary
+    · left
+      refine ⟨hc,?_⟩
+      cases hs : wait.success
+      · rfl
+      · have hpcurrent : wait.targetParityValid state.primary=true := by simpa [hc] using hp
+        simp [MBarrierLife.checkWait,hp,hpcurrent,hkind,hc,hs,throw,throwThe,bind,Except.bind] at h
+    · by_cases hv : phase+1=state.primary
+      · right
+        refine ⟨hv,?_⟩
+        cases hs : wait.success
+        · simp [MBarrierLife.checkWait,hp,hkind,hc,hv,hs,throw,throwThe,bind,Except.bind] at h
+        · rfl
+      · simp [MBarrierLife.checkWait,hp,hkind,hc,hv] at h
+
+theorem MBarrierLife.apply_wait_state
+    (life next : MBarrierLife) (phase : Nat) (wait : MBarrierWaitRecord)
+    (h : life.apply phase (.wait wait)=.ok next) :
+    ∃ state,life.active=some state ∧ life.checkWait state phase wait=.ok () ∧ next=life := by
+  cases ha : life.active with
+  | none =>
+    simp [MBarrierLife.apply,ha] at h
+  | some state =>
+    cases hc : life.checkWait state phase wait with
+    | error fault =>
+      simp [MBarrierLife.apply,ha,hc,bind,Except.bind] at h
+    | ok result =>
+      cases result
+      have he : life=next := by
+        simpa [MBarrierLife.apply,ha,hc,bind,Except.bind,pure,Except.pure] using h
+      exact ⟨state,rfl,hc,he.symm⟩
+
+#print axioms MBarrierLife.primary_wait_check_result
+#print axioms MBarrierLife.apply_wait_state
+end PTX.Model

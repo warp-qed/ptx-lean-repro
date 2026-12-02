@@ -491,3 +491,21 @@ Generic well-formed memory-facet and aligned-overlap lemmas show when overlappin
 Each run freshly compiles Common/PTX/Verify, Frontend/Verify, every Tests source and every kernel Proof to a new isolated module tree. It links the current Lake-built dependency objects read-only so Lean can resolve complete project namespaces. A checked source's object and companion links are removed before compilation; the result must be a fresh regular file. All resulting checked modules are imported into one environment, where the UNCHANGED Lean dependency collector audits every project-owned theorem, including private/generated declarations, against the same three permitted standard axioms.
 
 On baseline bc96c4d the new workflow checked sources and audited dependencies in 332 seconds. The old 4,948-name ledger and new 4,994-name ledger have identical public coverage and no missing canonical private declaration. The 182 missing literal old names were stdin-generated private names; the combined import audit reports their real project-module owners and distinguishes copies that the old stdin ledger merged. This count difference does not represent new model proofs. The coverage comparison is recorded in validation.json. Final semantic correspondence and model/migration completion flags remain false.
+
+### Correlated unknown-map execution and arbitrary Observer domains
+
+The common evalTma2D_inputs_and_data_provenance theorem now extracts the map answer, typed coordinate operands, destination pointer, actual resolved mbarrier, actual descriptor read, successful element loop, resulting query and emitted events from ONE evaluator success. These witnesses are related by the actual call rather than independently supplied existential assumptions.
+
+Five further fixture facts use it without assuming map=tile. The 128-byte descriptor access/read is checked for any opaque map payload. unknown_seed_tma_inventory returns that actual map, its descriptor event and the actual element-loop effects on the real successful UnknownMap seed. The fixed signed coordinate requirement derives eight-byte elements, and every actual data facet has eight-byte size and natural alignment by the common access-shape theorem. Descriptor identity still has to be derived from common memory laws.
+
+Four more fixture proofs cover ANY valid GlobalObservationDomain of this allocation layout. They derive its allowed global physical ranges and prove global virtual-address injectivity for this concrete layout. Domain coverage then yields every output site and every descriptor site regardless of enumeration order. This avoids treating the explicit existence-witness domain's order as a requirement of universal observation reasoning. The shared model retains arbitrary layout/alias behavior.
+
+The combined fixture has 488 theorem declarations. These additions do not yet prove the unknown-map noMixedSizeRace/descriptor-identity bootstrap, arbitrary-matching output correctness or a complete polled joint consistency witness.
+
+### General wait inversion and both mbarrier update orders
+
+MBarrierLife.apply_wait_state extracts the active state and actual checkWait success from a successful object wait transition and proves it leaves object state unchanged. primary_wait_check_result gives both the successful previous-primary-phase case and unsuccessful current-primary-phase case, with checked parity validity.
+
+The fixture separately models the four first-phase states before/after arrival and completion. Actual apply proofs allow arrive.expect_tx16 followed by complete_tx16 AND complete_tx16 followed by arrive.expect_tx16. The early-completion path has transaction count -16 while one arrival remains, then advances only after the expected bytes and arrival are accounted for. No Nat-only transaction model or forced issue/complete base edge is added.
+
+For that proved state family, a valid true parity-zero wait requires both updates and selected phase zero; a false wait cannot follow their completed phase. The family still needs to be derived by induction over ANY legal matching history. These accounting lemmas therefore do not yet claim arbitrary-matching kernel correctness or complete the model.

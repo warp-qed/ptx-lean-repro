@@ -174,3 +174,72 @@ theorem evalTma2D_control_frame
 
 #print axioms evalTma2D_control_frame
 end PTX.Model.MachineState
+
+namespace PTX.Model.MachineState
+private theorem dataProvenance_error_bind {α β : Type} (fault : MachineFault)
+    (f : α → Except MachineFault β) :
+    (Except.error fault >>= f)=.error fault := rfl
+private theorem dataProvenance_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α)=.error fault := rfl
+private theorem dataProvenance_bind_success {α β : Type} (x : Except MachineFault α)
+    (f : α → Except MachineFault β) (b : β) (h : (x >>= f)=.ok b) :
+    ∃ a,x=.ok a ∧ f a=.ok b := by
+  cases x with
+  | error fault => cases h
+  | ok a => exact ⟨a,rfl,h⟩
+private theorem dataProvenance_bind_ok {α β : Type} (x : Except MachineFault α)
+    (f : α → Except MachineFault β) (a : α) (b : β)
+    (ha : x=.ok a) (hb : f a=.ok b) : (x >>= f)=.ok b := by
+  rw [ha]
+  exact hb
+
+theorem evalTma2D_inputs_and_data_provenance
+    (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : Tma2DInstruction)
+    (h : s.evalTma2D geometry thread environment oracle spec=.ok next) :
+    ∃ (map : TensorMap2D) (x y : BitVec 32) (destination : BitVec 64)
+      (barrier : ByteAddress) (descriptor : Event SymbolicByte)
+      (effects : List (Event SymbolicByte)) (query : Nat),
+      readTensorMap2D oracle s.query=.ok map ∧
+      (s.operand geometry thread spec.x >>= bits 32)=.ok x ∧
+      (s.operand geometry thread spec.y >>= bits 32)=.ok y ∧
+      s.memoryPointer geometry thread spec.destination=.ok destination ∧
+      s.mbarrierAddress geometry thread environment
+        ⟨spec.barrierSpace,spec.barrier,.release,.cluster,
+          .completeTx (.immediate (.bits 32 (BitVec.ofNat 32 map.transferBytes)))⟩=.ok barrier ∧
+      s.tensorMapRead geometry thread environment spec map=.ok descriptor ∧
+      s.tma2DElements geometry thread environment oracle spec map x.toInt y.toInt destination=
+        .ok (query,effects) ∧
+      next.events=s.events++tma2DEvents (geometry.threadId thread) s.instruction barrier map descriptor effects ∧
+      next.query=query := by
+  classical
+  unfold evalTma2D at h
+  repeat' first
+    | contradiction
+    | simp only [dataProvenance_error_bind,dataProvenance_throw] at h
+    | obtain ⟨value,hvalue,h⟩ := dataProvenance_bind_success _ _ _ h
+    | split at h
+  all_goals
+    cases h
+    refine ⟨?map,?x,?y,?destination,?barrier,?descriptor,?effects,?query,
+      ?mapRead,?xRead,?yRead,?destinationRead,?barrierRead,?descriptorRead,
+      ?elementEffects,?events,?queries⟩
+    case mapRead => assumption
+    case xRead =>
+      apply dataProvenance_bind_ok
+      · assumption
+      · assumption
+    case yRead =>
+      apply dataProvenance_bind_ok
+      · assumption
+      · assumption
+    case destinationRead => assumption
+    case barrierRead => assumption
+    case descriptorRead => assumption
+    case elementEffects => assumption
+    case events => rfl
+    case queries => rfl
+
+#print axioms evalTma2D_inputs_and_data_provenance
+end PTX.Model.MachineState

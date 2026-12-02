@@ -6548,3 +6548,279 @@ theorem complete_candidate_events_without_map_assumption (profile : MachineProfi
 #print axioms complete_candidate_events_without_map_assumption
 
 end PTX.Tests.TmaConsumer.UnknownMap
+
+namespace PTX.Tests.TmaConsumer.ArbitraryMatching
+open PTX.Model
+
+def phaseLife : Bool → Bool → MBarrierLife
+  | false,false => ⟨0,some ⟨.v0,0,0,1,1,0,false,0⟩,fun _ => none⟩
+  | true,false => ⟨0,some ⟨.v0,0,0,1,0,16,false,0⟩,fun _ => none⟩
+  | false,true => ⟨0,some ⟨.v0,0,0,1,1,-16,false,0⟩,fun _ => none⟩
+  | true,true => ⟨0,some ⟨.v0,1,1,1,1,0,false,0⟩,fun phase => if phase=0 then some (false,0) else none⟩
+
+def waitOperation (success : Bool) : MBarrierOperation :=
+  .wait ⟨.primary,.parity 0,success,none⟩
+
+theorem phase_initialize :
+    MBarrierLife.initial.apply 0 (.initialize .v0 1)=.ok (phaseLife false false) := rfl
+
+theorem phase_arrive (completed : Bool) :
+    (phaseLife false completed).apply 0 (.update (.arrive 1 false 16 false) none)=
+      .ok (phaseLife true completed) := by
+  cases completed <;> rfl
+
+theorem phase_complete (arrived : Bool) :
+    (phaseLife arrived false).apply 0 (.update (.completeTx 16) none)=
+      .ok (phaseLife arrived true) := by
+  cases arrived <;> rfl
+
+theorem phase_wait_zero (arrived completed : Bool) :
+    (phaseLife arrived completed).apply 0 (waitOperation (arrived && completed))=
+      .ok (phaseLife arrived completed) := by
+  cases arrived <;> cases completed <;> rfl
+
+#print axioms phase_arrive
+#print axioms phase_complete
+theorem phase_wait_necessary (arrived completed success : Bool) (phase : Nat) (next : MBarrierLife)
+    (h : (phaseLife arrived completed).apply phase (waitOperation success)=.ok next) :
+    phase=0 ∧ success=(arrived && completed) ∧ next=phaseLife arrived completed := by
+  obtain ⟨state,ha,hcheck,hnext⟩ := MBarrierLife.apply_wait_state
+    (phaseLife arrived completed) next phase ⟨.primary,.parity 0,success,none⟩ h
+  have hp : state.primary=(if arrived && completed then 1 else 0) := by
+    cases arrived <;> cases completed <;> simp only [phaseLife] at ha
+    all_goals cases ha
+    all_goals rfl
+  obtain ⟨hpar,hor⟩ := MBarrierLife.primary_wait_check_result
+    (phaseLife arrived completed) state phase ⟨.primary,.parity 0,success,none⟩ rfl hcheck
+  have hvalid : phase%2=0 := by
+    have heq : (0:Nat)=phase%2 := by simpa [MBarrierWaitRecord.targetParityValid] using hpar
+    exact heq.symm
+  have hpair : phase=0 ∧ success=(arrived && completed) := by
+    cases haFlag : arrived && completed with
+    | false =>
+      simp only [haFlag,Bool.false_eq_true,↓reduceIte] at hp
+      rcases hor with ⟨hphase,hs⟩ | ⟨hphase,hs⟩
+      · exact ⟨hphase.trans hp,hs⟩
+      · omega
+    | true =>
+      simp only [haFlag,↓reduceIte] at hp
+      rcases hor with ⟨hphase,hs⟩ | ⟨hphase,hs⟩
+      · have hphase : phase=1 := hphase.trans hp
+        rw [hphase] at hvalid
+        cases hvalid
+      · have hphase : phase=0 := by omega
+        exact ⟨hphase,hs⟩
+  exact ⟨hpair.1,hpair.2,hnext⟩
+
+theorem phase_true_wait_requires_both_updates (arrived completed : Bool) (phase : Nat) (next : MBarrierLife)
+    (h : (phaseLife arrived completed).apply phase (waitOperation true)=.ok next) :
+    arrived=true ∧ completed=true := by
+  have hstate := (phase_wait_necessary arrived completed true phase next h).2.1
+  cases arrived <;> cases completed <;> cases hstate <;> exact ⟨rfl,rfl⟩
+
+theorem phase_false_wait_precedes_completion (arrived completed : Bool) (phase : Nat) (next : MBarrierLife)
+    (h : (phaseLife arrived completed).apply phase (waitOperation false)=.ok next) :
+    ¬(arrived=true ∧ completed=true) := by
+  have hstate := (phase_wait_necessary arrived completed false phase next h).2.1
+  rintro ⟨ha,hc⟩
+  subst arrived
+  subst completed
+  cases hstate
+
+#print axioms phase_wait_necessary
+#print axioms phase_true_wait_requires_both_updates
+
+end PTX.Tests.TmaConsumer.ArbitraryMatching
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+theorem global_site_resolved_shape (site : GlobalObservationSite)
+    (hg : ∃ device,site.address.space=.global device)
+    (hr : memory.layout site.address=some site.physical) :
+    site.address.space=.global 0 ∧
+      ((site.address.offset.toNat<8 ∧ site.physical=⟨2,site.address.offset.toNat⟩) ∨
+       (256 ≤ site.address.offset.toNat ∧ site.address.offset.toNat<384 ∧
+         site.physical=⟨0,site.address.offset.toNat-256⟩)) := by
+  rcases site with ⟨⟨space,offset⟩,physical⟩
+  obtain ⟨device,rfl⟩ := hg
+  cases device with
+  | zero =>
+    simp only [memory,PTX.Tests.TmaDataExecution.memory] at hr
+    split at hr
+    · rename_i hsmall
+      cases hr
+      exact ⟨rfl,Or.inl ⟨hsmall,rfl⟩⟩
+    · split at hr
+      · rename_i hdesc
+        cases hr
+        exact ⟨rfl,Or.inr ⟨hdesc.1,hdesc.2,rfl⟩⟩
+      · cases hr
+  | succ device =>
+    simp [memory,PTX.Tests.TmaDataExecution.memory] at hr
+
+theorem fixture_global_layout_injective (a b : ByteAddress) (physical : PhysicalByte)
+    (hga : ∃ device,a.space=.global device) (hgb : ∃ device,b.space=.global device)
+    (ha : memory.layout a=some physical) (hb : memory.layout b=some physical) : a=b := by
+  have hsa := global_site_resolved_shape ⟨a,physical⟩ hga ha
+  have hsb := global_site_resolved_shape ⟨b,physical⟩ hgb hb
+  dsimp only at hsa hsb
+  have hoff : a.offset.toNat=b.offset.toNat := by
+    rcases hsa.2 with ⟨_,hpa⟩ | ⟨ha0,ha1,hpa⟩ <;>
+      rcases hsb.2 with ⟨_,hpb⟩ | ⟨hb0,hb1,hpb⟩
+    all_goals
+      have he := hpa.symm.trans hpb
+      have ho := congrArg PhysicalByte.offset he
+      have hal := congrArg PhysicalByte.allocation he
+      dsimp at ho hal
+      omega
+  rcases a with ⟨sa,oa⟩
+  rcases b with ⟨sb,ob⟩
+  have hspaceA : sa=.global 0 := hsa.1
+  have hspaceB : sb=.global 0 := hsb.1
+  have hbits : oa=ob := BitVec.eq_of_toNat_eq hoff
+  subst sa
+  subst sb
+  subst ob
+  rfl
+
+theorem every_domain_output_site (domain : GlobalObservationDomain memory.layout) (i : Fin 8) :
+    outputSite i ∈ domain.sites := by
+  have hm := domain.covers 0 (BitVec.ofNat 64 i.val) ⟨2,i.val⟩ (output_site_resolves i)
+  obtain ⟨site,hs,hp⟩ := List.mem_map.mp hm
+  have hr := domain.resolved site hs
+  rw [hp] at hr
+  have ha := fixture_global_layout_injective site.address (outputSite i).address ⟨2,i.val⟩
+    (domain.global site hs) ⟨0,rfl⟩ hr (output_site_resolves i)
+  have heq : site=outputSite i := by
+    rcases site with ⟨address,physical⟩
+    change address=(outputSite i).address at ha
+    change physical=(outputSite i).physical at hp
+    cases ha
+    cases hp
+    rfl
+  exact heq ▸ hs
+
+theorem every_domain_descriptor_site (domain : GlobalObservationDomain memory.layout) (i : Fin 128) :
+    observationSite i ∈ domain.sites := by
+  have hm := domain.covers 0 (BitVec.ofNat 64 (256+i.val)) ⟨0,i.val⟩ (descriptor_site_resolves i)
+  obtain ⟨site,hs,hp⟩ := List.mem_map.mp hm
+  have hr := domain.resolved site hs
+  rw [hp] at hr
+  have ha := fixture_global_layout_injective site.address (observationSite i).address ⟨0,i.val⟩
+    (domain.global site hs) ⟨0,rfl⟩ hr (descriptor_site_resolves i)
+  have heq : site=observationSite i := by
+    rcases site with ⟨address,physical⟩
+    change address=(observationSite i).address at ha
+    change physical=(observationSite i).physical at hp
+    cases ha
+    cases hp
+    rfl
+  exact heq ▸ hs
+
+#print axioms fixture_global_layout_injective
+#print axioms every_domain_output_site
+#print axioms every_domain_descriptor_site
+end PTX.Tests.TmaConsumer
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+def mapDescriptorAccess (map : TensorMap2D) : MemoryAccess SymbolicByte :=
+  ⟨descriptorAccess.footprint,fun i => .tensorMapFragment map i⟩
+def mapDescriptorEvent (map : TensorMap2D) : Event SymbolicByte :=
+  ⟨.asynchronous thread 3 1 0,
+    .memory ⟨.gpuThread thread,.load,⟨.weak,none,.tensormap⟩,some (mapDescriptorAccess map),none⟩⟩
+
+theorem map_descriptor_access_valid (map : TensorMap2D) :
+    MachineState.makeMemoryAccess memory thread .generic 256
+      ⟨128,by decide,fun i => .tensorMapFragment map i⟩ 64=.ok (mapDescriptorAccess map) := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .generic 256 _ 64 ⟨.global 0,256⟩
+  all_goals first
+    | exact (by decide : memory.addressing.resolve thread .generic 256=some ⟨.global 0,256⟩)
+    | exact (by decide : 0<64)
+    | exact (by decide : (256#64).toNat%64=0)
+    | exact (by decide : (256#64).toNat+128 ≤ 2^64)
+    | (unfold AddressModel.footprintMatches
+       exact (by decide : ∀ i : Fin 128,
+         memory.addressing.resolve thread .generic (256+BitVec.ofNat 64 i.val)=
+           some (descriptorAccess.footprint.byteAt i)))
+    | exact (by decide : ∀ i : Fin 128,
+        (memory.layout (descriptorAccess.footprint.byteAt i)).isSome)
+
+
+theorem map_descriptor_read_actual (map : TensorMap2D) :
+    afterArrive.tensorMapRead geometry coord memory spec map=.ok (mapDescriptorEvent map) := by
+  have hd := map_descriptor_access_valid map
+  dsimp [thread] at hd
+  simp [MachineState.tensorMapRead,spec,MachineState.memoryPointer,MachineState.pointerBits,
+    MachineState.operand,MachineState.bits,hd,mapDescriptorAccess,mapDescriptorEvent,
+    descriptorAccess,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem map_barrier_address_actual (map : TensorMap2D) :
+    afterArrive.mbarrierAddress geometry coord memory
+      ⟨spec.barrierSpace,spec.barrier,.release,.cluster,
+        .completeTx (.immediate (.bits 32 (BitVec.ofNat 32 map.transferBytes)))⟩=.ok barrierAddress := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.mbarrierAddress,spec,MachineState.memoryPointer,MachineState.pointerBits,
+    MachineState.operand,MachineState.bits,MBarrierInstruction.targetOwnerValid,hb,
+    barrierAccess,barrierAddress,thread,pure,bind,Except.bind,Except.pure]
+
+theorem unknown_seed_tma_inventory (O : Oracle) (query : Nat) (events : List (Event SymbolicByte))
+    (h : afterArrive.evalTma2D geometry coord memory O spec=.ok (UnknownMap.seed query events)) :
+    ∃ map effects,
+      MachineState.readTensorMap2D O 0=.ok map ∧ map.element.bytes=8 ∧
+      afterArrive.tma2DElements geometry coord memory O spec map (-2) 0 0=.ok (query,effects) ∧
+      events=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects := by
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,q,hm,hx,hy,hd,hb,hdesc,he,hev,hq⟩ :=
+    MachineState.evalTma2D_inputs_and_data_provenance afterArrive (UnknownMap.seed query events)
+      geometry coord memory O spec h
+  have hxeq : x=BitVec.ofInt 32 (-2) := by
+    simpa [spec,MachineState.operand,MachineState.bits,bind,Except.bind] using hx.symm
+  have hyeq : y=0 := by
+    simpa [spec,MachineState.operand,MachineState.bits,bind,Except.bind] using hy.symm
+  have hdeq : destination=0 := by
+    simpa [spec,MachineState.memoryPointer,MachineState.pointerBits,MachineState.operand,
+      MachineState.bits,bind,Except.bind,pure,Except.pure] using hd.symm
+  subst x
+  subst y
+  subst destination
+  have hbeq : barrier=barrierAddress :=
+    Except.ok.inj (hb.symm.trans (map_barrier_address_actual map))
+  subst barrier
+  have hdesceq : descriptor=mapDescriptorEvent map :=
+    Except.ok.inj (hdesc.symm.trans (map_descriptor_read_actual map))
+  subst descriptor
+  change query=q at hq
+  subst q
+  change afterArrive.tma2DElements geometry coord memory O spec map (-2) 0 0=.ok (query,effects) at he
+  change events=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects at hev
+  change MachineState.readTensorMap2D O 0=.ok map at hm
+  obtain ⟨map',hm',hwidth⟩ := successful_tma_eight_byte_elements afterArrive (UnknownMap.seed query events) O h
+  have hmap : map=map' := Except.ok.inj (hm.symm.trans hm')
+  subst map'
+  exact ⟨map,effects,hm,hwidth,he,hev⟩
+
+theorem unknown_seed_data_access_shape (O : Oracle) (query : Nat)
+    (events : List (Event SymbolicByte))
+    (h : afterArrive.evalTma2D geometry coord memory O spec=.ok (UnknownMap.seed query events)) :
+    ∃ map effects,
+      MachineState.readTensorMap2D O 0=.ok map ∧
+      events=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects ∧
+      ∀ event ∈ effects,∀ operation access,
+        event.memory?=some operation →
+        (operation.read=some access ∨ operation.write=some access) →
+        access.footprint.size=8 ∧ access.footprint.base.toNat%8=0 := by
+  obtain ⟨map,effects,hm,hwidth,he,hev⟩ := unknown_seed_tma_inventory O query events h
+  refine ⟨map,effects,hm,hev,?_⟩
+  intro event hin operation access hmem hfacet
+  have hshape := MachineState.tma2DElements_access_shape afterArrive geometry coord memory O spec map
+    (-2) 0 0 query effects event operation access he hin hmem hfacet
+  simpa [hwidth] using hshape
+
+#print axioms unknown_seed_tma_inventory
+#print axioms unknown_seed_data_access_shape
+end PTX.Tests.TmaConsumer
