@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-02T16:39:09.991549+00:00",
+  "checked_at_utc": "2026-12-02T17:14:36.771241+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -10,9 +10,40 @@
   "model_build": "Common.PTX foundation and existing models built by Lake; not a full PTX modeling completion claim",
   "proof_check": "Common/PTX/Verify.lean, every Tests/**/*.lean and every Kernels/*/Proof.lean independently checked, then all visible project theorems audited",
   "theorem_dependencies": {
+    "BitVec.cast.eq_1": [],
     "Elementwise.Buffer.ofNat_ctorIdx": [],
     "Elementwise.Buffer.x.sizeOf_spec": [],
     "Elementwise.Buffer.y.sizeOf_spec": [],
+    "Elementwise.ParameterAnswer.encoding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.ParameterAnswer.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.ParameterAnswer.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.ParameterAnswer.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.ParameterAnswer.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.ParameterAnswer.typed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Elementwise.Params.mk.inj": [],
     "Elementwise.Params.mk.injEq": [
       "propext"
@@ -58,8 +89,297 @@
       "Quot.sound",
       "propext"
     ],
+    "Elementwise.active_run_before_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.active_run_input_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_affine_fma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_index_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_index_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_index_mad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_input_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_move_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_move_block_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_move_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_output_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.actual_wide_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterBlock.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterBlockSize.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterFma.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterIndex.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterInputPointer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterLocal.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterOffset.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.afterOutputPointer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_input": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_input._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_run_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_run_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_run_normal_form._proof_1_13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_run_normal_form._proof_1_14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_active_run_normal_form._proof_1_15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_actual_parameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_actual_parameter._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_actual_parameter._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_guard_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_guard_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_inactive_run_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_inactive_run_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_inactive_run_normal_form._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_inactive_run_normal_form._proof_1_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_index_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_index_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_normal_form._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_prefix._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_prefix._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_read_in_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_read_in_graph._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_read_in_graph._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_read_in_graph._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_parameter_registers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.complete_run_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Elementwise.demoParams.eq_1": [],
     "Elementwise.geometry.eq_1": [],
+    "Elementwise.inactive.eq_1": [],
+    "Elementwise.inactive_run_exits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.index.eq_1": [],
+    "Elementwise.indexWord.eq_1": [],
+    "Elementwise.index_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.index_injective._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.index_lt_launch": [],
+    "Elementwise.index_word_no_wrap": [
+      "propext"
+    ],
     "Elementwise.initialFor._proof_1": [
       "Quot.sound",
       "propext"
@@ -108,6 +428,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Elementwise.inputResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Elementwise.instDecidableEqBuffer._proof_1": [],
     "Elementwise.instDecidableEqBuffer._proof_2": [],
     "Elementwise.kernel.eq_1": [
@@ -124,6 +449,37 @@
       "propext"
     ],
     "Elementwise.memory.eq_1": [
+      "propext"
+    ],
+    "Elementwise.outputStore.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.outputThread._proof_1": [
+      "propext"
+    ],
+    "Elementwise.outputThread._proof_2": [],
+    "Elementwise.outputThread._proof_3": [],
+    "Elementwise.outputThread._proof_4": [],
+    "Elementwise.outputThread._proof_5": [],
+    "Elementwise.outputThread._proof_6": [],
+    "Elementwise.output_thread_index": [
+      "propext"
+    ],
+    "Elementwise.parameterAccess._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "Elementwise.parameterByte._proof_1": [
@@ -158,7 +514,141 @@
       "Quot.sound",
       "propext"
     ],
+    "Elementwise.parameterEvent.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterResult.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameterResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid._proof_1_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid._proof_1_29": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid._proof_1_30": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid._proof_1_31": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_access_valid._proof_1_32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Elementwise.parameter_allocation_has_padding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_byte_resolves._proof_1_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_encoding_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_prefix_frame._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_prefix_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.parameter_prefix_register": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -173,12 +663,59 @@
       "Quot.sound",
       "propext"
     ],
+    "Elementwise.program.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Elementwise.program_admitted": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "Elementwise.real32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.slotDst.eq_1": [],
+    "Elementwise.slotOffset.eq_1": [],
+    "Elementwise.slotSize.eq_1": [],
+    "Elementwise.slotType.eq_1": [],
+    "Elementwise.source_parameter_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Elementwise.source_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.successful_input_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.successful_output_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.successful_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.truncate64": [
+      "propext"
+    ],
+    "Elementwise.unsigned32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Elementwise.unsigned64_shape": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2818,6 +3355,7 @@
     "PTX.Model.IntegerWidth.bits.eq_4": [],
     "PTX.Model.IntegerWidth.bits.eq_5": [],
     "PTX.Model.IntegerWidth.bits_eq": [],
+    "PTX.Model.IntegerWidth.bytes.eq_1": [],
     "PTX.Model.IntegerWidth.ofNat_ctorIdx": [],
     "PTX.Model.IntegerWidth.w128.sizeOf_spec": [],
     "PTX.Model.IntegerWidth.w16.sizeOf_spec": [],
@@ -4560,6 +5098,24 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.productBits.eq_1": [
+      "propext"
+    ],
+    "PTX.Model.MachineState.productBits.eq_2": [
+      "propext"
+    ],
+    "PTX.Model.MachineState.productBits.eq_3": [
+      "propext"
+    ],
+    "PTX.Model.MachineState.productWidth._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "PTX.Model.MachineState.productWidth.eq_1": [
+      "propext"
+    ],
+    "PTX.Model.MachineState.productWidth.eq_2": [
+      "propext"
+    ],
     "PTX.Model.MachineState.proxyFenceRecord._proof_1": [],
     "PTX.Model.MachineState.readMoveOperand._sparseCasesOn_1.else_eq": [
       "Classical.choice",
@@ -4635,6 +5191,26 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.real._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.real.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.real.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.real.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.requireType.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -4694,6 +5270,11 @@
       "propext"
     ],
     "PTX.Model.MachineState.running_index_before_exit._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.saturateReal.eq_1": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -8328,6 +8909,8 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.combinePredicates.eq_1": [],
+    "PTX.Model.combinePredicates.eq_2": [],
     "PTX.Model.consistent_iff_admitted_and_components": [
       "Classical.choice",
       "Quot.sound",
@@ -8383,7 +8966,52 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.encodeBitScalar.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeBitScalar.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.encodeInteger._proof_1": [],
+    "PTX.Model.encodeInteger.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeMemoryValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeMemoryValue.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeMemoryValue.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeMemoryValue.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeMemoryValue.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeMemoryValue.eq_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.encodeRawScalar._proof_1": [],
     "PTX.Model.foundationOpcodeReason._sparseCasesOn_1.else_eq": [
       "propext"
@@ -9148,6 +9776,9 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.integerWideProduct.eq_1": [
+      "propext"
+    ],
     "PTX.Model.ldMatrixComponentIndex._proof_1": [
       "Quot.sound",
       "propext"
@@ -9462,6 +10093,11 @@
       "propext"
     ],
     "PTX.Model.realFinSum.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.realFma.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -25972,6 +26608,148 @@
     "_private.Kernels.Elementwise.Proof.0.Elementwise.memory.match_1.eq_3": [
       "propext"
     ],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.parameterPrefix.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.parameterPrefix.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.slotOffset.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.slotOffset.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.slotOffset.match_1.eq_3": [],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.slotOffset.match_1.eq_4": [],
+    "_private.Kernels.Elementwise.Proof.0.Elementwise.slotOffset.match_1.eq_5": [],
+    "_private.Kernels.Elementwise.Proof.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.AddressModel.resolve.match_4.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.AddressModel.resolve.match_4.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.FloatFormat.bytes.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.FloatFormat.bytes.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.FloatFormat.bytes.match_1.eq_3": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.FloatFormat.bytes.match_1.eq_4": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.FloatFormat.bytes.match_1.eq_5": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.bits.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.bits.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.productBits.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.productBits.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.productBits.match_1.eq_3": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.productWidth.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.productWidth.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.real.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.real.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.real.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.combinePredicates.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.combinePredicates.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.encodeBitScalar.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.encodeBitScalar.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.encodeMemoryValue.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.encodeMemoryValue.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_3": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_4": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_5": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_6": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_7": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_3": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_4": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_5": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprScalarType.repr.match_1.eq_1": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprScalarType.repr.match_1.eq_2": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprScalarType.repr.match_1.eq_3": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprScalarType.repr.match_1.eq_4": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.instReprScalarType.repr.match_1.eq_5": [],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_5": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_6": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_7": [
+      "propext"
+    ],
+    "_private.Kernels.Elementwise.Proof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_8": [
+      "propext"
+    ],
     "_private.Kernels.SimpleMegakernel.Proof.0.SimpleMegakernel.Earlier.match_1.eq_1": [],
     "_private.Kernels.SimpleMegakernel.Proof.0.SimpleMegakernel.Earlier.match_1.eq_2": [],
     "_private.Kernels.SimpleMegakernel.Proof.0.SimpleMegakernel.instReprCell.repr.match_1.eq_1": [],
@@ -27465,10 +28243,10 @@
     "Frontend/vendor/tx_verify/lean_wrap.py": "a76dd75058f321ae95175be86a2fd8e4e1f30f74878652ef7d590decc5ffda39",
     "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
     "Kernels.lean": "b8a082053066767617854f6ba6d3b9a23eb23294375b0e0ee996b6de48923cec",
-    "Kernels/Elementwise/Kernel.lean": "a5a74b49a55fa1377aaabe570e1e34e68c60143a152cd8a2079f93eadd0c98c7",
-    "Kernels/Elementwise/Proof.lean": "9174565011186f7afcfe911889d155f9197c749593ecce75d5d077fc745fcdea",
+    "Kernels/Elementwise/Kernel.lean": "1f3e055238dafa7ebb9d0f0ea41418d0db54ca992343c43e2ef95bb8a1b652e8",
+    "Kernels/Elementwise/Proof.lean": "ea70c063dc64f7501a6b6cebdd8375ad93918f826778f8f8b0d70e6296d84dda",
     "Kernels/Elementwise/Ptx.lean": "f45d04429243dee9f5fc767c5888e91223f19fd3681825221b45726596d574fb",
-    "Kernels/Elementwise/README.md": "58c063d2c0532a11c269b1359d3a0bba432bb8867e89429ddcde466feb1e276f",
+    "Kernels/Elementwise/README.md": "ca96b89551366d52935285743574232abc6417c87d3b415725454e11111cc77d",
     "Kernels/Elementwise/export_kernel.py": "488788bfada1d9a0d9f26a615ed9208d1f376503230e99fbdccf6b95a577fb52",
     "Kernels/Elementwise/kernel.ptx": "96de88851badc4db9a13c18fbbb7aeb0e94239c087f5aed291dd2ee7258321b3",
     "Kernels/README.md": "0bb4b4a6d88c656325d6e658cfe3c5ae65b9fb392623c5a4efbe573a6fa0b0aa",
@@ -27495,9 +28273,9 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "88e576f78d8db5de0bde15aa393fb0dd52c71b9f9a350f9a2b8646aaa5ffd906",
+    "MODEL_IMPLEMENTATION.md": "66c5280088cb7333cd3ffde87c1526356150416c59ec861c8b03c715ab3ffd49",
     "README.md": "b30a5f9797271e37158c134087eb0e195b9c225b620e41af9a097d1454b55a63",
-    "References/public-model-inventory.json": "19e801a8bebe916faff3f6fe76358f6cefe6127bde683fde43e5b9add0eabb88",
+    "References/public-model-inventory.json": "32e41bf536f58755b35f867a2d8f419be4991531afbaa1bc734c260d577d6855",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/public-model-integration.md": "1475008fb96ea2a45b8a94c439c0c9326b714087abc95e615c068cd2f0a5d61c",
@@ -27572,7 +28350,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "688065d7782e141f8c3cfb8b2a3b05a555c4d6b7527d130632bcc694d7dae585",
+    "model-status.json": "4263a89b3ff0461c375f57aeb8ddfda9b60493ef3cad82e851cf5f5276bedd39",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -27592,7 +28370,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1405.0158378109336,
+  "check_seconds": 1364.3951979987323,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -28296,6 +29074,12 @@
   "elementwise_source_admission_pre": {
     "path": "Kernels/Elementwise/Proof.lean",
     "theorems": 9,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "elementwise_actual_complete_trace": {
+    "path": "Kernels/Elementwise/Proof.lean",
+    "theorems": 51,
     "checked": true,
     "end_to_end_full_consistent": false
   }

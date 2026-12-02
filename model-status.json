@@ -2086,7 +2086,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T16:39:09.991549+00:00",
+      "last_revalidated_at_utc": "2026-12-02T17:14:36.771241+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand."
     },
     "SimpleMegakernel": {
@@ -2114,7 +2114,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T16:39:09.991549+00:00"
+      "last_revalidated_at_utc": "2026-12-02T17:14:36.771241+00:00"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -2126,7 +2126,11 @@
       "joint_nonvacuity": false,
       "migration_complete": false,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-02T16:39:09.991549+00:00"
+      "last_revalidated_at_utc": "2026-12-02T17:14:36.771241+00:00",
+      "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
+      "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
+      "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
+      "next_dependency": "Classify actual graph accesses/no mixed-size race; infer ABI and X read values from original Consistent; prove Observer Post and per-Pre common-witness existence."
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",

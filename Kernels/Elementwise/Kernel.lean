@@ -113,4 +113,146 @@ noncomputable def initialFor (p : Params) (x : Fin p.n.toNat → ℝ)
   else other byte
 
 def demoParams : Params := ⟨⟨0,0⟩,1,2,2,4096,8192⟩
+
+
+abbrev ParameterSlot := Fin 5
+
+def slotOffset (slot : ParameterSlot) : Nat :=
+  match slot.val with | 0=>0 | 1=>8 | 2=>16 | 3=>20 | _=>24
+
+def slotSize (slot : ParameterSlot) : Nat := if slot.val<2 then 8 else 4
+
+def slotType (slot : ParameterSlot) : ScalarType :=
+  if slot.val<2 then .unsigned .w64 else if slot.val=2 then .unsigned .w32 else .float .f32
+
+def slotDst (slot : ParameterSlot) : Nat :=
+  match slot.val with | 0=>6 | 1=>7 | 2=>1 | 3=>11 | _=>12
+
+def parameterLoad (slot : ParameterSlot) : ScalarLoad :=
+  ⟨slotType slot,.param,⟨.weak,none,.generic⟩,slotDst slot,
+    ⟨.immediate (.bits 64 (BitVec.ofNat 64 (slotOffset slot))),0⟩⟩
+
+def parameterAccess (p : Params) (slot : ParameterSlot) (encoded : EncodedScalar)
+    (hsize : encoded.size=slotSize slot) : MemoryAccess SymbolicByte :=
+  ⟨⟨.kernelParam p.launch.device p.launch.grid,BitVec.ofNat 64 (slotOffset slot),
+      encoded.size,encoded.positive,by
+        rw [hsize];fin_cases slot <;> decide⟩,encoded.bytes⟩
+
+def parameterResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (slot : ParameterSlot) (value : Scalar) (encoded : EncodedScalar)
+    (hsize : encoded.size=slotSize slot) : MachineState :=
+  ({(s.emitMemory (geometry p) thread
+      ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
+        some (parameterAccess p slot encoded hsize),none⟩).advance with query:=s.query+1}).write
+    (slotDst slot) value
+
+noncomputable abbrev runState (p : Params) (profile : MachineProfile) (thread : ThreadCoord (geometry p))
+    (O : Oracle) (steps : Nat) :=
+  MachineState.run program (geometry p) thread profile (memory p) O steps
+
+def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot)
+    (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot) : Event SymbolicByte :=
+  ⟨.program ⟨(geometry p).threadId thread,slot.val+1,0,0⟩,
+    .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
+      some (parameterAccess p slot encoded hsize),none⟩⟩
+
+structure ParameterAnswer (slot : ParameterSlot) where
+  value : Scalar
+  encoded : EncodedScalar
+  size : encoded.size=slotSize slot
+  typed : (slotType slot).accepts value
+  encoding : encodeMemoryValue (slotType slot) value=some encoded
+
+def parameterPrefix (p : Params) (thread : ThreadCoord (geometry p))
+    (answers : ∀ slot,ParameterAnswer slot) : Nat → MachineState
+  | 0=>MachineState.initial (geometry p) thread
+  | n+1=>
+    let previous:=parameterPrefix p thread answers n
+    if h : n<5 then
+      let slot : ParameterSlot:=⟨n,h⟩
+      let answer:=answers slot
+      parameterResult p thread previous slot answer.value answer.encoded answer.size
+    else previous
+
+def outputThread (p : Params) (hpositive : 0<p.block)
+    (hcoverage : p.n.toNat≤p.grid*p.block) (i : Fin p.n.toNat) :
+    ThreadCoord (geometry p) :=
+  ⟨⟨⟨i.val/p.block,by
+        apply (Nat.div_lt_iff_lt_mul hpositive).mpr
+        exact lt_of_lt_of_le i.isLt hcoverage⟩,⟨0,by change 0<1;decide⟩,⟨0,by change 0<1;decide⟩⟩,
+    ⟨⟨i.val%p.block,Nat.mod_lt _ hpositive⟩,⟨0,by change 0<1;decide⟩,⟨0,by change 0<1;decide⟩⟩⟩
+
+def afterBlock (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) : MachineState :=
+  s.advance.write 2 (.bits 32 (BitVec.ofNat 32 thread.block.x.val))
+
+def afterBlockSize (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) : MachineState :=
+  (afterBlock p thread s).advance.write 3 (.bits 32 (BitVec.ofNat 32 p.block))
+
+def afterLocal (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) : MachineState :=
+  (afterBlockSize p thread s).advance.write 4 (.bits 32 (BitVec.ofNat 32 thread.localThread.x.val))
+
+def afterIndex (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) : MachineState :=
+  (afterLocal p thread s).advance.write 5 (.bits 32
+    (BitVec.ofNat 32 thread.block.x.val * BitVec.ofNat 32 p.block+
+      BitVec.ofNat 32 thread.localThread.x.val))
+
+def indexWord (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 32 :=
+  BitVec.ofNat 32 thread.block.x.val * BitVec.ofNat 32 p.block+
+    BitVec.ofNat 32 thread.localThread.x.val
+
+def inactive (p : Params) (thread : ThreadCoord (geometry p)) (n : BitVec 32) : Bool :=
+  integerCompare .ge false (indexWord p thread) n
+
+def afterCompare (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (n : BitVec 32) : MachineState :=
+  (afterIndex p thread s).advance.write 0 (.predicate (inactive p thread n))
+
+def afterGuard (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (n : BitVec 32) : MachineState :=
+  if inactive p thread n then { (afterCompare p thread s n).advance with pc:=17 }
+  else (afterCompare p thread s n).advance
+
+def exitResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) : MachineState :=
+  { s.advance with
+    status:=.exited
+    events:=s.events++[⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,.threadExit⟩] }
+
+def afterOffset (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (n : BitVec 32) : MachineState :=
+  (afterGuard p thread s n).advance.write 8
+    (.bits 64 (BitVec.ofNat 64 ((indexWord p thread).toNat*4)))
+
+def afterInputPointer (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (n : BitVec 32) (xptr : BitVec 64) : MachineState :=
+  (afterOffset p thread s n).advance.write 9
+    (.bits 64 (xptr+BitVec.ofNat 64 ((indexWord p thread).toNat*4)))
+
+def inputLoad : ScalarLoad :=
+  ⟨.float .f32,.global,⟨.weak,none,.generic⟩,13,⟨.register 9,0⟩⟩
+
+def inputResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (x : ℝ) (access : MemoryAccess SymbolicByte) : MachineState :=
+  ({(s.emitMemory (geometry p) thread
+    ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,some access,none⟩).advance
+      with query:=s.query+1}).write 13 (.real .f32 x)
+
+def afterFma (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (n : BitVec 32) (xptr : BitVec 64) (alpha x beta : ℝ) (read : MemoryAccess SymbolicByte) : MachineState :=
+  (inputResult p thread (afterInputPointer p thread s n xptr) x read).advance.write 14
+    (.real .f32 (alpha*x+beta))
+
+def afterOutputPointer (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (n : BitVec 32) (xptr yptr : BitVec 64) (alpha x beta : ℝ)
+    (read : MemoryAccess SymbolicByte) : MachineState :=
+  (afterFma p thread s n xptr alpha x beta read).advance.write 10
+    (.bits 64 (yptr+BitVec.ofNat 64 ((indexWord p thread).toNat*4)))
+
+def outputStore : ScalarStore :=
+  ⟨.float .f32,.global,⟨.weak,none,.generic⟩,.register 14,⟨.register 10,0⟩⟩
+
+def outputResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (write : MemoryAccess SymbolicByte) : MachineState :=
+  (s.emitMemory (geometry p) thread
+    ⟨.gpuThread ((geometry p).threadId thread),.store,⟨.weak,none,.generic⟩,none,some write⟩).advance
+
 end Elementwise
