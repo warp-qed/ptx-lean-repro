@@ -1360,7 +1360,7 @@
         "actual candidate family fixes tensor map and first successful wait but leaves the bits64 load result arbitrary",
         "polling PTX body with backedge decodes to the exact eight-instruction typed program; this does not prove correctness for arbitrary oracles or finite loop lengths",
         "load/store events carry the actual computed register value; byte causality is derived from actual complete-tx/phase/acquire and po, not supplied output",
-        "first-success load/output zero and descriptor frame are now derived from computed MemoryAxioms in a subsequent component; full consumer witness and arbitrary finite polling remain unfinished",
+        "first-success load/output zero, descriptor frame and full consumer CandidateConstraints witness are now proved in subsequent components; arbitrary finite polling remains unfinished",
         "all 136 allocated global bytes remain in the Observer domain; no kernel migration, full source ABI admission or hardware certificate"
       ]
     },
@@ -1378,8 +1378,26 @@
         "universal over scalar load value and rf/co/sc/observed payloads in the fixed-map first-success candidate family under computed MemoryAxioms with the checked selected mbarrier matching",
         "noDataRace and noMixedSizeRace are independently proved, so the memory-law applicability guard is discharged rather than assumed",
         "consumer MBarrierProtocol and BulkCompletionProtocol are checked on the same observed graph",
-        "consumer memory-law/full CandidateConstraints constructive witness and arbitrary-oracle/finite-loop universal correctness remain unfinished at this checkpoint",
+        "first-success consumer complete joint CandidateConstraints witness is now constructed in the next component; arbitrary-oracle and arbitrary finite-polling correctness remain unfinished",
         "not a migrated kernel, final Consistent predicate, full launch/ABI admission or hardware certificate"
+      ]
+    },
+    {
+      "name": "first-success consumer constructive joint consistency and output witness",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "eighty_eight_actual_source_selection_rf_co_full_memory_axioms_base_proxy_observation_causality_protocol_identity_and_all_CandidateConstraints_assembly_proofs_construct_one_complete_observed_consumer_with_zero_output",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "one actual first-success candidate has all implemented CandidateConstraints fields simultaneously, including all 136 allocated global observers",
+        "rf selects actual TMA write 7 for load 11 and actual global write 12 for output observers; source values are proved from actual execution rather than assumed in consistency",
+        "all common MemoryAxioms and their noMixedSizeRace applicability are proved; witness-specific forward ranks do not impose a new global SC or no-thin-air axiom",
+        "tensor-map answer, first successful wait and selected matching are fixed for this constructive witness; universal arbitrary-oracle and arbitrary finite-polling correctness remain unfinished",
+        "ComponentConsistent is the implemented foundation, not final paper Consistent, source ABI/hardware correspondence or a migrated paper application"
       ]
     }
   ]

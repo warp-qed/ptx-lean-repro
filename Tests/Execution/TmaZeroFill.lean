@@ -3352,3 +3352,1060 @@ theorem consumer_bulk_completion_protocol :
 
 end ValueFacts
 end PTX.Tests.TmaConsumer
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+def witnessValues (byte : PhysicalByte) : SymbolicByte :=
+  if byte.allocation = 2 ∧ byte.offset < 8 then .bits 0 else initialBytes byte
+def chosenSource (read : Nat) (byte : PhysicalByte) : WriteSource :=
+  if read = 11 then .event 7 else if byte.allocation = 2 then .event 12 else .initial
+noncomputable def witnessShape (profile : MachineProfile) : ExecutionGraph SymbolicByte :=
+  graph profile 0 witnessValues (fun _ _ _ => False) (fun _ _ _ => False) (fun _ _ => False)
+noncomputable def consumerRF (profile : MachineProfile) (byte : PhysicalByte)
+    (source : WriteSource) (read : Nat) : Prop :=
+  source = chosenSource read byte ∧ (witnessShape profile).toByteGraph.readsByte read byte
+noncomputable def consumerCO (profile : MachineProfile) (byte : PhysicalByte)
+    (source target : WriteSource) : Prop :=
+  source = .initial ∧ ∃ write written, target = .event write ∧
+    (witnessShape profile).toByteGraph.writes write byte written
+noncomputable def consumerMemoryGraph (profile : MachineProfile) : ExecutionGraph SymbolicByte :=
+  graph profile 0 witnessValues (consumerRF profile) (consumerCO profile) (fun _ _ => False)
+
+theorem actual_descriptor_initial_value (byte : PhysicalByte) (readValue : SymbolicByte)
+    (h : descriptorAccess.atPhysical memory.layout byte readValue) :
+    initialBytes byte = readValue := by
+  have halloc := descriptor_physical_allocation byte readValue h
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := h
+  have hc : descriptorAccess.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .global 0 := hc.1
+  have hb : 256 ≤ offset.toNat ∧ offset.toNat < 384 := hc.2
+  have hsmall : ¬ offset.toNat < 8 := by omega
+  subst space
+  have hOld : descriptorAccess.atPhysical PTX.Tests.TmaDataExecution.memory.layout byte readValue :=
+    ⟨⟨.global 0,offset⟩,hv,by simpa [memory,hsmall] using hl⟩
+  have hvOld := PTX.Tests.TmaDataExecution.descriptor_reads_initial byte readValue hOld
+  simpa [initialBytes,halloc] using hvOld
+
+theorem read_access_zero : readAccess (0 : BitVec 64) = zero0 := by
+  have hb : integerBytes 8 (0 : BitVec 64) = fun _ => SymbolicByte.bits 0 := by
+    funext i
+    simp [integerBytes,bitBytes]
+  change MemoryAccess.mk zero0.footprint (integerBytes 8 (0 : BitVec 64)) = zero0
+  rw [hb]
+  rfl
+
+theorem observer_not_load (profile : MachineProfile) (id : Nat) (site : GlobalObservationSite)
+    (he : (witnessShape profile).event? id =
+      some (observerEvent geometry.launch site (witnessValues site.physical))) : id ≠ 11 := by
+  intro hid
+  subst id
+  have hl : (witnessShape profile).event? 11 = some (loadEvent 0) := by
+    unfold witnessShape
+    rw [actual_prefix_event profile 0 witnessValues (fun _ _ _ => False) (fun _ _ _ => False)
+      (fun _ _ => False) 11 (by decide)]
+    rfl
+  have hkind := congrArg Event.origin (Option.some.inj (hl.symm.trans he))
+  cases hkind
+
+theorem chosen_source_value (profile : MachineProfile) (read : Nat) (byte : PhysicalByte)
+    (readValue : SymbolicByte)
+    (hr : (witnessShape profile).toByteGraph.reads read byte readValue) :
+    (witnessShape profile).toByteGraph.sourceValue byte (chosenSource read byte) readValue := by
+  rcases actual_read_cases profile 0 witnessValues (fun _ _ _ => False) (fun _ _ _ => False)
+    (fun _ _ => False) read byte readValue hr with
+    ⟨rfl,hd⟩ | ⟨rfl,hl⟩ | ⟨site,hs,he,hobs⟩
+  · have ha := descriptor_physical_allocation byte readValue hd
+    have hsource : chosenSource 6 byte = .initial := by simp [chosenSource,ha]
+    rw [hsource]
+    exact actual_descriptor_initial_value byte readValue hd
+  · have hz := hl
+    rw [read_access_zero] at hz
+    have hv := zero_write_payload zero0 (Or.inl rfl) byte readValue hz
+    have hb := shared_load_physical_bounds 0 byte readValue hl
+    subst readValue
+    rcases byte with ⟨allocation,offset⟩
+    have ha : allocation = 1 := hb.1
+    have hi : offset < 8 := hb.2
+    subst allocation
+    change (witnessShape profile).toByteGraph.writes 7 ⟨1,offset⟩ (.bits 0)
+    exact actual_zero_write_byte profile 0 witnessValues (fun _ _ _ => False)
+      (fun _ _ _ => False) (fun _ _ => False) ⟨offset,hi⟩
+  · have hnot := observer_not_load profile read site he
+    obtain ⟨hbyte,hv⟩ := observer_physical_shape witnessValues site hs byte readValue hobs
+    subst byte
+    subst readValue
+    rcases List.mem_append.mp hs with hout | hdesc
+    · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hout
+      have hsource : chosenSource read (outputSite i).physical = .event 12 := by
+        simp [chosenSource,hnot,outputSite]
+      rw [hsource]
+      change (witnessShape profile).toByteGraph.writes 12 ⟨2,i.val⟩ (witnessValues ⟨2,i.val⟩)
+      have hw := actual_output_write_byte profile 0 witnessValues (fun _ _ _ => False)
+        (fun _ _ _ => False) (fun _ _ => False) i
+      simpa [witnessShape,witnessValues,i.isLt,integerBytes,bitBytes] using hw
+    · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hdesc
+      have hsource : chosenSource read (observationSite i).physical = .initial := by
+        simp [chosenSource,hnot,observationSite]
+      rw [hsource]
+      rfl
+
+#print axioms chosen_source_value
+
+
+theorem consumer_rf_endpoints (profile : MachineProfile) :
+    (consumerMemoryGraph profile).rfEndpoints := by
+  rintro byte source read ⟨rfl,⟨readValue,hr⟩⟩
+  exact ⟨⟨readValue,hr⟩,readValue,chosen_source_value profile read byte readValue hr⟩
+
+theorem consumer_co_endpoints (profile : MachineProfile) :
+    (consumerMemoryGraph profile).coEndpoints := by
+  rintro byte source target ⟨rfl,write,written,rfl,hw⟩
+  exact ⟨⟨initialBytes byte,rfl⟩,written,hw⟩
+
+theorem consumer_read_source_law (profile : MachineProfile) (po : Rel Nat)
+    (cause : PhysicalByte → Rel Nat) :
+    (consumerMemoryGraph profile).toByteGraph.ReadSourceLaw po cause := by
+  intro read byte ⟨readValue,hr⟩ _
+  refine ⟨chosenSource read byte,⟨readValue,chosen_source_value profile read byte readValue hr⟩,
+    ⟨rfl,readValue,hr⟩,?_⟩
+  intro source hs
+  exact hs.1
+
+theorem consumer_value_agreement (profile : MachineProfile) (po : Rel Nat)
+    (cause : PhysicalByte → Rel Nat) :
+    (consumerMemoryGraph profile).toByteGraph.ValueAgreement po cause := by
+  rintro read byte source readValue hr _ ⟨rfl,_⟩
+  exact chosen_source_value profile read byte readValue hr
+
+theorem consumer_coherence_structure (profile : MachineProfile) :
+    (consumerMemoryGraph profile).toByteGraph.CoherenceStructure := by
+  refine ⟨?_,?_,consumer_co_endpoints profile,?_⟩
+  · rintro byte source ⟨rfl,write,written,h,_⟩
+    cases h
+  · rintro byte x y z ⟨rfl,write,written,rfl,_⟩ ⟨h,_⟩
+    cases h
+  · intro byte write written hw
+    exact ⟨rfl,write,written,rfl,hw⟩
+
+#print axioms consumer_value_agreement
+#print axioms consumer_coherence_structure
+
+
+theorem witness_event_partition (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (consumerMemoryGraph profile).event? id = some event) :
+    (id < 15 ∧ (prefixEvents 0)[id]? = some event) ∨
+    (15 ≤ id ∧ ∃ site ∈ observationSites,
+      event = observerEvent geometry.launch site (witnessValues site.physical)) :=
+  actual_event_partition profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) id event he
+
+theorem witness_kind_inventory (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (consumerMemoryGraph profile).event? id = some event) : fixtureKind event.kind := by
+  rcases witness_event_partition profile id event he with ⟨_,hraw⟩ | ⟨_,site,_,rfl⟩
+  · have hmem := List.mem_of_getElem? hraw
+    simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+      afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+      MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+      List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals trivial
+  · trivial
+
+theorem witness_writes_unscoped (profile : MachineProfile) (id : Nat)
+    (operation : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
+    (hm : (consumerMemoryGraph profile).memory? id = some operation)
+    (hw : operation.write = some access) : operation.attributes.effectiveScope = none := by
+  obtain ⟨event,he,hop⟩ : ∃ event, (consumerMemoryGraph profile).event? id = some event ∧
+      event.memory? = some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  rcases witness_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨_,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+        afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+        MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+        List.getElem?_append,List.length_cons,List.length_nil,List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals simp only [Event.memory?] at hop
+    all_goals cases hop
+    all_goals cases hw
+    all_goals rfl
+  · cases hop
+    cases hw
+
+theorem witness_no_strong_write (profile : MachineProfile) (id : Nat) :
+    ¬ (consumerMemoryGraph profile).strongWrite id := by
+  rintro ⟨event,he,operation,access,scope,hm,hw,hs⟩
+  have hg : (consumerMemoryGraph profile).memory? id = some operation := by
+    simp [ExecutionGraph.memory?,he,hm]
+  rw [witness_writes_unscoped profile id operation access hg hw] at hs
+  cases hs
+
+theorem witness_no_async_wait (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).asyncWait? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.asyncWait?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.asyncWait?,fixtureKind]
+
+theorem witness_no_proxy_event (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (fence : ProxyFence) (he : (consumerMemoryGraph profile).event? id = some event) :
+    event.kind ≠ .proxyFence fence := by
+  have hk := witness_kind_inventory profile id event he
+  intro h
+  simp [h,fixtureKind] at hk
+
+def witnessOrdinalShape (id : Nat) (event : Event SymbolicByte) : Prop :=
+  match event.origin with
+  | .observer _ _ => 15 ≤ id
+  | .asynchronous _ _ _ _ => 6 ≤ id ∧ id ≤ 9
+  | .program _ => match event.kind with
+    | .threadStart => id = 1
+    | .threadExit => id = 13
+    | _ => True
+  | .boundary _ => match event.kind with
+    | .boundary .kernelStart => id = 0
+    | .boundary .kernelEnd => id = 14
+    | _ => False
+
+theorem witness_event_ordinals (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (consumerMemoryGraph profile).event? id = some event) : witnessOrdinalShape id event := by
+  rcases witness_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨hi,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+        afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+        MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+        List.getElem?_append,List.length_cons,List.length_nil,List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals norm_num [witnessOrdinalShape]
+  · exact hi
+
+theorem witness_program_ordinals (profile : MachineProfile) (id : Nat) (point : ProgramPoint)
+    (hp : (consumerMemoryGraph profile).programPoint id = some point) :
+    point.phase = 0 ∧
+      ((point.instruction = 0 ∧ id = 1) ∨ (point.instruction = 1 ∧ id = 2) ∨
+       (point.instruction = 2 ∧ id = 3) ∨ (point.instruction = 3 ∧ (id = 4 ∨ id = 5)) ∨
+       (point.instruction = 4 ∧ id = 10) ∨ (point.instruction = 6 ∧ id = 11) ∨
+       (point.instruction = 7 ∧ id = 12) ∨ (point.instruction = 8 ∧ id = 13)) := by
+  obtain ⟨event,he,hp⟩ : ∃ event, (consumerMemoryGraph profile).event? id = some event ∧
+      event.programPoint = some point := by
+    simpa only [ExecutionGraph.programPoint,Option.bind_eq_some_iff] using hp
+  rcases witness_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨_,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (id)))))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+        afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+        MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+        List.getElem?_append,List.length_cons,List.length_nil,List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals simp only [Event.programPoint,EventOrigin.programPoint] at hp
+    all_goals cases hp
+    all_goals simp
+  · cases hp
+
+theorem witness_po_forward (profile : MachineProfile) (x y : Nat)
+    (h : (consumerMemoryGraph profile).po x y) : x < y := by
+  obtain ⟨p,q,hp,hq,hbefore⟩ := h
+  obtain ⟨hpp,hp⟩ := witness_program_ordinals profile x p hp
+  obtain ⟨hqp,hq⟩ := witness_program_ordinals profile y q hq
+  have hi : p.instruction < q.instruction := by have hb := hbefore.2; omega
+  rcases hp with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl | rfl⟩ |
+    ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ <;>
+    rcases hq with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl | rfl⟩ |
+      ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ <;> omega
+
+#print axioms witness_po_forward
+
+
+theorem read_initial_allocation (profile : MachineProfile) (read : Nat) (byte : PhysicalByte)
+    (hr : (consumerMemoryGraph profile).toByteGraph.readsByte read byte)
+    (hsource : chosenSource read byte = .initial) : byte.allocation = 0 := by
+  have hnot : byte.allocation ≠ 2 := by
+    intro htwo
+    by_cases hread : read = 11 <;> simp [chosenSource,hread,htwo] at hsource
+  obtain ⟨readValue,hr⟩ := hr
+  rcases actual_read_cases profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+      (fun _ _ => False) read byte readValue hr with
+    ⟨rfl,hd⟩ | ⟨rfl,hl⟩ | ⟨site,hs,he,hobs⟩
+  · exact descriptor_physical_allocation byte readValue hd
+  · simp [chosenSource] at hsource
+  · have hb := (observer_physical_shape witnessValues site hs byte readValue hobs).1
+    have ha := observer_allocation site hs
+    have heq := congrArg PhysicalByte.allocation hb
+    omega
+
+theorem consumer_rf_initial_allocation (profile : MachineProfile) (byte : PhysicalByte) (read : Nat)
+    (hrf : (consumerMemoryGraph profile).rf byte .initial read) : byte.allocation = 0 :=
+  read_initial_allocation profile read byte hrf.2 hrf.1.symm
+
+theorem consumer_rf_forward (profile : MachineProfile) (byte : PhysicalByte) (write read : Nat)
+    (hrf : (consumerMemoryGraph profile).rf byte (.event write) read) : write < read := by
+  obtain ⟨hsource,⟨readValue,hr⟩⟩ := hrf
+  by_cases hread : read = 11
+  · subst read
+    have hw : write = 7 := by simpa [chosenSource] using hsource
+    subst write
+    decide
+  · by_cases htwo : byte.allocation = 2
+    · have hw : write = 12 := by simpa [chosenSource,hread,htwo] using hsource
+      subst write
+      rcases actual_read_cases profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+          (fun _ _ => False) read byte readValue hr with
+        ⟨rfl,hd⟩ | ⟨rfl,hl⟩ | ⟨site,hs,he,hobs⟩
+      · have ha := descriptor_physical_allocation byte readValue hd
+        omega
+      · exact False.elim (hread rfl)
+      · have ho := witness_event_ordinals profile read _ he
+        have hb : 15 ≤ read := by simpa [witnessOrdinalShape,observerEvent] using ho
+        omega
+    · simp [chosenSource,hread,htwo] at hsource
+
+theorem consumer_no_from_read (profile : MachineProfile) (byte : PhysicalByte) (read write : Nat) :
+    ¬ (consumerMemoryGraph profile).toByteGraph.fr byte read write := by
+  rintro ⟨source,hrf,hco⟩
+  obtain ⟨rfl,write',written,heq,hw⟩ := hco
+  cases heq
+  have ha := consumer_rf_initial_allocation profile byte read hrf
+  rcases actual_write_location profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+      (fun _ _ => False) write byte written hw with
+    ⟨_,hb,_⟩ | ⟨_,hb,_,_⟩ | ⟨_,hb,_⟩ <;> omega
+
+theorem consumer_communication_forward (profile : MachineProfile) (x y : Nat)
+    (h : (consumerMemoryGraph profile).toByteGraph.communication x y) : x < y := by
+  rcases h with ⟨byte,hrf | hco | hfr⟩
+  · exact consumer_rf_forward profile byte x y hrf
+  · cases hco.1
+  · exact False.elim (consumer_no_from_read profile byte x y hfr)
+
+theorem consumer_observation_forward (profile : MachineProfile) (x y : Nat)
+    (h : (consumerMemoryGraph profile).toByteGraph.Observation (consumerMemoryGraph profile).po x y) :
+    x < y := by
+  induction h with
+  | direct _ hr =>
+    obtain ⟨byte,hr⟩ := hr
+    exact consumer_rf_forward profile byte _ _ hr
+  | throughRMW _ _ _ ihFirst ihLast => exact Nat.lt_trans ihFirst ihLast
+
+theorem consumer_sc_per_location (profile : MachineProfile) :
+    (consumerMemoryGraph profile).toByteGraph.SCPerLocation (consumerMemoryGraph profile).po := by
+  intro slice _ id hpath
+  apply Nat.lt_irrefl id
+  apply Rel.tc_of_transitive (r := fun x y : Nat => x < y) (fun {_ _ _} a b => Nat.lt_trans a b)
+  apply Rel.tc_mono (s := fun x y : Nat => x < y) _ hpath
+  rintro x y ⟨_,hpo | ⟨_,hcomm⟩,_⟩
+  · exact witness_po_forward profile x y hpo
+  · exact consumer_communication_forward profile x y hcomm
+
+theorem consumer_rf_same_write_source (profile : MachineProfile) (read write : Nat)
+    (byte other : PhysicalByte) (written : SymbolicByte)
+    (hrf : (consumerMemoryGraph profile).rf byte (.event write) read)
+    (hw : (consumerMemoryGraph profile).toByteGraph.writes write other written) :
+    chosenSource read other = .event write := by
+  by_cases hr : read = 11
+  · subst read
+    have heq : write = 7 := by simpa [chosenSource] using hrf.1
+    subst write
+    rfl
+  · by_cases hb : byte.allocation = 2
+    · have heq : write = 12 := by simpa [chosenSource,hr,hb] using hrf.1
+      subst write
+      have ho : other.allocation = 2 := by
+        rcases actual_write_location profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+            (fun _ _ => False) 12 other written hw with
+          ⟨h,_,_⟩ | ⟨h,_,_,_⟩ | ⟨_,ho,_⟩
+        · omega
+        · omega
+        · exact ho
+      simp [chosenSource,hr,ho]
+    · have h := hrf.1
+      simp [chosenSource,hr,hb] at h
+
+theorem consumer_single_copy (profile : MachineProfile) :
+    (consumerMemoryGraph profile).toByteGraph.SingleCopyAtomicity (consumerMemoryGraph profile).po := by
+  intro read write byte other source _ _ ⟨written,hw⟩ hrf hco hbad
+  have hs : source = .initial := hco.1
+  subst source
+  have hsame := consumer_rf_same_write_source profile read write byte other written hrf hw
+  have hinit : (.initial : WriteSource) = .event write := hbad.1.trans hsame
+  cases hinit
+
+#print axioms consumer_sc_per_location
+#print axioms consumer_single_copy
+
+
+theorem witness_async_issue_getter (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).asyncIssue? id = PTX.Tests.TmaDataExecution.reducedGraph.asyncIssue? id :=
+  async_issue_getter_unchanged profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) id
+
+theorem witness_mbarrier_getter (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).mbarrier? id = PTX.Tests.TmaDataExecution.reducedGraph.mbarrier? id :=
+  mbarrier_getter_unchanged profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) id
+
+
+
+theorem witness_completion_sw_forward (profile : MachineProfile) (x y : Nat)
+    (h : (consumerMemoryGraph profile).completionSW x y) : x < y := by
+  rcases h with ⟨a,b,p,launch,hx,hy,ho,hk,hbo,hbk,_⟩ |
+    ⟨a,b,launch,address,hx,hy,ho,hk,hbo,_⟩ |
+    ⟨a,b,p,launch,hx,hy,ho,hk,hbo,hbk,_⟩ |
+    ⟨a,b,thread,instruction,agent,slot,launch,hx,hy,ho,hbo,hbk,_⟩
+  all_goals
+    have hxs := witness_event_ordinals profile x a hx
+    have hys := witness_event_ordinals profile y b hy
+    simp_all [witnessOrdinalShape]
+  all_goals omega
+
+theorem witness_mbarrier_sw_forward (profile : MachineProfile) (x y : Nat)
+    (h : (consumerMemoryGraph profile).mbarrierPhaseSW matching x y) : x < y := by
+  obtain ⟨object,ai,wi,ar,wr,wait,state,hx,hy,hlt,_⟩ := h
+  have hcx := control_history_positions object ai x hx
+  have hcy := control_history_positions object wi y hy
+  clear hx hy
+  obtain ⟨rfl,hx⟩ := hcx
+  have hy := hcy.2
+  clear hcy
+  rcases hx with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    rcases hy with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> omega
+
+theorem witness_async_issue_forward (profile : MachineProfile) (x y : Nat)
+    (h : (consumerMemoryGraph profile).asyncIssueOrder x y) : x < y := by
+  obtain ⟨⟨point,record,event,hi,he,hidentity⟩,_,_⟩ := h
+  rw [witness_async_issue_getter] at hi
+  have hkind := witness_event_ordinals profile y event he
+  have hpoint := actual_async_issues x point record hi
+  rcases hpoint with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+  all_goals
+    cases ho : event.origin <;>
+      simp [ho,EventOrigin.asyncIdentity?,dataIssue,descriptorIssue] at hidentity
+    simp [witnessOrdinalShape,ho] at hkind
+    omega
+
+
+theorem witness_no_release_pattern (profile : MachineProfile) (first write : Nat) :
+    ¬ (consumerMemoryGraph profile).ordinaryReleasePattern first write := by
+  rintro (⟨_,hw,_⟩ | ⟨_,hw,_⟩) <;> exact witness_no_strong_write profile write hw
+
+theorem witness_no_async_release_pattern (profile : MachineProfile) (first write : Nat) :
+    ¬ (consumerMemoryGraph profile).asyncReleasePattern first write := by
+  rintro ⟨issue,event,_,hw,_⟩
+  exact witness_no_strong_write profile write hw
+
+theorem witness_group_family (profile : MachineProfile) (issue : Nat) (point : ProgramPoint)
+    (record : AsyncIssueRecord) (family : AsyncFamily)
+    (hi : (consumerMemoryGraph profile).asyncIssue? issue = some (point,record))
+    (hg : record.completion = .group family) : family = .bulkCopy := by
+  rw [witness_async_issue_getter] at hi
+  rcases actual_async_issues issue point record hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+  · cases hg
+  · cases hg
+    rfl
+
+theorem witness_no_copy_read_write (profile : MachineProfile) (x y : Nat) :
+    ¬ (consumerMemoryGraph profile).copyReadWriteOrder x y := by
+  rintro ⟨issue,point,record,readOperation,writeOperation,hi,hfamily,_⟩
+  have h := witness_group_family profile issue point record .copy hi hfamily
+  cases h
+
+theorem witness_no_group_completion (profile : MachineProfile) (x y : Nat) :
+    ¬ (consumerMemoryGraph profile).groupCompletionOrder x y := by
+  rintro ⟨issue,point,waitRecord,operation,_,_,hw,_⟩
+  rw [witness_no_async_wait] at hw
+  cases hw
+
+theorem witness_no_wgmma_read (profile : MachineProfile) (operation read : Nat) :
+    ¬ (consumerMemoryGraph profile).wgmmaReadOf operation read := by
+  rintro ⟨issue,memory,⟨point,n,record,ip,ir,_,hi,_,_,_,hg⟩,_⟩
+  have h := witness_group_family profile issue ip ir .wgmma hi hg
+  cases h
+
+
+theorem witness_ordinary_sw_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (consumerMemoryGraph profile).ordinarySW barriers x y) : x < y := by
+  rcases h with hsc | hbarrier | hrelease | hcompletion
+  · cases hsc
+  · obtain ⟨a,b,p,q,ua,ub,hx,hy,ho,hbo,hk,_⟩ := hbarrier
+    have hc := witness_kind_inventory profile x a hx
+    simp [hk,fixtureKind] at hc
+  · obtain ⟨write,read,hrelease,_,_,_⟩ := hrelease
+    exact False.elim (witness_no_release_pattern profile x write hrelease)
+  · exact witness_completion_sw_forward profile x y hcompletion
+
+theorem witness_copy_order_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (consumerMemoryGraph profile).copyAwareOrder barriers matching x y) : x < y := by
+  rcases h with hordinary | hrelease | hmbarrier | hissue | hcopy | hgroup
+  · exact witness_ordinary_sw_forward profile barriers x y hordinary
+  · obtain ⟨write,read,hrelease,_,_,_⟩ := hrelease
+    rcases hrelease with h | h
+    · exact False.elim (witness_no_release_pattern profile x write h)
+    · exact False.elim (witness_no_async_release_pattern profile x write h)
+  · exact witness_mbarrier_sw_forward profile x y hmbarrier
+  · exact witness_async_issue_forward profile x y hissue
+  · exact False.elim (witness_no_copy_read_write profile x y hcopy)
+  · exact False.elim (witness_no_group_completion profile x y hgroup)
+
+theorem witness_copy_base_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (consumerMemoryGraph profile).copyAwareBaseCausality barriers matching x y) : x < y := by
+  induction h with
+  | edge h =>
+    rcases h with hpo | hcopy
+    · exact witness_po_forward profile _ _ hpo
+    · exact witness_copy_order_forward profile barriers _ _ hcopy
+  | tail _ h ih =>
+    apply Nat.lt_trans ih
+    rcases h with hpo | hcopy
+    · exact witness_po_forward profile _ _ hpo
+    · exact witness_copy_order_forward profile barriers _ _ hcopy
+
+theorem witness_no_wgmma_proxy_order (profile : MachineProfile) (x y : Nat) :
+    ¬ (consumerMemoryGraph profile).wgmmaProxyFenceOrder x y := by
+  rintro ⟨operation,event,fence,memory,access,_,he,hkind,_⟩
+  exact witness_no_proxy_event profile x event fence he hkind
+
+theorem witness_base_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (consumerMemoryGraph profile).wgmmaAwareBaseCausality barriers matching x y) : x < y := by
+  induction h with
+  | edge h =>
+    rcases h with hcopy | hfence
+    · exact witness_copy_base_forward profile barriers _ _ hcopy
+    · exact False.elim (witness_no_wgmma_proxy_order profile _ _ hfence)
+  | tail _ h ih =>
+    apply Nat.lt_trans ih
+    rcases h with hcopy | hfence
+    · exact witness_copy_base_forward profile barriers _ _ hcopy
+    · exact False.elim (witness_no_wgmma_proxy_order profile _ _ hfence)
+
+#print axioms witness_base_forward
+
+
+theorem witness_no_proxy_getter (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).proxyFence? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.proxyFence?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.proxyFence?,fixtureKind]
+
+theorem witness_no_directional_fences (profile : MachineProfile) (release acquire : Nat) (ax ay : ByteAddress) :
+    ¬ (consumerMemoryGraph profile).directionalProxyFences release acquire ax ay := by
+  rintro ⟨rp,ap,rf,af,hr,_⟩
+  rw [witness_no_proxy_getter] at hr
+  cases hr
+
+theorem witness_no_source_bridge (profile : MachineProfile) (base : Rel Nat) (byte : PhysicalByte)
+    (x fence : Nat) (proxy : Proxy) :
+    ¬ (consumerMemoryGraph profile).sourceProxyBridge base byte x fence proxy := by
+  rintro ⟨event,record,source,he,hkind,_⟩
+  exact witness_no_proxy_event profile fence event record he hkind
+
+theorem witness_no_destination_bridge (profile : MachineProfile) (base : Rel Nat) (byte : PhysicalByte)
+    (fence y : Nat) (proxy : Proxy) :
+    ¬ (consumerMemoryGraph profile).destinationProxyBridge base byte fence y proxy := by
+  rintro ⟨event,record,destination,he,hkind,_⟩
+  exact witness_no_proxy_event profile fence event record he hkind
+
+theorem witness_generic_leg_forward (profile : MachineProfile) (barriers : BarrierMatching)
+    (x y : Nat) (ax ay : ByteAddress)
+    (h : (consumerMemoryGraph profile).genericProxyLeg
+      ((consumerMemoryGraph profile).wgmmaAwareBaseCausality barriers matching) x y ax ay) : x < y := by
+  rcases h with ⟨_,hb⟩ | ⟨fence,event,_,_,hfirst,hlast⟩
+  · exact witness_base_forward profile barriers x y hb
+  · exact Nat.lt_trans (witness_base_forward profile barriers x fence hfirst)
+      (witness_base_forward profile barriers fence y hlast)
+
+theorem witness_proxy_base_forward (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (h : (consumerMemoryGraph profile).proxyPreservedBaseFor
+      ((consumerMemoryGraph profile).wgmmaAwareBaseCausality barriers matching) byte x y) : x < y := by
+  rcases h with (hbidirectional | hdirectional) | hcompletion
+  · obtain ⟨ax,ay,px,py,_,_,_,_,hpath⟩ := hbidirectional
+    rcases hpath with ⟨_,_,_,hb⟩ | ⟨_,_,_,hb⟩ |
+      ⟨_,fence,hbridge,_⟩ | ⟨_,fence,hbridge,_⟩ | ⟨fence,last,hbridge,_⟩
+    · exact witness_base_forward profile barriers x y hb
+    · exact witness_base_forward profile barriers x y hb
+    · exact False.elim (witness_no_source_bridge profile _ byte x fence px hbridge)
+    · exact False.elim (witness_no_destination_bridge profile _ byte fence y py hbridge)
+    · exact False.elim (witness_no_source_bridge profile _ byte x fence px hbridge)
+  · obtain ⟨ax,ay,release,acquire,_,_,_,_,hf,_⟩ := hdirectional
+    exact False.elim (witness_no_directional_fences profile release acquire ax ay hf)
+  · obtain ⟨ax,ay,px,py,first,finish,_,_,_,_,_,hbefore,hcomp,hafter⟩ := hcompletion
+    have hleft : x ≤ first := by
+      rcases hbefore with h | h
+      · omega
+      · exact Nat.le_of_lt (witness_base_forward profile barriers x first h)
+    have hright : finish ≤ y := by
+      rcases hafter with h | h
+      · omega
+      · exact Nat.le_of_lt (witness_base_forward profile barriers finish y h)
+    have hmiddle := witness_completion_sw_forward profile first finish hcomp
+    omega
+
+theorem witness_async_effect_bounds (profile : MachineProfile) (issue effect : Nat)
+    (h : (consumerMemoryGraph profile).asyncEffectOf issue effect) : 6 ≤ effect ∧ effect ≤ 9 := by
+  obtain ⟨point,record,event,hi,he,hid⟩ := h
+  have hs := witness_event_ordinals profile effect event he
+  cases ho : event.origin <;> simp [ho,EventOrigin.asyncIdentity?] at hid
+  simpa [witnessOrdinalShape,ho] using hs
+
+theorem witness_acquiring_wait_id (profile : MachineProfile) (wait : Nat) (record : MBarrierRecord)
+    (hr : (consumerMemoryGraph profile).mbarrier? wait = some record)
+    (ha : record.hasAcquire = true) : wait = 10 := by
+  rw [witness_mbarrier_getter] at hr
+  rcases actual_control_records wait record hr with
+    ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  all_goals first | rfl | (simp [initRecord,arrival,completion,MBarrierRecord.hasAcquire] at ha)
+
+theorem witness_bulk_cause_forward (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (h : (consumerMemoryGraph profile).bulkCompletionCause matching
+      ((consumerMemoryGraph profile).wgmmaAwareBaseCausality barriers matching) byte x y) : x < y := by
+  obtain ⟨wait,ax,ay,hacq,_,_,_,_,hleg⟩ := h
+  obtain ⟨issue,record,heffect,_,_,_,hr,ha⟩ := hacq
+  have hwait := witness_acquiring_wait_id profile wait record hr ha
+  subst wait
+  have hb := witness_async_effect_bounds profile issue x heffect
+  have hs := witness_generic_leg_forward profile barriers 10 y ax ay hleg
+  omega
+
+theorem witness_no_copy_mbarrier_cause (profile : MachineProfile) (base : Rel Nat)
+    (byte : PhysicalByte) (x y : Nat) :
+    ¬ (consumerMemoryGraph profile).copyMBarrierCause matching base byte x y := by
+  rintro ⟨wait,ax,ay,⟨copyIssue,arrivalIssue,arrival,record,_,_,htracks,_⟩,_⟩
+  obtain ⟨point,copyRecord,hi,hfamily,_⟩ := htracks
+  have h := witness_group_family profile copyIssue point copyRecord .copy hi hfamily
+  cases h
+
+theorem witness_descriptor_cause_forward (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (h : (consumerMemoryGraph profile).tmaDescriptorCompletionCause matching
+      ((consumerMemoryGraph profile).wgmmaAwareBaseCausality barriers matching) byte x y) : x < y := by
+  obtain ⟨wait,ax,ay,hacq,_,_,_,hleg⟩ := h
+  obtain ⟨dataIssue,record,hpair,_,_,hr,ha⟩ := hacq
+  obtain ⟨issue,point,issueRecord,memory,_,_,_,heffect,_⟩ :=
+    (consumerMemoryGraph profile).tma_descriptor_completion_has_actual_read dataIssue x hpair
+  have hwait := witness_acquiring_wait_id profile wait record hr ha
+  subst wait
+  have hb := witness_async_effect_bounds profile issue x heffect
+  have hs := witness_generic_leg_forward profile barriers 10 y ax ay hleg
+  omega
+
+theorem witness_proxy_cause_forward (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (h : (consumerMemoryGraph profile).wgmmaAwareProxyPreserved barriers matching byte x y) : x < y := by
+  rcases h with hbase | hbulk | hgroup | hcopy | hbulkWg | hcopyWg | hwg | hdesc
+  · exact witness_proxy_base_forward profile barriers byte x y hbase
+  · exact witness_bulk_cause_forward profile barriers byte x y hbulk
+  · obtain ⟨wait,point,waitRecord,ax,ay,hw,_⟩ := hgroup
+    rw [witness_no_async_wait] at hw
+    cases hw
+  · exact False.elim (witness_no_copy_mbarrier_cause profile _ byte x y hcopy)
+  · obtain ⟨wait,operation,ax,ay,_,hr,_⟩ := hbulkWg
+    exact False.elim (witness_no_wgmma_read profile operation y hr)
+  · obtain ⟨wait,operation,fence,ax,ay,_,hr,_⟩ := hcopyWg
+    exact False.elim (witness_no_wgmma_read profile operation y hr)
+  · obtain ⟨operation,wait,point,waitRecord,ax,ay,hr,_⟩ := hwg
+    exact False.elim (witness_no_wgmma_read profile operation x hr)
+  · exact witness_descriptor_cause_forward profile barriers byte x y hdesc
+
+theorem witness_cause_forward (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (h : (consumerMemoryGraph profile).wgmmaAwareCause barriers matching byte x y) : x < y := by
+  rcases h with h | ⟨middle,hobs,hproxy⟩
+  · exact witness_proxy_cause_forward profile barriers byte x y h
+  · exact Nat.lt_trans (consumer_observation_forward profile x middle hobs)
+      (witness_proxy_cause_forward profile barriers byte middle y hproxy)
+
+#print axioms witness_cause_forward
+
+
+theorem constructed_consumer_memory_axioms (profile : MachineProfile) (barriers : BarrierMatching) :
+    (consumerMemoryGraph profile).toByteGraph.MemoryAxioms (consumerMemoryGraph profile).po
+      ((consumerMemoryGraph profile).wgmmaAwareCause barriers matching) := by
+  intro _
+  refine ⟨consumer_read_source_law profile _ _,consumer_value_agreement profile _ _,
+    consumer_coherence_structure profile,?_,?_,?_,consumer_single_copy profile,?_,
+    consumer_sc_per_location profile,?_,?_⟩
+  · intro byte x y a b hne hx hy _
+    exact False.elim (hne (actual_writes_unique_per_byte profile 0 witnessValues
+      (consumerRF profile) (consumerCO profile) (fun _ _ => False) x y byte a b hx hy))
+  · intro byte x y hrace
+    exact False.elim (actual_no_data_races profile 0 witnessValues
+      (consumerRF profile) (consumerCO profile) (fun _ _ => False) barriers x y ⟨byte,hrace⟩)
+  · intro x y byte a b hx hy hc
+    have heq := actual_writes_unique_per_byte profile 0 witnessValues
+      (consumerRF profile) (consumerCO profile) (fun _ _ => False) x y byte a b hx hy
+    subst y
+    exact False.elim (Nat.lt_irrefl x (witness_cause_forward profile barriers byte x x hc))
+  · intro atom write byte other source _ _ _ _ hco
+    cases hco.1
+  · intro read write byte _ _ hc hrf
+    have hforward := consumer_rf_forward profile byte write read hrf
+    have hbackward := witness_cause_forward profile barriers byte read write hc
+    omega
+  · intro write read byte source written hw hr _ hco hrf
+    have hs : source = .initial := hco.1
+    subst source
+    have ha := consumer_rf_initial_allocation profile byte read hrf
+    rcases actual_write_location profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+        (fun _ _ => False) write byte written hw with
+      ⟨_,hb,_⟩ | ⟨_,hb,_,_⟩ | ⟨_,hb,_⟩ <;> omega
+
+theorem constructed_consumer_enabled_laws (profile : MachineProfile) (barriers : BarrierMatching) :
+    (consumerMemoryGraph profile).toByteGraph.EnabledMemoryLaws (consumerMemoryGraph profile).po
+      ((consumerMemoryGraph profile).wgmmaAwareCause barriers matching) :=
+  constructed_consumer_memory_axioms profile barriers
+    (actual_no_mixed_size_race profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+      (fun _ _ => False) barriers)
+
+def consumerWitness (profile : MachineProfile) : ConsistencyWitness :=
+  { rf := consumerRF profile
+    co := consumerCO profile
+    sc := fun _ _ => False
+    barriers := ⟨fun _ => 0⟩
+    mbarriers := matching
+    shuffles := ⟨fun _ => 0⟩
+    mma := ⟨fun _ => 0⟩
+    ldMatrix := ⟨fun _ => 0⟩
+    wgmma := ⟨fun _ => 0⟩
+    wgmmaControls := ⟨fun _ => 0⟩ }
+
+theorem constructed_consumer_output (profile : MachineProfile) (i : Fin 8) :
+    (observedExecution profile 0 witnessValues).observe ⟨2,i.val⟩ = .bits 0 :=
+  first_success_observed_output_zero profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) (consumerWitness profile).barriers
+    (constructed_consumer_memory_axioms profile (consumerWitness profile).barriers) i
+
+#print axioms constructed_consumer_memory_axioms
+#print axioms constructed_consumer_enabled_laws
+#print axioms constructed_consumer_output
+
+
+theorem witness_no_placement (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).placementRead? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.placementRead?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.placementRead?,fixtureKind]
+
+theorem witness_no_barrier_arrival (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).barrierArrival? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.barrierArrival?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.barrierArrival?,Event.barrierArrival?,fixtureKind]
+
+theorem witness_no_barrier_return (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).barrierReturn? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.barrierReturn?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.barrierReturn?,Event.barrierReturn?,fixtureKind]
+
+theorem witness_no_shuffle (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).shuffle? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.shuffle?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.shuffle?,Event.shuffle?,fixtureKind]
+
+theorem witness_no_mma (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).mma16816? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.mma16816?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.mma16816?,fixtureKind]
+
+theorem witness_no_ldmatrix (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).ldMatrix? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.ldMatrix?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.ldMatrix?,fixtureKind]
+
+theorem witness_no_wgmma_issue (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).wgmmaIssue? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.wgmmaIssue?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.wgmmaIssue?,fixtureKind]
+
+theorem witness_no_wgmma_control (profile : MachineProfile) (id : Nat) :
+    (consumerMemoryGraph profile).wgmmaControl? id = none := by
+  cases he : (consumerMemoryGraph profile).event? id with
+  | none => simp [ExecutionGraph.wgmmaControl?,he]
+  | some event =>
+    have hk := witness_kind_inventory profile id event he
+    cases event with
+    | mk origin kind => cases origin <;> cases kind <;> simp_all [ExecutionGraph.wgmmaControl?,fixtureKind]
+
+theorem witness_ownership (profile : MachineProfile) : (consumerMemoryGraph profile).eventOwnership := by
+  intro id event he operation hm
+  rcases witness_event_partition profile id event he with ⟨_,hraw⟩ | ⟨_,site,_,rfl⟩
+  · have hmem := List.mem_of_getElem? hraw
+    simp only [prefixEvents,rawEvents,afterStore,afterLoad,afterBranch,
+      afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+      MachineState.write,tma2DEvents,zeroData,loadEvent,storeEvent,descriptorEvent,controlEvent,
+      List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals simp only [Event.memory?] at hm
+    all_goals cases hm
+    all_goals rfl
+  · cases hm
+    rfl
+
+theorem witness_program_identity (profile : MachineProfile) :
+    (consumerMemoryGraph profile).uniqueProgramPoints := by
+  apply ExecutionGraph.uniqueProgramPoints_of_filterMap_nodup
+  change ((observedExecution profile 0 witnessValues).events.filterMap Event.programPoint).Nodup
+  rw [actual_observed_events,List.filterMap_append]
+  have ho : (observationSites.map (fun site =>
+      observerEvent geometry.launch site (witnessValues site.physical))).filterMap Event.programPoint = [] := by
+    simp [List.filterMap_map,Function.comp_def,observerEvent,Event.programPoint,EventOrigin.programPoint]
+  rw [ho,List.append_nil]
+  decide
+
+theorem witness_async_event_in_old_graph (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (consumerMemoryGraph profile).event? id = some event)
+    (ha : event.origin.asyncIdentity?.isSome) :
+    (PTX.Tests.TmaDataExecution.memoryWitnessGraph profile).event? id = some event := by
+  have ho := witness_event_ordinals profile id event he
+  have hsmall : id < 11 := by
+    cases heo : event.origin <;> simp [heo,EventOrigin.asyncIdentity?] at ha
+    have hb : 6 ≤ id ∧ id ≤ 9 := by simpa [witnessOrdinalShape,heo] using ho
+    omega
+  rw [PTX.Tests.TmaDataExecution.actual_prefix_event profile id (by omega)]
+  rw [← first_eleven_events_unchanged profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) id hsmall]
+  exact he
+
+theorem witness_async_slots (profile : MachineProfile) :
+    (consumerMemoryGraph profile).uniqueAsyncOrigins := by
+  intro x y first last issuer instruction agent slot hx hy hfirst hlast
+  have hfx : first.origin.asyncIdentity?.isSome := by simp [hfirst,EventOrigin.asyncIdentity?]
+  have hfy : last.origin.asyncIdentity?.isSome := by simp [hlast,EventOrigin.asyncIdentity?]
+  exact PTX.Tests.TmaDataExecution.actual_async_slots profile x y first last issuer instruction agent slot
+    (witness_async_event_in_old_graph profile x first hx hfx)
+    (witness_async_event_in_old_graph profile y last hy hfy) hfirst hlast
+
+theorem witness_async_identities (profile : MachineProfile) :
+    (consumerMemoryGraph profile).AsyncIdentityRules := by
+  constructor
+  · intro id point record hi
+    rw [witness_async_issue_getter] at hi
+    rcases actual_async_issues id point record hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+      exact ⟨rfl,rfl⟩
+  · intro a b p q ra rb ha hb hid
+    rw [witness_async_issue_getter] at ha hb
+    rcases actual_async_issues a p ra ha with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+      rcases actual_async_issues b q rb hb with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+      simp_all [dataIssue,descriptorIssue]
+  · intro id event identity he hid
+    have hsome : event.origin.asyncIdentity?.isSome := by rw [hid]; rfl
+    have hold := witness_async_event_in_old_graph profile id event he hsome
+    obtain ⟨issue,h⟩ := (PTX.Tests.TmaDataExecution.actual_async_identity_rules profile).knownEffect id event identity hold hid
+    have hred := (PTX.Tests.TmaDataExecution.async_effect_projection_unchanged profile issue id).mp h
+    exact ⟨issue,(async_effects_unchanged profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+      (fun _ _ => False) issue id).mpr hred⟩
+
+theorem witness_no_sc (profile : MachineProfile) (id : Nat) : ¬ (consumerMemoryGraph profile).isSC id := by
+  rintro ⟨event,he,scope,hk⟩
+  have h := witness_kind_inventory profile id event he
+  simp [hk,fixtureKind] at h
+
+theorem witness_sc_structure (profile : MachineProfile) : (consumerMemoryGraph profile).SCStructure := by
+  refine ⟨?_,?_,?_⟩
+  · intro id h
+    exact Rel.tc_of_transitive (r := (consumerMemoryGraph profile).sc)
+      (fun {_ _ _} h _ => False.elim h) h
+  · intro x y h; cases h
+  · intro x y _ hx _
+    exact False.elim (witness_no_sc profile x hx)
+
+#print axioms witness_async_identities
+
+
+theorem witness_prefix_lookup (profile : MachineProfile) (id : Nat) (hi : id < 15) :
+    (consumerMemoryGraph profile).event? id = (prefixEvents 0)[id]? :=
+  actual_prefix_event profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) id hi
+
+
+
+theorem witness_no_copy_mbarrier_family (profile : MachineProfile) (issue : Nat)
+    (point : ProgramPoint) (record : AsyncIssueRecord) (address : ByteAddress) (increment : Bool)
+    (hi : (consumerMemoryGraph profile).asyncIssue? issue = some (point,record)) :
+    record.completion ≠ .copyMBarrier address increment := by
+  rw [witness_async_issue_getter] at hi
+  rcases actual_async_issues issue point record hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+    intro h <;> cases h
+
+theorem witness_no_copy_mbarrier_arrival (profile : MachineProfile) (issue arrival : Nat) :
+    ¬ (consumerMemoryGraph profile).copyMBarrierArrivalOf issue arrival := by
+  rintro ⟨point,record,address,increment,control,hi,hfamily,_⟩
+  exact witness_no_copy_mbarrier_family profile issue point record address increment hi hfamily
+
+theorem witness_no_copy_mbarrier_reserve (profile : MachineProfile) (issue reserve : Nat) :
+    ¬ (consumerMemoryGraph profile).copyMBarrierReserveOf issue reserve := by
+  rintro ⟨point,record,address,event,reservePoint,control,hi,hfamily,_⟩
+  exact witness_no_copy_mbarrier_family profile issue point record address true hi hfamily
+
+theorem witness_copy_mbarrier_protocol (profile : MachineProfile) :
+    (consumerMemoryGraph profile).CopyMBarrierProtocol matching := by
+  constructor
+  · intro issue point record address increment hi hc
+    exact False.elim (witness_no_copy_mbarrier_family profile issue point record address increment hi hc)
+  · intro issue a b ha _
+    exact False.elim (witness_no_copy_mbarrier_arrival profile issue a ha)
+  · intro issue point record address hi hc
+    exact False.elim (witness_no_copy_mbarrier_family profile issue point record address true hi hc)
+  · intro issue a b ha _
+    exact False.elim (witness_no_copy_mbarrier_reserve profile issue a ha)
+  · intro issue reserve arrival hr _
+    exact False.elim (witness_no_copy_mbarrier_reserve profile issue reserve hr)
+  · intro id event control count drop tx noComplete token he ha hk hop
+    have hm : (consumerMemoryGraph profile).mbarrier? id = some control := by
+      simp [ExecutionGraph.mbarrier?,he,hk]
+    rw [witness_mbarrier_getter] at hm
+    rcases actual_control_records id control hm with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · cases hop
+    · have heq : (consumerMemoryGraph profile).event? 3 =
+          some (controlEvent 2 .release arrival.operation) := by
+        rw [witness_prefix_lookup profile 3 (by decide)]
+        rfl
+      have heq := Option.some.inj (he.symm.trans heq)
+      subst event
+      cases ha
+    · cases hop
+    · cases hop
+  · intro id control count hm hop
+    rw [witness_mbarrier_getter] at hm
+    rcases actual_control_records id control hm with
+      ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> cases hop
+
+theorem witness_mbarrier_serialization (profile : MachineProfile) (barriers : BarrierMatching) :
+    ExecutionGraph.mbarrierCausalityCompatible matching
+      ((consumerMemoryGraph profile).wgmmaAwareBaseCausality barriers matching) := by
+  intro object i j a b ha hb hbase
+  have hlt := witness_base_forward profile barriers a b hbase
+  have hca := control_history_positions object i a ha
+  have hcb := control_history_positions object j b hb
+  clear ha hb
+  obtain ⟨rfl,ha⟩ := hca
+  have hb := hcb.2
+  clear hcb
+  rcases ha with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    rcases hb with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> omega
+
+theorem witness_barrier_protocol (profile : MachineProfile) :
+    (consumerMemoryGraph profile).FullCTABarrierRules geometry (consumerWitness profile).barriers := by
+  constructor <;> intros <;> simp_all [witness_no_barrier_arrival profile,witness_no_barrier_return profile]
+
+theorem witness_shuffle_protocol (profile : MachineProfile) :
+    (consumerMemoryGraph profile).ShuffleRules geometry (consumerWitness profile).shuffles := by
+  constructor <;> intros <;> simp_all [witness_no_shuffle profile]
+
+theorem witness_mma_protocol (profile : MachineProfile) :
+    (consumerMemoryGraph profile).Mma16816Protocol geometry (consumerWitness profile).mma := by
+  constructor <;> intros <;> simp_all [witness_no_mma profile]
+
+theorem witness_ldmatrix_protocol (profile : MachineProfile) :
+    (consumerMemoryGraph profile).LdMatrixProtocol geometry (consumerWitness profile).ldMatrix := by
+  constructor <;> intros <;> simp_all [witness_no_ldmatrix profile]
+
+theorem witness_wgmma_protocol (profile : MachineProfile) :
+    (consumerMemoryGraph profile).WgmmaProtocol (execution profile 0) (consumerWitness profile).wgmma
+      (consumerWitness profile).wgmmaControls
+      ((consumerWitness profile).cause (observedExecution profile 0 witnessValues)) := by
+  constructor
+  · constructor <;> intros <;> simp_all [witness_no_wgmma_issue profile]
+  · constructor <;> intros <;> simp_all [witness_no_wgmma_control profile]
+  · simp [ExecutionGraph.WgmmaResultRule,witness_no_wgmma_issue profile]
+
+theorem consumer_all_candidate_constraints (profile : MachineProfile) :
+    CandidateConstraints (observedExecution profile 0 witnessValues) (consumerWitness profile) := by
+  refine
+    { hardwarePlacement := ExecutionGraph.placement_rules_of_no_reads _ _ _ (witness_no_placement profile)
+      faultFree := ExecutionCandidate.complete_faultFree _ (actual_complete profile 0)
+      ownership := witness_ownership profile
+      programPoints := witness_program_identity profile
+      asyncIdentities := witness_async_identities profile
+      asyncSlots := witness_async_slots profile
+      readsFromEndpoints := consumer_rf_endpoints profile
+      coherenceEndpoints := consumer_co_endpoints profile
+      scStructure := witness_sc_structure profile
+      proxyFenceForms := ?_
+      fullBarrierArrivals := ?_
+      fullBarrierReturns := ?_
+      barriers := witness_barrier_protocol profile
+      mbarriers := consumer_mbarrier_protocol profile 0 witnessValues (consumerRF profile)
+        (consumerCO profile) (fun _ _ => False)
+      mbarrierSerialization := witness_mbarrier_serialization profile (consumerWitness profile).barriers
+      bulkCompletion := consumer_bulk_completion_protocol profile 0 witnessValues (consumerRF profile)
+        (consumerCO profile) (fun _ _ => False)
+      copyMBarrierCompletion := witness_copy_mbarrier_protocol profile
+      shuffles := witness_shuffle_protocol profile
+      mma := witness_mma_protocol profile
+      ldMatrix := witness_ldmatrix_protocol profile
+      wgmma := witness_wgmma_protocol profile
+      memory := constructed_consumer_memory_axioms profile (consumerWitness profile).barriers }
+  · intro id point fence h
+    change (consumerMemoryGraph profile).proxyFence? id = some (point,fence) at h
+    rw [witness_no_proxy_getter] at h
+    cases h
+  · intro id point use h
+    change (consumerMemoryGraph profile).barrierArrival? id = some (point,use) at h
+    rw [witness_no_barrier_arrival] at h
+    cases h
+  · intro id point use h
+    change (consumerMemoryGraph profile).barrierReturn? id = some (point,use) at h
+    rw [witness_no_barrier_return] at h
+    cases h
+
+/- One actual first-success execution with all common witness fields, not
+the complete paper model or universal arbitrary-oracle polling correctness. -/
+theorem consumer_complete_component_execution (profile : MachineProfile) :
+    ∃ e : ObservedExecution (kernel profile),
+      e.execution.Complete ∧ ComponentConsistent e ∧
+      ∀ i : Fin 8, e.observe ⟨2,i.val⟩ = .bits 0 :=
+  ⟨observedExecution profile 0 witnessValues,actual_complete profile 0,
+    ⟨consumerWitness profile,consumer_all_candidate_constraints profile⟩,constructed_consumer_output profile⟩
+
+theorem consumer_constructive_descriptor_frame (profile : MachineProfile) (i : Fin 128) :
+    (observedExecution profile 0 witnessValues).observe ⟨0,i.val⟩ = initialBytes ⟨0,i.val⟩ :=
+  first_success_descriptor_frame profile 0 witnessValues (consumerRF profile) (consumerCO profile)
+    (fun _ _ => False) (consumerWitness profile).barriers
+    (constructed_consumer_memory_axioms profile (consumerWitness profile).barriers) i
+
+#print axioms consumer_all_candidate_constraints
+#print axioms consumer_complete_component_execution
+
+end PTX.Tests.TmaConsumer
