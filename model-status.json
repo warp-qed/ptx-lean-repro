@@ -1593,6 +1593,23 @@
         "ComponentConsistent is still the provisional implemented assembly; arbitrary-matching phase/acquiring-completion reasoning and universal observed output correctness remain unfinished",
         "full paper Consistent, source/launch ABI admission, semantic correspondence, sequential composition and all application migrations remain unfinished"
       ]
+    },
+    {
+      "name": "arbitrary matching histories and actual-domain TMA acquiring-completion",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "thirty_history_induction_control_view_protocol_transfer_own_completion_and_complete_candidate_data_visibility_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "permits early or late complete-tx, any finite failed polling count, any legal mbarrier history and any legal Observer domain",
+        "derives the actual first data-store to shared-load cause from existing release/acquire completion rules; introduces no extra DATA-to-complete base edges",
+        "universal load-value and observed-output conclusions and arbitrary-poll full joint witnesses remain unfinished",
+        "full paper Consistent, source/ABI admission, semantic correspondence, sequential composition and application migrations remain unfinished"
+      ]
     }
   ]
 }

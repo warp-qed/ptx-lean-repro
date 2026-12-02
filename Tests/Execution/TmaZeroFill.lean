@@ -7503,3 +7503,569 @@ theorem complete_component_polled_event_normal_form (profile : MachineProfile)
 #print axioms complete_component_polled_event_normal_form
 
 end PTX.Tests.TmaConsumer.MetadataBootstrap
+
+namespace PTX.Tests.TmaConsumer.AnyHistory
+open PTX.Model PTX.Tests.TmaDataExecution PTX.Tests.TmaConsumer
+open PTX.Tests.TmaConsumer.ArbitraryMatching
+
+def seen (history : List Nat) (id index : Nat) : Bool :=
+  decide (id ∈ history.take index)
+
+private theorem take_next (history : List Nat) (index id : Nat)
+    (hp : history[index]?=some id) :
+    history.take (index+1)=history.take index++[id] := by
+  obtain ⟨hi,he⟩ := List.getElem?_eq_some_iff.mp hp
+  rw [List.take_succ_eq_append_getElem hi,he]
+
+private theorem unseen_before (history : List Nat) (unique : history.Nodup)
+    (index id : Nat) (hp : history[index]?=some id) :
+    id ∉ history.take index := by
+  intro hm
+  obtain ⟨j,hj,hget⟩ := List.mem_take_iff_getElem.mp hm
+  have hjlen : j< history.length := by omega
+  have hget' : history[j]?=some id := by
+    rw [List.getElem?_eq_getElem hjlen,hget]
+  have heq := unique.eq_of_getElem?_eq hjlen (hget'.trans hp.symm)
+  omega
+
+private theorem seen_next (history : List Nat) (index id wanted : Nat)
+    (hp : history[index]?=some id) :
+    seen history wanted (index+1)=(seen history wanted index || decide (id=wanted)) := by
+  unfold seen
+  rw [take_next history index id hp]
+  simp [List.mem_append,eq_comm]
+
+theorem arrive_any_phase (phase : Nat) (completed : Bool) :
+    (phaseLife false completed).apply phase (.update (.arrive 1 false 16 false) none)=
+      .ok (phaseLife true completed) := by
+  cases completed <;> rfl
+
+theorem complete_any_phase (phase : Nat) (arrived : Bool) :
+    (phaseLife arrived false).apply phase (.update (.completeTx 16) none)=
+      .ok (phaseLife arrived true) := by
+  cases arrived <;> rfl
+
+section History
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (m : MBarrierMatching)
+local notation "g" => pollingGraph profile n value values rf co sc
+variable (rules : (pollingGraph profile n value values rf co sc).MBarrierProtocol m)
+include rules
+
+theorem entry_object (object : PhysicalByte) (index id : Nat)
+    (hp : ExecutionGraph.mbarrierPosition m object index id) : object=barrierObject := by
+  obtain ⟨record,hr,hl,_⟩ := rules.entries object index id hp
+  rcases polling_all_mbarrier_cases profile n value values rf co sc id record hr with
+    ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨i,hi,rfl,rfl⟩ | ⟨rfl,rfl⟩
+  all_goals
+    have h : some barrierObject=some object := hl
+    exact Option.some.inj h.symm
+
+theorem history_nonempty : 0<(m.history barrierObject).length := by
+  obtain ⟨object,index,hl,hp⟩ := rules.covers 2 initRecord
+    (polling_init_mbarrier profile n value values rf co sc)
+  have ho := entry_object profile n value values rf co sc m rules object index 2 hp
+  subst object
+  have hi := (List.getElem?_eq_some_iff.mp hp).1
+  omega
+
+theorem history_first_init :
+    ExecutionGraph.mbarrierPosition m barrierObject 0 2 := by
+  have hlen := history_nonempty profile n value values rf co sc m rules
+  let id := (m.history barrierObject)[0]'hlen
+  have hp : ExecutionGraph.mbarrierPosition m barrierObject 0 id := by
+    simp [ExecutionGraph.mbarrierPosition,id,hlen]
+  obtain ⟨record,hr,_,_⟩ := rules.entries barrierObject 0 id hp
+  have ht := rules.transition barrierObject 0 id record hp hr
+  rcases polling_all_mbarrier_cases profile n value values rf co sc id record hr with
+    ⟨hid,hrec⟩ | ⟨hid,hrec⟩ | ⟨hid,hrec⟩ | ⟨i,hi,hid,hrec⟩ | ⟨hid,hrec⟩
+  · rw [hid] at hp
+    exact hp
+  all_goals rw [rules.initial barrierObject,hrec] at ht
+  all_goals simp [MBarrierLife.apply,MBarrierLife.initial,arrival,completion,failedWaitRecord,
+    waiting,success,waitRecord,throw,throwThe,bind,Except.bind] at ht
+
+theorem history_state_one :
+    m.state barrierObject 1=phaseLife false false := by
+  have hp := history_first_init profile n value values rf co sc m rules
+  have ht := rules.transition barrierObject 0 2 initRecord hp
+    (polling_init_mbarrier profile n value values rf co sc)
+  rw [rules.initial barrierObject] at ht
+  have he : MBarrierLife.initial.apply (m.selectedPhase 2) initRecord.operation=
+      .ok (phaseLife false false) := rfl
+  rw [he] at ht
+  exact Except.ok.inj ht.symm
+
+end History
+#print axioms history_first_init
+#print axioms history_state_one
+section Summary
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (m : MBarrierMatching)
+  (rules : (pollingGraph profile n value values rf co sc).MBarrierProtocol m)
+include rules
+
+theorem history_state_summary (k : Nat) (bound : k+1 ≤ (m.history barrierObject).length) :
+    m.state barrierObject (k+1)=
+      phaseLife (seen (m.history barrierObject) 3 (k+1)) (seen (m.history barrierObject) 9 (k+1)) := by
+  induction k with
+  | zero =>
+    have hfirst := history_first_init profile n value values rf co sc m rules
+    have ht : (m.history barrierObject).take 1=[2] := by
+      simpa using take_next (m.history barrierObject) 0 2 hfirst
+    rw [history_state_one profile n value values rf co sc m rules]
+    simp [seen,ht]
+  | succ k ih =>
+    let index := k+1
+    have hi : index<(m.history barrierObject).length := by omega
+    let id := (m.history barrierObject)[index]'hi
+    have hp : ExecutionGraph.mbarrierPosition m barrierObject index id := by
+      simp [ExecutionGraph.mbarrierPosition,id,hi]
+    obtain ⟨record,hr,_,_⟩ := rules.entries barrierObject index id hp
+    have ht := rules.transition barrierObject index id record hp hr
+    have hprev := ih (by omega)
+    change m.state barrierObject index=phaseLife
+      (seen (m.history barrierObject) 3 index) (seen (m.history barrierObject) 9 index) at hprev
+    rw [hprev] at ht
+    change m.state barrierObject (index+1)=phaseLife
+      (seen (m.history barrierObject) 3 (index+1)) (seen (m.history barrierObject) 9 (index+1))
+    rcases polling_all_mbarrier_cases profile n value values rf co sc id record hr with
+      ⟨hid,hrec⟩ | ⟨hid,hrec⟩ | ⟨hid,hrec⟩ | ⟨j,hj,hid,hrec⟩ | ⟨hid,hrec⟩
+    all_goals rw [hid,hrec] at ht
+    all_goals rw [hid] at hp
+    · have hf := history_first_init profile n value values rf co sc m rules
+      have heq := (rules.uniqueHistory barrierObject).eq_of_getElem?_eq
+        (history_nonempty profile n value values rf co sc m rules) (hf.trans hp.symm)
+      omega
+    · have hbefore := unseen_before (m.history barrierObject) (rules.uniqueHistory barrierObject) index 3 hp
+      have hs : seen (m.history barrierObject) 3 index=false := by simp [seen,hbefore]
+      rw [hs] at ht
+      change (phaseLife false (seen (m.history barrierObject) 9 index)).apply (m.selectedPhase 3)
+        (.update (.arrive 1 false 16 false) none)=.ok (m.state barrierObject (index+1)) at ht
+      rw [arrive_any_phase] at ht
+      have he := Except.ok.inj ht.symm
+      rw [he,seen_next (m.history barrierObject) index 3 3 hp,
+        seen_next (m.history barrierObject) index 3 9 hp]
+      simp [hs]
+    · have hbefore := unseen_before (m.history barrierObject) (rules.uniqueHistory barrierObject) index 9 hp
+      have hs : seen (m.history barrierObject) 9 index=false := by simp [seen,hbefore]
+      rw [hs] at ht
+      change (phaseLife (seen (m.history barrierObject) 3 index) false).apply (m.selectedPhase 9)
+        (.update (.completeTx 16) none)=.ok (m.state barrierObject (index+1)) at ht
+      rw [complete_any_phase] at ht
+      have he := Except.ok.inj ht.symm
+      rw [he,seen_next (m.history barrierObject) index 9 3 hp,
+        seen_next (m.history barrierObject) index 9 9 hp]
+      simp [hs]
+    · obtain ⟨_,_,_,he⟩ := MBarrierLife.apply_wait_state
+        (phaseLife (seen (m.history barrierObject) 3 index) (seen (m.history barrierObject) 9 index))
+        (m.state barrierObject (index+1)) (m.selectedPhase (10+j))
+        ⟨.primary,.parity 0,false,none⟩ ht
+      rw [he,seen_next (m.history barrierObject) index (10+j) 3 hp,
+        seen_next (m.history barrierObject) index (10+j) 9 hp]
+      have h3 : 10+j≠3 := by omega
+      have h9 : 10+j≠9 := by omega
+      simp [h3,h9]
+    · obtain ⟨_,_,_,he⟩ := MBarrierLife.apply_wait_state
+        (phaseLife (seen (m.history barrierObject) 3 index) (seen (m.history barrierObject) 9 index))
+        (m.state barrierObject (index+1)) (m.selectedPhase (10+n))
+        ⟨.primary,.parity 0,true,none⟩ ht
+      rw [he,seen_next (m.history barrierObject) index (10+n) 3 hp,
+        seen_next (m.history barrierObject) index (10+n) 9 hp]
+      have h3 : 10+n≠3 := by omega
+      have h9 : 10+n≠9 := by omega
+      simp [h3,h9]
+
+end Summary
+#print axioms history_state_summary
+
+private theorem seen_position (history : List Nat) (id index : Nat) (h : seen history id index=true) :
+    ∃ j,j< index ∧ history[j]?=some id := by
+  have hm : id ∈ history.take index := of_decide_eq_true h
+  obtain ⟨j,hj,hget⟩ := List.mem_take_iff_getElem.mp hm
+  have hjlen : j< history.length := by omega
+  refine ⟨j,by omega,?_⟩
+  rw [List.getElem?_eq_getElem hjlen,hget]
+
+section Completion
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (m : MBarrierMatching)
+  (rules : (pollingGraph profile n value values rf co sc).MBarrierProtocol m)
+local notation "g" => pollingGraph profile n value values rf co sc
+include rules
+
+theorem noninit_index_positive (index id : Nat)
+    (hp : ExecutionGraph.mbarrierPosition m barrierObject index id) (hne : id≠2) : 0< index := by
+  have hf := history_first_init profile n value values rf co sc m rules
+  by_contra hn
+  have hi : index=0 := by omega
+  subst index
+  have heq : id=2 := Option.some.inj (hp.symm.trans hf)
+  exact hne heq
+
+theorem state_at_position (index id : Nat)
+    (hp : ExecutionGraph.mbarrierPosition m barrierObject index id) (hne : id≠2) :
+    m.state barrierObject index=
+      phaseLife (seen (m.history barrierObject) 3 index) (seen (m.history barrierObject) 9 index) := by
+  have hpos := noninit_index_positive profile n value values rf co sc m rules index id hp hne
+  have hbound := (List.getElem?_eq_some_iff.mp hp).1
+  have heq : index-1+1=index := by omega
+  have hstate := history_state_summary profile n value values rf co sc m rules (index-1) (by omega)
+  simpa only [heq] using hstate
+
+theorem true_wait_history_facts :
+    ∃ wi,ExecutionGraph.mbarrierPosition m barrierObject wi (10+n) ∧
+      m.selectedPhase (10+n)=0 ∧
+      seen (m.history barrierObject) 3 wi=true ∧ seen (m.history barrierObject) 9 wi=true ∧
+      m.state barrierObject wi=phaseLife true true := by
+  obtain ⟨object,wi,_,hp⟩ := rules.covers (10+n) waiting
+    (polling_true_mbarrier profile n value values rf co sc)
+  have ho := entry_object profile n value values rf co sc m rules object wi (10+n) hp
+  subst object
+  have hstate := state_at_position profile n value values rf co sc m rules wi (10+n) hp (by omega)
+  have ht := rules.transition barrierObject wi (10+n) waiting hp
+    (polling_true_mbarrier profile n value values rf co sc)
+  rw [hstate] at ht
+  change (phaseLife (seen (m.history barrierObject) 3 wi) (seen (m.history barrierObject) 9 wi)).apply
+    (m.selectedPhase (10+n)) (waitOperation true)=.ok (m.state barrierObject (wi+1)) at ht
+  have hphase := (phase_wait_necessary _ _ true _ _ ht).1
+  have hflags := phase_true_wait_requires_both_updates _ _ _ _ ht
+  refine ⟨wi,hp,hphase,hflags.1,hflags.2,?_⟩
+  simpa only [hflags.1,hflags.2] using hstate
+
+theorem history_wait_observes : (g).observesBulkCompletion m 4 (10+n) := by
+  obtain ⟨wi,hw,hsel,ha,hc,hstateW⟩ := true_wait_history_facts profile n value values rf co sc m rules
+  obtain ⟨ci,hlt,hc⟩ := seen_position (m.history barrierObject) 9 wi hc
+  have hstateC := state_at_position profile n value values rf co sc m rules ci 9 hc (by decide)
+  have hn := unseen_before (m.history barrierObject) (rules.uniqueHistory barrierObject) ci 9 hc
+  have hseen : seen (m.history barrierObject) 9 ci=false := by simp [seen,hn]
+  rw [hseen] at hstateC
+  cases hflag : seen (m.history barrierObject) 3 ci
+  · have hstateC' : m.state barrierObject ci=phaseLife false false := by simpa [hflag] using hstateC
+    refine ⟨9,barrierObject,ci,wi,completion,waiting,success,
+      ⟨.v0,0,0,1,1,0,false,0⟩,
+      polling_own_complete_tx profile n value values rf co sc,hc,hw,hlt,
+      polling_complete_mbarrier profile n value values rf co sc,
+      polling_true_mbarrier profile n value values rf co sc,rfl,rfl,?_,?_,Or.inl ⟨rfl,hsel⟩⟩
+    · rw [hstateC']
+      rfl
+    · rw [hstateC',hstateW]
+      rfl
+  · have hstateC' : m.state barrierObject ci=phaseLife true false := by simpa [hflag] using hstateC
+    refine ⟨9,barrierObject,ci,wi,completion,waiting,success,
+      ⟨.v0,0,0,1,0,16,false,0⟩,
+      polling_own_complete_tx profile n value values rf co sc,hc,hw,hlt,
+      polling_complete_mbarrier profile n value values rf co sc,
+      polling_true_mbarrier profile n value values rf co sc,rfl,rfl,?_,?_,Or.inl ⟨rfl,hsel⟩⟩
+    · rw [hstateC']
+      rfl
+    · rw [hstateC',hstateW]
+      rfl
+
+end Completion
+#print axioms true_wait_history_facts
+#print axioms history_wait_observes
+
+
+section Visibility
+variable (profile : MachineProfile) (n : Nat) (value : BitVec 64)
+  (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (m : MBarrierMatching)
+  (rules : (pollingGraph profile n value values rf co sc).MBarrierProtocol m)
+local notation "pg" => pollingGraph profile n value values rf co sc
+include rules
+
+theorem zero0_acquired_for_any_matching :
+    (pg).bulkAcquiringCompletion m 7 (10+n) := by
+  have hi := polling_data_issue profile n value values rf co sc
+  have he : (pg).event? 7 = some ((zeroData 3)[0]'(by decide)) := by
+    rw [polling_common_prefix profile n value values rf co sc 7 (by decide)]
+    rfl
+  refine ⟨4,waiting,
+    ⟨⟨thread,3,0,0⟩,dataIssue,(zeroData 3)[0]'(by decide),hi,he,rfl⟩,?_,
+    history_wait_observes profile n value values rf co sc m rules,
+    ⟨9,polling_own_complete_tx profile n value values rf co sc,
+      polling_completion_in_scope profile n value values rf co sc⟩,
+    polling_true_mbarrier profile n value values rf co sc,rfl⟩
+  simp [ExecutionGraph.memory?,he,zeroData,Event.memory?]
+
+theorem zero0_to_load_for_any_matching (barriers : BarrierMatching) (i : Fin 8) :
+    (pg).wgmmaAwareCause barriers m ⟨1,i.val⟩ 7 (11+n) := by
+  let address := zero0.footprint.byteAt i
+  have hwrite : (pg).memory? 7 =
+      some ⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero0⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [polling_common_prefix profile n value values rf co sc 7 (by decide)]
+    rfl
+  have hread : (pg).memory? (11+n) =
+      some ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩ := by
+    simp [ExecutionGraph.memory?,polling_load_event profile n value values rf co sc,
+      polledLoadEvent,Event.memory?]
+  have hlayout := shared_zero_byte_resolves i
+  have hx : (pg).accessesAddress 7 address ⟨1,i.val⟩ :=
+    ⟨hlayout,_,zero0,hwrite,Or.inr rfl,zero0.footprint.at_mem i⟩
+  have hy : (pg).accessesAddress (11+n) address ⟨1,i.val⟩ :=
+    ⟨hlayout,_,readAccess value,hread,Or.inl rfl,zero0.footprint.at_mem i⟩
+  have hb : (pg).bulkCompletionCause m
+      ((pg).wgmmaAwareBaseCausality barriers m) ⟨1,i.val⟩ 7 (11+n) :=
+    ⟨10+n,address,address,zero0_acquired_for_any_matching profile n value values rf co sc m rules,hx,hy,
+      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,
+      Or.inl ⟨rfl,(pg).po_into_wgmma_base barriers m
+        (polling_wait_before_load profile n value values rf co sc)⟩⟩
+  exact Or.inl (Or.inr (Or.inl hb))
+end Visibility
+#print axioms zero0_to_load_for_any_matching
+
+end PTX.Tests.TmaConsumer.AnyHistory
+
+namespace PTX.Tests.TmaConsumer.ObservedMatching
+open PTX.Model PTX.Tests.TmaDataExecution PTX.Tests.TmaConsumer
+
+section Views
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile)) (n : Nat) (value : BitVec 64)
+  (hshape : e.execution.events=polledRawEvents n value)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "a" => e.toGraph rf co sc
+local notation "r" => pollingGraph profile n value e.observed rf co sc
+include hshape
+
+theorem observed_events : e.events=pollingPrefix n value++e.observerEvents := by
+  change ([⟨.boundary geometry.launch,.boundary .kernelStart⟩]++e.execution.events++
+    [⟨.boundary geometry.launch,.boundary .kernelEnd⟩]++e.observerEvents)=_
+  rw [hshape]
+  rfl
+
+theorem prefix_event (id : Nat) (hi : id<15+n) :
+    (a).event? id=(pollingPrefix n value)[id]? := by
+  change e.events[id]?=_
+  rw [observed_events profile e n value hshape]
+  apply List.getElem?_append_left
+  rw [polling_prefix_length]
+  exact hi
+
+theorem suffix_observer (id : Nat) (event : Event SymbolicByte) (hi : 15+n ≤ id)
+    (he : (a).event? id=some event) :
+    ∃ site ∈ e.domain.sites,event=observerEvent geometry.launch site (e.observed site.physical) := by
+  change e.events[id]?=some event at he
+  rw [observed_events profile e n value hshape,
+    List.getElem?_append_right (by rw [polling_prefix_length]; exact hi)] at he
+  change e.observerEvents[id-(pollingPrefix n value).length]?=some event at he
+  obtain ⟨site,hs,heq⟩ := List.mem_map.mp (List.mem_of_getElem? he)
+  exact ⟨site,hs,heq.symm⟩
+
+theorem suffix_point_none (id : Nat) (hi : 15+n ≤ id) : (a).programPoint id=none := by
+  unfold ExecutionGraph.programPoint
+  cases he : (a).event? id with
+  | none => rfl
+  | some event =>
+    obtain ⟨site,_,rfl⟩ := suffix_observer profile e n value hshape rf co sc id event hi he
+    rfl
+
+theorem suffix_mbarrier_none (id : Nat) (hi : 15+n ≤ id) : (a).mbarrier? id=none := by
+  unfold ExecutionGraph.mbarrier?
+  cases he : (a).event? id with
+  | none => rfl
+  | some event =>
+    obtain ⟨site,_,rfl⟩ := suffix_observer profile e n value hshape rf co sc id event hi he
+    rfl
+
+theorem program_point_view : (a).programPoint=(r).programPoint := by
+  funext id
+  by_cases hi : id<15+n
+  · unfold ExecutionGraph.programPoint
+    rw [prefix_event profile e n value hshape rf co sc id hi,
+      polling_prefix_event profile n value e.observed rf co sc id hi]
+  · have hleft := suffix_point_none profile e n value hshape rf co sc id (by omega)
+    have hright := suffix_point_none profile (pollingObservedExecution profile n value e.observed) n value
+      (polling_execution_events profile n value) rf co sc id (by omega)
+    exact hleft.trans hright.symm
+
+theorem mbarrier_view : (a).mbarrier?=(r).mbarrier? := by
+  funext id
+  by_cases hi : id<15+n
+  · unfold ExecutionGraph.mbarrier?
+    rw [prefix_event profile e n value hshape rf co sc id hi,
+      polling_prefix_event profile n value e.observed rf co sc id hi]
+  · have hleft := suffix_mbarrier_none profile e n value hshape rf co sc id (by omega)
+    have hright := suffix_mbarrier_none profile (pollingObservedExecution profile n value e.observed) n value
+      (polling_execution_events profile n value) rf co sc id (by omega)
+    exact hleft.trans hright.symm
+
+theorem po_view : (a).po=(r).po := by
+  funext x y
+  simp only [ExecutionGraph.po,program_point_view profile e n value hshape rf co sc]
+
+end Views
+
+section Protocol
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile)) (n : Nat) (value : BitVec 64)
+  (hshape : e.execution.events=polledRawEvents n value)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+  (m : MBarrierMatching)
+  (rules : (e.toGraph rf co sc).MBarrierProtocol m)
+local notation "a" => e.toGraph rf co sc
+local notation "r" => pollingGraph profile n value e.observed rf co sc
+include hshape rules
+
+theorem reference_protocol : (r).MBarrierProtocol m := by
+  have hm := mbarrier_view profile e n value hshape rf co sc
+  have hpo := po_view profile e n value hshape rf co sc
+  constructor
+  · exact rules.uniqueHistory
+  · intro id record hr
+    have ha : (a).mbarrier? id=some record := by rw [hm]; exact hr
+    exact rules.covers id record ha
+  · intro object index id hp
+    obtain ⟨record,hr,hl,hv⟩ := rules.entries object index id hp
+    exact ⟨record,by rwa [hm] at hr,hl,hv⟩
+  · exact rules.initial
+  · intro object index id record hp hr
+    apply rules.transition object index id record hp
+    rwa [hm]
+  · intro object i j x y hx hy hp
+    apply rules.programOrder object i j x y hx hy
+    rwa [hpo]
+  · intro object index id record wait token hp hr hop ht
+    have ha : (a).mbarrier? id=some record := by rw [hm]; exact hr
+    simpa only [hm] using rules.tokenOrigin object index id record wait token hp ha hop ht
+  · intro object index id record count drop tx noComplete token state hp hr hop ha hgt
+    have hr' : (a).mbarrier? id=some record := by rw [hm]; exact hr
+    simpa only [hm] using rules.primaryReuseWait object index id record count drop tx noComplete token state
+      hp hr' hop ha hgt
+
+end Protocol
+#print axioms reference_protocol
+section Visibility
+variable (profile : MachineProfile) (e : ObservedExecution (kernel profile)) (n : Nat) (value : BitVec 64)
+  (hshape : e.execution.events=polledRawEvents n value)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "a" => e.toGraph rf co sc
+local notation "r" => pollingGraph profile n value e.observed rf co sc
+include hshape
+
+theorem prefix_reference_event (id : Nat) (hi : id<15+n) : (a).event? id=(r).event? id := by
+  rw [prefix_event profile e n value hshape rf co sc id hi,
+    polling_prefix_event profile n value e.observed rf co sc id hi]
+
+theorem actual_own_complete_tx : (a).bulkCompleteTxOf 4 9 := by
+  have hi : (a).asyncIssue? 4=some (⟨thread,3,0,0⟩,dataIssue) := by
+    unfold ExecutionGraph.asyncIssue?
+    rw [prefix_event profile e n value hshape rf co sc 4 (by omega)]
+    rfl
+  have hc : (a).event? 9=some implicitCompleteEvent := by
+    rw [prefix_event profile e n value hshape rf co sc 9 (by omega)]
+    rfl
+  refine ⟨⟨thread,3,0,0⟩,dataIssue,barrierAddress,16,completion,hi,rfl,
+    ⟨⟨thread,3,0,0⟩,dataIssue,implicitCompleteEvent,hi,hc,rfl⟩,?_,rfl,rfl,rfl,rfl⟩
+  simp [ExecutionGraph.mbarrier?,hc,implicitCompleteEvent]
+
+omit hshape in
+theorem reference_complete_id (complete : Nat) (h : (r).bulkCompleteTxOf 4 complete) : complete=9 := by
+  obtain ⟨_,_,_,bytes,control,_,_,_,hm,_,hop,_⟩ := h
+  rcases polling_all_mbarrier_cases profile n value e.observed rf co sc complete control hm with
+    ⟨hid,rfl⟩ | ⟨hid,rfl⟩ | ⟨hid,rfl⟩ | ⟨j,hj,hid,rfl⟩ | ⟨hid,rfl⟩
+  · cases hop
+  · cases hop
+  · exact hid
+  · cases hop
+  · cases hop
+
+theorem actual_wait_observes (m : MBarrierMatching) (rules : (a).MBarrierProtocol m) :
+    (a).observesBulkCompletion m 4 (10+n) := by
+  have hprotocol := reference_protocol profile e n value hshape rf co sc m rules
+  obtain ⟨complete,object,ci,wi,control,waitingRecord,wait,state,
+    hcopy,hc,hw,hlt,hcm,hwm,hop,hs,hactive,hepoch,hobserves⟩ :=
+      AnyHistory.history_wait_observes profile n value e.observed rf co sc m hprotocol
+  have hid := reference_complete_id profile e n value rf co sc complete hcopy
+  subst complete
+  have hm := mbarrier_view profile e n value hshape rf co sc
+  refine ⟨9,object,ci,wi,control,waitingRecord,wait,state,
+    actual_own_complete_tx profile e n value hshape rf co sc,hc,hw,hlt,?_,?_,hop,hs,hactive,hepoch,hobserves⟩
+  · rwa [hm]
+  · rwa [hm]
+
+theorem actual_completion_scope : (a).strong 9 (10+n) := by
+  have hc : (a).event? 9=some implicitCompleteEvent := by
+    rw [prefix_event profile e n value hshape rf co sc 9 (by omega)]
+    rfl
+  have hw : (a).event? (10+n)=some (controlEvent (4+2*n) .acquire (waitRecord true)) := by
+    rw [prefix_reference_event profile e n value hshape rf co sc (10+n) (by omega)]
+    exact polling_success_event profile n value e.observed rf co sc
+  refine ⟨implicitCompleteEvent,controlEvent (4+2*n) .acquire (waitRecord true),hc,hw,?_⟩
+  exact ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩
+
+theorem actual_zero0_acquired (m : MBarrierMatching) (rules : (a).MBarrierProtocol m) :
+    (a).bulkAcquiringCompletion m 7 (10+n) := by
+  have hi : (a).asyncIssue? 4=some (⟨thread,3,0,0⟩,dataIssue) := by
+    unfold ExecutionGraph.asyncIssue?
+    rw [prefix_event profile e n value hshape rf co sc 4 (by omega)]
+    rfl
+  have he : (a).event? 7=some ((zeroData 3)[0]'(by decide)) := by
+    rw [prefix_event profile e n value hshape rf co sc 7 (by omega)]
+    rfl
+  have hm : (a).mbarrier? (10+n)=some waiting := by
+    rw [mbarrier_view profile e n value hshape rf co sc]
+    exact polling_true_mbarrier profile n value e.observed rf co sc
+  refine ⟨4,waiting,⟨⟨thread,3,0,0⟩,dataIssue,(zeroData 3)[0]'(by decide),hi,he,rfl⟩,?_,
+    actual_wait_observes profile e n value hshape rf co sc m rules,
+    ⟨9,actual_own_complete_tx profile e n value hshape rf co sc,
+      actual_completion_scope profile e n value hshape rf co sc⟩,hm,rfl⟩
+  simp [ExecutionGraph.memory?,he,zeroData,Event.memory?]
+
+theorem actual_zero0_to_load (barriers : BarrierMatching) (m : MBarrierMatching)
+    (rules : (a).MBarrierProtocol m) (i : Fin 8) :
+    (a).wgmmaAwareCause barriers m ⟨1,i.val⟩ 7 (11+n) := by
+  let address := zero0.footprint.byteAt i
+  have hwrite : (a).memory? 7=
+      some ⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero0⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [prefix_event profile e n value hshape rf co sc 7 (by omega)]
+    rfl
+  have hread : (a).memory? (11+n)=
+      some ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [prefix_reference_event profile e n value hshape rf co sc (11+n) (by omega),
+      polling_load_event profile n value e.observed rf co sc]
+    rfl
+  have hx : (a).accessesAddress 7 address ⟨1,i.val⟩ :=
+    ⟨shared_zero_byte_resolves i,_,zero0,hwrite,Or.inr rfl,zero0.footprint.at_mem i⟩
+  have hy : (a).accessesAddress (11+n) address ⟨1,i.val⟩ :=
+    ⟨shared_zero_byte_resolves i,_,readAccess value,hread,Or.inl rfl,zero0.footprint.at_mem i⟩
+  have hp : (a).po (10+n) (11+n) := by
+    rw [po_view profile e n value hshape rf co sc]
+    exact polling_wait_before_load profile n value e.observed rf co sc
+  have hb : (a).bulkCompletionCause m ((a).wgmmaAwareBaseCausality barriers m) ⟨1,i.val⟩ 7 (11+n) :=
+    ⟨10+n,address,address,actual_zero0_acquired profile e n value hshape rf co sc m rules,hx,hy,
+      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,Or.inl ⟨rfl,(a).po_into_wgmma_base barriers m hp⟩⟩
+  exact Or.inl (Or.inr (Or.inl hb))
+
+end Visibility
+#print axioms actual_wait_observes
+#print axioms actual_zero0_to_load
+
+theorem complete_constraints_data_visible (profile : MachineProfile) (e : ObservedExecution (kernel profile))
+    (w : ConsistencyWitness) (complete : e.execution.Complete) (constraints : CandidateConstraints e w) :
+    ∃ n value,e.execution.events=polledRawEvents n value ∧
+      ∀ i : Fin 8,(w.cause e) ⟨1,i.val⟩ 7 (11+n) := by
+  obtain ⟨n,value,hshape⟩ := MetadataBootstrap.complete_component_polled_event_normal_form profile e complete ⟨w,constraints⟩
+  refine ⟨n,value,hshape,?_⟩
+  intro i
+  exact actual_zero0_to_load profile e n value hshape w.rf w.co w.sc w.barriers w.mbarriers constraints.mbarriers i
+
+#print axioms complete_constraints_data_visible
+
+end PTX.Tests.TmaConsumer.ObservedMatching
