@@ -1,0 +1,14 @@
+// Parser/body/execution component fixture. Full module/target/ABI admission is separate.
+.version 9.4
+.target sm_90a
+.address_size 64
+
+.visible .entry tma_zero_fill()
+{
+    .reg .pred %p0;
+    mbarrier.init.shared::cta.b64 [32], 1;
+    mbarrier.arrive.expect_tx.shared::cta.b64 _, [32], 16;
+    cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes [0], [256, {-2, 0}], [32];
+    mbarrier.try_wait.parity.shared::cta.b64 %p0, [32], 0;
+    ret;
+}

@@ -1232,7 +1232,7 @@
       "known_limitations": [
         "the generated initialized/arrived/copied/acquired/exited typed-IR sequence and object protocols are now proved",
         "rf/co/Observer full consistency and source/ABI admission remain unfinished",
-        "not a parsed kernel or paper application migration"
+        "real PTX body decoding is connected by a separate source regression; no full source launch admission or paper application migration"
       ]
     },
     {
@@ -1246,9 +1246,32 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "typed IR fixture, not parsed-source or target/ABI admission",
+        "actual PTX body decodes to exactly this typed program; full module/version/target/ABI admission remains unfinished",
         "graph uses false rf/co solely for object-protocol checks; not full CandidateConstraints or Observer consistency",
         "no migrated kernel or paper application result"
+      ]
+    },
+    {
+      "name": "mbarrier PTX body decoder and actual parsed TMA execution connection",
+      "module": [
+        "Frontend/MBarrier.lean",
+        "Frontend/Memory.lean",
+        "Tests/Frontend/MBarrier.lean",
+        "Tests/Execution/TmaZeroFill.ptx",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "thirty_eight_explicit_source_form_runtime_guard_and_false_predicate_proofs_plus_real_PTX_parser_exported_AST_exact_five_instruction_IR_equality_and_all_forty_seven_actual_execution_protocol_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "partial flat body decoder; external parser and serializer remain unverified trust boundaries",
+        "full module/header/version/target/ABI admission and assembler grammar correspondence remain unfinished",
+        "mbarrier report destinations and multicast are explicitly rejected; architecture-specific count-form admission remains unfinished",
+        "runtime ownership distinguishes local from remote shared-cluster token destinations; shared-cluster syntax alone does not imply remote",
+        "same actual graph object protocols only; no full rf/co/Observer consistency or migrated application"
       ]
     }
   ]

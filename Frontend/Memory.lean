@@ -1,4 +1,5 @@
 import Frontend.Scalar
+import Frontend.MBarrier
 
 namespace PTX.Model.Source
 
@@ -132,6 +133,7 @@ def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
   | "atom" :: _ => decodeScalarAtomic env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands
+  | "mbarrier" :: _ => decodeMBarrierOpcode env opcode operands
   | _ => decodeEntryScalarOpcode env labels opcode operands
 
 def decodeEntryInstruction (env : OperandEnvironment) (labels : List (String × Nat)) :

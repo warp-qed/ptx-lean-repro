@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,15 +19,33 @@ sys.path.insert(0, str(VENDOR))
 from export_lean import export
 
 class SourceExport(unittest.TestCase):
-    def check_lean(self, source, assertions, namespace="ExportFixture.Test"):
+    def check_lean(self, source, assertions, namespace="ExportFixture.Test", imports=""):
         generated = export(source, namespace)
         with tempfile.TemporaryDirectory(prefix="source-export-", dir=ROOT/".isolation") as directory:
             path = Path(directory)/"Source.lean"
-            path.write_text(generated+"\nset_option maxRecDepth 4096\n"+assertions+"\n",encoding="utf-8")
-            result = subprocess.run(["lean","-j1",str(path)],cwd=ROOT,env=os.environ.copy(),
+            env = os.environ.copy()
+            if imports:
+                # Keep the generated module unchanged. Compile it first, then
+                # check the legacy interpreter imports in a separate proof file.
+                path.write_text(generated,encoding="utf-8")
+                built = subprocess.run(["lean","-j1","--root="+directory,"-o",
+                    str(Path(directory)/"Source.olean"),str(path)],cwd=ROOT,env=env,
+                    stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=1800)
+                self.assertEqual(built.returncode,0,built.stdout+built.stderr)
+                path = Path(directory)/"Proof.lean"
+                path.write_text("import Source\n"+imports+"\nset_option maxRecDepth 4096\n"+
+                    assertions+"\n",encoding="utf-8")
+                env["LEAN_PATH"] = directory+os.pathsep+env.get("LEAN_PATH","")
+            else:
+                path.write_text(generated+"\nset_option maxRecDepth 4096\n"+assertions+"\n",encoding="utf-8")
+            result = subprocess.run(["lean","-j1",str(path)],cwd=ROOT,env=env,
                 stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=1800)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-            self.assertNotIn("sorryAx",result.stdout)
+            self.assertNotIn("sorryAx",result.stdout+result.stderr)
+            self.assertNotIn("declaration uses `sorry`",result.stdout+result.stderr)
+            for raw in re.findall(r"depends on axioms:\s*\[([^\]]*)\]",result.stdout):
+                dependencies={name.strip() for name in raw.split(",") if name.strip()}
+                self.assertLessEqual(dependencies,{"propext","Classical.choice","Quot.sound"})
         return generated
 
     def test_crlf_unicode_reserved_name(self):
@@ -64,6 +83,27 @@ class SourceExport(unittest.TestCase):
         source = '.version 7.0\n.target sm_80\n.address_size 64\n.visible .entry $kernel() { ret; }\n'
         self.check_lean(source,
             'example : ExportFixture.Test.sourceFunction0.name = "$kernel" := rfl')
+
+
+
+    def test_tma_source_body_to_actual_execution_and_object_protocols(self):
+        # Source parsing/export remains an external trust boundary. Lean checks
+        # the resulting body against the same program whose real execution and
+        # object protocol proofs are checked below; module/ABI admission is open.
+        source=(ROOT/"Tests/Execution/TmaZeroFill.ptx").read_text(encoding="utf-8")
+        proof=(ROOT/"Tests/Execution/TmaZeroFill.lean").read_text(encoding="utf-8")
+        proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
+        assertions=proof+"\n"+(
+            "theorem ExportFixture.Test.source_program_is_execution_program : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = "
+            ".ok PTX.Tests.TmaDataExecution.program := rfl\n"
+            "example : PTX.Model.Source.checkedDecodedProgram "
+            "(PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []) "
+            "(by rfl) = PTX.Tests.TmaDataExecution.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_program_is_execution_program\n"
+            "#print axioms PTX.Tests.TmaDataExecution.actual_execution_complete\n"
+            "#print axioms PTX.Tests.TmaDataExecution.actual_graph_data_and_descriptor_complete\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
