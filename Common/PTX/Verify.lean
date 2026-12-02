@@ -190,3 +190,7 @@ of the PTX model or migration of either kernel. -/
 #print axioms PTX.Model.MachineState.evalCpAsync_inputs_and_data_provenance
 #print axioms PTX.Model.ExecutionGraph.evalCpAsync_effects_in_context
 #print axioms PTX.Model.ExecutionGraph.evalCpAsync_full_wait_in_context
+#print axioms PTX.Model.MemoryAccess.payload_apply_of_heq
+#print axioms PTX.Model.MachineState.CpAsyncDataEvidence.positive_byte_transport
+#print axioms PTX.Model.MachineState.CpAsyncDataEvidence.zero_byte_transport
+#print axioms PTX.Model.MachineState.evalCpAsync_byte_transport

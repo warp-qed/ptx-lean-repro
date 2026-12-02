@@ -1683,6 +1683,25 @@
         "local graphs retain placeholder rf/co; no full Consistent or application migration claim",
         "byte-level interaction and complete source/ABI/target admission still require review"
       ]
+    },
+    {
+      "name": "ordinary cp.async exact per-byte payload transport",
+      "module": [
+        "Common/PTX/MemoryAccessRules.lean",
+        "Common/PTX/CpAsyncDataRules.lean"
+      ],
+      "implementation": "one_generic_heterogeneous_payload_index_helper_and_four_actual_copy_payload_size_prefix_zero_tail_and_evaluator_assembly_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "actual source/destination payload byte equality is derived at every relative index; padding is zero",
+        "no expected output or synchronized-value callback is added; weak reads still require common RF/co/taint reasoning",
+        "instruction granularity and racing access interaction, joint weak-memory witnesses, source/ABI admission and full model/migrations remain unfinished"
+      ]
     }
   ]
 }

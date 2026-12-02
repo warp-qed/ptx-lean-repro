@@ -34,3 +34,11 @@ admission; remaining proxies/constructs; final paper Consistent and
 sequential-kernel composition. The local fixture graphs use placeholder
 rf/co. Lean source checking and axiom audit are recorded separately in
 validation.json. No application migration or UB/hardware proof is claimed.
+
+A subsequent byte-payload check recovers the constructor sizes and payload
+identities. CpAsyncDataEvidence.positive_byte_transport proves equality of
+each copied source/destination byte at the same relative index, with a zero
+tail. The zero-source theorem gives no read/query and an entirely zero
+destination. evalCpAsync_byte_transport exposes this directly from evaluator
+success. These are payload-correspondence proofs; interaction with racing
+accesses, full causality and instruction granularity remains separate.

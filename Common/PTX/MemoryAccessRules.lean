@@ -67,3 +67,16 @@ theorem makeMemoryAccess_of_valid
     hallocated,bind,pure,Except.bind,Except.pure]
 
 end PTX.Model.MachineState
+
+namespace PTX.Model.MemoryAccess
+universe u
+variable {Byte : Type u}
+
+theorem payload_apply_of_heq (access : MemoryAccess Byte) {n : Nat}
+    (bytes : Fin n → Byte) (hsize : access.footprint.size=n) (hp : HEq access.payload bytes)
+    (i : Fin access.footprint.size) :
+    access.payload i=bytes (i.cast hsize) := by
+  cases hsize
+  exact congrFun (eq_of_heq hp) i
+
+end PTX.Model.MemoryAccess
