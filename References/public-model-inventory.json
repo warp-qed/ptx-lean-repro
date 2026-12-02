@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "402a3a57d52bbddea16ac6603f9372764aaf34c4",
+  "snapshot_base_commit": "d4aa990ddb712b07058dc42fde5eb6ffd9da0bd8",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -1475,5 +1475,5 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T18:54:58.826434+00:00"
+  "last_full_regression_utc": "2026-12-02T19:30:27.733950+00:00"
 }

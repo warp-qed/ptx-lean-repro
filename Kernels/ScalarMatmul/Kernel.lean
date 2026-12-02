@@ -93,9 +93,10 @@ structure Pre (p : Params) (initial : InitialMemory)
   colCoverage : p.n.toNat≤p.gridCols*p.blockCols
   rowNoWrap : p.gridRows*p.blockRows≤2^32
   colNoWrap : p.gridCols*p.blockCols≤2^32
-  aligned : ∀ buffer,(p.pointer buffer).toNat%4=0
+  aligned : ∀ buffer,0<p.elements buffer → (p.pointer buffer).toNat%4=0
   noWrap : ∀ buffer,(p.pointer buffer).toNat+4*p.elements buffer≤2^64
   disjoint : ∀ first second,first≠second →
+    p.elements first=0 ∨ p.elements second=0 ∨
     (p.pointer first).toNat+4*p.elements first≤(p.pointer second).toNat ∨
     (p.pointer second).toNat+4*p.elements second≤(p.pointer first).toNat
   parameterBytes : ∀ i : Fin 36,initial ⟨3,i.val⟩=parameterByte p i
@@ -203,5 +204,213 @@ def program : List Instruction :=
 
 def kernel (p : Params) (profile : MachineProfile) (initial : InitialMemory) : KernelLaunch :=
   ⟨program,geometry p,profile,memory p,initial⟩
+
+
+
+abbrev ParameterSlot := Fin 6
+
+def slotOffset (slot : ParameterSlot) : Nat :=
+  match slot.val with | 0=>0 | 1=>8 | 2=>16 | 3=>24 | 4=>28 | _=>32
+
+def slotSize (slot : ParameterSlot) : Nat := if slot.val<3 then 8 else 4
+
+def slotType (slot : ParameterSlot) : ScalarType :=
+  if slot.val<3 then .unsigned .w64 else .unsigned .w32
+
+def slotDst (slot : ParameterSlot) : Nat :=
+  match slot.val with | 0=>10 | 1=>11 | 2=>12 | 3=>1 | 4=>2 | _=>3
+
+def parameterLoad (slot : ParameterSlot) : ScalarLoad :=
+  ⟨slotType slot,.param,⟨.weak,none,.generic⟩,slotDst slot,
+    ⟨.immediate (.bits 64 (BitVec.ofNat 64 (slotOffset slot))),0⟩⟩
+
+def parameterAccess (p : Params) (slot : ParameterSlot) (encoded : EncodedScalar)
+    (hsize : encoded.size=slotSize slot) : MemoryAccess SymbolicByte :=
+  ⟨⟨.kernelParam p.launch.device p.launch.grid,BitVec.ofNat 64 (slotOffset slot),
+      encoded.size,encoded.positive,by
+        rw [hsize];fin_cases slot <;> decide⟩,encoded.bytes⟩
+
+def parameterResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (slot : ParameterSlot) (value : Scalar) (encoded : EncodedScalar)
+    (hsize : encoded.size=slotSize slot) : MachineState :=
+  ({(s.emitMemory (geometry p) thread
+      ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
+        some (parameterAccess p slot encoded hsize),none⟩).advance with query:=s.query+1}).write
+    (slotDst slot) value
+
+noncomputable abbrev runState (p : Params) (profile : MachineProfile) (thread : ThreadCoord (geometry p))
+    (O : Oracle) (steps : Nat) :=
+  MachineState.run program (geometry p) thread profile (memory p) O steps
+
+def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot)
+    (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot) : Event SymbolicByte :=
+  ⟨.program ⟨(geometry p).threadId thread,slot.val+1,0,0⟩,
+    .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
+      some (parameterAccess p slot encoded hsize),none⟩⟩
+
+structure ParameterAnswer (slot : ParameterSlot) where
+  value : Scalar
+  encoded : EncodedScalar
+  size : encoded.size=slotSize slot
+  typed : (slotType slot).accepts value
+  encoding : encodeMemoryValue (slotType slot) value=some encoded
+
+def parameterPrefix (p : Params) (thread : ThreadCoord (geometry p))
+    (answers : ∀ slot,ParameterAnswer slot) : Nat → MachineState
+  | 0=>MachineState.initial (geometry p) thread
+  | n+1=>
+    let previous:=parameterPrefix p thread answers n
+    if h : n<6 then
+      let slot : ParameterSlot:=⟨n,h⟩
+      let answer:=answers slot
+      parameterResult p thread previous slot answer.value answer.encoded answer.size
+    else previous
+
+def colWord (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 32 :=
+  BitVec.ofNat 32 thread.block.x.val*BitVec.ofNat 32 p.blockCols+
+    BitVec.ofNat 32 thread.localThread.x.val
+
+def rowWord (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 32 :=
+  BitVec.ofNat 32 thread.block.y.val*BitVec.ofNat 32 p.blockRows+
+    BitVec.ofNat 32 thread.localThread.y.val
+
+def coordinateDst (i : Fin 8) : Register :=
+  match i.val with | 0=>4 | 1=>5 | 2=>6 | 3=>7 | 4=>4 | 5=>5 | 6=>6 | _=>8
+
+def coordinateValue (p : Params) (thread : ThreadCoord (geometry p)) (i : Fin 8) : Scalar :=
+  match i.val with
+  | 0 => .bits 32 (BitVec.ofNat 32 thread.block.x.val)
+  | 1 => .bits 32 (BitVec.ofNat 32 p.blockCols)
+  | 2 => .bits 32 (BitVec.ofNat 32 thread.localThread.x.val)
+  | 3 => .bits 32 (colWord p thread)
+  | 4 => .bits 32 (BitVec.ofNat 32 thread.block.y.val)
+  | 5 => .bits 32 (BitVec.ofNat 32 p.blockRows)
+  | 6 => .bits 32 (BitVec.ofNat 32 thread.localThread.y.val)
+  | _ => .bits 32 (rowWord p thread)
+
+def coordinateOpcode (i : Fin 8) : ScalarOpcode :=
+  match i.val with
+  | 0 => .move (.unsigned .w32) 4 (.special .ctaidX)
+  | 1 => .move (.unsigned .w32) 5 (.special .ntidX)
+  | 2 => .move (.unsigned .w32) 6 (.special .tidX)
+  | 3 => .integerMad .low false .w32 7 (.register 4) (.register 5) (.register 6)
+  | 4 => .move (.unsigned .w32) 4 (.special .ctaidY)
+  | 5 => .move (.unsigned .w32) 5 (.special .ntidY)
+  | 6 => .move (.unsigned .w32) 6 (.special .tidY)
+  | _ => .integerMad .low false .w32 8 (.register 4) (.register 5) (.register 6)
+
+
+def coordinatePrefix (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) :
+    Nat → MachineState
+  | 0 => s
+  | n+1 =>
+    let previous := coordinatePrefix p thread s n
+    if h : n<8 then previous.advance.write (coordinateDst ⟨n,h⟩) (coordinateValue p thread ⟨n,h⟩)
+    else previous
+
+def rowInactive (p : Params) (thread : ThreadCoord (geometry p)) (m : BitVec 32) : Bool :=
+  integerCompare .ge false (rowWord p thread) m
+
+def afterRowCompare (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (m : BitVec 32) : MachineState :=
+  (coordinatePrefix p thread s 8).advance.write 0 (.predicate (rowInactive p thread m))
+
+def afterRowGuard (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (m : BitVec 32) : MachineState :=
+  if rowInactive p thread m then {(afterRowCompare p thread s m).advance with pc:=41}
+  else (afterRowCompare p thread s m).advance
+
+def exitResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState) : MachineState :=
+  {s.advance with
+    status:=.exited
+    events:=s.events++[⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,.threadExit⟩]}
+
+def colInactive (p : Params) (thread : ThreadCoord (geometry p)) (n : BitVec 32) : Bool :=
+  integerCompare .ge false (colWord p thread) n
+
+def afterColCompare (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (m n : BitVec 32) : MachineState :=
+  (afterRowGuard p thread s m).advance.write 0 (.predicate (colInactive p thread n))
+
+def afterColGuard (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (m n : BitVec 32) : MachineState :=
+  if colInactive p thread n then {(afterColCompare p thread s m n).advance with pc:=41}
+  else (afterColCompare p thread s m n).advance
+
+def rowProduct (p : Params) (thread : ThreadCoord (geometry p)) (k : BitVec 32) : BitVec 64 :=
+  integerWideProduct false (rowWord p thread) k
+
+def colBytes (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 64 :=
+  integerWideProduct false (colWord p thread) (4 : BitVec 32)
+
+def strideBytes (n : BitVec 32) : BitVec 64 := n.setWidth 64 * 4
+
+def initialDst (i : Fin 9) : Register :=
+  match i.val with | 0=>18 | 1=>9 | 2=>13 | 3=>13 | 4=>14 | 5=>13 | 6=>15 | _=>16
+
+def initialValue (p : Params) (thread : ThreadCoord (geometry p))
+    (n k : BitVec 32) (aPtr bPtr : BitVec 64) (i : Fin 9) : Scalar :=
+  match i.val with
+  | 0 => .real .f32 0
+  | 1 => .bits 32 0
+  | 2 => .bits 64 (rowProduct p thread k)
+  | 3 => .bits 64 (rowProduct p thread k*4)
+  | 4 => .bits 64 (aPtr+rowProduct p thread k*4)
+  | 5 => .bits 64 (colBytes p thread)
+  | 6 => .bits 64 (bPtr+colBytes p thread)
+  | 7 => .bits 64 (n.setWidth 64)
+  | _ => .bits 64 (strideBytes n)
+
+def initialOpcode (i : Fin 9) : ScalarOpcode :=
+  match i.val with
+  | 0 => .move (.float .f32) 18 (.immediate (.real .f32 0))
+  | 1 => .move (.unsigned .w32) 9 (.immediate (.bits 32 0))
+  | 2 => .product .wide false .w32 13 (.register 8) (.register 3)
+  | 3 => .product .low false .w64 13 (.register 13) (.immediate (.bits 64 4))
+  | 4 => .integerBinary .add false .w64 14 (.register 10) (.register 13)
+  | 5 => .product .wide false .w32 13 (.register 7) (.immediate (.bits 32 4))
+  | 6 => .integerBinary .add false .w64 15 (.register 11) (.register 13)
+  | 7 => .integerConvert ⟨false,.w32,false,.w64⟩ 16 (.register 2)
+  | _ => .product .low false .w64 16 (.register 16) (.immediate (.bits 64 4))
+
+def initialPrefix (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
+    (m n k : BitVec 32) (aPtr bPtr : BitVec 64) : Nat → MachineState
+  | 0 => afterColGuard p thread s m n
+  | count+1 =>
+    let previous := initialPrefix p thread s m n k aPtr bPtr count
+    if h : count<9 then previous.advance.write (initialDst ⟨count,h⟩)
+      (initialValue p thread n k aPtr bPtr ⟨count,h⟩)
+    else previous
+
+def loopInactive (k : BitVec 32) (j : Nat) : Bool :=
+  integerCompare .ge false (BitVec.ofNat 32 j) k
+
+def loopCompared (s : MachineState) (k : BitVec 32) (j : Nat) : MachineState :=
+  s.advance.write 0 (.predicate (loopInactive k j))
+
+def loopGuarded (s : MachineState) (k : BitVec 32) (j : Nat) : MachineState :=
+  if loopInactive k j then {(loopCompared s k j).advance with pc:=36}
+  else (loopCompared s k j).advance
+
+
+
+inductive MatrixInput where
+  | a | b
+  deriving DecidableEq, Repr
+
+def inputLoad (input : MatrixInput) : ScalarLoad :=
+  match input with
+  | .a => ⟨.float .f32,.global,⟨.weak,none,.generic⟩,19,⟨.register 14,0⟩⟩
+  | .b => ⟨.float .f32,.global,⟨.weak,none,.generic⟩,20,⟨.register 15,0⟩⟩
+
+def inputPC : MatrixInput → Nat
+  | .a => 29 | .b => 30
+
+def inputReadResult (p : Params) (thread : ThreadCoord (geometry p))
+    (s : MachineState) (input : MatrixInput) (value : ℝ) (access : MemoryAccess SymbolicByte) :
+    MachineState :=
+  ({(s.emitMemory (geometry p) thread
+      ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,some access,none⟩).advance
+      with query:=s.query+1}).write (inputLoad input).dst (.real .f32 value)
 
 end ScalarMatmul
