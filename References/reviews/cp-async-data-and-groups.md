@@ -74,3 +74,8 @@ correspondence/admission gaps above remain open.
 ### 实际 bulk.read buffer 重用与 store 源准入
 
 按PTX9.4 §9.7.10.28.6.2及§9.7.10.11：源读完成后，可对已读取shared字节做后续generic覆盖，需使用实际bulk完成的async→generic规则；.read不完成目标写。新增实际mov+寄存器st路径和逐字节cause/非raceAt对照。核对发现前端曾接受立即数store；现拒绝该AST，保留合法命名寄存器，并提供u32/u64负例。内部ScalarStore构造器仍使用一般Operand，完整kernel/source准入尚未完成；本次修正不代表全部ISA形式已审计。
+
+
+### 同步回归从存在性到全称性质
+
+新增证明将 oracle/有限步数/合法Observer域/关系与匹配见证全部量化，不对调用方要求正确payload或load值。只使用实际退出、现有computed group/full wait及共同内存规则，导出固定输入例的输出0与input frame；独立noMixedSizeRace在启用内存法则前完成。与原联合见证合并为正确性加非空性。该进展解决这个回归的“只构造期望oracle”缺口，未解决任意输入参数化、最终Consistent、source/ABI/target/UB及硬件对应问题。

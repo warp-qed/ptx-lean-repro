@@ -218,7 +218,7 @@ class SourceExport(unittest.TestCase):
     def test_cp_async_synchronized_source_to_same_graph_joint_witness(self):
         source=(ROOT/"Tests/Execution/CpAsyncSynchronized.ptx").read_text(encoding="utf-8")
         proofs=[]
-        for name in ["CpAsyncWeak","CpAsyncSynchronized"]:
+        for name in ["CpAsyncWeak","CpAsyncSynchronized","CpAsyncSynchronizedCorrectness"]:
             proof=(ROOT/f"Tests/Execution/{name}.lean").read_text(encoding="utf-8")
             proofs.append("\n".join(line for line in proof.splitlines() if not line.startswith("import ")))
         assertions="\n".join(proofs)+"\n"+(
@@ -228,7 +228,8 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.all_candidate_constraints\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.wait_requires_copy\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.completed_copy_to_load\n"
-            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists\n")
+            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists\n"
+            "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.UnknownOracle.component_correct_and_nonvacuous\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
 

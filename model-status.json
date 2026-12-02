@@ -1877,6 +1877,28 @@
         "frontend store immediates rejected; internal general Operand representation and complete source/ABI/target admission still require review",
         "source initialization and pre-copy generic-to-async synchronization, final Consistent, composition and applications unfinished"
       ]
+    },
+    {
+      "name": "ordinary cp.async arbitrary-oracle complete-run output correctness and input frame",
+      "module": [
+        "Tests/Execution/CpAsyncSynchronizedCorrectness.lean",
+        "Tests/Execution/CpAsyncSynchronized.md",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "82_arbitrary_oracle_exited_run_event_normal_form_arbitrary_legal_observer_domain_no_mixed_race_actual_group_completion_source_load_output_and_frame_theorems",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "partial",
+      "semantic_review_evidence": "References/reviews/cp-async-data-and-groups.md",
+      "known_limitations": [
+        "input and initial byte map fixed to this regression; arbitrary input parameterization unfinished",
+        "no termination claim; universal theorem applies to any actually complete finite execution",
+        "no desired oracle/return value, canonical observation domain or special consistency premise",
+        "final paper Consistent, semantic/source/ABI/target/UB correspondence, sequential composition and all applications unfinished"
+      ]
     }
   ]
 }
