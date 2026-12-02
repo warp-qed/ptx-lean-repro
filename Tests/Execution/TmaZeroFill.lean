@@ -983,4 +983,609 @@ theorem incorrect_descriptor_observation_is_excluded (profile : MachineProfile)
 #print axioms actual_component_frame
 #print axioms incorrect_descriptor_observation_is_excluded
 
+
+
+theorem descriptor_reads_initial (byte : PhysicalByte) (value : SymbolicByte)
+    (hr : descriptorAccess.atPhysical memory.layout byte value) :
+    initialBytes byte = value := by
+  obtain ⟨⟨space,offset⟩,hv,hl⟩ := hr
+  have hc : descriptorAccess.footprint.contains ⟨space,offset⟩ := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have hs : space = .global 0 := hc.1
+  subst space
+  have hb : 256 ≤ offset.toNat ∧ offset.toNat < 384 := hc.2
+  have heq : byte = ⟨0,offset.toNat-256⟩ := by
+    simpa [memory,hb] using hl.symm
+  subst byte
+  unfold MemoryAccess.atAddress at hv
+  rw [dite_eq_left hc] at hv
+  have hv := Option.some.inj hv
+  rw [← hv]
+  simp [initialBytes,descriptorAccess,show offset.toNat-256 < 128 by omega]
+
+theorem singleton_observer_value (site : GlobalObservationSite)
+    (hs : site ∈ observationSites) (byte : PhysicalByte) (value : SymbolicByte)
+    (hr : (MemoryAccess.mk (singletonFootprint site.address)
+      (fun _ => initialBytes site.physical)).atPhysical memory.layout byte value) :
+    initialBytes byte = value := by
+  obtain ⟨address,hv,hl⟩ := hr
+  have hc : (singletonFootprint site.address).contains address := by
+    by_contra hn
+    simp [MemoryAccess.atAddress,hn] at hv
+  have ho : address.offset = site.address.offset := by
+    apply BitVec.eq_of_toNat_eq
+    have hn := hc.2
+    dsimp [singletonFootprint] at hn
+    omega
+  have heq : address = site.address := by
+    have hspace := hc.1
+    cases address
+    cases ha : site.address
+    simp_all [singletonFootprint]
+  subst address
+  have hsite := observationDomain.resolved site hs
+  have heq := Option.some.inj (hl.symm.trans hsite)
+  subst byte
+  simp [MemoryAccess.atAddress,hc] at hv
+  exact hv
+
+
+theorem raw_read_is_descriptor (event : Event SymbolicByte)
+    (operation : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
+    (he : event ∈ reducedGraph.events) (hm : event.memory? = some operation)
+    (hr : operation.read = some access) : access = descriptorAccess := by
+  simp only [reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,state,
+    MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+    List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals simp only [Event.memory?,controlEvent,descriptorEvent] at hm
+  all_goals cases hm
+  all_goals cases hr
+  rfl
+
+theorem actual_initial_read_values (profile : MachineProfile)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+    (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
+    (hr : (observedGraph profile initialBytes rf co sc).toByteGraph.reads id byte value) :
+    initialBytes byte = value := by
+  obtain ⟨operation,hm,access,hr,hphysical⟩ := hr
+  change (observedGraph profile initialBytes rf co sc).memory? id = some operation at hm
+  change access.atPhysical memory.layout byte value at hphysical
+  obtain ⟨event,he,hop⟩ : ∃ event,
+      (observedGraph profile initialBytes rf co sc).event? id = some event ∧
+      event.memory? = some operation := by
+    simpa only [ExecutionGraph.memory?,Option.bind_eq_some_iff] using hm
+  have hmem := List.mem_of_getElem? he
+  change event ∈ (observedExecution profile initialBytes).events at hmem
+  rw [actual_observed_events] at hmem
+  rcases List.mem_append.mp hmem with hraw | hobs
+  · have ha := raw_read_is_descriptor event operation access hraw hop hr
+    subst access
+    exact descriptor_reads_initial byte value hphysical
+  · obtain ⟨site,hs,rfl⟩ := List.mem_map.mp hobs
+    simp only [observerEvent,Event.memory?] at hop
+    cases hop
+    cases hr
+    exact singleton_observer_value site hs byte value hphysical
+
+/- Explicit relation witness derived from actual read/write endpoints. It
+satisfies the implemented common memory axioms for the actual computed cause;
+other CandidateConstraints fields still require their own assembly proofs. -/
+noncomputable def initialRF (profile : MachineProfile) (byte : PhysicalByte)
+    (source : WriteSource) (read : Nat) : Prop :=
+  source = .initial ∧
+    (observedGraph profile initialBytes (fun _ _ _ => False) (fun _ _ _ => False)
+      (fun _ _ => False)).toByteGraph.readsByte read byte
+
+noncomputable def initialCO (profile : MachineProfile) (byte : PhysicalByte)
+    (source target : WriteSource) : Prop :=
+  source = .initial ∧ ∃ write value, target = .event write ∧
+    (observedGraph profile initialBytes (fun _ _ _ => False) (fun _ _ _ => False)
+      (fun _ _ => False)).toByteGraph.writes write byte value
+
+noncomputable def memoryWitnessGraph (profile : MachineProfile) : ExecutionGraph SymbolicByte :=
+  observedGraph profile initialBytes (initialRF profile) (initialCO profile) (fun _ _ => False)
+
+theorem initial_rf_endpoints (profile : MachineProfile) :
+    (memoryWitnessGraph profile).rfEndpoints := by
+  rintro byte source read ⟨rfl,hr⟩
+  exact ⟨hr,initialBytes byte,rfl⟩
+
+theorem initial_co_endpoints (profile : MachineProfile) :
+    (memoryWitnessGraph profile).coEndpoints := by
+  rintro byte source target ⟨rfl,write,value,rfl,hw⟩
+  exact ⟨⟨initialBytes byte,rfl⟩,value,hw⟩
+
+theorem initial_read_source_law (profile : MachineProfile)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) :
+    (memoryWitnessGraph profile).toByteGraph.ReadSourceLaw po cause := by
+  intro read byte hr _
+  refine ⟨.initial,⟨initialBytes byte,rfl⟩,⟨rfl,hr⟩,?_⟩
+  intro source hs
+  exact hs.1
+
+theorem initial_value_agreement (profile : MachineProfile)
+    (po : Rel Nat) (cause : PhysicalByte → Rel Nat) :
+    (memoryWitnessGraph profile).toByteGraph.ValueAgreement po cause := by
+  rintro read byte source value hr _ ⟨rfl,_⟩
+  exact actual_initial_read_values profile (initialRF profile) (initialCO profile)
+    (fun _ _ => False) read byte value hr
+
+theorem initial_coherence_structure (profile : MachineProfile) :
+    (memoryWitnessGraph profile).toByteGraph.CoherenceStructure := by
+  refine ⟨?_,?_,?_,?_⟩
+  · rintro byte source ⟨rfl,write,value,h,_⟩
+    cases h
+  · rintro byte x y z ⟨rfl,write,value,rfl,_⟩ ⟨h,_⟩
+    cases h
+  · exact initial_co_endpoints profile
+  · intro byte write value hw
+    exact ⟨rfl,write,value,rfl,hw⟩
+
+
+theorem initial_no_communication (profile : MachineProfile) (x y : Nat) :
+    ¬ (memoryWitnessGraph profile).toByteGraph.communication x y := by
+  rintro ⟨byte,hrf | hco | ⟨source,hrf,hco⟩⟩
+  · cases hrf.1
+  · cases hco.1
+  · obtain ⟨rfl,hr⟩ := hrf
+    obtain ⟨_,write,value,heq,hw⟩ := hco
+    cases heq
+    obtain ⟨readValue,hr⟩ := hr
+    exact observed_no_global_writes profile initialBytes (fun _ _ _ => False)
+      (fun _ _ _ => False) (fun _ _ => False) y byte value
+      (actual_read_is_global profile initialBytes (fun _ _ _ => False)
+        (fun _ _ _ => False) (fun _ _ => False) x byte readValue hr) hw
+
+theorem initial_sc_per_location (profile : MachineProfile) :
+    (memoryWitnessGraph profile).toByteGraph.SCPerLocation (memoryWitnessGraph profile).po := by
+  intro slice _ id hpath
+  apply (memoryWitnessGraph profile).po_acyclic id
+  apply Rel.tc_mono (s := (memoryWitnessGraph profile).po) _ hpath
+  rintro x y ⟨_,hpo | ⟨_,hcomm⟩,_⟩
+  · exact hpo
+  · exact False.elim (initial_no_communication profile x y hcomm)
+
+theorem initial_memory_axioms (profile : MachineProfile)
+    (cause : PhysicalByte → Rel Nat)
+    (noSelfWriteCause : ∀ byte write value,
+      (memoryWitnessGraph profile).toByteGraph.writes write byte value → ¬ cause byte write write) :
+    (memoryWitnessGraph profile).toByteGraph.MemoryAxioms (memoryWitnessGraph profile).po cause := by
+  intro _
+  refine ⟨initial_read_source_law profile _ cause,initial_value_agreement profile _ cause,
+    initial_coherence_structure profile,?_,?_,?_,?_,?_,initial_sc_per_location profile,?_,?_⟩
+  · intro byte x y a b hne hx hy _
+    exact False.elim (hne (actual_writes_unique_per_byte profile initialBytes
+      (initialRF profile) (initialCO profile) (fun _ _ => False) x y byte a b hx hy))
+  · rintro byte x y ⟨hconflict,_,_,_⟩
+    exact False.elim (generated_no_conflicts profile initialBytes (initialRF profile)
+      (initialCO profile) (fun _ _ => False) byte x y hconflict)
+  · intro x y byte a b hx hy hcause
+    have heq := actual_writes_unique_per_byte profile initialBytes (initialRF profile)
+      (initialCO profile) (fun _ _ => False) x y byte a b hx hy
+    subst y
+    exact False.elim (noSelfWriteCause byte x a hx hcause)
+  · intro read write byte other source _ _ _ hrf
+    cases hrf.1
+  · intro atom write byte other source _ _ _ _ hco
+    cases hco.1
+  · intro read write byte _ _ _ hrf
+    cases hrf.1
+  · intro write read byte source value hw ⟨readValue,hr⟩ _ _ _
+    exact observed_no_global_writes profile initialBytes (initialRF profile)
+      (initialCO profile) (fun _ _ => False) write byte value
+      (actual_read_is_global profile initialBytes (initialRF profile)
+        (initialCO profile) (fun _ _ => False) read byte readValue hr) hw
+
+#print axioms initial_memory_axioms
+
+
+def fixtureKind : EventKind SymbolicByte → Prop
+  | .memory _ | .mbarrier _ | .asyncIssue _ | .threadStart | .threadExit | .boundary _ => True
+  | _ => False
+
+theorem actual_event_partition (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (memoryWitnessGraph profile).event? id = some event) :
+    (id < 13 ∧ reducedGraph.event? id = some event) ∨
+      (13 ≤ id ∧ ∃ site ∈ observationSites,
+        event = observerEvent geometry.launch site (initialBytes site.physical)) := by
+  change (observedExecution profile initialBytes).events[id]? = some event at he
+  rw [actual_observed_events] at he
+  by_cases hi : id < 13
+  · exact Or.inl ⟨hi,by rwa [List.getElem?_append_left (by exact hi)] at he⟩
+  · rw [List.getElem?_append_right (by change 13 ≤ id; omega)] at he
+    obtain ⟨site,hs,rfl⟩ := List.mem_map.mp (List.mem_of_getElem? he)
+    exact Or.inr ⟨by omega,site,hs,rfl⟩
+
+theorem actual_kind_inventory (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (memoryWitnessGraph profile).event? id = some event) : fixtureKind event.kind := by
+  rcases actual_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨_,site,_,rfl⟩
+  · have hmem := List.mem_of_getElem? hraw
+    simp only [reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,state,
+      MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+      List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at hmem
+    rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals trivial
+  · trivial
+
+theorem initial_no_observation (profile : MachineProfile) (x y : Nat) :
+    ¬ (memoryWitnessGraph profile).toByteGraph.Observation (memoryWitnessGraph profile).po x y := by
+  intro h
+  induction h with
+  | direct _ hr =>
+    obtain ⟨byte,hr⟩ := hr
+    cases hr.1
+  | throughRMW _ _ _ ih _ => exact ih
+
+theorem no_async_wait (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).asyncWait? id = none := by
+  cases he : (memoryWitnessGraph profile).event? id with
+  | none => simp [ExecutionGraph.asyncWait?,he]
+  | some event =>
+    have hk := actual_kind_inventory profile id event he
+    cases event with
+    | mk origin kind =>
+      cases origin <;> cases kind <;>
+        simp_all [ExecutionGraph.asyncWait?,fixtureKind]
+
+theorem no_proxy_fence_event (profile : MachineProfile) (id : Nat)
+    (event : Event SymbolicByte) (fence : ProxyFence)
+    (he : (memoryWitnessGraph profile).event? id = some event) :
+    event.kind ≠ .proxyFence fence := by
+  have hk := actual_kind_inventory profile id event he
+  intro h
+  simp [h,fixtureKind] at hk
+
+theorem no_alias_fence_event (profile : MachineProfile) (id : Nat)
+    (event : Event SymbolicByte) (he : (memoryWitnessGraph profile).event? id = some event) :
+    event.kind ≠ .aliasFence := by
+  have hk := actual_kind_inventory profile id event he
+  intro h
+  simp [h,fixtureKind] at hk
+
+theorem actual_prefix_event (profile : MachineProfile) (id : Nat) (hi : id < 13) :
+    (memoryWitnessGraph profile).event? id = reducedGraph.event? id := by
+  change (observedExecution profile initialBytes).events[id]? = reducedGraph.events[id]?
+  rw [actual_observed_events]
+  exact List.getElem?_append_left (by exact hi)
+
+
+def ordinalShape (id : Nat) (event : Event SymbolicByte) : Prop :=
+  match event.origin with
+  | .observer _ _ => 13 ≤ id
+  | .asynchronous _ _ _ _ => 6 ≤ id ∧ id ≤ 9
+  | .program _ => match event.kind with
+    | .threadStart => id = 1
+    | .threadExit => id = 11
+    | _ => True
+  | .boundary _ => match event.kind with
+    | .boundary .kernelStart => id = 0
+    | .boundary .kernelEnd => id = 12
+    | _ => False
+
+theorem actual_event_ordinals (profile : MachineProfile) (id : Nat) (event : Event SymbolicByte)
+    (he : (memoryWitnessGraph profile).event? id = some event) : ordinalShape id event := by
+  rcases actual_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨hi,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | id))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [ExecutionGraph.event?,reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,
+        state,MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+        descriptorEvent,controlEvent,List.getElem?_append,List.length_cons,List.length_nil,
+        List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals norm_num [ordinalShape]
+  · exact hi
+
+theorem actual_completion_sw_forward (profile : MachineProfile) (x y : Nat)
+    (h : (memoryWitnessGraph profile).completionSW x y) : x < y := by
+  rcases h with ⟨a,b,p,launch,hx,hy,ho,hk,hbo,hbk,_⟩ |
+    ⟨a,b,launch,address,hx,hy,ho,hk,hbo,_⟩ |
+    ⟨a,b,p,launch,hx,hy,ho,hk,hbo,hbk,_⟩ |
+    ⟨a,b,thread,instruction,agent,slot,launch,hx,hy,ho,hbo,hbk,_⟩
+  all_goals
+    have hxs := actual_event_ordinals profile x a hx
+    have hys := actual_event_ordinals profile y b hy
+    simp_all [ordinalShape]
+  all_goals omega
+
+
+theorem actual_program_ordinals (profile : MachineProfile) (id : Nat) (point : ProgramPoint)
+    (hp : (memoryWitnessGraph profile).programPoint id = some point) :
+    point.phase = 0 ∧
+      ((point.instruction = 0 ∧ id = 1) ∨ (point.instruction = 1 ∧ id = 2) ∨
+       (point.instruction = 2 ∧ id = 3) ∨ (point.instruction = 3 ∧ (id = 4 ∨ id = 5)) ∨
+       (point.instruction = 4 ∧ id = 10) ∨ (point.instruction = 5 ∧ id = 11)) := by
+  obtain ⟨event,he,hp⟩ : ∃ event, (memoryWitnessGraph profile).event? id = some event ∧
+      event.programPoint = some point := by
+    simpa only [ExecutionGraph.programPoint,Option.bind_eq_some_iff] using hp
+  rcases actual_event_partition profile id event he with ⟨hi,hraw⟩ | ⟨_,site,_,rfl⟩
+  · rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | id))))))))))))
+    all_goals try omega
+    all_goals
+      simp only [ExecutionGraph.event?,reducedGraph,rawEvents,afterWait,afterTma,afterArrive,afterInit,
+        state,MachineState.initial,MachineState.advance,MachineState.write,tma2DEvents,zeroData,
+        descriptorEvent,controlEvent,List.getElem?_append,List.length_cons,List.length_nil,
+        List.getElem?_cons_zero,List.getElem?_cons_succ] at hraw
+    all_goals norm_num at hraw
+    all_goals cases hraw
+    all_goals simp only [Event.programPoint,EventOrigin.programPoint] at hp
+    all_goals cases hp
+    all_goals simp
+  · cases hp
+
+theorem actual_po_forward (profile : MachineProfile) (x y : Nat)
+    (h : (memoryWitnessGraph profile).po x y) : x < y := by
+  obtain ⟨p,q,hp,hq,hbefore⟩ := h
+  obtain ⟨hphaseP,hp⟩ := actual_program_ordinals profile x p hp
+  obtain ⟨hphaseQ,hq⟩ := actual_program_ordinals profile y q hq
+  have hinst : p.instruction < q.instruction := by
+    have hb := hbefore.2
+    omega
+  rcases hp with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl | rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ <;>
+    rcases hq with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl | rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ <;> omega
+
+
+theorem control_projection_unchanged (profile : MachineProfile) {α : Type}
+    (project : Event SymbolicByte → Option α)
+    (ho : ∀ site ∈ observationSites,
+      project (observerEvent geometry.launch site (initialBytes site.physical)) = none)
+    (id : Nat) :
+    ((memoryWitnessGraph profile).event? id).bind project = (reducedGraph.event? id).bind project := by
+  by_cases hi : id < 13
+  · rw [actual_prefix_event profile id hi]
+  · have hr : reducedGraph.event? id = none := by
+      simp only [ExecutionGraph.event?,List.getElem?_eq_none_iff]
+      change 13 ≤ id
+      omega
+    rw [hr]
+    cases he : (memoryWitnessGraph profile).event? id with
+    | none => rfl
+    | some event =>
+      rcases actual_event_partition profile id event he with ⟨h,_⟩ | ⟨_,site,hs,rfl⟩
+      · omega
+      · exact ho site hs
+
+theorem mbarrier_projection_unchanged (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).mbarrier? id = reducedGraph.mbarrier? id := by
+  unfold ExecutionGraph.mbarrier?
+  by_cases hi : id < 13
+  · rw [actual_prefix_event profile id hi]
+  · have hr : reducedGraph.event? id = none := by
+      simp only [ExecutionGraph.event?,List.getElem?_eq_none_iff]
+      change 13 ≤ id
+      omega
+    rw [hr]
+    cases he : (memoryWitnessGraph profile).event? id with
+    | none => rfl
+    | some event =>
+      rcases actual_event_partition profile id event he with ⟨h,_⟩ | ⟨_,site,_,rfl⟩
+      · omega
+      · rfl
+
+theorem async_issue_projection_unchanged (profile : MachineProfile) (id : Nat) :
+    (memoryWitnessGraph profile).asyncIssue? id = reducedGraph.asyncIssue? id := by
+  unfold ExecutionGraph.asyncIssue?
+  by_cases hi : id < 13
+  · rw [actual_prefix_event profile id hi]
+  · have hr : reducedGraph.event? id = none := by
+      simp only [ExecutionGraph.event?,List.getElem?_eq_none_iff]
+      change 13 ≤ id
+      omega
+    rw [hr]
+    cases he : (memoryWitnessGraph profile).event? id with
+    | none => rfl
+    | some event =>
+      rcases actual_event_partition profile id event he with ⟨h,_⟩ | ⟨_,site,_,rfl⟩
+      · omega
+      · rfl
+
+theorem async_identity_projection_unchanged (profile : MachineProfile) (id : Nat) :
+    ((memoryWitnessGraph profile).event? id).bind (fun e => e.origin.asyncIdentity?) =
+      (reducedGraph.event? id).bind (fun e => e.origin.asyncIdentity?) :=
+  control_projection_unchanged profile _ (by intro site hs; rfl) id
+
+theorem actual_mbarrier_sw_forward (profile : MachineProfile) (x y : Nat)
+    (h : (memoryWitnessGraph profile).mbarrierPhaseSW matching x y) : x < y := by
+  obtain ⟨object,ai,wi,ar,wr,wait,state,hx,hy,hlt,_⟩ := h
+  have hcx := control_history_positions object ai x hx
+  have hcy := control_history_positions object wi y hy
+  clear hx hy
+  obtain ⟨rfl,hx⟩ := hcx
+  have hy := hcy.2
+  clear hcy
+  rcases hx with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    rcases hy with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> omega
+
+theorem actual_async_issue_forward (profile : MachineProfile) (x y : Nat)
+    (h : (memoryWitnessGraph profile).asyncIssueOrder x y) : x < y := by
+  obtain ⟨⟨point,record,event,hi,he,hidentity⟩,_,_⟩ := h
+  rw [async_issue_projection_unchanged] at hi
+  have hkind := actual_event_ordinals profile y event he
+  have hpoint := actual_async_issues x point record hi
+  rcases hpoint with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+  all_goals
+    cases ho : event.origin <;>
+      simp [ho,EventOrigin.asyncIdentity?,dataIssue,descriptorIssue] at hidentity
+    simp [ordinalShape,ho] at hkind
+    omega
+
+
+theorem ordinary_sw_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (memoryWitnessGraph profile).ordinarySW barriers x y) : x < y := by
+  rcases h with hsc | hbarrier | hrelease | hcompletion
+  · cases hsc
+  · obtain ⟨a,b,p,q,ua,ub,hx,hy,ho,hbo,hk,_⟩ := hbarrier
+    have hc := actual_kind_inventory profile x a hx
+    simp [hk,fixtureKind] at hc
+  · obtain ⟨write,read,_,_,hobs,_⟩ := hrelease
+    exact False.elim (initial_no_observation profile write read hobs)
+  · exact actual_completion_sw_forward profile x y hcompletion
+
+theorem no_copy_read_write_order (profile : MachineProfile) (x y : Nat) :
+    ¬ (memoryWitnessGraph profile).copyReadWriteOrder x y := by
+  rintro ⟨issue,point,record,readOperation,writeOperation,hi,hfamily,_⟩
+  rw [async_issue_projection_unchanged] at hi
+  rcases actual_async_issues issue point record hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+    cases hfamily
+
+theorem no_group_completion_order (profile : MachineProfile) (x y : Nat) :
+    ¬ (memoryWitnessGraph profile).groupCompletionOrder x y := by
+  rintro ⟨issue,point,waitRecord,operation,_,_,hw,_⟩
+  rw [no_async_wait] at hw
+  cases hw
+
+theorem copy_aware_order_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (memoryWitnessGraph profile).copyAwareOrder barriers matching x y) : x < y := by
+  rcases h with hordinary | hrelease | hmbarrier | hissue | hcopy | hgroup
+  · exact ordinary_sw_forward profile barriers x y hordinary
+  · obtain ⟨write,read,_,_,hobs,_⟩ := hrelease
+    exact False.elim (initial_no_observation profile write read hobs)
+  · exact actual_mbarrier_sw_forward profile x y hmbarrier
+  · exact actual_async_issue_forward profile x y hissue
+  · exact False.elim (no_copy_read_write_order profile x y hcopy)
+  · exact False.elim (no_group_completion_order profile x y hgroup)
+
+theorem copy_aware_base_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (memoryWitnessGraph profile).copyAwareBaseCausality barriers matching x y) : x < y := by
+  induction h with
+  | edge h =>
+    rcases h with hpo | hcopy
+    · exact actual_po_forward profile _ _ hpo
+    · exact copy_aware_order_forward profile barriers _ _ hcopy
+  | tail _ h ih =>
+    apply Nat.lt_trans ih
+    rcases h with hpo | hcopy
+    · exact actual_po_forward profile _ _ hpo
+    · exact copy_aware_order_forward profile barriers _ _ hcopy
+
+theorem no_wgmma_proxy_fence_order (profile : MachineProfile) (x y : Nat) :
+    ¬ (memoryWitnessGraph profile).wgmmaProxyFenceOrder x y := by
+  rintro ⟨operation,event,fence,memory,access,_,he,hkind,_⟩
+  exact no_proxy_fence_event profile x event fence he hkind
+
+theorem actual_base_forward (profile : MachineProfile) (barriers : BarrierMatching) (x y : Nat)
+    (h : (memoryWitnessGraph profile).wgmmaAwareBaseCausality barriers matching x y) : x < y := by
+  induction h with
+  | edge h =>
+    rcases h with hcopy | hfence
+    · exact copy_aware_base_forward profile barriers _ _ hcopy
+    · exact False.elim (no_wgmma_proxy_fence_order profile _ _ hfence)
+  | tail _ h ih =>
+    apply Nat.lt_trans ih
+    rcases h with hcopy | hfence
+    · exact copy_aware_base_forward profile barriers _ _ hcopy
+    · exact False.elim (no_wgmma_proxy_fence_order profile _ _ hfence)
+
+#print axioms actual_base_forward
+
+
+theorem no_wgmma_read (profile : MachineProfile) (operation read : Nat) :
+    ¬ (memoryWitnessGraph profile).wgmmaReadOf operation read := by
+  rintro ⟨issue,memory,⟨point,n,record,issuePoint,issueRecord,_,hi,_,_,_,hfamily⟩,_⟩
+  rw [async_issue_projection_unchanged] at hi
+  rcases actual_async_issues issue issuePoint issueRecord hi with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+    cases hfamily
+
+theorem no_source_proxy_bridge (profile : MachineProfile) (base : Rel Nat)
+    (byte : PhysicalByte) (x fence : Nat) (proxy : Proxy) :
+    ¬ (memoryWitnessGraph profile).sourceProxyBridge base byte x fence proxy := by
+  rintro ⟨event,record,source,he,hkind,_⟩
+  exact no_proxy_fence_event profile fence event record he hkind
+
+theorem no_destination_proxy_bridge (profile : MachineProfile) (base : Rel Nat)
+    (byte : PhysicalByte) (fence y : Nat) (proxy : Proxy) :
+    ¬ (memoryWitnessGraph profile).destinationProxyBridge base byte fence y proxy := by
+  rintro ⟨event,record,destination,he,hkind,_⟩
+  exact no_proxy_fence_event profile fence event record he hkind
+
+theorem async_has_no_self_proxy_base (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (write : Nat)
+    (ha : (memoryWitnessGraph profile).memoryProxy write .async) :
+    ¬ (memoryWitnessGraph profile).proxyPreservedBaseFor
+      ((memoryWitnessGraph profile).wgmmaAwareBaseCausality barriers matching) byte write write := by
+  rintro ((hbidirectional | hdirectional) | hcompletion)
+  · obtain ⟨ax,ay,px,py,hx,hy,hpx,hpy,hpath⟩ := hbidirectional
+    have hpx := (memoryWitnessGraph profile).memoryProxy_unique write px .async hpx ha
+    have hpy := (memoryWitnessGraph profile).memoryProxy_unique write py .async hpy ha
+    subst px; subst py
+    rcases hpath with ⟨_,hgeneric,_⟩ | ⟨_,_,_,hb⟩ |
+      ⟨_,fence,hf,_⟩ | ⟨hgeneric,_⟩ | ⟨fence,last,hf,_⟩
+    · cases hgeneric
+    · exact Nat.lt_irrefl write (actual_base_forward profile barriers write write hb)
+    · exact no_source_proxy_bridge profile _ byte write fence .async hf
+    · cases hgeneric
+    · exact no_source_proxy_bridge profile _ byte write fence .async hf
+  · obtain ⟨ax,ay,release,acquire,_,_,hgeneric,_⟩ := hdirectional
+    have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hgeneric ha
+    cases h
+  · obtain ⟨ax,ay,px,py,first,finish,_,_,_,_,_,hbefore,hcomp,hafter⟩ := hcompletion
+    have hleft : write ≤ first := by
+      rcases hbefore with h | h
+      · omega
+      · exact Nat.le_of_lt (actual_base_forward profile barriers write first h)
+    have hright : finish ≤ write := by
+      rcases hafter with h | h
+      · omega
+      · exact Nat.le_of_lt (actual_base_forward profile barriers finish write h)
+    have hmiddle := actual_completion_sw_forward profile first finish hcomp
+    omega
+
+theorem async_has_no_self_cause (profile : MachineProfile) (barriers : BarrierMatching)
+    (byte : PhysicalByte) (write : Nat)
+    (ha : (memoryWitnessGraph profile).memoryProxy write .async) :
+    ¬ (memoryWitnessGraph profile).wgmmaAwareCause barriers matching byte write write := by
+  rintro (hproxy | ⟨last,hobs,_⟩)
+  · rcases hproxy with hbase | hbulk | hgroup | hcopy | hbulkWg | hcopyWg | hwg | hdesc
+    · exact async_has_no_self_proxy_base profile barriers byte write ha hbase
+    · obtain ⟨waitId,ax,ay,_,_,_,_,hg,_⟩ := hbulk
+      have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hg ha
+      cases h
+    · obtain ⟨waitId,point,wait,ax,ay,_,_,_,_,_,_,hg,_⟩ := hgroup
+      have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hg ha
+      cases h
+    · obtain ⟨waitId,ax,ay,_,_,_,hg,_⟩ := hcopy
+      have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hg ha
+      cases h
+    · obtain ⟨waitId,operation,ax,ay,_,hr,_⟩ := hbulkWg
+      exact no_wgmma_read profile operation write hr
+    · obtain ⟨waitId,operation,fence,ax,ay,_,hr,_⟩ := hcopyWg
+      exact no_wgmma_read profile operation write hr
+    · obtain ⟨operation,waitId,point,wait,ax,ay,hr,_⟩ := hwg
+      exact no_wgmma_read profile operation write hr
+    · obtain ⟨waitId,ar,ad,_,_,_,hg,_⟩ := hdesc
+      have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hg ha
+      cases h
+  · exact initial_no_observation profile write last hobs
+
+theorem actual_write_proxy_async (profile : MachineProfile) (write : Nat)
+    (byte : PhysicalByte) (value : SymbolicByte)
+    (hw : (memoryWitnessGraph profile).toByteGraph.writes write byte value) :
+    (memoryWitnessGraph profile).memoryProxy write .async := by
+  obtain ⟨operation,hm,access,hs,hp⟩ := hw
+  have hcases := actual_observed_write_cases profile initialBytes (initialRF profile)
+    (initialCO profile) (fun _ _ => False) write operation access hm hs
+  rcases hcases with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · refine ⟨⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero0⟩,?_,rfl⟩
+    change ((memoryWitnessGraph profile).event? 7).bind Event.memory? = _
+    rw [actual_prefix_event profile 7 (by decide)]
+    rfl
+  · refine ⟨⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero8⟩,?_,rfl⟩
+    change ((memoryWitnessGraph profile).event? 8).bind Event.memory? = _
+    rw [actual_prefix_event profile 8 (by decide)]
+    rfl
+
+theorem actual_memory_axioms (profile : MachineProfile) (barriers : BarrierMatching) :
+    (memoryWitnessGraph profile).toByteGraph.MemoryAxioms (memoryWitnessGraph profile).po
+      ((memoryWitnessGraph profile).wgmmaAwareCause barriers matching) := by
+  apply initial_memory_axioms profile
+  intro byte write value hw
+  exact async_has_no_self_cause profile barriers byte write
+    (actual_write_proxy_async profile write byte value hw)
+
+#print axioms actual_memory_axioms
+
 end PTX.Tests.TmaDataExecution

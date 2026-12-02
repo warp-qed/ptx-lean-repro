@@ -1290,6 +1290,23 @@
         "all-OOB fixture writes only shared memory; this frame result preserves allocated global descriptor bytes and frames other physical bytes by Observer definition",
         "not a migrated kernel, full source launch admission or paper application proof"
       ]
+    },
+    {
+      "name": "actual TMA memory relation witness and computed-causality memory axioms",
+      "module": "Tests/Execution/TmaZeroFill.lean",
+      "implementation": "forty_three_additional_descriptor_and_observer_initial_value_endpoint_rf_co_structure_no_communication_real_base_forward_and_async_self_cause_exclusion_proofs_yield_actual_MemoryAxioms",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "explicit rf/co/sc memory witness is checked for all implemented common MemoryAxioms under the actual computed wgmmaAwareCause",
+        "noSelfWriteCause in an intermediate lemma is discharged by actual base/proxy/observation proofs, not added as a consistency assumption",
+        "whole CandidateConstraints joint object/protocol/identity assembly remains unfinished at this checkpoint",
+        "all-OOB incoming 2D fixture; not full TMA ISA, source-launch admission, hardware correspondence or paper application migration"
+      ]
     }
   ]
 }
