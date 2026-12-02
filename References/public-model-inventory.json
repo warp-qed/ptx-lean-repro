@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "986f6c84ec5a5b526d897284d015b82552fe236f",
+  "snapshot_base_commit": "d1b12b2bd0a5e334599c4d5d1b662bc3c9dc79f1",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {

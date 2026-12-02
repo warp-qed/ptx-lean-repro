@@ -4,7 +4,9 @@
   "full_model_complete": false,
   "instruction_interpreter_complete": false,
   "consistency_predicate_complete": false,
-  "kernels_migrated_to_new_model": [],
+  "kernels_migrated_to_new_model": [
+    "TwoThreadAdd"
+  ],
   "historical_local_models": [
     "TwoThreadAdd",
     "SimpleMegakernel"
@@ -1957,21 +1959,48 @@
       "proof": "Kernels/TwoThreadAdd/UnifiedProof.lean",
       "source_and_parameter_layout": "locally_checked",
       "unified_admission": "locally_checked",
-      "pre_satisfiable": "locally_checked",
+      "pre_satisfiable": "full_regression_passed",
       "actual_parameter_prefix_and_graph_membership": "locally_checked",
       "universal_correctness": true,
-      "joint_nonvacuity": false,
-      "migration_complete": false,
+      "joint_nonvacuity": true,
+      "migration_complete": true,
       "actual_complete_run_normal_form": "locally_checked",
       "actual_parameter_nonwrite_and_untainted": "locally_checked",
       "complete_no_mixed_size_race": "locally_checked",
       "parameter_values_from_unified_consistency": "full_check_passed_2026-12-02T10:19:11Z",
-      "universal_correctness_validation": "locally_checked_full_regression_pending",
-      "universal_correctness_scope": "all Pre inputs, all admitted profile/memory launches, all arbitrary finite complete execution candidates, all observation domains and all unified Consistent witnesses"
+      "universal_correctness_validation": "full_regression_passed",
+      "universal_correctness_scope": "all Pre inputs, all admitted profile/memory launches, all arbitrary finite complete execution candidates, all observation domains and all unified Consistent witnesses",
+      "all_candidate_constraints": "same_observed_execution_and_relation_witness_locally_checked",
+      "locally_migration_closed": true,
+      "migration_validation": "full isolated build/source/proof/axiom regression passed",
+      "scope": "unified foundational admission; full paper model remains incomplete",
+      "checked_at_utc": "2026-12-02T11:06:43.350675+00:00"
     },
     "SimpleMegakernel": {
+      "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
+      "proof": "Kernels/SimpleMegakernel/UnifiedProof.lean",
+      "source_and_parameter_layout": "locally_checked",
+      "unified_admission": "locally_checked",
+      "pre_satisfiable": "locally_checked",
+      "actual_parameter_prefix_and_graph_membership": "locally_checked",
+      "universal_correctness": false,
+      "joint_nonvacuity": false,
       "migration_complete": false,
-      "status": "next after TwoThreadAdd closure"
+      "next_dependency": "actual atomic evaluator data provenance, complete branch traces, bytewise atomic order and result"
+    }
+  },
+  "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
+  "unified_kernel_certificates": {
+    "TwoThreadAdd": {
+      "model": "Kernels/TwoThreadAdd/UnifiedKernel.lean",
+      "proof": "Kernels/TwoThreadAdd/UnifiedProof.lean",
+      "universal_correctness": "TwoThreadAdd.Unified.universal_correctness",
+      "joint_nonvacuity": "TwoThreadAdd.Unified.joint_nonvacuity",
+      "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
+      "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
+      "checked": true,
+      "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
+      "complete_paper_semantic_correspondence_certified": false
     }
   }
 }

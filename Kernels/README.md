@@ -76,3 +76,9 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 与该目录同一PTX/源码AST一起审查；历史Kernel.lean/Proof.lean保留供对照。
 检查入口匹配各Kernel目录下所有*Proof.lean并逐份从源码检查，不能仅因新文件命名而遗漏。
 只有公共Consistent下全称正确性、每个Pre启动的联合非空见证、具体Pre实例全部通过后才计迁移完成。
+
+
+迁移期间每个已有 Kernel 同目录保留两组文件：Kernel.lean/Proof.lean 是历史局部模型；
+UnifiedKernel.lean/UnifiedProof.lean 是接入 Common.PTX 统一执行、Consistent、Observer 的模型和证明。
+kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一致性见证也放在该 Kernel 自己的 UnifiedProof.lean 中。
+只有通用且被实际证明需要的引理才放 Common；模型覆盖和完成状态见各目录 README 与 model-status.json。

@@ -175,3 +175,17 @@ Python 翻译器正确性未被 Lean 证明；本实例未进行 ptxas 汇编或
 本目录的 [Ptx.lean](Ptx.lean) 由 kernel.ptx 自动导出，保留原始声明、作用域、谓词、opcode 和操作数拼写，并记录源文件 SHA-256。修改 PTX 后，公共 source audit 会拒绝陈旧的语法树；生成工具位于 Frontend/export_source.py，命名空间为 Kernels.SimpleMegakernel.Source。生成的语法树与本例的 PTX、规约、证明放在同一个目录。
 
 这只完成了源码绑定。当前 Proof.lean 的历史局部模型证明并未因此变成完整 PTX 模型证明；公共解释器解码、完整 Consistent 下的正确性与构造性存在性迁移仍未完成。
+
+
+### 统一公共模型迁移进度
+
+新增 UnifiedKernel.lean 和 UnifiedProof.lean，仍使用本目录 kernel.ptx 与 Ptx.lean。
+启动配置为两个 CTA、每 CTA 一个线程；PTX 的 reqntid 1,1,1 保持不变。
+三个 ld.param 是实际参数区字节读取；counter/x/y 指针未作为寄存器初值注入。
+Pre 指定非环绕、对齐、互不相交的 4 字节分配、参数区初值及 counter=0；
+x/y 和其余初始内存保持任意。Post 要求 counter=2、x=1、y=2。
+源码解码、ABI 参数槽位对应、基础统一准入、Pre 可满足性和实际参数读取前缀已经局部检查。
+全称正确性和共同一致性非空洞性尚未完成；原 Kernel.lean/Proof.lean 仍是历史局部模型。
+
+接下来从公共原子求值器提取实际 RMW 事件，证明所有完成分支的轨迹；
+再从公共字节 RF/CO、Atomicity 和 SC-per-location 推出票号，而非假定先后或正确 ticket。

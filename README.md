@@ -61,4 +61,4 @@ PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/
 新模型的构建入口为 Common.PTX，基础定理依赖由 Common/PTX/Verify.lean 审核，并由统一检查执行。首次准备 Mathlib 时，在 hina 先运行 bash scripts/bootstrap_mathlib.sh；脚本使用项目内的固定版本依赖。机器可读的覆盖状态见 [model-status.json](model-status.json)。其中所有未实现项都仍属于目标范围，不代表允许执行时可省略的规则。
 
 
-统一迁移检查点：TwoThreadAdd 的公共模型全称正确性和 Pre 可满足性已由 Lean 局部检查；共同一致性非空洞性尚未完成，因此尚不计作迁移完成。SimpleMegakernel 下一步迁移，所有已验证异步成果保留。
+统一基础模型迁移已完成 1 个 Kernel：TwoThreadAdd 的全称正确性、逐 Pre 的共同一致性非空洞性和 Pre 可满足性均已通过完整隔离回归。SimpleMegakernel 已接入源码、启动及参数前缀，尚未完成迁移。论文完整 PTX 模型仍未完成；所有已验证异步成果保留。

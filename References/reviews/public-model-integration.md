@@ -197,3 +197,25 @@ UnifiedProof.universal_correctness 量化任意 a、b、初始总内存、满足
 Pre 可满足性已证明；此阶段共同一致性非空洞性仍在构造，迁移完成数保持 0。
 Common/PTX/PlainEventRules.lean 是当前见证和随后 SimpleMegakernel 实际需要的共享引理：
 从实际事件清单证明无扩展事件时原协议成立，不删除协议字段，也不改写原因果语义。
+
+
+### TwoThreadAdd 迁移闭环（统一基础模型）
+
+Kernels/TwoThreadAdd/UnifiedProof.lean 现包含三项独立义务：
+universal_correctness（任意一致且完成执行满足 Post）、
+joint_nonvacuity（每个满足 Pre 的启动均存在同图 Consistent 且 Complete 执行）、
+pre_satisfiable（任意输入均有满足 Pre 的参数和初始内存）。
+correctness_and_nonvacuity 将前两项在相同 Pre 下合并。
+
+见证从真实公共求值器构造 13 条指令的执行与覆盖全部已分配全局字节的观测域；
+读源只根据实际读取端点和物理字节所选写源构造。
+co 是初始化到唯一实际字节写入的部分序，并非全局 SC 调度。
+源/值、co 结构、原子性、SC-per-location 和因果规则均在同一完整图上证明；
+硬件放置、事件身份、所有同步/集体/异步协议字段均保留。
+未使用的扩展协议从实际无对应事件推得，未用 True 替换或跳过验证。
+
+上述闭环采用当前统一基础准入范围，不等于论文完整 PTX 覆盖或硬件语义认证；
+全部论文复现目标及尚缺复杂机制保持不变。完整回归通过前不更新正式迁移名单。
+
+
+完整回归已于 2026-12-02T11:06:43.350675+00:00 通过，TwoThreadAdd 已计入统一基础模型迁移名单，当前完成数为 1。全论文覆盖与硬件语义对应仍未完成；SimpleMegakernel 继续迁移。
