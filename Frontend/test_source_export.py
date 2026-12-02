@@ -105,6 +105,21 @@ class SourceExport(unittest.TestCase):
             "#print axioms PTX.Tests.TmaDataExecution.actual_graph_data_and_descriptor_complete\n")
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
+    def test_tma_polling_consumer_source_to_actual_execution(self):
+        # A separate real body decodes to the polling consumer, including the
+        # backedge, register numbering and guarded branch. The proved run is
+        # the first-success family; arbitrary loop/oracle correctness is open.
+        source=(ROOT/"Tests/Execution/TmaZeroFillConsumer.ptx").read_text(encoding="utf-8")
+        proof=(ROOT/"Tests/Execution/TmaZeroFill.lean").read_text(encoding="utf-8")
+        proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
+        assertions=proof+"\n"+(
+            "theorem ExportFixture.Test.source_program_is_consumer_program : PTX.Model.Source.decodeFlatEntryBody "
+            "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.TmaConsumer.program := rfl\n"
+            "#print axioms ExportFixture.Test.source_program_is_consumer_program\n"
+            "#print axioms PTX.Tests.TmaConsumer.actual_complete\n"
+            "#print axioms PTX.Tests.TmaConsumer.actual_zero0_to_load\n")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

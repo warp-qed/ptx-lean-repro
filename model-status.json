@@ -1341,6 +1341,28 @@
         "local instruction/provenance fixture with false rf/co, not full mbarrier lifecycle, Consistent or source-launch admission",
         "no claim that presence of complete-tx alone proves an acquiring wait or full kernel correctness"
       ]
+    },
+    {
+      "name": "parsed polling TMA consumer actual run full output domain and byte causality",
+      "module": [
+        "Tests/Execution/TmaZeroFill.lean",
+        "Tests/Execution/TmaZeroFillConsumer.ptx",
+        "Frontend/test_source_export.py"
+      ],
+      "implementation": "forty_added_extended_finite_allocation_actual_evaluator_eight_step_first_success_run_Complete_136_global_observation_bytes_and_computed_TMA_write_to_generic_load_causality_proofs",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_component_consistency": false,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_review": "pending",
+      "known_limitations": [
+        "actual candidate family fixes tensor map and first successful wait but leaves the bits64 load result arbitrary",
+        "polling PTX body with backedge decodes to the exact eight-instruction typed program; this does not prove correctness for arbitrary oracles or finite loop lengths",
+        "load/store events carry the actual computed register value; byte causality is derived from actual complete-tx/phase/acquire and po, not supplied output",
+        "no output-value theorem or full CandidateConstraints witness for this consumer at this checkpoint",
+        "all 136 allocated global bytes remain in the Observer domain; no kernel migration, full source ABI admission or hardware certificate"
+      ]
     }
   ]
 }

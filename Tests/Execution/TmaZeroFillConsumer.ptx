@@ -1,0 +1,18 @@
+.version 9.4
+.target sm_90a
+.address_size 64
+
+.visible .entry tma_zero_fill_consumer() {
+  .reg .pred %p0;
+  .reg .u64 %rd0;
+  mbarrier.init.shared::cta.b64 [32], 1;
+  mbarrier.arrive.expect_tx.shared::cta.b64 _, [32], 16;
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [0], [256, {-2, 0}], [32];
+WAIT:
+  mbarrier.try_wait.parity.shared::cta.b64 %p0, [32], 0;
+  @!%p0 bra WAIT;
+  ld.shared.u64 %rd0, [0];
+  st.global.u64 [0], %rd0;
+  ret;
+}

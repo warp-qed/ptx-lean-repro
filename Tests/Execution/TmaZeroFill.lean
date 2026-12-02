@@ -2091,3 +2091,518 @@ theorem actual_observed_data_and_descriptor_complete (profile : MachineProfile) 
 
 
 end PTX.Tests.TmaDataExecution
+
+/- Polling consumer variant: actual first-success candidate family, full
+136-byte observation domain, and computed async-to-generic byte causality.
+Arbitrary-oracle/loop correctness and output-value proof remain unfinished. -/
+
+namespace PTX.Tests.TmaConsumer
+open PTX.Model PTX.Tests.TmaDataExecution
+
+def memory : MemoryEnvironment :=
+  { PTX.Tests.TmaDataExecution.memory with layout := fun a =>
+    match a.space with
+    | .global 0 => if a.offset.toNat < 8 then some ⟨2,a.offset.toNat⟩
+        else PTX.Tests.TmaDataExecution.memory.layout a
+    | _ => PTX.Tests.TmaDataExecution.memory.layout a }
+
+def oracle (value : BitVec 64) : Oracle :=
+  fun q => if q = 2 then .scalar (.bits 64 value) else sequenceOracle q
+
+
+
+theorem zero0_valid :
+    MachineState.makeMemoryAccess memory thread .sharedCTA 0
+      ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok zero0 := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
+
+theorem zero8_valid :
+    MachineState.makeMemoryAccess memory thread .sharedCTA 8
+      ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok zero8 := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 8 _ 8 ⟨.shared thread.cta,8⟩
+  all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
+
+theorem barrier_access_valid :
+    MachineState.makeMemoryAccess memory thread .sharedCTA 32
+      ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok barrierAccess := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
+  all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
+
+theorem descriptor_access_valid :
+    MachineState.makeMemoryAccess memory thread .generic 256
+      ⟨128,by decide,fun i => .tensorMapFragment tile i⟩ 64 = .ok descriptorAccess := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .generic 256 _ 64 ⟨.global 0,256⟩
+  all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
+
+theorem actual_initialize (value : BitVec 64) :
+    state.evalMBarrier geometry coord memory (oracle value) initializeSpec = .ok afterInit := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.evalMBarrier,initializeSpec,pointer32,
+    MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+    MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+    MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+    MachineState.pointerBits,MachineState.uint32Operand,MachineState.bits,
+    afterInit,controlEvent,barrierAddress,state,MachineState.initial,barrierAccess,hb,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem actual_arrive_expect_tx (value : BitVec 64) :
+    afterInit.evalMBarrier geometry coord memory (oracle value) arriveSpec = .ok afterArrive := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.evalMBarrier,arriveSpec,pointer32,
+    MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+    MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+    MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+    MachineState.pointerBits,MachineState.uint32Operand,MachineState.bits,
+    afterArrive,controlEvent,barrierAddress,afterInit,state,MachineState.initial,
+    MachineState.advance,barrierAccess,hb,pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem zero_elements_exact (value : BitVec 64) (s : MachineState) :
+    s.tma2DElements geometry coord memory (oracle value) spec tile (-2) 0 0 =
+      .ok (s.query+1,zeroData s.instruction) := by
+  have h0 := zero0_valid
+  have h8 := zero8_valid
+  dsimp [thread] at h0 h8
+  simp [MachineState.tma2DElements,MachineState.tmaElementStep,List.foldlM_cons,List.foldlM_nil,
+    List.range_succ,tile,TensorMap2D.elements,TensorMap2D.rows,TensorElementType.bytes,
+    TensorMap2D.sourceByte,TensorMap2D.sharedByte,swizzle16,Swizzle16Mode.sourceMask,
+    spec,h0,h8,zeroData,pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem actual_tma_after_arrival (value : BitVec 64) :
+    afterArrive.evalTma2D geometry coord memory (oracle value) spec = .ok afterTma := by
+  have he := zero_elements_exact value afterArrive
+  dsimp [afterArrive,afterInit,state,MachineState.initial,MachineState.advance,spec,tile] at he
+  have hb := barrier_access_valid
+  have hd := descriptor_access_valid
+  dsimp [thread,tile] at hb hd
+  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,oracle,sequenceOracle,
+    afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    spec,tile,TensorElementType.transportSupported,TensorElementType.bytes,TensorMap2D.valid,
+    MachineState.memoryPointer,MachineState.operand,MachineState.pointerBits,MachineState.bits,
+    MachineState.mbarrierAddress,MachineState.tensorMapRead,MBarrierInstruction.targetOwnerValid,
+    barrierAccess,descriptorAccess,hb,hd,he,afterTma,descriptorEvent,barrierAddress,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem actual_successful_wait (value : BitVec 64) :
+    afterTma.evalMBarrier geometry coord memory (oracle value) waitSpec = .ok afterWait := by
+  have hb := barrier_access_valid
+  dsimp [thread] at hb
+  simp [MachineState.evalMBarrier,waitSpec,pointer32,
+    MBarrierInstruction.formValid,MBarrierInstruction.tokenTargetValid,
+    MBarrierInstruction.targetOwnerValid,MBarrierRecord.qualifiersValid,
+    MachineState.mbarrierAddress,MachineState.memoryPointer,MachineState.operand,
+    MachineState.pointerBits,MachineState.bits,MachineState.readOracle,
+    oracle,sequenceOracle,afterWait,controlEvent,barrierAddress,
+    afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    barrierAccess,hb,pure,bind,Except.bind,Except.pure]
+  rfl
+
+
+def loadSpec : ScalarLoad :=
+  ⟨.unsigned .w64,.sharedCTA,⟨.weak,none,.generic⟩,1,⟨.immediate (.bits 64 0),0⟩⟩
+def storeSpec : ScalarStore :=
+  ⟨.unsigned .w64,.global,⟨.weak,none,.generic⟩,.register 1,⟨.immediate (.bits 64 0),0⟩⟩
+def readAccess (value : BitVec 64) : MemoryAccess SymbolicByte :=
+  ⟨⟨.shared thread.cta,0,8,by decide,by decide⟩,integerBytes 8 value⟩
+def outputFootprint : Footprint := ⟨.global 0,0,8,by decide,by decide⟩
+def outputAccess (value : BitVec 64) : MemoryAccess SymbolicByte :=
+  ⟨outputFootprint,integerBytes 8 value⟩
+
+theorem read_access_valid (value : BitVec 64) :
+    MachineState.makeMemoryAccess memory thread .sharedCTA 0
+      ⟨8,by decide,integerBytes 8 value⟩ 8 = .ok (readAccess value) := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  · decide
+  · decide
+  · decide
+  · decide
+  · exact (by decide : ∀ i : Fin 8,
+      memory.addressing.resolve thread .sharedCTA (0+BitVec.ofNat 64 i.val) = some (zero0.footprint.byteAt i))
+  · exact (by decide : ∀ i : Fin 8, (memory.layout (zero0.footprint.byteAt i)).isSome)
+
+theorem output_access_valid (value : BitVec 64) :
+    MachineState.makeMemoryAccess memory thread .global 0
+      ⟨8,by decide,integerBytes 8 value⟩ 8 = .ok (outputAccess value) := by
+  apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ 8 ⟨.global 0,0⟩
+  · decide
+  · decide
+  · decide
+  · decide
+  · exact (by decide : ∀ i : Fin 8,
+      memory.addressing.resolve thread .global (0+BitVec.ofNat 64 i.val) = some (outputFootprint.byteAt i))
+  · exact (by decide : ∀ i : Fin 8, (memory.layout (outputFootprint.byteAt i)).isSome)
+
+def loadEvent (value : BitVec 64) : Event SymbolicByte :=
+  ⟨.program ⟨thread,6,0,0⟩,
+    .memory ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩⟩
+def storeEvent (value : BitVec 64) : Event SymbolicByte :=
+  ⟨.program ⟨thread,7,0,0⟩,
+    .memory ⟨.gpuThread thread,.store,⟨.weak,none,.generic⟩,none,some (outputAccess value)⟩⟩
+def afterBranch : MachineState := afterWait.advance
+def afterLoad (value : BitVec 64) : MachineState :=
+  (({afterBranch with query := 3,events := afterWait.events++[loadEvent value]}).advance).write 1 (.bits 64 value)
+def afterStore (value : BitVec 64) : MachineState :=
+  {afterLoad value with events := (afterLoad value).events++[storeEvent value]}.advance
+
+theorem actual_load (value : BitVec 64) :
+    afterBranch.evalLoad geometry coord memory (oracle value) loadSpec = .ok (afterLoad value) := by
+  have he : encodeMemoryValue (.unsigned .w64) (.bits 64 value) =
+      some ⟨8,by decide,integerBytes 8 value⟩ := rfl
+  have ha := read_access_valid value
+  dsimp [thread] at ha
+  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+    MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+    he,IntegerWidth.bits,
+    ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
+    MemoryAttributes.wellFormed,
+    afterBranch,afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    oracle,readAccess,ha,afterLoad,loadEvent,MachineState.emitMemory,MachineState.write,Except.mapError,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+theorem actual_store (value : BitVec 64) :
+    (afterLoad value).evalStore geometry coord memory storeSpec = .ok (afterStore value) := by
+  have he : encodeMemoryValue (.unsigned .w64) (.bits 64 value) =
+      some ⟨8,by decide,integerBytes 8 value⟩ := rfl
+  have ha := output_access_valid value
+  dsimp [thread] at ha
+  simp [MachineState.evalStore,storeSpec,MachineState.memoryPointer,MachineState.pointerBits,
+    MachineState.operand,MachineState.requireType,ScalarType.accepts,
+    he,IntegerWidth.bits,
+    ordinaryMemorySemanticsIn,ordinaryStoreWritable,MemoryOperation.wellFormed,
+    MemoryAttributes.wellFormed,
+    afterLoad,afterWait,afterTma,afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
+    MachineState.write,put,outputAccess,ha,afterStore,storeEvent,loadEvent,MachineState.emitMemory,
+    pure,bind,Except.bind,Except.pure]
+  rfl
+
+
+def program : List Instruction :=
+  [⟨none,.mbarrier initializeSpec⟩,⟨none,.mbarrier arriveSpec⟩,
+   ⟨none,.tma2D spec⟩,⟨none,.mbarrier waitSpec⟩,
+   ⟨some ⟨0,true⟩,.scalar (.branch 3)⟩,
+   ⟨none,.load loadSpec⟩,⟨none,.store storeSpec⟩,⟨none,.scalar .exit⟩]
+
+
+
+theorem run_one (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 1 = afterInit := by
+  change state.step geometry coord profile memory (oracle value) ⟨none,.mbarrier initializeSpec⟩ = afterInit
+  simp only [MachineState.step,MachineState.evalOpcode,actual_initialize value]
+  rfl
+
+theorem run_two (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 2 = afterArrive := by
+  change MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 1) = afterArrive
+  rw [run_one profile value]
+  change afterInit.step geometry coord profile memory (oracle value) ⟨none,.mbarrier arriveSpec⟩ = afterArrive
+  simp only [MachineState.step,MachineState.evalOpcode,actual_arrive_expect_tx value]
+  rfl
+
+theorem run_three (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 3 = afterTma := by
+  change MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 2) = afterTma
+  rw [run_two profile value]
+  change afterArrive.step geometry coord profile memory (oracle value) ⟨none,.tma2D spec⟩ = afterTma
+  simp only [MachineState.step,MachineState.evalOpcode,actual_tma_after_arrival value]
+  rfl
+
+theorem run_four (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 4 = afterWait := by
+  change MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 3) = afterWait
+  rw [run_three profile value]
+  change afterTma.step geometry coord profile memory (oracle value) ⟨none,.mbarrier waitSpec⟩ = afterWait
+  simp only [MachineState.step,MachineState.evalOpcode,actual_successful_wait value]
+  rfl
+
+
+theorem run_five (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 5 = afterBranch := by
+  change MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 4) = afterBranch
+  rw [run_four]
+  change afterWait.step geometry coord profile memory (oracle value)
+    ⟨some ⟨0,true⟩,.scalar (.branch 3)⟩ = afterBranch
+  rfl
+
+theorem run_six (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 6 = afterLoad value := by
+  change MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 5) = afterLoad value
+  rw [run_five]
+  change (afterBranch).step geometry coord profile memory (oracle value) ⟨none,.load loadSpec⟩ = afterLoad value
+  simp only [MachineState.step,MachineState.evalOpcode,actual_load value]
+  rfl
+
+theorem run_seven (profile : MachineProfile) (value : BitVec 64) :
+    MachineState.run program geometry coord profile memory (oracle value) 7 = afterStore value := by
+  change MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 6) = afterStore value
+  rw [run_six]
+  change (afterLoad value).step geometry coord profile memory (oracle value) ⟨none,.store storeSpec⟩ = afterStore value
+  simp only [MachineState.step,MachineState.evalOpcode,actual_store value]
+  rfl
+
+theorem run_eight_exits (profile : MachineProfile) (value : BitVec 64) :
+    (MachineState.run program geometry coord profile memory (oracle value) 8).status = .exited := by
+  change (MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 7)).status = .exited
+  rw [run_seven]
+  change ((afterStore value).step geometry coord profile memory (oracle value) ⟨none,.scalar .exit⟩).status = .exited
+  rfl
+
+theorem run_eight_events (profile : MachineProfile) (value : BitVec 64) :
+    (MachineState.run program geometry coord profile memory (oracle value) 8).events =
+      (afterStore value).events++[⟨.program ⟨thread,8,0,0⟩,.threadExit⟩] := by
+  change (MachineState.tick program geometry coord profile memory (oracle value)
+    (MachineState.run program geometry coord profile memory (oracle value) 7)).events = _
+  rw [run_seven]
+  change ((afterStore value).step geometry coord profile memory (oracle value) ⟨none,.scalar .exit⟩).events = _
+  rfl
+
+def initialBytes (byte : PhysicalByte) : SymbolicByte :=
+  if byte.allocation = 2 then .bits 99 else PTX.Tests.TmaDataExecution.initialBytes byte
+def kernel (profile : MachineProfile) : KernelLaunch :=
+  ⟨program,geometry,profile,memory,initialBytes⟩
+def execution (profile : MachineProfile) (value : BitVec 64) : ExecutionCandidate (kernel profile) :=
+  ⟨fun _ => oracle value,fun _ => 8⟩
+
+theorem actual_complete (profile : MachineProfile) (value : BitVec 64) :
+    (execution profile value).Complete := by
+  intro t
+  have ht := only_thread t
+  subst t
+  exact run_eight_exits profile value
+
+def rawEvents (value : BitVec 64) : List (Event SymbolicByte) :=
+  (afterStore value).events++[⟨.program ⟨thread,8,0,0⟩,.threadExit⟩]
+
+theorem actual_thread_events (profile : MachineProfile) (value : BitVec 64) (t : ThreadCoord geometry) :
+    (execution profile value).threadEvents t = rawEvents value := by
+  have ht := only_thread t
+  subst t
+  exact run_eight_events profile value
+
+theorem actual_execution_events (profile : MachineProfile) (value : BitVec 64) :
+    (execution profile value).events = rawEvents value := by
+  have ht : geometry.threadCoords = [coord] := rfl
+  change geometry.threadCoords.flatMap (fun t : ThreadCoord geometry => (execution profile value).threadEvents t) = _
+  rw [ht]
+  simp [actual_thread_events]
+
+#print axioms actual_complete
+
+
+def outputSite (i : Fin 8) : GlobalObservationSite :=
+  ⟨⟨.global 0,BitVec.ofNat 64 i.val⟩,⟨2,i.val⟩⟩
+def observationSites : List GlobalObservationSite :=
+  (List.finRange 8).map outputSite ++ PTX.Tests.TmaDataExecution.observationSites
+
+theorem output_site_resolves (i : Fin 8) :
+    memory.layout (outputSite i).address = some (outputSite i).physical := by
+  have hi := i.isLt
+  have hm : i.val % 18446744073709551616 = i.val := Nat.mod_eq_of_lt (by omega)
+  simp [memory,outputSite,BitVec.toNat_ofNat,hm,hi]
+
+theorem descriptor_site_resolves (i : Fin 128) :
+    memory.layout (observationSite i).address = some (observationSite i).physical := by
+  have hi := i.isLt
+  have hm : (256+i.val) % 18446744073709551616 = 256+i.val := Nat.mod_eq_of_lt (by omega)
+  have hsmall : ¬ 256+i.val < 8 := by omega
+  have hvalid : 256 ≤ 256+i.val ∧ 256+i.val < 384 := by omega
+  simp [memory,PTX.Tests.TmaDataExecution.memory,observationSite,BitVec.toNat_ofNat,
+    hm,hsmall,hvalid]
+
+theorem observation_sites_unique :
+    (observationSites.map GlobalObservationSite.physical).Nodup := by
+  rw [observationSites,List.map_append,List.nodup_append]
+  refine ⟨?_,PTX.Tests.TmaDataExecution.observation_sites_unique,?_⟩
+  · rw [List.map_map]
+    apply (List.nodup_finRange 8).map
+    intro a b h
+    apply Fin.ext
+    exact congrArg PhysicalByte.offset h
+  · intro byte hleft other hright hequal
+    obtain ⟨site,hs,hpL⟩ := List.mem_map.mp hleft
+    obtain ⟨i,_,rfl⟩ := List.mem_map.mp hs
+    obtain ⟨site,hs,hpR⟩ := List.mem_map.mp hright
+    obtain ⟨j,_,rfl⟩ := List.mem_map.mp hs
+    have h := congrArg PhysicalByte.allocation (hpL.trans (hequal.trans hpR.symm))
+    change (2 : Nat) = 0 at h
+    cases h
+
+def observationDomain : GlobalObservationDomain memory.layout :=
+  { sites := observationSites
+    global := by
+      intro site hs
+      rcases List.mem_append.mp hs with hout | hdesc
+      · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hout
+        exact ⟨0,rfl⟩
+      · exact PTX.Tests.TmaDataExecution.observationDomain.global site hdesc
+    resolved := by
+      intro site hs
+      rcases List.mem_append.mp hs with hout | hdesc
+      · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hout
+        exact output_site_resolves i
+      · obtain ⟨i,_,rfl⟩ := List.mem_map.mp hdesc
+        exact descriptor_site_resolves i
+    unique := observation_sites_unique
+    covers := by
+      intro device offset physical h
+      cases device with
+      | succ d => simp [memory,PTX.Tests.TmaDataExecution.memory] at h
+      | zero =>
+        rw [observationSites,List.map_append]
+        by_cases hi : offset.toNat < 8
+        · have heq : physical = ⟨2,offset.toNat⟩ := by
+            simpa [memory,hi] using h.symm
+          subst physical
+          apply List.mem_append_left
+          rw [List.map_map]
+          exact List.mem_map.mpr ⟨⟨offset.toNat,hi⟩,by simp,rfl⟩
+        · apply List.mem_append_right
+          apply PTX.Tests.TmaDataExecution.observationDomain.covers 0 offset physical
+          simpa [memory,hi] using h }
+
+def observedExecution (profile : MachineProfile) (value : BitVec 64)
+    (values : PhysicalByte → SymbolicByte) : ObservedExecution (kernel profile) :=
+  ⟨execution profile value,observationDomain,values⟩
+
+def prefixEvents (value : BitVec 64) : List (Event SymbolicByte) :=
+  [⟨.boundary geometry.launch,.boundary .kernelStart⟩] ++ rawEvents value ++
+    [⟨.boundary geometry.launch,.boundary .kernelEnd⟩]
+
+theorem actual_observed_events (profile : MachineProfile) (value : BitVec 64)
+    (values : PhysicalByte → SymbolicByte) :
+    (observedExecution profile value values).events =
+      prefixEvents value ++
+        observationSites.map (fun site => observerEvent geometry.launch site (values site.physical)) := by
+  simp only [ObservedExecution.events,ObservedExecution.observerEvents,observedExecution]
+  rw [actual_execution_events]
+  rfl
+
+noncomputable def graph (profile : MachineProfile) (value : BitVec 64)
+    (values : PhysicalByte → SymbolicByte)
+    (rf : PhysicalByte → WriteSource → Nat → Prop)
+    (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat) :
+    ExecutionGraph SymbolicByte :=
+  (observedExecution profile value values).toGraph rf co sc
+
+#print axioms observation_sites_unique
+
+
+section GraphFacts
+variable (profile : MachineProfile) (value : BitVec 64) (values : PhysicalByte → SymbolicByte)
+  (rf : PhysicalByte → WriteSource → Nat → Prop)
+  (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
+local notation "g" => graph profile value values rf co sc
+
+theorem actual_prefix_event (id : Nat) (hi : id < 15) :
+    (g).event? id = (prefixEvents value)[id]? := by
+  change (observedExecution profile value values).events[id]? = (prefixEvents value)[id]?
+  rw [actual_observed_events]
+  exact List.getElem?_append_left (by exact hi)
+
+theorem actual_data_issue :
+    (g).asyncIssue? 4 = some (⟨thread,3,0,0⟩,dataIssue) := by
+  unfold ExecutionGraph.asyncIssue?
+  rw [actual_prefix_event profile value values rf co sc 4 (by decide)]
+  rfl
+
+theorem actual_complete_event :
+    (g).event? 9 = some implicitCompleteEvent := by
+  rw [actual_prefix_event profile value values rf co sc 9 (by decide)]
+  rfl
+
+theorem actual_wait_event :
+    (g).event? 10 = some acquireWaitEvent := by
+  rw [actual_prefix_event profile value values rf co sc 10 (by decide)]
+  rfl
+
+theorem actual_own_complete_tx : (g).bulkCompleteTxOf 4 9 := by
+  have hi := actual_data_issue profile value values rf co sc
+  have hc := actual_complete_event profile value values rf co sc
+  refine ⟨⟨thread,3,0,0⟩,dataIssue,barrierAddress,16,completion,hi,rfl,
+    ⟨⟨thread,3,0,0⟩,dataIssue,implicitCompleteEvent,hi,hc,rfl⟩,?_,rfl,rfl,rfl,rfl⟩
+  simp [ExecutionGraph.mbarrier?,hc,implicitCompleteEvent]
+
+theorem actual_wait_observes : (g).observesBulkCompletion matching 4 10 := by
+  refine ⟨9,barrierObject,2,3,completion,waiting,success,
+    ⟨.v0,0,0,1,0,16,false,0⟩,actual_own_complete_tx profile value values rf co sc,
+    rfl,rfl,by decide,?_,?_,rfl,rfl,rfl,rfl,Or.inl ⟨rfl,rfl⟩⟩
+  · simp [ExecutionGraph.mbarrier?,actual_complete_event profile value values rf co sc,implicitCompleteEvent]
+  · simp [ExecutionGraph.mbarrier?,actual_wait_event profile value values rf co sc,acquireWaitEvent,controlEvent,
+      waiting,success]
+
+theorem actual_completion_scope : (g).strong 9 10 := by
+  exact ⟨implicitCompleteEvent,acquireWaitEvent,
+    actual_complete_event profile value values rf co sc,actual_wait_event profile value values rf co sc,
+    ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩⟩
+
+theorem actual_zero0_acquired : (g).bulkAcquiringCompletion matching 7 10 := by
+  have hi := actual_data_issue profile value values rf co sc
+  have he : (g).event? 7 = some ((zeroData 3)[0]'(by decide)) := by
+    rw [actual_prefix_event profile value values rf co sc 7 (by decide)]
+    rfl
+  refine ⟨4,waiting,
+    ⟨⟨thread,3,0,0⟩,dataIssue,(zeroData 3)[0]'(by decide),hi,he,rfl⟩,?_,
+    actual_wait_observes profile value values rf co sc,
+    ⟨9,actual_own_complete_tx profile value values rf co sc,actual_completion_scope profile value values rf co sc⟩,
+    ?_,rfl⟩
+  · simp [ExecutionGraph.memory?,he,zeroData,Event.memory?]
+  · simp [ExecutionGraph.mbarrier?,actual_wait_event profile value values rf co sc,acquireWaitEvent,
+      controlEvent,waiting,success]
+
+theorem wait_before_load : (g).po 10 11 := by
+  refine ⟨⟨thread,4,0,0⟩,⟨thread,6,0,0⟩,?_,?_,rfl,Or.inl (by decide)⟩
+  · simp [ExecutionGraph.programPoint,actual_wait_event profile value values rf co sc,
+      acquireWaitEvent,controlEvent,Event.programPoint,EventOrigin.programPoint]
+  · unfold ExecutionGraph.programPoint
+    rw [actual_prefix_event profile value values rf co sc 11 (by decide)]
+    rfl
+
+theorem shared_zero_byte_resolves (i : Fin 8) :
+    memory.layout (zero0.footprint.byteAt i) = some ⟨1,i.val⟩ := by
+  have hi := i.isLt
+  have hm : i.val % 18446744073709551616 = i.val := Nat.mod_eq_of_lt (by omega)
+  simp [memory,PTX.Tests.TmaDataExecution.memory,zero0,Footprint.byteAt,BitVec.toNat_ofNat,hm]
+  omega
+
+theorem actual_zero0_to_load (barriers : BarrierMatching) (i : Fin 8) :
+    (g).wgmmaAwareCause barriers matching ⟨1,i.val⟩ 7 11 := by
+  let address := zero0.footprint.byteAt i
+  have hwrite : (g).memory? 7 =
+      some ⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some zero0⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [actual_prefix_event profile value values rf co sc 7 (by decide)]
+    rfl
+  have hread : (g).memory? 11 =
+      some ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some (readAccess value),none⟩ := by
+    unfold ExecutionGraph.memory?
+    rw [actual_prefix_event profile value values rf co sc 11 (by decide)]
+    rfl
+  have hlayout := shared_zero_byte_resolves i
+  have hx : (g).accessesAddress 7 address ⟨1,i.val⟩ :=
+    ⟨hlayout,_,zero0,hwrite,Or.inr rfl,zero0.footprint.at_mem i⟩
+  have hy : (g).accessesAddress 11 address ⟨1,i.val⟩ :=
+    ⟨hlayout,_,readAccess value,hread,Or.inl rfl,zero0.footprint.at_mem i⟩
+  have hb : (g).bulkCompletionCause matching ((g).wgmmaAwareBaseCausality barriers matching) ⟨1,i.val⟩ 7 11 :=
+    ⟨10,address,address,actual_zero0_acquired profile value values rf co sc,hx,hy,
+      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,
+      Or.inl ⟨rfl,(g).po_into_wgmma_base barriers matching
+        (wait_before_load profile value values rf co sc)⟩⟩
+  exact Or.inl (Or.inr (Or.inl hb))
+
+#print axioms actual_zero0_to_load
+end GraphFacts
+
+end PTX.Tests.TmaConsumer
