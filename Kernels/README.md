@@ -67,7 +67,7 @@ SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.js
 
 TwoThreadAdd 与 SimpleMegakernel 已在当前统一公共模型下完成全称正确性、逐 Pre 共同非空洞性和 Pre 可满足性，并通过完整回归。旧 Kernel.lean/Proof.lean 保留作历史对照，实际统一证明位于各自 UnifiedKernel.lean/UnifiedProof.lean。完整论文范围的模型/应用及语义对应仍未完成。
 
-Elementwise 从一开始使用公共模型，所有 PTX、语法树、专用规约和证明同目录保存；源码/准入/Pre 和实际轨迹已通过完整回归，全称正确性已通过完整回归；逐 Pre 非空洞性仍在编写，不计作闭环完成。只有全称正确性、每个 Pre 的合法完成执行和 Pre 实例全部通过，才更新完成数量。
+Elementwise 从一开始使用公共模型，所有 PTX、语法树、专用规约和证明同目录保存；源码/准入/Pre 和实际轨迹已通过完整回归，全称正确性已通过完整回归；逐 Pre 非空洞性和联合定理已通过完整回归，已计入迁移闭环。只有全称正确性、每个 Pre 的合法完成执行和 Pre 实例全部通过，才更新完成数量。
 
 各目录的 Ptx.lean 均由固定通用 parser 导出并检查源码哈希；语法绑定和实际执行/一致性证明是不同义务。更改 kernel.ptx 后使用本目录导出脚本更新；--check 仅核对不写入。
 
@@ -83,3 +83,5 @@ Elementwise 从一开始使用公共模型，所有 PTX、语法树、专用规�
 UnifiedKernel.lean/UnifiedProof.lean 是接入 Common.PTX 统一执行、Consistent、Observer 的模型和证明。
 kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一致性见证也放在该 Kernel 自己的 UnifiedProof.lean 中。
 只有通用且被实际证明需要的引理才放 Common；模型覆盖和完成状态见各目录 README 与 model-status.json。
+
+同一个 Kernel 的证明较长时，可以在其目录中分别保留 Proof.lean、CorrectnessProof.lean、NonvacuityProof.lean；PTX、模型、专用布局与所有证明仍同目录，不按证明阶段拆到 Common。

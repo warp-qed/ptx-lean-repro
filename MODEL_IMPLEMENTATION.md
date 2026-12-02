@@ -1,8 +1,8 @@
 # 完整论文模型重建
 
-当前状态：**完整论文复现仍在进行；TwoThreadAdd 与 SimpleMegakernel 已在统一公共模型当前准入范围内完成全称正确性、每个 Pre 输入的非空洞性和 Pre 可满足性证明。**
+当前状态：**完整论文复现仍在进行；TwoThreadAdd、SimpleMegakernel 与 Elementwise 已在统一公共模型当前准入范围内完成全称正确性、每个 Pre 输入的非空洞性和 Pre 可满足性证明。**
 
-公共 Consistent 将静态 KernelAdmitted 与原 ComponentConsistent 组合，保留同一图上的全部 22 个 CandidateConstraints 字段；未接入的指令/协议明确拒绝。基础、MMA、ldmatrix、WGMMA 和顺序组合的已开放范围见 model-status.json，不能把这些范围等同于论文全部机制已完成。Elementwise 的源码/ABI/准入/Pre 可满足性及实际轨迹已通过完整回归；全称正确性已通过完整回归，每输入非空洞性仍未完成。所有专用文件保存在其独立 Kernel 目录。
+公共 Consistent 将静态 KernelAdmitted 与原 ComponentConsistent 组合，保留同一图上的全部 22 个 CandidateConstraints 字段；未接入的指令/协议明确拒绝。基础、MMA、ldmatrix、WGMMA 和顺序组合的已开放范围见 model-status.json，不能把这些范围等同于论文全部机制已完成。Elementwise 的源码/ABI/准入/Pre 可满足性及实际轨迹已通过完整回归；全称正确性已通过完整回归，每输入非空洞性和联合定理已通过完整回归。所有专用文件保存在其独立 Kernel 目录。
 
 下文按阶段保留实现记录；较早的“尚未迁移”“尚无 Consistent”等状态只描述当时进度，以本页当前状态和 model-status.json 为准。
 
@@ -879,3 +879,13 @@ CorrectnessProof.lean 在同一公共执行图上完成：真实内存事件分�
 上述 Elementwise 全称正确性已于 2026-12-02T17:44:40.969903+00:00 通过完整隔离构建、源码对应、全部测试/六份 Kernel 证明文件和全项目定理公理依赖审计。覆盖任意 Pre 输入、实际完成的统一 Consistent 执行及任意合法观察域。逐 Pre 非空洞性尚未接入该检查点，迁移闭环数仍为 2；论文整体覆盖/语义对应仍未认证。
 
 字段计数修正：直接枚举 ComponentConsistency.lean，CandidateConstraints 实际共有 22 个字段。此前进度文字中的 23 为计数错误；模型字段没有删除或削弱，完整字段名记录在 model-status.json 的 unified_entry。
+
+### Elementwise 逐 Pre 非空洞性与联合闭环（已单独检查，待完整回归）
+
+NonvacuityProof.lean 构造每个 Pre 输入对应的实际 oracle、完成运行、全局观察域、实际写来源的 rf、逐字节 initial→唯一实际 store 的 co、空 sc 及所有构造匹配。逐项验证全部 22 个原 CandidateConstraints 字段、完整内存公理及同一图的因果关系；没有增设 kernel 特化 Consistent。joint_nonvacuity 与 correctness_and_nonvacuity 已单独通过 Lean 检查；待完整回归后再将迁移闭环数从 2 更新为 3。论文整体覆盖及语义对应认证仍未完成。
+
+### Elementwise：统一基础模型迁移闭环
+
+完整隔离回归于 2026-12-02T18:13:10.733181+00:00 通过，包含全部保留测试、七份 Kernel 证明文件及全项目公理依赖审计。Elementwise.universal_correctness、joint_nonvacuity 与 correctness_and_nonvacuity 均在同一公共模型下通过；见证满足完整 22 个 CandidateConstraints 字段，且对每个满足 Pre 的启动构造实际完整执行。Pre 的独立可满足性实例继续成立。
+
+当前正式迁移为 3 个 Kernel：自定义入门例 TwoThreadAdd，以及论文应用 SimpleMegakernel、Elementwise。论文七类应用中闭环 2 类，不把自定义例计为论文应用。全论文机制覆盖/语义对应标记仍为 false。后续实际依赖为 ScalarMatmul 的整数转换指令、实际循环与累积不变式；没有继续新增异步专题测试或见证。

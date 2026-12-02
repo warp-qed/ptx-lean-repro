@@ -365,3 +365,7 @@ global 空间，实际读取仍分别解析到已分配 shared 字节；lane 7 �
 这是发现的核心语义错误所需回归，没有新增异步程序、Observer 证明或异步存在性专题。
 
 完整论文模型、WGMMA 接入、多 Kernel 顺序组合、其余论文应用和整体语义对应认证仍未完成。
+
+### 当前闭环补充：Elementwise
+
+截至 2026-12-02T18:13:10.733181+00:00，TwoThreadAdd、SimpleMegakernel、Elementwise 已在同一准入公共模型下通过完整隔离回归及三项义务：任意 Consistent 且 Complete 执行的全称正确性、逐 Pre 的共同非空洞性、Pre 可满足性。Elementwise 的专用代码和三份证明均位于 Kernels/Elementwise；全部 22 项约束仍使用同一观察执行图和关系见证。正式迁移 3 个，其中论文应用 2 个。以上各节的待验收说明为当时检查点历史；当前准入及未完成范围以 model-status.json 为准，完整论文对应尚未认证。
