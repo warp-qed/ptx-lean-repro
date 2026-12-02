@@ -25,13 +25,14 @@ noncomputable def evalLdMatrix (s : MachineState) (geometry : LaunchGeometry)
     throw (.memory "ldmatrix destination registers must be distinct")
   let issuer := geometry.threadId thread
   let raw ← s.memoryPointer geometry thread spec.address
-  let address ← match environment.addressing.resolve issuer spec.space raw with
-    | some address => pure address
-    | none => throw (.memory "ambiguous ldmatrix row address")
-  if address.space != .shared issuer.cta then
-    throw (.memory "ldmatrix row must belong to the executing CTA")
+  let address := environment.addressing.resolve issuer spec.space raw
   if issuer.lane.val < 8 * spec.count.registers then
-    if raw.toNat % 16 != 0 || address.offset.toNat % 16 != 0 then
+    let row ← match address with
+      | some row => pure row
+      | none => throw (.memory "ambiguous ldmatrix row address")
+    if row.space != .shared issuer.cta then
+      throw (.memory "ldmatrix row must belong to the executing CTA")
+    if raw.toNat % 16 != 0 || row.offset.toNat % 16 != 0 then
       throw (.memory "ldmatrix m8n8 row requires 16-byte alignment")
   let order ← readEventOrder oracle s.query (2 * spec.count.registers)
   let values ← traverseFin spec.count.registers (fun i => do

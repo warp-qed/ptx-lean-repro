@@ -9,10 +9,10 @@ def ldMatrixComponentIndex (count : LdMatrixCount)
 
 def ldMatrixExpectedAddress (count : LdMatrixCount) (transpose : Bool)
     (lane : Fin 32) (matrix : Fin count.registers) (half : Fin 2)
-    (rowAddresses : Fin 32 → ByteAddress) : ByteAddress :=
+    (rowAddresses : Fin 32 → Option ByteAddress) : Option ByteAddress :=
   let selection := ldMatrixSelection count transpose lane matrix half
-  let row := rowAddresses selection.addressLane
-  ⟨row.space, row.offset + BitVec.ofNat 64 (2 * selection.column.val)⟩
+  (rowAddresses selection.addressLane).map (fun row =>
+    ⟨row.space, row.offset + BitVec.ofNat 64 (2 * selection.column.val)⟩)
 
 structure LdMatrixMatching where
   generation : Nat → Nat
@@ -54,10 +54,12 @@ or follow an invented common stride. ldmatrix adds no memory barrier. -/
 structure LdMatrixProtocol (g : ExecutionGraph Byte) (geometry : LaunchGeometry)
     (matching : LdMatrixMatching) : Prop where
   form : ∀ id point record, g.ldMatrix? id = some (point, record) →
-    record.format.isHalf = true ∧ record.address.space = .shared point.thread.cta
+    record.format.isHalf = true ∧
+      (point.thread.lane.val < 8 * record.count.registers →
+        ∃ address,record.address=some address ∧ address.space=.shared point.thread.cta)
   rowAlignment : ∀ id point record, g.ldMatrix? id = some (point, record) →
     point.thread.lane.val < 8 * record.count.registers →
-    record.address.offset.toNat % 16 = 0
+    ∀ address,record.address=some address → address.offset.toNat % 16 = 0
   complete : ∀ id point record, g.ldMatrix? id = some (point, record) →
     ∃ group, g.validLdMatrixGroup matching id point record group ∧
       ∀ lane, (group.point lane).thread ∈ geometry.threads
@@ -69,7 +71,7 @@ structure LdMatrixProtocol (g : ExecutionGraph Byte) (geometry : LaunchGeometry)
     g.po a b → matching.generation a < matching.generation b
   sources : ∀ id point record group, g.ldMatrix? id = some (point, record) →
     g.validLdMatrixGroup matching id point record group →
-    ∀ matrix half, record.source (ldMatrixComponentIndex record.count matrix half) =
+    ∀ matrix half, some (record.source (ldMatrixComponentIndex record.count matrix half)) =
       ldMatrixExpectedAddress record.count record.transpose point.thread.lane matrix half
         (fun lane => (group.record lane).address)
 
@@ -80,19 +82,24 @@ theorem ldMatrix_source_has_actual_supplier (g : ExecutionGraph Byte)
     (h : g.ldMatrix? id = some (point, record))
     (matrix : Fin record.count.registers) (half : Fin 2) :
     let selection := ldMatrixSelection record.count record.transpose point.thread.lane matrix half
-    ∃ supplier supplierPoint supplierRecord,
+    ∃ supplier supplierPoint supplierRecord address,
       g.ldMatrix? supplier = some (supplierPoint, supplierRecord) ∧
       supplierPoint.thread.lane = selection.addressLane ∧
+      supplierRecord.address = some address ∧
       record.source (ldMatrixComponentIndex record.count matrix half) =
-        ⟨supplierRecord.address.space,
-          supplierRecord.address.offset + BitVec.ofNat 64 (2 * selection.column.val)⟩ := by
+        ⟨address.space,address.offset + BitVec.ofNat 64 (2*selection.column.val)⟩ := by
   dsimp only
-  obtain ⟨group, hvalid, _⟩ := rules.complete id point record h
-  let selection := ldMatrixSelection record.count record.transpose point.thread.lane matrix half
-  have hmember := hvalid selection.addressLane
-  refine ⟨group.id selection.addressLane, group.point selection.addressLane,
-    group.record selection.addressLane, hmember.1, hmember.2.2.2.1, ?_⟩
-  exact rules.sources id point record group h hvalid matrix half
+  obtain ⟨group,hvalid,_⟩:=rules.complete id point record h
+  let selection:=ldMatrixSelection record.count record.transpose point.thread.lane matrix half
+  have member:=hvalid selection.addressLane
+  have source:=rules.sources id point record group h hvalid matrix half
+  cases address : (group.record selection.addressLane).address with
+  | none=>
+    simp [ldMatrixExpectedAddress,selection,address] at source
+  | some row=>
+    refine ⟨group.id selection.addressLane,group.point selection.addressLane,
+      group.record selection.addressLane,row,member.1,member.2.2.2.1,address,?_⟩
+    exact Option.some.inj (by simpa [ldMatrixExpectedAddress,selection,address] using source)
 
 end ExecutionGraph
 end PTX.Model

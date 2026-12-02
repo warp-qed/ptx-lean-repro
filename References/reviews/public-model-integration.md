@@ -1,3 +1,24 @@
+# 当前公共模型接入与证明闭环
+
+核验时间：2026-12-02T14:50:16.278669+00:00。完整隔离回归通过；以下是当前状态。后文保留早期阶段的审计记录，出现的“迁移 0”或“尚无全称证明”仅描述当时阶段。
+
+| 机制 | 当前统一入口 | 实际缺口 |
+| --- | --- | --- |
+| 整数/谓词、普通标量访存、整数原子 | 已准入，共享同一 step/run、图与一致性见证 | 标量浮点准入及浮点常量前端尚待接入 |
+| Consistent / ComponentConsistent | Consistent = KernelAdmitted ∧ ComponentConsistent；全部 CandidateConstraints 字段保留 | 完整论文能力和 PTX/硬件语义对应仍未认证 |
+| 同步 MMA | half/bfloat m16n8k16、真实寄存器/Oracle/32 线程协议、完成执行中的实际事件已接入 | Ampere 应用尚需同步/复制准入与完整 Kernel 证明 |
+| ldmatrix | m8n8.b16 x1/x2/x4、转置、显式 half 解释、实际读源与供应者协议已接入 | sm80+ 目标范围已记录；完整 source/target/UB 对应仍待复核 |
+| CTA barrier、shuffle、fence/proxy | 组件执行及协议保留 | 尚未准入；不得省略协议后放行 |
+| cp.async、bulk、TMA、mbarrier | 既有已验证执行/数据/完成语义和测试全部保留 | 暂停非必要扩展；应用实际依赖时接入 |
+| WGMMA | 后台、描述符/布局、128 线程协议、实际同步保护及结果规则保留 | 统一准入、实际求值/图连接与 Hopper 端到端证明未闭环 |
+| 多 Kernel 顺序组合 | 尚无已验证公共实现 | 独立草稿不计入已完成覆盖；须保留 tensormap 边界例外 |
+
+已迁移 **2 个 Kernel**：TwoThreadAdd、SimpleMegakernel。两者各自具备全称正确性、每个满足 Pre 的启动的同图一致且完成执行见证，以及 Pre 可满足性；本次模型扩展后已重新检查。旧 Kernel 的各部分仍放在各自目录。
+
+ldmatrix 核心修正：未供应行地址的 sm80+ 线程保留真实可选地址解析，允许闲置操作数不是 shared 地址；所有被实际使用的数据访问继续检查分配、空间、所有权和对齐。此修正不开放 sm75，也不声称已经证明外部 UB 前提。
+
+## 历史审计与实现证据
+
 # 公共 PTX 模型接入审查与迁移优先级
 
 范围：全部 Common/**/*.lean，逐项见下表和[机器清单](../public-model-inventory.json)。
@@ -69,7 +90,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.Functions](../../Common/Functions.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Address](../../Common/PTX/Address.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Addressing](../../Common/PTX/Addressing.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
-| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/atomic接入；其他协议明确拒绝 |
+| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留 |
 | [Common.PTX.Arithmetic](../../Common/PTX/Arithmetic.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
 | [Common.PTX.AsyncCompletionProvenance](../../Common/PTX/AsyncCompletionProvenance.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.AsyncCopy](../../Common/PTX/AsyncCopy.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
@@ -88,7 +109,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.Communication](../../Common/PTX/Communication.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Completion](../../Common/PTX/Completion.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.ComponentConsistency](../../Common/PTX/ComponentConsistency.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
-| [Common.PTX.Consistency](../../Common/PTX/Consistency.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/atomic接入；其他协议明确拒绝 |
+| [Common.PTX.Consistency](../../Common/PTX/Consistency.lean) | 是 | 统一基础准入 | 整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留 |
 | [Common.PTX.CopyAwareCausality](../../Common/PTX/CopyAwareCausality.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.CopyMBarrier](../../Common/PTX/CopyMBarrier.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.CopyMBarrierDataRules](../../Common/PTX/CopyMBarrierDataRules.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
@@ -102,9 +123,9 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.Finite](../../Common/PTX/Finite.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Instruction](../../Common/PTX/Instruction.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
 | [Common.PTX.Launch](../../Common/PTX/Launch.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
-| [Common.PTX.LdMatrixMachine](../../Common/PTX/LdMatrixMachine.lean) | 是 | ldmatrix | 后台/供应者与32线程协议存在；decoder与统一准入未接入 |
-| [Common.PTX.LdMatrixProtocol](../../Common/PTX/LdMatrixProtocol.lean) | 是 | ldmatrix | 后台/供应者与32线程协议存在；decoder与统一准入未接入 |
-| [Common.PTX.LdMatrixTypes](../../Common/PTX/LdMatrixTypes.lean) | 是 | ldmatrix | 后台/供应者与32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.LdMatrixMachine](../../Common/PTX/LdMatrixMachine.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.LdMatrixProtocol](../../Common/PTX/LdMatrixProtocol.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.LdMatrixTypes](../../Common/PTX/LdMatrixTypes.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
 | [Common.PTX.MBarrierCounts](../../Common/PTX/MBarrierCounts.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.MBarrierLife](../../Common/PTX/MBarrierLife.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
 | [Common.PTX.MBarrierMachine](../../Common/PTX/MBarrierMachine.lean) | 是 | 保留异步扩展 | 执行/数据/协议/完成规则与验证保留；基础准入暂拒绝，暂停非必要扩展 |
@@ -117,10 +138,10 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.MemoryDataRules](../../Common/PTX/MemoryDataRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
 | [Common.PTX.MemoryLaws](../../Common/PTX/MemoryLaws.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.MemorySpaceRules](../../Common/PTX/MemorySpaceRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
-| [Common.PTX.MmaFragments](../../Common/PTX/MmaFragments.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
-| [Common.PTX.MmaMachine](../../Common/PTX/MmaMachine.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
-| [Common.PTX.MmaProtocol](../../Common/PTX/MmaProtocol.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
-| [Common.PTX.MmaTypes](../../Common/PTX/MmaTypes.lean) | 是 | MMA | 后台/fragment/32线程协议存在；decoder与统一准入未接入 |
+| [Common.PTX.MmaFragments](../../Common/PTX/MmaFragments.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.MmaMachine](../../Common/PTX/MmaMachine.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.MmaProtocol](../../Common/PTX/MmaProtocol.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
+| [Common.PTX.MmaTypes](../../Common/PTX/MmaTypes.lean) | 是 | 统一矩阵机制 | 支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入 |
 | [Common.PTX.Observation](../../Common/PTX/Observation.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Observer](../../Common/PTX/Observer.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Ordering](../../Common/PTX/Ordering.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
@@ -131,7 +152,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.RegisterAccess](../../Common/PTX/RegisterAccess.lean) | 是 | 寄存器依赖 | 真实寄存器访问描述，WGMMA保护使用；不生成同步 |
 | [Common.PTX.RelationWellFormed](../../Common/PTX/RelationWellFormed.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Relations](../../Common/PTX/Relations.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
-| [Common.PTX.RunEventRules](../../Common/PTX/RunEventRules.lean) | 是 | 来源引理 | 基础准入内真实step/run事件前缀与成员关系；TwoThreadAdd参数读取实际需要 |
+| [Common.PTX.RunEventRules](../../Common/PTX/RunEventRules.lean) | 是 | 来源引理 | 从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序 |
 | [Common.PTX.RunRules](../../Common/PTX/RunRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
 | [Common.PTX.Scope](../../Common/PTX/Scope.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Shuffle](../../Common/PTX/Shuffle.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
@@ -308,3 +329,28 @@ WGMMA、其他尚未接入协议和顺序组合仍未完成；既有异步语义
 
 
 同步 MMA 的真实数据/寄存器/协议连接、固定形式准入和 entry 源码解码，以及原有全部组件与两个 Kernel 的闭环，已于 2026-12-02T13:02:25.784572+00:00 通过完整隔离回归。ldmatrix 仍未开放准入：在接入前须修正其对 sm_80+ 非供地址线程的额外地址检查；相关规范见 NVIDIA PTX 9.4 §9.7.16.5.15。完整论文覆盖及语义对应认证仍未完成。
+
+
+### ldmatrix 实际数据连接及 sm_80+ 未用行地址修正（待完整回归）
+
+按 NVIDIA PTX 9.4 §9.7.16.5.15，x1/x2 只有低位供行线程提供矩阵行地址；
+要求全部线程持有有效地址的附加说明针对 sm_75 及以下。当前论文 Ampere/Hopper 范围按
+sm_80+ 处理：LdMatrixRecord 保留真实的 Option ByteAddress 解析结果，后台只在供行线程
+检查解析、shared::cta 归属和 16 字节对齐。供应者协议使用 Option 映射，将真实读取地址
+绑定到实际供行事件；不会把未使用地址重解释成伪造的 shared 地址。
+这不是 sm_75 ISA UB 前提的证明，完整目标/源码/UB 对应层仍需复核。
+
+Common/PTX/LdMatrixDataRules.lean 从实际 evalLdMatrix 提取全部头部检查、真实 event-order
+查询、逐个 packed-half 查询、逐个地址/内存构造、完整读事件和写回寄存器，并有反向求值证明。
+MmaExecutionRules 将任意完成执行的实际 MMA 前缀连到同一 Consistent 见证中的 32-lane 协议。
+RunEventRules 已对真实 ldmatrix 成功求值证明事件前缀保持。统一准入保留全部
+CandidateConstraints.ldMatrix，接受后台支持的 m8n8.b16 x1/x2/x4、generic/shared::cta、
+f16/bf16 符号解释形式，拒绝其他尚未支持的形式。
+
+Frontend/MatrixContext.lean 的 decodeFlatEntryBodyWithModel 显式接收符号 half 解释。
+该元数据只有 FloatFormat，不能传入内存值、矩阵或期望输出；缺失解释会报错。
+Tests/Execution/LdMatrixUnusedRow.lean 构造一次真实 x1 成功求值：lane 31 的未用行指针落在
+global 空间，实际读取仍分别解析到已分配 shared 字节；lane 7 的相同非法供行指针继续被拒绝。
+这是发现的核心语义错误所需回归，没有新增异步程序、Observer 证明或异步存在性专题。
+
+完整论文模型、WGMMA 接入、多 Kernel 顺序组合、其余论文应用和整体语义对应认证仍未完成。

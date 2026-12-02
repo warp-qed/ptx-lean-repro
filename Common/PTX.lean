@@ -70,3 +70,5 @@ import Common.PTX.AtomicOrderingRules
 import Common.PTX.FiniteRules
 import Common.PTX.MatrixRegisterRules
 import Common.PTX.MmaDataRules
+import Common.PTX.LdMatrixDataRules
+import Common.PTX.MmaExecutionRules

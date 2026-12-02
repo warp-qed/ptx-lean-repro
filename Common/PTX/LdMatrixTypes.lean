@@ -38,7 +38,9 @@ structure LdMatrixRecord where
   count : LdMatrixCount
   transpose : Bool
   format : FloatFormat
-  address : ByteAddress
+  /-- Only row-supplying lanes consume this address on sm_80+.
+  An unused generic operand can fail to resolve without making the load fail. -/
+  address : Option ByteAddress
   source : Fin (2 * count.registers) → ByteAddress
   values : Fin count.registers → Fin 2 → ℝ
 

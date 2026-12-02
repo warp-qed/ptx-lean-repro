@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "c2ae6814922a8f8b05ead4350a3b71f5e4e75222",
+  "snapshot_base_commit": "0de8bf8b2e0b15a9315979aca2f8204555d23b0c",
   "audit_kind": "all public Common modules: dependency, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification",
   "modules": [
     {
@@ -41,10 +41,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "b819de9fb2d76490cd81cbc4aa73f480d38d7d249c4c944fd8944f7a6f45f4c0",
+      "source_sha256": "a1aba59b5dc0199f803211b77e3f8479dc22f0ab3e43436426444ba36f627027",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "整数/谓词/标量访存/atomic 与支持的同步 m16n8k16 MMA 接入；其他未完成协议明确拒绝",
+      "assessment": "整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -317,7 +317,7 @@
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "整数/谓词/标量访存/atomic 与支持的同步 m16n8k16 MMA 接入；其他未完成协议明确拒绝",
+      "assessment": "整数/谓词/标量访存/integer atomic，以及已接入的同步 MMA 与 ldmatrix；其他未完成指令/协议明确拒绝；全部组件约束保留",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Admission",
@@ -513,12 +513,28 @@
       ]
     },
     {
+      "module": "Common.PTX.LdMatrixDataRules",
+      "path": "Common/PTX/LdMatrixDataRules.lean",
+      "public_root_reachable": true,
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
+      "semantic_correspondence_certified": false,
+      "source_sha256": "47ba2a0b3b64997a508af3733c9069ad66c66db7b186dc7f481072815a5fa7e2",
+      "imports": [
+        "Common.PTX.LdMatrixMachine",
+        "Common.PTX.LdMatrixProtocol",
+        "Common.PTX.FiniteRules",
+        "Common.PTX.MatrixRegisterRules",
+        "Common.PTX.MemoryAccessRules"
+      ]
+    },
+    {
       "module": "Common.PTX.LdMatrixMachine",
       "path": "Common/PTX/LdMatrixMachine.lean",
-      "source_sha256": "1f9c9e4c7cb8aeb5ca1f080e15d8e478a9f36ba1487bb4d2d21b3df1ad160ff0",
+      "source_sha256": "626fd946d789a18a3fdc039f5bef4eb4c6414d1a99e5e7b942fed84561c971bf",
       "public_root_reachable": true,
-      "integration_group": "ldmatrix",
-      "assessment": "后台/供应者与32线程协议存在；decoder与统一准入未接入",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Memory",
@@ -528,10 +544,10 @@
     {
       "module": "Common.PTX.LdMatrixProtocol",
       "path": "Common/PTX/LdMatrixProtocol.lean",
-      "source_sha256": "e33c432a779e217d0b218e77d1e442aaed8e2229ac1beec072f82bc8504b3a38",
+      "source_sha256": "c43f11916ed6384702b043a85c7b34dd4df8bbc5f0fadba6c6f112abd1514633",
       "public_root_reachable": true,
-      "integration_group": "ldmatrix",
-      "assessment": "后台/供应者与32线程协议存在；decoder与统一准入未接入",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Ordering",
@@ -541,10 +557,10 @@
     {
       "module": "Common.PTX.LdMatrixTypes",
       "path": "Common/PTX/LdMatrixTypes.lean",
-      "source_sha256": "c9563051fa1c9ddd94a4f647e53254c95ca9658214ed3c833c8cecfaf9f81e18",
+      "source_sha256": "df0b12a2d1c9376fdbd8710527cd4e16ab1f2afa55254987104a9879fa83397c",
       "public_root_reachable": true,
-      "integration_group": "ldmatrix",
-      "assessment": "后台/供应者与32线程协议存在；decoder与统一准入未接入",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Packing",
@@ -633,10 +649,10 @@
       "module": "Common.PTX.MatrixRegisterRules",
       "path": "Common/PTX/MatrixRegisterRules.lean",
       "public_root_reachable": true,
-      "integration_group": "矩阵求值数据连接",
-      "assessment": "实际 MMA 数据、事件或寄存器连接需要的通用定义和引理；待本轮完整回归",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
-      "source_sha256": "73bd2bb898929a97de6cdba9ea13dc1548937b42eb263cf0d1950d2175816f39",
+      "source_sha256": "723ce3cc2deee856f06bdd9a45fc373576b5c616e0389b3adf7d508fb425f27f",
       "imports": [
         "Common.PTX.MmaMachine",
         "Mathlib.Data.List.Nodup"
@@ -722,8 +738,8 @@
       "module": "Common.PTX.MmaDataRules",
       "path": "Common/PTX/MmaDataRules.lean",
       "public_root_reachable": true,
-      "integration_group": "矩阵求值数据连接",
-      "assessment": "实际 MMA 数据、事件或寄存器连接需要的通用定义和引理；待本轮完整回归",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "source_sha256": "2d0f5ccbca2264536a79890f8421dba0f1ae6f07fd7542753a8df56c0cfa5727",
       "imports": [
@@ -733,12 +749,27 @@
       ]
     },
     {
+      "module": "Common.PTX.MmaExecutionRules",
+      "path": "Common/PTX/MmaExecutionRules.lean",
+      "public_root_reachable": true,
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
+      "semantic_correspondence_certified": false,
+      "source_sha256": "3b839a7e30e63519e06903cd6d2b9f29547c91afbe704ca0c776ef4fd6e2d542",
+      "imports": [
+        "Common.PTX.Consistency",
+        "Common.PTX.RunEventRules",
+        "Common.PTX.RunRules",
+        "Common.PTX.MmaDataRules"
+      ]
+    },
+    {
       "module": "Common.PTX.MmaFragments",
       "path": "Common/PTX/MmaFragments.lean",
       "source_sha256": "671c28dc058eb786485c7a8c1d2b25110b1a31dbaed59a6f589c81e92c497a26",
       "public_root_reachable": true,
-      "integration_group": "MMA",
-      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Packing"
@@ -749,8 +780,8 @@
       "path": "Common/PTX/MmaMachine.lean",
       "source_sha256": "8c71b47ab4fc74443a3109590ea32bf9a75343c5da753026ef9167b70b9999d1",
       "public_root_reachable": true,
-      "integration_group": "MMA",
-      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Machine",
@@ -762,8 +793,8 @@
       "path": "Common/PTX/MmaProtocol.lean",
       "source_sha256": "160be178156d533a58a7685222f3680afa10c50b07dea4ef1d301ef4a4040b83",
       "public_root_reachable": true,
-      "integration_group": "MMA",
-      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Ordering",
@@ -775,8 +806,8 @@
       "path": "Common/PTX/MmaTypes.lean",
       "source_sha256": "8a3dea99327b26a0fb9fce182e2befe3c0c1da05c95425798d12c520566c4df8",
       "public_root_reachable": true,
-      "integration_group": "MMA",
-      "assessment": "后台/实际数据/fragment/32线程协议、entry decoder 与固定形式准入已连接；完整回归与语义对应仍待确认",
+      "integration_group": "统一矩阵机制",
+      "assessment": "支持的 m16n8k16 MMA 或 m8n8.b16 ldmatrix 已接入实际求值、事件及统一协议；ldmatrix 的 half 解释为显式元数据；WGMMA 仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.MmaFragments"
@@ -923,14 +954,15 @@
       "module": "Common.PTX.RunEventRules",
       "path": "Common/PTX/RunEventRules.lean",
       "integration_group": "来源引理",
-      "assessment": "基础准入内真实step/run事件前缀与成员关系；TwoThreadAdd参数读取实际需要",
+      "assessment": "从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序",
       "semantic_correspondence_certified": false,
-      "source_sha256": "32c733b0f0e1104839b38c3a01cf03c1aeb694e98427008cdf4daf217e6697df",
+      "source_sha256": "3e66ae3fd293efc9c67de2598d52622b1d03cdf2fad39e7bd5cd3b9e49bdb595",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
         "Common.PTX.MemoryDataRules",
-        "Common.PTX.MmaDataRules"
+        "Common.PTX.MmaDataRules",
+        "Common.PTX.LdMatrixDataRules"
       ]
     },
     {
@@ -1304,7 +1336,7 @@
     {
       "module": "Common.PTX",
       "path": "Common/PTX.lean",
-      "source_sha256": "914d87866123d9743edd087e188af414cccef3ee64a1d7f8663675913ec474e0",
+      "source_sha256": "6d99b4cafbd6516304431cfd2e3c96acccd6c360e37d29279fda330a45e4b54e",
       "public_root_reachable": true,
       "integration_group": "公共入口",
       "assessment": "导入模型；不等于完成支持范围",
@@ -1379,8 +1411,11 @@
         "Common.PTX.AtomicOrderingRules",
         "Common.PTX.FiniteRules",
         "Common.PTX.MatrixRegisterRules",
-        "Common.PTX.MmaDataRules"
+        "Common.PTX.MmaDataRules",
+        "Common.PTX.LdMatrixDataRules",
+        "Common.PTX.MmaExecutionRules"
       ]
     }
-  ]
+  ],
+  "last_full_regression_utc": "2026-12-02T14:50:16.278669+00:00"
 }

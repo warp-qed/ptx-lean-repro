@@ -81,6 +81,11 @@ def foundationMmaForm (spec : Mma16816Instruction) : Bool :=
     (List.finRange 2).all (fun i=>match spec.b i with | .register _=>true | _=>false) &&
     (List.finRange 4).all (fun i=>match spec.accumulator i with | .register _=>true | _=>false)
 
+def foundationLdMatrixForm (spec : LdMatrixInstruction) : Bool :=
+  spec.format.isHalf &&
+    (spec.space == .generic || spec.space == .sharedCTA) &&
+    decide (((List.finRange spec.count.registers).map spec.destination).Nodup)
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -100,7 +105,8 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .wgmma .. | .wgmmaFence => some "WGMMA protocol admission has not been connected"
   | .mma16816 spec =>
       if foundationMmaForm spec then none else some "unsupported synchronous m16n8k16 form"
-  | .ldMatrix .. => some "ldmatrix protocol admission has not been connected"
+  | .ldMatrix spec =>
+      if foundationLdMatrixForm spec then none else some "unsupported m8n8.b16 ldmatrix form"
   | .asyncCommit .. | .asyncWait .. => some "async group admission has not been connected"
   | .fence .. | .proxyFence .. | .aliasFence =>
       some "fence/proxy/alias admission has not been connected"

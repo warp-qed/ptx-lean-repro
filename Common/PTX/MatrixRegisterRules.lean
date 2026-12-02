@@ -52,3 +52,15 @@ theorem writeRegisters_lookup (s : MachineState) (n : Nat)
 
 #print axioms writeRegisters_lookup
 end PTX.Model.MachineState
+
+namespace PTX.Model.MachineState
+theorem writeRegisters_events (s : MachineState) (n : Nat) (destination : Fin n → Register)
+    (values : Fin n → Scalar) : (s.writeRegisters n destination values).events=s.events := by
+  unfold writeRegisters
+  generalize List.finRange n=registers
+  induction registers generalizing s with
+  | nil=>rfl
+  | cons i rest ih=>exact ih (s.write (destination i) (values i))
+
+#print axioms writeRegisters_events
+end PTX.Model.MachineState

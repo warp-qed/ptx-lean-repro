@@ -808,3 +808,28 @@ WGMMA、其他尚未接入协议和顺序组合仍未完成；既有异步语义
 
 
 同步 MMA 的真实数据/寄存器/协议连接、固定形式准入和 entry 源码解码，以及原有全部组件与两个 Kernel 的闭环，已于 2026-12-02T13:02:25.784572+00:00 通过完整隔离回归。ldmatrix 仍未开放准入：在接入前须修正其对 sm_80+ 非供地址线程的额外地址检查；相关规范见 NVIDIA PTX 9.4 §9.7.16.5.15。完整论文覆盖及语义对应认证仍未完成。
+
+
+### ldmatrix 实际数据连接及 sm_80+ 未用行地址修正（待完整回归）
+
+按 NVIDIA PTX 9.4 §9.7.16.5.15，x1/x2 只有低位供行线程提供矩阵行地址；
+要求全部线程持有有效地址的附加说明针对 sm_75 及以下。当前论文 Ampere/Hopper 范围按
+sm_80+ 处理：LdMatrixRecord 保留真实的 Option ByteAddress 解析结果，后台只在供行线程
+检查解析、shared::cta 归属和 16 字节对齐。供应者协议使用 Option 映射，将真实读取地址
+绑定到实际供行事件；不会把未使用地址重解释成伪造的 shared 地址。
+这不是 sm_75 ISA UB 前提的证明，完整目标/源码/UB 对应层仍需复核。
+
+Common/PTX/LdMatrixDataRules.lean 从实际 evalLdMatrix 提取全部头部检查、真实 event-order
+查询、逐个 packed-half 查询、逐个地址/内存构造、完整读事件和写回寄存器，并有反向求值证明。
+MmaExecutionRules 将任意完成执行的实际 MMA 前缀连到同一 Consistent 见证中的 32-lane 协议。
+RunEventRules 已对真实 ldmatrix 成功求值证明事件前缀保持。统一准入保留全部
+CandidateConstraints.ldMatrix，接受后台支持的 m8n8.b16 x1/x2/x4、generic/shared::cta、
+f16/bf16 符号解释形式，拒绝其他尚未支持的形式。
+
+Frontend/MatrixContext.lean 的 decodeFlatEntryBodyWithModel 显式接收符号 half 解释。
+该元数据只有 FloatFormat，不能传入内存值、矩阵或期望输出；缺失解释会报错。
+Tests/Execution/LdMatrixUnusedRow.lean 构造一次真实 x1 成功求值：lane 31 的未用行指针落在
+global 空间，实际读取仍分别解析到已分配 shared 字节；lane 7 的相同非法供行指针继续被拒绝。
+这是发现的核心语义错误所需回归，没有新增异步程序、Observer 证明或异步存在性专题。
+
+完整论文模型、WGMMA 接入、多 Kernel 顺序组合、其余论文应用和整体语义对应认证仍未完成。

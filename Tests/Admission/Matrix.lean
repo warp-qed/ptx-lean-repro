@@ -13,6 +13,16 @@ theorem mma_wrong_format_rejected :
 theorem mma_literal_input_rejected :
     foundationMmaForm {validSpec with a:=fun _=>.immediate (.bits 32 0)}=false := rfl
 
+def ldValid : LdMatrixInstruction :=
+  ⟨.four,false,.f16,.sharedCTA,⟨.register 0,0⟩,fun i=>1+i.val⟩
+theorem ld_supported_form_admitted : foundationLdMatrixForm ldValid=true := rfl
+theorem ld_wrong_format_rejected :
+    foundationLdMatrixForm {ldValid with format:=.f32}=false := rfl
+theorem ld_global_space_rejected :
+    foundationLdMatrixForm {ldValid with space:=.global}=false := rfl
+theorem ld_duplicate_destination_rejected :
+    foundationLdMatrixForm {ldValid with destination:=fun _=>1}=false := rfl
+
 end Tests.MatrixAdmission
 
 end PTX.Model
