@@ -67,6 +67,9 @@
 | WitnessIterationProof.lean | 完整实际单key正向执行与查询、地址、在线不变量递推；不预设Consistent或Complete |
 | WitnessLoopProof.lean | 对每个原Pre构造所有线程有限退出的ExecutionCandidate，包括越界提前退出 |
 | WitnessObservationProof.lean | Q/K/V/O全部全局分配的完整有效观察域与ObservedExecution候选；尚未证明其Consistent |
+| WitnessTraceProof.lean | 构造候选的精确实际事件与指令时钟：D循环、单key、N循环、最终store/exit及越界退出 |
+| WitnessEventProof.lean | 从真实run推出所有事件的完整分类、基本类型、归属和无release属性；分类不是额外执行前提 |
+| WitnessReadProof.lean | 参数和Q/K/V实际载荷等于原Pre初始字节；同一ObservedExecution上的所有read分为原始初始值读或有效Observer读 |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
@@ -104,3 +107,5 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 全称正确性检查点：已专项证明任意满足原Pre的输入、任意Consistent且Complete的候选执行及有效Observer域，其最终观测满足attention的Post。此检查点于 2026-12-03T02:34:37.944751+00:00 通过完整证明回归；只使用原有22项同图约束，未把期望读取加入前提。逐Pre同图非空洞性尚未完成，Pre可满足性已有；迁移闭环仍为4。为非空洞性构造的显式Oracle及参数前缀已专项通过，但不被全称定理假设。
 
 逐Pre完成执行检查点：已专项构造满足原Pre的任意输入对应的有限真实执行（活动与越界线程均退出），并构造覆盖Q/K/V/O全部已分配全局字节的有效观察域。此检查点待完整证明回归。该结果只证明Complete及合法观察域；仍需对同一个ObservedExecution证明全部22项CandidateConstraints，才能得到联合非空洞性。此前全称正确性已通过完整回归；迁移闭环仍为4。
+
+同图事件/读取检查点：已专项证明构造候选的精确实际事件和时钟，参数、D/N循环、最终写入和提前退出均覆盖；从run推出所有事件分类和归属，未假定新的事件模型。所有原始参数/Q/K/V读取载荷由原Pre初始字节推出，整张ObservedExecution的读取分类已经连接。此检查点待完整证明回归。仍需证明程序点唯一性/顺序，构造RF/CO并满足全部22项同图约束；联合非空洞性和迁移闭环尚未完成。
