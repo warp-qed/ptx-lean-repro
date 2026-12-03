@@ -93,3 +93,5 @@ kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一
 [AmpereTiledMatmul](AmpereTiledMatmul/README.md) 接入中。它的 PTX、Ptx.lean、Kernel.lean、Proof.lean、导出/检查脚本和说明全部位于该目录；源码/准入/Pre/布局及实际参数事件的阶段检查不等于端到端闭环。正式迁移仍为4个。
 
 [FlashAttention](FlashAttention/README.md) 已加入工作树：独立74指令源码、公共模型、48字节 ABI、Pre/数学在线不变式、真实8参数前缀及任意有限实际运行的访存宽度/对齐不变式，均在本 Kernel 目录。noMixed、真实循环全称 Post 和逐 Pre 同图非空洞性尚未完成，不计入迁移数；当前仍为4个闭环、论文应用3/7类。此源码/组件检查点于 2026-12-03T00:00:49.848109+00:00 通过完整隔离回归。
+
+FlashAttention 实际内存事件已接到线程退出与公共 API 完成因果；先证明任意完整运行的 noMixed，再从原有统一 Consistent 恢复全部8参数及寄存器，实际坐标前缀也已专项检查。未新增约束、未改变 Pre 或解释器、未预设期望读值；此检查点于 2026-12-03T00:27:28.649053+00:00 通过完整隔离回归。两层循环全称输出和逐 Pre 同图非空洞性仍未完成，迁移数仍为4。

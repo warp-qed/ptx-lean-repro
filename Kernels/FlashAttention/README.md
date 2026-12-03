@@ -39,7 +39,12 @@
 | Ptx.lean | 固定 parser 生成的完整源码 AST |
 | Kernel.lean | 公共指令 program、启动/内存/48字节 ABI、Pre/Post 以及参数前缀定义 |
 | Proof.lean | 源码对应、准入、Pre 可满足性、在线 softmax 数学不变式及真实参数读取 |
-| MemoryRegimeProof.lean | 任意实际有限运行的访存空间、宽度及对齐不变式；最终 noMixed 尚未完成 |
+| MemoryRegimeProof.lean | 任意实际有限运行的访存空间、宽度及对齐不变式 |
+| MemoryOriginProof.lean | 任意实际运行中内存事件的线程/动态序号、退出事件及先后关系 |
+| MemoryWellFormedProof.lean | 实际解释器产生的每个内存操作均满足 wellFormed |
+| MemoryGraphProof.lean | 整图事件分类、API 完成因果、参数无写/无竞争及 noMixed |
+| ParameterValueProof.lean | 从统一 Consistent 的内存公理恢复8个参数及实际寄存器值 |
+| CoordinateProof.lean | 真实八条坐标指令、有限前缀及参数寄存器保持 |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
@@ -57,8 +62,8 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 5. 对任意 oracle、任意有限步数，实际执行保持只读参数访问或对齐的4字节全局访问。
    这一步不假设参数已正确，也不假设内存一致性或 noMixed。
 
-仍缺实际访存与退出/API/Observer 的整图连接、noMixed 及参数值恢复，
-两层实际循环的输入值/累加不变式，以及最终全称 Post 和逐 Pre 同图非空洞性。
+实际访存到退出/API/Observer 的整图连接已于 2026-12-03T00:27:28.649053+00:00 通过完整回归：不假设 Pre 或参数读值，先由实际运行证明 noMixed，再启用原有内存公理；参数区域无写且不受 taint，八个真实参数值（包括 Scale）由初始字节恢复。实际寄存器和坐标前缀也已连接。
+这一检查点完整回归已通过。仍缺实际分发和两层循环的输入值/累加不变式，以及最终全称 Post 和逐 Pre 同图非空洞性。
 数学在线不变式不能代替这些运行证明。
 上述检查点完整回归通过；此阶段不宣称 Kernel 端到端正确。
 
