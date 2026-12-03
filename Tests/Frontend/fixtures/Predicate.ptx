@@ -1,0 +1,14 @@
+.version 8.0
+.target sm_80
+.address_size 64
+.visible .entry predicate_fixture() {
+  .reg .f32 %f<4>;
+  .reg .f64 %fd<2>;
+  .reg .pred %p<4>;
+  setp.ge.f32 %p0|%p1, %f0, %f1;
+  setp.lt.and.f32 %p0|%p1, %f0, 0f00000000, !%p2;
+  selp.f32 %f2, %f0, %f1, %p0;
+  setp.gt.f64 %p0, %fd0, %fd1;
+  selp.f64 %fd0, %fd0, %fd1, %p0;
+  ret;
+}

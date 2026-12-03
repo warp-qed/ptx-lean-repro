@@ -20,3 +20,5 @@ import Frontend.CTABarrier
 import Frontend.Fence
 
 import Frontend.Shuffle
+
+import Frontend.Predicate

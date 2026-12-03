@@ -8,6 +8,7 @@ import Frontend.MBarrier
 import Frontend.CTABarrier
 import Frontend.Fence
 import Frontend.Shuffle
+import Frontend.Predicate
 
 namespace PTX.Model.Source
 
@@ -141,6 +142,8 @@ def decodeScalarAtomic (env : OperandEnvironment) (opcode : String)
 noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
     (opcode : String) (operands : List PTX.Syntax.Operand) : M Opcode :=
   match opcodeTokens opcode with
+  | "setp" :: _ => decodeSetpOpcode env opcode operands
+  | "selp" :: _ => decodeSelpOpcode env opcode operands
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
   | "atom" :: _ => decodeScalarAtomic env opcode operands
   | "fence" :: _ | "membar" :: _ => decodeFenceOpcode opcode operands

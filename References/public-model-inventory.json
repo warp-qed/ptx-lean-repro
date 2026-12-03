@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "5c1e7cc683483a167b3017f0dbd487986fcaf478",
+  "snapshot_base_commit": "a175695276a20cbc59d04a43ae913e2fdd673995",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -143,10 +143,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "208924055f6720e6b43e8e886a538092cd407cf371f13e30d2557d664cd60471",
+      "source_sha256": "58f3b3890180f7926f021293f48119a5bd8ecbf87faa710f4cd533fbe46a6711",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "统一准入扩展至既有显式 mbarrier 形式和四类 shfl.sync.b32；其余未接入协议继续明确拒绝；完整回归通过 2026-12-03T08:36:04.341004+00:00",
+      "assessment": "既有显式 mbarrier/shuffle 之外，扩展有序实数比较/选择和 incoming tile2D TMA；bulk/copy-mbarrier 仍拒绝；完整回归通过 2026-12-03T09:25:11.361653+00:00",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -1094,9 +1094,9 @@
       "module": "Common.PTX.RunEventRules",
       "path": "Common/PTX/RunEventRules.lean",
       "integration_group": "来源引理",
-      "assessment": "实际成功 mbarrier/shuffle 的事件前缀保持接入统一 step/run；其余已准入指令保持；完整回归通过 2026-12-03T08:36:04.341004+00:00",
+      "assessment": "复用 TMA 实际事件来源接入统一 step/run；全部既有已准入指令保持；完整回归通过 2026-12-03T09:25:11.361653+00:00",
       "semantic_correspondence_certified": false,
-      "source_sha256": "487f28a48283e6321222e16de14d5db96f0e6b1b9967276ddf7a3b3eb3900011",
+      "source_sha256": "c8d02d12a44c2fd0ca2bc9608c4933a813f61540eeaaa88b9ffffcb17336a633",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
@@ -1248,7 +1248,7 @@
       "source_sha256": "f009a9c0ecfeb7af264047010b9b0eb78c7272206ef63fac2e277c8590eeae83",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有 incoming tile2D TMA 通过实际事件和原完成协议接入；保留分离 descriptor/data 身份与载荷规则；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.BulkCopy"
@@ -1260,7 +1260,7 @@
       "source_sha256": "14f449d0bf50fe02258e29833fa02874eade7ebe29bfe4aaa0baf66034b2a06b",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有 incoming tile2D TMA 通过实际事件和原完成协议接入；保留分离 descriptor/data 身份与载荷规则；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.BulkCompletion",
@@ -1273,7 +1273,7 @@
       "source_sha256": "f7540c7d10f96f76a944db9ce23984226b6e646d5ca3c9b0f164f04ca79d0660",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有 incoming tile2D TMA 通过实际事件和原完成协议接入；保留分离 descriptor/data 身份与载荷规则；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.TmaExecutionRules",
@@ -1286,7 +1286,7 @@
       "source_sha256": "b15432e790cad70d6dc86e65f6fe6f44c727a54f95ac22d1564013e1500ed39e",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有 incoming tile2D TMA 通过实际事件和原完成协议接入；保留分离 descriptor/data 身份与载荷规则；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.TmaCompletion",
@@ -1299,7 +1299,7 @@
       "source_sha256": "ac8917e58b47ce5bd98f6e2cea82efb17ad6abe881ba21325f1746238cac9054",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有 incoming tile2D TMA 通过实际事件和原完成协议接入；保留分离 descriptor/data 身份与载荷规则；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Tma2D"
@@ -1544,7 +1544,7 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T08:36:04.341004+00:00",
+  "last_full_regression_utc": "2026-12-03T09:25:11.361653+00:00",
   "current_tree_revalidation_pending": false,
   "status_note": "Imports/reachability refreshed from source; stale blanket WGMMA/cp.async rejection descriptions corrected against the existing published Admission and integration table. Stage105 full validation passed 2026-12-03T05:24:00.041312+00:00; no semantic definitions changed."
 }

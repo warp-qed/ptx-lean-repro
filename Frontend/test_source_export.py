@@ -87,6 +87,36 @@ class SourceExport(unittest.TestCase):
 
 
 
+
+    def test_predicate_source_to_unified_admission(self):
+        source=(ROOT/"Tests/Frontend/fixtures/Predicate.ptx").read_text(encoding="utf-8")
+        assertions="""open PTX.Model
+def ExportFixture.Test.predicateTags (program : List Instruction) : List Nat :=
+  program.map (fun instruction=>match instruction.opcode with
+    | .scalar (.compare _ (.float .f32) _ _ _ _ none)=>0
+    | .scalar (.compare _ (.float .f32) _ _ _ _ (some _))=>1
+    | .scalar (.select (.float .f32) ..)=>2
+    | .scalar (.compare _ (.float .f64) ..)=>3
+    | .scalar (.select (.float .f64) ..)=>4
+    | .scalar .exit=>5 | _=>99)
+theorem ExportFixture.Test.source_predicate_forms_preserved :
+  (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).map
+    ExportFixture.Test.predicateTags=.ok [0,1,2,3,4,5] := rfl
+theorem ExportFixture.Test.source_predicate_combination_preserved :
+  (do
+    let program←PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []
+    pure (program[1]?.bind fun instruction=>match instruction.opcode with
+      | .scalar (.compare _ _ dst other _ _ combine)=>some (dst,other,combine.map (fun pair : PredicateBinary × PredicateOperand=>(pair.1,pair.2.register,pair.2.negate)))
+      | _=>none))=.ok (some (6,some 7,some (.and,8,true))) := rfl
+theorem ExportFixture.Test.source_predicate_program_admitted :
+  (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).bind
+    (fun program=>(checkFoundationProgram program).mapError (fun _=>"rejected"))=.ok () := rfl
+#print axioms ExportFixture.Test.source_predicate_forms_preserved
+#print axioms ExportFixture.Test.source_predicate_combination_preserved
+#print axioms ExportFixture.Test.source_predicate_program_admitted
+"""
+        self.check_lean(source,assertions,imports="import Frontend.Entry\nimport Common.PTX.Admission")
+
     def test_shuffle_source_to_unified_admission(self):
         source=(ROOT/"Tests/Frontend/fixtures/Shuffle.ptx").read_text(encoding="utf-8")
         assertions="""open PTX.Model

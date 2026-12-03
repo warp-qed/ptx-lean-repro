@@ -64,12 +64,14 @@ def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
       let typeOK := match type with
         | .raw width => foundationIntegerWidth width && (comparison == .eq || comparison == .ne)
         | .unsigned width | .signed width => foundationIntegerWidth width
+        | .float .f32 | .float .f64 => true
         | _ => false
       if typeOK && (match complement with | none => true | some other => other != dst)
       then none else some "comparison type or destinations are unsupported"
   | .select type _ _ _ _ =>
       if (match type with
         | .raw width | .unsigned width | .signed width=>foundationIntegerWidth width
+        | .float .f32 | .float .f64=>true
         | _=>false)
       then none else some "select type is unsupported"
   | .predicateBinary .. => none
@@ -153,6 +155,13 @@ def foundationOrdinaryCopyWaitForm (wait : AsyncWait) : Bool :=
   wait.family==.copy && wait.completion==.full
 
 
+/-- Typed incoming tiled 2D TMA only; descriptor validity, transport support,
+coordinates, resolved owners and alignment remain checked by the evaluator.
+Other dimensions/modes have no silent lowering through this constructor. -/
+def foundationTma2DForm (spec : Tma2DInstruction) : Bool :=
+  (spec.destinationSpace==.sharedCTA || spec.destinationSpace==.sharedCluster) &&
+    (spec.barrierSpace==.generic || spec.barrierSpace==.sharedCTA || spec.barrierSpace==.sharedCluster)
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -173,8 +182,10 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationOrdinaryCopyForm spec then none
       else some "unsupported ordinary cp.async cache/size combination"
   | .copyWaitAll => none
-  | .bulkCopy .. | .copyMBarrier .. | .tma2D .. =>
-      some "bulk/TMA/copy-mbarrier protocol admission has not been connected"
+  | .bulkCopy .. | .copyMBarrier .. =>
+      some "bulk/copy-mbarrier protocol admission has not been connected"
+  | .tma2D spec =>
+      if foundationTma2DForm spec then none else some "unsupported incoming tiled 2D TMA state space"
   | .wgmma spec =>
       if foundationWgmmaForm spec then none else some "unsupported dense half-to-f32 WGMMA form"
   | .wgmmaFence => none

@@ -5,6 +5,7 @@ import Common.PTX.MemoryDataRules
 import Common.PTX.MmaDataRules
 import Common.PTX.LdMatrixDataRules
 import Common.PTX.WgmmaDataRules
+import Common.PTX.TmaExecutionRules
 
 namespace PTX.Model.MachineState
 
@@ -359,6 +360,20 @@ theorem evalShuffle_events_extend (s next : MachineState) (geometry : LaunchGeom
 
 #print axioms evalShuffle_events_extend
 
+
+/-- Required by the paper's Hopper pipeline: reuse actual TMA provenance and
+retain every generated descriptor/data/completion event in the uniform run. -/
+theorem evalTma2D_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
+    (spec : Tma2DInstruction)
+    (h : s.evalTma2D geometry thread environment oracle spec=.ok next) :
+    EventsExtend s next := by
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,hm,hd,he,events,hq⟩:=
+    evalTma2D_event_provenance s next geometry thread environment oracle spec h
+  exact ⟨tma2DEvents (geometry.threadId thread) s.instruction barrier map descriptor effects,events⟩
+
+#print axioms evalTma2D_events_extend
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -370,6 +385,7 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
   | shuffle spec => exact evalShuffle_events_extend s next geometry thread O spec h
+  | tma2D spec => exact evalTma2D_events_extend s next geometry thread environment O spec h
   | mbarrier spec => exact evalMBarrier_events_extend s next geometry thread environment O spec h
   | cpAsync spec => exact ordinary_copy_events_extend s next geometry thread environment O spec h
   | copyWaitAll => exact ordinary_copy_wait_all_events_extend s next geometry thread profile environment O h

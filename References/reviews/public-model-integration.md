@@ -456,3 +456,20 @@ Frontend/Shuffle.lean 保留 up/down/bfly/idx 模式、成员掩码、clamp、�
 
 此项于 2026-12-03T08:36:04.341004+00:00 通过全新源码导出、全部旧证明与公理依赖回归。bulk/TMA/copy-mbarrier 和 bulk group 尚未开放；5 个既有
 Kernel 闭环、Ampere 参数/noMixed 缺口和完整论文复现未完成的状态均保持。
+
+
+## 实数谓词与既有 TMA 证书复用
+
+Frontend/Predicate.lean 接入六种有序比较、可选 and/or/xor 组合及 selp。
+复用现有实数比较和 typed select 求值器，没有改写算术语义；比较的第二个输出是
+“先补比较结果，再与额外谓词组合”。f32/f64 源码中的常数、谓词取反和双目的地经
+固定 parser 导出专项核查。FTZ、unordered/half 比较等未连接形式仍明确拒绝。
+这里仍采用论文的精确实数抽象，不宣称 IEEE 比较/NaN/舍入性质。
+
+incoming tile2D TMA 通过原有空间检查和实际事件来源接入统一 step/run。
+Tests/Admission/TmaIntegration.lean 复用原 TMA 数据及 polling consumer 的同一执行、
+同一见证、全部 22 项约束，并直接复用原通用输出证明。未新增异步程序、Observer、
+存在性见证或传输/完成语义。bulkCopy、copyMBarrier 和 bulk group 指令仍未开放。
+
+此项于 2026-12-03T09:25:11.361653+00:00 通过全新源码导出、全部旧证明与公理依赖回归。已迁移 Kernel 仍为 5，Ampere 参数/noMixed 依赖及论文其余
+应用闭环仍未完成。
