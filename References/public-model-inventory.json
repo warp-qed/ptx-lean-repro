@@ -1544,7 +1544,7 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T05:24:00.041312+00:00",
+  "last_full_regression_utc": "2026-12-03T05:47:32.820609+00:00",
   "current_tree_revalidation_pending": false,
   "status_note": "Imports/reachability refreshed from source; stale blanket WGMMA/cp.async rejection descriptions corrected against the existing published Admission and integration table. Stage105 full validation passed 2026-12-03T05:24:00.041312+00:00; no semantic definitions changed."
 }
