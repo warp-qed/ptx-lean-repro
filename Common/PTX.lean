@@ -81,3 +81,5 @@ import Common.PTX.BarrierDataRules
 import Common.PTX.ScalarRegisterRules
 
 import Common.PTX.MatrixRegisterFrameRules
+
+import Common.PTX.UniformEventLookupRules

@@ -66,8 +66,8 @@ f32 输出 C；每 warp 计算一个 16×8 tile，K 每次推进 16。
 
 实际语义审查问题：参数读取目前也受全局 noMixedSizeRace 条件保护，而证明
 不同尺寸复制/矩阵访问的适用性又依赖正确参数。这一依赖必须先解决，不能把
-参数 oracle 正确或 noMixedSizeRace 偷放进本例 Pre。当前只有组件层诊断和规范
-核查，不宣称已证明完整 Consistent 反例，也未擅自改变公共内存保护条件。
+参数 oracle 正确或 noMixedSizeRace 偷放进本例 Pre。早期仅有组件层诊断；下方“原 Pre 下的完整诊断”给出更新后的端到端结果。
+公共内存保护条件未改。
 
 参考：[论文 §3–§4](https://arxiv.org/html/2611.04447v1)。
 
@@ -130,3 +130,45 @@ OutputAddressProof.lean 逐条核对PC90–103的14条原PTX标量指令，
 
 该模块与全部既有证明于 2026-12-03T10:52:50.910850+00:00 通过全新源码导出与完整隔离证明/公理回归；这只是输出地址段。
 Ampere的全称Post、无循环参数恢复和逐Pre同图Consistent∧Complete仍未完成。
+
+## 原 Pre 下的完整诊断
+
+BootstrapCounterexample.lean 在相同公共解释器、原始 Pre 和全部 22 项
+CandidateConstraints 下，构造并证明以下合取：
+
+~~~lean
+Pre params initial a b ∧ Consistent (observed profile) ∧
+  (observed profile).execution.Complete ∧
+  ¬ Post params a b (observed profile).observe
+~~~
+
+这是当前独立复现模型的失败实例，**不是 Ampere 正确性复现成功**，也不是对作者
+未公开 artifact 或 NVIDIA 硬件的反例。论文 94 条指令与本目录 109 条指令的差异仍保留。
+
+具体启动是 M=32、N=8、K=16，两个单 warp CTA，A/B 所有元素为 1；原始规格要求
+C 的每个元素为 16。CTA0 的实际参数读值将 C 读成 A+512、K 读成 0；CTA1 读取
+正常参数，执行一轮真实复制、两次完整 barrier、两条 ldmatrix 和 MMA，再写回。
+共 64 个线程全部退出，CTA0 每线程 96 步、CTA1 每线程 111 步，未替换原 program。
+
+CTA0 的一条 4-byte store 与 CTA1 的一条 16-byte cp.async 源读取重叠于 A 的字节
+偏移 512；两者跨 CTA 无因果顺序，尺寸不一致。BootstrapMemoryAxioms.lean 使用
+完整实际因果定义证明 noMixedSizeRace 不成立，因此当前公共 MemoryAxioms 的保护
+条件不触发。诊断随后逐项验证其余所有协议，包含真实 32-lane MMA 结果和 ldmatrix
+供应地址、两个 barrier 的全部到达/返回、复制身份、事件唯一性和准入；没有省略它们。
+最后，API Observer 给出的 C[0,0]=0 与规格 16 不符。
+
+结论是：**在当前公共定义下，原 Pre 上的全称 Post 命题为假**，不是尚缺一条自动化
+引理。不能通过加强 Pre、额外假设参数正确、另造 Consistent、缩小矩阵、拆小复制
+或删除 noMixed 保护来宣称闭环。需要继续核对论文 G 中启动参数的处理方式、作者
+原始源码及准确的 PTX 建模边界，再决定有依据的语义实现。
+
+文件顺序：BootstrapForward–BootstrapComplete 构造实际执行；
+BootstrapEventSequence–BootstrapMemoryAxioms 连接实际图与竞争；
+BootstrapOriginUniqueness–BootstrapAbsentProtocols 核对全部事件与协议；
+BootstrapComponentConsistent 组合同一见证的 22 项约束并得到 Consistent；
+BootstrapCounterexample 证明原 Post 失败。全部专用文件仍位于本 Kernel 目录。
+Common/PTX/UniformEventLookupRules.lean 仅含一般列表等长 flatMap 的索引引理，
+因实际事件定位需要才增加，不含 Kernel 参数或语义约束。
+
+上述模块与全部既有证明于 2026-12-03T13:01:31.321854+00:00 通过同快照的构建、源码导出、全新隔离证明和标准公理回归。
+已迁移 Kernel 数仍为 5；本例全称正确性和逐 Pre 联合非空洞性未完成。

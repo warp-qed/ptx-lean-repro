@@ -182,7 +182,7 @@
     },
     {
       "name": "barrier and shuffle matching",
-      "implementation": "full_CTA_sync_same_invocation_generation_and_readiness_connected_shuffle_admission_still_rejected",
+      "implementation": "full_CTA_sync_and_four_mode_shfl_sync_source_step_matching_connected",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/Barrier.lean",
@@ -190,7 +190,6 @@
       ],
       "known_limitations": [
         "named-count, arrive and reduction barriers explicitly rejected",
-        "shuffle source/admission remains disconnected",
         "whole-target and UB correspondence not certified"
       ],
       "connected_to_step": true,
@@ -210,18 +209,26 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "connection_scope": "Ordinary cp.async only; bulk/TMA/copy-mbarrier remain explicitly unadmitted. All 22 original constraints retained."
+      "connection_scope": "Ordinary cp.async identity/data/groups/cause connected. Incoming2D TMA admission tracked separately; bulkCopy/copyMBarrier and bulk async groups still explicitly unadmitted. All22 existing constraints retained."
     },
     {
       "name": "TMA and mbarrier",
-      "implementation": "partial_primary_and_observed_conditional_mbarrier_and_2D_zero_fill_TMA_backend_full_protocol_missing",
+      "implementation": "explicit_form_valid_mbarrier_and_incoming_noninterleaved_tiled_2D_TMA_source_step_protocol_connected",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/MBarrierLife.lean",
         "Common/PTX/MBarrierProtocol.lean",
         "Common/PTX/MBarrierMachine.lean"
       ],
-      "known_limitations": []
+      "known_limitations": [
+        "Other TMA dimensions/interleaved modes outside connected scope",
+        "full paper and ISA correspondence pending",
+        "Hopper application closure missing"
+      ],
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "connection_scope": "Existing supported incoming tiled2D TMA and explicit formValid mbarrier controls through unchanged data, lifecycle, matching and completion rules. Other modes/formats are not implied supported."
     },
     {
       "name": "WGMMA",
@@ -337,7 +344,7 @@
       "semantic_review": "pending",
       "known_limitations": [],
       "connected_to_consistent": true,
-      "connection_scope": "Existing explicit mbarrier controls admitted with unchanged lifecycle, matching and causality compatibility. Bulk/TMA/copy-mbarrier remain unadmitted."
+      "connection_scope": "Existing explicit mbarrier controls and incoming tiled2D TMA admitted with unchanged lifecycle, matching and causality compatibility. Linear bulk/copy-mbarrier and bulk async groups remain unadmitted."
     },
     {
       "name": "exact real exponential logarithm and square-root scalar backend",
@@ -2316,7 +2323,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-03T10:52:50.910850+00:00",
+      "last_revalidated_at_utc": "2026-12-03T13:01:31.321854+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
       "current_tree_revalidation_pending": false
     },
@@ -2345,7 +2352,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-03T10:52:50.910850+00:00",
+      "last_revalidated_at_utc": "2026-12-03T13:01:31.321854+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2358,7 +2365,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-03T10:52:50.910850+00:00",
+      "last_revalidated_at_utc": "2026-12-03T13:01:31.321854+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2389,7 +2396,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-03T10:52:50.910850+00:00",
+      "last_revalidated_at_utc": "2026-12-03T13:01:31.321854+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2456,11 +2463,11 @@
       "migration_complete": false,
       "current_tree_revalidation_pending": false,
       "source_difference": "Paper reports94 instructions; author source artifact unavailable; do not claim byte/instruction identity.",
-      "actual_blocker": "Parameter/noMixed bootstrap remains unresolved; active finite raw-K histories and actual shared byte layouts now connected. Still need fixed-input semantics review, memory-value/shared reuse ordering, whole loop exit/final Post and per-Pre same-graph joint witness.",
+      "actual_blocker": "Proved original-Pre actual Consistent Complete counterexample to Post under current public definitions. All 22 constraints on one graph; mixed-size race disables guarded memory laws. This is the independent 109-instruction reconstruction, not an author-artifact or hardware counterexample.",
       "review": "References/reviews/parameter-bootstrap.md",
-      "next_dependency": "Resolve the generic parameter/noMixed dependency without strengthening public Consistent; actual parameter allocation is now proved unwritten, and all six parameters recover under an explicit same-graph enabled-memory-laws premise.",
-      "last_revalidated_at_utc": "2026-12-03T10:52:50.910850+00:00",
-      "current_checkpoint_validation": "Full source/export/fresh-proof/standard-axiom regression passed 2026-12-03T10:52:50.910850+00:00; actual output14-instruction address segment checked. Parameter/noMixed dependency, whole matrix Post and joint nonvacuity remain incomplete.",
+      "next_dependency": "Resolve source-level launch-parameter semantics against primary evidence; cannot prove universal Post under unchanged current model. Do not strengthen Pre/Consistent or count diagnostic as migration.",
+      "last_revalidated_at_utc": "2026-12-03T13:01:31.321854+00:00",
+      "current_checkpoint_validation": "Full same-source audit/build/export/fresh-core/fresh-diagnostic/standard-axiom checks passed 2026-12-03T13:01:31.321854+00:00. Actual original-Pre Consistent Complete and NOTPost proved. Universal correctness is blocked under unchanged current definitions; general perPre nonvacuity remains incomplete.",
       "actual_arbitrary_parameter_dimension_words": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
       "actual_thread_warp_tile_coordinate_prefix": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
       "actual_tile_dispatch_and_early_exit": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
@@ -2468,8 +2475,8 @@
       "actual_active_tile_row_col_address_prefix": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
       "source_export_validation": {
         "status": "fresh_full_source_export_passed",
-        "receipt": ".isolation/stage139-check.json",
-        "finished_at_utc": "2026-12-03T10:52:50.910850+00:00"
+        "receipt": ".isolation/stage170-check.json",
+        "finished_at_utc": "2026-12-03T13:01:31.321854+00:00"
       },
       "actual_global_copy_source_pointer_prefix": "full_regression_passed_2026-12-03T04:27:37.984632+00:00",
       "actual_shared_addresses_and_accumulator_initialization": "full_regression_passed_2026-12-03T04:27:37.984632+00:00",
@@ -2492,7 +2499,68 @@
       "actual_shared_byte_addresses_and_half_element_units": "full_regression_passed_2026-12-03T05:47:32.820609+00:00",
       "actual_parameter_allocation_unwritten": "full_regression_passed_2026-12-03T08:00:32.127229+00:00",
       "parameter_recovery_with_explicit_enabled_memory_laws": "full_regression_passed_2026-12-03T08:00:32.127229+00:00",
-      "actual_output_address_prefix": "full_regression_passed_2026-12-03T10:52:50.910850+00:00"
+      "actual_output_address_prefix": "full_regression_passed_2026-12-03T10:52:50.910850+00:00",
+      "diagnostic": {
+        "module": "Kernels/AmpereTiledMatmul/BootstrapCounterexample.lean",
+        "specialist_lean_check": "passed_2026-12-03T12:06:39.884781+00:00",
+        "same_graph_all_22_constraints": true,
+        "original_pre": true,
+        "complete": true,
+        "consistent": true,
+        "post": false,
+        "universal_correctness_disproved_for_current_definitions": true,
+        "author_artifact_counterexample": false,
+        "hardware_counterexample": false,
+        "full_snapshot_regression": "passed_2026-12-03T13:01:31.321854+00:00",
+        "full_snapshot_receipt": ".isolation/stage170-check.json"
+      },
+      "diagnostic_modules": [
+        "Kernels/AmpereTiledMatmul/BootstrapForward.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapControl.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapCopy.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapCopyRun.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapPublication.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapMatrixAccess.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLoadA.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLoadB.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapMma.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLoopExit.lean",
+        "Kernels/AmpereTiledMatmul/OutputAddressProof.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapOutputAddress.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapStoreAccess.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapStores.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapComplete.lean",
+        "Kernels/AmpereTiledMatmul/ObservationDomainProof.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapEventInventory.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapObserved.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapEventSequence.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapGraphSequence.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapConflict.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapEventKinds.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapCausalityFacts.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapOwnership.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapRegionRanks.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapBaseRanks.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapMemoryAxioms.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapOriginUniqueness.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapIdentityConstraints.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapEventLookup.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapKnownEvents.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapAsyncIdentities.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapMmaClassification.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapMmaProtocol.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLdClassification.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLdGroups.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLdSources.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapLdProtocol.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapBarrierClassification.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapBarrierProtocol.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapAbsentProtocols.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapComponentConsistent.lean",
+        "Kernels/AmpereTiledMatmul/BootstrapCounterexample.lean"
+      ],
+      "concrete_original_pre_joint_existence": true,
+      "per_pre_joint_nonvacuity_proved": false
     },
     "FlashAttention": {
       "model": "Kernels/FlashAttention/Kernel.lean",
@@ -2552,7 +2620,7 @@
       "current_tree_revalidation_pending": false,
       "actual_blocker": "No remaining migration obligation in the current admitted model. Complete paper semantic correspondence remains uncertified.",
       "next_dependency": "Continue remaining Ampere, Hopper and three-kernel MoE applications and required common coverage; no extra FlashAttention witness or boundary project.",
-      "last_revalidated_at_utc": "2026-12-03T10:52:50.910850+00:00",
+      "last_revalidated_at_utc": "2026-12-03T13:01:31.321854+00:00",
       "current_checkpoint_validation": "Fresh isolated source audits/build/all proof sources/all-declarations axiom regression passed; source-export suite retained from byte-identical stage95 dependencies. Universal correctness, per-Pre same-graph complete Consistent execution and independent Pre satisfiability all checked.",
       "actual_memory_origins_and_exits": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_for_arbitrary_finite_runs",
       "complete_no_mixed_size_race": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_without_Pre_or_parameter_value_assumptions",
@@ -2853,6 +2921,12 @@
       "semantic_definitions_changed": false,
       "scope": "writeRegisters/ldmatrix/MMA preserve registers outside destination tuples",
       "checked_at_utc": "2026-12-03T05:24:00.041312+00:00"
+    },
+    {
+      "module": "Common/PTX/UniformEventLookupRules.lean",
+      "required_by": "Kernels/AmpereTiledMatmul/BootstrapEventLookup.lean",
+      "semantic_definitions_changed": false,
+      "scope": "uniform-width List.finRange flatMap element lookup"
     }
   ],
   "fence_integration": {
@@ -2910,7 +2984,8 @@
       "finished_at_utc": "2026-12-03T06:22:09.071031+00:00",
       "verified_old_source_hashes": 325
     },
-    "additional_input_constraint_candidate": "private_only_compatibility_checked_does_not_establish_ISA_inclusion"
+    "additional_input_constraint_candidate": "private_only_compatibility_checked_does_not_establish_ISA_inclusion",
+    "actual_ampere_followup": "Kernels/AmpereTiledMatmul/BootstrapCounterexample.lean; separate original-Pre actual Consistent Complete and NOTPost diagnostic."
   },
   "mbarrier_integration": {
     "status": "full_regression_passed_2026-12-03T08:36:04.341004+00:00",

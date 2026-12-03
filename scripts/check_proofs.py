@@ -5,15 +5,23 @@ modules; no cached proof result substitutes for checking the source.
 """
 from pathlib import Path
 import os
+import argparse
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-proofs = sorted((ROOT / "Kernels").glob("*/*Proof.lean"))
+parser = argparse.ArgumentParser()
+parser.add_argument("--group", choices=("all", "core", "ampere-bootstrap"), default="all")
+group = parser.parse_args().group
+core_proofs = sorted((ROOT / "Kernels").glob("*/*Proof.lean"))
+bootstrap_proofs = sorted((ROOT / "Kernels/AmpereTiledMatmul").glob("Bootstrap*.lean"))
+proofs = sorted(set(core_proofs + bootstrap_proofs)) if group == "all" else (
+    core_proofs if group == "core" else bootstrap_proofs)
 if not proofs:
     raise SystemExit("No kernel proofs found")
 tests = sorted((ROOT / "Tests").rglob("*.lean"))
-checks = [ROOT / "Common/PTX/Verify.lean", ROOT / "Frontend/Verify.lean", *tests, *proofs]
+checks = ([ROOT / "Common/PTX/Verify.lean", ROOT / "Frontend/Verify.lean", *tests, *proofs]
+          if group != "ampere-bootstrap" else proofs)
 
 
 def module_name(source: Path) -> str:
