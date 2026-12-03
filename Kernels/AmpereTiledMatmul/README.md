@@ -72,3 +72,11 @@ f32 输出 C；每 warp 计算一个 16×8 tile，K 每次推进 16。
 参考：[论文 §3–§4](https://arxiv.org/html/2611.04447v1)。
 
 本轮完整回归已通过；全称正确性与逐 Pre 非空洞性仍未完成，不计入迁移数。
+
+## 实际指令前缀接入
+
+CoordinateProof.lean 从任意完整实际运行提取真实的类型化维度字，核对PC6–17的thread/warp/tile计算；DispatchProof.lean 核对PC18–19的比较与分支，以及越界退出。TileLayoutProof.lean 证明位向量tile编号与自然数tileIndex对应且不回绕。TileAddressProof.lean 从活动分支证明列tile数非零，再核对PC20–25的转换、除法、余数、移位，得到tile行列起点与K步长。全部材料保留本目录。
+
+这里的m、n、k是实际读取的参数字；前缀证明没有把它们预设为规约参数p.m/p.n/p.k。把两者等同仍需解决参数/noMixed依赖，现阶段不计迁移闭环。后续真实copy、ldmatrix、MMA和共享缓冲区复用循环仍缺。
+
+Ampere实际参数后thread/warp/tile计算、比较/分支/越界退出、位向量tile编号的自然数对应、活动tile行列起点的6条真实指令已专项检查。此检查点于 2026-12-03T04:09:04.942577+00:00 通过完整证明回归；启动参数值恢复、真实copy/矩阵循环及同图非空洞性仍缺，不增加已迁移数量。公共语义、原Pre和既有异步证明未改。
