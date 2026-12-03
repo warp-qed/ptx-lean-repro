@@ -62,6 +62,11 @@
 | StoreUniquenessProof.lean | 任意有限真实前缀的写入位置不变量；整图每个write均为所属线程唯一最终正确store |
 | CorrectnessProof.lean | 实际物理输出唯一性、API完成后的Observer字节及完整全称Post；不假定期望Oracle |
 | WitnessOracleProof.lean | 仅为存在性构造的查询调度Oracle、Q/K/V查询对应和参数正向执行；尚非完整见证 |
+| WitnessPrefixProof.lean | 显式Oracle下参数、坐标、分支和指针初始化的正向实际执行 |
+| WitnessDotProof.lean | 构造每个D循环的实际读取历史并证明正向执行及数学点积 |
+| WitnessIterationProof.lean | 完整实际单key正向执行与查询、地址、在线不变量递推；不预设Consistent或Complete |
+| WitnessLoopProof.lean | 对每个原Pre构造所有线程有限退出的ExecutionCandidate，包括越界提前退出 |
+| WitnessObservationProof.lean | Q/K/V/O全部全局分配的完整有效观察域与ObservedExecution候选；尚未证明其Consistent |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
@@ -97,3 +102,5 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 完整实际执行检查点：从真实启动及原有Pre、同图Consistent，已专项证明任意N层在线循环、最终除法/store/exit及候选图中的正确输出写事件。此检查点于 2026-12-03T02:18:13.340700+00:00 通过完整证明回归；源码导出保留stage95结果并核验旧依赖哈希。尚须证明Observer最终输出确由正确写入确定，并构造逐Pre同图非空洞性；暂不将此Kernel计为迁移闭环。
 
 全称正确性检查点：已专项证明任意满足原Pre的输入、任意Consistent且Complete的候选执行及有效Observer域，其最终观测满足attention的Post。此检查点于 2026-12-03T02:34:37.944751+00:00 通过完整证明回归；只使用原有22项同图约束，未把期望读取加入前提。逐Pre同图非空洞性尚未完成，Pre可满足性已有；迁移闭环仍为4。为非空洞性构造的显式Oracle及参数前缀已专项通过，但不被全称定理假设。
+
+逐Pre完成执行检查点：已专项构造满足原Pre的任意输入对应的有限真实执行（活动与越界线程均退出），并构造覆盖Q/K/V/O全部已分配全局字节的有效观察域。此检查点待完整证明回归。该结果只证明Complete及合法观察域；仍需对同一个ObservedExecution证明全部22项CandidateConstraints，才能得到联合非空洞性。此前全称正确性已通过完整回归；迁移闭环仍为4。
