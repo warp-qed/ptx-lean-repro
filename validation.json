@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-03T09:25:11.361653+00:00",
+  "checked_at_utc": "2026-12-03T10:52:50.910850+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -157,6 +157,31 @@
       "propext"
     ],
     "AmpereTiledMatmul.LoopRegisters.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.OutputAddressRegisters.column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.OutputAddressRegisters.columns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.OutputAddressRegisters.destination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.OutputAddressRegisters.lane": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.OutputAddressRegisters.row": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -441,6 +466,31 @@
       "propext"
     ],
     "AmpereTiledMatmul.actual_mma_at_visit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_output_address_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_output_addresses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_output_addresses._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_output_addresses._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_output_addresses._proof_1_3": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1173,6 +1223,90 @@
       "propext"
     ],
     "AmpereTiledMatmul.mma_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputAddressDst.eq_1": [],
+    "AmpereTiledMatmul.outputAddressOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputAddressPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputAddressPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputAddressPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputAddressValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputColumnElements.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputFirstAddress.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputLaneColumn.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputLaneRow.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputRowElements.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.outputSecondAddress.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_frame._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_frame._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_frame._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_frame._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_results": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.output_address_source_fetch": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -40661,6 +40795,41 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_1": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_2": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_3": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_4": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_5": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_6": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_7": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_8": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressDst.match_1.eq_9": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_1": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_10": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_11": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_12": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_13": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_14": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_2": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_3": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_4": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_5": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_6": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_7": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_8": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressOpcode.match_1.eq_9": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressPrefix.match_1.eq_1": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.outputAddressPrefix.match_1.eq_2": [],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.output_bits32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.AmpereTiledMatmul.OutputAddressProof.0.AmpereTiledMatmul.output_bits64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Kernels.AmpereTiledMatmul.ParameterValueProof.0.AmpereTiledMatmul.slotOffset.match_1.eq_1": [],
     "_private.Kernels.AmpereTiledMatmul.ParameterValueProof.0.AmpereTiledMatmul.slotOffset.match_1.eq_2": [],
     "_private.Kernels.AmpereTiledMatmul.ParameterValueProof.0.AmpereTiledMatmul.slotOffset.match_1.eq_3": [],
@@ -44225,10 +44394,11 @@
     "Kernels/AmpereTiledMatmul/MatrixLoadProof.lean": "752086108b6266dd6f5da4687ee036ebd963ae0b1aca1395050f403aace960c7",
     "Kernels/AmpereTiledMatmul/MatrixSegmentProof.lean": "1bf7d42783f727a553019f3fe7dab49ec225d0e0758922e5892af4d4f1a4e5f8",
     "Kernels/AmpereTiledMatmul/MmaOperandProof.lean": "6a2cbb319f576b869cb4c76f263b01f33a052df492cec8b22eaaad846a473232",
+    "Kernels/AmpereTiledMatmul/OutputAddressProof.lean": "1f90ba0c0e250f5260d1a7f47546b8cc0c7808f608ec8d69b62a6b365f9e2ce9",
     "Kernels/AmpereTiledMatmul/ParameterValueProof.lean": "3727901595de305b5a7118285565bd311bed05596346bbb40622b465526a54ca",
     "Kernels/AmpereTiledMatmul/Proof.lean": "f559442d02165c6bfeb26cab19cc6fc1ca12149960bb0cdd727d0654f387444b",
     "Kernels/AmpereTiledMatmul/Ptx.lean": "63c3c6984a230259ec36d2019eb23c2a2aa213f190dfa43ef5e13739a29b12df",
-    "Kernels/AmpereTiledMatmul/README.md": "323deaa2fce5060b36d7e9d6365bd8e72759f8af2c51a693c4614187203239fa",
+    "Kernels/AmpereTiledMatmul/README.md": "8aa827fc5080fe192e0e7996e33859ea496667653f3b74e79fdf46c7bd144149",
     "Kernels/AmpereTiledMatmul/SharedInitProof.lean": "5f5117d2585e3fc2d556811ab8eb999c952e5ebd19fbe3a9794e12737b8ee8ac",
     "Kernels/AmpereTiledMatmul/SharedLayoutProof.lean": "b5ea2d4c143976bb8ef65b39ae345a1d3117e726b82bb42813aeddba23d0e21d",
     "Kernels/AmpereTiledMatmul/TileAddressProof.lean": "f97902dd7ef31e0bb8cf3f2c8f59c3d5271ba62197d0d3d9425e98fd4608bc25",
@@ -44426,7 +44596,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "e5fd9d9481b8a64c4e33ba53ae88f6ab20afcdf017f0e800f397c9f74d767fc6",
+    "model-status.json": "6b074288d1e875fc5e540162a43089f24b5c3021dfcde3c483763eeefb345b36",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -44446,7 +44616,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 2023.4839414916933,
+  "check_seconds": 1912.6429277183488,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -45873,6 +46043,12 @@
   },
   "retained_tma_component_certificates_lifted_to_consistent": {
     "path": "Tests/Admission/TmaIntegration.lean",
+    "theorems": 5,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ampere_actual_output_address_prefix": {
+    "path": "Kernels/AmpereTiledMatmul/OutputAddressProof.lean",
     "theorems": 5,
     "checked": true,
     "end_to_end_full_consistent": false
