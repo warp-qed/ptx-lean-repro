@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "91222fbd257ff6d7f64d6e16d96c32f933a470dc",
+  "snapshot_base_commit": "58aee3bc636cc008261cf8a45f93015f0fc0c97d",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -29,7 +29,7 @@
     {
       "module": "Common.PTX",
       "path": "Common/PTX.lean",
-      "source_sha256": "0d75a084b65614da771a1468c674cf5c3f6247fb39ae42fc58816a6b734bb72e",
+      "source_sha256": "901313ef8efc36ae7209b1d5f8852a905eb4365348f988fa443fedac5c537123",
       "public_root_reachable": true,
       "integration_group": "公共入口",
       "assessment": "导入模型；不等于完成支持范围",
@@ -99,6 +99,7 @@
         "Common.PTX.Admission",
         "Common.PTX.Consistency",
         "Common.PTX.RunEventRules",
+        "Common.PTX.ScalarStateRules",
         "Common.PTX.PlainEventRules",
         "Common.PTX.AtomicDataRules",
         "Common.PTX.AtomicOrderingRules",
@@ -1104,6 +1105,18 @@
       ]
     },
     {
+      "module": "Common.PTX.ScalarStateRules",
+      "path": "Common/PTX/ScalarStateRules.lean",
+      "source_sha256": "bb2e8ea0721c00b0353ed832706e30b3db18526c4906a3e7459174c20cd0f7d5",
+      "public_root_reachable": true,
+      "integration_group": "通用标量运行性质",
+      "assessment": "由 FlashAttention 实际访存不变式需求引入：任意 scalar 的控制帧与无新增内存事件；不改变解释器、一致性或内存/异步语义",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.RunEventRules"
+      ]
+    },
+    {
       "module": "Common.PTX.Scope",
       "path": "Common/PTX/Scope.lean",
       "source_sha256": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
@@ -1502,6 +1515,6 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-02T23:24:53.138750+00:00",
+  "last_full_regression_utc": "2026-12-03T00:00:49.848109+00:00",
   "current_tree_revalidation_pending": false
 }

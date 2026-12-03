@@ -64,6 +64,7 @@ import Common.PTX.RunRules
 import Common.PTX.Admission
 import Common.PTX.Consistency
 import Common.PTX.RunEventRules
+import Common.PTX.ScalarStateRules
 import Common.PTX.PlainEventRules
 import Common.PTX.AtomicDataRules
 import Common.PTX.AtomicOrderingRules

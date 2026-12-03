@@ -91,3 +91,5 @@ kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一
 [ScalarMatmul](ScalarMatmul/README.md) 的 42 条实际 PTX、二维线程映射、任意 K 循环和 K=0 路径已在统一模型下完成闭环，并通过完整回归。正式迁移共 4 个 Kernel，其中论文应用 3 类；完整论文模型和剩余应用仍未完成。
 
 [AmpereTiledMatmul](AmpereTiledMatmul/README.md) 接入中。它的 PTX、Ptx.lean、Kernel.lean、Proof.lean、导出/检查脚本和说明全部位于该目录；源码/准入/Pre/布局及实际参数事件的阶段检查不等于端到端闭环。正式迁移仍为4个。
+
+[FlashAttention](FlashAttention/README.md) 已加入工作树：独立74指令源码、公共模型、48字节 ABI、Pre/数学在线不变式、真实8参数前缀及任意有限实际运行的访存宽度/对齐不变式，均在本 Kernel 目录。noMixed、真实循环全称 Post 和逐 Pre 同图非空洞性尚未完成，不计入迁移数；当前仍为4个闭环、论文应用3/7类。此源码/组件检查点于 2026-12-03T00:00:49.848109+00:00 通过完整隔离回归。

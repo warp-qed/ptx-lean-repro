@@ -1,6 +1,6 @@
 # PTXLean 复现
 
-**完整论文模型仍在复现中。TwoThreadAdd、SimpleMegakernel 与 Elementwise 已在当前统一公共模型下完成全称正确性、逐 Pre 非空洞性与 Pre 可满足性闭环。三个已完成 Kernel 不代表全部论文指令、协议、应用及语义对应均已完成。**
+**完整论文模型仍在复现中。TwoThreadAdd、SimpleMegakernel、Elementwise 与 ScalarMatmul 已在当前统一公共模型下完成全称正确性、逐 Pre 非空洞性与 Pre 可满足性闭环。四个已完成 Kernel 不代表全部论文指令、协议、应用及语义对应均已完成。**
 
 实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
 
@@ -17,7 +17,9 @@
 | [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位、统一准入、Pre 与实际轨迹已通过完整回归；全称正确性已通过完整回归；逐 Pre 非空洞性与联合定理已通过完整回归 |
 | [ScalarMatmul](Kernels/ScalarMatmul/README.md) | row-major f32 矩阵乘 C=AB | 二维 grid/CTA，每线程一输出，任意 K 的真实 FMA 循环，K=0 合法 | 当前统一模型下的全称矩阵 Post、逐 Pre 同图非空洞性、普通 K/K=0 的独立 Pre 实例均通过完整回归；全部 22 项约束保留 |
 
-两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通舍入 FMA 与 MAD 源码连接正在回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
+两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通 FMA、二元算术及 ex2.approx.f32 已接通并通过完整回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
+
+AmpereTiledMatmul 与 FlashAttention 已加入各自目录，源码、规约和部分实际运行证明通过检查；两者的全称正确性与逐 Pre 同图非空洞性尚未完成，不计入上述 4 个闭环。论文应用已完成 3/7 类，完整 PTX 覆盖和语义对应认证仍未完成。
 
 ## 阅读入口
 
@@ -64,6 +66,10 @@ PTX 语法 parser 复用 [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/
 新模型的构建入口为 Common.PTX，基础定理依赖由 Common/PTX/Verify.lean 审核，并由统一检查执行。首次准备 Mathlib 时，在 hina 先运行 bash scripts/bootstrap_mathlib.sh；脚本使用项目内的固定版本依赖。机器可读的覆盖状态见 [model-status.json](model-status.json)。其中所有未实现项都仍属于目标范围，不代表允许执行时可省略的规则。
 
 
+## 历史检查记录
+
+以下为各检查点当时的状态。当前迁移数量与能力以顶部表格及 model-status.json 为准。
+
 统一基础模型迁移已完成 1 个 Kernel：TwoThreadAdd 的全称正确性、逐 Pre 的共同一致性非空洞性和 Pre 可满足性均已通过完整隔离回归。SimpleMegakernel 已接入源码、启动及参数前缀，尚未完成迁移。论文完整 PTX 模型仍未完成；所有已验证异步成果保留。
 
 
@@ -87,3 +93,5 @@ full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723
 论文 FlashAttention 所需的普通 f32/f64 二元算术、显式舍入 div 和 ex2.approx.f32 已接通公共前端与统一准入，沿用既有精确实数后台；完整回归于 2026-12-02T23:24:53.138750+00:00 通过。未接通修饰符显式拒绝，未改变内存保护条件、参数绑定或异步语义。应用尚未迁移，数量仍为4。
 
 标量实数扩展于 2026-12-02T23:24:53.138750+00:00 通过完整隔离回归。原有4个闭环 Kernel 及 Ampere 的既有源码/Pre/参数前缀阶段均重新检查通过。全部22项同图约束、全局混合尺寸竞争保护、参数规则和异步实现保持不变；完整论文模型及其他应用仍未完成。
+
+[FlashAttention](Kernels/FlashAttention/README.md) 已加入工作树：独立74指令源码、公共模型、48字节 ABI、Pre/数学在线不变式、真实8参数前缀及任意有限实际运行的访存宽度/对齐不变式，均在本 Kernel 目录。noMixed、真实循环全称 Post 和逐 Pre 同图非空洞性尚未完成，不计入迁移数；当前仍为4个闭环、论文应用3/7类。此源码/组件检查点于 2026-12-03T00:00:49.848109+00:00 通过完整隔离回归。

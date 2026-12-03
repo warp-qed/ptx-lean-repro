@@ -14,3 +14,5 @@ import Kernels.ScalarMatmul.Kernel
 import Kernels.ScalarMatmul.Ptx
 
 import Kernels.AmpereTiledMatmul.Kernel
+
+import Kernels.FlashAttention.Kernel

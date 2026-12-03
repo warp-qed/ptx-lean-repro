@@ -1,0 +1,99 @@
+.version 8.0
+.target sm_80
+.address_size 64
+.visible .entry flash_attention_scalar(
+  .param .u64 Q,
+  .param .u64 K,
+  .param .u64 V,
+  .param .u64 O,
+  .param .u32 M,
+  .param .u32 N,
+  .param .u32 D,
+  .param .f32 Scale
+) {
+  .reg .pred %p;
+  .reg .u32 %r<10>;
+  .reg .u64 %rd<12>;
+  .reg .f32 %f<13>;
+  ld.param.u64 %rd0, [Q];
+  ld.param.u64 %rd1, [K];
+  ld.param.u64 %rd2, [V];
+  ld.param.u64 %rd3, [O];
+  ld.param.u32 %r0, [M];
+  ld.param.u32 %r1, [N];
+  ld.param.u32 %r2, [D];
+  ld.param.f32 %f0, [Scale];
+  mov.u32 %r3, %ctaid.x;
+  mov.u32 %r4, %ntid.x;
+  mov.u32 %r5, %tid.x;
+  mad.lo.u32 %r6, %r3, %r4, %r5;
+  mov.u32 %r3, %ctaid.y;
+  mov.u32 %r4, %ntid.y;
+  mov.u32 %r5, %tid.y;
+  mad.lo.u32 %r7, %r3, %r4, %r5;
+  setp.ge.u32 %p, %r7, %r0;
+  @%p bra DONE;
+  setp.ge.u32 %p, %r6, %r2;
+  @%p bra DONE;
+  setp.eq.u32 %p, %r1, 0;
+  @%p bra DONE;
+  mul.wide.u32 %rd4, %r7, %r2;
+  mul.lo.u64 %rd4, %rd4, 4;
+  add.u64 %rd4, %rd0, %rd4;
+  mov.u64 %rd5, %rd1;
+  mul.wide.u32 %rd11, %r6, 4;
+  add.u64 %rd6, %rd2, %rd11;
+  cvt.u64.u32 %rd7, %r2;
+  mul.lo.u64 %rd7, %rd7, 4;
+  mul.wide.u32 %rd10, %r7, %r2;
+  mul.lo.u64 %rd10, %rd10, 4;
+  add.u64 %rd10, %rd10, %rd11;
+  add.u64 %rd10, %rd3, %rd10;
+  mov.u32 %r8, 0;
+OUTER:
+  setp.ge.u32 %p, %r8, %r1;
+  @%p bra STORE;
+  mov.f32 %f4, 0f00000000;
+  mov.u32 %r9, 0;
+  mov.u64 %rd8, %rd4;
+  mov.u64 %rd9, %rd5;
+DOT:
+  setp.ge.u32 %p, %r9, %r2;
+  @%p bra SCORE;
+  ld.global.f32 %f5, [%rd8];
+  ld.global.f32 %f6, [%rd9];
+  fma.rn.f32 %f4, %f5, %f6, %f4;
+  add.u64 %rd8, %rd8, 4;
+  add.u64 %rd9, %rd9, 4;
+  add.u32 %r9, %r9, 1;
+  bra DOT;
+SCORE:
+  mul.f32 %f7, %f4, %f0;
+  ld.global.f32 %f8, [%rd6];
+  setp.eq.u32 %p, %r8, 0;
+  @%p bra FIRST;
+  max.f32 %f9, %f1, %f7;
+  sub.f32 %f10, %f1, %f9;
+  ex2.approx.f32 %f10, %f10;
+  sub.f32 %f11, %f7, %f9;
+  ex2.approx.f32 %f11, %f11;
+  fma.rn.f32 %f2, %f10, %f2, %f11;
+  mul.f32 %f12, %f11, %f8;
+  fma.rn.f32 %f3, %f10, %f3, %f12;
+  mov.f32 %f1, %f9;
+  bra NEXT;
+FIRST:
+  mov.f32 %f1, %f7;
+  mov.f32 %f2, 0f3f800000;
+  mov.f32 %f3, %f8;
+NEXT:
+  add.u64 %rd5, %rd5, %rd7;
+  add.u64 %rd6, %rd6, %rd7;
+  add.u32 %r8, %r8, 1;
+  bra OUTER;
+STORE:
+  div.rn.f32 %f3, %f3, %f2;
+  st.global.f32 [%rd10], %f3;
+DONE:
+  ret;
+}

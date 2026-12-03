@@ -1,0 +1,65 @@
+# Scalar FlashAttention
+
+当前为**接入阶段，尚未完成迁移**。不计入已闭环 Kernel 数量。
+
+本目录独立重建论文 §4 的标量 FlashAttention：Q 为 M×D，K、V 为 N×D，
+三者均为 f32 行主序，输出为 O=softmax(alpha QKᵀ)V。
+每个线程计算一个 O[r,c]；线程、行列分发、两层循环、实际读取和写回都在本目录的 PTX 中。
+
+论文报告 67 条指令；作者原始源码未找到。本版本为 74 条独立源码，
+不声称逐条复刻作者实现。源码对应证明检查的是本目录 PTX 与公共 decoder/解释器的连接。
+
+## 计算和启动规约
+
+一维输出坐标来自二维 grid/CTA；越界线程退出。
+每个活动线程依次处理 N 个 key，每个 key 再遍历 D 个元素计算 Q、K 点积。
+
+第一项显式设置 maximum=score、normalizer=1、numerator=V[j,c]。
+后续每项用新的 maximum 重缩放已累计的分母和加权分子。
+最终 numerator/normalizer 写入 O[r,c]。
+这个初始化不需要给实数模型添加无穷大常量。
+
+字节地址使用 u64；逻辑行列索引的启动乘积须不发生 u32 回绕。
+矩阵缓冲区要求非空时对齐、地址不回绕、非空区间不别名。
+非空输出要求 N>0；空输出允许 N=0，源码的零-key分支直接退出。
+
+**Scale 的 ABI 约定明确写入 Pre**：PTX ex2 的精确实数解释为 exp(log(2)*x)，
+所以传入的 Scale 初始化为逻辑 alpha/log(2)。
+证明已核对其结果等于自然指数 exp(alpha*dot)。
+没有把 f32 的有理数 log2e 近似字面量当作精确的 1/log(2)。
+这是本独立重建采用的 ABI 约定，未声称发现作者的原始参数约定。
+
+与论文一致，这里证明精确实数抽象下的语义，不声明 IEEE 数值误差性质。
+
+## 本目录文件
+
+| 文件 | 内容 |
+| --- | --- |
+| kernel.ptx | 74 条完整 PTX，包括八次参数读取、两层循环、首项初始化和实际 store |
+| Ptx.lean | 固定 parser 生成的完整源码 AST |
+| Kernel.lean | 公共指令 program、启动/内存/48字节 ABI、Pre/Post 以及参数前缀定义 |
+| Proof.lean | 源码对应、准入、Pre 可满足性、在线 softmax 数学不变式及真实参数读取 |
+| MemoryRegimeProof.lean | 任意实际有限运行的访存空间、宽度及对齐不变式；最终 noMixed 尚未完成 |
+| export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
+
+通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
+Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录。
+实际语义使用公共 Common.PTX，没有局部 heap、专用 Consistent 或预设正确的读取回调。
+
+## 已检查的证明链与实际缺口
+
+下列源码/组件检查点已于 2026-12-03T00:00:49.848109+00:00 在 hina 隔离 Lean 环境通过完整回归：
+
+1. 完整 PTX 经公共 decoder 对应 program，并通过统一准入；48 字节 ABI 与源码头部对应。
+2. 任意实数输入矩阵和 alpha 的具体 Pre 实例；一般输入和空输出均可满足。
+3. 真实八次 ld.param 的类型、原始 oracle 回答、状态前缀，以及最终执行图中的参数读。
+4. 在线分母/分子的更新与重归一化不变式；非空时分母为正；归一化比值等于数学 attention。
+5. 对任意 oracle、任意有限步数，实际执行保持只读参数访问或对齐的4字节全局访问。
+   这一步不假设参数已正确，也不假设内存一致性或 noMixed。
+
+仍缺实际访存与退出/API/Observer 的整图连接、noMixed 及参数值恢复，
+两层实际循环的输入值/累加不变式，以及最终全称 Post 和逐 Pre 同图非空洞性。
+数学在线不变式不能代替这些运行证明。
+上述检查点完整回归通过；此阶段不宣称 Kernel 端到端正确。
+
+参考：[论文 §3–§4](https://arxiv.org/html/2611.04447v1)。
