@@ -4,6 +4,8 @@
 
 当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
 
+[MoERouting](MoERouting/README.md) 是新增的两分数 top-1 路由组件，已专项证明同一 PTX 的全称正确性、逐 Pre 非空洞性及内存保持，完整隔离回归已通过；它不能替代尚未完成的三 kernel MoE 应用，不计入上述 5 个完整 kernel。
+
 ## 一般性结构
 
 ```text
@@ -87,6 +89,10 @@ kernel.ptx/Ptx.lean 由两组文件共同引用，源程序不拆分。共同一
 只有通用且被实际证明需要的引理才放 Common；模型覆盖和完成状态见各目录 README 与 model-status.json。
 
 同一个 Kernel 的证明较长时，可以在其目录中分别保留 Proof.lean、CorrectnessProof.lean、NonvacuityProof.lean；PTX、模型、专用布局与所有证明仍同目录，不按证明阶段拆到 Common。
+
+## 历史阶段检查记录
+
+下列段落记述当时状态；当前闭环数量以本页顶部和 model-status.json 为准。
 
 [ScalarMatmul](ScalarMatmul/README.md) 的 42 条实际 PTX、二维线程映射、任意 K 循环和 K=0 路径已在统一模型下完成闭环，并通过完整回归。正式迁移共 4 个 Kernel，其中论文应用 3 类；完整论文模型和剩余应用仍未完成。
 

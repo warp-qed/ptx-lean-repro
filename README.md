@@ -22,6 +22,8 @@
 
 AmpereTiledMatmul 接入中，尚无全称正确性及逐 Pre 同图非空洞性；FlashAttention 已完成当前模型下的闭环。当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
 
+MoERouting 的 20 指令路由组件已完成全称 Post、逐 Pre 同图联合非空洞性及 Pre 实例的专项检查；新增公共见证辅助引理不改语义。完整公开回归已通过（2026-12-03T14:59:21.324404+00:00），三 kernel MoE 尚未完成，不增加论文应用闭环数量。详见 [组件说明](Kernels/MoERouting/README.md)。
+
 ## 阅读入口
 
 - [Kernels/README.md](Kernels/README.md)：每个 kernel 文件夹的一般结构、各文件职责和说明文档的写法。

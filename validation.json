@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-03T13:01:31.321854+00:00",
+  "checked_at_utc": "2026-12-03T14:59:21.324404+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
-  "command": "bash scripts/check.sh",
+  "command": "python3 .isolation/stage200-full-runner.py (same isolated source/build/export/proof checks in <=1800s phases)",
   "status": "passed",
   "lean_version": "4.35.0",
   "python_version": "3.10.12",
   "model_build": "Common.PTX foundation and existing models built by Lake; not a full PTX modeling completion claim",
-  "proof_check": "Common/PTX/Verify.lean, every Tests/**/*.lean and every Kernels/*/Proof.lean independently checked, then all visible project theorems audited",
+  "proof_check": "Fresh core proof sources and Ampere Bootstrap proof sources checked in separate isolated phases, then all visible project theorem dependencies audited in each environment",
   "theorem_dependencies": {
     "AmpereTiledMatmul.Buffer.a.sizeOf_spec": [],
     "AmpereTiledMatmul.Buffer.b.sizeOf_spec": [],
@@ -11909,6 +11909,2013 @@
       "Quot.sound",
       "propext"
     ],
+    "MoERouting.ActiveOutcome._proof_1": [],
+    "MoERouting.Buffer.ofNat_ctorIdx": [],
+    "MoERouting.Buffer.route.sizeOf_spec": [],
+    "MoERouting.Buffer.score0.sizeOf_spec": [],
+    "MoERouting.Buffer.score1.sizeOf_spec": [],
+    "MoERouting.ParameterAnswer.encoding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ParameterAnswer.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ParameterAnswer.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ParameterAnswer.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ParameterAnswer.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ParameterAnswer.typed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Params.mk.inj": [],
+    "MoERouting.Params.mk.injEq": [
+      "propext"
+    ],
+    "MoERouting.Params.mk.sizeOf_spec": [],
+    "MoERouting.Params.pointer.eq_1": [],
+    "MoERouting.Params.pointer.eq_2": [],
+    "MoERouting.Params.pointer.eq_3": [],
+    "MoERouting.Pre.aligned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.indexNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.input0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.input1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.noWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.events._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.events.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.exitInstruction.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.final.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.state.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadData.valid._proof_1": [
+      "propext"
+    ],
+    "MoERouting.ThreadData.valid._proof_2": [],
+    "MoERouting.ThreadData.valid.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadOutcome.active.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadOutcome.active.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadOutcome.active.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.ThreadOutcome.inactive.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.active_index_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.active_index_lt._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.active_run_input_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_decision_preserves_events_and_query": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_decision_segment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_decision_segment._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_global4_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_index_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_index_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_index_mad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_input_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_input_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_move_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_move_block_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_move_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_output_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_route_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_route_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_second_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_second_pointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.actual_wide_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterBlock.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterBlockSize.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterIndex.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterInputPointer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterLocal.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.afterOffset.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.allocation.eq_1": [],
+    "MoERouting.allocation.eq_2": [],
+    "MoERouting.allocation.eq_3": [],
+    "MoERouting.bufferAccess._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.bufferAccess._proof_2": [],
+    "MoERouting.bufferAccess._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.bufferAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.bufferAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_access_physical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_access_valid._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_access_valid._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_byte_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.buffer_byte_resolves._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.compare_actual_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.compared.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_active_input": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_active_input._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_active_run_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_active_run_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_active_run_normal_form._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_actual_decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_actual_decision._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_actual_parameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_actual_parameter._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_actual_parameter._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_event_memory_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_event_memory_cases._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.complete_event_memory_cases._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.complete_event_memory_cases._simp_1_4": [
+      "propext"
+    ],
+    "MoERouting.complete_event_memory_cases._simp_1_5": [
+      "propext"
+    ],
+    "MoERouting.complete_exit_event_for_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_guard_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_guard_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_inactive_run_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_inactive_run_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_inactive_run_normal_form._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_inactive_run_normal_form._proof_1_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_index_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_index_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_input_events_for_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_memory_proxy_generic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_no_mixed_size_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_operation_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_normal_form._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_prefix._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_prefix._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_read_in_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_read_in_graph._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_read_in_graph._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_read_in_graph._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_registers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_parameter_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_route_store_and_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_route_store_and_exit._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_route_store_and_exit._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_route_store_and_exit._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_route_store_and_exit._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_run_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_second_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_second_score._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_thread_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_thread_data._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.complete_write_global_access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_active_accesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_data_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_input_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_input_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_input_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_output_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_output_bytes._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_output_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_output_write_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_output_write_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_output_write_unique._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_parameter_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_parameter_n": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_parameter_route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_parameter_score0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_parameter_score1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_score_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_thread_active_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_thread_active_data._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.consistent_write_allocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.correctness_and_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.data_event_origin_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.data_event_origin_program._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.data_event_origin_program._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.data_event_origin_program._simp_1_4": [
+      "propext"
+    ],
+    "MoERouting.data_event_origin_program._simp_1_5": [
+      "propext"
+    ],
+    "MoERouting.data_events_basic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.data_events_basic._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.data_events_basic._simp_1_11": [
+      "propext"
+    ],
+    "MoERouting.data_events_basic._simp_1_12": [
+      "propext"
+    ],
+    "MoERouting.data_events_basic._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.data_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.data_events_program_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.data_events_program_owner._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.data_events_program_owner._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.data_events_program_owner._simp_1_4": [
+      "propext"
+    ],
+    "MoERouting.data_events_program_owner._simp_1_5": [
+      "propext"
+    ],
+    "MoERouting.decisionState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.demoParams.eq_1": [],
+    "MoERouting.demo_pre_satisfiable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.elementAddress.eq_1": [],
+    "MoERouting.element_address_nat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.element_address_nat._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.element_address_nat._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.end_event_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.exitEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.exitResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.final_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.final_events._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.geometry.eq_1": [],
+    "MoERouting.global_byte_not_parameter": [
+      "propext"
+    ],
+    "MoERouting.inactive.eq_1": [],
+    "MoERouting.inactive_run_exits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.index.eq_1": [],
+    "MoERouting.indexWord.eq_1": [],
+    "MoERouting.index_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.index_injective._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.index_lt_launch": [],
+    "MoERouting.index_word_no_wrap": [
+      "propext"
+    ],
+    "MoERouting.initialFor._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input0._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input0._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input0._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input1._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input1._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_input1._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.initialFor_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.inputEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.inputLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.inputOperation.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.inputResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.instDecidableEqBuffer._proof_1": [],
+    "MoERouting.instDecidableEqBuffer._proof_2": [],
+    "MoERouting.joint_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.kernel.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.memory._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "MoERouting.memory.eq_1": [
+      "propext"
+    ],
+    "MoERouting.observationDomain._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observationDomain._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observationPairs.eq_1": [],
+    "MoERouting.observationSite.eq_1": [],
+    "MoERouting.observationSites.eq_1": [],
+    "MoERouting.observation_pair_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observation_physical_injective": [
+      "propext"
+    ],
+    "MoERouting.observation_sites_cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observation_sites_cover._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observation_sites_cover._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observation_sites_cover._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observation_sites_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.observer_operation_no_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.outputEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.outputOperation.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.outputPointer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.outputResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.outputStore.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.outputThread._proof_1": [
+      "propext"
+    ],
+    "MoERouting.outputThread._proof_2": [],
+    "MoERouting.outputThread._proof_3": [],
+    "MoERouting.outputThread._proof_4": [],
+    "MoERouting.outputThread._proof_5": [],
+    "MoERouting.outputThread._proof_6": [],
+    "MoERouting.output_observer_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.output_observer_read._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.output_thread_index": [
+      "propext"
+    ],
+    "MoERouting.parameterAccess._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte._proof_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte._proof_6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterByte.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterEvent.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterResult.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameterResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_allocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_valid._proof_1_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_valid._proof_1_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_valid._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_valid._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_access_valid._proof_1_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_byte_resolves._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_byte_resolves._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_byte_resolves._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_byte_resolves._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_byte_resolves._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_encoding_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_operation_no_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_prefix_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_prefix_frame._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_prefix_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.parameter_prefix_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_layout._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_layout._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_outside._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_outside._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_buffer_outside._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_n": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_n._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_n._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_n._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_n._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_route._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_route._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_route._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_route._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score0._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score0._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score0._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score1._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score1._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score1._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.pre_parameter_score1._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.program.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.program_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.raw_event_in_observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.real32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.resultMemory._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.resultMemory._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.resultMemory._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.resultMemory._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.resultMemory.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.routeWord.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_guard_of_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_index_of_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_parameters_of_answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_parameters_of_answers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_parameters_of_answers._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_parameters_of_answers._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.run_thread_data._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.sameThreadIncreasing.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.scalar_bits_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.scorePairState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.secondLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.secondPointer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.secondResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.select_actual_predicate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.selected._proof_1": [
+      "propext"
+    ],
+    "MoERouting.selected.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.selectedState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.selected_one_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.selected_one_iff._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.selected_tie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.selected_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.slotDst.eq_1": [],
+    "MoERouting.slotOffset.eq_1": [],
+    "MoERouting.slotSize.eq_1": [],
+    "MoERouting.slotType.eq_1": [],
+    "MoERouting.source_instruction_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.source_parameter_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.source_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.successful_input_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.successful_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.successful_route_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.successful_second_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.truncate64": [
+      "propext"
+    ],
+    "MoERouting.universal_correctness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.unmodified_global_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.unsigned32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.unsigned64_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_1": [],
+    "MoERouting.witnessAnswers._proof_10": [],
+    "MoERouting.witnessAnswers._proof_11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_12": [],
+    "MoERouting.witnessAnswers._proof_13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_4": [],
+    "MoERouting.witnessAnswers._proof_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers._proof_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessAnswers.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessData.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessData.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessObserved.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witnessOracle.eq_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_completion_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_completion_forward._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_completion_forward._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_completion_forward._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_data_answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_data_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_data_valid._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_data_valid._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_end_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_basic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_partition._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.witness_event_partition._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.witness_event_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_position._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_position._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_position._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_position._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_event_position._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_evidence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_execution_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_memory_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_memory_cases._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.witness_memory_cases._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.witness_memory_cases._simp_1_5": [
+      "propext"
+    ],
+    "MoERouting.witness_memory_cases._simp_1_6": [
+      "propext"
+    ],
+    "MoERouting.witness_observer_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_output_byte_written": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_parameter_payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_parameter_read_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_po_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_po_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_po_forward._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_program_points_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_program_points_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_program_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_raw_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._proof_1_7": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._proof_1_8": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._simp_1_5": [
+      "propext"
+    ],
+    "MoERouting.witness_read_is_observer._simp_1_6": [
+      "propext"
+    ],
+    "MoERouting.witness_read_payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_source_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_source_value._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_read_source_value._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_start_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_store_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_thread_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_before_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_before_read._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_cases._simp_1_1": [
+      "propext"
+    ],
+    "MoERouting.witness_write_cases._simp_1_2": [
+      "propext"
+    ],
+    "MoERouting.witness_write_cases._simp_1_5": [
+      "propext"
+    ],
+    "MoERouting.witness_write_cases._simp_1_6": [
+      "propext"
+    ],
+    "MoERouting.witness_write_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_result._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_result._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_write_result._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_writes_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_writes_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.witness_writes_unique._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.write_cause_to_observer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.AddressModel.directTarget.eq_1": [],
     "PTX.Model.AddressModel.directTarget.eq_2": [],
     "PTX.Model.AddressModel.directTarget.eq_3": [],
@@ -14580,6 +16587,179 @@
       "propext"
     ],
     "PTX.Model.HardwarePlacementWitness.mk.sizeOf_spec": [],
+    "PTX.Model.IndependentWriterWitness.Evidence.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.completionForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.noRelease": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.ownership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.plain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.poForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.points": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.singleWriter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.Evidence.writeBeforeRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.candidate_constraints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.cause_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.co_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.co_races": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.coherence_axiom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.coherence_axiom._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.coherence_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.communication_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.comparability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.consistent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.from_read_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.memory_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.read_before_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.read_before_write._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.rf_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.rf_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.rmw_atomicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.sc_per_location": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.sc_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.selected_source_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.selected_source_of_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.single_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.source_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.IndependentWriterWitness.write_before_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.Instruction.mk.inj": [
       "Classical.choice",
       "Quot.sound",
@@ -42188,6 +44368,12 @@
     ],
     "_private.Common.PTX.FiniteRules.0.PTX.Model.traverseFin.match_1.eq_1": [],
     "_private.Common.PTX.FiniteRules.0.PTX.Model.traverseFin.match_1.eq_2": [],
+    "_private.Common.PTX.IndependentWriterWitnessRules.0.PTX.Model.PlainEvent.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Common.PTX.IndependentWriterWitnessRules.0.PTX.Model.PlainEvent.match_1.eq_2": [
+      "propext"
+    ],
     "_private.Common.PTX.LdMatrixDataRules.0.Except.map.match_1.eq_1": [],
     "_private.Common.PTX.LdMatrixDataRules.0.Except.map.match_1.eq_2": [],
     "_private.Common.PTX.LdMatrixDataRules.0.PTX.Model.MachineState.evalLdMatrix.match_1.eq_1": [],
@@ -45184,6 +47370,342 @@
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Outer.loopTime.match_1.eq_2": [],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Witness.outerEvents.match_1.eq_1": [],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Witness.outerEvents.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.instReprBuffer.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.instReprBuffer.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.instReprBuffer.repr.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.memory.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.ordinaryStoreWritable.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.ordinaryStoreWritable.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.ordinaryStoreWritable.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.ordinaryStoreWritable.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.ordinaryStoreWritable.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.ConstructiveRunRules.0.PTX.Model.ordinaryStoreWritable.match_1.eq_6": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.MachineState.real.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.MachineState.real.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.MachineState.real.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.combinePredicates.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.combinePredicates.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_6": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.DecisionProof.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.bits.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.bits.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.productBits.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.productBits.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.productBits.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.productWidth.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.productWidth.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.DispatchProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.memory.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryRegimeProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.MemoryRegimeProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.NonvacuityProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.NonvacuityProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterGraphProof.0.MoERouting.parameterPrefix.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ParameterGraphProof.0.MoERouting.parameterPrefix.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.MoERouting.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.MoERouting.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.MoERouting.memory.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.FloatFormat.bytes.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.FloatFormat.bytes.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.FloatFormat.bytes.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.FloatFormat.bytes.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.FloatFormat.bytes.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.encodeBitScalar.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.encodeBitScalar.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.encodeMemoryValue.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.encodeMemoryValue.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_6": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_7": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprScalarType.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprScalarType.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprScalarType.repr.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprScalarType.repr.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.instReprScalarType.repr.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_5": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_6": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_7": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_8": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.Proof.0.MoERouting.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.Proof.0.MoERouting.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.Proof.0.MoERouting.memory.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_6": [],
+    "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.witnessOracle.match_1.eq_7": [],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.witnessAnswers.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.witnessAnswers.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.witnessAnswers.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.witnessAnswers.match_1.eq_4": [],
+    "_private.Kernels.MoERouting.WitnessMemoryProof.0.MoERouting.witnessAnswers.match_1.eq_5": [],
+    "_private.Kernels.MoERouting.WitnessObservationProof.0.MoERouting.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessObservationProof.0.MoERouting.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessObservationProof.0.MoERouting.memory.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.MoERouting.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_4": [],
     "_private.Kernels.ScalarMatmul.CorrectnessProof.0.ScalarMatmul.ThreadData.events.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -47134,6 +49656,7 @@
     }
   },
   "source_sha256": {
+    ".gitignore": "46ee0511f71bc62b44f2729dd9bd33bf7c513f944da2889ba9a88f10141fdf69",
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
@@ -47175,6 +49698,7 @@
     "Common/PTX/Execution.lean": "6a98169f9e5ca6cc7e62759b9130c3f9dae21ddb81a4771e26243528c538c190",
     "Common/PTX/Finite.lean": "b6cbc1621c46ce6c707e5efc359a6c8357f5b851ff9266b1b1e3e07e15266e77",
     "Common/PTX/FiniteRules.lean": "bf7704b8493114b97f7c3d6f43909291435df43462ef95b5a03009682da685ac",
+    "Common/PTX/IndependentWriterWitnessRules.lean": "78d45efdf94388a0babc634bb1e9a67c699a81c5794978acd5bf77793ad58b8b",
     "Common/PTX/Instruction.lean": "da43f767233acdc36ce4bc1d76d8b297d624e0236da86c0ab10d4e1e5d751913",
     "Common/PTX/IntegerConversion.lean": "ca297edcd06605bd2e21955e23d3fe1c0be5670d478003cb39eccbf5d06a2a0e",
     "Common/PTX/Launch.lean": "594d181ddc743728a782695add860818aa9d43970efca6c82ffec113a9d45f9b",
@@ -47273,12 +49797,13 @@
     "Frontend/audit_sources.py": "03e697ad3a558ecebd926c0d56ab48583d77b7deb18fa06f677760d42d5c79d1",
     "Frontend/export_source.py": "b60ffb0de105edd8783dba44a521d998417b7462da0b8aeb6fc1afbb3cecc3cb",
     "Frontend/test_source_export.py": "dd8b963b62a8e57bae23add5d5753e858745b83545be3a1bbd5582006d605ab6",
+    "Frontend/vendor/tx_verify/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
     "Frontend/vendor/tx_verify/UPSTREAM.json": "203a02dd6df0322fa427fb2669d9c1bc9d296778cb5d5994517750b8d986b78c",
     "Frontend/vendor/tx_verify/export_lean.py": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
     "Frontend/vendor/tx_verify/lean_wrap.py": "a76dd75058f321ae95175be86a2fd8e4e1f30f74878652ef7d590decc5ffda39",
     "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
-    "Kernels.lean": "670a1b35b913ad0b136519b519e3f5f78a143fd701d8f67634cbb41efff18608",
+    "Kernels.lean": "02887e73bb5ace340a371b1c6b4a1f6b39c25a04016409306c1263809b78d364",
     "Kernels/AmpereTiledMatmul/ActualPrefixProof.lean": "d641ea37c21b1b572475985c91d69de5d96c5b45aed62fc61e6c1d62eefddcdc",
     "Kernels/AmpereTiledMatmul/BootstrapAbsentProtocols.lean": "a4b40beb1ba71aa63a28a4732ff840a449926f498d436a8f70cca05277ccabd9",
     "Kernels/AmpereTiledMatmul/BootstrapAsyncIdentities.lean": "5c346fa74caee72bd2a128f624ae7bd80c88fd501970f94d0ab460b3648a7933",
@@ -47404,7 +49929,40 @@
     "Kernels/FlashAttention/export_kernel.py": "e6232ee441911b166d522ed79c1797209ada8790d214de75488a575b7b233df0",
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18",
     "Kernels/FlashAttention/test_frontend.py": "710a4a0952cb8459eaf2b059c819354e906b29c87081e135a07699585d921c19",
-    "Kernels/README.md": "0eecd0a5f2dcccf989b2492fe016e67d55c24c3fde3308dcf94ee6dc690ca737",
+    "Kernels/MoERouting/ActiveAccessProof.lean": "08faaff2f03bfc9fc3a2e1401ec1d2d6ab087680d9022ed18433d2bf03592c0b",
+    "Kernels/MoERouting/ActiveRunProof.lean": "40d895fb9cbbe693b81425d1f4d79f43bad67f4c89aba0743f81f762932d6a63",
+    "Kernels/MoERouting/BufferAccessProof.lean": "fec27c202e16c17d00e1da9d9bf9803d7c151b3a99f8f6bd862c27d528d2528f",
+    "Kernels/MoERouting/ConstructiveRunProof.lean": "e74e3289120841db90fb6f4caf45b3f9d042a3e76efe3a256ab8377cd870bcf6",
+    "Kernels/MoERouting/ConstructiveRunRules.lean": "e57b3a53e5e316af6359b27103b66460a156edb660706c9739accf4e56cb379e",
+    "Kernels/MoERouting/CorrectnessProof.lean": "52145fc4033ba7dc46246ed56e15c7b62e354385b45c16ef4a643f7c1c5d9a6e",
+    "Kernels/MoERouting/DecisionProof.lean": "465e00f436bb2d42ff04292d0c36a597fdf7f61484fed4ddd26df3f010a336e9",
+    "Kernels/MoERouting/DispatchProof.lean": "271065838762b0ff3112a14513590c46e6ea133d2c70273be9d23227d9866314",
+    "Kernels/MoERouting/FirstScoreProof.lean": "058e78db60ce4d80530b13a1df0a5ac45eb35c6e22fc4f2a956ded6776653172",
+    "Kernels/MoERouting/FrameProof.lean": "66c4893796c463c8c55e5fc3e36e58b4114beae823d6e5703dabf05874f932a5",
+    "Kernels/MoERouting/InputValueProof.lean": "ec5ba385f6fc03db540356fdc95c840ea516ed427caded2ee57297371ba147b9",
+    "Kernels/MoERouting/Kernel.lean": "00f75cd1f590feb3f37109bba7770ec45c2263e99dcb89dbeb34415e6bb3ca2c",
+    "Kernels/MoERouting/MemoryEventsProof.lean": "733a9cf436f729dfeda3a2fbdaf034af8580a90a59ae6f1cfae22a0e2c01e7bd",
+    "Kernels/MoERouting/MemoryRegimeProof.lean": "4c65e292e8debb574f5fbdef9e7815e28063d922f1653d4c9b17e7804bd77214",
+    "Kernels/MoERouting/NonvacuityProof.lean": "f07c7072bc9229be0729204f83e947559969521fa175ca5f9bfe2ad8c4bdc3b1",
+    "Kernels/MoERouting/ParameterGraphProof.lean": "5d9ce34ab6af1100b4dd1917c8680630d74db2cb57aa7f54613a6af0d64904f3",
+    "Kernels/MoERouting/ParameterProof.lean": "15dcf2651f0c3b40c28c76e0697086d339759f32f2803dffd8c3f1d70a58051a",
+    "Kernels/MoERouting/ParameterValueProof.lean": "ad27538b2b8aec1868b5e51a98f45533b1e469e80742c678dc491e087d1c520a",
+    "Kernels/MoERouting/Proof.lean": "824568e70bfa0cf708b57d9414dd59a7a0465664af746370314c2ed9764cecf1",
+    "Kernels/MoERouting/Ptx.lean": "efb1b1a5cfbf65cab821c841f3b2f18fd428d2247d6cc8e19dc8d8867e666e84",
+    "Kernels/MoERouting/README.md": "762b10c6232ffd7a45c0a74935a9432e5e51e67566967a125ab2505125ffc5b5",
+    "Kernels/MoERouting/RunProof.lean": "54aeb081fa6c547854ed890ef28471b12af16703b7c858826f425fef3d799736",
+    "Kernels/MoERouting/SecondScoreProof.lean": "dbfaf89d6cc5646a78a614d29a9daeec3445e9fbb83a97ceaa24802424b91a5a",
+    "Kernels/MoERouting/StoreProof.lean": "5d280c7c0be552b68a2ab621ebcea60f8ee52dd84d5742c0096c514f1e5f6773",
+    "Kernels/MoERouting/ThreadDataProof.lean": "6b64b272942dde906fbe388363e046f4ef508fb4fe9f079a1dce0bda59b89eec",
+    "Kernels/MoERouting/WitnessExecutionProof.lean": "522c95b019de2787510aee6b8bb7d41cea40f9e6a22a928815f2743b95ab9759",
+    "Kernels/MoERouting/WitnessMemoryProof.lean": "d036cf06024914c5ad45f23bdeca47b17a6f651525df4436a4c597a0a3b4deb0",
+    "Kernels/MoERouting/WitnessObservationProof.lean": "90fdcb635a16fe599ab6f55cc191ab4c143e6b1089751b850837a8ba1f20ffc3",
+    "Kernels/MoERouting/WitnessPositionsProof.lean": "6822423c040892ddf3c007239ba4c874c9f5fec760746f47014000f890727b98",
+    "Kernels/MoERouting/WitnessReadPayloadProof.lean": "9375f720d616aca4c1a241d96b6a378cc092788a60cfb045a9fc481eb0979e70",
+    "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181",
+    "Kernels/MoERouting/export_kernel.py": "f235dd0f639f43fedf4653559a573f89491adc5537724b74cf4fda689a36fceb",
+    "Kernels/MoERouting/kernel.ptx": "6731d5ce39550609c1ef1e56894540b28455bfe1d86ab4e81001635596147443",
+    "Kernels/README.md": "eff3dd49b2b553c6034857951c401d0d82beb206f5494cb5462c99f7a818e40a",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "4f78f60b1fcb9064d86892d43c438e7c54d7bb23a2b7b55fe6261fb3ee6273a8",
     "Kernels/ScalarMatmul/Kernel.lean": "a2002dbd71851abe0239d4ac339499f5f1c6cff7c98ee67d5eeeda4e36834da4",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "cbbaee7d23e6b13a0beaf3b0e1e331d6894194bcbc2cc3b0e074eac42c48746f",
@@ -47437,7 +49995,7 @@
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
     "MODEL_IMPLEMENTATION.md": "4bc711c31eb1946f1026374c4daa6fcf92633e87490e82d4446515fc878d5a95",
-    "README.md": "ac9c313250b8f216dfd2a61c8c311e4cb5d4fbae9cb9792daf73c9808b7a1dad",
+    "README.md": "18557dcfe6c471b336435c66aa701190029709b93cdb3ad5ad97d40a51dd3545",
     "References/public-model-inventory.json": "96be0654a1c6631b45f348b14963376c3cad8babc27c00deefdf34ed2d30cfd5",
     "References/reviews/ampere-bootstrap-counterexample.md": "5ad3dee7959e91314d4c059cc2eda2a036228c24be4e6e885d2eb122d4d24d74",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
@@ -47445,6 +50003,7 @@
     "References/reviews/fence-integration.md": "1d68fddd9c1d79488b58c0940c65a80f0281339d7e55fcc2bbcd33e1527c0333",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/integration-coverage-20261203.md": "1c86b4c3089535f6a274cbdfcbeafdb765a5ffe81c881fe11eb30d4d3bfbd037",
+    "References/reviews/moe-routing-integration.md": "42b00792ff1c98797364d2ef8e44d224b65ea300cb08e06e250354f28fee89f0",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/parameter-bootstrap.md": "4c0e1875f4dfd852f223899f9b46c7d678758cd2bb7bf3fecd42584c6ac85ac5",
     "References/reviews/public-model-integration.md": "3d97d68b208e2e2ce2a29b874ecd0e6c766baf2eaef9e16640de3c44aefe9a3b",
@@ -47544,7 +50103,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "3155db92129b4ddabd70b8954b45c3c8e02125fbb75d5054c49d58935e49dfbc",
+    "model-status.json": "4fc726107307bdb2faef47f0be015898bb9c02e7318de8317be60a67e19fdb23",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -47556,15 +50115,14 @@
     "toolchain.lock.json": "bb4c782354c819b25f7bac40fb89fa5ee6e556310c8e3b0aefeb1d2cbf92c4e9"
   },
   "limits": [
-    "Ordinary event/ordering components are implemented, but the complete interpreter, async/collective protocols, complete consistency assembly and migrated kernels are not yet implemented",
-    "New foundational definitions have passed Lean elaboration; semantic correspondence review remains pending",
-    "Existing TwoThreadAdd and SimpleMegakernel proofs still use their original kernel-specific word/cell-level models",
-    "No full bytewise PTX allowed-execution inclusion or observation-preservation proof for either historical model",
-    "Python translator correctness not proved",
-    "No original author Lean artifact compared",
-    "No ptxas assembly or GPU execution performed"
+    "Complete paper-model and PTX ISA semantic correspondence remain uncertified; the current admitted subset is explicitly bounded.",
+    "Five full kernel closures remain established in the current unified model. The new top-1 routing component does not complete the three-kernel MoE application.",
+    "The original-Pre independent Ampere reconstruction has a proved Consistent Complete NOTPost diagnostic; it is not a claim about the unavailable author artifact or hardware.",
+    "Historical local TwoThreadAdd/SimpleMegakernel models are retained for comparison; their current certificates use the unified public model.",
+    "Python translator correctness is not proved and no original author Lean artifact was compared.",
+    "No ptxas assembly or GPU execution was performed; IEEE numerical correctness, UB-freedom, compiler/hardware correctness and termination are not established."
   ],
-  "check_seconds": 2912.806986491196,
+  "check_seconds": 2525.8322529913858,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -47590,7 +50148,10 @@
   "full_model_complete": false,
   "kernels_migrated_to_new_model": [
     "TwoThreadAdd",
-    "SimpleMegakernel"
+    "SimpleMegakernel",
+    "Elementwise",
+    "ScalarMatmul",
+    "FlashAttention"
   ],
   "mathlib": {
     "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
@@ -48018,7 +50579,8 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-02T13:02:25.784572+00:00"
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/UnifiedKernel.lean",
@@ -48045,7 +50607,8 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-02T13:02:25.784572+00:00"
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "current_tree_revalidation_pending": false
     }
   },
   "two_thread_add_unified_parameter_correctness": {
@@ -48078,7 +50641,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T09:25:11.361653+00:00",
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -48091,7 +50654,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T09:25:11.361653+00:00",
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -48108,7 +50671,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T09:25:11.361653+00:00",
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -48128,7 +50691,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T09:25:11.361653+00:00",
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
       "current_tree_revalidation_pending": false
     },
     "FlashAttention": {
@@ -48182,7 +50745,7 @@
       "checked": true,
       "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T09:25:11.361653+00:00",
+      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -48843,12 +51406,12 @@
   },
   "source_export_validation": {
     "status": "fresh_source_export_suite_passed",
-    "receipt": ".isolation/stage170-check.json",
-    "finished_at_utc": "2026-12-03T13:01:31.321854+00:00",
+    "receipt": ".isolation/stage200-check.json",
+    "finished_at_utc": "2026-12-03T14:59:21.324404+00:00",
     "phase": {
       "phase": "source_export",
       "rc": 0,
-      "seconds": 684.9221619730815
+      "seconds": 683.5484583582729
     }
   },
   "generic_matrix_register_writeback_frame_actual_dependency": {
@@ -49011,7 +51574,7 @@
     "general_per_Pre_nonvacuity": false,
     "reconstruction_model_only": true,
     "author_artifact_or_hardware_counterexample": false,
-    "full_regression_receipt": ".isolation/stage170-check.json"
+    "full_regression_receipt": ".isolation/stage200-check.json"
   },
   "ampere_bootstrap_bootstrapforward": {
     "path": "Kernels/AmpereTiledMatmul/BootstrapForward.lean",
@@ -49313,5 +51876,84 @@
     "checked": true,
     "end_to_end_full_consistent": false,
     "scope": "proof-only support for original-Pre counterexample diagnostic; no successful Ampere application reproduction"
+  },
+  "validation_phases": [
+    {
+      "phase": "source_audits",
+      "rc": 0,
+      "seconds": 0.9664572635665536
+    },
+    {
+      "phase": "build",
+      "rc": 0,
+      "seconds": 102.63596468605101
+    },
+    {
+      "phase": "source_export",
+      "rc": 0,
+      "seconds": 683.5484583582729
+    },
+    {
+      "phase": "fresh_core_proofs_and_axiom_audit",
+      "rc": 0,
+      "seconds": 1357.7499262802303
+    },
+    {
+      "phase": "fresh_ampere_diagnostic_and_axiom_audit",
+      "rc": 0,
+      "seconds": 380.84947241283953
+    }
+  ],
+  "moe_routing_component": {
+    "status": "full_regression_passed",
+    "entry": "Kernels/MoERouting/kernel.ptx",
+    "instructions": 20,
+    "scope": "two supplied precomputed score arrays to top-1 index; tie expert zero",
+    "universal_correctness": true,
+    "per_pre_nonvacuity": true,
+    "pre_satisfiability": true,
+    "frame": true,
+    "full_three_kernel_moe_complete": false,
+    "counted_as_paper_application_closure": false,
+    "review": "References/reviews/moe-routing-integration.md",
+    "checked_at_utc": "2026-12-03T14:59:21.324404+00:00",
+    "receipt": ".isolation/stage200-check.json",
+    "semantic_definitions_changed": false,
+    "candidate_constraint_field_count": 22,
+    "universal_theorem": "MoERouting.universal_correctness",
+    "nonvacuity_theorem": "MoERouting.joint_nonvacuity",
+    "pre_instance_theorem": "MoERouting.demo_pre_satisfiable",
+    "frame_theorem": "MoERouting.unmodified_global_bytes",
+    "model": "Kernels/MoERouting/Kernel.lean",
+    "proofs": [
+      "Kernels/MoERouting/CorrectnessProof.lean",
+      "Kernels/MoERouting/NonvacuityProof.lean",
+      "Kernels/MoERouting/FrameProof.lean",
+      "Kernels/MoERouting/Proof.lean"
+    ]
+  },
+  "independent_writer_witness_rules": {
+    "module": "Common/PTX/IndependentWriterWitnessRules.lean",
+    "demanded_by": "Kernels/MoERouting/NonvacuityProof.lean",
+    "all_original_22_constraints_constructed": true,
+    "semantic_definitions_changed": false
+  },
+  "paper_application_progress": {
+    "total_classes": 7,
+    "completed_classes": [
+      "Elementwise",
+      "ScalarMatmul",
+      "SimpleMegakernel",
+      "FlashAttention"
+    ],
+    "remaining_classes": [
+      "Ampere tiled matmul",
+      "Hopper matmul",
+      "three-kernel Mixture of Experts"
+    ],
+    "custom_teaching_examples": [
+      "TwoThreadAdd"
+    ],
+    "note": "Independent reconstructions in the current unified model; not certification of full paper PTX/model correspondence."
   }
 }
