@@ -45,6 +45,10 @@
 | MemoryGraphProof.lean | 整图事件分类、API 完成因果、参数无写/无竞争及 noMixed |
 | ParameterValueProof.lean | 从统一 Consistent 的内存公理恢复8个参数及实际寄存器值 |
 | CoordinateProof.lean | 真实八条坐标指令、有限前缀及参数寄存器保持 |
+| DispatchProof.lean | 实际行/列/零 key 分支及统一参数到分发状态的连接 |
+| InitializationProof.lean | 实际13条指针/步长/输出地址初始化及循环入口 |
+| DotLoopProof.lean | 任意动态入口、任意D次实际Q/K读取和FMA历史、出口与事件保持 |
+| OuterLoopProof.lean | 外层守卫、点积重置、任意key的点积段及实际首key前缀 |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
@@ -68,3 +72,5 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 上述检查点完整回归通过；此阶段不宣称 Kernel 端到端正确。
 
 参考：[论文 §3–§4](https://arxiv.org/html/2611.04447v1)。
+
+实际分发、指针初始化和内层点积检查点已专项通过：任意动态入口及任意 D，真实两次 load/FMA 的历史连接到 score 位置；实际首 key 从统一 Consistent 的参数寄存器及初始化前缀接入。读取值仍是原 oracle 回答，未预设为矩阵输入。此证明检查点完整回归待确认；外层在线更新、输入/输出值和逐 Pre 同图见证仍未完成。

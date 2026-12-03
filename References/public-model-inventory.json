@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "2b202a4eb71c9d76409a38cd4344dbc3062acf55",
+  "snapshot_base_commit": "653a9d1ba63d319165100b7fc537c68c613413af",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -1515,6 +1515,6 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T00:27:28.649053+00:00",
+  "last_full_regression_utc": "2026-12-03T00:42:53.668309+00:00",
   "current_tree_revalidation_pending": false
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-03T00:27:28.649053+00:00",
+  "checked_at_utc": "2026-12-03T00:42:53.668309+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -2521,12 +2521,541 @@
     "FlashAttention.Buffer.ofNat_ctorIdx": [],
     "FlashAttention.Buffer.q.sizeOf_spec": [],
     "FlashAttention.Buffer.v.sizeOf_spec": [],
+    "FlashAttention.Dot.HistoryValid._proof_1": [],
+    "FlashAttention.Dot.IterationData.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.IterationData.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.IterationData.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.aPointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.accumulator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.bPointer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.counter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.pc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.LoopInvariant.running": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.MatrixInput.k.sizeOf_spec": [],
+    "FlashAttention.Dot.MatrixInput.ofNat_ctorIdx": [],
+    "FlashAttention.Dot.MatrixInput.q.sizeOf_spec": [],
+    "FlashAttention.Dot.actual_accumulation_fma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.actual_input_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.actual_loop_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.actual_loop_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.actual_tail_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_dot_to_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_dot_to_score._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_iteration_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_loop_iteration": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_loop_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_loop_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_loop_prefix._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.complete_loop_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyAccumulator.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyAccumulator.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyAccumulator.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyEvents.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyEvents.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyEvents.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyState.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.historyState.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.history_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.history_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.history_metadata": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.history_metadata._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.history_metadata._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.history_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.inputEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.inputLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.inputLoad.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.inputPointerRegister.eq_1": [],
+    "FlashAttention.Dot.inputPointerRegister.eq_2": [],
+    "FlashAttention.Dot.inputReadResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.input_pointer_of_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.input_read_destination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.input_read_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.input_read_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.input_read_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.input_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.instDecidableEqMatrixInput._proof_1": [],
+    "FlashAttention.Dot.instDecidableEqMatrixInput._proof_2": [],
+    "FlashAttention.Dot.iterationResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.iteration_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.iteration_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.iteration_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.iteration_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.iteration_updated_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.loopCompared.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.loopGuarded.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.loopInactive.eq_1": [],
+    "FlashAttention.Dot.loop_guard_active": [
+      "propext"
+    ],
+    "FlashAttention.Dot.loop_guard_at_limit": [
+      "propext"
+    ],
+    "FlashAttention.Dot.loop_guard_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.pointerAfter.eq_1": [],
+    "FlashAttention.Dot.pointerAfter.eq_2": [],
+    "FlashAttention.Dot.pointerAfter.eq_def": [],
+    "FlashAttention.Dot.successful_input_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tailDst.eq_1": [],
+    "FlashAttention.Dot.tailOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tailPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tailPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tailPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tailValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_prefix_frame._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_run_of_reads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_run_of_reads._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_run_of_reads._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_run_of_reads._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_run_of_reads._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Dot.tail_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.ExitRecorded.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "FlashAttention.MemoryOriginsBefore.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.actual_loop_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.actual_loop_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.actual_reset_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.complete_key_dot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.complete_key_dot._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.consistent_first_key_dot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.consistent_first_key_dot._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.consistent_first_key_dot._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.consistent_first_key_dot._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.consistent_first_key_dot._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.loopCompared.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.loopGuarded.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.loop_guard_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.resetDst.eq_1": [],
+    "FlashAttention.Outer.resetOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.resetPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.resetPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.resetPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.resetValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_dot_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_dot_invariant._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_prefix_frame._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_prefix_frame._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_prefix_frame._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_prefix_frame._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_run_of_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_run_of_guard._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_run_of_guard._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_run_of_guard._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Outer.reset_source_fetch": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2641,7 +3170,45 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.active_keys_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.active_keys_nonzero._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.active_keys_nonzero._proof_1_10": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.actual_col_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.actual_col_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.actual_coordinate_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.actual_initial_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.actual_key_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.actual_key_compare": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2651,7 +3218,56 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.actual_row_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.actual_row_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.afterColCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.afterColGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.afterKeyCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.afterKeyGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.afterRowCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.afterRowGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.colBytes.eq_1": [
+      "propext"
+    ],
+    "FlashAttention.colInactive.eq_1": [],
     "FlashAttention.colWord.eq_1": [],
+    "FlashAttention.col_guard_of_row_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.complete_actual_parameter": [
       "Classical.choice",
       "Quot.sound",
@@ -2761,6 +3377,33 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.consistent_col_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_col_guard._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_initial_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_initial_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_key_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_key_guard._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.consistent_parameter_bytes": [
       "Classical.choice",
       "Quot.sound",
@@ -2816,6 +3459,20 @@
       "propext"
     ],
     "FlashAttention.consistent_parameter_v": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_row_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_row_guard._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.consistent_row_guard._proof_1_2": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2995,6 +3652,7 @@
     "FlashAttention.graph_memory_cases._simp_1_2": [
       "propext"
     ],
+    "FlashAttention.initialDst.eq_1": [],
     "FlashAttention.initialFor.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -3025,6 +3683,90 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.initialOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initialPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initialPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initialPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initialValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_keeps_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_loop_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_frame._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_frame._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_frame._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_frame._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_of_dispatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_of_dispatch._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_of_dispatch._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_prefix_of_dispatch._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.initial_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.instDecidableEqBuffer._proof_1": [],
     "FlashAttention.instDecidableEqBuffer._proof_2": [],
     "FlashAttention.kernel.eq_1": [
@@ -3033,6 +3775,12 @@
       "propext"
     ],
     "FlashAttention.kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.keyZero.eq_1": [],
+    "FlashAttention.key_guard_of_col_prefix": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3739,7 +4487,16 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.rowElements.eq_1": [
+      "propext"
+    ],
+    "FlashAttention.rowInactive.eq_1": [],
     "FlashAttention.rowWord.eq_1": [],
+    "FlashAttention.row_guard_of_coordinate_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.run_memory_origins": [
       "Classical.choice",
       "Quot.sound",
@@ -34178,6 +34935,123 @@
     "_private.Kernels.FlashAttention.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_7": [],
     "_private.Kernels.FlashAttention.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_8": [],
     "_private.Kernels.FlashAttention.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_9": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.combinePredicates.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.combinePredicates.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_5": [],
+    "_private.Kernels.FlashAttention.DispatchProof.0.PTX.Model.instReprIntegerComparison.repr.match_1.eq_6": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.historyAccumulator.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.historyAccumulator.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.instReprMatrixInput.repr.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.instReprMatrixInput.repr.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailDst.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailDst.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailDst.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailDst.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailOpcode.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailOpcode.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailOpcode.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailOpcode.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailOpcode.match_1.eq_5": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailPrefix.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.FlashAttention.Dot.tailPrefix.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.pointerBits.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.pointerBits.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.real.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.real.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.real.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.DotLoopProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_5": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_6": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_7": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.coordinateDst.match_1.eq_8": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_10": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_11": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_12": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_13": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_5": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_6": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_7": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_8": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialDst.match_1.eq_9": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialPrefix.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.initialPrefix.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_5": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_6": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_7": [],
+    "_private.Kernels.FlashAttention.InitializationProof.0.FlashAttention.slotOffset.match_1.eq_8": [],
     "_private.Kernels.FlashAttention.MemoryGraphProof.0.FlashAttention.memory.match_1.eq_1": [
       "propext"
     ],
@@ -34315,6 +35189,22 @@
       "propext"
     ],
     "_private.Kernels.FlashAttention.MemoryWellFormedProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.FlashAttention.Outer.resetDst.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.FlashAttention.Outer.resetDst.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.FlashAttention.Outer.resetDst.match_1.eq_3": [],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.FlashAttention.Outer.resetDst.match_1.eq_4": [],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.FlashAttention.Outer.resetPrefix.match_1.eq_1": [],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.FlashAttention.Outer.resetPrefix.match_1.eq_2": [],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.OuterLoopProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -36369,19 +37259,23 @@
     "Kernels/Elementwise/export_kernel.py": "488788bfada1d9a0d9f26a615ed9208d1f376503230e99fbdccf6b95a577fb52",
     "Kernels/Elementwise/kernel.ptx": "96de88851badc4db9a13c18fbbb7aeb0e94239c087f5aed291dd2ee7258321b3",
     "Kernels/FlashAttention/CoordinateProof.lean": "c97cea9269ce0cd336272d8b3073a2c68d0002ed3b798d6ed387ab1e55ebbae8",
+    "Kernels/FlashAttention/DispatchProof.lean": "2b256a9495ad566f51ae0f0da60f443346f03702bc5fec4d26c519d67ccf3439",
+    "Kernels/FlashAttention/DotLoopProof.lean": "b8fac1f7af3384c9b7f4b93027780dd9a09c180356a451bf9cc0f483024d0d1b",
+    "Kernels/FlashAttention/InitializationProof.lean": "3ea654c9d166c31e5075f19289744c5196d2e09921d47e3500e9fd71710e5d13",
     "Kernels/FlashAttention/Kernel.lean": "3e8509e1289f0db4933d70b7a659df7076a0e034c6173cccc7865851ed411084",
     "Kernels/FlashAttention/MemoryGraphProof.lean": "b853056cf7265c93d95baf34577654327d03a6d09bdd45d9a6868f648a50ba8c",
     "Kernels/FlashAttention/MemoryOriginProof.lean": "eee54f899f4c2cfa81324a9aaf7c5b94d30f1d32ed78ae3ccb09997f3c677604",
     "Kernels/FlashAttention/MemoryRegimeProof.lean": "1a63e7505b451bc16a3b4000a13b738aaa019f966f3cbb4906bc86c86fd1da6c",
     "Kernels/FlashAttention/MemoryWellFormedProof.lean": "cd4485f903609b33c2bcbeacc4416ad0026616cda9bb9d9824f077c8e7a97083",
+    "Kernels/FlashAttention/OuterLoopProof.lean": "d826479a7ce2d8a300347a350fc1dadbbdab98cf8381b8c190ed7c525a4f7d39",
     "Kernels/FlashAttention/ParameterValueProof.lean": "a10e8aac8112dd218a401552aa65d29970a95208ba3e914c14a8f5ef9c177996",
     "Kernels/FlashAttention/Proof.lean": "f2dbad70a74aa740e1d2ca25435a5d8adea0a8d73a17d38229aea08f69d45d2d",
     "Kernels/FlashAttention/Ptx.lean": "9865eaae7c02d81c68d0eeb23168ee89865bb80939c5728e85b4f6291ea901cd",
-    "Kernels/FlashAttention/README.md": "4c8b5c1d7dc56dadbbe8fec3ec6df40b30ef8247519f1337577e39a6980c346e",
+    "Kernels/FlashAttention/README.md": "d23fdf958c2df3e55f83370d63b3c7778f13eaa697cd12570bd0a12ccb5530b3",
     "Kernels/FlashAttention/export_kernel.py": "e6232ee441911b166d522ed79c1797209ada8790d214de75488a575b7b233df0",
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18",
     "Kernels/FlashAttention/test_frontend.py": "710a4a0952cb8459eaf2b059c819354e906b29c87081e135a07699585d921c19",
-    "Kernels/README.md": "aa36ba102a644767431343deee6ba3cf9bd0de2ad4fe2ae718e87bb48339ed21",
+    "Kernels/README.md": "e0f12e6303ff9f0829573427443b5bee18635457576553937eb4b667a51863bf",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "4f78f60b1fcb9064d86892d43c438e7c54d7bb23a2b7b55fe6261fb3ee6273a8",
     "Kernels/ScalarMatmul/Kernel.lean": "a2002dbd71851abe0239d4ac339499f5f1c6cff7c98ee67d5eeeda4e36834da4",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "cbbaee7d23e6b13a0beaf3b0e1e331d6894194bcbc2cc3b0e074eac42c48746f",
@@ -36413,15 +37307,15 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "3fba661b6cfedc39e458eb784d2afd75bb45bc2cba1e3eca205b2c1c695dc0b5",
-    "README.md": "dd2db8f255917c1e2f60a6f4ae66f3d879060f0fb19771eb0c81c0c6db60865c",
-    "References/public-model-inventory.json": "9d0292830f3366c84da730061521cbb1ba122b493457bdd471bfc30545cbfefa",
+    "MODEL_IMPLEMENTATION.md": "1b14e08b2f8ef9138640b3bb861030ca49653ac68eb63ff672ebaed32e1cdd13",
+    "README.md": "3b8a5e2dcddcf2ed07b5415675f42f605aae4322f46efb582b3237bcb3d70fe0",
+    "References/public-model-inventory.json": "ae9f2358388cefb19abfb587c39a9ef27ee517907b27556ef67d4ac8224c8989",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/cta-barrier-generation.md": "5e8045e31f61c1f0f76348eb582e9ccb2e718f0e7c0bd6ea672e75d7b521f882",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/parameter-bootstrap.md": "b23708f99ed5f18161690a0f3138d5a0284d8a0d55acb5c071a134f547eb6049",
-    "References/reviews/public-model-integration.md": "8b3709ffd7991f3458b8963d589524076d0127f8a2de87e57deac4429ab93cf2",
+    "References/reviews/public-model-integration.md": "d88ce23c3fc7071ca0fcdc533c4d22b343a44f662ef62324bfb0a38145a76261",
     "References/reviews/unified-matrix-and-sequential.md": "c6d248b528a1d3ca38d5b43b2fa7fb9286168bcad2c669c65cfb8611b6941aac",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "6d24bf5c00df7d6606fc30635ec2c93ab4c370e9a59b4aafa9d67cb2ff8fc224",
@@ -36506,7 +37400,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "398bfbe655ad3097d925d59e273190666a8dd9e74e67ef12057744d114f3aa3a",
+    "model-status.json": "30dca095dd22e0590df93c61848f04e1f711f35bc744f98ebac3680686ad45b7",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -36526,7 +37420,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1518.5965732224286,
+  "check_seconds": 832.3010144168511,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -37040,7 +37934,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T00:27:28.649053+00:00",
+      "last_revalidated_at_utc": "2026-12-03T00:42:53.668309+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -37053,7 +37947,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T00:27:28.649053+00:00",
+      "last_revalidated_at_utc": "2026-12-03T00:42:53.668309+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -37070,7 +37964,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T00:27:28.649053+00:00",
+      "last_revalidated_at_utc": "2026-12-03T00:42:53.668309+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -37090,7 +37984,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T00:27:28.649053+00:00",
+      "last_revalidated_at_utc": "2026-12-03T00:42:53.668309+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -37476,6 +38370,30 @@
   "flashattention_actual_coordinate_prefix": {
     "path": "Kernels/FlashAttention/CoordinateProof.lean",
     "theorems": 6,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_actual_dispatch": {
+    "path": "Kernels/FlashAttention/DispatchProof.lean",
+    "theorems": 13,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_actual_pointer_initialization": {
+    "path": "Kernels/FlashAttention/InitializationProof.lean",
+    "theorems": 7,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_arbitrary_dynamic_entry_dot_history": {
+    "path": "Kernels/FlashAttention/DotLoopProof.lean",
+    "theorems": 33,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_outer_guard_and_first_dot_connection": {
+    "path": "Kernels/FlashAttention/OuterLoopProof.lean",
+    "theorems": 10,
     "checked": true,
     "end_to_end_full_consistent": false
   }
