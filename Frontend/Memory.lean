@@ -7,6 +7,7 @@ import Frontend.MBarrier
 
 import Frontend.CTABarrier
 import Frontend.Fence
+import Frontend.Shuffle
 
 namespace PTX.Model.Source
 
@@ -155,6 +156,7 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   | "mad" :: _ => decodeIntegerMadOpcode env opcode operands
   | "cvt" :: _ => decodeIntegerConversionOpcode env opcode operands
   | "cp" :: _ => decodeCopyOpcode env opcode operands
+  | "shfl" :: _ => decodeShuffleOpcode env opcode operands
   | "mbarrier" :: _ => decodeMBarrierOpcode env opcode operands
   | "bar" :: _ | "barrier" :: _ => decodeFullCTABarrierOpcode env opcode operands
   | _ => decodeEntryScalarOpcode env labels opcode operands

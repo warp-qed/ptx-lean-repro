@@ -1001,3 +1001,19 @@ Consistent 与 Complete，并证明未被写入的参数字节仍可偏离初值
 详见 [参数审查](References/reviews/parameter-bootstrap.md)。
 
 该诊断检查点完整隔离回归于 2026-12-03T07:10:18.088453+00:00 通过；公共语义及 5 个既有闭环保持成立。
+
+
+## 显式 mbarrier 与 warp shuffle 的统一接入
+
+在保留全部 22 项同图约束的前提下，准入候选开放现有 formValid 的显式 mbarrier
+控制和四类 shfl.sync.b32。新证明将两类实际成功求值接到统一 step/run 事件保持。
+mbarrier 仍必须满足原生命周期、阶段匹配和因果序兼容；shuffle 仍必须满足原成员、
+代次、就绪和伙伴输入/输出约束，不新增内存同步边。
+
+Frontend/Shuffle.lean 保留 up/down/bfly/idx 模式、成员掩码、clamp、源 lane 偏移、
+32 位数据目的寄存器和可选谓词。固定上游 parser 的真实 PTX 导出已通过专项检查。
+旧式 shfl、错误位宽/操作数、未知/重复限定符均明确拒绝。mbarrier 的准入检查复用
+既有形式合法性证明，没有新增异步程序、Observer 或存在性见证。
+
+此项于 2026-12-03T08:36:04.341004+00:00 通过全新源码导出、全部旧证明与公理依赖回归。bulk/TMA/copy-mbarrier 和 bulk group 尚未开放；5 个既有
+Kernel 闭环、Ampere 参数/noMixed 缺口和完整论文复现未完成的状态均保持。

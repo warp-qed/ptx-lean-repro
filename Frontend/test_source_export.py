@@ -86,6 +86,33 @@ class SourceExport(unittest.TestCase):
 
 
 
+
+    def test_shuffle_source_to_unified_admission(self):
+        source=(ROOT/"Tests/Frontend/fixtures/Shuffle.ptx").read_text(encoding="utf-8")
+        assertions="""open PTX.Model
+def ExportFixture.Test.shuffleTags (program : List Instruction) : List Nat :=
+  program.map (fun instruction=>match instruction.opcode with
+    | .shuffle spec=>match spec.mode with
+      | .up=>0 | .down=>1 | .butterfly=>2 | .index=>3
+    | .scalar .exit=>4 | _=>99)
+theorem ExportFixture.Test.source_shuffle_modes_preserved :
+  (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).map
+    ExportFixture.Test.shuffleTags=.ok [0,1,2,3,4] := rfl
+theorem ExportFixture.Test.source_shuffle_predicate_preserved :
+  (do
+    let program←PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []
+    pure (program[0]?.bind fun instruction=>match instruction.opcode with
+      | .shuffle spec=>some (spec.dst,spec.predicateDst)
+      | _=>none))=.ok (some (0,some 8)) := rfl
+theorem ExportFixture.Test.source_shuffle_program_admitted :
+  (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).bind
+    (fun program=>(checkFoundationProgram program).mapError (fun _=>"rejected"))=.ok () := rfl
+#print axioms ExportFixture.Test.source_shuffle_modes_preserved
+#print axioms ExportFixture.Test.source_shuffle_predicate_preserved
+#print axioms ExportFixture.Test.source_shuffle_program_admitted
+"""
+        self.check_lean(source,assertions,imports="import Frontend.Entry\nimport Common.PTX.Admission")
+
     def test_fence_source_to_unified_admission(self):
         # Preserve exact scope, semantics and proxy domain. This exercises the
         # external parser/serializer boundary, not hardware correspondence.

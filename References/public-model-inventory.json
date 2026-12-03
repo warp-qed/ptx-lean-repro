@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "35a63a6e6761da5ba932c3b5acbffa1cee46eb10",
+  "snapshot_base_commit": "5c1e7cc683483a167b3017f0dbd487986fcaf478",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -143,10 +143,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "5d6f684d538123213db0e8365db9d4bb578c023a6b1fbf000ffb26a2b01fc224",
+      "source_sha256": "208924055f6720e6b43e8e886a538092cd407cf371f13e30d2557d664cd60471",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "基础标量、普通复制、矩阵及指定 fence/alias/双向 async-proxy fence 准入；未接入协议明确拒绝；本轮完整回归通过",
+      "assessment": "统一准入扩展至既有显式 mbarrier 形式和四类 shfl.sync.b32；其余未接入协议继续明确拒绝；完整回归通过 2026-12-03T08:36:04.341004+00:00",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -699,7 +699,7 @@
       "source_sha256": "ab21a3675cce2362a3d149bacd6ff268a64b96ee8da4321262c92f4ea1c63739",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有显式 mbarrier 控制经原生命周期/匹配/因果兼容接入；TMA/bulk/普通copy-mbarrier仍待准入；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Address"
@@ -711,7 +711,7 @@
       "source_sha256": "44eaabcfe12581a33da32729d03984abd73f146a7c0d0205b08b47063e7d3851",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有显式 mbarrier 控制经原生命周期/匹配/因果兼容接入；TMA/bulk/普通copy-mbarrier仍待准入；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.MBarrierTypes",
@@ -724,7 +724,7 @@
       "source_sha256": "3c16321e2c28ace2aa0fd758e6c115cc86b396ff64c4fa1d550a12c131efd9ec",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有显式 mbarrier 控制经原生命周期/匹配/因果兼容接入；TMA/bulk/普通copy-mbarrier仍待准入；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Memory",
@@ -737,7 +737,7 @@
       "source_sha256": "495882741f3408716d2b17995f634f5308b5f5f8d670c7001003690104181aac",
       "public_root_reachable": true,
       "integration_group": "保留异步扩展",
-      "assessment": "已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。",
+      "assessment": "既有显式 mbarrier 控制经原生命周期/匹配/因果兼容接入；TMA/bulk/普通copy-mbarrier仍待准入；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.MBarrierLife",
@@ -1094,9 +1094,9 @@
       "module": "Common.PTX.RunEventRules",
       "path": "Common/PTX/RunEventRules.lean",
       "integration_group": "来源引理",
-      "assessment": "已准入实际 step/run 的事件前缀保持，包括新开放 fence/alias/双向 async-proxy 控制；不生成跨线程执行调度",
+      "assessment": "实际成功 mbarrier/shuffle 的事件前缀保持接入统一 step/run；其余已准入指令保持；完整回归通过 2026-12-03T08:36:04.341004+00:00",
       "semantic_correspondence_certified": false,
-      "source_sha256": "bf6f66f262c973e95d2592f56447f8ce063bad6f557b710a503ed40734601fcc",
+      "source_sha256": "487f28a48283e6321222e16de14d5db96f0e6b1b9967276ddf7a3b3eb3900011",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
@@ -1175,7 +1175,7 @@
       "source_sha256": "70dde19dec7f981f5db0acbed1d6279d59ae872ac24526c96b8e93f16404bdbd",
       "public_root_reachable": true,
       "integration_group": "同步通信",
-      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "assessment": "四类 shfl.sync.b32 的实际求值与匹配代次/成员/伙伴值接入；不建立内存 barrier；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Machine",
@@ -1188,7 +1188,7 @@
       "source_sha256": "05407a401229a9568b5cc2e782ce8e4bbd52e8dc12a70ab422874e589686c1f0",
       "public_root_reachable": true,
       "integration_group": "同步通信",
-      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "assessment": "四类 shfl.sync.b32 的实际求值与匹配代次/成员/伙伴值接入；不建立内存 barrier；语义对应未认证",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Packing"
@@ -1544,7 +1544,7 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T08:00:32.127229+00:00",
+  "last_full_regression_utc": "2026-12-03T08:36:04.341004+00:00",
   "current_tree_revalidation_pending": false,
   "status_note": "Imports/reachability refreshed from source; stale blanket WGMMA/cp.async rejection descriptions corrected against the existing published Admission and integration table. Stage105 full validation passed 2026-12-03T05:24:00.041312+00:00; no semantic definitions changed."
 }

@@ -164,8 +164,11 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       then none else some "ordinary store requires a supported form and register source"
   | .atomic spec =>
       if foundationAtomicForm spec then none else some "scalar atomic form is outside foundational admission"
-  | .shuffle .. => some "shuffle protocol admission has not been connected"
-  | .mbarrier .. => some "mbarrier protocol admission has not been connected"
+  | .shuffle spec =>
+      if spec.predicateDst.all (fun dst=>dst != spec.dst) then none
+      else some "shuffle output and predicate destinations must differ"
+  | .mbarrier spec =>
+      if decide spec.formValid then none else some "unsupported explicit mbarrier instruction form"
   | .cpAsync spec =>
       if foundationOrdinaryCopyForm spec then none
       else some "unsupported ordinary cp.async cache/size combination"
@@ -192,6 +195,15 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .barrier spec =>
       if foundationFullCTABarrierForm spec then none
       else some "only supported full-CTA sync barrier forms are admitted"
+
+/-- The unified capability gate admits exactly explicit mbarrier forms
+implemented by the existing evaluator; lifecycle and matching remain in the
+unchanged CandidateConstraints.mbarriers field. -/
+theorem foundation_mbarrier_admitted_iff (length : Nat) (spec : MBarrierInstruction) :
+    foundationOpcodeReason length (.mbarrier spec)=none ↔ spec.formValid := by
+  simp [foundationOpcodeReason]
+
+#print axioms foundation_mbarrier_admitted_iff
 
 structure ProgramAdmissionFailure where
   instruction : Nat

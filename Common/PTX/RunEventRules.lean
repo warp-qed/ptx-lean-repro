@@ -308,6 +308,57 @@ theorem evalAsyncProxyFence_events_extend (s next : MachineState) (geometry : La
 #print axioms evalAliasFence_events_extend
 #print axioms evalAsyncProxyFence_events_extend
 
+private theorem mbarrier_error_bind {α β : Type} (fault : MachineFault)
+    (f : α → Except MachineFault β) :
+    (Except.error fault >>= f)=.error fault := rfl
+private theorem mbarrier_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α)=.error fault := rfl
+private theorem mbarrier_bind_success {α β : Type} (input : Except MachineFault α)
+    (action : α → Except MachineFault β) (value : β)
+    (h : (input >>= action)=.ok value) :
+    ∃ result,input=.ok result ∧ action result=.ok value := by
+  cases input with
+  | error fault=>cases h
+  | ok result=>exact ⟨result,rfl,h⟩
+
+/-- Connection needed for admitting the existing mbarrier component through
+the uniform interpreter. No lifecycle or completion rule is weakened. -/
+theorem evalMBarrier_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
+    (spec : MBarrierInstruction)
+    (h : s.evalMBarrier geometry thread environment oracle spec=.ok next) :
+    EventsExtend s next := by
+  classical
+  unfold evalMBarrier at h
+  repeat' first
+    | contradiction
+    | simp only [mbarrier_error_bind,mbarrier_throw] at h
+    | obtain ⟨value,hvalue,h⟩:=mbarrier_bind_success _ _ _ h
+    | split at h
+  all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
+  all_goals subst next
+  all_goals exact ⟨_,rfl⟩
+
+
+#print axioms evalMBarrier_events_extend
+
+
+theorem evalShuffle_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (oracle : Oracle) (spec : ShuffleInstruction)
+    (h : s.evalShuffle geometry thread oracle spec=.ok next) : EventsExtend s next := by
+  classical
+  unfold evalShuffle at h
+  repeat' first
+    | contradiction
+    | simp only [mbarrier_error_bind,mbarrier_throw] at h
+    | obtain ⟨value,hvalue,h⟩:=bind_success _ _ _ h
+    | split at h
+  all_goals cases spec.predicateDst <;> simp only [pure,Except.pure,Except.ok.injEq] at h
+  all_goals subst next
+  all_goals exact ⟨_,rfl⟩
+
+#print axioms evalShuffle_events_extend
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -318,6 +369,8 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
+  | shuffle spec => exact evalShuffle_events_extend s next geometry thread O spec h
+  | mbarrier spec => exact evalMBarrier_events_extend s next geometry thread environment O spec h
   | cpAsync spec => exact ordinary_copy_events_extend s next geometry thread environment O spec h
   | copyWaitAll => exact ordinary_copy_wait_all_events_extend s next geometry thread profile environment O h
   | wgmma spec => exact evalWgmma_events_extend s next geometry thread environment O spec h

@@ -440,3 +440,19 @@ Ampere同一见证下任意有限活动K前缀、真实thread/warp/lane/CTA身�
 ### 公共 fence 必要机制接入（完整回归通过）
 
 已有普通 acq_rel/SC fence、alias fence 及带实际字节域的双向 async-proxy fence 连接源码译码、统一准入和事件前缀保持。实际求值器、顺序/内存定义及所有异步完成规则未改；22 项共同约束全部保留。单向/受限制/tensormap/fabric/旧式 membar 形式仍明确拒绝，完整 target/ABI 及语义对应仍未认证。[接入审查](fence-integration.md)。完整隔离回归已于 2026-12-03T06:22:09.071031+00:00 通过，5 个闭环保持成立；Ampere 参数绑定阻碍仍存在。
+
+
+## 显式 mbarrier 与 warp shuffle 的统一接入
+
+在保留全部 22 项同图约束的前提下，准入候选开放现有 formValid 的显式 mbarrier
+控制和四类 shfl.sync.b32。新证明将两类实际成功求值接到统一 step/run 事件保持。
+mbarrier 仍必须满足原生命周期、阶段匹配和因果序兼容；shuffle 仍必须满足原成员、
+代次、就绪和伙伴输入/输出约束，不新增内存同步边。
+
+Frontend/Shuffle.lean 保留 up/down/bfly/idx 模式、成员掩码、clamp、源 lane 偏移、
+32 位数据目的寄存器和可选谓词。固定上游 parser 的真实 PTX 导出已通过专项检查。
+旧式 shfl、错误位宽/操作数、未知/重复限定符均明确拒绝。mbarrier 的准入检查复用
+既有形式合法性证明，没有新增异步程序、Observer 或存在性见证。
+
+此项于 2026-12-03T08:36:04.341004+00:00 通过全新源码导出、全部旧证明与公理依赖回归。bulk/TMA/copy-mbarrier 和 bulk group 尚未开放；5 个既有
+Kernel 闭环、Ampere 参数/noMixed 缺口和完整论文复现未完成的状态均保持。

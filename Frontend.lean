@@ -18,3 +18,5 @@ import Frontend.Real
 import Frontend.CTABarrier
 
 import Frontend.Fence
+
+import Frontend.Shuffle
