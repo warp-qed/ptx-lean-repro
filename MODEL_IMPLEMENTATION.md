@@ -1034,3 +1034,8 @@ Tests/Admission/TmaIntegration.lean 复用原 TMA 数据及 polling consumer 的
 
 此项于 2026-12-03T09:25:11.361653+00:00 通过全新源码导出、全部旧证明与公理依赖回归。已迁移 Kernel 仍为 5，Ampere 参数/noMixed 依赖及论文其余
 应用闭环仍未完成。
+
+
+## MoE shared-arena component checkpoint
+
+See [the component review](References/reviews/moe-pipeline-components.md). Routing and combine each have universal correctness, per-Pre joint nonvacuity, a Pre instance and frame in the same nine-buffer arena. Expert whole-loop closure and actual three-stage observed-memory handoff remain pending. Full public regression passed at 2026-12-03T17:27:08.886282+00:00 for this checkpoint; the five existing target closures and4/7 paper application families are unchanged.

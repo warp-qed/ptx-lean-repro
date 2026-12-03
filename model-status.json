@@ -2323,7 +2323,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
       "current_tree_revalidation_pending": false
     },
@@ -2352,7 +2352,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2365,7 +2365,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2396,7 +2396,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2461,7 +2461,7 @@
       "universal_correctness": false,
       "joint_nonvacuity": false,
       "migration_complete": false,
-      "current_tree_revalidation_pending": false,
+      "current_tree_revalidation_pending": true,
       "source_difference": "Paper reports94 instructions; author source artifact unavailable; do not claim byte/instruction identity.",
       "actual_blocker": "Proved original-Pre actual Consistent Complete counterexample to Post under current public definitions. All 22 constraints on one graph; mixed-size race disables guarded memory laws. This is the independent 109-instruction reconstruction, not an author-artifact or hardware counterexample.",
       "review": "References/reviews/parameter-bootstrap.md",
@@ -2620,7 +2620,7 @@
       "current_tree_revalidation_pending": false,
       "actual_blocker": "No remaining migration obligation in the current admitted model. Complete paper semantic correspondence remains uncertified.",
       "next_dependency": "Continue remaining Ampere, Hopper and three-kernel MoE applications and required common coverage; no extra FlashAttention witness or boundary project.",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_checkpoint_validation": "Fresh isolated source audits/build/all proof sources/all-declarations axiom regression passed; source-export suite retained from byte-identical stage95 dependencies. Universal correctness, per-Pre same-graph complete Consistent execution and independent Pre satisfiability all checked.",
       "actual_memory_origins_and_exits": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_for_arbitrary_finite_runs",
       "complete_no_mixed_size_race": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_without_Pre_or_parameter_value_assumptions",
@@ -2680,7 +2680,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -2693,7 +2693,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2710,7 +2710,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -2730,7 +2730,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "FlashAttention": {
@@ -2784,7 +2784,7 @@
       "checked": true,
       "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -3080,14 +3080,98 @@
     "frame": true,
     "full_three_kernel_moe_complete": false,
     "counted_as_paper_application_closure": false,
-    "review": "References/reviews/moe-routing-integration.md",
-    "checked_at_utc": "2026-12-03T14:59:21.324404+00:00",
-    "receipt": ".isolation/stage200-check.json",
+    "review": "References/reviews/moe-pipeline-components.md",
+    "checked_at_utc": "2026-12-03T17:27:08.886282+00:00",
+    "receipt": ".isolation/stage275-check.json",
     "semantic_definitions_changed": false,
     "candidate_constraint_field_count": 22,
     "universal_theorem": "MoERouting.universal_correctness",
     "nonvacuity_theorem": "MoERouting.joint_nonvacuity",
     "pre_instance_theorem": "MoERouting.demo_pre_satisfiable",
-    "frame_theorem": "MoERouting.unmodified_global_bytes"
-  }
+    "frame_theorem": "MoERouting.unmodified_global_bytes",
+    "global_arena_buffers": 9,
+    "kernel_pre_layout_extended": true,
+    "current_tree_revalidation_pending": false
+  },
+  "moe_combine_component": {
+    "status": "full_regression_passed",
+    "entry": "Kernels/MoECombine/kernel.ptx",
+    "instructions": 29,
+    "global_arena_buffers": 9,
+    "universal_correctness": true,
+    "per_pre_nonvacuity": true,
+    "pre_satisfiability": true,
+    "frame": true,
+    "universal_theorem": "MoECombine.universal_correctness",
+    "nonvacuity_theorem": "MoECombine.joint_nonvacuity",
+    "pre_instance_theorem": "MoECombine.demo_pre_satisfiable",
+    "combined_theorem": "MoECombine.correctness_and_nonvacuity",
+    "frame_theorem": "MoECombine.unmodified_global_bytes",
+    "candidate_constraint_field_count": 22,
+    "semantic_definitions_changed": false,
+    "current_tree_revalidation_pending": false,
+    "counted_as_paper_application_closure": false,
+    "receipt": ".isolation/stage275-check.json",
+    "checked_at_utc": "2026-12-03T17:27:08.886282+00:00"
+  },
+  "moe_experts_component": {
+    "status": "actual_source_parameter_coordinate_and_guard_prefix_full_regression_passed",
+    "entry": "Kernels/MoEExperts/kernel.ptx",
+    "instructions": 54,
+    "global_arena_buffers": 9,
+    "actual_d_loop_present_in_ptx": true,
+    "whole_loop_post_proved": false,
+    "universal_correctness": false,
+    "per_pre_nonvacuity": false,
+    "pre_satisfiability": false,
+    "counted_as_paper_application_closure": false,
+    "current_tree_revalidation_pending": false,
+    "checked_at_utc": "2026-12-03T17:27:08.886282+00:00",
+    "receipt": ".isolation/stage275-check.json"
+  },
+  "moe_pipeline": {
+    "shared_arena_buffers": 9,
+    "actual_static_stage_plan_checked": true,
+    "actual_stage_contracts_complete": false,
+    "full_three_kernel_moe_complete": false,
+    "completed_components": [
+      "MoERouting",
+      "MoECombine"
+    ],
+    "pending_components": [
+      "MoEExperts"
+    ],
+    "remaining": [
+      "expert actual D-loop and final Post",
+      "expert per-Pre joint nonvacuity and Pre instance",
+      "actual predecessor.observe handoff and private ABI updates",
+      "full three-stage universal and joint nonvacuity"
+    ],
+    "independently_reconstructed_instructions": [
+      20,
+      54,
+      29
+    ],
+    "paper_reported_instructions": 120,
+    "author_source_correspondence_certified": false,
+    "semantic_definitions_changed": false,
+    "review": "References/reviews/moe-pipeline-components.md",
+    "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
+    "public_full_regression_passed": true,
+    "full_regression_receipt": ".isolation/stage275-check.json"
+  },
+  "moe_scalar_proof_helpers": {
+    "semantic_definitions_changed": false,
+    "scope": "Generic proof-side scalar profile/layout obligations and actual run/provenance helpers; admission/Consistent unchanged",
+    "modules": [
+      "Common/PTX/CodecSizeRules.lean",
+      "Common/PTX/ScalarMemoryRegimeRules.lean",
+      "Common/PTX/ScalarMemoryOriginRules.lean",
+      "Common/PTX/ScalarMemoryWellFormedRules.lean",
+      "Common/PTX/ScalarMemoryGraphRules.lean",
+      "Common/PTX/RealMemoryRules.lean",
+      "Common/PTX/RealMemoryForwardRules.lean"
+    ]
+  },
+  "current_tree_revalidation_pending": false
 }

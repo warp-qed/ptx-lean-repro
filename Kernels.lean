@@ -20,3 +20,9 @@ import Kernels.FlashAttention.Kernel
 import Kernels.AmpereTiledMatmul.BootstrapCounterexample
 
 import Kernels.MoERouting.FrameProof
+
+import Kernels.MoECombine.FrameProof
+
+import Kernels.MoEExperts.GuardProof
+
+import Kernels.MoEPipeline.StageBindingsProof

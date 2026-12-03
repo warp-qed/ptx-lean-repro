@@ -121,16 +121,10 @@ theorem complete_write_global_access (p : Params) (profile : MachineProfile) (in
 theorem global_byte_not_parameter (p : Params) (address : ByteAddress) (byte : PhysicalByte)
     (space : address.space=.global p.launch.device)
     (resolved : (memory p).layout address=some byte) : byte.allocation≠3 := by
-  simp only [memory,space] at resolved
-  split at resolved
-  · split at resolved
-    · cases resolved;simp
-    · split at resolved
-      · cases resolved;simp
-      · split at resolved
-        · cases resolved;simp
-        · cases resolved
-  · cases resolved
+  have h : p.arena.globalLayout address=some byte := by simpa only [memory,space] using resolved
+  rcases address with ⟨actualSpace,offset⟩
+  cases space
+  exact p.arena.global_not_parameter p.launch.device offset byte h
 
 theorem complete_parameter_unwritten (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (complete : e.execution.Complete)

@@ -4,7 +4,7 @@
 
 当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
 
-[MoERouting](MoERouting/README.md) 是新增的两分数 top-1 路由组件，已专项证明同一 PTX 的全称正确性、逐 Pre 非空洞性及内存保持，完整隔离回归已通过；它不能替代尚未完成的三 kernel MoE 应用，不计入上述 5 个完整 kernel。
+MoE 的 [路由](MoERouting/README.md) 与 [组合](MoECombine/README.md) 两个组件，已在同一个九缓冲区 arena 下完成全称正确性、逐 Pre 同图联合非空洞性、Pre 可满足性与全局 frame 的专项检查。[专家阶段](MoEExperts/README.md) 的完整 PTX 已保存，当前验证至参数恢复、专家编号和边界分支。[实际阶段绑定](MoEPipeline/README.md) 已有静态检查，专家循环和实际 observe 交接仍未闭环。本轮完整公开回归已通过（2026-12-03T17:27:08.886282+00:00），论文应用闭环数量保持 4/7，五个既有目标闭环数量不变。
 
 ## 一般性结构
 

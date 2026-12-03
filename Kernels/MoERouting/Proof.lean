@@ -66,6 +66,12 @@ theorem demo_pre_satisfiable (score0 score1 : Fin demoParams.n.toNat → ℝ) :
   · exact initialFor_parameters _ _ _ _
   · exact initialFor_input0 _ _ _ _
   · exact initialFor_input1 _ _ _ _
+  · constructor
+    · intro buffer _;fin_cases buffer <;> decide
+    · intro buffer;fin_cases buffer <;> decide
+    · intro first last different
+      fin_cases first <;> fin_cases last <;>
+        first | exact False.elim (different rfl) | decide
 
 #print axioms source_program
 #print axioms parameter_layout

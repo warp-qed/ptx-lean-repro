@@ -70,24 +70,16 @@ theorem pre_buffer_layout (p : Params) (initial : InitialMemory)
     (delta : Nat) (hdelta : delta<4*p.n.toNat) :
     (memory p).layout ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+delta)⟩=
       some ⟨allocation buffer,delta⟩ := by
-  have hn:=pre.noWrap buffer
-  have hmod : ((p.pointer buffer).toNat+delta)%18446744073709551616=(p.pointer buffer).toNat+delta :=
-    Nat.mod_eq_of_lt (by omega)
-  have hmem : (p.pointer buffer).toNat≤(p.pointer buffer).toNat+delta ∧
-      (p.pointer buffer).toNat+delta<(p.pointer buffer).toNat+4*p.n.toNat := by omega
   cases buffer with
   | score0=>
-    simp only [Params.pointer] at hmod hmem
-    simp [memory,Params.pointer,allocation,BitVec.toNat_ofNat,hmod,hmem]
+    have h:=p.arena.layout_buffer_byte pre.arenaValid 0 delta hdelta
+    simpa [memory,Params.arena,MoEPipeline.Arena.globalLayout,MoEPipeline.allocation,Params.pointer,allocation] using h
   | score1=>
-    have outside:=pre_buffer_outside p initial score0 score1 pre .score0 .score1 (by decide) delta hdelta
-    simp only [Params.pointer] at hmod hmem outside
-    simp [memory,Params.pointer,allocation,BitVec.toNat_ofNat,hmod,hmem,outside]
+    have h:=p.arena.layout_buffer_byte pre.arenaValid 1 delta hdelta
+    simpa [memory,Params.arena,MoEPipeline.Arena.globalLayout,MoEPipeline.allocation,Params.pointer,allocation] using h
   | route=>
-    have outside0:=pre_buffer_outside p initial score0 score1 pre .score0 .route (by decide) delta hdelta
-    have outside1:=pre_buffer_outside p initial score0 score1 pre .score1 .route (by decide) delta hdelta
-    simp only [Params.pointer] at hmod hmem outside0 outside1
-    simp [memory,Params.pointer,allocation,BitVec.toNat_ofNat,hmod,hmem,outside0,outside1]
+    have h:=p.arena.layout_buffer_byte pre.arenaValid 2 delta hdelta
+    simpa [memory,Params.arena,MoEPipeline.Arena.globalLayout,MoEPipeline.allocation,Params.pointer,allocation] using h
 
 theorem buffer_byte_resolves (p : Params) (initial : InitialMemory)
     (score0 score1 : Fin p.n.toNat → ℝ) (pre : Pre p initial score0 score1) (buffer : Buffer)

@@ -1,0 +1,42 @@
+.version 8.0
+.target sm_80
+.address_size 64
+.visible .entry moe_combine(
+ .param .u64 E0, .param .u64 E1, .param .u64 Y,
+ .param .u32 N, .param .u32 H
+) {
+ .reg .pred %p<1>;
+ .reg .u32 %r<11>;
+ .reg .u64 %rd<28>;
+ .reg .f32 %f<33>;
+ ld.param.u64 %rd20, [E0];
+ ld.param.u64 %rd21, [E1];
+ ld.param.u64 %rd22, [Y];
+ ld.param.u32 %r1, [N];
+ ld.param.u32 %r2, [H];
+ mov.u32 %r3, %ctaid.x;
+ mov.u32 %r4, %ntid.x;
+ mov.u32 %r5, %tid.x;
+ mad.lo.u32 %r6, %r3, %r4, %r5;
+ mov.u32 %r7, %ctaid.y;
+ mov.u32 %r8, %ntid.y;
+ mov.u32 %r9, %tid.y;
+ mad.lo.u32 %r10, %r7, %r8, %r9;
+ setp.ge.u32 %p0, %r10, %r1;
+ @%p0 bra DONE;
+ setp.ge.u32 %p0, %r6, %r2;
+ @%p0 bra DONE;
+ mul.wide.u32 %rd23, %r10, %r2;
+ cvt.u64.u32 %rd24, %r6;
+ add.u64 %rd23, %rd23, %rd24;
+ shl.b64 %rd23, %rd23, 2;
+ add.u64 %rd25, %rd20, %rd23;
+ add.u64 %rd26, %rd21, %rd23;
+ add.u64 %rd27, %rd22, %rd23;
+ ld.global.f32 %f30, [%rd25];
+ ld.global.f32 %f31, [%rd26];
+ add.f32 %f32, %f30, %f31;
+ st.global.f32 [%rd27], %f32;
+DONE:
+ ret;
+}

@@ -1,0 +1,72 @@
+.version 8.0
+.target sm_80
+.address_size 64
+
+.visible .entry moe_experts(
+ .param .u64 Route, .param .u64 X,
+ .param .u64 W0, .param .u64 W1,
+ .param .u64 E0, .param .u64 E1,
+ .param .u32 N, .param .u32 D, .param .u32 H
+) {
+ .reg .pred %p<4>;
+ .reg .u32 %r<15>;
+ .reg .u64 %rd<39>;
+ .reg .f32 %f<43>;
+ ld.param.u64 %rd20, [Route];
+ ld.param.u64 %rd21, [X];
+ ld.param.u64 %rd22, [W0];
+ ld.param.u64 %rd23, [W1];
+ ld.param.u64 %rd24, [E0];
+ ld.param.u64 %rd25, [E1];
+ ld.param.u32 %r1, [N];
+ ld.param.u32 %r2, [D];
+ ld.param.u32 %r3, [H];
+ mov.u32 %r4, %ctaid.x;
+ mov.u32 %r5, %ntid.x;
+ mov.u32 %r6, %tid.x;
+ mad.lo.u32 %r7, %r4, %r5, %r6;
+ mov.u32 %r8, %ctaid.y;
+ mov.u32 %r9, %ntid.y;
+ mov.u32 %r10, %tid.y;
+ mad.lo.u32 %r11, %r8, %r9, %r10;
+ mov.u32 %r12, %ctaid.z;
+ setp.ge.u32 %p0, %r11, %r1;
+ @%p0 bra DONE;
+ setp.ge.u32 %p0, %r7, %r3;
+ @%p0 bra DONE;
+ setp.eq.u32 %p1, %r12, 0;
+ selp.u64 %rd26, %rd22, %rd23, %p1;
+ selp.u64 %rd27, %rd24, %rd25, %p1;
+ mul.wide.u32 %rd28, %r11, 4;
+ add.u64 %rd29, %rd20, %rd28;
+ ld.global.u32 %r13, [%rd29];
+ mov.f32 %f42, 0f00000000;
+ setp.ne.u32 %p2, %r13, %r12;
+ @%p2 bra STORE;
+ mul.wide.u32 %rd30, %r11, %r2;
+ shl.b64 %rd30, %rd30, 2;
+ add.u64 %rd31, %rd21, %rd30;
+ mul.wide.u32 %rd32, %r7, 4;
+ add.u64 %rd33, %rd26, %rd32;
+ mul.wide.u32 %rd34, %r3, 4;
+ mov.u32 %r14, 0;
+LOOP:
+ setp.ge.u32 %p3, %r14, %r2;
+ @%p3 bra STORE;
+ ld.global.f32 %f40, [%rd31];
+ ld.global.f32 %f41, [%rd33];
+ fma.rn.f32 %f42, %f40, %f41, %f42;
+ add.u64 %rd31, %rd31, 4;
+ add.u64 %rd33, %rd33, %rd34;
+ add.u32 %r14, %r14, 1;
+ bra LOOP;
+STORE:
+ mul.wide.u32 %rd35, %r11, %r3;
+ cvt.u64.u32 %rd36, %r7;
+ add.u64 %rd35, %rd35, %rd36;
+ shl.b64 %rd37, %rd35, 2;
+ add.u64 %rd38, %rd27, %rd37;
+ st.global.f32 [%rd38], %f42;
+DONE:
+ ret;
+}

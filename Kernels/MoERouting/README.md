@@ -1,6 +1,6 @@
 # MoERouting：两专家 top-1 路由组件
 
-这是三 kernel MoE 的路由组件：输入每个 token 的两个预计算分数，输出一个 u32 专家编号。它是独立重建的手写 PTX，**不是作者未公开的原始源码，也不等于完整的三 kernel MoE 应用**。专家线性层、combine 和实际跨 launch 组合尚未闭环，不以本目录代替它们。
+这是三 kernel MoE 的路由组件：输入每个 token 的两个预计算分数，输出一个 u32 专家编号。它是独立重建的手写 PTX，**不是作者未公开的原始源码，也不等于完整的三 kernel MoE 应用**。专家线性层和实际跨 launch 组合尚未闭环；combine 已独立完成证明，不以本目录代替它们。
 
 ## 计算与线程映射
 
@@ -20,9 +20,9 @@ r_i=\begin{cases}0&s_{0,i}\ge s_{1,i}\\1&s_{0,i}<s_{1,i}.\end{cases}
 
 ## 规约与适用范围
 
-[Kernel.lean](Kernel.lean) 定义 Params、全局字节布局、Pre 和 Post。Pre 约束合法一维启动、覆盖范围与 u32 编号不溢出、三个缓冲区不交叠、地址不回绕及对齐、28 字节 ABI 参数和输入实数字节。N = 0 允许，届时缓冲区对齐不构成额外前提。
+[Kernel.lean](Kernel.lean) 定义 Params、全局字节布局、Pre 和 Post。Pre 约束合法一维启动、覆盖范围与 u32 编号不溢出、九缓冲区共享 arena 不交叠、地址不回绕及对齐、28 字节 ABI 参数和输入实数字节。N = 0 允许，届时缓冲区对齐不构成额外前提。
 
-当前物理分配 0、1、2 分别对应两组分数与路由输出；3 是私有参数区。此局部布局**尚不能直接充当三阶段共享全局 arena**。后续组合必须证明各 launch 的全局布局相同，并通过实际 Observer 输出传递保留的输入及权重。
+当前物理分配 0、1、2 分别对应两组分数与路由输出；3 是私有参数区。其余六个全局缓冲区及其 D/H 维度由 Params.auxiliary 描述，整个布局复用 MoEPipeline.Arena，并由 Pre.arenaValid 约束。观察域覆盖九个全局缓冲区。静态阶段计划已检查相同 arena；实际跨 launch 的 Observer 交接证明仍未完成。
 
 ## 证明过程
 
@@ -43,7 +43,7 @@ theorem universal_correctness ... (pre : Pre p initial score0 score1)
 
 ## 存在性与内存保持
 
-ConstructiveRunRules、ConstructiveRunProof、WitnessExecutionProof 正向构造实际解释器执行：活动线程 20 步退出，越界线程提前退出后状态冻结。WitnessObservationProof 覆盖三个全局分配的全部字节。WitnessStructureProof 至 WitnessPositionsProof 核对程序点唯一性、归属、顺序、读值来源和唯一写者。
+ConstructiveRunRules、ConstructiveRunProof、WitnessExecutionProof 正向构造实际解释器执行：活动线程 20 步退出，越界线程提前退出后状态冻结。WitnessObservationProof 覆盖九个全局缓冲区的全部已分配字节。WitnessStructureProof 至 WitnessPositionsProof 核对程序点唯一性、归属、顺序、读值来源和唯一写者。
 
 [NonvacuityProof.lean](NonvacuityProof.lean) 将这些实际证据交给通用 IndependentWriterWitnessRules，构造 rf、co 和全部 22 项 CandidateConstraints；该辅助引理没有改变一致性定义。最终 joint_nonvacuity 适用于每个满足本目录 Pre 的启动，而非仅一个测试点：
 
@@ -56,7 +56,7 @@ Proof.lean 的 demo_pre_satisfiable 对具体合法布局和任意两组实数�
 
 ## 验证记录与边界
 
-全部实现、PTX、规约和专用证明均在本目录；只有独立于 kernel 布局/线程数/分数的通用见证构造引理位于 Common。
+全部实现、PTX、规约和专用证明均在本目录；通用见证及标量执行证明引理位于 Common；三阶段专用共享布局位于 MoEPipeline，本 Kernel 的专用内容仍在本目录。
 
 在 hina 的项目隔离环境运行：
 
@@ -65,4 +65,7 @@ bash scripts/run.sh bash -c 'source scripts/env.sh; lake build'
 bash scripts/run.sh bash -c 'source scripts/env.sh; lake env python -I scripts/check_proofs.py --group core'
 ~~~
 
-专项源码检查与公开工作树完整回归均已通过（2026-12-03T14:59:21.324404+00:00），详细记录见 validation.json。不宣称完整 MoE、作者源码逐条对应、GPU 实测、终止性、UB-freedom 或完整 PTX 语义对应已完成。
+原三缓冲区版本的公开工作树完整回归于 2026-12-03T14:59:21.324404+00:00 通过。当前九缓冲区扩展的专项检查已通过，整合复查以 validation.json 为准。不宣称完整 MoE、作者源码逐条对应、GPU 实测、终止性、UB-freedom 或完整 PTX 语义对应已完成。
+
+
+This integrated public checkpoint passed full isolated source/build/export/proof/axiom regression at 2026-12-03T17:27:08.886282+00:00. Complete three-kernel MoE remains pending.

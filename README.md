@@ -22,7 +22,7 @@
 
 AmpereTiledMatmul 接入中，尚无全称正确性及逐 Pre 同图非空洞性；FlashAttention 已完成当前模型下的闭环。当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
 
-MoERouting 的 20 指令路由组件已完成全称 Post、逐 Pre 同图联合非空洞性及 Pre 实例的专项检查；新增公共见证辅助引理不改语义。完整公开回归已通过（2026-12-03T14:59:21.324404+00:00），三 kernel MoE 尚未完成，不增加论文应用闭环数量。详见 [组件说明](Kernels/MoERouting/README.md)。
+MoE 的 [路由](Kernels/MoERouting/README.md) 与 [组合](Kernels/MoECombine/README.md) 两个组件，已在同一个九缓冲区 arena 下完成全称正确性、逐 Pre 同图联合非空洞性、Pre 可满足性与全局 frame 的专项检查。[专家阶段](Kernels/MoEExperts/README.md) 的完整 PTX 已保存，当前验证至参数恢复、专家编号和边界分支。[实际阶段绑定](Kernels/MoEPipeline/README.md) 已有静态检查，专家循环和实际 observe 交接仍未闭环。本轮完整公开回归已通过（2026-12-03T17:27:08.886282+00:00），论文应用闭环数量保持 4/7，五个既有目标闭环数量不变。
 
 ## 阅读入口
 

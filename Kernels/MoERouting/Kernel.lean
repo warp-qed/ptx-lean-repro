@@ -1,8 +1,14 @@
 import Common.PTX
 import Frontend.Parameters
+import Kernels.MoEPipeline.ArenaObservationProof
 namespace MoERouting
 open PTX.Model
 abbrev Word := BitVec 32
+
+structure Auxiliary where
+  d : BitVec 32
+  h : BitVec 32
+  pointer : Fin 6 → BitVec 64
 
 structure Params where
   launch : LaunchId
@@ -12,6 +18,7 @@ structure Params where
   score0 : BitVec 64
   score1 : BitVec 64
   route : BitVec 64
+  auxiliary : Auxiliary
 
 inductive Buffer where
   | score0 | score1 | route
@@ -21,6 +28,14 @@ def allocation : Buffer → Nat
   | .score0=>0 | .score1=>1 | .route=>2
 def Params.pointer (p : Params) : Buffer → BitVec 64
   | .score0=>p.score0 | .score1=>p.score1 | .route=>p.route
+
+def Params.arena (p : Params) : MoEPipeline.Arena :=
+  ⟨p.launch.device,p.n,p.auxiliary.d,p.auxiliary.h,fun buffer=>
+    match buffer with
+    | ⟨0,_⟩=>p.score0
+    | ⟨1,_⟩=>p.score1
+    | ⟨2,_⟩=>p.route
+    | ⟨n+3,h⟩=>p.auxiliary.pointer ⟨n,by omega⟩⟩
 
 def geometry (p : Params) : LaunchGeometry :=
   ⟨p.launch,⟨p.grid,1,1⟩,⟨p.block,1,1⟩,⟨1,1,1⟩⟩
@@ -44,20 +59,10 @@ def parameterByte (p : Params) (i : Fin 28) : SymbolicByte :=
 def memory (p : Params) : MemoryEnvironment :=
   ⟨⟨⟨.b64,.b64,.b64,.b64,.b64,.b64⟩,[]⟩,fun address=>
     match address.space with
-    | .global device=>
-      if device=p.launch.device then
-        if p.score0.toNat≤address.offset.toNat ∧ address.offset.toNat<p.score0.toNat+4*p.n.toNat then
-          some ⟨0,address.offset.toNat-p.score0.toNat⟩
-        else if p.score1.toNat≤address.offset.toNat ∧ address.offset.toNat<p.score1.toNat+4*p.n.toNat then
-          some ⟨1,address.offset.toNat-p.score1.toNat⟩
-        else if p.route.toNat≤address.offset.toNat ∧ address.offset.toNat<p.route.toNat+4*p.n.toNat then
-          some ⟨2,address.offset.toNat-p.route.toNat⟩
-        else none
-      else none
     | .kernelParam device grid=>
       if device=p.launch.device ∧ grid=p.launch.grid ∧ address.offset.toNat<32 then
         some ⟨3,address.offset.toNat⟩ else none
-    | _=>none⟩
+    | _=>p.arena.globalLayout address⟩
 
 structure Pre (p : Params) (initial : InitialMemory)
     (score0 score1 : Fin p.n.toNat → ℝ) : Prop where
@@ -74,6 +79,8 @@ structure Pre (p : Params) (initial : InitialMemory)
     initial ⟨0,4*i.val+byte.val⟩=realBytes .f32 (score0 i) byte
   input1 : ∀ i : Fin p.n.toNat,∀ byte : Fin 4,
     initial ⟨1,4*i.val+byte.val⟩=realBytes .f32 (score1 i) byte
+
+  arenaValid : p.arena.Valid
 
 noncomputable def Post (p : Params) (score0 score1 : Fin p.n.toNat → ℝ)
     (final : InitialMemory) : Prop :=
@@ -119,5 +126,5 @@ noncomputable def initialFor (p : Params) (score0 score1 : Fin p.n.toNat → ℝ
     if h : byte.offset<28 then parameterByte p ⟨byte.offset,h⟩ else other byte
   else other byte
 
-def demoParams : Params := ⟨⟨0,10⟩,1,32,3,4096,8192,12288⟩
+def demoParams : Params := ⟨⟨0,10⟩,1,32,3,4096,8192,12288,⟨2,2,fun i=>BitVec.ofNat 64 (4096*(i.val+4))⟩⟩
 end MoERouting

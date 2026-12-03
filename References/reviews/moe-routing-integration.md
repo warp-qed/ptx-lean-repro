@@ -14,3 +14,9 @@ Remaining application work: one persistent global arena shared by all three laun
 Existing async implementations/proofs/tests, interpreter, admission, memory axioms and all consistency definitions are byte-identical to the previous published main. Paper application closures remain 4/7; existing migrated full kernels remain 5. The routing component is tracked separately.
 
 Full isolated public-tree regression passed at 2026-12-03T14:59:21.324404+00:00. All previous kernel proofs and Ampere diagnostic were freshly rechecked in the same source snapshot; only the standard three axioms were admitted by the exhaustive audit.
+
+## Shared-arena follow-up
+
+The preceding paragraphs describe the published standalone checkpoint. The subsequent nine-buffer extension, completed combine component and remaining expert/actual-handoff work are reviewed in [moe-pipeline-components.md](moe-pipeline-components.md). Original narrow-layout validation is historical evidence, not certification of the extended layout.
+
+Full isolated public-tree regression passed at 2026-12-03T17:27:08.886282+00:00. All previous kernel proofs and Ampere diagnostic were freshly rechecked in the same source snapshot; only the standard three axioms were admitted by the exhaustive audit.

@@ -38,24 +38,32 @@ theorem witness_read_source_value (p : Params) (profile : MachineProfile) (initi
       (resultMemory p initial score0 score1 site.physical) byte value
       ((observationDomain p initial score0 score1 pre).resolved site hs) hphysical
     rcases hb with ⟨rfl,rfl⟩
-    obtain ⟨⟨buffer,delta⟩,hpair,rfl⟩:=List.mem_map.mp hs
-    cases buffer with
-    | score0=>left;simp [resultMemory,observationSite,allocation]
-    | score1=>left;simp [resultMemory,observationSite,allocation]
-    | route=>
+    obtain ⟨buffer,_,inside⟩:=List.mem_flatMap.mp hs
+    obtain ⟨delta,_,rfl⟩:=List.mem_map.mp inside
+    by_cases route : buffer=2
+    · subst buffer
       right
-      let i : Fin p.n.toNat:=⟨delta.val/4,by have hd:=delta.isLt;omega⟩
+      have hd : delta.val<4*p.n.toNat := delta.isLt
+      let i : Fin p.n.toNat:=⟨delta.val/4,by omega⟩
       let j : Fin 4:=⟨delta.val%4,by omega⟩
       obtain ⟨write,hw⟩:=witness_output_byte_written p profile initial score0 score1 pre rf co sc i j
       have hoff : 4*i.val+j.val=delta.val := by
         dsimp [i,j]
         simpa [Nat.mul_comm,Nat.add_comm] using Nat.mod_add_div delta.val 4
-      have hvalue : resultMemory p initial score0 score1 (observationSite p (.route,delta)).physical=
+      have hvalue : resultMemory p initial score0 score1 (p.arena.site 2 delta).physical=
           integerBytes 4 (routeWord (score0 i) (score1 i)) j := by
-        simp [resultMemory,observationSite,allocation,delta.isLt,i,j]
+        simp [resultMemory,MoEPipeline.Arena.site,MoEPipeline.allocation,hd,i,j]
       refine ⟨write,?_⟩
       rw [hvalue]
-      simpa only [observationSite,allocation,hoff] using hw
+      simpa [MoEPipeline.Arena.site,MoEPipeline.allocation,hoff] using hw
+    · have notOutput : MoEPipeline.allocation buffer≠2 := by
+        intro same
+        apply route
+        apply MoEPipeline.allocation_injective
+        simpa [MoEPipeline.allocation] using same
+      left
+      simp [resultMemory,MoEPipeline.Arena.site,notOutput]
+
 
 theorem witness_read_payload (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (score0 score1 : Fin p.n.toNat → ℝ) (pre : Pre p initial score0 score1)

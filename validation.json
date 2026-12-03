@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-03T14:59:21.324404+00:00",
+  "checked_at_utc": "2026-12-03T17:27:08.886282+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
-  "command": "python3 .isolation/stage200-full-runner.py (same isolated source/build/export/proof checks in <=1800s phases)",
+  "command": "python3 .isolation/stage275-full-runner.py (same isolated source/build/export/proof checks in <=1800s phases)",
   "status": "passed",
   "lean_version": "4.35.0",
   "python_version": "3.10.12",
   "model_build": "Common.PTX foundation and existing models built by Lake; not a full PTX modeling completion claim",
-  "proof_check": "Fresh core proof sources and Ampere Bootstrap proof sources checked in separate isolated phases, then all visible project theorem dependencies audited in each environment",
+  "proof_check": "Fresh existing-core, MoE and Ampere Bootstrap proof sources checked in separate isolated phases; all visible project theorem dependencies audited in each environment",
   "theorem_dependencies": {
     "AmpereTiledMatmul.Buffer.a.sizeOf_spec": [],
     "AmpereTiledMatmul.Buffer.b.sizeOf_spec": [],
@@ -11909,7 +11909,3574 @@
       "Quot.sound",
       "propext"
     ],
+    "MoECombine.ParameterAnswer.encoding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ParameterAnswer.mk.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ParameterAnswer.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ParameterAnswer.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ParameterAnswer.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ParameterAnswer.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ParameterAnswer.typed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Params.mk.inj": [],
+    "MoECombine.Params.mk.injEq": [
+      "propext"
+    ],
+    "MoECombine.Params.mk.sizeOf_spec": [],
+    "MoECombine.Pre.arenaValid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.blockZ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.columnNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.columnsCovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.gridZ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.rowNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.rowsCovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.sameDevice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.Pre.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.events._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.events.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.exitInstruction.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.final.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.state.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadData.valid._proof_1": [
+      "propext"
+    ],
+    "MoECombine.ThreadData.valid._proof_2": [],
+    "MoECombine.ThreadData.valid.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadOutcome.active.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadOutcome.active.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadOutcome.active.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadOutcome.colInactive.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.ThreadOutcome.rowInactive.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.activeEntry._proof_1": [
+      "propext"
+    ],
+    "MoECombine.activeFinal.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_cell_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_col_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_col_lt._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_entry_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_entry_frame._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_entry_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_entry_frame._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_guard_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_guard_frame._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_guard_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_row_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.active_row_lt._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_address_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_col_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_col_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_coordinate_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_global4_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_row_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_row_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.actual_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.addressDst.eq_1": [],
+    "MoECombine.addressOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.addressPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.addressPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.addressPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.addressValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_prefix_frame._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_prefix_frame._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_prefix_frame._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_prefix_frame._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.address_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.afterColCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.afterColGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.afterRowCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.afterRowGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferAccess._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferAccess._proof_2": [],
+    "MoECombine.bufferAccess._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferIndex._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferIndex._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferIndex.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.bufferPointer.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_access_physical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_access_valid._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_access_valid._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_allocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_byte_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_byte_resolves._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.buffer_no_wrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.byteOffset.eq_1": [
+      "propext"
+    ],
+    "MoECombine.byte_offset_closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.byte_offset_closed._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.canonicalAccess._proof_1": [],
+    "MoECombine.canonicalAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.canonicalAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.cell_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.colInactive.eq_1": [],
+    "MoECombine.colWord.eq_1": [],
+    "MoECombine.col_guard_of_row_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.col_lt_launch": [],
+    "MoECombine.col_out_of_range_exits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.col_word_no_wrap": [
+      "propext"
+    ],
+    "MoECombine.complete_active_body": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_active_body._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_active_body._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_active_body._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_active_body._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_active_body._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_active_body._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_actual_parameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_actual_parameter._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_actual_parameter._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_col_inactive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_col_inactive._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_col_inactive._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_col_inactive._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_col_inactive._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_coordinates._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_coordinates._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_coordinates._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_coordinates._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_event_memory_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_event_memory_cases._simp_1_1": [
+      "propext"
+    ],
+    "MoECombine.complete_event_memory_cases._simp_1_2": [
+      "propext"
+    ],
+    "MoECombine.complete_event_memory_cases._simp_1_4": [
+      "propext"
+    ],
+    "MoECombine.complete_event_memory_cases._simp_1_5": [
+      "propext"
+    ],
+    "MoECombine.complete_no_mixed_size_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_normal_form._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_prefix._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_prefix._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_read_in_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_read_in_graph._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_read_in_graph._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_parameter_read_in_graph._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_row_inactive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_row_inactive._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_row_inactive._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_row_inactive._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_row_inactive._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.complete_write_global_access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_data._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_data._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_entry._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_entry._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_active_run._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_col_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_col_guard._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_input_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_input_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_input_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_output_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_output_bytes._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_output_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_output_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_output_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_output_unique._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_parameter_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_parameter_registers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_row_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_row_guard._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_row_guard._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_scalar_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_thread_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_thread_data._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.consistent_writes_only_output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinateDst.eq_1": [],
+    "MoECombine.coordinateOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinatePrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinatePrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinatePrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinateValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinate_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinate_prefix_frame._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinate_prefix_frame._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinate_prefix_frame._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinate_prefix_frame._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinate_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinates_actual_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.coordinates_keep_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.correctness_and_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.data_event_origin_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.data_event_origin_program._simp_1_1": [
+      "propext"
+    ],
+    "MoECombine.data_event_origin_program._simp_1_2": [
+      "propext"
+    ],
+    "MoECombine.data_event_origin_program._simp_1_4": [
+      "propext"
+    ],
+    "MoECombine.data_event_origin_program._simp_1_5": [
+      "propext"
+    ],
+    "MoECombine.data_events_basic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.data_events_basic._simp_1_1": [
+      "propext"
+    ],
+    "MoECombine.data_events_basic._simp_1_11": [
+      "propext"
+    ],
+    "MoECombine.data_events_basic._simp_1_12": [
+      "propext"
+    ],
+    "MoECombine.data_events_basic._simp_1_2": [
+      "propext"
+    ],
+    "MoECombine.data_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.data_events_program_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.data_events_program_owner._simp_1_1": [
+      "propext"
+    ],
+    "MoECombine.data_events_program_owner._simp_1_2": [
+      "propext"
+    ],
+    "MoECombine.data_events_program_owner._simp_1_4": [
+      "propext"
+    ],
+    "MoECombine.data_events_program_owner._simp_1_5": [
+      "propext"
+    ],
+    "MoECombine.data_pointer_closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.data_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.demoParams.eq_1": [],
+    "MoECombine.demo_pre_satisfiable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.elementAddress.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.elementOffset.eq_1": [
+      "propext"
+    ],
+    "MoECombine.element_address_nat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.element_address_nat._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.element_address_nat._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.elements.eq_1": [],
+    "MoECombine.exitEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.exitResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_1": [
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_11": [],
+    "MoECombine.expectedAnswer._proof_12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_13": [],
+    "MoECombine.expectedAnswer._proof_14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_2": [],
+    "MoECombine.expectedAnswer._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_5": [],
+    "MoECombine.expectedAnswer._proof_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer._proof_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.expectedAnswer.eq_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.final_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.final_events._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.final_events._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.geometry.eq_1": [],
+    "MoECombine.global_access_writable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.graphContext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.graphContext._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.graphContext._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.guard_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.guard_keeps_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_6": [
+      "propext"
+    ],
+    "MoECombine.initialFor._proof_7": [],
+    "MoECombine.initialFor._proof_8": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor_inputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor_inputs._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor_inputs._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor_inputs._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.initialFor_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.inputEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.inputOperation.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.input_events_for_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.joint_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.kernel.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.matrixValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.matrix_cell_lt": [],
+    "MoECombine.memory._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "MoECombine.memory.eq_1": [
+      "propext"
+    ],
+    "MoECombine.observationDomain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.observationDomain._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.observationDomain._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.observationDomain._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.observationDomain._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.observation_output_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputOperation.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputThread._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputThread._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputThread._proof_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputThread._proof_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputThread._proof_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.outputThread._proof_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.output_observer_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.output_observer_read._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.output_thread_col": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.output_thread_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterAccess._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_7": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte._proof_8": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterByte.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterEvent.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterPointer._proof_1": [
+      "propext"
+    ],
+    "MoECombine.parameterPointer.eq_1": [
+      "propext"
+    ],
+    "MoECombine.parameterPointer.eq_2": [
+      "propext"
+    ],
+    "MoECombine.parameterPointer.eq_3": [
+      "propext"
+    ],
+    "MoECombine.parameterPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterResult.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameterResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid._proof_1_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid._proof_1_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid._proof_1_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_access_valid._proof_1_29": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_byte_resolves._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_encoding_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_prefix_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_prefix_frame._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_prefix_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_prefix_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.parameter_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pointer_of_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_buffer_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_17": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_19": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_29": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_30": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.pre_parameter_bytes._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.program._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.program.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.program_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.program_data_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.real32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.resultMemory.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.resultMemory_output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.resultMemory_output._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.rowInactive.eq_1": [],
+    "MoECombine.rowProduct.eq_1": [
+      "propext"
+    ],
+    "MoECombine.rowWord.eq_1": [],
+    "MoECombine.row_col_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.row_guard_of_coordinate_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.row_lt_launch": [],
+    "MoECombine.row_out_of_range_exits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.row_word_no_wrap": [
+      "propext"
+    ],
+    "MoECombine.run_active_body": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_active_body._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_active_body._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_active_body._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_active_body._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_address_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_address_of_prefix._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_address_of_prefix._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_address_of_prefix._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_coordinates_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_coordinates_of_prefix._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_coordinates_of_prefix._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_coordinates_of_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_memory_origins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_memory_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_parameters_of_answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_parameters_of_answers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_parameters_of_answers._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_parameters_of_answers._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_records_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_thread_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_thread_data._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_thread_data._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.run_thread_data._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.sameThreadIncreasing.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.slotDst.eq_1": [],
+    "MoECombine.slotOffset.eq_1": [],
+    "MoECombine.slotSize.eq_1": [],
+    "MoECombine.source_instruction_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.source_parameter_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.source_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.successful_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.sumState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.truncate64": [
+      "propext"
+    ],
+    "MoECombine.universal_correctness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.unmodified_global_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.unsigned32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.unsigned64_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.valid_active_accesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessData._proof_1": [
+      "propext"
+    ],
+    "MoECombine.witnessData._proof_2": [],
+    "MoECombine.witnessData._proof_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessData._proof_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessData._proof_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessData.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessData.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessObserved.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessOracle.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witnessValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_completion_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_completion_forward._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_completion_forward._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_completion_forward._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_data_answers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_data_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_data_valid._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_data_valid._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_data_valid._proof_1_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_data_valid._proof_1_6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_end_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_basic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_partition._simp_1_1": [
+      "propext"
+    ],
+    "MoECombine.witness_event_partition._simp_1_2": [
+      "propext"
+    ],
+    "MoECombine.witness_event_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_position._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_position._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_position._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_position._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_event_position._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_evidence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_execution_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_memory_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_memory_cases._simp_1_1": [
+      "propext"
+    ],
+    "MoECombine.witness_memory_cases._simp_1_2": [
+      "propext"
+    ],
+    "MoECombine.witness_memory_cases._simp_1_5": [
+      "propext"
+    ],
+    "MoECombine.witness_memory_cases._simp_1_6": [
+      "propext"
+    ],
+    "MoECombine.witness_observer_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_output_byte_written": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_output_offset_written": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_output_offset_written._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_output_offset_written._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_output_offset_written._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_parameter_payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_parameter_read_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_po_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_po_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_po_forward._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_program_points_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_program_points_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_program_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_raw_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_read_is_observer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_read_is_observer._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_read_is_observer._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_read_is_observer._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_read_payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_read_source_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_start_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_store_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_thread_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_write_before_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_write_before_read._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_write_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_write_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_writes_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_writes_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoECombine.witness_writes_unique._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.encoding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.mk.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.ParameterAnswer.typed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Params.mk.inj": [],
+    "MoEExperts.Params.mk.injEq": [
+      "propext"
+    ],
+    "MoEExperts.Params.mk.sizeOf_spec": [],
+    "MoEExperts.Pre.arenaValid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.columnNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.columnsCovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.expertBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.expertGrids": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.inputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.rowNoWrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.rowsCovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.sameDevice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.Pre.weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_col_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_col_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_coordinate_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_expert_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_row_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.actual_row_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.afterColCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.afterColGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.afterRowCompare.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.afterRowGuard.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.colInactive.eq_1": [],
+    "MoEExperts.colWord.eq_1": [],
+    "MoEExperts.col_guard_of_row_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.col_lt_launch": [],
+    "MoEExperts.col_out_of_range_exits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.col_word_no_wrap": [
+      "propext"
+    ],
+    "MoEExperts.complete_actual_parameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_actual_parameter._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_actual_parameter._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_coordinates._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_coordinates._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_coordinates._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_coordinates._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_expert_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_expert_coordinate._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_expert_coordinate._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_expert_coordinate._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_no_mixed_size_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_normal_form._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_normal_form._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_prefix._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_prefix._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_prefix._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_read_in_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_read_in_graph._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_read_in_graph._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.complete_parameter_read_in_graph._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.consistent_parameter_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.consistent_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.consistent_parameter_registers._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.consistent_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinateDst.eq_1": [],
+    "MoEExperts.coordinateOpcode.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinatePrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinatePrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinatePrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinateValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinate_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinate_prefix_frame._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinate_prefix_frame._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinate_prefix_frame._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinate_prefix_frame._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinate_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinates_actual_indices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.coordinates_keep_parameter_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_1": [
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_13": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_14": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_15": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_17": [],
+    "MoEExperts.expectedAnswer._proof_18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_19": [],
+    "MoEExperts.expectedAnswer._proof_2": [],
+    "MoEExperts.expectedAnswer._proof_20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_5": [],
+    "MoEExperts.expectedAnswer._proof_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer._proof_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expectedAnswer.eq_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expertState.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expertWord.eq_1": [],
+    "MoEExperts.expert_keeps_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_registers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_state_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_state_frame._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_state_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_word_nat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.expert_word_nat._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.geometry.eq_1": [],
+    "MoEExperts.graphContext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.graphContext._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.graphContext._proof_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.kernel.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.kernel_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.memory._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "MoEExperts.memory.eq_1": [
+      "propext"
+    ],
+    "MoEExperts.parameterAccess._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterAccess.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterAccess.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_10": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_7": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_8": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte._proof_9": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterByte.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterEvent.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterLoad.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterPointer._proof_1": [
+      "propext"
+    ],
+    "MoEExperts.parameterPointer.eq_1": [
+      "propext"
+    ],
+    "MoEExperts.parameterPointer.eq_2": [
+      "propext"
+    ],
+    "MoEExperts.parameterPointer.eq_3": [
+      "propext"
+    ],
+    "MoEExperts.parameterPointer.eq_4": [
+      "propext"
+    ],
+    "MoEExperts.parameterPointer.eq_5": [
+      "propext"
+    ],
+    "MoEExperts.parameterPointer.eq_6": [
+      "propext"
+    ],
+    "MoEExperts.parameterPrefix.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterPrefix.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterPrefix.eq_def": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterResult.congr_simp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameterResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_29": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_30": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_31": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_access_valid._proof_1_33": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_byte_resolves._proof_1_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_encoding_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_layout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_prefix_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_prefix_frame._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_prefix_frame._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_prefix_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.parameter_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_29": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_30": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_31": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_32": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_33": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_34": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_35": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_36": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_37": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_38": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_39": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_40": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_41": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_42": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_43": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_44": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_45": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_46": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_47": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_48": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_49": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_50": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_51": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_52": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_53": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_54": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.pre_parameter_bytes._proof_1_55": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.program._proof_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.program.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.program_admitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.program_data_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.real32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.rowInactive.eq_1": [],
+    "MoEExperts.rowWord.eq_1": [],
+    "MoEExperts.row_guard_of_coordinate_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.row_lt_launch": [],
+    "MoEExperts.row_out_of_range_exits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.row_word_no_wrap": [
+      "propext"
+    ],
+    "MoEExperts.run_coordinates_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_coordinates_of_prefix._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_coordinates_of_prefix._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_coordinates_of_prefix._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_memory_origins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_memory_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.run_records_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.slotDst.eq_1": [],
+    "MoEExperts.slotOffset.eq_1": [],
+    "MoEExperts.slotSize.eq_1": [],
+    "MoEExperts.source_instruction_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.source_parameter_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.source_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.successful_parameter_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.truncate64": [
+      "propext"
+    ],
+    "MoEExperts.unsigned32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEExperts.unsigned64_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.Valid.aligned": [
+      "propext"
+    ],
+    "MoEPipeline.Arena.Valid.disjoint": [
+      "propext"
+    ],
+    "MoEPipeline.Arena.Valid.noWrap": [
+      "propext"
+    ],
+    "MoEPipeline.Arena.byteLength.eq_1": [],
+    "MoEPipeline.Arena.globalLayout._sparseCasesOn_1.else_eq": [
+      "propext"
+    ],
+    "MoEPipeline.Arena.globalLayout.eq_1": [
+      "propext"
+    ],
+    "MoEPipeline.Arena.global_not_parameter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.layout_buffer_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.layout_buffer_byte._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.locate_buffer_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.locate_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.lookupBuffer.eq_1": [],
+    "MoEPipeline.Arena.mk.inj": [],
+    "MoEPipeline.Arena.mk.injEq": [
+      "propext"
+    ],
+    "MoEPipeline.Arena.mk.sizeOf_spec": [],
+    "MoEPipeline.Arena.other_buffer_outside": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.other_buffer_outside._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.other_buffer_outside._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.other_buffer_outside._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.other_buffer_outside._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.site.eq_1": [],
+    "MoEPipeline.Arena.site_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.sites.eq_1": [],
+    "MoEPipeline.Arena.sites_cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.sites_cover._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.sites_global": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.sites_resolved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.Arena.sites_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation.eq_1": [],
+    "MoEPipeline.allocation_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation_injective._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation_injective._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation_injective._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation_not_parameter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation_not_parameter._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.allocation_not_parameter._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.combineStage.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.combineValue._proof_1": [
+      "propext"
+    ],
+    "MoEPipeline.combineValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.combine_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.combine_selected_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.expertStage.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.expertValue.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.expert_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.routingStage.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.routing_protocol": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.score0._proof_1": [
+      "propext"
+    ],
+    "MoEPipeline.three_stage_plan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoEPipeline.three_stage_plan._simp_1_6": [
+      "propext"
+    ],
+    "MoEPipeline.three_stage_plan._simp_1_7": [
+      "propext"
+    ],
     "MoERouting.ActiveOutcome._proof_1": [],
+    "MoERouting.Auxiliary.mk.inj": [],
+    "MoERouting.Auxiliary.mk.injEq": [
+      "propext"
+    ],
+    "MoERouting.Auxiliary.mk.sizeOf_spec": [],
     "MoERouting.Buffer.ofNat_ctorIdx": [],
     "MoERouting.Buffer.route.sizeOf_spec": [],
     "MoERouting.Buffer.score0.sizeOf_spec": [],
@@ -11944,6 +15511,18 @@
       "Quot.sound",
       "propext"
     ],
+    "MoERouting.Params.arena._proof_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Params.arena._proof_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Params.arena.eq_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "MoERouting.Params.mk.inj": [],
     "MoERouting.Params.mk.injEq": [
       "propext"
@@ -11953,6 +15532,11 @@
     "MoERouting.Params.pointer.eq_2": [],
     "MoERouting.Params.pointer.eq_3": [],
     "MoERouting.Pre.aligned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MoERouting.Pre.arenaValid": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -12741,6 +16325,7 @@
     ],
     "MoERouting.geometry.eq_1": [],
     "MoERouting.global_byte_not_parameter": [
+      "Quot.sound",
       "propext"
     ],
     "MoERouting.inactive.eq_1": [],
@@ -12864,6 +16449,7 @@
       "propext"
     ],
     "MoERouting.memory.eq_1": [
+      "Quot.sound",
       "propext"
     ],
     "MoERouting.observationDomain._proof_1": [
@@ -12875,29 +16461,7 @@
       "Quot.sound",
       "propext"
     ],
-    "MoERouting.observationPairs.eq_1": [],
-    "MoERouting.observationSite.eq_1": [],
-    "MoERouting.observationSites.eq_1": [],
-    "MoERouting.observation_pair_mem": [
-      "Quot.sound",
-      "propext"
-    ],
-    "MoERouting.observation_physical_injective": [
-      "propext"
-    ],
     "MoERouting.observation_sites_cover": [
-      "Quot.sound",
-      "propext"
-    ],
-    "MoERouting.observation_sites_cover._proof_1_2": [
-      "Quot.sound",
-      "propext"
-    ],
-    "MoERouting.observation_sites_cover._proof_1_3": [
-      "Quot.sound",
-      "propext"
-    ],
-    "MoERouting.observation_sites_cover._proof_1_4": [
       "Quot.sound",
       "propext"
     ],
@@ -13144,15 +16708,6 @@
       "propext"
     ],
     "MoERouting.pre_buffer_layout": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "MoERouting.pre_buffer_layout._proof_1_1": [
-      "Quot.sound",
-      "propext"
-    ],
-    "MoERouting.pre_buffer_layout._proof_1_2": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -20003,6 +23558,61 @@
     "PTX.Model.RealBinary.mul.sizeOf_spec": [],
     "PTX.Model.RealBinary.ofNat_ctorIdx": [],
     "PTX.Model.RealBinary.sub.sizeOf_spec": [],
+    "PTX.Model.RealMemory.actual_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.actual_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.complete_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.complete_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.load.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.readResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.real32_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.store.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.successful_load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.successful_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.RealMemory.writeResult.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.RealUnary.abs.sizeOf_spec": [],
     "PTX.Model.RealUnary.exp2.sizeOf_spec": [],
     "PTX.Model.RealUnary.log2.sizeOf_spec": [],
@@ -20123,6 +23733,335 @@
       "propext"
     ],
     "PTX.Model.ScalarLoad.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.ExitRecorded.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.GraphContext.accepted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.GraphContext.globalImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.GraphContext.mk.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.GraphContext.mk.injEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.GraphContext.mk.sizeOf_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.GraphContext.parameterImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.MemoryOriginsBefore.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.StateMemoryRegime.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.StateMemoryWellFormed.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.complete_exit_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.complete_no_mixed_size_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.complete_operation_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.dataProfile._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.dataProfile.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.dataProfile.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.dataProfile.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.dataProfile.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.end_event_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_control_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_origins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_origins._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_origins._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_regime._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_preserves_memory_well_formed._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.evalOpcode_records_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.global_access_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.graph_memory_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.graph_memory_cases._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.graph_memory_cases._simp_1_2": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.load_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.observer_operation_no_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.opcodeNextStatus._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.opcodeNextStatus.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.opcodeNextStatus.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.opcode_exit_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.parameter_access_space": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.parameter_operation_no_race": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.parameter_untainted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.parameter_unwritten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.raw_event_in_observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.raw_memory_facts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retiredClock.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retired_clock_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retired_clock_le._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retired_clock_le._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retired_clock_mono_of_advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retired_clock_mono_of_advance._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.retired_clock_mono_of_advance._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_memory_origins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_memory_origins._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_memory_regime._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_memory_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_memory_well_formed._simp_1_1": [
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.run_records_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.step_preserves_memory_origins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.step_preserves_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.step_preserves_memory_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.step_records_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.store_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.tick_preserves_memory_origins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.tick_preserves_memory_regime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.tick_preserves_memory_well_formed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.tick_records_exit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.write_cause_to_observer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.ScalarMemoryRegime.write_global_shape": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -23686,6 +27625,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.encodeBitScalar_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.encodeInteger._proof_1": [],
     "PTX.Model.encodeInteger.eq_1": [
       "Classical.choice",
@@ -23722,7 +27666,42 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.encodeMemoryValue_memoryBytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.encodeRawScalar._proof_1": [],
+    "PTX.Model.encodeRawScalar._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeRawScalar.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeRawScalar.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeRawScalar.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encodeRawScalar_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.encoded_size_of_memoryBytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.flatMap_finRange_getElem?_of_uniform": [
       "Quot.sound",
       "propext"
@@ -44327,6 +48306,56 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_1": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_2": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_3": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_4": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_5": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeBitScalar.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeBitScalar.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeMemoryValue.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeMemoryValue.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeRawScalar.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeRawScalar.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.encodeRawScalar.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_1": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_2": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_3": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_4": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprIntegerWidth.repr.match_1.eq_5": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_1": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_2": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_3": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_4": [],
+    "_private.Common.PTX.CodecSizeRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_5": [],
     "_private.Common.PTX.CpAsyncDataRules.0.PTX.Model.Event.memory?.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -44556,6 +48585,62 @@
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_5": [],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_6": [],
     "_private.Common.PTX.RealFunctions.0.PTX.Model.instReprRealUnary.repr.match_1.eq_7": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.Except.map.match_1.eq_1": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.Except.map.match_1.eq_2": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_1": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_2": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_3": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_4": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.FloatFormat.bytes.match_1.eq_5": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.encodeMemoryValue.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.encodeMemoryValue.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_1": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_2": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_3": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_4": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.instReprScalarType.repr.match_1.eq_5": [],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_5": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_6": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_7": [
+      "propext"
+    ],
+    "_private.Common.PTX.RealMemoryForwardRules.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_8": [
+      "propext"
+    ],
     "_private.Common.PTX.RegisterAccess.0.PTX.Model.MachineState.operand.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -44794,6 +48879,129 @@
     ],
     "_private.Common.PTX.RunEventRules.0.PTX.Model.MachineState.readMoveOperand.match_5.eq_1": [],
     "_private.Common.PTX.RunEventRules.0.PTX.Model.MachineState.readMoveOperand.match_5.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryGraphRules.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryGraphRules.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.run.match_1.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.run.match_1.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.scalarNextStatus.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.scalarNextStatus.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_4.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_4.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_6.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_6.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_8.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_8.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.step.match_8.eq_3": [],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.ScalarMemoryRegime.opcodeNextStatus.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryOriginRules.0.PTX.Model.ScalarMemoryRegime.opcodeNextStatus.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_4.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_4.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_6.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_6.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_8.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_8.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.step.match_8.eq_3": [],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.ScalarMemoryRegime.dataProfile.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.ScalarMemoryRegime.dataProfile.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.ScalarMemoryRegime.dataProfile.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryRegimeRules.0.PTX.Model.ScalarMemoryRegime.dataProfile.match_1.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_4.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_4.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_6.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_6.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_8.eq_1": [],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_8.eq_2": [],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.step.match_8.eq_3": [],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Common.PTX.ScalarMemoryWellFormedRules.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Common.PTX.ScalarRegisterRules.0.PTX.Model.MachineState.evalScalar.match_5.eq_1": [],
     "_private.Common.PTX.ScalarRegisterRules.0.PTX.Model.MachineState.evalScalar.match_5.eq_2": [],
     "_private.Common.PTX.ScalarRegisterRules.0.PTX.Model.MachineState.evalScalar.match_5.eq_3": [],
@@ -47370,6 +51578,539 @@
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Outer.loopTime.match_1.eq_2": [],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Witness.outerEvents.match_1.eq_1": [],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Witness.outerEvents.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.MachineState.real.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.MachineState.real.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.MachineState.real.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.instReprRealBinary.repr.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.instReprRealBinary.repr.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.instReprRealBinary.repr.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.instReprRealBinary.repr.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.instReprRealBinary.repr.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.ActiveBodyProof.0.PTX.Model.instReprRealBinary.repr.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.AddressProof.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.AddressProof.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressDst.match_1.eq_7": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressPrefix.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.AddressProof.0.MoECombine.addressPrefix.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.AdmissionProof.0.MoECombine.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.AdmissionProof.0.MoECombine.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoECombine.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoECombine.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.BufferAccessProof.0.MoEPipeline.Arena.byteLength.match_1.eq_7": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_7": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinateDst.match_1.eq_8": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinatePrefix.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.MoECombine.coordinatePrefix.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.bits.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.bits.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.productBits.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.productBits.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.productBits.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.productWidth.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.MachineState.productWidth.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_10": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_11": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_12": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_13": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_14": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_15": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_16": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_7": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_8": [],
+    "_private.Kernels.MoECombine.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_9": [],
+    "_private.Kernels.MoECombine.GuardProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.GuardProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.GuardProof.0.PTX.Model.combinePredicates.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.GuardProof.0.PTX.Model.combinePredicates.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.MemoryEventsProof.0.MoECombine.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.MemoryEventsProof.0.MoECombine.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.MemoryEventsProof.0.MoECombine.ThreadData.valid.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.MemoryGraphProof.0.MoECombine.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.MemoryGraphProof.0.MoECombine.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.OutputThreadProof.0.MoECombine.coord_eq_of_xy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.OutputThreadProof.0.MoECombine.coord_eq_of_xy._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.OutputThreadProof.0.MoECombine.pair_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.OutputThreadProof.0.MoECombine.pair_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterGraphProof.0.MoECombine.parameterPrefix.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.ParameterGraphProof.0.MoECombine.parameterPrefix.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.MoECombine.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.MoECombine.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_7": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_5": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_6": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_7": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_8": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.expectedAnswer.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.expectedAnswer.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.expectedAnswer.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.expectedAnswer.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.expectedAnswer.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.expectedAnswer.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.parameterPointer.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.parameterPointer.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.ParameterValueProof.0.MoECombine.parameterPointer.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessMemoryProof.0.MoECombine.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessMemoryProof.0.MoECombine.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessMemoryProof.0.MoECombine.ThreadData.valid.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessObservationProof.0.MoECombine.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessObservationProof.0.MoECombine.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.MoECombine.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.MoECombine.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.MoECombine.ThreadData.valid.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessPositionsProof.0.PTX.Model.PlainEvent.match_4.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_4": [],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_5": [],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_6": [],
+    "_private.Kernels.MoECombine.WitnessReadPayloadProof.0.MoEPipeline.Arena.byteLength.match_1.eq_7": [],
+    "_private.Kernels.MoECombine.WitnessStoreProof.0.MoECombine.matrixValue.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.WitnessStoreProof.0.MoECombine.matrixValue.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.WitnessStoreProof.0.MoECombine.matrixValue.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.MoECombine.ThreadData.valid.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.MoECombine.ThreadData.valid.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.MoECombine.ThreadData.valid.match_1.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_1": [],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_2": [],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_3": [],
+    "_private.Kernels.MoECombine.WitnessStructureProof.0.PTX.Model.instReprEventOrigin.repr.match_1.eq_4": [],
+    "_private.Kernels.MoEExperts.AdmissionProof.0.MoEExperts.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.AdmissionProof.0.MoEExperts.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_3": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_4": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_5": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_6": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_7": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinateDst.match_1.eq_8": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinatePrefix.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.MoEExperts.coordinatePrefix.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.bits.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.bits.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.productBits.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.productBits.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.productBits.match_1.eq_3": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.productWidth.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.MachineState.productWidth.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_10": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_11": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_12": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_13": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_14": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_15": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_16": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_3": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_4": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_5": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_6": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_7": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_8": [],
+    "_private.Kernels.MoEExperts.CoordinateProof.0.PTX.Model.instReprSpecialRegister.repr.match_1.eq_9": [],
+    "_private.Kernels.MoEExperts.GuardProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.GuardProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.GuardProof.0.PTX.Model.combinePredicates.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.GuardProof.0.PTX.Model.combinePredicates.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.MemoryGraphProof.0.MoEExperts.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.MemoryGraphProof.0.MoEExperts.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterGraphProof.0.MoEExperts.parameterPrefix.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.ParameterGraphProof.0.MoEExperts.parameterPrefix.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.Except.map.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.Except.map.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.MoEExperts.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.MoEExperts.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.MachineState.evalLoad.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_3": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_4": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_5": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_6": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressSpace.repr.match_1.eq_7": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.instReprAddressWidth.repr.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_5": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_6": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_7": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterProof.0.PTX.Model.ordinaryMemorySemanticsIn.match_1.eq_8": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_1": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_10": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_2": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_3": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_4": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_5": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_6": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_7": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_8": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.expectedAnswer.match_1.eq_9": [],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.parameterPointer.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.parameterPointer.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.parameterPointer.match_1.eq_3": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.parameterPointer.match_1.eq_4": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.parameterPointer.match_1.eq_5": [
+      "propext"
+    ],
+    "_private.Kernels.MoEExperts.ParameterValueProof.0.MoEExperts.parameterPointer.match_1.eq_6": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.Arena.0.MoEPipeline.find_unique": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoECombine.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoECombine.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEExperts.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEExperts.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEPipeline.noTma._sparseCasesOn_1.else_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEPipeline.noTma.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEPipeline.noTma.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEPipeline.noTma.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoEPipeline.protocol_of_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoERouting.memory.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoEPipeline.StageBindingsProof.0.MoERouting.memory.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoEPipeline.Arena.globalLayout.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoEPipeline.Arena.globalLayout.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.Params.arena.match_1.eq_1": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.Params.arena.match_1.eq_2": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.Params.arena.match_1.eq_3": [],
+    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.Params.arena.match_1.eq_4": [],
     "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.instReprBuffer.repr.match_1.eq_1": [],
     "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.instReprBuffer.repr.match_1.eq_2": [],
     "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.instReprBuffer.repr.match_1.eq_3": [],
@@ -47377,9 +52118,6 @@
       "propext"
     ],
     "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.memory.match_1.eq_2": [
-      "propext"
-    ],
-    "_private.Kernels.MoERouting.BufferAccessProof.0.MoERouting.memory.match_1.eq_3": [
       "propext"
     ],
     "_private.Kernels.MoERouting.ConstructiveRunRules.0.Except.map.match_1.eq_1": [],
@@ -47483,9 +52221,6 @@
     "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.memory.match_1.eq_2": [
       "propext"
     ],
-    "_private.Kernels.MoERouting.MemoryEventsProof.0.MoERouting.memory.match_1.eq_3": [
-      "propext"
-    ],
     "_private.Kernels.MoERouting.MemoryRegimeProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -47514,9 +52249,6 @@
       "propext"
     ],
     "_private.Kernels.MoERouting.ParameterProof.0.MoERouting.memory.match_1.eq_2": [
-      "propext"
-    ],
-    "_private.Kernels.MoERouting.ParameterProof.0.MoERouting.memory.match_1.eq_3": [
       "propext"
     ],
     "_private.Kernels.MoERouting.ParameterProof.0.PTX.Model.AddressModel.resolve.match_4.eq_1": [
@@ -47607,9 +52339,6 @@
     "_private.Kernels.MoERouting.Proof.0.MoERouting.memory.match_1.eq_2": [
       "propext"
     ],
-    "_private.Kernels.MoERouting.Proof.0.MoERouting.memory.match_1.eq_3": [
-      "propext"
-    ],
     "_private.Kernels.MoERouting.WitnessExecutionProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -47646,9 +52375,6 @@
       "propext"
     ],
     "_private.Kernels.MoERouting.WitnessObservationProof.0.MoERouting.memory.match_1.eq_2": [
-      "propext"
-    ],
-    "_private.Kernels.MoERouting.WitnessObservationProof.0.MoERouting.memory.match_1.eq_3": [
       "propext"
     ],
     "_private.Kernels.MoERouting.WitnessPositionsProof.0.MoERouting.ThreadData.valid.match_1.eq_1": [
@@ -49682,6 +54408,7 @@
     "Common/PTX/ByteGraph.lean": "736e6e1cbeb69a914e8e007f633741ce5ca99450e42da411d2248afd45eed991",
     "Common/PTX/CausalityAbsenceRules.lean": "3553ce939fea77d93b7dd7b8a92181ee73cf63c0e2ab9fb7795ab8dee26d9864",
     "Common/PTX/Codec.lean": "7257d2397fd4996153322ced9770ca7ac2a647726ef71d95c082af10032d019d",
+    "Common/PTX/CodecSizeRules.lean": "5fb91cfcb06cffd826a5ef155c0b5cbe7824c4ecccb363f5f5690b759e24e141",
     "Common/PTX/Communication.lean": "64c0f73806f7ce6e8a9d5158e6bfdab09dc5609379935afdc229f34584e999ac",
     "Common/PTX/Completion.lean": "0e3f6dd6881b24642ea87a78690a943673d0a0db3dc7420ffee63e7afc381d5f",
     "Common/PTX/ComponentConsistency.lean": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
@@ -49734,11 +54461,17 @@
     "Common/PTX/ProxyFenceMachine.lean": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
     "Common/PTX/ProxyOrdering.lean": "4d73509f55cc30884b8863c68eadaee4de1734e3d5492a75dd753312968010cb",
     "Common/PTX/RealFunctions.lean": "9a65d6a3971dfa105c22dd5e389cc600a3fb54390937a2df8d8d29ba9325f4df",
+    "Common/PTX/RealMemoryForwardRules.lean": "1d1b9aafd9dccb2e076f20bddb2a42de1e1019525b86c6fe432f28da40950fde",
+    "Common/PTX/RealMemoryRules.lean": "cb5ac50c94399921766d32913b24dd362da7a9ab0147b1c012a262797041454c",
     "Common/PTX/RegisterAccess.lean": "b950e83903145ecc2810419bf8b7c8083b3b54a8858b0bf83a6b0f8168a26f4e",
     "Common/PTX/RelationWellFormed.lean": "d7aae71fd22c64d3c83053e8e051f07c921d2b41afb39753ba29475a8facf887",
     "Common/PTX/Relations.lean": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
     "Common/PTX/RunEventRules.lean": "c8d02d12a44c2fd0ca2bc9608c4933a813f61540eeaaa88b9ffffcb17336a633",
     "Common/PTX/RunRules.lean": "b4235a75f6f17294fc9d4cc7e8c470068fa7384220682a4e0182e651ffebf16f",
+    "Common/PTX/ScalarMemoryGraphRules.lean": "c544e9df4745981c7001b82f5b25aa992e40a0e9d144def3695412a4ad9c49cc",
+    "Common/PTX/ScalarMemoryOriginRules.lean": "e38a4c93dff56e49fc2f5694d024f905ebd9c3951f9a69e4190e4376f113f171",
+    "Common/PTX/ScalarMemoryRegimeRules.lean": "6221f8692c26e2389c99c930dd97394d32ced06913d139ea664a5492b5a6d89a",
+    "Common/PTX/ScalarMemoryWellFormedRules.lean": "e73925377f2b2ca74c4b1a22abb9828deaff010b8345863831e295320332f986",
     "Common/PTX/ScalarRegisterRules.lean": "35ffc8ee547971afbc1b31231dfc95a3f6ba475a98fa46f8216ccb46692f7512",
     "Common/PTX/ScalarStateRules.lean": "bb2e8ea0721c00b0353ed832706e30b3db18526c4906a3e7459174c20cd0f7d5",
     "Common/PTX/Scope.lean": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
@@ -49803,7 +54536,7 @@
     "Frontend/vendor/tx_verify/export_lean.py": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
     "Frontend/vendor/tx_verify/lean_wrap.py": "a76dd75058f321ae95175be86a2fd8e4e1f30f74878652ef7d590decc5ffda39",
     "Frontend/vendor/tx_verify/parse_ptx.py": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
-    "Kernels.lean": "02887e73bb5ace340a371b1c6b4a1f6b39c25a04016409306c1263809b78d364",
+    "Kernels.lean": "b6c7d95acc1531d60d96cb504f7b4b778a60dfcf444b951c992f5dd44e12e54d",
     "Kernels/AmpereTiledMatmul/ActualPrefixProof.lean": "d641ea37c21b1b572475985c91d69de5d96c5b45aed62fc61e6c1d62eefddcdc",
     "Kernels/AmpereTiledMatmul/BootstrapAbsentProtocols.lean": "a4b40beb1ba71aa63a28a4732ff840a449926f498d436a8f70cca05277ccabd9",
     "Kernels/AmpereTiledMatmul/BootstrapAsyncIdentities.lean": "5c346fa74caee72bd2a128f624ae7bd80c88fd501970f94d0ab460b3648a7933",
@@ -49929,9 +54662,74 @@
     "Kernels/FlashAttention/export_kernel.py": "e6232ee441911b166d522ed79c1797209ada8790d214de75488a575b7b233df0",
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18",
     "Kernels/FlashAttention/test_frontend.py": "710a4a0952cb8459eaf2b059c819354e906b29c87081e135a07699585d921c19",
+    "Kernels/MoECombine/ActiveAccessProof.lean": "67fa296b284472bd963c5fd2c56de2d2425ec617992a3553e2e0682e302b7ae1",
+    "Kernels/MoECombine/ActiveBodyProof.lean": "4eacc3e3d85d92935f89a71fc55521b95c8365c8253246b4b7405c13058ccaac",
+    "Kernels/MoECombine/ActiveRunProof.lean": "5eaf603d53feda13bf72155380ba9be52bbe77829dda8c22d3e009d86ca89cc9",
+    "Kernels/MoECombine/AddressArithmeticProof.lean": "07dab640cecd280e1d5e6406d84d3deed39fcaae21ff5d06a84f58a9986c8042",
+    "Kernels/MoECombine/AddressProof.lean": "e93df86c501736f220d8b1eaa09f001ee32594964216a79bb76ab51bedd03ea7",
+    "Kernels/MoECombine/AdmissionProof.lean": "72babff79893afc9b7418fa0d9883c293ab6fb3b0b0c98c0200842b2c66dea81",
+    "Kernels/MoECombine/BufferAccessProof.lean": "5cfe3bc848aaec793f4dbd3c594b948eeaf5a96affe6faccc10c4f52dfc2b630",
+    "Kernels/MoECombine/ConstructiveBodyProof.lean": "29d5ffa4a6674b44b126263e02f4bec802ee23bb7015b25de94267efed4c15a4",
+    "Kernels/MoECombine/ConstructiveRunProof.lean": "042e49afa9db625ac5b28a9ff19f2adffbbf4d1df788558253704db8d6d6bb67",
+    "Kernels/MoECombine/ConstructiveRunRules.lean": "c3fa293d229a73990db60066b8070a9c4f4bf0bd6c9bd11efd33d62e53218a61",
+    "Kernels/MoECombine/CoordinateProof.lean": "774fc168d2617710cedd4473d7ab6321fce9a7b2abe929a6eb3ff7f1681da8c4",
+    "Kernels/MoECombine/CoordinateRunRules.lean": "4e0600d36460a3014492db1e668b594dbf40404ae0f82836041439977335b72c",
+    "Kernels/MoECombine/CorrectnessProof.lean": "8729d37f9f6dadd1b39c966b7da00b3f9619ca1eecca82d124035386eb1de91f",
+    "Kernels/MoECombine/DispatchProof.lean": "95f7a0b7e377c998dbddc6ea424a1be632b4d2b9709e64c358fc3d64873a6706",
+    "Kernels/MoECombine/FrameProof.lean": "cef8c57a1feeef9c52cc84a84302dbb52d12c30f2aaefbd2e686559e73b21aa6",
+    "Kernels/MoECombine/GuardProof.lean": "9330124d60aa1837fa52eeacea848fd3b66a0eab860e9c0af4fb17e72838732d",
+    "Kernels/MoECombine/InputValueProof.lean": "35b34859c0a4ed7793e9ae6515b8eeb9724559578dd8c94ccade230c44b5d6c6",
+    "Kernels/MoECombine/Kernel.lean": "b81477881d8301d303a3d39e54aa9c3db240950accc3a53c4791e44ad6874a3e",
+    "Kernels/MoECombine/MemoryEventsProof.lean": "e4f6f02363ae118df64d05454c42246be346a3577c0d64a9ee2c279e315bd127",
+    "Kernels/MoECombine/MemoryGraphProof.lean": "293e958987f5541669ca23e11de48f48589a722fab69b85675f29edeff399f26",
+    "Kernels/MoECombine/MemoryOriginProof.lean": "1139bff5f57bd28ba9f4baddb92556a7f0f388ceef4407b044590ce174c177e8",
+    "Kernels/MoECombine/MemoryRegimeProof.lean": "8c3dbb91aec68cc7310a93f0950dffb388fb7c162e4f114ef4984d0a78631d98",
+    "Kernels/MoECombine/NonvacuityProof.lean": "d9ced76e88893a322f9969136e807c69df1f4ff107a6857cf6da2763e8d16363",
+    "Kernels/MoECombine/OutputThreadProof.lean": "260c1dcfe1c0825de8e684e4e34241754aec61b0b080a64640441b38dedfc4d8",
+    "Kernels/MoECombine/OutputWriteProof.lean": "90495ae0ae5de557f44ab756763633075927b760588fdc9bc674481585f3605d",
+    "Kernels/MoECombine/ParameterByteProof.lean": "259a7dc7e078e7d1adf86f8e8163f30e3d6a884f029d2b1d0a05de5d5110f969",
+    "Kernels/MoECombine/ParameterGraphProof.lean": "0af6ff2e708aafd2ab8818b044139406e50c389e5b38ae351e447aae69da9f8e",
+    "Kernels/MoECombine/ParameterProof.lean": "678d527fecc7b691008250e3303a1842c57ea595aaa73bf7eee60f858ab9fc70",
+    "Kernels/MoECombine/ParameterValueProof.lean": "e78c16d8d4c84521fb388d1dc19af0b770018181212f48a766b7d3c2a7603603",
+    "Kernels/MoECombine/PreSatisfiabilityProof.lean": "cb6e7f0feb15b3a8db15bd84d21c2f9cc437c178240be46c3267099afaea3b2f",
+    "Kernels/MoECombine/Proof.lean": "250b31863c2169b228174e67ef7fe654af85fce5ab6aebe1314a324e5545d1c8",
+    "Kernels/MoECombine/Ptx.lean": "a2e59194c062a6084957ae008d04d6fd563498620c02fb229d7256cf609287cc",
+    "Kernels/MoECombine/README.md": "3da312d7f19686ab82ab9278ef467bc85040cfdbf0fbdaf9ea6d5930f7f7e0b4",
+    "Kernels/MoECombine/ThreadDataProof.lean": "ec0a31541f47b4a39aa77ba131918c2f03224694a633617a6f54a4166ec8e1c5",
+    "Kernels/MoECombine/WitnessExecutionProof.lean": "48c645e597dbec6771f531068bf40f6f4e6ab95aa57ff5b06ef54934585c3e63",
+    "Kernels/MoECombine/WitnessMemoryProof.lean": "1bd1383b353ffd0ee0d105d26993c45e6e652792eec772f0117df77d165bc359",
+    "Kernels/MoECombine/WitnessObservationProof.lean": "2848fcac6701f366764bc35808662f7d01f2f2fe018d91a261ef507cb04ee2ed",
+    "Kernels/MoECombine/WitnessPositionsProof.lean": "7c84e06bafda5be4a325ac996688dbd5a99c72453ee12d693190ea366b079849",
+    "Kernels/MoECombine/WitnessReadPayloadProof.lean": "cdcb33e0580999db07e93b827b6d9bd7591b615238caf8da8ad8bcaad5ccb404",
+    "Kernels/MoECombine/WitnessStoreProof.lean": "18d8619df6140b288e381be0144f648fb6eb1e2ba042bf72e0a7b7680e3e8d54",
+    "Kernels/MoECombine/WitnessStructureProof.lean": "66ef5a5521dc7685cbb9515de159e1304546d2d1c6f2a41865f948390b2cb7f1",
+    "Kernels/MoECombine/export_kernel.py": "92817bc1bc97fe957f08bd4cf991e74ac89151dd02a7050dab86534fa4adacbb",
+    "Kernels/MoECombine/kernel.ptx": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20",
+    "Kernels/MoEExperts/AdmissionProof.lean": "d1a08fa50b12d09562b604658e3c7261a1361c6e1efbbbeed26c4894bf22b325",
+    "Kernels/MoEExperts/CoordinateProof.lean": "79df07b7d15f9f18a64c82a392add1df1649dacb4df1e903dcd12b90fd7e4422",
+    "Kernels/MoEExperts/CoordinateRunRules.lean": "fc30dabe197e0e0084772ff1be544ad682951ab1ca746969be0c0a99d83a3858",
+    "Kernels/MoEExperts/ExpertCoordinateProof.lean": "21bad1bc8f573c2dde2f3bc618f33f6cc6c97684b94805da2925367eb3e02c28",
+    "Kernels/MoEExperts/GuardProof.lean": "630f9922a3ba9fc263734d205fb6256aa8c03d5cc71e0880efd1045931be0a63",
+    "Kernels/MoEExperts/Kernel.lean": "aefd872eafb0868331eabb3209d58808841f203bf1d9d486b90feb634f609f51",
+    "Kernels/MoEExperts/MemoryGraphProof.lean": "97f7bed2975703c5c3bd54db8ab03a39185e58ccde01e61637af81a4bf21a393",
+    "Kernels/MoEExperts/MemoryOriginProof.lean": "6e57c15f43b90742c92461f10374eb120c3ec10919613b709643c8db5bae7879",
+    "Kernels/MoEExperts/MemoryRegimeProof.lean": "d7725740a2bfb62f756266f55e7029a1be776a2bbf3c68c23fc5292b88cfc616",
+    "Kernels/MoEExperts/ParameterByteProof.lean": "a92b01eb11744109ca53be10c9a7cf0c01fcd17f62f46d944a53d98229684d7c",
+    "Kernels/MoEExperts/ParameterGraphProof.lean": "07988be08475a95b5db1c554a8a1ea9a337f22ef06c00eee1b26da897468972b",
+    "Kernels/MoEExperts/ParameterProof.lean": "43040717f90232a744336bd9829ad775e262bbd12d453e067e902b02c1195337",
+    "Kernels/MoEExperts/ParameterValueProof.lean": "5d71f4c281fad8d74b08850092e3b1fda7cfeefab0591ffff0f7c1b3228c83d4",
+    "Kernels/MoEExperts/Proof.lean": "d25dd7e77e1ae658ad8b76e7d8f97fb37ce7e4ef52c56cd71a9c0f461b7e310f",
+    "Kernels/MoEExperts/Ptx.lean": "13e33519cfd44d6321657131b7f10986d85c3e49f48620de7888536afd39621f",
+    "Kernels/MoEExperts/README.md": "44dad09267c70b0fe5bfa3667d8dd7446eef204fc5a1865d280b20cce7211082",
+    "Kernels/MoEExperts/export_kernel.py": "e8ef313c89061d02949c831ddcf1f04aab4b8aa679fb4266433b3e4766768b78",
+    "Kernels/MoEExperts/kernel.ptx": "4d2ed299ff7931a7df04ca04c3ff325bfabba71d009dd1aaeae6d966b4024319",
+    "Kernels/MoEPipeline/Arena.lean": "9fe7319870ec183a9aaebc1565f14064f2103e620ac7e9a7c4a16a261c4df9f7",
+    "Kernels/MoEPipeline/ArenaObservationProof.lean": "6439f96765bdf7d37cfd1d6730d120c379b018b9fbb996de543151467027b080",
+    "Kernels/MoEPipeline/README.md": "889f1d65f785cc80e37df0d9adf8c846b2313263e898195a660982b8ea723144",
+    "Kernels/MoEPipeline/StageBindingsProof.lean": "fccf4bd1c99cac168cf47263b82445168803426900cf338f16ad69fdb6fc4258",
     "Kernels/MoERouting/ActiveAccessProof.lean": "08faaff2f03bfc9fc3a2e1401ec1d2d6ab087680d9022ed18433d2bf03592c0b",
     "Kernels/MoERouting/ActiveRunProof.lean": "40d895fb9cbbe693b81425d1f4d79f43bad67f4c89aba0743f81f762932d6a63",
-    "Kernels/MoERouting/BufferAccessProof.lean": "fec27c202e16c17d00e1da9d9bf9803d7c151b3a99f8f6bd862c27d528d2528f",
+    "Kernels/MoERouting/BufferAccessProof.lean": "b38cdac1b5b7fc6baff338aa0624435be9cfe1e09e703384162aed6f6f59dcdb",
     "Kernels/MoERouting/ConstructiveRunProof.lean": "e74e3289120841db90fb6f4caf45b3f9d042a3e76efe3a256ab8377cd870bcf6",
     "Kernels/MoERouting/ConstructiveRunRules.lean": "e57b3a53e5e316af6359b27103b66460a156edb660706c9739accf4e56cb379e",
     "Kernels/MoERouting/CorrectnessProof.lean": "52145fc4033ba7dc46246ed56e15c7b62e354385b45c16ef4a643f7c1c5d9a6e",
@@ -49940,29 +54738,29 @@
     "Kernels/MoERouting/FirstScoreProof.lean": "058e78db60ce4d80530b13a1df0a5ac45eb35c6e22fc4f2a956ded6776653172",
     "Kernels/MoERouting/FrameProof.lean": "66c4893796c463c8c55e5fc3e36e58b4114beae823d6e5703dabf05874f932a5",
     "Kernels/MoERouting/InputValueProof.lean": "ec5ba385f6fc03db540356fdc95c840ea516ed427caded2ee57297371ba147b9",
-    "Kernels/MoERouting/Kernel.lean": "00f75cd1f590feb3f37109bba7770ec45c2263e99dcb89dbeb34415e6bb3ca2c",
-    "Kernels/MoERouting/MemoryEventsProof.lean": "733a9cf436f729dfeda3a2fbdaf034af8580a90a59ae6f1cfae22a0e2c01e7bd",
+    "Kernels/MoERouting/Kernel.lean": "0279ea59535c04c02795c551001043d2c37118ad9cae6d7747acea3a66cfcd40",
+    "Kernels/MoERouting/MemoryEventsProof.lean": "2bfe36723ba60234310b183d0eef50c99f5d5f85b8c4296a195f0e04e599c196",
     "Kernels/MoERouting/MemoryRegimeProof.lean": "4c65e292e8debb574f5fbdef9e7815e28063d922f1653d4c9b17e7804bd77214",
     "Kernels/MoERouting/NonvacuityProof.lean": "f07c7072bc9229be0729204f83e947559969521fa175ca5f9bfe2ad8c4bdc3b1",
     "Kernels/MoERouting/ParameterGraphProof.lean": "5d9ce34ab6af1100b4dd1917c8680630d74db2cb57aa7f54613a6af0d64904f3",
     "Kernels/MoERouting/ParameterProof.lean": "15dcf2651f0c3b40c28c76e0697086d339759f32f2803dffd8c3f1d70a58051a",
     "Kernels/MoERouting/ParameterValueProof.lean": "ad27538b2b8aec1868b5e51a98f45533b1e469e80742c678dc491e087d1c520a",
-    "Kernels/MoERouting/Proof.lean": "824568e70bfa0cf708b57d9414dd59a7a0465664af746370314c2ed9764cecf1",
+    "Kernels/MoERouting/Proof.lean": "4dc7e9cb926636af3fab76178d85ec2343dbf46118ee6d1d46b239d6b54995e7",
     "Kernels/MoERouting/Ptx.lean": "efb1b1a5cfbf65cab821c841f3b2f18fd428d2247d6cc8e19dc8d8867e666e84",
-    "Kernels/MoERouting/README.md": "762b10c6232ffd7a45c0a74935a9432e5e51e67566967a125ab2505125ffc5b5",
+    "Kernels/MoERouting/README.md": "b16ea4ba1ebe74e73becb8346229ebb28e58fbd5d3a7ca8f3f86b3186817915f",
     "Kernels/MoERouting/RunProof.lean": "54aeb081fa6c547854ed890ef28471b12af16703b7c858826f425fef3d799736",
     "Kernels/MoERouting/SecondScoreProof.lean": "dbfaf89d6cc5646a78a614d29a9daeec3445e9fbb83a97ceaa24802424b91a5a",
     "Kernels/MoERouting/StoreProof.lean": "5d280c7c0be552b68a2ab621ebcea60f8ee52dd84d5742c0096c514f1e5f6773",
     "Kernels/MoERouting/ThreadDataProof.lean": "6b64b272942dde906fbe388363e046f4ef508fb4fe9f079a1dce0bda59b89eec",
     "Kernels/MoERouting/WitnessExecutionProof.lean": "522c95b019de2787510aee6b8bb7d41cea40f9e6a22a928815f2743b95ab9759",
     "Kernels/MoERouting/WitnessMemoryProof.lean": "d036cf06024914c5ad45f23bdeca47b17a6f651525df4436a4c597a0a3b4deb0",
-    "Kernels/MoERouting/WitnessObservationProof.lean": "90fdcb635a16fe599ab6f55cc191ab4c143e6b1089751b850837a8ba1f20ffc3",
+    "Kernels/MoERouting/WitnessObservationProof.lean": "9e285dcc0447d25e44a4fa56f2646ddd13b60b8e16f696af4bf59cf34b9f3d42",
     "Kernels/MoERouting/WitnessPositionsProof.lean": "6822423c040892ddf3c007239ba4c874c9f5fec760746f47014000f890727b98",
-    "Kernels/MoERouting/WitnessReadPayloadProof.lean": "9375f720d616aca4c1a241d96b6a378cc092788a60cfb045a9fc481eb0979e70",
+    "Kernels/MoERouting/WitnessReadPayloadProof.lean": "2baa14da1ae5be54ffcd18d6fb3aaca4b6b564c0ca965bc970f2281bbb16146a",
     "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181",
     "Kernels/MoERouting/export_kernel.py": "f235dd0f639f43fedf4653559a573f89491adc5537724b74cf4fda689a36fceb",
     "Kernels/MoERouting/kernel.ptx": "6731d5ce39550609c1ef1e56894540b28455bfe1d86ab4e81001635596147443",
-    "Kernels/README.md": "eff3dd49b2b553c6034857951c401d0d82beb206f5494cb5462c99f7a818e40a",
+    "Kernels/README.md": "bd653545d71846daa8bd8e32523703d44877ccf45f27a85bcef853748aeac7d5",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "4f78f60b1fcb9064d86892d43c438e7c54d7bb23a2b7b55fe6261fb3ee6273a8",
     "Kernels/ScalarMatmul/Kernel.lean": "a2002dbd71851abe0239d4ac339499f5f1c6cff7c98ee67d5eeeda4e36834da4",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "cbbaee7d23e6b13a0beaf3b0e1e331d6894194bcbc2cc3b0e074eac42c48746f",
@@ -49994,8 +54792,8 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "4bc711c31eb1946f1026374c4daa6fcf92633e87490e82d4446515fc878d5a95",
-    "README.md": "18557dcfe6c471b336435c66aa701190029709b93cdb3ad5ad97d40a51dd3545",
+    "MODEL_IMPLEMENTATION.md": "f6830652554af1d5970f36cf99df7795cc23c0d51b2ad00a5e6f73d3e0cb360c",
+    "README.md": "dec199b1fb2a0a250c2ec59a0fd8fefcf4328352b7ccbf694c3c9f6d06cf2bd5",
     "References/public-model-inventory.json": "96be0654a1c6631b45f348b14963376c3cad8babc27c00deefdf34ed2d30cfd5",
     "References/reviews/ampere-bootstrap-counterexample.md": "5ad3dee7959e91314d4c059cc2eda2a036228c24be4e6e885d2eb122d4d24d74",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
@@ -50003,7 +54801,8 @@
     "References/reviews/fence-integration.md": "1d68fddd9c1d79488b58c0940c65a80f0281339d7e55fcc2bbcd33e1527c0333",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/integration-coverage-20261203.md": "1c86b4c3089535f6a274cbdfcbeafdb765a5ffe81c881fe11eb30d4d3bfbd037",
-    "References/reviews/moe-routing-integration.md": "42b00792ff1c98797364d2ef8e44d224b65ea300cb08e06e250354f28fee89f0",
+    "References/reviews/moe-pipeline-components.md": "77c69ae97e7d70a5d6bf7d1c4adc545785d2ad1924c345b14b99b3ffa32987cb",
+    "References/reviews/moe-routing-integration.md": "081d58e5e3e5cff3bd274f999d20ff8a9f45eb9b2f08570e5cd4187bc4080b57",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/parameter-bootstrap.md": "4c0e1875f4dfd852f223899f9b46c7d678758cd2bb7bf3fecd42584c6ac85ac5",
     "References/reviews/public-model-integration.md": "3d97d68b208e2e2ce2a29b874ecd0e6c766baf2eaef9e16640de3c44aefe9a3b",
@@ -50103,12 +54902,12 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "4fc726107307bdb2faef47f0be015898bb9c02e7318de8317be60a67e19fdb23",
+    "model-status.json": "54f93626d8fd4f06b855ee6ee60eb251505f2fb31ddccc082e9d84be8cdd6cd7",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
     "scripts/check.sh": "89bbef4d9b5f262b643876b140831253a4dd4d35e57fe6e947f5bdcb3ee32068",
-    "scripts/check_proofs.py": "a70b5eb813335d353e8ef0d1744e5e87d3e16593ee0ea765ad80fb091c69b5ea",
+    "scripts/check_proofs.py": "5f7298b2bd2778730c500ed6130397315c0fc0592c23370e6f71252d7c96f71c",
     "scripts/env.sh": "64898668827769d4a4a0057e164a92ab496c1400def6bdef381bd210a6d4437f",
     "scripts/fetch_mathlib_cache.py": "fdd3b76ed7388059bd999c98aa16cccbdba51633703d8f9e453e2b3f009857bb",
     "scripts/run.sh": "29b74096cc1053954901ec79d51ecfc319c9b0cc3bc282d23da5d5ee1c7098f2",
@@ -50116,13 +54915,13 @@
   },
   "limits": [
     "Complete paper-model and PTX ISA semantic correspondence remain uncertified; the current admitted subset is explicitly bounded.",
-    "Five full kernel closures remain established in the current unified model. The new top-1 routing component does not complete the three-kernel MoE application.",
+    "Five full kernel closures remain established in the current unified model. The completed routing and combine components do not complete the three-kernel MoE application.",
     "The original-Pre independent Ampere reconstruction has a proved Consistent Complete NOTPost diagnostic; it is not a claim about the unavailable author artifact or hardware.",
     "Historical local TwoThreadAdd/SimpleMegakernel models are retained for comparison; their current certificates use the unified public model.",
     "Python translator correctness is not proved and no original author Lean artifact was compared.",
     "No ptxas assembly or GPU execution was performed; IEEE numerical correctness, UB-freedom, compiler/hardware correctness and termination are not established."
   ],
-  "check_seconds": 2525.8322529913858,
+  "check_seconds": 3910.6778283705935,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -50579,7 +55378,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -50607,7 +55406,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -50641,7 +55440,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -50654,7 +55453,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -50671,7 +55470,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -50691,7 +55490,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     },
     "FlashAttention": {
@@ -50745,7 +55544,7 @@
       "checked": true,
       "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T14:59:21.324404+00:00",
+      "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -51406,12 +56205,12 @@
   },
   "source_export_validation": {
     "status": "fresh_source_export_suite_passed",
-    "receipt": ".isolation/stage200-check.json",
-    "finished_at_utc": "2026-12-03T14:59:21.324404+00:00",
+    "receipt": ".isolation/stage275-check.json",
+    "finished_at_utc": "2026-12-03T17:27:08.886282+00:00",
     "phase": {
       "phase": "source_export",
       "rc": 0,
-      "seconds": 683.5484583582729
+      "seconds": 676.1819612719119
     }
   },
   "generic_matrix_register_writeback_frame_actual_dependency": {
@@ -51574,7 +56373,7 @@
     "general_per_Pre_nonvacuity": false,
     "reconstruction_model_only": true,
     "author_artifact_or_hardware_counterexample": false,
-    "full_regression_receipt": ".isolation/stage200-check.json"
+    "full_regression_receipt": ".isolation/stage275-check.json"
   },
   "ampere_bootstrap_bootstrapforward": {
     "path": "Kernels/AmpereTiledMatmul/BootstrapForward.lean",
@@ -51881,27 +56680,32 @@
     {
       "phase": "source_audits",
       "rc": 0,
-      "seconds": 0.9664572635665536
+      "seconds": 1.1166267478838563
     },
     {
       "phase": "build",
       "rc": 0,
-      "seconds": 102.63596468605101
+      "seconds": 822.2056091772392
     },
     {
       "phase": "source_export",
       "rc": 0,
-      "seconds": 683.5484583582729
+      "seconds": 676.1819612719119
     },
     {
-      "phase": "fresh_core_proofs_and_axiom_audit",
+      "phase": "fresh_existing_core_proofs_and_axiom_audit",
       "rc": 0,
-      "seconds": 1357.7499262802303
+      "seconds": 1270.2134431274608
+    },
+    {
+      "phase": "fresh_moe_proofs_and_axiom_audit",
+      "rc": 0,
+      "seconds": 737.6373264482245
     },
     {
       "phase": "fresh_ampere_diagnostic_and_axiom_audit",
       "rc": 0,
-      "seconds": 380.84947241283953
+      "seconds": 403.1964297546074
     }
   ],
   "moe_routing_component": {
@@ -51915,22 +56719,18 @@
     "frame": true,
     "full_three_kernel_moe_complete": false,
     "counted_as_paper_application_closure": false,
-    "review": "References/reviews/moe-routing-integration.md",
-    "checked_at_utc": "2026-12-03T14:59:21.324404+00:00",
-    "receipt": ".isolation/stage200-check.json",
+    "review": "References/reviews/moe-pipeline-components.md",
+    "checked_at_utc": "2026-12-03T17:27:08.886282+00:00",
+    "receipt": ".isolation/stage275-check.json",
     "semantic_definitions_changed": false,
     "candidate_constraint_field_count": 22,
     "universal_theorem": "MoERouting.universal_correctness",
     "nonvacuity_theorem": "MoERouting.joint_nonvacuity",
     "pre_instance_theorem": "MoERouting.demo_pre_satisfiable",
     "frame_theorem": "MoERouting.unmodified_global_bytes",
-    "model": "Kernels/MoERouting/Kernel.lean",
-    "proofs": [
-      "Kernels/MoERouting/CorrectnessProof.lean",
-      "Kernels/MoERouting/NonvacuityProof.lean",
-      "Kernels/MoERouting/FrameProof.lean",
-      "Kernels/MoERouting/Proof.lean"
-    ]
+    "global_arena_buffers": 9,
+    "kernel_pre_layout_extended": true,
+    "current_tree_revalidation_pending": false
   },
   "independent_writer_witness_rules": {
     "module": "Common/PTX/IndependentWriterWitnessRules.lean",
@@ -51955,5 +56755,93 @@
       "TwoThreadAdd"
     ],
     "note": "Independent reconstructions in the current unified model; not certification of full paper PTX/model correspondence."
+  },
+  "moe_combine_component": {
+    "status": "full_regression_passed",
+    "entry": "Kernels/MoECombine/kernel.ptx",
+    "instructions": 29,
+    "global_arena_buffers": 9,
+    "universal_correctness": true,
+    "per_pre_nonvacuity": true,
+    "pre_satisfiability": true,
+    "frame": true,
+    "universal_theorem": "MoECombine.universal_correctness",
+    "nonvacuity_theorem": "MoECombine.joint_nonvacuity",
+    "pre_instance_theorem": "MoECombine.demo_pre_satisfiable",
+    "combined_theorem": "MoECombine.correctness_and_nonvacuity",
+    "frame_theorem": "MoECombine.unmodified_global_bytes",
+    "candidate_constraint_field_count": 22,
+    "semantic_definitions_changed": false,
+    "current_tree_revalidation_pending": false,
+    "counted_as_paper_application_closure": false,
+    "receipt": ".isolation/stage275-check.json",
+    "checked_at_utc": "2026-12-03T17:27:08.886282+00:00"
+  },
+  "moe_experts_component": {
+    "status": "actual_source_parameter_coordinate_and_guard_prefix_full_regression_passed",
+    "entry": "Kernels/MoEExperts/kernel.ptx",
+    "instructions": 54,
+    "global_arena_buffers": 9,
+    "actual_d_loop_present_in_ptx": true,
+    "whole_loop_post_proved": false,
+    "universal_correctness": false,
+    "per_pre_nonvacuity": false,
+    "pre_satisfiability": false,
+    "counted_as_paper_application_closure": false,
+    "current_tree_revalidation_pending": false,
+    "checked_at_utc": "2026-12-03T17:27:08.886282+00:00",
+    "receipt": ".isolation/stage275-check.json"
+  },
+  "moe_pipeline": {
+    "shared_arena_buffers": 9,
+    "actual_static_stage_plan_checked": true,
+    "actual_stage_contracts_complete": false,
+    "full_three_kernel_moe_complete": false,
+    "completed_components": [
+      "MoERouting",
+      "MoECombine"
+    ],
+    "pending_components": [
+      "MoEExperts"
+    ],
+    "remaining": [
+      "expert actual D-loop and final Post",
+      "expert per-Pre joint nonvacuity and Pre instance",
+      "actual predecessor.observe handoff and private ABI updates",
+      "full three-stage universal and joint nonvacuity"
+    ],
+    "independently_reconstructed_instructions": [
+      20,
+      54,
+      29
+    ],
+    "paper_reported_instructions": 120,
+    "author_source_correspondence_certified": false,
+    "semantic_definitions_changed": false,
+    "review": "References/reviews/moe-pipeline-components.md",
+    "last_revalidated_at_utc": "2026-12-03T17:27:08.886282+00:00",
+    "public_full_regression_passed": true,
+    "full_regression_receipt": ".isolation/stage275-check.json"
+  },
+  "moe_scalar_proof_helpers": {
+    "semantic_definitions_changed": false,
+    "scope": "Generic proof-side scalar profile/layout obligations and actual run/provenance helpers; admission/Consistent unchanged",
+    "modules": [
+      "Common/PTX/CodecSizeRules.lean",
+      "Common/PTX/ScalarMemoryRegimeRules.lean",
+      "Common/PTX/ScalarMemoryOriginRules.lean",
+      "Common/PTX/ScalarMemoryWellFormedRules.lean",
+      "Common/PTX/ScalarMemoryGraphRules.lean",
+      "Common/PTX/RealMemoryRules.lean",
+      "Common/PTX/RealMemoryForwardRules.lean"
+    ]
+  },
+  "current_tree_revalidation_pending": false,
+  "moe_combined_proof_sources": {
+    "module_receipt": ".isolation/stage272-forward-check.json",
+    "public_receipt": ".isolation/stage275-check.json",
+    "same_original_22_constraints": true,
+    "source_export_fresh": true,
+    "full_three_kernel_moe_complete": false
   }
 }
