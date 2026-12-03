@@ -84,3 +84,11 @@ Ampere实际参数后thread/warp/tile计算、比较/分支/越界退出、位�
 CopyPointerProof.lean 核对PC26–45的20条A/B复制源地址指令；SharedInitProof.lean 核对PC46–74的共享地址、四个累加器清零及K计数器初始化。ActualPrefixProof.lean 将任意完整实际执行的六个类型化读值连到越界退出或PC75循环入口；LoopEntryProof.lean 核对真实循环入口寄存器与首次比较/分支，区分K=0写回和复制路径。这里仍是实际读值，并非预设正确的启动参数。
 
 Ampere真实复制源地址、共享内存地址、累加器/计数器初始化和首次循环判断已专项检查；任意完整实际执行已连接到越界退出或原PTX循环入口。此检查点于 2026-12-03T04:27:37.984632+00:00 通过完整证明回归。参数/noMixed依赖、真实复制/矩阵循环及端到端闭环仍缺，迁移数量保持5；公共语义、Pre和既有异步证明未改。
+
+## 复制、矩阵段与回跳的实际连接
+
+FirstCopyProof.lean 从实际Complete执行推出原PTX的16/8字节复制成功，并提取真实载荷、地址、事件及查询/状态变化；CopyPublishProof.lean 连接commit、full wait和barrier的真实arrival/return。MatrixLoadProof.lean 适用于任意动态循环访问，提取两条ldmatrix的真实数据和packed-half寄存器，并证明B加载保持A寄存器。MmaOperandProof.lean 证明MMA确实读取这些加载结果；MatrixSegmentProof.lean 复用统一Consistent的同图MMA组匹配和结果约束，未预设矩阵输入值。LoopTailProof.lean 核对MMA后的barrier、两个复制指针加32、K计数器加16和原PC75回跳，保持MMA输出寄存器。
+
+这仍不是完整GEMM闭环：还缺任意K轮的共享复用/代次/内存值不变式、最终输出和逐Pre同图见证；参数/noMixed依赖也未解决。
+
+Ampere实际两次复制及载荷来源、commit/wait/barrier、任意动态ldmatrix/MMA寄存器段、统一Consistent同图MMA约束，以及barrier后指针/计数器更新与回跳均已专项连接。此检查点于 2026-12-03T04:46:57.527390+00:00 通过完整证明回归。全部K轮内存/共享复用、启动参数恢复和端到端闭环仍缺；已迁移数保持5，公共语义、Pre和既有异步实现未改。

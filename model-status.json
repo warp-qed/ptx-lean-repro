@@ -2203,7 +2203,7 @@
     ],
     "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened.",
     "current_tree_revalidation_pending": false,
-    "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00"
+    "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00"
   },
   "kernel_migration_progress": {
     "TwoThreadAdd": {
@@ -2227,7 +2227,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
       "current_tree_revalidation_pending": false
     },
@@ -2256,7 +2256,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2269,7 +2269,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2300,7 +2300,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2337,7 +2337,13 @@
         "Kernels/AmpereTiledMatmul/CopyPointerProof.lean",
         "Kernels/AmpereTiledMatmul/SharedInitProof.lean",
         "Kernels/AmpereTiledMatmul/ActualPrefixProof.lean",
-        "Kernels/AmpereTiledMatmul/LoopEntryProof.lean"
+        "Kernels/AmpereTiledMatmul/LoopEntryProof.lean",
+        "Kernels/AmpereTiledMatmul/FirstCopyProof.lean",
+        "Kernels/AmpereTiledMatmul/CopyPublishProof.lean",
+        "Kernels/AmpereTiledMatmul/MatrixLoadProof.lean",
+        "Kernels/AmpereTiledMatmul/MmaOperandProof.lean",
+        "Kernels/AmpereTiledMatmul/MatrixSegmentProof.lean",
+        "Kernels/AmpereTiledMatmul/LoopTailProof.lean"
       ],
       "scope": "Independent 109-instruction reconstruction of paper Ampere tiled matmul; row-major f16 A, column-major f16 B, f32 C; one 16x8 tile/warp; arbitrary supported full-warp CTA and grid; K loop step16 with shared buffers reused; K0 retained.",
       "source_and_parameter_layout": "full_regression_passed_2026-12-02T22:57:13.287130+00:00",
@@ -2350,10 +2356,10 @@
       "migration_complete": false,
       "current_tree_revalidation_pending": false,
       "source_difference": "Paper reports94 instructions; author source artifact unavailable; do not claim byte/instruction identity.",
-      "actual_blocker": "Parameter/noMixed bootstrap remains unresolved; no expected parameter Oracle or noMixed assumption added. Copy/ldmatrix/MMA loop and joint same-graph closure also remain incomplete.",
+      "actual_blocker": "Parameter/noMixed bootstrap unresolved. Actual two copies, publication, dynamic ldmatrix/MMA and tail now linked, but all-K shared reuse/order, memory-value invariants, final Post and per-Pre same-graph witness remain incomplete.",
       "review": "References/reviews/parameter-bootstrap.md",
-      "next_dependency": "Connect actual copy/commit/wait/barrier/ldmatrix/MMA and shared reuse loop; resolve parameter/noMixed dependency before universal Post. No expected read values or noMixed assumed.",
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "next_dependency": "Assemble arbitrary dynamic full K iteration/history using actual operations and same-graph matrix group, then input/read-source and output proofs. Resolve parameter/noMixed without extra Pre assumptions.",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_checkpoint_validation": "Fresh isolated source audits/build/all proof sources/all declarations axiom regression passed; stage95 source-export suite retained with all original hashes unchanged. Actual prefix only, universal correctness and joint nonvacuity remain incomplete.",
       "actual_arbitrary_parameter_dimension_words": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
       "actual_thread_warp_tile_coordinate_prefix": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
@@ -2370,7 +2376,13 @@
       "actual_shared_addresses_and_accumulator_initialization": "full_regression_passed_2026-12-03T04:27:37.984632+00:00",
       "actual_all_six_typed_read_parameter_words": "full_regression_passed_2026-12-03T04:27:37.984632+00:00",
       "actual_complete_prefix_to_loop_or_inactive_exit": "full_regression_passed_2026-12-03T04:27:37.984632+00:00",
-      "actual_initial_loop_registers_and_first_guard": "full_regression_passed_2026-12-03T04:27:37.984632+00:00"
+      "actual_initial_loop_registers_and_first_guard": "full_regression_passed_2026-12-03T04:27:37.984632+00:00",
+      "actual_two_initial_copies_and_data_provenance": "full_regression_passed_2026-12-03T04:46:57.527390+00:00",
+      "actual_copy_commit_wait_full_CTA_publication": "full_regression_passed_2026-12-03T04:46:57.527390+00:00",
+      "actual_arbitrary_dynamic_two_ldmatrix_steps": "full_regression_passed_2026-12-03T04:46:57.527390+00:00",
+      "actual_MMA_reads_loaded_register_operands": "full_regression_passed_2026-12-03T04:46:57.527390+00:00",
+      "actual_unified_same_graph_MMA_segment": "full_regression_passed_2026-12-03T04:46:57.527390+00:00",
+      "actual_post_MMA_barrier_pointer_counter_update_and_backedge": "full_regression_passed_2026-12-03T04:46:57.527390+00:00"
     },
     "FlashAttention": {
       "model": "Kernels/FlashAttention/Kernel.lean",
@@ -2430,7 +2442,7 @@
       "current_tree_revalidation_pending": false,
       "actual_blocker": "No remaining migration obligation in the current admitted model. Complete paper semantic correspondence remains uncertified.",
       "next_dependency": "Continue remaining Ampere, Hopper and three-kernel MoE applications and required common coverage; no extra FlashAttention witness or boundary project.",
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_checkpoint_validation": "Fresh isolated source audits/build/all proof sources/all-declarations axiom regression passed; source-export suite retained from byte-identical stage95 dependencies. Universal correctness, per-Pre same-graph complete Consistent execution and independent Pre satisfiability all checked.",
       "actual_memory_origins_and_exits": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_for_arbitrary_finite_runs",
       "complete_no_mixed_size_race": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_without_Pre_or_parameter_value_assumptions",
@@ -2491,7 +2503,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -2504,7 +2516,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2521,7 +2533,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -2541,7 +2553,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_tree_revalidation_pending": false
     },
     "FlashAttention": {
@@ -2595,7 +2607,7 @@
       "checked": true,
       "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:27:37.984632+00:00",
+      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
       "current_tree_revalidation_pending": false
     }
   },
