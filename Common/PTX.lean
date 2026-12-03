@@ -79,3 +79,5 @@ import Common.PTX.WgmmaExecutionRules
 
 import Common.PTX.BarrierDataRules
 import Common.PTX.ScalarRegisterRules
+
+import Common.PTX.MatrixRegisterFrameRules

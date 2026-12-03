@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-03T04:46:57.527390+00:00",
+  "checked_at_utc": "2026-12-03T05:24:00.041312+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -55,6 +55,108 @@
       "propext"
     ],
     "AmpereTiledMatmul.InitialLoopRegisters.inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.aCopy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.aRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.aSource": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.accumulators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_guard._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_ldMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_ldMatrix._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_ldMatrix._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_ldMatrix._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_mma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_mma._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.after_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.bCopy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.bRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.bSource": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.counter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.mma_accumulator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.of_registers_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.LoopRegisters.parameters": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -269,6 +371,21 @@
       "propext"
     ],
     "AmpereTiledMatmul.actual_first_loop_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_iteration_with_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_loop_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.actual_loop_compare": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -872,6 +989,11 @@
       "Quot.sound",
       "propext"
     ],
+    "AmpereTiledMatmul.load_a_destinations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "AmpereTiledMatmul.load_a_source_fetch": [
       "Classical.choice",
       "Quot.sound",
@@ -882,12 +1004,53 @@
       "Quot.sound",
       "propext"
     ],
+    "AmpereTiledMatmul.load_b_destinations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "AmpereTiledMatmul.load_b_keeps_a_registers": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "AmpereTiledMatmul.load_b_source_fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loopCompared.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loopGuarded.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loopInactive.eq_1": [],
+    "AmpereTiledMatmul.loop_copy_pointers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loop_guard_at_visit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loop_guard_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loop_guard_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.loop_publication_at_visit": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -918,6 +1081,11 @@
       "propext"
     ],
     "AmpereTiledMatmul.matrixByte._proof_8": [],
+    "AmpereTiledMatmul.matrix_segment_with_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "AmpereTiledMatmul.memory._sparseCasesOn_1.else_eq": [
       "propext"
     ],
@@ -927,6 +1095,11 @@
     "AmpereTiledMatmul.mmaInstruction._proof_1": [],
     "AmpereTiledMatmul.mmaInstruction._proof_2": [],
     "AmpereTiledMatmul.mmaInstruction.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.mma_destination_index": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1255,6 +1428,11 @@
     "AmpereTiledMatmul.slotOffset.eq_1": [],
     "AmpereTiledMatmul.slotSize.eq_1": [],
     "AmpereTiledMatmul.slotType.eq_1": [],
+    "AmpereTiledMatmul.slot_register_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "AmpereTiledMatmul.source_instruction_count": [
       "Classical.choice",
       "Quot.sound",
@@ -1312,6 +1490,11 @@
       "propext"
     ],
     "AmpereTiledMatmul.tail_prefix_control._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.tail_register_frame": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -1441,6 +1624,11 @@
       "propext"
     ],
     "AmpereTiledMatmul.two_actual_initial_copies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AmpereTiledMatmul.two_actual_loop_copies": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -12007,6 +12195,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PTX.Model.MachineState.LdMatrixData.next_register_frame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PTX.Model.MachineState.LdMatrixData.read_mem": [
       "Classical.choice",
       "Quot.sound",
@@ -12038,6 +12231,11 @@
       "propext"
     ],
     "PTX.Model.MachineState.MmaData.next.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.MmaData.next_register_frame": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13624,6 +13822,11 @@
       "propext"
     ],
     "PTX.Model.MachineState.writeRegisters_lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PTX.Model.MachineState.writeRegisters_register_frame": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -38850,6 +39053,9 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Kernels.AmpereTiledMatmul.LoopControlProof.0.AmpereTiledMatmul.tailValue.match_1.eq_1": [],
+    "_private.Kernels.AmpereTiledMatmul.LoopControlProof.0.AmpereTiledMatmul.tailValue.match_1.eq_2": [],
+    "_private.Kernels.AmpereTiledMatmul.LoopControlProof.0.AmpereTiledMatmul.tailValue.match_1.eq_3": [],
     "_private.Kernels.AmpereTiledMatmul.LoopEntryProof.0.AmpereTiledMatmul.bits32_exact": [
       "Classical.choice",
       "Quot.sound",
@@ -38945,6 +39151,26 @@
       "propext"
     ],
     "_private.Kernels.AmpereTiledMatmul.LoopEntryProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.AmpereTiledMatmul.LoopGuardProof.0.AmpereTiledMatmul.bits32_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.AmpereTiledMatmul.LoopGuardProof.0.AmpereTiledMatmul.real32_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.AmpereTiledMatmul.LoopGuardProof.0.PTX.Model.MachineState.tick.match_1.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.AmpereTiledMatmul.LoopGuardProof.0.PTX.Model.MachineState.tick.match_1.eq_2": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -42091,7 +42317,7 @@
     "AGENTS.md": "3b6e7a2344618263fe4c2e879a56396544a12a6f4141a6ed8b47dafc50bee6b8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
-    "Common/PTX.lean": "3869170ec3ba2f1d3ce827e7dbbd726d2ecdccc4f87b1d9f92732e6d02888e23",
+    "Common/PTX.lean": "f75edc012854dd2486b7ad3abe9a107201b0403cba35e1ecaa52f23bd4e6ca56",
     "Common/PTX/Address.lean": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
     "Common/PTX/Admission.lean": "a854e165b0ab8553e7c489213a8a7e4c193451a164e1097410301c59ad8cd5d8",
@@ -42142,6 +42368,7 @@
     "Common/PTX/MBarrierProtocol.lean": "495882741f3408716d2b17995f634f5308b5f5f8d670c7001003690104181aac",
     "Common/PTX/MBarrierTypes.lean": "d76bf54cc3885b655cace25045d368dbb7ff55b8bc46d426835027915429066d",
     "Common/PTX/Machine.lean": "325803059b86568ad47037685e33b61cb977273d8e70eab5d3eb4f2bae82f21d",
+    "Common/PTX/MatrixRegisterFrameRules.lean": "1ac97edd353880312ba6ec19c8668bf7d65bfaa8a0cfbfe8ca8592a7a79cca4d",
     "Common/PTX/MatrixRegisterRules.lean": "723ce3cc2deee856f06bdd9a45fc373576b5c616e0389b3adf7d508fb425f27f",
     "Common/PTX/Memory.lean": "c02512455a551931c4c0f1c1441519f3d129d886f09bdafc716219230550aaad",
     "Common/PTX/MemoryAccessRules.lean": "20fd350ba50bc43154b015b44acec6de38c0c5a0c076ac578ee08c06b6d321d1",
@@ -42234,15 +42461,20 @@
     "Kernels/AmpereTiledMatmul/CopyPublishProof.lean": "5fd8214294390ffe0c2e4e8bbd4c8c69458abedfb5bac79fb6d7e7a58ba45a09",
     "Kernels/AmpereTiledMatmul/DispatchProof.lean": "ff558b60f16c37113ecb2cb183ef9fdaf535e8884f6d259573441d9cd014985f",
     "Kernels/AmpereTiledMatmul/FirstCopyProof.lean": "29384d39567c6ceac2b1e588a2254c8d1290b30149a0e61caf6dff550a605d6b",
+    "Kernels/AmpereTiledMatmul/IterationProof.lean": "dcd81dbf8f20916d7ebd8548d56e6f415d0e7ac71158048526c76bc171d68ff0",
     "Kernels/AmpereTiledMatmul/Kernel.lean": "d0f6fff2e0ff0ded6840fac1492ee259ebf80c9daac78f17fab3a160877f4a3b",
+    "Kernels/AmpereTiledMatmul/LoopControlProof.lean": "04389856631dd7c087a0acaa6a9d4eba75a6addcfac4c537d765df278e766081",
+    "Kernels/AmpereTiledMatmul/LoopCopyProof.lean": "d1f450285532bc7255a6f6b7df1efa2695aaac52bc58bde5d924be3a5788c1f1",
     "Kernels/AmpereTiledMatmul/LoopEntryProof.lean": "0e59c33fa87a1e85ff03176243d9af5a3011d8bb6ffee186f729ed5eb0d01aa8",
+    "Kernels/AmpereTiledMatmul/LoopGuardProof.lean": "e144c724df99a3b494a9fbf76d5ccee7275589ebb434cc2f0c6292e9fbbad9ca",
+    "Kernels/AmpereTiledMatmul/LoopMatrixProof.lean": "df8bb68db8dccb5e3641d2d8ac1bc01d029225ca967f47c1dcdfc4e1c0d5d7db",
     "Kernels/AmpereTiledMatmul/LoopTailProof.lean": "214fae6c7f599c21619355977e1fa1d3f436a41b7eee1270e0927432e394fcf4",
     "Kernels/AmpereTiledMatmul/MatrixLoadProof.lean": "752086108b6266dd6f5da4687ee036ebd963ae0b1aca1395050f403aace960c7",
     "Kernels/AmpereTiledMatmul/MatrixSegmentProof.lean": "1bf7d42783f727a553019f3fe7dab49ec225d0e0758922e5892af4d4f1a4e5f8",
     "Kernels/AmpereTiledMatmul/MmaOperandProof.lean": "6a2cbb319f576b869cb4c76f263b01f33a052df492cec8b22eaaad846a473232",
     "Kernels/AmpereTiledMatmul/Proof.lean": "f559442d02165c6bfeb26cab19cc6fc1ca12149960bb0cdd727d0654f387444b",
     "Kernels/AmpereTiledMatmul/Ptx.lean": "63c3c6984a230259ec36d2019eb23c2a2aa213f190dfa43ef5e13739a29b12df",
-    "Kernels/AmpereTiledMatmul/README.md": "1bc9c7bad8920ebb45a9e6405b276f01b08b1716cd5178bb634d221880309898",
+    "Kernels/AmpereTiledMatmul/README.md": "586f60a5e4f6d45e3a84040d9311858130019fe46da24b99bd88854f8d594db6",
     "Kernels/AmpereTiledMatmul/SharedInitProof.lean": "5f5117d2585e3fc2d556811ab8eb999c952e5ebd19fbe3a9794e12737b8ee8ac",
     "Kernels/AmpereTiledMatmul/TileAddressProof.lean": "f97902dd7ef31e0bb8cf3f2c8f59c3d5271ba62197d0d3d9425e98fd4608bc25",
     "Kernels/AmpereTiledMatmul/TileLayoutProof.lean": "feab9fc3f5e252e510afa733067aa86c9d9d036667a0a9258fe0d2e636c396eb",
@@ -42300,7 +42532,7 @@
     "Kernels/FlashAttention/export_kernel.py": "e6232ee441911b166d522ed79c1797209ada8790d214de75488a575b7b233df0",
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18",
     "Kernels/FlashAttention/test_frontend.py": "710a4a0952cb8459eaf2b059c819354e906b29c87081e135a07699585d921c19",
-    "Kernels/README.md": "1c7d5010a03f1ff02b32ae571af9c692fe2d5bf210fa67fd7c0cba235e6b0567",
+    "Kernels/README.md": "ec08b2f97e9af700da7e91b9486737c478f5ca97c3074e39bd008675132f62f7",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "4f78f60b1fcb9064d86892d43c438e7c54d7bb23a2b7b55fe6261fb3ee6273a8",
     "Kernels/ScalarMatmul/Kernel.lean": "a2002dbd71851abe0239d4ac339499f5f1c6cff7c98ee67d5eeeda4e36834da4",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "cbbaee7d23e6b13a0beaf3b0e1e331d6894194bcbc2cc3b0e074eac42c48746f",
@@ -42332,15 +42564,15 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "a171b5e38bee10b43ae9312a344ac8bb4576b67be6752f6abd0a409c75a67212",
-    "README.md": "b6621a469169d64140e58a1c3be6a7e70a22dad90e73c79dbb3ffeb9f7a03bf8",
-    "References/public-model-inventory.json": "36677b7ba9f19b460402084181a8d7000c70fe2ac0bad26c427dca1dd0f9129d",
+    "MODEL_IMPLEMENTATION.md": "35414fc90ad7cbb94f2760626b195da6fa1e4c4fd1f7552ba67071993425f6cf",
+    "README.md": "43fb6710e31222af46406b8231c415b3c7491a95b187850fbd7dd92de1800435",
+    "References/public-model-inventory.json": "f4fa3e65875038b187bcf2dc02838ceec0882434e2b1462943886f6ac8141b76",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/cta-barrier-generation.md": "5e8045e31f61c1f0f76348eb582e9ccb2e718f0e7c0bd6ea672e75d7b521f882",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/parameter-bootstrap.md": "b23708f99ed5f18161690a0f3138d5a0284d8a0d55acb5c071a134f547eb6049",
-    "References/reviews/public-model-integration.md": "e949c1ab0e6c402b74b74b049fc73bd560ad385338c7e11f62cdb760b2d94f5b",
+    "References/reviews/public-model-integration.md": "3d574c15f243ea5bd3809e68d4127a741a6bd5639a30ea6641fc149cc05e186e",
     "References/reviews/unified-matrix-and-sequential.md": "c6d248b528a1d3ca38d5b43b2fa7fb9286168bcad2c669c65cfb8611b6941aac",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "6d24bf5c00df7d6606fc30635ec2c93ab4c370e9a59b4aafa9d67cb2ff8fc224",
@@ -42425,7 +42657,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "9c98f447cd5f34d7c28d57de31db81858b14de8daa0c8e5d27c7fb6f6d9805c0",
+    "model-status.json": "80a4de0941d3a8d761d29233c2188229fde43c530a034e6744b5f00c873800dd",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -42445,7 +42677,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 1029.289570809342,
+  "check_seconds": 1825.2075331164524,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -42959,7 +43191,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
+      "last_revalidated_at_utc": "2026-12-03T05:24:00.041312+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -42972,7 +43204,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
+      "last_revalidated_at_utc": "2026-12-03T05:24:00.041312+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -42989,7 +43221,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
+      "last_revalidated_at_utc": "2026-12-03T05:24:00.041312+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -43009,7 +43241,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
+      "last_revalidated_at_utc": "2026-12-03T05:24:00.041312+00:00",
       "current_tree_revalidation_pending": false
     },
     "FlashAttention": {
@@ -43063,7 +43295,7 @@
       "checked": true,
       "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T04:46:57.527390+00:00",
+      "last_revalidated_at_utc": "2026-12-03T05:24:00.041312+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -43719,6 +43951,52 @@
   "ampere_actual_shared_reuse_tail_and_loop_backedge": {
     "path": "Kernels/AmpereTiledMatmul/LoopTailProof.lean",
     "theorems": 6,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "source_export_validation": {
+    "status": "fresh_source_export_suite_passed",
+    "receipt": ".isolation/stage105-check.json",
+    "finished_at_utc": "2026-12-03T05:24:00.041312+00:00",
+    "phase": {
+      "phase": "source_export",
+      "rc": 0,
+      "seconds": 672.3218727465719
+    }
+  },
+  "generic_matrix_register_writeback_frame_actual_dependency": {
+    "path": "Common/PTX/MatrixRegisterFrameRules.lean",
+    "theorems": 3,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ampere_actual_loop_register_invariant_and_frames": {
+    "path": "Kernels/AmpereTiledMatmul/LoopControlProof.lean",
+    "theorems": 9,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ampere_arbitrary_dynamic_loop_copy_pair": {
+    "path": "Kernels/AmpereTiledMatmul/LoopCopyProof.lean",
+    "theorems": 3,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ampere_arbitrary_dynamic_loop_guard_publication_and_accumulator_input": {
+    "path": "Kernels/AmpereTiledMatmul/LoopGuardProof.lean",
+    "theorems": 8,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ampere_fixed_whole_graph_witness_matrix_segment": {
+    "path": "Kernels/AmpereTiledMatmul/LoopMatrixProof.lean",
+    "theorems": 1,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "ampere_actual_full_K_iteration_and_accumulator_continuity": {
+    "path": "Kernels/AmpereTiledMatmul/IterationProof.lean",
+    "theorems": 1,
     "checked": true,
     "end_to_end_full_consistent": false
   }
