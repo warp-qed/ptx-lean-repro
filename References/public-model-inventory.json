@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "d7c6bf730f11237e4e62f5456f12bdc5e3b9c4f8",
+  "snapshot_base_commit": "cefd8631b11b5b22ff1435ececb4fa92daddfd1d",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -29,7 +29,7 @@
     {
       "module": "Common.PTX",
       "path": "Common/PTX.lean",
-      "source_sha256": "901313ef8efc36ae7209b1d5f8852a905eb4365348f988fa443fedac5c537123",
+      "source_sha256": "3869170ec3ba2f1d3ce827e7dbbd726d2ecdccc4f87b1d9f92732e6d02888e23",
       "public_root_reachable": true,
       "integration_group": "公共入口",
       "assessment": "导入模型；不等于完成支持范围",
@@ -111,7 +111,8 @@
         "Common.PTX.Sequential",
         "Common.PTX.WgmmaDataRules",
         "Common.PTX.WgmmaExecutionRules",
-        "Common.PTX.BarrierDataRules"
+        "Common.PTX.BarrierDataRules",
+        "Common.PTX.ScalarRegisterRules"
       ]
     },
     {
@@ -1105,6 +1106,19 @@
       ]
     },
     {
+      "module": "Common.PTX.ScalarRegisterRules",
+      "path": "Common/PTX/ScalarRegisterRules.lean",
+      "source_sha256": "35ffc8ee547971afbc1b31231dfc95a3f6ba475a98fa46f8216ccb46692f7512",
+      "public_root_reachable": true,
+      "integration_group": "通用标量寄存器保持证明",
+      "assessment": "由实际输出指针保持需求引入：对已有寄存器访问元数据证明成功标量执行只改变声明的写寄存器；不改变解释器或一致性约束。",
+      "semantic_correspondence_certified": false,
+      "imports": [
+        "Common.PTX.ScalarStateRules",
+        "Common.PTX.RegisterAccess"
+      ]
+    },
+    {
       "module": "Common.PTX.ScalarStateRules",
       "path": "Common/PTX/ScalarStateRules.lean",
       "source_sha256": "bb2e8ea0721c00b0353ed832706e30b3db18526c4906a3e7459174c20cd0f7d5",
@@ -1515,6 +1529,6 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T01:00:19.978619+00:00",
+  "last_full_regression_utc": "2026-12-03T01:32:24.469449+00:00",
   "current_tree_revalidation_pending": false
 }
