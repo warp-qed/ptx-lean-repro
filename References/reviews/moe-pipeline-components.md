@@ -1,3 +1,5 @@
+> 当前三阶段已闭环，见 [实际顺序组合审查](moe-sequential-closure.md)。本文保留较早组件检查点的范围与证据。
+
 # MoE shared-arena components: integration review
 
 The paper describes a two-expert, top-1, linear-layer MoE over three launches (v1 section4). The public primary sources do not provide the corresponding author PTX or detailed layout. This repository independently reconstructs20/54/29 instructions (103total), versus the paper's120. Routing explicitly consumes precomputed scores. No instruction-for-instruction author correspondence is claimed.

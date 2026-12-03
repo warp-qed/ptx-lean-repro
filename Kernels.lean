@@ -26,3 +26,6 @@ import Kernels.MoECombine.FrameProof
 import Kernels.MoEExperts.GuardProof
 
 import Kernels.MoEPipeline.StageBindingsProof
+import Kernels.MoEExperts.NonvacuityProof
+import Kernels.MoEExperts.FrameProof
+import Kernels.MoEPipeline.PreSatisfiabilityProof

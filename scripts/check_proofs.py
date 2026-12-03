@@ -11,7 +11,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument("--group", choices=("all", "core", "core-existing", "moe", "ampere-bootstrap"), default="all")
+parser.add_argument("--group", choices=("all", "core", "core-existing", "moe", "moe-routing", "moe-experts", "moe-combine", "moe-pipeline", "ampere-bootstrap"), default="all")
 group = parser.parse_args().group
 core_proofs = sorted((ROOT / "Kernels").glob("*/*Proof.lean"))
 bootstrap_proofs = sorted((ROOT / "Kernels/AmpereTiledMatmul").glob("Bootstrap*.lean"))
@@ -24,12 +24,15 @@ proof_groups = {
     "moe": moe_proofs,
     "ampere-bootstrap": bootstrap_proofs,
 }
+for family in ("routing", "experts", "combine", "pipeline"):
+    directory = "MoE" + family.capitalize()
+    proof_groups["moe-" + family] = [source for source in moe_proofs if source.parent.name == directory]
 proofs = proof_groups[group]
 if not proofs:
     raise SystemExit("No kernel proofs found")
 tests = sorted((ROOT / "Tests").rglob("*.lean"))
 checks = ([ROOT / "Common/PTX/Verify.lean", ROOT / "Frontend/Verify.lean", *tests, *proofs]
-          if group not in ("ampere-bootstrap", "moe") else proofs)
+          if group != "ampere-bootstrap" and not group.startswith("moe") else proofs)
 
 
 def module_name(source: Path) -> str:

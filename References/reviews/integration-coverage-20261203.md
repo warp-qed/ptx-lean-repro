@@ -6,7 +6,7 @@
 
 公共入口仍为 Consistent = KernelAdmitted ∧ ComponentConsistent；后者要求同一个 ConsistencyWitness 在同一张实际事件图上满足全部 22 项 CandidateConstraints。程序准入扫描整份程序，包括未到达分支；未支持的指令或协议显式拒绝。
 
-目前闭环 5 个 Kernel：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。分别具备当前统一模型内的全称输出证明、逐 Pre 的 Consistent∧Complete 见证和独立 Pre 可满足实例。对应论文 4/7 类应用；TwoThreadAdd 是基础练习。Ampere、Hopper、三 Kernel MoE 没有完成应用闭环。
+最近完整公开回归：2026-12-03T19:46:32.517778+00:00。目前闭环 8 个实际 Kernel：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention、MoERouting、MoEExperts、MoECombine；各自具备当前统一模型内的全称输出证明、逐 Pre 的 Consistent∧Complete 见证和独立 Pre 可满足实例。实际三阶段 MoE 另有顺序组合证书，不重复计入 Kernel 数。对应论文 5/7 类应用；TwoThreadAdd 是基础练习，Ampere、Hopper 尚未闭环。
 
 Ampere 现在还有一份原始 Pre 下的完整负面诊断：同一张图通过全部 22 项约束、准入和 Complete，但违反 Post。这表明当前公共定义下该独立源码的全称正确性命题为假。该结论不外推到作者未公开的 94 指令 artifact 或 NVIDIA 硬件。不得把具体执行存在性当作逐 Pre 非空洞性，也不得把这份诊断计入已迁移数量。
 
@@ -27,7 +27,7 @@ Ampere 现在还有一份原始 Pre 下的完整负面诊断：同一张图通�
 | MMA 与 ldmatrix | m16n8k16 的 f16/bf16→f32、m8n8.b16 的支持形式已接入源码、实际 packed fragments、scalar read 事件与真实供应线程匹配；Ampere 诊断图上完整协议已检查 | 不等于任意 MMA/ldmatrix 形状或浮点位模式均支持；一般 K 的 Ampere 内存值/输出证明尚未闭环 |
 | WGMMA | 已有 dense m64nNk16 half/BF16-to-f32、descriptor/swizzle/数据片段、组和寄存器完成协议、实际执行连接及准入 | 完整 Hopper TMA 双缓冲应用尚无端到端证明；完整语义对应未认证 |
 | fence / proxy | 已接入 ordinary acq_rel/sc、alias、支持域内双向 async proxy fence，保留实际方向/范围相关约束 | 单向/restricted/fabric 及 tensormap release/acquire 的统一准入尚未完成 |
-| 多 Kernel 顺序组合 | SequentialStage.input 从上一阶段实际 observe 传递全局字节，逐阶段继续用同一 Consistent/Complete；API 顺序计划与一般正确性/非空洞性组合已实现 | 当前 SequentialStage.protocolSupported 明确拒绝 TMA；不能宣称已实现跨 launch tensormap cache 刷新；三 Kernel MoE 应用缺失 |
+| 多 Kernel 顺序组合 | SequentialStage.input 从上一阶段实际 observe 传递全局字节，逐阶段继续用同一 Consistent/Complete；API 顺序计划与一般正确性/非空洞性组合已实现 | 当前 SequentialStage.protocolSupported 明确拒绝 TMA；不能宣称已实现跨 launch tensormap cache 刷新；三 Kernel MoE 已闭环；完整 ISA/模型语义对应仍未认证 |
 
 ## 需要修正的旧清单
 

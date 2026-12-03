@@ -1,35 +1,32 @@
 # 当前公共模型接入与证明闭环
 
-最近完整核验：2026-12-03T07:10:18.088453+00:00（实际参数依赖诊断与同图 22 项一致性；公共语义未变，5 个闭环保持成立；源码导出保留 stage108 且全部旧源码哈希未变）。
-普通 cp.async 统一准入及 Ampere 所需按位/移位源码解码于 2026-12-02T22:29:58.493594+00:00 通过完整隔离回归；4 个既有 Kernel 的三项闭环义务重新检查通过。
-以下表格区分现有公共实现、统一准入和实际缺口；后文的早期记录仅作历史证据。
-全部公共模块的源码哈希与导入关系见[机器清单](../public-model-inventory.json)。
+最近完整核验：2026-12-03T19:46:32.517778+00:00。以下为当前状态；后文保留早期审计记录。
 
-| 机制 | 公共实现与统一入口 | 当前缺口 |
+最近完整公开回归：2026-12-03T19:46:32.517778+00:00。目前闭环 8 个实际 Kernel：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention、MoERouting、MoEExperts、MoECombine；各自具备当前统一模型内的全称输出证明、逐 Pre 的 Consistent∧Complete 见证和独立 Pre 可满足实例。实际三阶段 MoE 另有顺序组合证书，不重复计入 Kernel 数。对应论文 5/7 类应用；TwoThreadAdd 是基础练习，Ampere、Hopper 尚未闭环。
+
+公共入口仍为 Consistent = KernelAdmitted ∧ ComponentConsistent，全部 22 项约束作用于同一个实际图及见证。有 KernelAdmitted 时，已有 ComponentConsistent 证明可直接提升为 Consistent；不替换执行或 Observer。所有未支持形式仍明确拒绝。
+
+完整模块清单见 [机器清单](../public-model-inventory.json)，精确机制状态及剩余义务见 [当前接入审查](integration-coverage-20261203.md)。Kernel 专用 PTX、布局和证明继续保留各自目录。
+
+## 模块接入范围
+
+| 模块族 | 当前接入 | 尚未完成或明确拒绝 |
 | --- | --- | --- |
-| oracle、任意有限 step/run、谓词与数据相关分支 | 同一解释器/执行候选/实际事件；支持的整数、谓词、普通访存与整数原子已准入 | 尚无综合 module/target/ABI/ISA 对应认证 |
-| 浮点标量 | f32/f64 普通访存、move、FMA、add/sub/mul/min/max、显式舍入 div，以及 ex2.approx.f32 已接通 | 其他 unary、FTZ/NaN 等修饰符与浮点比较尚未准入；FlashAttention 已闭环；完整ISA对应未认证 |
-| Consistent / ComponentConsistent | Consistent = KernelAdmitted ∧ ComponentConsistent；全部 22 项 CandidateConstraints 作用于同一图和见证 | 完整论文能力与 PTX/硬件语义对应仍未完成 |
-| 字节内存/同步 Observer | RF、部分 CO、SC、完整现有 cause、内存公理适用条件及全局观察域已装配 | 每个应用必须独立证明 noMixed、无 taint 和实际输出；不得预设正确读取 |
-| 同步 MMA | half/BF16 m16n8k16、实际寄存器/Oracle、32 lane 参与协议、完成执行事件已接通 | Ampere 应用的真实循环/数据及同图证明尚未完成 |
-| ldmatrix | m8n8.b16 x1/x2/x4、转置、显式 half 解释、实际读源与 row supplier 协议已准入 | sm80+ 行地址处理已修正；整体 source/target/UB 对应未认证 |
-| full-CTA sync barrier | 源码、真实 arrival/return、ready、同次调用代次已接入并通过全量回归 | named-count、arrive、reduction 尚未准入，显式拒绝 |
-| 普通 cp.async | 数据、真实异步身份、copy commit/full wait/wait_all、完成及 cause 组件已有验证；统一准入及真实事件保持已接通 | 完整回归已通过；不新增 Observer 或存在性见证，不改变允许的弱同步结果 |
-| bulk / TMA / mbarrier | 保留已有实际数据、事务计数、生命周期、分组完成与代表性组件证明 | 尚未统一准入；只有 Hopper 应用的必要协议才继续开发 |
-| shuffle、fence/proxy/alias | 公共事件、匹配、同步及 proxy cause 后台存在 | 源码/统一准入未闭环，继续明确拒绝 |
-| WGMMA | dense half/BF16 m64nNk16、实际数据、128 线程保护协议、fence/commit/full-wait 源码与准入已接通 | 描述符/布局的整体语义复核和 Hopper 应用端到端证明未完成 |
-| 多 Kernel 顺序组合 | 实际 history、同 stream 全局字节交接、独立 ABI 初始化及契约组合已接通 | MoE 三阶段应用未完成；跨启动 tensormap/TMA 仍明确拒绝 |
-| 其他普通 wide/vector 访存 | 不支持的形式显式报错，无空程序或默认值回退 | 尚需依据论文所用指令清单补全必要形式 |
-| 论文明确省略的范围 | NTA、Fence-SC、终止性、UB-freedom、数值误差、并发 host/多 GPU 等沿用论文边界 | 不把这些未来工作伪装为当前已证明结果 |
+| 指令、寄存器、有限执行 | Instruction、Machine、Unified、Execution 以实际 oracle 和步数生成线程状态与事件；RunRules/RunEventRules 连接实际执行和图 | 支持形式的完整 PTX 对应、全部 qualifier/target/ABI 检查未认证；未支持形式拒绝 |
+| 标量实数与谓词 | 既有精确实数算术、fma、已支持 div/exp2，以及有序比较和选择已从源码接入统一步进与准入 | IEEE 舍入、NaN、任意浮点位重解释等不在抽象中；其他未连接形式不能按名称推定支持 |
+| 普通内存与参数 | 字节 footprint、地址空间、类型化载荷、初始字节与读写事件；真实 ld.param 保留 | 不能仅由参数只读推出无条件参数值正确；Ampere 的参数/noMixed 问题有完整执行证据 |
+| 内存图与公理 | rf/co/sc 及竞争、taint、proxy/cause、API Observer 在同一图上组装 | 无 mixed-size race 时启用内存公理的结构必须保留；当前组装不构成论文或 ISA 的完整语义认证 |
+| 完整 CTA barrier | sync 的 arrival/return、同调用配对、代次唯一/顺序、全 CTA 到达/退出豁免已接入 | named-count、arrive/reduction 等额外协议仍拒绝 |
+| shuffle | shfl.sync.b32 的 up/down/bfly/idx 已从 parser/decoder 接入准入、真实事件和成员/partner 约束 | 不能仍标为“源码/准入未接入”；不额外产生内存 barrier 边 |
+| 普通 cp.async | 实际数据读写、issue 身份、commit/wait、完成规则与完整因果组装已接入 | 不把 bulkCopy 或 copyMBarrier 的组件实现自动算作公共准入完成 |
+| mbarrier | 已实现形式的 init/inval/arrive/expect_tx/complete_tx/wait 及 primary/conditional phase 组件，通过原 formValid 准入、真实事件、生命周期及因果兼容约束 | 全部 ISA 形式和版本的对应仍待复核；保留已通过的异步证明 |
+| TMA | 已有 incoming tiled 2D、非 interleaved 传输形式，从源码到 evalTma2D 与准入、descriptor/data 身份、字节数据及 mbarrier 完成约束已接入 | 其他维度/模式/qualifier 不能静默降低；这不等于 Hopper 应用已完成 |
+| bulkCopy / copyMBarrier | backend、事件数据和协议组件及代表性证明保留 | foundationOpcodeReason 仍明确拒绝这两个构造及 bulk async groups；公共步进事件保持与准入接入未完成 |
+| MMA 与 ldmatrix | m16n8k16 的 f16/bf16→f32、m8n8.b16 的支持形式已接入源码、实际 packed fragments、scalar read 事件与真实供应线程匹配；Ampere 诊断图上完整协议已检查 | 不等于任意 MMA/ldmatrix 形状或浮点位模式均支持；一般 K 的 Ampere 内存值/输出证明尚未闭环 |
+| WGMMA | 已有 dense m64nNk16 half/BF16-to-f32、descriptor/swizzle/数据片段、组和寄存器完成协议、实际执行连接及准入 | 完整 Hopper TMA 双缓冲应用尚无端到端证明；完整语义对应未认证 |
+| fence / proxy | 已接入 ordinary acq_rel/sc、alias、支持域内双向 async proxy fence，保留实际方向/范围相关约束 | 单向/restricted/fabric 及 tensormap release/acquire 的统一准入尚未完成 |
+| 多 Kernel 顺序组合 | SequentialStage.input 从上一阶段实际 observe 传递全局字节，逐阶段继续用同一 Consistent/Complete；API 顺序计划与一般正确性/非空洞性组合已实现 | 当前 SequentialStage.protocolSupported 明确拒绝 TMA；不能宣称已实现跨 launch tensormap cache 刷新；三 Kernel MoE 已闭环；完整 ISA/模型语义对应仍未认证 |
 
-当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
-Kernel 专用 PTX、模型、源码对应和证明全部保留在各自目录。
-
-ComponentConsistent 的现有证明无需改换事件图即可复用：有 KernelAdmitted 才能提升为最终 Consistent。
-新指令接入不会删除其他组件约束；无法支持的指令/协议，包括不可达分支上的形式，仍拒绝。
-
-原论文机制及应用依据：[§3–§5](https://arxiv.org/html/2611.04447v1)。
-下方历史中“迁移 0/2/3”“暂拒绝浮点/CTA/MMA”等均为当时状态；当前以本节及 model-status.json 为准。
 
 ## 历史审计与实现证据
 

@@ -2,9 +2,9 @@
 
 每个 kernel 在 `Kernels/<KernelName>/` 下拥有一个完整目录。先读该目录的 `README.md` 理解计算和证明，再按链接查看 PTX、Lean 规约与证明。
 
-当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
+当前统一公共模型已闭环 **8 个实际 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention，以及 MoERouting、MoEExperts、MoECombine。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性和独立 Pre 可满足性。实际三阶段 MoE 另有组合证书，不重复计入 Kernel 数；论文应用完成 **5/7 类**。剩余为 Ampere、Hopper；完整论文模型及 PTX 语义对应仍未认证。
 
-MoE 的 [路由](MoERouting/README.md) 与 [组合](MoECombine/README.md) 两个组件，已在同一个九缓冲区 arena 下完成全称正确性、逐 Pre 同图联合非空洞性、Pre 可满足性与全局 frame 的专项检查。[专家阶段](MoEExperts/README.md) 的完整 PTX 已保存，当前验证至参数恢复、专家编号和边界分支。[实际阶段绑定](MoEPipeline/README.md) 已有静态检查，专家循环和实际 observe 交接仍未闭环。本轮完整公开回归已通过（2026-12-03T17:27:08.886282+00:00），论文应用闭环数量保持 4/7，五个既有目标闭环数量不变。
+MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](MoEPipeline/README.md) 与 [顺序闭环审查](../References/reviews/moe-sequential-closure.md)。
 
 ## 一般性结构
 
@@ -27,6 +27,8 @@ Kernels/
 SimpleMegakernel 另有 PAPER_AUDIT.md、paper_reference.json 和 paper_audit.json，分别保存论文对照说明、固定参考和核验结果；这些专用材料留在该 kernel 目录内。
 
 四个核心文件是 `README.md`、`kernel.ptx`、`Kernel.lean`、`Proof.lean`。专用适配器、测试及其他必要材料也归本目录；是否需要它们取决于具体 kernel，不要求为所有 kernel 创建空文件。
+
+MoEPipeline 是三个实际 Kernel 的应用组合目录，保存共享 arena、阶段配置、交接合同及组合证明，没有第四条 PTX。三个阶段各自的 PTX、模型和专用证明仍完整保存在 MoERouting、MoEExperts、MoECombine 目录内。
 
 ## 各文件的职责
 

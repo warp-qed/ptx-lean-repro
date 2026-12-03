@@ -67,3 +67,6 @@ bash scripts/check.sh
 
 
 This integrated public checkpoint passed full isolated source/build/export/proof/axiom regression at 2026-12-03T17:27:08.886282+00:00. Complete three-kernel MoE remains pending.
+
+
+最新三阶段组合与本目录全部证明于 2026-12-03T19:46:32.517778+00:00 通过完整隔离回归。三 Kernel MoE 当前已闭环；前述旧检查点状态仅作历史记录。

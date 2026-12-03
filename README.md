@@ -1,6 +1,6 @@
 # PTXLean 复现
 
-**完整论文模型仍在复现中。** 当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
+**完整论文模型仍在复现中。** 当前统一公共模型已闭环 **8 个实际 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention，以及 MoERouting、MoEExperts、MoECombine。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性和独立 Pre 可满足性。实际三阶段 MoE 另有组合证书，不重复计入 Kernel 数；论文应用完成 **5/7 类**。剩余为 Ampere、Hopper；完整论文模型及 PTX 语义对应仍未认证。
 
 实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
 
@@ -17,12 +17,15 @@
 | [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位、统一准入、Pre 与实际轨迹已通过完整回归；全称正确性已通过完整回归；逐 Pre 非空洞性与联合定理已通过完整回归 |
 | [ScalarMatmul](Kernels/ScalarMatmul/README.md) | row-major f32 矩阵乘 C=AB | 二维 grid/CTA，每线程一输出，任意 K 的真实 FMA 循环，K=0 合法 | 当前统一模型下的全称矩阵 Post、逐 Pre 同图非空洞性、普通 K/K=0 的独立 Pre 实例均通过完整回归；全部 22 项约束保留 |
 | [FlashAttention](Kernels/FlashAttention/README.md) | O=softmax(alpha QKᵀ)V | 二维grid/CTA，每线程一输出，D/N两层真实循环；exact-real f32 | 全称Post、逐Pre同图Consistent且Complete见证、一般/空输出Pre实例均通过完整回归；独立74指令源码及Scale ABI见目录说明 |
+| [MoERouting](Kernels/MoERouting/README.md) | 两个预计算分数的 top-1 路由，平局选专家 0 | 一维 grid/CTA；u32 路由、exact-real 分数 | 20 条实际 PTX；统一模型三项闭环及全局 frame |
+| [MoEExperts](Kernels/MoEExperts/README.md) | 被选中专家的 D 次点积，另一个专家写零 | 两个专家、二维输出、实际越界退出；exact-real f32 | 54 条实际 PTX；统一模型三项闭环及全局 frame |
+| [MoECombine](Kernels/MoECombine/README.md) | 相加两个专家输出 | 二维输出及越界退出；exact-real f32 | 29 条实际 PTX；统一模型三项闭环及全局 frame |
 
 两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通 FMA、二元算术及 ex2.approx.f32 已接通并通过完整回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
 
-AmpereTiledMatmul 接入中，尚无全称正确性及逐 Pre 同图非空洞性；FlashAttention 已完成当前模型下的闭环。当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
+AmpereTiledMatmul 的原 Pre 诊断仍阻止全称正确性闭环，Hopper 应用也尚未完成；两者均未计入迁移数量。
 
-MoE 的 [路由](Kernels/MoERouting/README.md) 与 [组合](Kernels/MoECombine/README.md) 两个组件，已在同一个九缓冲区 arena 下完成全称正确性、逐 Pre 同图联合非空洞性、Pre 可满足性与全局 frame 的专项检查。[专家阶段](Kernels/MoEExperts/README.md) 的完整 PTX 已保存，当前验证至参数恢复、专家编号和边界分支。[实际阶段绑定](Kernels/MoEPipeline/README.md) 已有静态检查，专家循环和实际 observe 交接仍未闭环。本轮完整公开回归已通过（2026-12-03T17:27:08.886282+00:00），论文应用闭环数量保持 4/7，五个既有目标闭环数量不变。
+MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
 
 ## 阅读入口
 

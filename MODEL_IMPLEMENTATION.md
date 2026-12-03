@@ -1039,3 +1039,10 @@ Tests/Admission/TmaIntegration.lean 复用原 TMA 数据及 polling consumer 的
 ## MoE shared-arena component checkpoint
 
 See [the component review](References/reviews/moe-pipeline-components.md). Routing and combine each have universal correctness, per-Pre joint nonvacuity, a Pre instance and frame in the same nine-buffer arena. Expert whole-loop closure and actual three-stage observed-memory handoff remain pending. Full public regression passed at 2026-12-03T17:27:08.886282+00:00 for this checkpoint; the five existing target closures and4/7 paper application families are unchanged.
+
+
+## MoE 实际三阶段证明闭环
+
+MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
+
+详细审查见 [MoE 顺序闭环](References/reviews/moe-sequential-closure.md)。完整论文范围及语义对应仍未完成。
