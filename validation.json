@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-03T03:13:37.546722+00:00",
+  "checked_at_utc": "2026-12-03T03:47:05.196538+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
   "command": "bash scripts/check.sh",
@@ -3851,6 +3851,49 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.active_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_10": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_11": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_12": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._proof_1_9": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._simp_1_7": [
+      "propext"
+    ],
+    "FlashAttention.Witness.active_events_increasing._simp_1_8": [
+      "propext"
+    ],
     "FlashAttention.Witness.active_exited": [
       "Classical.choice",
       "Quot.sound",
@@ -3872,6 +3915,11 @@
       "propext"
     ],
     "FlashAttention.Witness.active_trace._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.all_candidate_constraints": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3900,6 +3948,26 @@
       "propext"
     ],
     "FlashAttention.Witness.col_out_trace._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.completion_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.completion_forward._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.completion_forward._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.completion_forward._proof_1_3": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4031,12 +4099,62 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.end_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.event_case_basic": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.event_case_origin_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_case_program_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.event_case_read_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_case_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_position._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_position._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_position._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_position._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.event_position._proof_1_5": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4068,6 +4186,19 @@
     "FlashAttention.Witness.execution_event_classified._simp_1_5": [
       "propext"
     ],
+    "FlashAttention.Witness.execution_thread_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.execution_thread_increasing._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.execution_thread_increasing._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.execution_thread_trace": [
       "Classical.choice",
       "Quot.sound",
@@ -4086,6 +4217,71 @@
     "FlashAttention.Witness.expected_parameter_typed": [
       "Classical.choice",
       "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.graph_write_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._proof_1_7": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._proof_1_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._simp_1_1": [
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._simp_1_2": [
+      "propext"
+    ],
+    "FlashAttention.Witness.history_event_range._simp_1_3": [
+      "propext"
+    ],
+    "FlashAttention.Witness.history_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_events_increasing._proof_1_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_events_increasing._proof_1_6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.history_events_increasing._simp_1_3": [
+      "propext"
+    ],
+    "FlashAttention.Witness.history_events_increasing._simp_1_4": [
       "propext"
     ],
     "FlashAttention.Witness.initial_trace": [
@@ -4135,7 +4331,78 @@
     "FlashAttention.Witness.iteration_event_classified._simp_1_3": [
       "propext"
     ],
+    "FlashAttention.Witness.iteration_event_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_event_range._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_event_range._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_event_range._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_event_range._proof_1_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_event_range._simp_1_3": [
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_events_increasing._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_events_increasing._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_steps_lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_steps_lower._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.iteration_steps_lower._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.joint_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.k_read_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.loop_time_lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.loop_time_lower._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.no_write_result_initial": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4208,7 +4475,17 @@
     "FlashAttention.Witness.observed_event_partition._simp_1_2": [
       "propext"
     ],
+    "FlashAttention.Witness.observed_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.observed_read_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.observer_position": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4327,6 +4604,75 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.outer_event_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_event_range._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_event_range._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_event_range._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_event_range._proof_1_4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_event_range._proof_1_5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_events_increasing._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_events_increasing._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.outer_events_increasing._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.output_byte_written": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.output_byte_written._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.output_byte_written._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.output_byte_written._proof_1_3": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.output_byte_written._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.output_event_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.parameterAnswer._proof_1": [
       "Classical.choice",
       "Quot.sound",
@@ -4388,12 +4734,105 @@
     "FlashAttention.Witness.parameter_event_cases._simp_1_5": [
       "propext"
     ],
+    "FlashAttention.Witness.parameter_event_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_event_range._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_events_increasing._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_events_increasing._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_events_increasing._proof_1_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_events_increasing._proof_1_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_exit_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_exit_events_increasing._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.parameter_exit_events_increasing._proof_1_2": [
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.parameter_read_initial": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.po_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.po_forward._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.po_forward._proof_1_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.program_points_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.program_points_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.program_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.q_read_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.raw_events_increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.read_is_observer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.read_source_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.resultMemory.eq_1": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4689,13 +5128,77 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.sameThreadIncreasing.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.selected_source_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.selected_source_of_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.startEvent.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.start_position": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "FlashAttention.Witness.steps.eq_1": [],
     "FlashAttention.Witness.v_read_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_cause_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_co_comparability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_co_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_co_races": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_coherence_axiom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_coherence_axiom._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_coherence_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_communication_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_from_read_empty": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4719,8 +5222,119 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.Witness.witness_memory_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_no_release": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_ownership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.Witness.witness_parameter_prefix": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_plain_events": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_read_before_write": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_read_before_write._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_read_source_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_reads_same_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_rf_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_rf_event_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_rf_event_forward._proof_1_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_rmw_atomicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_sc_per_location": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_sc_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_single_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_value_agreement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_write_before_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.witness_writes_same_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.write_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.write_result._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.writes_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.writes_unique._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FlashAttention.Witness.writes_unique._proof_1_2": [
       "Quot.sound",
       "propext"
     ],
@@ -5400,6 +6014,11 @@
       "Quot.sound",
       "propext"
     ],
+    "FlashAttention.correctness_and_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.dataProfile._sparseCasesOn_1.else_eq": [
       "Classical.choice",
       "Quot.sound",
@@ -5828,6 +6447,11 @@
     ],
     "FlashAttention.instDecidableEqBuffer._proof_1": [],
     "FlashAttention.instDecidableEqBuffer._proof_2": [],
+    "FlashAttention.joint_nonvacuity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "FlashAttention.kernel.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -38179,6 +38803,12 @@
       "Quot.sound",
       "propext"
     ],
+    "_private.Kernels.FlashAttention.WitnessClosureProof.0.PTX.Model.PlainEvent.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessClosureProof.0.PTX.Model.PlainEvent.match_1.eq_2": [
+      "propext"
+    ],
     "_private.Kernels.FlashAttention.WitnessDotProof.0.FlashAttention.Dot.historyAccumulator.match_1.eq_1": [
       "Classical.choice",
       "Quot.sound",
@@ -38212,6 +38842,37 @@
     "_private.Kernels.FlashAttention.WitnessOracleProof.0.FlashAttention.parameterExpectedValue.match_1.eq_6": [],
     "_private.Kernels.FlashAttention.WitnessOracleProof.0.FlashAttention.parameterExpectedValue.match_1.eq_7": [],
     "_private.Kernels.FlashAttention.WitnessOracleProof.0.FlashAttention.parameterExpectedValue.match_1.eq_8": [],
+    "_private.Kernels.FlashAttention.WitnessOrderProof.0.PTX.Model.EventOrigin.programPoint.match_1.eq_1": [
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessOrderProof.0.PTX.Model.EventOrigin.programPoint.match_1.eq_2": [
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessPositionProof.0.PTX.Model.PlainEvent.match_4.eq_1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessPositionProof.0.PTX.Model.PlainEvent.match_4.eq_2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessPositionProof.0.PTX.Model.PlainEvent.match_4.eq_3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessPositionProof.0.PTX.Model.PlainEvent.match_4.eq_4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "_private.Kernels.FlashAttention.WitnessPositionProof.0.PTX.Model.PlainEvent.match_4.eq_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Outer.loopTime.match_1.eq_1": [],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Outer.loopTime.match_1.eq_2": [],
     "_private.Kernels.FlashAttention.WitnessTraceProof.0.FlashAttention.Witness.outerEvents.match_1.eq_1": [],
@@ -40161,22 +40822,27 @@
     "Kernels/FlashAttention/ParameterValueProof.lean": "a10e8aac8112dd218a401552aa65d29970a95208ba3e914c14a8f5ef9c177996",
     "Kernels/FlashAttention/Proof.lean": "f2dbad70a74aa740e1d2ca25435a5d8adea0a8d73a17d38229aea08f69d45d2d",
     "Kernels/FlashAttention/Ptx.lean": "9865eaae7c02d81c68d0eeb23168ee89865bb80939c5728e85b4f6291ea901cd",
-    "Kernels/FlashAttention/README.md": "500853a174c784c86ad0492cdc49dd561d63d8cf7dd4110b541fd62726247d1e",
+    "Kernels/FlashAttention/README.md": "acc4649275beff2dc869476ad11592a313e38e6a3b5bfa987ac8c1c9ee53423a",
     "Kernels/FlashAttention/StoreUniquenessProof.lean": "ff35e6c4b51babfc07ef69eac043091616fe82908def30379c67118dd877cfd9",
     "Kernels/FlashAttention/WholeLoopProof.lean": "3ebda37a07da5c30556bc5b9abd92e29dcf6c0e0c57307ff3e3750fecef41bfc",
+    "Kernels/FlashAttention/WitnessClosureProof.lean": "3bdfa3dedf2eb69d9d4c84402d119a3227e7bc9d400e6a3ceec3017371a95932",
     "Kernels/FlashAttention/WitnessDotProof.lean": "81de7d2731be5ecc5371e33b99b50bad2aeb4a3c06bce99de119051870f3fe67",
     "Kernels/FlashAttention/WitnessEventProof.lean": "74b90777eedbff10e01d9aaec2185377d2b3a100584a9c5dc8cf1be68de5a59b",
     "Kernels/FlashAttention/WitnessIterationProof.lean": "8a2ff62ede84ac25ed076a654ae7a80e583321ab040678fc9dace08968c39e82",
     "Kernels/FlashAttention/WitnessLoopProof.lean": "a201fe704c24622031421a872c99b71c5e3b49f1a9ca5354bb6c02dbe4683d08",
     "Kernels/FlashAttention/WitnessObservationProof.lean": "072c1f5a2187df460ddc1b99bf0ae53ca235c918d5c2c0ac130666a52e159d01",
     "Kernels/FlashAttention/WitnessOracleProof.lean": "300cb1561f0850a6ebebaaadd3171ba3e35004320b53d189ea820e182996f912",
+    "Kernels/FlashAttention/WitnessOrderProof.lean": "3c3d2b295588f622b898837592d604a008cc4c77dae774b3cef0fe6957e1f084",
+    "Kernels/FlashAttention/WitnessPositionProof.lean": "836cae389e2d4300ebeb54429212f4154b679475cad2667901512b448e5c2de4",
     "Kernels/FlashAttention/WitnessPrefixProof.lean": "9ac5d284f5c3af89b302d902dd9a62a0333fdb4329c8ad5c9dc796a1ecf5e714",
     "Kernels/FlashAttention/WitnessReadProof.lean": "6f2c39b145992097eb25821ef503f016e75e12fd5860eabbc976e83b5af274a5",
+    "Kernels/FlashAttention/WitnessSourceProof.lean": "b8a4b54d334b6c260e5c236337494c99cfcc4ee8a9e5fc780d07354be88f5a98",
     "Kernels/FlashAttention/WitnessTraceProof.lean": "3140a6b8d896c5f5b8ff3b4a2466f3609e6ace1a14b4d7dcaff9aa761d1e6ac4",
+    "Kernels/FlashAttention/WitnessWriteProof.lean": "caabd24bc5493734d1634b5a66120005f22c612331417b4b64a209631aa09a77",
     "Kernels/FlashAttention/export_kernel.py": "e6232ee441911b166d522ed79c1797209ada8790d214de75488a575b7b233df0",
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18",
     "Kernels/FlashAttention/test_frontend.py": "710a4a0952cb8459eaf2b059c819354e906b29c87081e135a07699585d921c19",
-    "Kernels/README.md": "f5a8c66dffe9fcb157af5cd3c2267957d32b9ada790b9228e3ccf3091244a484",
+    "Kernels/README.md": "33f2533bfe0b13548816d1e450686bbf0bfff951847e3b131abae58052e1aec1",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "4f78f60b1fcb9064d86892d43c438e7c54d7bb23a2b7b55fe6261fb3ee6273a8",
     "Kernels/ScalarMatmul/Kernel.lean": "a2002dbd71851abe0239d4ac339499f5f1c6cff7c98ee67d5eeeda4e36834da4",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "cbbaee7d23e6b13a0beaf3b0e1e331d6894194bcbc2cc3b0e074eac42c48746f",
@@ -40208,15 +40874,15 @@
     "Kernels/TwoThreadAdd/export_kernel.py": "18d59af335ce31abe7fc1c02aff7e1c1e3f76fe7ed63108ff6f65ef0650a3865",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
-    "MODEL_IMPLEMENTATION.md": "d8ff572640e553c2e14fe7a70e51383e0ea45c8aee97d7240127e81649f9239b",
-    "README.md": "ee4af0df78161bde70f08edfe7cfd72d0290f9a6b10fbc5b399c38e0abcca399",
-    "References/public-model-inventory.json": "7b73a393e44924454f59b11a636f726e45aee8f51c12b98d6ed815a185c05349",
+    "MODEL_IMPLEMENTATION.md": "b6a10d521e22cc26a00a22fc403a6e743035baa60c051ae2bf0fdecd0ce34c63",
+    "README.md": "8b26ed87872c90271f9447e43b323ed4d7c514cbcbff38b90d86e088ee4ca5ed",
+    "References/public-model-inventory.json": "58c46bfe744201e523e291a9e02fa6977057d1bc7521f261c46fe7be3b3a428b",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/cta-barrier-generation.md": "5e8045e31f61c1f0f76348eb582e9ccb2e718f0e7c0bd6ea672e75d7b521f882",
     "References/reviews/integer-conversion.md": "5e215f4f11e1447f1945aff9240f96ea38ce7f306439656ec55ab1e6a6a7435a",
     "References/reviews/ordinary-memory-spaces.md": "ab8e77d525e257ff3f4f17ca4ac7bc79db8870c9365031d04c1a99b71c0f27a3",
     "References/reviews/parameter-bootstrap.md": "b23708f99ed5f18161690a0f3138d5a0284d8a0d55acb5c071a134f547eb6049",
-    "References/reviews/public-model-integration.md": "add80184d988815d4e45130a5de793dd07094784b9151289815676834b163f24",
+    "References/reviews/public-model-integration.md": "3ed1ad98f5c0b801699f83706c79d5d2441baba8b4c3891e14e4742c90d017e1",
     "References/reviews/unified-matrix-and-sequential.md": "c6d248b528a1d3ca38d5b43b2fa7fb9286168bcad2c669c65cfb8611b6941aac",
     "References/reviews/warp-special-registers.md": "4438ceddd2a2d0cd4436e426948ba0f7902f869d6f8a554436d7c7b92194b794",
     "References/sources.lock.json": "6d24bf5c00df7d6606fc30635ec2c93ab4c370e9a59b4aafa9d67cb2ff8fc224",
@@ -40301,7 +40967,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "467adf228d35eb3e68a4303e26fc0a0f05fcec1bee0a085a2a71fe2d040b3475",
+    "model-status.json": "c47a6aa05fa0747a3623cb55e67b7336678b60fae614af8ba76aeec994cf97a8",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -40321,7 +40987,7 @@
     "No original author Lean artifact compared",
     "No ptxas assembly or GPU execution performed"
   ],
-  "check_seconds": 918.1986844008788,
+  "check_seconds": 904.091111946851,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -40835,7 +41501,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T03:13:37.546722+00:00",
+      "last_revalidated_at_utc": "2026-12-03T03:47:05.196538+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -40848,7 +41514,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T03:13:37.546722+00:00",
+      "last_revalidated_at_utc": "2026-12-03T03:47:05.196538+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -40865,7 +41531,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T03:13:37.546722+00:00",
+      "last_revalidated_at_utc": "2026-12-03T03:47:05.196538+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -40885,7 +41551,61 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T03:13:37.546722+00:00",
+      "last_revalidated_at_utc": "2026-12-03T03:47:05.196538+00:00",
+      "current_tree_revalidation_pending": false
+    },
+    "FlashAttention": {
+      "model": "Kernels/FlashAttention/Kernel.lean",
+      "proof": [
+        "Kernels/FlashAttention/Proof.lean",
+        "Kernels/FlashAttention/MemoryRegimeProof.lean",
+        "Kernels/FlashAttention/MemoryOriginProof.lean",
+        "Kernels/FlashAttention/MemoryWellFormedProof.lean",
+        "Kernels/FlashAttention/MemoryGraphProof.lean",
+        "Kernels/FlashAttention/ParameterValueProof.lean",
+        "Kernels/FlashAttention/CoordinateProof.lean",
+        "Kernels/FlashAttention/DispatchProof.lean",
+        "Kernels/FlashAttention/InitializationProof.lean",
+        "Kernels/FlashAttention/DotLoopProof.lean",
+        "Kernels/FlashAttention/OuterLoopProof.lean",
+        "Kernels/FlashAttention/OnlineProof.lean",
+        "Kernels/FlashAttention/OutputWriteProof.lean",
+        "Kernels/FlashAttention/BufferLayoutProof.lean",
+        "Kernels/FlashAttention/InputValueProof.lean",
+        "Kernels/FlashAttention/DotValueProof.lean",
+        "Kernels/FlashAttention/KeyValueProof.lean",
+        "Kernels/FlashAttention/OuterValueProof.lean",
+        "Kernels/FlashAttention/OuterHistoryProof.lean",
+        "Kernels/FlashAttention/WholeLoopProof.lean",
+        "Kernels/FlashAttention/FinalWriteProof.lean",
+        "Kernels/FlashAttention/StoreUniquenessProof.lean",
+        "Kernels/FlashAttention/CorrectnessProof.lean",
+        "Kernels/FlashAttention/WitnessOracleProof.lean",
+        "Kernels/FlashAttention/WitnessPrefixProof.lean",
+        "Kernels/FlashAttention/WitnessDotProof.lean",
+        "Kernels/FlashAttention/WitnessIterationProof.lean",
+        "Kernels/FlashAttention/WitnessLoopProof.lean",
+        "Kernels/FlashAttention/WitnessObservationProof.lean",
+        "Kernels/FlashAttention/WitnessTraceProof.lean",
+        "Kernels/FlashAttention/WitnessEventProof.lean",
+        "Kernels/FlashAttention/WitnessReadProof.lean",
+        "Kernels/FlashAttention/WitnessOrderProof.lean",
+        "Kernels/FlashAttention/WitnessWriteProof.lean",
+        "Kernels/FlashAttention/WitnessSourceProof.lean",
+        "Kernels/FlashAttention/WitnessPositionProof.lean",
+        "Kernels/FlashAttention/WitnessClosureProof.lean"
+      ],
+      "universal_correctness": "FlashAttention.universal_correctness",
+      "joint_nonvacuity": "FlashAttention.joint_nonvacuity",
+      "pre_satisfiable": [
+        "FlashAttention.pre_satisfiable",
+        "FlashAttention.empty_output_pre_satisfiable"
+      ],
+      "combined": "FlashAttention.correctness_and_nonvacuity",
+      "checked": true,
+      "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
+      "complete_paper_semantic_correspondence_certified": false,
+      "last_revalidated_at_utc": "2026-12-03T03:47:05.196538+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -41427,6 +42147,36 @@
   "flashattention_constructed_initialized_raw_read_values": {
     "path": "Kernels/FlashAttention/WitnessReadProof.lean",
     "theorems": 8,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_actual_program_point_uniqueness_and_order": {
+    "path": "Kernels/FlashAttention/WitnessOrderProof.lean",
+    "theorems": 18,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_constructed_actual_write_uniqueness_and_result": {
+    "path": "Kernels/FlashAttention/WitnessWriteProof.lean",
+    "theorems": 7,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_same_observed_candidate_RF_CO_and_values": {
+    "path": "Kernels/FlashAttention/WitnessSourceProof.lean",
+    "theorems": 8,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_actual_API_Observer_and_source_positions": {
+    "path": "Kernels/FlashAttention/WitnessPositionProof.lean",
+    "theorems": 8,
+    "checked": true,
+    "end_to_end_full_consistent": false
+  },
+  "flashattention_unified_per_Pre_joint_nonvacuity_and_closure": {
+    "path": "Kernels/FlashAttention/WitnessClosureProof.lean",
+    "theorems": 23,
     "checked": true,
     "end_to_end_full_consistent": false
   }

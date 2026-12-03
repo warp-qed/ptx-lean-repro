@@ -1,6 +1,6 @@
 # PTXLean 复现
 
-**完整论文模型仍在复现中。TwoThreadAdd、SimpleMegakernel、Elementwise 与 ScalarMatmul 已在当前统一公共模型下完成全称正确性、逐 Pre 非空洞性与 Pre 可满足性闭环。四个已完成 Kernel 不代表全部论文指令、协议、应用及语义对应均已完成。**
+**完整论文模型仍在复现中。** 当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
 
 实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
 
@@ -16,10 +16,11 @@
 | [SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 原子领取两个任务，得到 `(x,y,counter)=(1,2,2)` | 两个 CTA、各一个线程；u32 原子加法与数据相关分支 | 当前统一模型下全称正确性、逐 Pre 非空洞性、Pre 可满足性；ticket 唯一性来自公共 RMW/CO 约束 |
 | [Elementwise](Kernels/Elementwise/README.md) | `y[i] = alpha*x[i]+beta` | 一维 grid/CTA，带越界退出；exact-real f32 | 源码/参数槽位、统一准入、Pre 与实际轨迹已通过完整回归；全称正确性已通过完整回归；逐 Pre 非空洞性与联合定理已通过完整回归 |
 | [ScalarMatmul](Kernels/ScalarMatmul/README.md) | row-major f32 矩阵乘 C=AB | 二维 grid/CTA，每线程一输出，任意 K 的真实 FMA 循环，K=0 合法 | 当前统一模型下的全称矩阵 Post、逐 Pre 同图非空洞性、普通 K/K=0 的独立 Pre 实例均通过完整回归；全部 22 项约束保留 |
+| [FlashAttention](Kernels/FlashAttention/README.md) | O=softmax(alpha QKᵀ)V | 二维grid/CTA，每线程一输出，D/N两层真实循环；exact-real f32 | 全称Post、逐Pre同图Consistent且Complete见证、一般/空输出Pre实例均通过完整回归；独立74指令源码及Scale ABI见目录说明 |
 
 两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通 FMA、二元算术及 ex2.approx.f32 已接通并通过完整回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
 
-AmpereTiledMatmul 与 FlashAttention 已加入各自目录，源码、规约和部分实际运行证明通过检查；两者的全称正确性与逐 Pre 同图非空洞性尚未完成，不计入上述 4 个闭环。论文应用已完成 3/7 类，完整 PTX 覆盖和语义对应认证仍未完成。
+AmpereTiledMatmul 接入中，尚无全称正确性及逐 Pre 同图非空洞性；FlashAttention 已完成当前模型下的闭环。当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
 
 ## 阅读入口
 
@@ -113,3 +114,7 @@ FlashAttention 实际输出唯一性、Observer字节及全称Post已专项证�
 FlashAttention 全称正确性已通过完整回归；进一步对每个原Pre构造有限Complete执行和覆盖Q/K/V/O全部全局分配的有效Observer候选，已专项检查。此检查点待完整证明回归。该候选的全部22项同图一致性约束仍待证明，联合非空洞性及迁移闭环尚未完成，迁移数仍为4。
 
 FlashAttention 构造执行的精确实际事件/时钟、整图事件分类/归属和全部原始读取的Pre初始字节对应已专项证明；此检查点待完整证明回归。原模型、Pre和22项约束不变。RF/CO、程序点唯一性/顺序及同图约束组装仍缺，联合非空洞性未完成，迁移数仍为4。
+
+FlashAttention 同一构造候选的程序点唯一性/顺序、实际写入唯一性和结果、RF/CO、内存公理、全部22项CandidateConstraints、逐Pre联合非空洞性及联合正确性定理均已专项检查。此检查点待完整证明回归；在回归通过前不增加迁移数量。公共模型、原Pre和既有异步语义未变。
+
+FlashAttention 迁移闭环于 2026-12-03T03:47:05.196538+00:00 通过完整证明回归：实际74指令执行、两层循环、Observer/Post、同一候选的RF/CO与全部22项约束、逐Pre联合非空洞性及两类Pre实例均已检查。公共模型、原Pre和已验证异步实现未变。源码导出沿用stage95结果且全部依赖哈希不变。

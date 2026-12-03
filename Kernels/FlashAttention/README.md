@@ -1,6 +1,6 @@
 # Scalar FlashAttention
 
-当前为**接入阶段，尚未完成迁移**。不计入已闭环 Kernel 数量。
+当前统一公共模型下的迁移闭环已完成：全称正确性、逐 Pre 同图非空洞性和独立 Pre 可满足性均通过完整回归。
 
 本目录独立重建论文 §4 的标量 FlashAttention：Q 为 M×D，K、V 为 N×D，
 三者均为 f32 行主序，输出为 O=softmax(alpha QKᵀ)V。
@@ -61,22 +61,37 @@
 | FinalWriteProof.lean | 实际最终除法、store、exit与候选最终状态；整图存在携带正确值的输出写事件 |
 | StoreUniquenessProof.lean | 任意有限真实前缀的写入位置不变量；整图每个write均为所属线程唯一最终正确store |
 | CorrectnessProof.lean | 实际物理输出唯一性、API完成后的Observer字节及完整全称Post；不假定期望Oracle |
-| WitnessOracleProof.lean | 仅为存在性构造的查询调度Oracle、Q/K/V查询对应和参数正向执行；尚非完整见证 |
+| WitnessOracleProof.lean | 仅为存在性构造的查询调度Oracle、Q/K/V查询对应和参数正向执行；已在 WitnessClosureProof 中组装完整见证 |
 | WitnessPrefixProof.lean | 显式Oracle下参数、坐标、分支和指针初始化的正向实际执行 |
 | WitnessDotProof.lean | 构造每个D循环的实际读取历史并证明正向执行及数学点积 |
 | WitnessIterationProof.lean | 完整实际单key正向执行与查询、地址、在线不变量递推；不预设Consistent或Complete |
 | WitnessLoopProof.lean | 对每个原Pre构造所有线程有限退出的ExecutionCandidate，包括越界提前退出 |
-| WitnessObservationProof.lean | Q/K/V/O全部全局分配的完整有效观察域与ObservedExecution候选；尚未证明其Consistent |
+| WitnessObservationProof.lean | Q/K/V/O全部全局分配的完整有效观察域与ObservedExecution候选；其Consistent由 WitnessClosureProof 证明 |
 | WitnessTraceProof.lean | 构造候选的精确实际事件与指令时钟：D循环、单key、N循环、最终store/exit及越界退出 |
 | WitnessEventProof.lean | 从真实run推出所有事件的完整分类、基本类型、归属和无release属性；分类不是额外执行前提 |
 | WitnessReadProof.lean | 参数和Q/K/V实际载荷等于原Pre初始字节；同一ObservedExecution上的所有read分为原始初始值读或有效Observer读 |
+| WitnessOrderProof.lean | 实际指令时钟严格递增、程序点唯一性与程序顺序 |
+| WitnessWriteProof.lean | 同图实际输出写唯一、写值等于结果内存、输出字节均有写入 |
+| WitnessSourceProof.lean | 为同一候选显式构造RF/CO、读取源、值一致性及关系端点 |
+| WitnessPositionProof.lean | 实际程序/API/Observer事件位置和完成顺序 |
+| WitnessClosureProof.lean | 组装全部22项同图约束、逐Pre联合非空洞性及正确性联合定理 |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
 Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录。
 实际语义使用公共 Common.PTX，没有局部 heap、专用 Consistent 或预设正确的读取回调。
 
-## 已检查的证明链与实际缺口
+## 当前完整证明链
+
+任取原Pre下有限、Complete且Consistent的候选：实际指令先保证noMixed，再由原有内存约束恢复参数和Q/K/V；D循环给出点积，N循环保持在线softmax不变量；最终store和唯一写入连接到API同步后的Observer，得到Post。入口为 CorrectnessProof.lean 的 universal_correctness。
+
+逐Pre非空洞性则显式构造Oracle与真实有限执行，覆盖活动和越界线程；在同一个ObservedExecution上选择RF/CO/SC和匹配，验证全部22项CandidateConstraints。Oracle仅用于存在性构造，不是全称定理假设。入口为 WitnessClosureProof.lean 的 joint_nonvacuity 和 correctness_and_nonvacuity。Proof.lean 的 pre_satisfiable、empty_output_pre_satisfiable 给出独立Pre实例。
+
+本闭环仍针对本目录74指令独立源码和精确实数抽象；论文报告67条，作者原始Lean/PTX未找到，不声称逐条作者源码复刻或PTX/硬件语义包含证明。
+
+## 历史检查点与逐步证据
+
+以下保留各阶段缺口记录；当前完成状态以本页开头与 model-status.json 为准。
 
 下列源码/组件检查点已于 2026-12-03T00:00:49.848109+00:00 在 hina 隔离 Lean 环境通过完整回归：
 
@@ -109,3 +124,7 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 逐Pre完成执行检查点：已专项构造满足原Pre的任意输入对应的有限真实执行（活动与越界线程均退出），并构造覆盖Q/K/V/O全部已分配全局字节的有效观察域。此检查点待完整证明回归。该结果只证明Complete及合法观察域；仍需对同一个ObservedExecution证明全部22项CandidateConstraints，才能得到联合非空洞性。此前全称正确性已通过完整回归；迁移闭环仍为4。
 
 同图事件/读取检查点：已专项证明构造候选的精确实际事件和时钟，参数、D/N循环、最终写入和提前退出均覆盖；从run推出所有事件分类和归属，未假定新的事件模型。所有原始参数/Q/K/V读取载荷由原Pre初始字节推出，整张ObservedExecution的读取分类已经连接。此检查点待完整证明回归。仍需证明程序点唯一性/顺序，构造RF/CO并满足全部22项同图约束；联合非空洞性和迁移闭环尚未完成。
+
+FlashAttention 同一构造候选的程序点唯一性/顺序、实际写入唯一性和结果、RF/CO、内存公理、全部22项CandidateConstraints、逐Pre联合非空洞性及联合正确性定理均已专项检查。此检查点待完整证明回归；在回归通过前不增加迁移数量。公共模型、原Pre和既有异步语义未变。
+
+FlashAttention 迁移闭环于 2026-12-03T03:47:05.196538+00:00 通过完整证明回归：实际74指令执行、两层循环、Observer/Post、同一候选的RF/CO与全部22项约束、逐Pre联合非空洞性及两类Pre实例均已检查。公共模型、原Pre和已验证异步实现未变。源码导出沿用stage95结果且全部依赖哈希不变。

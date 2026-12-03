@@ -1,5 +1,7 @@
 # 完整论文模型重建
 
+当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
+
 当前状态：**完整论文复现仍在进行；TwoThreadAdd、SimpleMegakernel 与 Elementwise 已在统一公共模型当前准入范围内完成全称正确性、每个 Pre 输入的非空洞性和 Pre 可满足性证明。**
 
 公共 Consistent 将静态 KernelAdmitted 与原 ComponentConsistent 组合，保留同一图上的全部 22 个 CandidateConstraints 字段；未接入的指令/协议明确拒绝。基础、MMA、ldmatrix、WGMMA 和顺序组合的已开放范围见 model-status.json，不能把这些范围等同于论文全部机制已完成。Elementwise 的源码/ABI/准入/Pre 可满足性及实际轨迹已通过完整回归；全称正确性已通过完整回归，每输入非空洞性和联合定理已通过完整回归。所有专用文件保存在其独立 Kernel 目录。
@@ -969,3 +971,7 @@ FlashAttention 实际输出唯一性、Observer字节及全称Post已专项证�
 FlashAttention 全称正确性已通过完整回归；进一步对每个原Pre构造有限Complete执行和覆盖Q/K/V/O全部全局分配的有效Observer候选，已专项检查。此检查点待完整证明回归。该候选的全部22项同图一致性约束仍待证明，联合非空洞性及迁移闭环尚未完成，迁移数仍为4。
 
 FlashAttention 构造执行的精确实际事件/时钟、整图事件分类/归属和全部原始读取的Pre初始字节对应已专项证明；此检查点待完整证明回归。原模型、Pre和22项约束不变。RF/CO、程序点唯一性/顺序及同图约束组装仍缺，联合非空洞性未完成，迁移数仍为4。
+
+FlashAttention 同一构造候选的程序点唯一性/顺序、实际写入唯一性和结果、RF/CO、内存公理、全部22项CandidateConstraints、逐Pre联合非空洞性及联合正确性定理均已专项检查。此检查点待完整证明回归；在回归通过前不增加迁移数量。公共模型、原Pre和既有异步语义未变。
+
+FlashAttention 迁移闭环于 2026-12-03T03:47:05.196538+00:00 通过完整证明回归：实际74指令执行、两层循环、Observer/Post、同一候选的RF/CO与全部22项约束、逐Pre联合非空洞性及两类Pre实例均已检查。公共模型、原Pre和已验证异步实现未变。源码导出沿用stage95结果且全部依赖哈希不变。
