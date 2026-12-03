@@ -2202,7 +2202,7 @@
     ],
     "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened.",
     "current_tree_revalidation_pending": false,
-    "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00"
+    "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00"
   },
   "kernel_migration_progress": {
     "TwoThreadAdd": {
@@ -2226,7 +2226,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
       "current_tree_revalidation_pending": false
     },
@@ -2255,7 +2255,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2268,7 +2268,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2299,7 +2299,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2342,7 +2342,7 @@
       "actual_blocker": "Parameter-value recovery currently globally depends on noMixedSizeRace; mixed-width Ampere applicability depends on parameter-derived separation/order. Launch ABI binding needs semantic review; no kernel-specific parameter/noMixed assumption added.",
       "review": "References/reviews/parameter-bootstrap.md",
       "next_dependency": "Resolve parameter bootstrap and connect actual dispatch, copy/shared reuse, matrix loop and final same-graph correctness/nonvacuity.",
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "current_checkpoint_validation": "full isolated build/source/proof/axiom regression passed; end-to-end correctness/nonvacuity remain incomplete"
     },
     "FlashAttention": {
@@ -2361,7 +2361,10 @@
         "Kernels/FlashAttention/OuterLoopProof.lean",
         "Kernels/FlashAttention/OnlineProof.lean",
         "Kernels/FlashAttention/OutputWriteProof.lean",
-        "Kernels/FlashAttention/BufferLayoutProof.lean"
+        "Kernels/FlashAttention/BufferLayoutProof.lean",
+        "Kernels/FlashAttention/InputValueProof.lean",
+        "Kernels/FlashAttention/DotValueProof.lean",
+        "Kernels/FlashAttention/KeyValueProof.lean"
       ],
       "scope": "Independent74-instruction scalar exact-real online FlashAttention; row-major f32 Q,K,V; 2D grid/CTA; one output/thread; real D/N loops and first-key initialization.",
       "source_and_parameter_layout": "full_regression_passed_2026-12-03T00:00:49.848109+00:00",
@@ -2378,10 +2381,10 @@
       "joint_nonvacuity": false,
       "migration_complete": false,
       "current_tree_revalidation_pending": false,
-      "actual_blocker": "Need convert byte contracts to actual Q/K/V real operands; close N-key history, unique final output, universal Post and per-Pre same-graph joint nonvacuity.",
-      "next_dependency": "Use the proved input-byte contract in actual dot/V loads, then finish whole outer online history and final results.",
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
-      "current_checkpoint_validation": "full isolated build/source/proof/axiom regression passed; real matrix operands, N-key history, universal Post and joint nonvacuity remain incomplete",
+      "actual_blocker": "Need close the full N-key online history and final output; prove universal Post and per-Pre same-graph joint nonvacuity.",
+      "next_dependency": "Induct over actual N-loop entries using the proved real dot/score/V values and online update frames.",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
+      "current_checkpoint_validation": "fresh isolated build/source audits/proof/axiom regression passed; source-export suite retained from byte-identical stage95 dependencies; full N history and final closure incomplete",
       "actual_memory_origins_and_exits": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_for_arbitrary_finite_runs",
       "complete_no_mixed_size_race": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_without_Pre_or_parameter_value_assumptions",
       "parameter_values_from_unified_consistency": "all8_including_real_scale_full_regression_passed_2026-12-03T00:27:28.649053+00:00",
@@ -2390,8 +2393,10 @@
       "actual_arbitrary_D_dot_loop_and_raw_events": "full_regression_passed_2026-12-03T00:42:53.668309+00:00_at_arbitrary_dynamic_entry",
       "actual_first_key_dot_from_unified_consistency": "full_regression_passed_2026-12-03T00:42:53.668309+00:00",
       "source_export_validation": {
-        "status": "fresh_full_suite_passed",
-        "finished_at_utc": "2026-12-03T01:32:24.469449+00:00"
+        "status": "retained_from_byte_identical_dependencies",
+        "receipt": ".isolation/stage95-check.json",
+        "finished_at_utc": "2026-12-03T01:32:24.469449+00:00",
+        "verified_old_source_hashes": 275
       },
       "actual_score_and_V_load": "full_regression_passed_2026-12-03T01:00:19.978619+00:00_with_original_oracle_answer",
       "actual_first_and_general_online_update": "full_regression_passed_2026-12-03T01:00:19.978619+00:00_and_mathematical_register_invariant_connected",
@@ -2399,7 +2404,10 @@
       "actual_all_write_sites_and_inactive_no_writes": "full_regression_passed_2026-12-03T01:32:24.469449+00:00_without_input_value_assumptions",
       "actual_physical_writes_only_output_allocation": "full_regression_passed_2026-12-03T01:32:24.469449+00:00_from_Pre_layout_and_real_stores",
       "actual_input_allocations_unwritten_and_untainted": "full_regression_passed_2026-12-03T01:32:24.469449+00:00",
-      "actual_readonly_byte_values_from_unified_consistency": "full_regression_passed_2026-12-03T01:32:24.469449+00:00_on_same_candidate_graph_and_witness"
+      "actual_readonly_byte_values_from_unified_consistency": "full_regression_passed_2026-12-03T01:32:24.469449+00:00_on_same_candidate_graph_and_witness",
+      "actual_QKV_real_load_contracts": "full_regression_passed_2026-12-03T02:00:11.831108+00:00_from_Pre_bytes_and_same_graph_memory_constraints",
+      "actual_D_loop_mathematical_dot": "full_regression_passed_2026-12-03T02:00:11.831108+00:00_at_arbitrary_actual_dynamic_entry_without_expected_oracle_assumptions",
+      "actual_active_key_dot_score_and_V_operands": "full_regression_passed_2026-12-03T02:00:11.831108+00:00_with_preserved_online_registers"
     }
   },
   "migration_scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
@@ -2414,7 +2422,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -2427,7 +2435,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2444,7 +2452,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -2464,7 +2472,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-03T01:32:24.469449+00:00",
+      "last_revalidated_at_utc": "2026-12-03T02:00:11.831108+00:00",
       "current_tree_revalidation_pending": false
     }
   },
@@ -2497,13 +2505,13 @@
     "wgmma_frontend": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
     "sequential_scope": "same stream, distinct launches, stable global allocation mapping, actual observer byte handoff and private ABI initialization; TMA instructions explicitly rejected until separate cross-launch tensormap protocol exists",
     "wgmma_complete_run_link": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
-    "scalar_float_admission": "plain_f32_f64_move_fma_and_ordinary_memory_integrated_full_regression_pending",
+    "scalar_float_admission": "plain_f32_f64_move_fma_and_ordinary_memory_integrated_full_regression_passed_2026-12-02T16:39:09.991549+00:00",
     "wgmma_source_correspondence": "full_regression_passed_2026-12-02T15:31:09.756666+00:00",
     "wgmma_pending_profile_reference": "CUTLASS 3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc mma_sm90_gmma.hpp:54-65; wrapper-supported N=0..7, distinct from the PTX prose which only says integer constant"
   },
   "scalar_integration": {
     "real_frontend": "exact_finite_hex32_hex64_move_fma_and_integer_MAD_integrated_full_regression_passed_2026-12-02T16:39:09.991549+00:00",
-    "other_real_arithmetic": "explicitly_rejected_pending_connection",
+    "other_real_arithmetic": "plain_add_sub_mul_min_max_explicit_div_and_ex2_f32_integrated_see_scalar_real_integration; other_unary_qualifiers_and_float_comparisons_still_explicitly_rejected",
     "float_atomics": "still_explicitly_rejected_by_unchanged_integer_raw_atomic_gate",
     "float_bit_reinterpretation": "unsupported; original raw/real codec boundary retained",
     "numerical_scope": "paper exact-real abstraction; no IEEE numerical accuracy claim",

@@ -52,6 +52,9 @@
 | OnlineProof.lean | 实际score、V读取、首项和一般项更新、数学寄存器不变式以及下一key指针更新 |
 | OutputWriteProof.lean | 实际循环保持输出地址；越界线程无写；每个真实store的线程/地址/宽度 |
 | BufferLayoutProof.lean | 字节地址/坐标/布局对应，实际写入仅O分配；Q/K/V无写、无taint及同图初始字节值恢复 |
+| InputValueProof.lean | 实际Q/K/V加载事件由Pre初始字节和同图一致性恢复为矩阵元素；不预设Oracle |
+| DotValueProof.lean | 任意实际动态D循环的原始历史与数学点积对应 |
+| KeyValueProof.lean | 任意有效key入口到实际dot、score、V寄存器，及在线更新所需寄存器保持 |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
@@ -81,3 +84,5 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 在线更新检查点已专项通过：score乘法及V的真实读取；首key的三个初始化move；一般key的max/exp2/FMA更新；实际寄存器值与数学normalizer/numerator不变式对应；下一key的指针/计数器和回跳。所有证明使用公共解释器，V仍是原oracle回答，未预设真实矩阵输入。此证明检查点完整回归待确认；完整N-key历史、输入/输出值、全称Post和逐Pre同图非空洞性仍未完成。
 
 实际写入范围检查点已专项通过：从真实参数及初始化证明活动线程保持输出指针，越界线程退出且无写；结合Pre布局，整图所有实际write仅落到O的物理分配。输入分配因此无写、无taint；统一Consistent的同一候选图/见证上的实际输入字节读取等于初始字节。未假设期望读值，也未修改Pre、解释器或一致性。此检查点于 2026-12-03T01:32:24.469449+00:00 通过完整隔离回归。仍需连接Q/K/V实数操作数、完整N-key历史、最终Post与逐Pre同图见证。
+
+实数数据连接检查点：实际Q/K/V读取的值由原有Pre和同图内存约束推出；任意实际D循环的累加值等于数学点积，任意有效key的dot/score/V操作数及必要寄存器保持已专项检查。此检查点于 2026-12-03T02:00:11.831108+00:00 通过完整证明回归；源码导出套件沿用stage95已通过结果并核验其全部原有源码依赖逐字节未变。完整N层在线历史、最终Post与逐Pre同图非空洞性仍未完成，迁移数仍为4。
