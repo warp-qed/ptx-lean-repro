@@ -59,6 +59,9 @@
 | OuterHistoryProof.lean | 真实整轮与任意N层外循环归纳；正常到达最终除法及数学在线不变量 |
 | WholeLoopProof.lean | 从实际参数/坐标/初始化推出完整循环入口，连接启动到所有key执行 |
 | FinalWriteProof.lean | 实际最终除法、store、exit与候选最终状态；整图存在携带正确值的输出写事件 |
+| StoreUniquenessProof.lean | 任意有限真实前缀的写入位置不变量；整图每个write均为所属线程唯一最终正确store |
+| CorrectnessProof.lean | 实际物理输出唯一性、API完成后的Observer字节及完整全称Post；不假定期望Oracle |
+| WitnessOracleProof.lean | 仅为存在性构造的查询调度Oracle、Q/K/V查询对应和参数正向执行；尚非完整见证 |
 | export_kernel.py / test_frontend.py | 本目录源码 AST 同步和结构检查 |
 
 通用标量状态/内存事件性质位于 Common/PTX/ScalarStateRules.lean；
@@ -92,3 +95,5 @@ Kernel 专用矩阵、参数、索引、数学不变式与证明都在本目录�
 实数数据连接检查点：实际Q/K/V读取的值由原有Pre和同图内存约束推出；任意实际D循环的累加值等于数学点积，任意有效key的dot/score/V操作数及必要寄存器保持已专项检查。此检查点于 2026-12-03T02:00:11.831108+00:00 通过完整证明回归；源码导出套件沿用stage95已通过结果并核验其全部原有源码依赖逐字节未变。完整N层在线历史、最终Post与逐Pre同图非空洞性仍未完成，迁移数仍为4。
 
 完整实际执行检查点：从真实启动及原有Pre、同图Consistent，已专项证明任意N层在线循环、最终除法/store/exit及候选图中的正确输出写事件。此检查点于 2026-12-03T02:18:13.340700+00:00 通过完整证明回归；源码导出保留stage95结果并核验旧依赖哈希。尚须证明Observer最终输出确由正确写入确定，并构造逐Pre同图非空洞性；暂不将此Kernel计为迁移闭环。
+
+全称正确性检查点：已专项证明任意满足原Pre的输入、任意Consistent且Complete的候选执行及有效Observer域，其最终观测满足attention的Post。此检查点于 2026-12-03T02:34:37.944751+00:00 通过完整证明回归；只使用原有22项同图约束，未把期望读取加入前提。逐Pre同图非空洞性尚未完成，Pre可满足性已有；迁移闭环仍为4。为非空洞性构造的显式Oracle及参数前缀已专项通过，但不被全称定理假设。
