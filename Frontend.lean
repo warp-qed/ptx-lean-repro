@@ -16,3 +16,5 @@ import Frontend.RealLiteral
 import Frontend.Real
 
 import Frontend.CTABarrier
+
+import Frontend.Fence

@@ -1,6 +1,6 @@
 # 当前公共模型接入与证明闭环
 
-最近完整核验：2026-12-03T05:47:32.820609+00:00（Ampere任意有限活动K历史、真实硬件身份与共享字节布局；5个既有闭环重查通过；源码导出保留stage105且全部依赖哈希未变）。
+最近完整核验：2026-12-03T06:22:09.071031+00:00（指定 fence/alias/双向 async-proxy 准入、全新源码导出及全部证明；5 个既有闭环保持成立；Ampere 参数绑定阻碍尚未解决）。
 普通 cp.async 统一准入及 Ampere 所需按位/移位源码解码于 2026-12-02T22:29:58.493594+00:00 通过完整隔离回归；4 个既有 Kernel 的三项闭环义务重新检查通过。
 以下表格区分现有公共实现、统一准入和实际缺口；后文的早期记录仅作历史证据。
 全部公共模块的源码哈希与导入关系见[机器清单](../public-model-inventory.json)。
@@ -104,7 +104,7 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.Functions](../../Common/Functions.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Address](../../Common/PTX/Address.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Addressing](../../Common/PTX/Addressing.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
-| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝；普通 f32/f64 二元算术、显式舍入 div 与 ex2.approx.f32 源码及准入完整回归已通过 |
+| [Common.PTX.Admission](../../Common/PTX/Admission.lean) | 是 | 统一基础准入 | 基础标量、普通复制、矩阵及指定 fence/alias/双向 async-proxy fence 准入；未接入协议明确拒绝；本轮完整回归通过 |
 | [Common.PTX.Arithmetic](../../Common/PTX/Arithmetic.lean) | 是 | 统一执行 | 公共step/run已分派；未开放形式仍保留 |
 | [Common.PTX.AsyncCompletionProvenance](../../Common/PTX/AsyncCompletionProvenance.lean) | 是 | 保留异步扩展 | 已有执行/数据/协议/完成规则和验证保留。准入须区分具体指令形式：普通cp.async已接入，bulk/TMA/mbarrier/copy-mbarrier仍未统一准入；后台存在或被组件约束引用不等于对应指令已获支持。非必要专题扩展暂停。 |
 | [Common.PTX.AsyncCopy](../../Common/PTX/AsyncCopy.lean) | 是 | 保留异步扩展 | 普通 cp.async 实际数据/完成/cause 组件保留；copy-family 准入已接通并通过完整回归；共享 bulk/WGMMA 后台不因此获得额外准入 |
@@ -160,13 +160,13 @@ CounterObservation不能代替公共PTX约束。历史证明保留供核对。
 | [Common.PTX.Observer](../../Common/PTX/Observer.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Ordering](../../Common/PTX/Ordering.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Packing](../../Common/PTX/Packing.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
-| [Common.PTX.ProxyFenceMachine](../../Common/PTX/ProxyFenceMachine.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
+| [Common.PTX.ProxyFenceMachine](../../Common/PTX/ProxyFenceMachine.lean) | 是 | 同步通信 | 双向 async proxy fence 已接入源码、公共求值和统一准入，保留 all/global/shared CTA/cluster 字节域；单向 tensormap/restricted/fabric 形式仍未准入 |
 | [Common.PTX.ProxyOrdering](../../Common/PTX/ProxyOrdering.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.RealFunctions](../../Common/PTX/RealFunctions.lean) | 是 | 统一执行 | exp2 的既有精确实数后台已接通 ex2.approx.f32 源码和准入；其他 unary 形式仍需按论文必要范围接入，未声称 IEEE 数值性质 |
 | [Common.PTX.RegisterAccess](../../Common/PTX/RegisterAccess.lean) | 是 | 寄存器依赖 | 真实寄存器访问描述，WGMMA保护使用；不生成同步 |
 | [Common.PTX.RelationWellFormed](../../Common/PTX/RelationWellFormed.lean) | 是 | 同图内存/一致性 | CandidateConstraints/Observer/完整cause已装配；新入口保留所有字段 |
 | [Common.PTX.Relations](../../Common/PTX/Relations.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
-| [Common.PTX.RunEventRules](../../Common/PTX/RunEventRules.lean) | 是 | 来源引理 | 从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序 |
+| [Common.PTX.RunEventRules](../../Common/PTX/RunEventRules.lean) | 是 | 来源引理 | 已准入实际 step/run 的事件前缀保持，包括新开放 fence/alias/双向 async-proxy 控制；不生成跨线程执行调度 |
 | [Common.PTX.RunRules](../../Common/PTX/RunRules.lean) | 是 | 来源引理 | 从实际求值提取数据与状态，迁移按需复用 |
 | [Common.PTX.Scope](../../Common/PTX/Scope.lean) | 是 | 基础结构 | 被执行/字节模型使用；浮点按论文精确实数抽象 |
 | [Common.PTX.Shuffle](../../Common/PTX/Shuffle.lean) | 是 | 同步通信 | 执行及匹配规则已入组件；基础准入暂拒绝 |
@@ -435,3 +435,8 @@ Ampere实际两次复制及载荷来源、commit/wait/barrier、任意动态ldma
 Ampere同一完整一致性见证下的任意动态15指令K迭代、累加器连续性和循环寄存器保持已专项检查。只按实际需求增加通用矩阵寄存器保持证明及公共导入，不改变语义定义、Pre或22项约束。此检查点于 2026-12-03T05:24:00.041312+00:00 通过全新源码导出与完整证明回归。多轮内存/共享复用、参数恢复和端到端闭环仍缺，迁移数量保持5。
 
 Ampere同一见证下任意有限活动K前缀、真实thread/warp/lane/CTA身份及共享字节布局已专项连接；f16元素到字节的乘2及B的x2实际supplier范围已核对。此检查点于 2026-12-03T05:47:32.820609+00:00 通过完整证明回归。后续优先审查启动参数/输入语义缺口；参数恢复、共享复用内存值、最终Post及同图联合非空洞性仍缺，迁移数保持5。
+
+
+### 公共 fence 必要机制接入（完整回归通过）
+
+已有普通 acq_rel/SC fence、alias fence 及带实际字节域的双向 async-proxy fence 连接源码译码、统一准入和事件前缀保持。实际求值器、顺序/内存定义及所有异步完成规则未改；22 项共同约束全部保留。单向/受限制/tensormap/fabric/旧式 membar 形式仍明确拒绝，完整 target/ABI 及语义对应仍未认证。[接入审查](fence-integration.md)。完整隔离回归已于 2026-12-03T06:22:09.071031+00:00 通过，5 个闭环保持成立；Ampere 参数绑定阻碍仍存在。

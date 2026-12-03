@@ -20,8 +20,8 @@ theorem in_bounds_branch_admitted :
     checkFoundationProgram [⟨none,.scalar (.branch 1)⟩,exitInstruction]=.ok () := rfl
 
 theorem unreachable_unconnected_protocol_rejected :
-    checkFoundationProgram [exitInstruction,⟨none,.aliasFence⟩]=
-      .error ⟨1,"fence/proxy/alias admission has not been connected"⟩ := rfl
+    checkFoundationProgram [exitInstruction,⟨none,.proxyFence (.tensormapRelease .gpu)⟩]=
+      .error ⟨1,"directional proxy fence admission has not been connected"⟩ := rfl
 
 theorem wide_product_rejected :
     foundationScalarReason 1 (.product .wide false .w64 0 (.register 1) (.register 2))≠none := by decide

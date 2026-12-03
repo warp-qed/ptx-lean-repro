@@ -27,3 +27,9 @@
 `Execution/GeneratedExit.lean`（41 个定理）从统一执行器构造任意 geometry/profile/initial 下的退出程序执行，并给出整套 CandidateConstraints 的共同见证。布局和观察域为空，尚未经过 PTX parser；这是框架可满足性检查，不是数据值、异步计算或 kernel 迁移的完成声明。
 
 `Frontend/Lexical.lean`：32 个 rfl 定理检查 PTX 文字常量、寄存器编号/宽度和错误拒绝；尚不是完整指令解码或源码执行证明。
+
+
+支持范围接入检查新增 [Fence 源码检查](Frontend/Fence.lean)、
+[实际 Fence 控制检查](Execution/Fence.lean) 和原始 [PTX fixture](Frontend/fixtures/Fence.ptx)。
+它们验证 scope、semantics、proxy 字节域、严格拒绝、统一准入和实际状态/事件生成；
+不作为新增 Kernel 闭环或硬件语义认证。全部既有异步检查保留并在同一完整回归中重新通过。

@@ -184,8 +184,11 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .asyncWait wait =>
       if foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait then none
       else some "unsupported async-wait family, completion mode or pending count"
-  | .fence .. | .proxyFence .. | .aliasFence =>
-      some "fence/proxy/alias admission has not been connected"
+  | .fence semantics _ =>
+      if semantics==.acqRel || semantics==.sc then none
+      else some "restricted or single-direction fence admission has not been connected"
+  | .proxyFence (.async _) | .aliasFence => none
+  | .proxyFence _ => some "directional proxy fence admission has not been connected"
   | .barrier spec =>
       if foundationFullCTABarrierForm spec then none
       else some "only supported full-CTA sync barrier forms are admitted"

@@ -279,6 +279,35 @@ theorem ordinary_copy_wait_all_events_extend (s next : MachineState) (geometry :
 #print axioms ordinary_copy_wait_events_extend
 #print axioms ordinary_copy_wait_all_events_extend
 
+theorem evalFence_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle) (semantics : FenceSemantics) (scope : Scope)
+    (h : s.evalOpcode geometry thread profile environment oracle (.fence semantics scope)=.ok next) :
+    EventsExtend s next := by
+  simp only [evalOpcode,Except.ok.injEq] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+theorem evalAliasFence_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (oracle : Oracle) (h : s.evalOpcode geometry thread profile environment oracle .aliasFence=.ok next) :
+    EventsExtend s next := by
+  simp only [evalOpcode,Except.ok.injEq] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+theorem evalAsyncProxyFence_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (space : AsyncFenceSpace)
+    (h : s.evalProxyFence geometry thread environment (.async space)=.ok next) :
+    EventsExtend s next := by
+  simp only [evalProxyFence,proxyFenceRecord,pure,Except.pure,bind,Except.bind,Except.ok.injEq] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+#print axioms evalFence_events_extend
+#print axioms evalAliasFence_events_extend
+#print axioms evalAsyncProxyFence_events_extend
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -308,6 +337,12 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
         | simp [foundationOpcodeReason,foundationWgmmaWaitForm,foundationOrdinaryCopyWaitForm] at supported
   | mma16816 spec => exact evalMma16816_events_extend s next geometry thread O spec h
   | ldMatrix spec => exact evalLdMatrix_events_extend s next geometry thread environment O spec h
+  | fence semantics scope => exact evalFence_events_extend s next geometry thread profile environment O semantics scope h
+  | aliasFence => exact evalAliasFence_events_extend s next geometry thread profile environment O h
+  | proxyFence spec =>
+      cases spec with
+      | async space => exact evalAsyncProxyFence_events_extend s next geometry thread environment space h
+      | _ => simp [foundationOpcodeReason] at supported
   | barrier spec =>
       have hform : foundationFullCTABarrierForm spec=true := by
         simpa [foundationOpcodeReason] using supported

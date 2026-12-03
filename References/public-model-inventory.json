@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "21afd30be15831985cac09e92c9220eb263812e3",
+  "snapshot_base_commit": "ff437bc1a20a540b1b948805ffcb7c90d385d567",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -143,10 +143,10 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "a854e165b0ab8553e7c489213a8a7e4c193451a164e1097410301c59ad8cd5d8",
+      "source_sha256": "5d6f684d538123213db0e8365db9d4bb578c023a6b1fbf000ffb26a2b01fc224",
       "public_root_reachable": true,
       "integration_group": "统一基础准入",
-      "assessment": "统一准入保留全部同图组件约束；当前支持整数/谓词、普通 f32/f64 及 FMA、整数原子、full-CTA sync、MMA/ldmatrix、受保护 WGMMA；普通 cp.async 接入完整回归已通过；其他未接通协议显式拒绝；普通 f32/f64 二元算术、显式舍入 div 与 ex2.approx.f32 源码及准入完整回归已通过",
+      "assessment": "基础标量、普通复制、矩阵及指定 fence/alias/双向 async-proxy fence 准入；未接入协议明确拒绝；本轮完整回归通过",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Execution"
@@ -1022,7 +1022,7 @@
       "source_sha256": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
       "public_root_reachable": true,
       "integration_group": "同步通信",
-      "assessment": "执行及匹配规则已入组件；基础准入暂拒绝",
+      "assessment": "双向 async proxy fence 已接入源码、公共求值和统一准入，保留 all/global/shared CTA/cluster 字节域；单向 tensormap/restricted/fabric 形式仍未准入",
       "semantic_correspondence_certified": false,
       "imports": [
         "Common.PTX.Memory"
@@ -1094,9 +1094,9 @@
       "module": "Common.PTX.RunEventRules",
       "path": "Common/PTX/RunEventRules.lean",
       "integration_group": "来源引理",
-      "assessment": "从已准入的实际 step/run 推得事件前缀保留，覆盖基础指令、同步 MMA 及 ldmatrix；不施加跨线程全局执行序",
+      "assessment": "已准入实际 step/run 的事件前缀保持，包括新开放 fence/alias/双向 async-proxy 控制；不生成跨线程执行调度",
       "semantic_correspondence_certified": false,
-      "source_sha256": "7ce2295081a710c049104f241582da0f522ae406a67ed8ca28a538713747145b",
+      "source_sha256": "bf6f66f262c973e95d2592f56447f8ce063bad6f557b710a503ed40734601fcc",
       "public_root_reachable": true,
       "imports": [
         "Common.PTX.Admission",
@@ -1544,7 +1544,7 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T05:47:32.820609+00:00",
+  "last_full_regression_utc": "2026-12-03T06:22:09.071031+00:00",
   "current_tree_revalidation_pending": false,
   "status_note": "Imports/reachability refreshed from source; stale blanket WGMMA/cp.async rejection descriptions corrected against the existing published Admission and integration table. Stage105 full validation passed 2026-12-03T05:24:00.041312+00:00; no semantic definitions changed."
 }

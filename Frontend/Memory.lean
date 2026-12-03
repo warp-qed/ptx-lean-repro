@@ -6,6 +6,7 @@ import Frontend.Wgmma
 import Frontend.MBarrier
 
 import Frontend.CTABarrier
+import Frontend.Fence
 
 namespace PTX.Model.Source
 
@@ -141,6 +142,7 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   match opcodeTokens opcode with
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
   | "atom" :: _ => decodeScalarAtomic env opcode operands
+  | "fence" :: _ | "membar" :: _ => decodeFenceOpcode opcode operands
   | "mma" :: _ => decodeMma16816Opcode env opcode operands
   | "wgmma" :: _ => decodeWgmmaOpcode env opcode operands
   | "fma" :: _ | "ex2" :: _ => decodeEntryRealOpcode env opcode operands
