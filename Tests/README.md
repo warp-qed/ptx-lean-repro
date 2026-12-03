@@ -33,3 +33,9 @@
 [实际 Fence 控制检查](Execution/Fence.lean) 和原始 [PTX fixture](Frontend/fixtures/Fence.ptx)。
 它们验证 scope、semantics、proxy 字节域、严格拒绝、统一准入和实际状态/事件生成；
 不作为新增 Kernel 闭环或硬件语义认证。全部既有异步检查保留并在同一完整回归中重新通过。
+
+
+[实际参数依赖诊断](Execution/ParameterBootstrap.lean) 与
+[共同一致性证明](Execution/ParameterConsistency.lean) 使用真实 step/run、
+实际 8/4 字节竞争和同一组全部 22 项约束。
+它们不是论文应用 Pre 下的反例；不增加 Kernel 迁移计数或修改公共语义。

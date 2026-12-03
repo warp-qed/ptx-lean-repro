@@ -1,5 +1,5 @@
 {
-  "snapshot_base_commit": "ff437bc1a20a540b1b948805ffcb7c90d385d567",
+  "snapshot_base_commit": "29b51a7a95ecaaf5f086c2badbd9a045a0370d5e",
   "audit_kind": "All public Common namespace modules including the root entry: dependencies, dispatch, protocol assembly and admitted capabilities; not PTX correspondence certification.",
   "modules": [
     {
@@ -1544,7 +1544,7 @@
       ]
     }
   ],
-  "last_full_regression_utc": "2026-12-03T06:22:09.071031+00:00",
+  "last_full_regression_utc": "2026-12-03T07:10:18.088453+00:00",
   "current_tree_revalidation_pending": false,
   "status_note": "Imports/reachability refreshed from source; stale blanket WGMMA/cp.async rejection descriptions corrected against the existing published Admission and integration table. Stage105 full validation passed 2026-12-03T05:24:00.041312+00:00; no semantic definitions changed."
 }
