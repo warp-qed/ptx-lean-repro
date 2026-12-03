@@ -106,3 +106,17 @@ HistoryProof.lean 将同一完整见证下的实际15步迭代归纳为任意有
 参数恢复与全局noMixed的依赖仍是通用启动输入语义问题。后续优先审查这一核心缺口，不把已完成的条件化轨迹/布局证明当作最终GEMM正确性。
 
 Ampere同一见证下任意有限活动K前缀、真实thread/warp/lane/CTA身份及共享字节布局已专项连接；f16元素到字节的乘2及B的x2实际supplier范围已核对。此检查点于 2026-12-03T05:47:32.820609+00:00 通过完整证明回归。后续优先审查启动参数/输入语义缺口；参数恢复、共享复用内存值、最终Post及同图联合非空洞性仍缺，迁移数保持5。
+
+
+## 实际写入区域与条件化参数恢复
+
+WriteSpacesProof.lean 对公共解释器的任意有限执行证明：写事件仅来自全局 store
+或本 CTA 的 cp.async 共享写入。结合本例实际物理 layout，任何写事件都不能写到
+参数分配 3；此结论不依赖 Pre、Consistent、正确参数值或无竞争假设。
+ldmatrix 只生成读取，MMA、完整 CTA barrier、copy commit/wait 不增加数据写入。
+
+ParameterValueProof.lean 从同一完整候选图的 EnabledMemoryLaws 恢复六个实际
+ld.param 值及 PC6 的六个寄存器，并由原 Pre 对应到 A/B/C/M/N/K。**这里仍有显式
+EnabledMemoryLaws 前提**，不能把这组结论当成 Consistent 已自动保证参数正确。
+尚缺从 Ampere 原统一约束无循环地建立这一前提；原 Pre 和 22 项约束未改。
+以上新增证明与全部既有证明于 2026-12-03T08:00:32.127229+00:00 通过完整隔离回归，仅依赖三条标准公理。
