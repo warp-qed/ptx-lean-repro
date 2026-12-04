@@ -1556,22 +1556,23 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "9dac57a67cf95e6898dce78dc4f6cd4efb566db8",
-    "checked_at_utc": "2026-12-04T03:31:16.814579+00:00",
+    "base": "59d8c1a9e63381855900373fc5f680affc82198d",
+    "checked_at_utc": "2026-12-04T04:21:26.434205+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof.lean imports the checked partial proof basis; original four declarations retained",
+    "only_existing_lean_change": "Hopper Proof entry adds source/history/generation proof imports; original four declarations retained",
     "original_same_graph_candidate_constraints": 22,
-    "new_proof_modules": 19,
+    "new_kernel_specific_proof_modules": 18,
+    "new_common_modules": 0,
     "not_a_semantic_faithfulness_certificate": true
   },
   "admission_source_sha256": "9d2c14d5cb92b2f31953cb09b5846f2883d02cf7bea1dcf1136b021d99c032e5",
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T03:24:10.033215+00:00",
-  "validation_mode": "Exact-hash full-model576 prefix plus positive new proof checks and exhaustive incremental audit599",
+  "checked_at_utc": "2026-12-04T04:19:31.724401+00:00",
+  "validation_mode": "Common145 module sources unchanged; kernel-only actual source/history ordinal proof extension checked with exhaustive audit628. Full model576 retained, no new empty-cache regression claimed.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

@@ -68,11 +68,25 @@ $$
 \mathrm{primary}+1=A+\mathrm{pending}.
 $$
 
-这里遍历的是该不透明 barrier 对象已有的控制历史，没有给普通GPU内存增加SC顺序。A 尚未证明等于某一循环轮次对应的到达数；因此，不能据此把 parity 相同的等待与某个 tile 代次直接等同。
+这里遍历的是该不透明 barrier 对象已有的控制历史，没有给普通GPU内存增加SC顺序。下述扩展已将A连接到真实producer源码的到达序号，并在加载到的T满足原范围界时推出producer arrive的tile代数。consumer wait与它自己所需tile的匹配仍未证明；parity相同仍不足以认定该匹配。
+
+31. [BarrierArrivalPhaseProof](BarrierArrivalPhaseProof.lean)、[BarrierArrivalOrderProof](BarrierArrivalOrderProof.lean)、[SourceHistoryOrderProof](SourceHistoryOrderProof.lean)：实际arrive消耗唯一pending到达，因此其主阶段等于此前实际arrive数；同一对象中arrive的历史顺序与真实producer指令顺序相同，每个主阶段最多一个arrive。成功wait时可能已有下一阶段的arrive，故精确公式是selected+2=A+pending，不能直接使用A−1。
+32. [SourceArrivalBaseProof](SourceArrivalBaseProof.lean)、[SourceArrivalEntryProof](SourceArrivalEntryProof.lean)、[SourceArrivalLoopProof](SourceArrivalLoopProof.lean)、[SourceArrivalOutputProof](SourceArrivalOutputProof.lean)：对实际完整执行的事件列表做保序投影。初始两个arrive精确位于动态指令13/16，随后只在真实refill分支发出；TMA、WGMMA、任意有限次轮询及输出不增加program-agent arrive。非producer没有arrive。它们没有产生新的异步测试程序。
+33. [SourceArrivalClockProof](SourceArrivalClockProof.lean)、[SourceArrivalProjectionOrderProof](SourceArrivalProjectionOrderProof.lean)：每个refill的指令编号来自实际runState且严格位于该次迭代内；完整源码投影严格递增。日志没有另行选择一组期望时钟。
+34. [SourceArrivalLookupProof](SourceArrivalLookupProof.lean)、[SourceArrivalGraphProof](SourceArrivalGraphProof.lean)、[SourceArrivalHistoryProjectionProof](SourceArrivalHistoryProjectionProof.lean)、[SourceArrivalHistoryBijectionProof](SourceArrivalHistoryBijectionProof.lean)、[SourceArrivalHistoryRankProof](SourceArrivalHistoryRankProof.lean)：同一物理对象的控制历史arrive投影与实际producer源码投影逐项相等，排除遗漏、重复和重排；因此实际primary正是该arrive在源码对象序列中的序号。
+35. [SourceGenerationProof](SourceGenerationProof.lean)、[SourceGenerationStageRankProof](SourceGenerationStageRankProof.lean)、[SourceGenerationBindingProof](SourceGenerationBindingProof.lean)：当实际加载字T满足2≤T≤2^27时，源码产生的tile标签严格为0,…,T−1。真实对象位于物理分配6的4608/4616，标签g选择g%2阶段，过滤到该对象后g的序号为⌊g/2⌋。t+2的32位不回绕条件由加载字范围明确推出，没有忽略回绕。
+36. [ProducerGenerationPhaseProof](ProducerGenerationPhaseProof.lean)：将上述结果合到同一实际图及原22项约束，得到每个实际producer arrive的
+
+$$
+\mathrm{stage}(g)=g\bmod2,\qquad
+\mathrm{primary}(\mathrm{arrive}_g)=\lfloor g/2\rfloor.
+$$
+
+这里的T是实际加载字，不是未经证明便替换成Pre的启动参数。范围界是局部定理中明确列出的未消除义务，没有加进Pre或Consistent。该结论也没有把consumer wait、TMA完成或共享读值自动绑定到g。
 
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
-下一步连接各轮 TMA 完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
+下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
 
 ## 存在性与附加结论
 
@@ -89,3 +103,5 @@ $$
 最新检查：2026-12-04T00:35:15.562002+00:00 的全新缓存回归检查全部项目Lean源及传递公理；2026-12-04T00:46:32.452508+00:00 的Python→Lean源码边界检查通过。此结果验证上述部分证明，并未建立原矩阵Post或逐Pre非空洞性。
 
 控制历史证明扩展于2026-12-04T03:24:10.033215+00:00通过当前Proof入口及全项目传递公理审计，仅使用Lean标准三项公理。底层执行、前端、测试与原Kernel规约按精确哈希复用2026-12-04T02:22:03.519337+00:00的全新缓存模型回归；22项源码边界检查完成于2026-12-04T02:33:33.488302+00:00，其131个可达编译输入保持原哈希。这里记录的是增量证明检查，并未重新执行源码fixtures或建立原矩阵Post/逐Pre非空洞性。
+
+源码/控制历史代数扩展于2026-12-04T04:19:31.724401+00:00通过当前Proof入口与全项目传递公理审计；本批18个源码模块均按固定哈希逐项检查。底层完整模型回归仍为stage576，既有22项源码边界结果通过131个可达编译输入的哈希复核复用；这是增量证明验证，并非新空缓存全量回归。原矩阵Post和逐Pre共同非空洞性仍未完成。

@@ -5,6 +5,8 @@ import Kernels.HopperMatmul.BarrierHistoryCountProof
 import Kernels.HopperMatmul.WgmmaDotUpdateProof
 import Kernels.HopperMatmul.ComputeAcquirePhaseProof
 import Kernels.HopperMatmul.PreSatisfiabilityProof
+import Kernels.HopperMatmul.SourceArrivalGraphProof
+import Kernels.HopperMatmul.ProducerGenerationPhaseProof
 
 /- Checked partial proof entry. Original matrix Post and joint nonvacuity remain incomplete. -/
 namespace HopperMatmul

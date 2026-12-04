@@ -3633,15 +3633,14 @@
     "current_unified_extension_revalidation_stage": 576,
     "remaining": [
       "launch parameter/noMixed bootstrap",
-      "actual object-history arrival count vs source iteration and selected phase",
-      "selected barrier phase vs tile generation and TMA writes",
-      "actual shared read RF/value/untainted input",
+      "consumer wait vs its intended tile and TMA writes/completion",
+      "actual shared read RF/value/untainted input and safe stage reuse",
       "all-slice matrix accumulation",
       "Observer Post",
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T03:24:10.033215+00:00",
+    "checked_at_utc": "2026-12-04T04:19:31.724401+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -3651,10 +3650,20 @@
     "history_arrival_count_bound_to_loop_ordinal": false,
     "partial_proof_entry": "Kernels/HopperMatmul/Proof.lean",
     "control_history_proof_scope": "Actual finite Complete source runs and same-graph original protocol witness; no new Pre, input/Oracle rule or CandidateConstraints. This does not prove matrix Post, data validity, hardware UB freedom or nonvacuity.",
-    "latest_control_proof_incremental_audit": 599,
+    "latest_control_proof_incremental_audit": 628,
     "control_history_incremental_audit_passed": true,
     "control_history_full_model_basis_stage": 576,
-    "control_history_validation_mode": "19 exact-hash positive new source checks, imported Proof entry, exhaustive current-project audit; reuse unchanged full576model and source-export22 inputs"
+    "control_history_validation_mode": "18 exact-hash positive kernel-specific proof modules, updated Proof and exhaustive current-project audit; full576 and source-export22 exact-prefix reuse",
+    "actual_source_arrival_ordered_projection": true,
+    "actual_same_object_history_equals_source_arrival_list": true,
+    "actual_primary_equals_source_object_arrival_ordinal": true,
+    "producer_phase_equals_loaded_tile_div2": {
+      "proved": true,
+      "loaded_word_bounds": "2 <= actual_loaded_T <= 2^27",
+      "bound_to_original_pre_parameter": false,
+      "consumer_wait_tile_matching": false
+    },
+    "history_arrival_count_bound_to_loop_ordinal_note": "Source ordinal proved unconditionally for actual Complete runs; producer tile/2 phase requires explicit actual-loaded-T bounds; originalPre parameter and consumer tile binding remain incomplete."
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",
