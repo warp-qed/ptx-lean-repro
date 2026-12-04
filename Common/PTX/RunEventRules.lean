@@ -1,3 +1,4 @@
+import Common.PTX.BulkUnifiedFrameRules
 import Common.PTX.Admission
 import Common.PTX.CpAsyncDataRules
 import Common.PTX.BarrierDataRules
@@ -374,6 +375,22 @@ theorem evalTma2D_events_extend (s next : MachineState) (geometry : LaunchGeomet
 
 #print axioms evalTma2D_events_extend
 
+theorem evalBulkCommit_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle)
+    (h : s.evalOpcode geometry thread profile environment O (.asyncCommit .bulkCopy)=.ok next) :
+    EventsExtend s next := by
+  simp only [evalOpcode,Except.ok.injEq] at h
+  subst next
+  exact ⟨_,rfl⟩
+
+theorem evalBulkWait_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
+    (O : Oracle) (pending : Nat) (completion : AsyncCompletionKind)
+    (h : s.evalOpcode geometry thread profile environment O (.asyncWait ⟨.bulkCopy,pending,completion⟩)=.ok next) :
+    EventsExtend s next := by
+  cases completion <;> simp [evalOpcode] at h <;> subst next <;> exact ⟨_,rfl⟩
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -388,6 +405,8 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | tma2D spec => exact evalTma2D_events_extend s next geometry thread environment O spec h
   | mbarrier spec => exact evalMBarrier_events_extend s next geometry thread environment O spec h
   | cpAsync spec => exact ordinary_copy_events_extend s next geometry thread environment O spec h
+  | bulkCopy spec => exact evalBulkCopy_events_extend s next geometry thread environment O spec h
+  | copyMBarrier spec => exact evalCopyMBarrier_events_extend s next geometry thread environment spec h
   | copyWaitAll => exact ordinary_copy_wait_all_events_extend s next geometry thread profile environment O h
   | wgmma spec => exact evalWgmma_events_extend s next geometry thread environment O spec h
   | wgmmaFence => exact evalWgmmaFence_events_extend s next geometry thread profile environment O h
@@ -396,14 +415,15 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
       all_goals first
         | exact evalWgmmaCommit_events_extend s next geometry thread profile environment O h
         | exact ordinary_copy_commit_events_extend s next geometry thread profile environment O h
-        | simp [foundationOpcodeReason] at supported
+        | exact evalBulkCommit_events_extend s next geometry thread profile environment O h
   | asyncWait wait =>
       rcases wait with ⟨family,pending,completion⟩
       cases family <;> cases completion
       all_goals first
         | exact evalWgmmaWait_events_extend s next geometry thread profile environment O pending h
         | exact ordinary_copy_wait_events_extend s next geometry thread profile environment O pending h
-        | simp [foundationOpcodeReason,foundationWgmmaWaitForm,foundationOrdinaryCopyWaitForm] at supported
+        | exact evalBulkWait_events_extend s next geometry thread profile environment O pending _ h
+        | simp [foundationOpcodeReason,foundationWgmmaWaitForm,foundationOrdinaryCopyWaitForm,foundationBulkWaitForm] at supported
   | mma16816 spec => exact evalMma16816_events_extend s next geometry thread O spec h
   | ldMatrix spec => exact evalLdMatrix_events_extend s next geometry thread environment O spec h
   | fence semantics scope => exact evalFence_events_extend s next geometry thread profile environment O semantics scope h
@@ -416,7 +436,6 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
       have hform : foundationFullCTABarrierForm spec=true := by
         simpa [foundationOpcodeReason] using supported
       exact evalBarrier_events_extend s next geometry thread spec hform h
-  | _ => simp [foundationOpcodeReason] at supported
 
 theorem step_events_extend (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)

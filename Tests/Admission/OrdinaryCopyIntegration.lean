@@ -54,8 +54,9 @@ theorem synchronized_universal_correctness (profile : MachineProfile)
 theorem copy_read_completion_rejected :
     foundationOpcodeReason 1 (.asyncWait ⟨.copy,0,.read⟩)≠none := by decide
 
-theorem bulk_still_explicitly_rejected :
-    foundationOpcodeReason 1 (.asyncCommit .bulkCopy)≠none := by decide
+/-- The former temporary rejection becomes acceptance after generic bulk-group integration. -/
+theorem bulk_group_commit_admitted :
+    foundationOpcodeReason 1 (.asyncCommit .bulkCopy)=none := rfl
 
 #print axioms weak_kernel_admitted
 #print axioms synchronized_kernel_admitted
@@ -63,5 +64,5 @@ theorem bulk_still_explicitly_rejected :
 #print axioms synchronized_retained_witness_consistent
 #print axioms synchronized_universal_correctness
 #print axioms copy_read_completion_rejected
-#print axioms bulk_still_explicitly_rejected
+#print axioms bulk_group_commit_admitted
 end PTX.Tests.OrdinaryCopyUnifiedAdmission

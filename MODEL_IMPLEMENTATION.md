@@ -1,12 +1,12 @@
 # 完整论文模型重建
 
-当前统一公共模型已闭环 **5 个 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性、独立 Pre 可满足性；论文应用完成 **4/7 类**。剩余为 Ampere、Hopper 和三 Kernel MoE。完整论文模型及 PTX 语义对应仍未认证。
+当前统一公共模型已闭环 **8 个实际 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention，以及 MoERouting、MoEExperts、MoECombine。各自具有全称正确性、逐原 Pre 的同图一致且完成执行见证和独立 Pre 可满足性。实际三阶段 MoEPipeline另有组合证书，不重复计为Kernel；论文应用完成 **5/7 类**，Ampere与Hopper尚未闭环。完整论文模型及PTX语义对应仍未认证。
 
-当前状态：**完整论文复现仍在进行；TwoThreadAdd、SimpleMegakernel 与 Elementwise 已在统一公共模型当前准入范围内完成全称正确性、每个 Pre 输入的非空洞性和 Pre 可满足性证明。**
+当前状态：**完整论文复现仍在进行；上述8项已在统一公共模型当前准入范围内闭环，其他组件与应用状态逐项保留。**
 
 公共 Consistent 将静态 KernelAdmitted 与原 ComponentConsistent 组合，保留同一图上的全部 22 个 CandidateConstraints 字段；未接入的指令/协议明确拒绝。基础、MMA、ldmatrix、WGMMA 和顺序组合的已开放范围见 model-status.json，不能把这些范围等同于论文全部机制已完成。Elementwise 的源码/ABI/准入/Pre 可满足性及实际轨迹已通过完整回归；全称正确性已通过完整回归，每输入非空洞性和联合定理已通过完整回归。所有专用文件保存在其独立 Kernel 目录。
 
-下文按阶段保留实现记录；较早的“尚未迁移”“尚无 Consistent”等状态只描述当时进度，以本页当前状态和 model-status.json 为准。
+下文按阶段保留实现记录；较早的“尚未迁移”“尚无 Consistent”等状态只描述当时进度，以本页当前状态和 model-status.json 为准。论文对应、ISA范围与信任边界分别见 [PAPER_MAPPING.md](PAPER_MAPPING.md)、[ISA_MAPPING.md](ISA_MAPPING.md) 和 [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md)。
 
 本次目标是独立实现论文的完整建模范围，尽可能贴近其公开描述。作者原始 Lean 工程未在本次检查的作者官网、论文链接和公开组织仓库中找到，因此这是依据论文和固定规范进行的独立实现，不能声称与作者源码逐行相同。
 
@@ -62,7 +62,7 @@
 
 固定来源见 [References/sources.lock.json](References/sources.lock.json)。旧实例与论文的对照保留在 [SimpleMegakernel/PAPER_AUDIT.md](Kernels/SimpleMegakernel/PAPER_AUDIT.md)，它描述的是旧模型，不是本次完整模型的完成证明。
 
-源版本固定在论文使用的 PTX 9.4。NVIDIA 当前网页已经是 9.5；新增语义若参考了其他版本，必须显式记录差异。NVIDIA 2019/2022 开源研究模型用于交叉核对，不能直接当作 9.4 的完整替代实现。
+源版本固定在论文使用的 PTX 9.4。不以未固定版本的最新网页替换基准；新增语义若参考了其他版本，必须显式记录差异。NVIDIA 2019/2022 开源研究模型用于交叉核对，不能直接当作 9.4 的完整替代实现。
 
 Mathlib 固定在 v4.35.0 对应提交。取得官方缓存失败时，从固定源代码在项目内构建；不会借用其他项目的环境或构建目录。
 

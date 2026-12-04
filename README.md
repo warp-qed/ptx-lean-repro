@@ -2,9 +2,9 @@
 
 **完整论文模型仍在复现中。** 当前统一公共模型已闭环 **8 个实际 Kernel**：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention，以及 MoERouting、MoEExperts、MoECombine。各自均有全称正确性、逐 Pre 同图一致且完成执行的非空洞性和独立 Pre 可满足性。实际三阶段 MoE 另有组合证书，不重复计入 Kernel 数；论文应用完成 **5/7 类**。剩余为 Ampere、Hopper；完整论文模型及 PTX 语义对应仍未认证。
 
-实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。
+实施范围、模块状态和后续验收见 [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md)。论文对应见 [PAPER_MAPPING.md](PAPER_MAPPING.md)，指令范围见 [ISA_MAPPING.md](ISA_MAPPING.md)，信任与外部假设见 [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md)。
 
-基础统一 Consistent 与两个旧 Kernel 的迁移闭环已通过完整回归，当前推进必要机制与其余论文应用；见[公共模型接入审查](References/reviews/public-model-integration.md)。
+基础统一 Consistent 与两个旧 Kernel 的迁移闭环已通过完整回归，当前推进必要机制与其余论文应用；见[公共模型接入审查](References/reviews/public-model-integration.md)。新增的公共模块逐项接入范围见[统一模型接入审查](References/reviews/unified-model-connection.md)，模块导入可达性单列于[模块清单](References/reviews/public-model-module-audit.json)。
 
 以 [Formalizing PTX in Lean to Prove GPU Kernel Correctness](https://arxiv.org/abs/2611.04447) 为方法背景，逐个实现 PTX kernel 的 Lean 证明。各 kernel 的说明围绕具体计算、程序约束和证明步骤展开。
 
@@ -24,6 +24,8 @@
 两个已迁移目录的 UnifiedKernel/UnifiedProof 使用公共 step、Consistent 和 Observer；旧局部文件保留供对照。MMA、ldmatrix、受保护 WGMMA 与顺序组合已接入；普通 f32/f64 访存、move、普通 FMA、二元算术及 ex2.approx.f32 已接通并通过完整回归。其他必要协议/应用及完整语义对应仍未完成。未进行 ptxas 汇编或 GPU 实机运行。
 
 AmpereTiledMatmul 的原 Pre 诊断仍阻止全称正确性闭环，Hopper 应用也尚未完成；两者均未计入迁移数量。
+
+[HopperMatmul](Kernels/HopperMatmul/README.md) 已保存独立68指令PTX及其同目录的规约、实际轨迹和部分证明。当前得到所有实际WGMMA事件的寄存器安全、描述符/操作数绑定、带明确内存前提的点积更新，以及成功acquire wait对应已完成mbarrier阶段；原始矩阵Post、tile与阶段的完整对应及逐Pre非空洞性尚未完成。源码与论文报告98条指令不同，未宣称作者源码身份相同。
 
 MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
 
@@ -182,3 +184,12 @@ Tests/Admission/TmaIntegration.lean 复用原 TMA 数据及 polling consumer 的
 
 此项于 2026-12-03T09:25:11.361653+00:00 通过全新源码导出、全部旧证明与公理依赖回归。已迁移 Kernel 仍为 5，Ampere 参数/noMixed 依赖及论文其余
 应用闭环仍未完成。
+
+
+## 线性 bulk 与既有组件的统一复用
+
+原有四条线性bulk路线、copy-mbarrier和bulk-group commit/full-wait/read-wait已接入统一准入与实际运行事件保持。准入检查保留路线、作用域、完成方式及cache组合限制，求值器继续检查动态大小、对齐、范围和所属对象；缺失barrier、错误完成方式或未支持的限定符不会退化成普通copy。
+
+AdmissionCompatibility.lean证明旧准入程序仍可准入，已有ComponentConsistent证书保留同一执行图、关系与匹配见证。Consistent仍为KernelAdmitted与ComponentConsistent的合取，原22项约束及既有异步语义未删减。此接入没有新增异步测试程序、Observer或存在性见证；原有仅组件级的bulk fixture仍只计组件证据。
+
+本批冻结检查状态以validation.json为准；完整论文/PTX语义对应尚未认证。上文历史检查点中的“尚未开放”仅描述该检查时刻，当前范围以本节及model-status.json为准。

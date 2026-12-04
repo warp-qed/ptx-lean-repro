@@ -29,3 +29,8 @@ import Kernels.MoEPipeline.StageBindingsProof
 import Kernels.MoEExperts.NonvacuityProof
 import Kernels.MoEExperts.FrameProof
 import Kernels.MoEPipeline.PreSatisfiabilityProof
+
+-- Independently reconstructed Hopper work: partial proof basis only; no final Post/nonvacuity yet.
+import Kernels.HopperMatmul.Proof
+import Kernels.HopperMatmul.PreSatisfiabilityProof
+import Kernels.HopperMatmul.ComputeAcquirePhaseProof

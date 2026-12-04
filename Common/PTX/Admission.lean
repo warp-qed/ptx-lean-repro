@@ -162,6 +162,21 @@ def foundationTma2DForm (spec : Tma2DInstruction) : Bool :=
   (spec.destinationSpace==.sharedCTA || spec.destinationSpace==.sharedCluster) &&
     (spec.barrierSpace==.generic || spec.barrierSpace==.sharedCTA || spec.barrierSpace==.sharedCluster)
 
+/-- Non-tensor, non-multicast bulk forms represented by the retained evaluator.
+Dynamic alignment, size, ranges and owners remain evaluator checks. -/
+def foundationBulkCopyForm (spec : BulkCopyInstruction) : Bool :=
+  (match spec.semantics with
+    | .weak=>true
+    | .relaxed scope=>if spec.route==.ctaToCluster then scope==.cta || scope==.cluster else true) &&
+  (if spec.route==.ctaToGlobal then spec.barrier.isNone
+   else spec.barrier.any (fun pair=>pair.1==.generic || pair.1==.sharedCTA || pair.1==.sharedCluster)) &&
+  (if spec.route==.ctaToCluster then spec.cachePolicy.isNone else true)
+
+def foundationCopyMBarrierForm (spec : CopyMBarrierInstruction) : Bool :=
+  spec.space==.generic || spec.space==.sharedCTA
+
+def foundationBulkWaitForm (wait : AsyncWait) : Bool := wait.family==.bulkCopy
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -182,8 +197,10 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationOrdinaryCopyForm spec then none
       else some "unsupported ordinary cp.async cache/size combination"
   | .copyWaitAll => none
-  | .bulkCopy .. | .copyMBarrier .. =>
-      some "bulk/copy-mbarrier protocol admission has not been connected"
+  | .bulkCopy spec =>
+      if foundationBulkCopyForm spec then none else some "unsupported bulk-copy route, completion or scope form"
+  | .copyMBarrier spec =>
+      if foundationCopyMBarrierForm spec then none else some "unsupported copy-mbarrier state space"
   | .tma2D spec =>
       if foundationTma2DForm spec then none else some "unsupported incoming tiled 2D TMA state space"
   | .wgmma spec =>
@@ -193,10 +210,9 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationMmaForm spec then none else some "unsupported synchronous m16n8k16 form"
   | .ldMatrix spec =>
       if foundationLdMatrixForm spec then none else some "unsupported m8n8.b16 ldmatrix form"
-  | .asyncCommit .wgmma | .asyncCommit .copy => none
-  | .asyncCommit _ => some "bulk async group admission has not been connected"
+  | .asyncCommit _ => none
   | .asyncWait wait =>
-      if foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait then none
+      if foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait || foundationBulkWaitForm wait then none
       else some "unsupported async-wait family, completion mode or pending count"
   | .fence semantics _ =>
       if semantics==.acqRel || semantics==.sc then none

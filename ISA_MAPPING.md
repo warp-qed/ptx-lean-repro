@@ -1,0 +1,42 @@
+# PTX ISA 范围与实现对应
+
+规范基准固定为 [PTX ISA 9.4 / CUDA 13.4.2](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)，来源哈希见 [sources.lock.json](References/sources.lock.json)。本页列出当前明确表示或拒绝的形式；不是“整个 ISA 已完成”的清单。通过 Lean 检查与证明模型包含真实 PTX 行为分别记录。
+
+论文§5.1的目标是81个固定限定符形式，作者未公开逐项清单；本页不以构造器数量冒充一一覆盖。tcgen05与cluster级分布式共享内存等属于论文列出的未来扩展。
+
+所有指令最终使用 [Unified](Common/PTX/Unified.lean) 的同一解释器；[Admission](Common/PTX/Admission.lean) 检查完整程序，包括不可达指令。组件存在、通过统一准入、满足全部协议、完成 Kernel 证书是四个不同阶段。实际检查日期见 validation.json。
+
+## 数据与执行
+
+| 固定规范位置 | 当前形式与实现 | 代表检查 | 已知差异或未完成项 |
+| --- | --- | --- | --- |
+| §8.2、§8.3，字节与状态空间 | [Address](Common/PTX/Address.lean)、[Addressing](Common/PTX/Addressing.lean)、[Memory](Common/PTX/Memory.lean)：虚实地址、generic 窗口、空间所有者、对齐/范围/分配检查 | [OrdinarySpaces](Tests/MemoryModel/OrdinarySpaces.lean) | 全架构地址转换/窗口及完整 module/ABI 验证未完成；这些定义不等于接入全部 cvta 等源码指令。 |
+| §9.7.10.8、§9.7.10.11，普通 ld/st | 标量整数/raw 1/2/4/8B 与 f32/f64；[Memory](Common/PTX/Memory.lean)、[Frontend/Memory](Frontend/Memory.lean) | [Memory frontend](Tests/Frontend/Memory.lean)、[MemoryDataRules](Common/PTX/MemoryDataRules.lean) | 普通 wide/vector、packed 分量与 subword load 的较宽物理寄存器扩展尚未完整接入；volatile、acquire/release、只读空间等由实际形式检查限制。 |
+| §9.7 标量、谓词与控制流 | [Arithmetic](Common/PTX/Arithmetic.lean)、[Instruction](Common/PTX/Instruction.lean)、[Machine](Common/PTX/Machine.lean)、[Frontend/Scalar](Frontend/Scalar.lean)、[Frontend/Predicate](Frontend/Predicate.lean) | [Scalar](Tests/Frontend/Scalar.lean)、[RealPredicate](Tests/Execution/RealPredicate.lean) | 当前准入主要为16/32/64位整数及列明的精确实数形式；未知格式/FTZ/饱和等不会静默剥离。不是全部算术指令支持声明。 |
+| §9.7.10.24，cvt | [IntegerConversion](Common/PTX/IntegerConversion.lean)、[Frontend/IntegerConversion](Frontend/IntegerConversion.lean)：16/32/64位整型扩展/截断 | [IntegerConversion](Tests/Execution/IntegerConversion.lean) | 浮点转换、饱和与其他未表示形式仍拒绝；真实数值舍入未建立。 |
+| §9.7.15.5，atom | [Atomic](Common/PTX/Atomic.lean)、[AtomicDataRules](Common/PTX/AtomicDataRules.lean)：标量整型操作、实际 RMW 读写 | [RMWCommunication](Tests/MemoryModel/RMWCommunication.lean)、[SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 浮点/packed/vector 原子与完整 red 不在当前准入范围；合法类型/操作组合仍须通过形式检查。 |
+| §8.2.4–§8.2.5，vector/packed 访问 | [Finite](Common/PTX/Finite.lean)、[Packing](Common/PTX/Packing.lean) 及 ldmatrix/WGMMA 等具体分解 | [LdMatrixUnusedRow](Tests/Execution/LdMatrixUnusedRow.lean) | 普通向量/packed 指令尚未完整接入；异步 copy 的粗粒度访问与规范包含关系待复核。不得把一般向量访问固定成唯一分量顺序。 |
+
+## 同步、异步与矩阵
+
+| 固定规范位置 | 当前形式与实现 | 代表检查 | 已知差异或未完成项 |
+| --- | --- | --- | --- |
+| §9.7.15.1，bar/barrier | full-CTA sync；[Barrier](Common/PTX/Barrier.lean)、[BarrierDataRules](Common/PTX/BarrierDataRules.lean)、[Frontend/Barrier](Frontend/CTABarrier.lean) | [BarrierInvocation](Tests/MemoryModel/BarrierInvocation.lean)、[CTABarrier](Tests/Execution/CTABarrier.lean) | named count、arrive/reduction 不通过当前统一准入；cluster barrier 没有伪装成 CTA barrier。 |
+| §9.7.10.6，shfl.sync | up/down/bfly/idx；[Shuffle](Common/PTX/Shuffle.lean)、[Frontend/Shuffle](Frontend/Shuffle.lean) | [Shuffle frontend](Tests/Frontend/Shuffle.lean) | 保留成员掩码、clamp、可选谓词输出；旧 shfl 及未知修饰符拒绝。shuffle 不提供内存 sw。 |
+| §9.7.15.4，fence / proxy / alias | acq_rel/sc 与双向 async/alias；[ProxyFenceMachine](Common/PTX/ProxyFenceMachine.lean)、[ProxyOrdering](Common/PTX/ProxyOrdering.lean)、[Frontend/Fence](Frontend/Fence.lean) | [Fence execution](Tests/Execution/Fence.lean)、[ProxyCTA](Tests/MemoryModel/ProxyCTA.lean)、[DirectionalProxy](Tests/MemoryModel/DirectionalProxy.lean) | 方向性 tensormap release/acquire 有执行/关系组件，已发布准入仍拒绝；其128B实际范围连接正在隔离开发。sync/op_restrict、fabric、单方向普通 fence 等仍未完整接入。 |
+| §9.7.10.28.3.1，cp.async | ca 4/8/16B、cg 16B、full/partial/ignore 源；[AsyncCopy](Common/PTX/AsyncCopy.lean)、[CpAsyncDataRules](Common/PTX/CpAsyncDataRules.lean) | [CpAsyncData](Tests/Execution/CpAsyncData.lean)、[CpAsyncWeak](Tests/Execution/CpAsyncWeak.lean)、[OrdinaryCopyIntegration](Tests/Admission/OrdinaryCopyIntegration.lean) | 保留弱数据访问、padding 和 issuer 外异步身份；访问粒度对应未认证。copy 的 .read wait 不能冒充 full wait。 |
+| §9.7.10.28.4.1，线性 cp.async.bulk | 四条线性路线与合法 weak/relaxed 组合；[BulkCopy](Common/PTX/BulkCopy.lean)、[BulkCompletion](Common/PTX/BulkCompletion.lean)、[BulkUnifiedFrameRules](Common/PTX/BulkUnifiedFrameRules.lean) | [BulkGroup](Tests/Execution/BulkGroup.lean)、[BulkReadReuse](Tests/Execution/BulkReadReuse.lean)、[BulkIntegration](Tests/Admission/BulkIntegration.lean) | tensor/multicast/OOB/mask/report 变体不通过此构造降级；16B chunk 与弱访问细分仍待规范复核。旧 raw fixture 的 placeholder RF/CO 不算全约束见证。 |
+| §9.7.10.28.1、异步 group/wait 子节 | [AsyncGroups](Common/PTX/AsyncGroups.lean)、[CopyOrdering](Common/PTX/CopyOrdering.lean)、[BulkCompletion](Common/PTX/BulkCompletion.lean)：动态 commit/rank、pending、full/read 区别 | [AsyncCopy](Tests/MemoryModel/AsyncCopy.lean)、[TensorMapCompletion](Tests/MemoryModel/TensorMapCompletion.lean) | 完成必须由实际 issue/group/机制得出；read wait 不完成纯 destination write。全范围架构/语义对应未认证。 |
+| §9.7.15.16，mbarrier；cp.async.mbarrier.arrive | [MBarrierMachine](Common/PTX/MBarrierMachine.lean)、[MBarrierLife](Common/PTX/MBarrierLife.lean)、[MBarrierProtocol](Common/PTX/MBarrierProtocol.lean)、[CopyMBarrierProtocol](Common/PTX/CopyMBarrierProtocol.lean) | [MBarrierForms](Tests/MemoryModel/MBarrierForms.lean)、[CpAsyncMBarrier](Tests/Execution/CpAsyncMBarrier.lean) | 明确形式、生命周期、token/parity、计数及完成身份；完整 v1 report-on 指令和目标版本校验缺失。已有计数代数不代表所有指令已实现。 |
+| §9.7.10.28.5.3，cp.async.bulk.tensor | incoming 非交错 tiled 2D、cta_group1、零填充；[TensorMap](Common/PTX/TensorMap.lean)、[Tma2D](Common/PTX/Tma2D.lean)、[TmaCompletion](Common/PTX/TmaCompletion.lean) | [Tma2D](Tests/MemoryModel/Tma2D.lean)、[TmaIntegration](Tests/Admission/TmaIntegration.lean) | 抽象 tensor-map 物理编码未证明；其他维数/交错、multicast、设备端 replace、转换模式未完整接入。 |
+| §9.7.16.5.8、§9.7.16.5.14，mma | dense m16n8k16 half/BF16→f32；[MmaMachine](Common/PTX/MmaMachine.lean)、[MmaFragments](Common/PTX/MmaFragments.lean)、[MmaProtocol](Common/PTX/MmaProtocol.lean) | [Matrix admission](Tests/Admission/Matrix.lean)、[Ampere](Kernels/AmpereTiledMatmul/README.md) 的部分证明 | 只覆盖所表示的 shape/dtype；Ampere 原矩阵 Post 尚未闭环。 |
+| §9.7.16.5.15，ldmatrix | m8n8.b16 x1/x2/x4 与转置；[LdMatrixMachine](Common/PTX/LdMatrixMachine.lean)、[LdMatrixProtocol](Common/PTX/LdMatrixProtocol.lean) | [LdMatrixUnusedRow](Tests/Execution/LdMatrixUnusedRow.lean)、[Matrix frontend](Tests/Frontend/Matrix.lean) | 区分供地址线程，实际分量顺序与参与者匹配保留；其他新 shape/type 没有静默转换。 |
+| §9.7.17.5–§9.7.17.7，WGMMA 与控制 | dense m64nNk16 half/BF16→f32、寄存器/共享A、共享B；[WgmmaMachine](Common/PTX/WgmmaMachine.lean)、[WgmmaRegisters](Common/PTX/WgmmaRegisters.lean)、[WgmmaProtocol](Common/PTX/WgmmaProtocol.lean) | [Wgmma admission](Tests/Admission/Wgmma.lean)、[WgmmaRegisters](Tests/MemoryModel/WgmmaRegisters.lean)、[Hopper](Kernels/HopperMatmul/README.md) 的部分证明 | 描述符字段单位、swizzle/fragment 与计算有定义及局部证明；非零 base、全部 ISA 形式的对应仍待复核。Hopper Post/逐Pre非空洞性未完成。 |
+
+## 内存关系与边界
+
+§8.5–§8.10 对应 Scope、Ordering、ByteGraph、Communication、MemoryAxioms、ProxyOrdering、CopyAwareCausality 与 WgmmaOrdering。relation 合法性、实际事件源、所有协议在同一 CandidateConstraints 中组装；混合尺寸竞争仍全局禁用相应内存公理。存在真实 race 才触发限制，单纯重叠不是 race。
+
+§8.9.4 的 API 同步对应 Completion、Observation 与 Sequential；实际 MoE 三阶段以 observe 交接 global 字节。tensormap 的跨 launch 例外不能当作普通 API acquire 消除。
+
+论文明确省略 NTA / Fence-SC 公理，不因此省略 sc 同步关系。ISA 中而当前未实现的指令/协议、完整 target/module/ABI 校验及参数解释缺口另外记录；编译通过不认证这些差异。作者源码身份、UB-freedom 与硬件/编译器假设见 [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md)。
