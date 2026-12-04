@@ -113,6 +113,11 @@ $$
 53. [ParameterReadonlyProof](ParameterReadonlyProof.lean)再用本例物理layout证明ABI allocation3没有写入、参数读取不被taint；[ParameterReadGraphProof](ParameterReadGraphProof.lean)定位四条真实ld.param事件，包含逐byte地址映射。[ParameterValueProof](ParameterValueProof.lean)和[ParameterPrefixValueProof](ParameterPrefixValueProof.lean)在同一witness的EnabledMemoryLaws明确前提下，将真实Oracle参数、解释器入口寄存器恢复为原Pre初始化的MapA、MapB、C、T。
 54. [OriginalPreWaitPhaseProof](OriginalPreWaitPhaseProof.lean)把参数恢复接到完整wait phase证明：原Pre的T≥2与16T≤2^31现在能推出实际加载T的范围，随后每轮成功wait选择floor(g/2)。其EnabledMemoryLaws仍是条件化中间义务，不能由当前Consistent在缺少全局noMixed证明时无条件使用。没有增加Pre字段、改变Consistent、预设Oracle值，或宣称完成Hopper矩阵Post/逐Pre非空洞性。详见[参数与完成scope复核](../../References/reviews/hopper-parameter-and-completion-scope.md)。
 
+55. SharedWriteBase/Entry/LoopProof把已有写空间证明加强为“输出前缀只写shared”；[GlobalWriteSourceProof](GlobalWriteSourceProof.lean)据实际StoreTrace定位每一个global写，保留真实访问构造器、payload和源指令时钟。这些来源结论不依赖Pre或预设Oracle值。
+56. [GlobalBufferLayoutProof](GlobalBufferLayoutProof.lean)只用原Pre的noWrap/disjoint证明每个缓冲区的逐byte物理layout；[OutputStoreLayoutProof](OutputStoreLayoutProof.lean)把128线程×4条实际输出store的每个byte定位至C。[InputReadonlyProof](InputReadonlyProof.lean)在显式启用同一图内存公理、恢复真实C指针后，推出全部实际写入仅在C allocation2或shared allocation6，A/B及MapA/MapB均无写入且不被taint。
+57. [TensorMapValueProof](TensorMapValueProof.lean)对实际descriptor-read事件恢复原始tensor map；[TmaMapSourceProof](TmaMapSourceProof.lean)将真实TmaTransfer的descriptor事件放回同一Complete图。[PrefillMapValueProof](PrefillMapValueProof.lean)连接原EntrySnapshot中四次预填充调用，推出它们实际查询的map依次为A、B、A、B。没有将正确descriptor或正确Oracle答案加入Pre。
+58. [MapRegisterFrameProof](MapRegisterFrameProof.lean)证明两份map指针寄存器经过任意有限轮询、实际WGMMA计算、refill调度及回边保持不变；[RefillMapValueProof](RefillMapValueProof.lean)对实际迭代快照中的补充调用，在入口map寄存器已知时恢复A/B map。把入口不变式统一接到所有源循环迭代仍是后续义务，不能把局部refill引理写成全循环数值正确性。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -142,3 +147,5 @@ CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固
 带实际加载T局部范围的消费者wait/tile phase对应于2026-12-04T05:36:15.370522+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage663；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
 
 参数只读及同图启用内存公理下的原Pre/wait连接于2026-12-04T06:13:35.619463+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage679；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
+
+输出来源与条件化输入/map恢复于2026-12-04T06:41:31.407888+00:00通过12份固定哈希正向证明源码、更新后的Proof入口和全项目标准公理审计723。完整模型stage576/公开前缀700继续按源码哈希保留；22项source fixtures的131个可达编译输入未变，未重新运行。这不是空缓存全量重建。

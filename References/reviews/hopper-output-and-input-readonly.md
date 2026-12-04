@@ -1,0 +1,25 @@
+# Hopper实际输出写入、输入只读与descriptor恢复
+
+保持原PTX、Kernel、Pre/Post、解释器和同图22项CandidateConstraints；公共模型149个模块未改。只增加kernel目录中的证明，不新增异步测试、Observer证明或存在性见证。
+
+## 实际写入来源：不需要预期读值
+
+SharedWriteBase/Entry/LoopProof覆盖原源路径的入口、TMA、有限poll、WGMMA及refill。输出前缀的内存写入只可能在shared空间。GlobalWriteSourceProof通过实际StoreTrace归纳，定位任意global写为最后四条源store之一，保留真实事件、解释器access、payload和指令时钟。此时实际输出基址仍允许任意Oracle答案。
+
+## 连接原始Pre后的缓冲区隔离
+
+GlobalBufferLayoutProof对原五个全局缓冲区证明每个byte的地址不回绕及物理allocation，严格使用原priority layout。OutputStoreLayoutProof把实际128×4个输出坐标的四个byte全部定位在C的2048byte范围内。
+
+InputReadonlyProof先显式使用同一witness图的EnabledMemoryLaws和已有ABI恢复，得到实际C指针等于原参数，才推出任意实际写入位于allocation2或6。因此A、B、MapA、MapB和ABI都没有写入，相关读取不被taint。这一阶段是条件化定理；全局noMixed尚未证明，绝不从未启用的guard里无条件抽取内存规律。
+
+## 实际TMA descriptor恢复
+
+TensorMapValueProof对真实descriptor-read事件，使用构造器的实际footprint与payload、原初始化的tensorMapFragment和同图source/value规律恢复map。TmaMapSourceProof定位实际TmaTransfer的descriptor事件到相同完整图。PrefillMapValueProof把这一结论接到原EntrySnapshot四次实际预填充调用，实际map为A、B、A、B。
+
+MapRegisterFrameProof证明原map寄存器经过真实poll/WGMMA/refill/backedge不变。RefillMapValueProof处理实际迭代快照里的两次补充调用，显式保留入口map寄存器已知条件。尚未将该不变式统一绑定到全部实际源循环项；局部refill结果不能计作全循环完成。
+
+## 验证和未完成项
+
+固定源码哈希的12份新增证明及当前Proof入口通过；全项目theorem依赖仅允许propext、Classical.choice、Quot.sound。完整模型/Frontend/Tests和原kernel未变，stage576完整检查与公开700前缀按哈希保留。22项source fixtures复用131个可达编译输入哈希，没有新运行，也没有空缓存全量构建。
+
+仍需：原Pre与Consistent到全局noMixed的bootstrap；全循环实际map寄存器不变式；实际TMA数据值与逐copy完成phase；shared读取的RF/value/untaint及安全stage reuse；全T矩阵累加、原Post、逐原Pre同图22约束的一致完整见证。Hopper尚不属于已迁移闭环kernel。

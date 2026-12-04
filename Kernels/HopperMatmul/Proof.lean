@@ -1,3 +1,5 @@
+import Kernels.HopperMatmul.PrefillMapValueProof
+import Kernels.HopperMatmul.RefillMapValueProof
 import Kernels.HopperMatmul.Kernel
 import Kernels.HopperMatmul.BarrierProducerProof
 import Kernels.HopperMatmul.BarrierLifetimeProof

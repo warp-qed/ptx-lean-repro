@@ -195,3 +195,5 @@ Tests/Admission/TmaIntegration.lean 复用原 TMA 数据及 polling consumer 的
 AdmissionCompatibility.lean证明旧准入程序仍可准入，已有ComponentConsistent证书保留同一执行图、关系与匹配见证。Consistent仍为KernelAdmitted与ComponentConsistent的合取，原22项约束及既有异步语义未删减。此接入没有新增异步测试程序、Observer或存在性见证；原有仅组件级的bulk fixture仍只计组件证据。
 
 本批冻结检查状态以validation.json为准；完整论文/PTX语义对应尚未认证。上文历史检查点中的“尚未开放”仅描述该检查时刻，当前范围以本节及model-status.json为准。
+
+Hopper新增实际输出写入来源、原Pre下逐byte缓冲区分离及条件化输入/map恢复。原始全局noMixed guard保持不变；仅在同一图EnabledMemoryLaws明确前提下恢复C指针与TMA descriptor，未完成原矩阵Post或逐Pre非空洞性。详见[Hopper证明过程](Kernels/HopperMatmul/README.md)与[输出及输入只读边界](References/reviews/hopper-output-and-input-readonly.md)。

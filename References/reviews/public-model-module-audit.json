@@ -1595,24 +1595,24 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "b8dd90f30192803bec8693404cd8314e11138b33",
-    "checked_at_utc": "2026-12-04T06:14:38.762147+00:00",
+    "base": "a0b83ebe4e56f2de3b428c3bd83b050bcc16982a",
+    "checked_at_utc": "2026-12-04T06:42:29.650552+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof imports conditional original-Pre parameter/wait bridge and actual completion scope proofs; original four declarations unchanged",
+    "only_existing_lean_change": "Hopper Proof imports actual write provenance and conditional map recovery; original four declarations unchanged",
     "original_same_graph_candidate_constraints": 22,
     "new_kernel_specific_proof_modules": 12,
-    "new_common_proof_helpers": 1,
-    "new_common_helpers_have_no_kernel_specific_choices": true,
+    "new_common_proof_helpers": 0,
+    "no_new_async_test_observer_or_witness": true,
     "not_a_semantic_faithfulness_certificate": true
   },
   "admission_source_sha256": "9d2c14d5cb92b2f31953cb09b5846f2883d02cf7bea1dcf1136b021d99c032e5",
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T06:13:35.619463+00:00",
-  "validation_mode": "Existing Common148/runtime unchanged;one optional generic WGMMA read-only proof helper,12 Hopper parameter/scope proofs,current Proof and exhaustive audit700. Full576/public679 retained.",
+  "checked_at_utc": "2026-12-04T06:41:31.407888+00:00",
+  "validation_mode": "All149 Common/runtime modules unchanged;12 Hopper output/input/map proof modules,current Proof and exhaustive audit723. Full576/public700 retained.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

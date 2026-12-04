@@ -3640,7 +3640,7 @@
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T06:13:35.619463+00:00",
+    "checked_at_utc": "2026-12-04T06:41:31.407888+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -3708,7 +3708,21 @@
     "no_new_pre_or_consistency_assumption_adopted": true,
     "latest_parameter_scope_incremental_audit": 700,
     "parameter_scope_validation_mode": "13 exact-hash positive proof sources,updated Proof and exhaustive audit;full576/public679 prefix retained",
-    "parameter_scope_proof_scope": "Original arbitrary actual Complete runs; readonly ABI is unconditional. Parameter values and original-Pre wait phases require explicit same-graph EnabledMemoryLaws. Global noMixed,per-copy completion phase,data visibility,matrixPost and joint witness remain incomplete."
+    "parameter_scope_proof_scope": "Original arbitrary actual Complete runs; readonly ABI is unconditional. Parameter values and original-Pre wait phases require explicit same-graph EnabledMemoryLaws. Global noMixed,per-copy completion phase,data visibility,matrixPost and joint witness remain incomplete.",
+    "actual_complete_source_output_prefix_writes_shared_only": true,
+    "actual_global_writes_exact_four_source_output_stores": true,
+    "original_pre_all_buffers_bytewise_layout": true,
+    "actual_output_store_each_byte_in_C_given_original_C_pointer": true,
+    "actual_writes_only_output_or_shared_under_enabled_memory_laws": true,
+    "actual_input_and_map_allocations_unwritten_untainted_under_enabled_memory_laws": true,
+    "actual_descriptor_value_recovered_given_source_pointer_and_enabled_memory_laws": true,
+    "actual_four_prefill_map_reads_recovered_under_enabled_memory_laws": true,
+    "actual_map_registers_preserved_by_compute_and_iteration": true,
+    "actual_refill_map_reads_recovered_given_entry_registers_and_enabled_memory_laws": true,
+    "all_source_loop_items_map_registers_bound_to_original_pre": false,
+    "latest_output_input_map_incremental_audit": 723,
+    "output_input_map_validation_mode": "12 exact-hash positive Hopper proofs,updated Proof and exhaustive audit723;full576/public700 retained",
+    "output_input_map_proof_scope": "Global write provenance independent of Pre/Oracle policy. C,input,map recovery retains explicit same-graph EnabledMemoryLaws. Refill theorem additionally requires entry map-register invariant,not yet propagated to all source iterations. No unconditional matrixPost/nonvacuity claim."
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",
