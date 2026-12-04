@@ -23,3 +23,9 @@ MapRegisterFrameProof证明原map寄存器经过真实poll/WGMMA/refill/backedge
 固定源码哈希的12份新增证明及当前Proof入口通过；全项目theorem依赖仅允许propext、Classical.choice、Quot.sound。完整模型/Frontend/Tests和原kernel未变，stage576完整检查与公开700前缀按哈希保留。22项source fixtures复用131个可达编译输入哈希，没有新运行，也没有空缓存全量构建。
 
 仍需：原Pre与Consistent到全局noMixed的bootstrap；全循环实际map寄存器不变式；实际TMA数据值与逐copy完成phase；shared读取的RF/value/untaint及安全stage reuse；全T矩阵累加、原Post、逐原Pre同图22约束的一致完整见证。Hopper尚不属于已迁移闭环kernel。
+
+## 全部实际循环项的map绑定（阶段728）
+
+MapControlLogProof保留原CTA/WGMMA/refill三个投影的同一联合日志，并传播两份map寄存器不变式。OriginalPreMapControlProof在显式同图EnabledMemoryLaws前提下，用原Pre参数恢复建立初始寄存器值。AllSourceMapValueProof对该日志每个实际循环项，连接原refillData的真实调用和查询，推出启用的refill读原A/B map。原有source-control证明不被替换，投影桥保留原实际事件身份。
+
+上节列出的“全部源循环项入口不变式”现在在明确启用内存规律的条件下已闭合。全局noMixed、数据payload、逐copy完成phase、stage reuse、矩阵累加/Post和逐Pre共同见证仍未完成。阶段728为3份源码和入口/全项目公理审计的增量检查；沿用完整576/公开723及22项source fixtures的相同源码哈希前缀。

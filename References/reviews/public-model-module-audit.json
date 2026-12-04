@@ -1595,14 +1595,14 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "a0b83ebe4e56f2de3b428c3bd83b050bcc16982a",
-    "checked_at_utc": "2026-12-04T06:42:29.650552+00:00",
+    "base": "8fdba8f4df744d8ca565a40c82822d8f7ef8e6ef",
+    "checked_at_utc": "2026-12-04T06:49:42.773454+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
     "only_existing_lean_change": "Hopper Proof imports actual write provenance and conditional map recovery; original four declarations unchanged",
     "original_same_graph_candidate_constraints": 22,
-    "new_kernel_specific_proof_modules": 12,
+    "new_kernel_specific_proof_modules": 3,
     "new_common_proof_helpers": 0,
     "no_new_async_test_observer_or_witness": true,
     "not_a_semantic_faithfulness_certificate": true
@@ -1611,8 +1611,8 @@
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T06:41:31.407888+00:00",
-  "validation_mode": "All149 Common/runtime modules unchanged;12 Hopper output/input/map proof modules,current Proof and exhaustive audit723. Full576/public700 retained.",
+  "checked_at_utc": "2026-12-04T06:48:56.300265+00:00",
+  "validation_mode": "All149 Common/runtime modules unchanged;3 Hopper all-source map proof modules,current Proof and exhaustive audit728. Full576/public700 retained.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

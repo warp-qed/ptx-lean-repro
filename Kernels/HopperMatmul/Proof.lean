@@ -1,3 +1,4 @@
+import Kernels.HopperMatmul.AllSourceMapValueProof
 import Kernels.HopperMatmul.PrefillMapValueProof
 import Kernels.HopperMatmul.RefillMapValueProof
 import Kernels.HopperMatmul.Kernel

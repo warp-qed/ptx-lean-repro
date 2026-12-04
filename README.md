@@ -197,3 +197,5 @@ AdmissionCompatibility.lean证明旧准入程序仍可准入，已有ComponentCo
 本批冻结检查状态以validation.json为准；完整论文/PTX语义对应尚未认证。上文历史检查点中的“尚未开放”仅描述该检查时刻，当前范围以本节及model-status.json为准。
 
 Hopper新增实际输出写入来源、原Pre下逐byte缓冲区分离及条件化输入/map恢复。原始全局noMixed guard保持不变；仅在同一图EnabledMemoryLaws明确前提下恢复C指针与TMA descriptor，未完成原矩阵Post或逐Pre非空洞性。详见[Hopper证明过程](Kernels/HopperMatmul/README.md)与[输出及输入只读边界](References/reviews/hopper-output-and-input-readonly.md)。
+
+Hopper的条件化map恢复现已传播到同一实际控制日志的全部循环项及启用的refill调用；原始全局noMixed guard仍未闭合，矩阵Post/逐Pre非空洞性未完成。

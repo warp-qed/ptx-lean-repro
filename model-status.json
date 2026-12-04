@@ -3640,7 +3640,7 @@
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T06:41:31.407888+00:00",
+    "checked_at_utc": "2026-12-04T06:48:56.300265+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -3722,7 +3722,13 @@
     "all_source_loop_items_map_registers_bound_to_original_pre": false,
     "latest_output_input_map_incremental_audit": 723,
     "output_input_map_validation_mode": "12 exact-hash positive Hopper proofs,updated Proof and exhaustive audit723;full576/public700 retained",
-    "output_input_map_proof_scope": "Global write provenance independent of Pre/Oracle policy. C,input,map recovery retains explicit same-graph EnabledMemoryLaws. Refill theorem additionally requires entry map-register invariant,not yet propagated to all source iterations. No unconditional matrixPost/nonvacuity claim."
+    "output_input_map_proof_scope": "Global write provenance independent of Pre/Oracle policy. C,input,map recovery retains explicit same-graph EnabledMemoryLaws. Refill theorem additionally requires entry map-register invariant,not yet propagated to all source iterations. No unconditional matrixPost/nonvacuity claim.",
+    "all_source_loop_items_map_registers_bound_to_original_pre_under_enabled_memory_laws": true,
+    "all_actual_enabled_refill_map_reads_bound_to_original_pre_under_enabled_memory_laws": true,
+    "actual_joint_control_log_with_original_map_registers_under_enabled_memory_laws": true,
+    "latest_all_source_map_incremental_audit": 728,
+    "all_source_map_validation_mode": "3 exact-hash positive Hopper proofs,updated Proof and exhaustive audit728;full576/public723 retained",
+    "all_source_map_proof_scope": "Same actual CTA/WGMMA/refill source log preserves source map registers,initialized by originalPre parameter recovery under explicit same-graph EnabledMemoryLaws;every enabled actual refill reads originalA/B maps. Guard noMixed,payload,completion phases,matrixPost and perPre joint witness remain incomplete."
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",

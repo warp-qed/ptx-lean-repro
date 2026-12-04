@@ -118,6 +118,8 @@ $$
 57. [TensorMapValueProof](TensorMapValueProof.lean)对实际descriptor-read事件恢复原始tensor map；[TmaMapSourceProof](TmaMapSourceProof.lean)将真实TmaTransfer的descriptor事件放回同一Complete图。[PrefillMapValueProof](PrefillMapValueProof.lean)连接原EntrySnapshot中四次预填充调用，推出它们实际查询的map依次为A、B、A、B。没有将正确descriptor或正确Oracle答案加入Pre。
 58. [MapRegisterFrameProof](MapRegisterFrameProof.lean)证明两份map指针寄存器经过任意有限轮询、实际WGMMA计算、refill调度及回边保持不变；[RefillMapValueProof](RefillMapValueProof.lean)对实际迭代快照中的补充调用，在入口map寄存器已知时恢复A/B map。把入口不变式统一接到所有源循环迭代仍是后续义务，不能把局部refill引理写成全循环数值正确性。
 
+59. [MapControlLogProof](MapControlLogProof.lean)在同一个实际CTA/WGMMA/refill联合日志中传播两份map寄存器不变式；[OriginalPreMapControlProof](OriginalPreMapControlProof.lean)用原Pre参数恢复提供初始不变式，得到全部实际源循环项的入口map寄存器。[AllSourceMapValueProof](AllSourceMapValueProof.lean)再连接每个实际循环项中启用的两次refill，恢复A/B map。这补上第58项在阶段723保留的全循环入口义务；结果仍显式依赖同图EnabledMemoryLaws，不意味着全局noMixed、实际矩阵数据或矩阵Post已证明。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -149,3 +151,5 @@ CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固
 参数只读及同图启用内存公理下的原Pre/wait连接于2026-12-04T06:13:35.619463+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage679；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
 
 输出来源与条件化输入/map恢复于2026-12-04T06:41:31.407888+00:00通过12份固定哈希正向证明源码、更新后的Proof入口和全项目标准公理审计723。完整模型stage576/公开前缀700继续按源码哈希保留；22项source fixtures的131个可达编译输入未变，未重新运行。这不是空缓存全量重建。
+
+全循环map寄存器与refill map读取于2026-12-04T06:48:56.300265+00:00通过3份固定哈希正向源码、Proof入口与全项目标准公理审计728；完整576/公开723及source fixtures按哈希保留。
