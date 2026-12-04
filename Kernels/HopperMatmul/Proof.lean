@@ -1,4 +1,12 @@
 import Kernels.HopperMatmul.Kernel
+import Kernels.HopperMatmul.BarrierProducerProof
+import Kernels.HopperMatmul.BarrierLifetimeProof
+import Kernels.HopperMatmul.BarrierHistoryCountProof
+import Kernels.HopperMatmul.WgmmaDotUpdateProof
+import Kernels.HopperMatmul.ComputeAcquirePhaseProof
+import Kernels.HopperMatmul.PreSatisfiabilityProof
+
+/- Checked partial proof entry. Original matrix Post and joint nonvacuity remain incomplete. -/
 namespace HopperMatmul
 open PTX.Model
 set_option maxRecDepth 32768

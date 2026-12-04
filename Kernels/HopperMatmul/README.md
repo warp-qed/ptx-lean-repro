@@ -54,6 +54,24 @@ PreSatisfiabilityProof 接受任意输入和权重，构造 T=3 的 Pre 实例�
 24. WgmmaRecordOperandsProof/WgmmaGraphOperandLayoutProof：真实原始 descriptor 与两个 TMA 缓冲区严格对应，所有实际发射开启累加且不取负。实际 A/B 操作数逐元素地址连接已验证的 TMA swizzle 布局；地址等同不代表已证明读值来源。
 25. ComputeSuccessfulAcquireProof/ComputeAcquirePhaseProof：实际成功 acquire parity wait 出现在同一图中的对应发射之前，并根据原有 mbarrier 生命周期选择了已完成主阶段。所选阶段与实际 tile 代数及其 TMA 完成、阶段复用之间的对应仍待证明，不能仅凭 parity 相同认定。
 
+
+26. [ProgramMBarrierShapeBaseProof](ProgramMBarrierShapeBaseProof.lean) 及 Entry/Loop/Output/Graph 文件：从真实完整轨迹推出程序侧 mbarrier 形式。初始化精确位于生产者的动态指令8/9、slot0/phase0（对应静态PC7/8）；所有 arrive 均来自真实线程0，每次到达数1、expect-tx2304，不丢弃到达者。
+27. [NonprogramBarrierBaseProof](NonprogramBarrierBaseProof.lean) 及 Entry/Loop/Output 文件：TMA 新 barrier 记录只能是该次真实 issue 的 release.cluster complete-tx，计数和对象来自实际求值；WGMMA 的共享输入读取不会生成额外 barrier 控制记录。该性质穿过初始预取、任意有限轮询、计算、条件填充和输出，覆盖整个实际运行。
+28. [AllBarrierGraphProof](AllBarrierGraphProof.lean)、[BarrierProducerProof](BarrierProducerProof.lean)：把两种来源合到同一实际观察图；模型的 mbarrier 控制记录中没有 invalidate，初始化仅有上述两个源码点，所有 arrive 的 program point 属于同一个真实生产线程。
+29. [BarrierLifetimeProof](BarrierLifetimeProof.lean)：由原有生命周期转移规则和上述无 invalidate 结论，证明同一对象的每个有效历史前缀中 epoch 为0。结论明确限制在 history 长度内；不约束见证在历史之后任意指定的状态。
+30. [BarrierCountProof](BarrierCountProof.lean)、[BarrierHistoryCountProof](BarrierHistoryCountProof.lean)：在同一图和匹配见证的真实 opaque-object history 上得到以下计数不变量。公共辅助引理只提取已有求值器和转移的实际结果；没有增加 Consistent 条件。
+
+令 A 为该对象历史前缀中实际 arrive 记录的数量；只要此时对象处于 active 状态，就有
+
+$$
+\mathrm{expected}=1,\qquad 0\le\mathrm{pending}\le1,\qquad
+\mathrm{primary}+1=A+\mathrm{pending}.
+$$
+
+这里遍历的是该不透明 barrier 对象已有的控制历史，没有给普通GPU内存增加SC顺序。A 尚未证明等于某一循环轮次对应的到达数；因此，不能据此把 parity 相同的等待与某个 tile 代次直接等同。
+
+[Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
+
 下一步连接各轮 TMA 完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
 
 ## 存在性与附加结论
@@ -69,3 +87,5 @@ PreSatisfiabilityProof 接受任意输入和权重，构造 T=3 的 Pre 实例�
 当前冻结证据：stage493 完整入口到退出轨迹的源模块及传递公理审计通过。stage545 对完整轨迹及单次发射寄存器协议的全量编译和传递公理审计已通过；stage558/562 因增量运行器冲突作废，不能使用其结果。独立缓存 stage563 基于冻结 stage545 重新检查全部新增模块及完整传递公理依赖，确认全部实际图寄存器安全、显式内存前提下点积更新和实际成功 wait/已完成主阶段连接通过；源码/公共模型哈希复核保持不变。PTX、原公共解释器、Pre 与一致性约束未修改。未计入公开已迁移 Kernel 数。
 
 最新检查：2026-12-04T00:35:15.562002+00:00 的全新缓存回归检查全部项目Lean源及传递公理；2026-12-04T00:46:32.452508+00:00 的Python→Lean源码边界检查通过。此结果验证上述部分证明，并未建立原矩阵Post或逐Pre非空洞性。
+
+控制历史证明扩展于2026-12-04T03:24:10.033215+00:00通过当前Proof入口及全项目传递公理审计，仅使用Lean标准三项公理。底层执行、前端、测试与原Kernel规约按精确哈希复用2026-12-04T02:22:03.519337+00:00的全新缓存模型回归；22项源码边界检查完成于2026-12-04T02:33:33.488302+00:00，其131个可达编译输入保持原哈希。这里记录的是增量证明检查，并未重新执行源码fixtures或建立原矩阵Post/逐Pre非空洞性。

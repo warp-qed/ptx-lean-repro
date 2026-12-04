@@ -25,7 +25,7 @@
 
 AmpereTiledMatmul 的原 Pre 诊断仍阻止全称正确性闭环，Hopper 应用也尚未完成；两者均未计入迁移数量。
 
-[HopperMatmul](Kernels/HopperMatmul/README.md) 已保存独立68指令PTX及其同目录的规约、实际轨迹和部分证明。当前得到所有实际WGMMA事件的寄存器安全、描述符/操作数绑定、带明确内存前提的点积更新，以及成功acquire wait对应已完成mbarrier阶段；原始矩阵Post、tile与阶段的完整对应及逐Pre非空洞性尚未完成。源码与论文报告98条指令不同，未宣称作者源码身份相同。
+[HopperMatmul](Kernels/HopperMatmul/README.md) 已保存独立68指令PTX及其同目录的规约、实际轨迹和部分证明。当前得到所有实际WGMMA事件的寄存器安全、描述符/操作数绑定、带明确内存前提的点积更新，以及成功acquire wait对应已完成mbarrier阶段，以及实际控制历史的初始化/到达来源、无invalidate、固定epoch和到达数—primary—pending守恒；原始矩阵Post、循环轮次与控制历史到达数、tile与阶段的完整对应及逐Pre非空洞性尚未完成。源码与论文报告98条指令不同，未宣称作者源码身份相同。
 
 MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
 

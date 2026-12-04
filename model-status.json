@@ -3633,6 +3633,7 @@
     "current_unified_extension_revalidation_stage": 576,
     "remaining": [
       "launch parameter/noMixed bootstrap",
+      "actual object-history arrival count vs source iteration and selected phase",
       "selected barrier phase vs tile generation and TMA writes",
       "actual shared read RF/value/untainted input",
       "all-slice matrix accumulation",
@@ -3640,7 +3641,20 @@
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T02:22:03.519337+00:00"
+    "checked_at_utc": "2026-12-04T03:24:10.033215+00:00",
+    "actual_graph_mbarrier_record_shapes": true,
+    "actual_init_two_exact_producer_points": true,
+    "actual_arrivals_single_real_producer": true,
+    "no_model_mbarrier_invalidation": true,
+    "valid_history_epoch_zero": true,
+    "valid_history_unit_arrival_primary_pending_balance": true,
+    "history_arrival_count_bound_to_loop_ordinal": false,
+    "partial_proof_entry": "Kernels/HopperMatmul/Proof.lean",
+    "control_history_proof_scope": "Actual finite Complete source runs and same-graph original protocol witness; no new Pre, input/Oracle rule or CandidateConstraints. This does not prove matrix Post, data validity, hardware UB freedom or nonvacuity.",
+    "latest_control_proof_incremental_audit": 599,
+    "control_history_incremental_audit_passed": true,
+    "control_history_full_model_basis_stage": 576,
+    "control_history_validation_mode": "19 exact-hash positive new source checks, imported Proof entry, exhaustive current-project audit; reuse unchanged full576model and source-export22 inputs"
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",

@@ -1,7 +1,7 @@
 {
   "scope": "structural import inventory; does not establish semantic completeness or a kernel certificate",
-  "base_head": "9a9578bb11664e530cdce3a0e0268c005ca0bb38",
-  "candidate_regression": 576,
+  "base_head": "9dac57a67cf95e6898dce78dc4f6cd4efb566db8",
+  "candidate_regression": 599,
   "modules": [
     {
       "module": "Common.Functions",
@@ -613,6 +613,15 @@
       "imported_by_common_ptx": true
     },
     {
+      "module": "Common.PTX.MBarrierCountFrameRules",
+      "path": "Common/PTX/MBarrierCountFrameRules.lean",
+      "sha256": "86e259445e5a4383b33d5863b51de3570f114547bf6b7e02927dcedfe6dbafd9",
+      "imports": [
+        "Common.PTX.MBarrierCounts"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
       "module": "Common.PTX.MBarrierCounts",
       "path": "Common/PTX/MBarrierCounts.lean",
       "sha256": "ab21a3675cce2362a3d149bacd6ff268a64b96ee8da4321262c92f4ea1c63739",
@@ -630,6 +639,24 @@
         "Common.Functions"
       ],
       "imported_by_common_ptx": true
+    },
+    {
+      "module": "Common.PTX.MBarrierLifeDataRules",
+      "path": "Common/PTX/MBarrierLifeDataRules.lean",
+      "sha256": "588924df78e2be50b44e7af6408ea40e4318b29e30c5c5b9bcf9403a9701da1c",
+      "imports": [
+        "Common.PTX.MBarrierLife"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
+      "module": "Common.PTX.MBarrierLifeFrameRules",
+      "path": "Common/PTX/MBarrierLifeFrameRules.lean",
+      "sha256": "34ed2acb91556e52c641dc9c18ab00911fe578bc9171590691fab3c3f46e3c05",
+      "imports": [
+        "Common.PTX.MBarrierLife"
+      ],
+      "imported_by_common_ptx": false
     },
     {
       "module": "Common.PTX.MBarrierMachine",
@@ -1184,6 +1211,16 @@
       "imported_by_common_ptx": true
     },
     {
+      "module": "Common.PTX.TmaBarrierEventRules",
+      "path": "Common/PTX/TmaBarrierEventRules.lean",
+      "sha256": "784a90c7b0a019ef31bd895b6d3280e09f09d0383eea5c19408000523260cdae",
+      "imports": [
+        "Common.PTX.TmaDataRules",
+        "Common.PTX.TmaExecutionRules"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
       "module": "Common.PTX.TmaCompletion",
       "path": "Common/PTX/TmaCompletion.lean",
       "sha256": "14f449d0bf50fe02258e29833fa02874eade7ebe29bfe4aaa0baf66034b2a06b",
@@ -1278,6 +1315,15 @@
       "sha256": "212282d31a50ef5da7a8d80b7d5265bb5d9cdf48eadba4349f6dd5aa818f133d",
       "imports": [
         "Common.PTX"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
+      "module": "Common.PTX.WgmmaBarrierEventRules",
+      "path": "Common/PTX/WgmmaBarrierEventRules.lean",
+      "sha256": "afc15e208625644d9b440f8313da6d2a405df8da530d00ba2ffeea10a9a0ea94",
+      "imports": [
+        "Common.PTX.WgmmaInputShapeRules"
       ],
       "imported_by_common_ptx": false
     },
@@ -1510,31 +1556,22 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "9a9578bb11664e530cdce3a0e0268c005ca0bb38",
-    "checked_at_utc": "2026-12-04T01:26:58.783548+00:00",
-    "all_kernel_code_and_specifications_unchanged": true,
-    "component_constraints_byte_identical": true,
-    "changed_existing": [
-      "Common/PTX/OpcodePCRules.lean",
-      "Common/PTX/Admission.lean",
-      "Common/PTX/AdmissionCompatibility.lean",
-      "Common/PTX/RunEventRules.lean",
-      "Common/PTX/OpcodeClockRules.lean",
-      "Frontend/Memory.lean",
-      "Frontend/Fence.lean",
-      "Frontend/test_source_export.py",
-      "Tests/Admission/Foundation.lean",
-      "Tests/Frontend/Fence.lean",
-      "Tests/Frontend/fixtures/Fence.ptx"
-    ],
-    "new": [
-      "Common/PTX/ProxyFenceUnifiedFrameRules.lean"
-    ],
-    "not_a_semantic_adequacy_certificate": true
+    "base": "9dac57a67cf95e6898dce78dc4f6cd4efb566db8",
+    "checked_at_utc": "2026-12-04T03:31:16.814579+00:00",
+    "all_existing_common_semantic_sources_byte_identical": true,
+    "all_existing_frontend_and_test_sources_byte_identical": true,
+    "all_kernel_ptx_models_and_original_pre_byte_identical": true,
+    "only_existing_lean_change": "Hopper Proof.lean imports the checked partial proof basis; original four declarations retained",
+    "original_same_graph_candidate_constraints": 22,
+    "new_proof_modules": 19,
+    "not_a_semantic_faithfulness_certificate": true
   },
   "admission_source_sha256": "9d2c14d5cb92b2f31953cb09b5846f2883d02cf7bea1dcf1136b021d99c032e5",
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
-  "interpretation": "Import reachability is structural only. Proof helper modules need not be exported by Common.PTX; missing export is not evidence of missing interpreter support. Source and semantic correspondence remains pending.",
+  "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T02:22:03.519337+00:00"
+  "checked_at_utc": "2026-12-04T03:24:10.033215+00:00",
+  "validation_mode": "Exact-hash full-model576 prefix plus positive new proof checks and exhaustive incremental audit599",
+  "current_proof_incremental_audit_rc": 0,
+  "full_model_regression_stage": 576
 }
