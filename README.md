@@ -25,7 +25,7 @@
 
 AmpereTiledMatmul 的原 Pre 诊断仍阻止全称正确性闭环，Hopper 应用也尚未完成；两者均未计入迁移数量。
 
-[HopperMatmul](Kernels/HopperMatmul/README.md) 已保存独立68指令PTX及其同目录的规约、实际轨迹和部分证明。当前得到所有实际WGMMA事件的寄存器安全、描述符/操作数绑定、带明确内存前提的点积更新，以及成功acquire wait对应已完成mbarrier阶段，以及实际控制历史的初始化/到达来源、无invalidate、固定epoch和到达数—primary—pending守恒；新增证明已连接实际producer源码到达序列与同对象控制历史：二者逐项相等，primary等于源码到达序号；对加载到的T满足2≤T≤2^27的实际轨迹，tile g的producer arrive阶段等于⌊g/2⌋。现还证明128线程的实际WGMMA generation序列在源码顺序下逐项相同，实际迭代数相同；只要某个实际加载T≥2，其余线程加载T必与它相同。加载参数与原Pre的绑定、consumer wait对tile的匹配、数据可见性、原矩阵Post及逐Pre非空洞性仍未完成。源码与论文报告98条指令不同，未宣称作者源码身份相同。
+[HopperMatmul](Kernels/HopperMatmul/README.md) 已保存独立68指令PTX及其同目录的规约、实际轨迹和部分证明。当前得到所有实际WGMMA事件的寄存器安全、描述符/操作数绑定、带明确内存前提的点积更新，以及成功acquire wait对应已完成mbarrier阶段，以及实际控制历史的初始化/到达来源、无invalidate、固定epoch和到达数—primary—pending守恒；新增证明已连接实际producer源码到达序列与同对象控制历史：二者逐项相等，primary等于源码到达序号；对加载到的T满足2≤T≤2^27的实际轨迹，tile g的producer arrive阶段等于⌊g/2⌋。现还证明128线程的实际WGMMA generation序列在源码顺序下逐项相同，实际迭代数相同；只要某个实际加载T≥2，其余线程加载T必与它相同。现还从实际源码屏障清单及原有readiness规则推出各线程CTA generation序列逐项相同，并将同一源码屏障序号连接到原barrierSW。加载参数与原Pre的绑定、consumer wait对tile的匹配、数据可见性、原矩阵Post及逐Pre非空洞性仍未完成。源码与论文报告98条指令不同，未宣称作者源码身份相同。
 
 MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
 

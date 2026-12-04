@@ -8,6 +8,9 @@ import Kernels.HopperMatmul.PreSatisfiabilityProof
 import Kernels.HopperMatmul.SourceArrivalGraphProof
 import Kernels.HopperMatmul.ProducerGenerationPhaseProof
 import Kernels.HopperMatmul.CollectiveSourceOrderProof
+import Kernels.HopperMatmul.CollectiveSourceCounterProof
+import Kernels.HopperMatmul.BarrierWaitOrderProof
+import Kernels.HopperMatmul.CtaSourceSynchronizationProof
 
 /- Checked partial proof entry. Original matrix Post and joint nonvacuity remain incomplete. -/
 namespace HopperMatmul

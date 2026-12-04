@@ -15,3 +15,13 @@ Validation: all new source files checked at exact hashes, updated Hopper Proof e
 A full CTA barrier exempts threads that already exited, so that rule alone cannot establish equal loop lengths. The unchanged WgmmaGroupRules instead require a real issue in every warpgroup thread for every actual generation. With actual source projections, unique program points and generationOrder, all per-thread generation lists are identical in source order, allowing gaps in generation numbering. Hence max(1,T_t) is uniform. If one loaded T>=2, all actual loaded T words are equal. This is not a binding to the host launch parameter, consumer wait-to-tile proof, data-visibility result or matrix Post.
 
 The new common helper only extracts the original ISA-level participation rule. Kernel-specific source projections, geometry and count reasoning stay under HopperMatmul. No original constraint or asynchronous evaluator changed.
+
+## Actual CTA synchronization correspondence
+
+The actual source emits one initial full-CTA invocation and exactly one invocation per real loop iteration. Arrival and normalized-return projections are equal as ordered source lists; the original return events retain slot1/phase1, and original pairedReturn connects their actual generations. Runtime clocks prove chronological order, with arbitrary finite polling and actual T=0/1 paths preserved.
+
+WGMMA participation supplies equal actual iteration counts, hence equal CTA source-list lengths. Original CTA ready gives either a real matching generation in the other thread or the exit exemption's requirement that all its arrivals have smaller generations. For two equally long strictly ordered finite lists, these alternatives force equality. Thus all 128 threads have identical CTA generation sequences, allowing gaps, and the same source ordinal gives an original barrierSW edge from one actual arrival to the other's actual return. Iteration g has source barrier ordinal g+1.
+
+Separately, matched WGMMA generations identify equal actual source counters, and original mbarrier histories prove successful wait phase monotonicity without invalidate. These are necessary control lemmas. The consumer wait-to-own-tile phase equality, loaded-parameter binding, TMA byte visibility/reuse, matrix Post and per-originalPre joint witness remain incomplete. No new admission or memory constraint was added.
+
+Validation663 is an exact-hash incremental proof check plus updated Proof and exhaustive current-project axiom audit over accepted full576/public642. Source-export22 reuse was re-audited across 131 reachable inputs. It is not a fresh empty-cache whole regression or new fixture execution.

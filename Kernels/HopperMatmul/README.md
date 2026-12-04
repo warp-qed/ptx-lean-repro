@@ -95,6 +95,12 @@ $$
 
 其中generation编号可以有间隔，不预设从0连续编号。若某个实际加载字满足T≥2，则所有线程的实际加载T均与它相等。T=0/1仍被原源码视为一次迭代；没有把这两个不同加载值无条件判等。证明中的pointGeneration只是读取既有见证generation的辅助函数，实际发射域上的查找值已由真实事件和唯一program point证明；它不参与Oracle、解释器、Pre或Consistent。上述结果仍未把任一线程加载到的T绑定到原Pre的启动参数。
 
+40. [CollectiveSourceOrdinalProof](CollectiveSourceOrdinalProof.lean)与[CollectiveSourceCounterProof](CollectiveSourceCounterProof.lean)：相同实际WGMMA generation对应相同实际源码序号，再由真实循环清单确定其32位counter相同。这里使用的是完整源码实际运行的清单，不是假定描述符相同就表示同一块数据。
+41. SourceCtaBaseProof/EntryProof/LoopProof/OutputProof/ClockProof/LookupProof与[SourceCtaPairingProof](SourceCtaPairingProof.lean)：实际源码中有一次入口CTA屏障，每轮再有一次。计数为1+max(1,T_t)，包括T=0/1的源码路径、任意有限轮询及生产者/消费者不同长度的入口。到达与返回的清单来自同一实际路径，逐项对应。返回投影仅将其真实slot1/phase1位置规范到调用基点，原始事件及原pairedReturn约束均保留。
+42. [CtaCollectiveSourceOrderProof](CtaCollectiveSourceOrderProof.lean)：先由WGMMA实际参与得到相同循环次数，再使用原FullCTABarrierRules.ready及严格源码代次顺序，证明各线程CTA代次序列逐项相同。对“已退出线程”没有无条件豁免：保留其在该资源上所有到达代次更早的必要条件。通用有限列表推理位于公共[BarrierGenerationRules](../../Common/PTX/BarrierGenerationRules.lean)，不包含本例参数或源码。
+43. [CtaSourceSynchronizationProof](CtaSourceSynchronizationProof.lean)：同一实际源码屏障序号的消费者arrival与生产者return之间存在原模型的barrierSW同步边。循环counter为g的屏障在整个源码屏障清单中为g+1，序号0为入口屏障。代次编号允许有间隔；没有把WGMMA集体参与误作内存同步。
+44. 公共[MBarrierPhaseOrderRules](../../Common/PTX/MBarrierPhaseOrderRules.lean)与本例[BarrierWaitOrderProof](BarrierWaitOrderProof.lean)：在实际受协议约束且没有invalidate的对象历史中，primary不随更新倒退；同对象上按源码先后发生的成功wait，选择的phase不倒退。请求不同parity时至少前进一次。该结论仍未单独证明wait选择floor(g/2)，不能代替消费者等待与实际tile的完整对应。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -118,3 +124,5 @@ $$
 源码/控制历史代数扩展于2026-12-04T04:19:31.724401+00:00通过当前Proof入口与全项目传递公理审计；本批18个源码模块均按固定哈希逐项检查。底层完整模型回归仍为stage576，既有22项源码边界结果通过131个可达编译输入的哈希复核复用；这是增量证明验证，并非新空缓存全量回归。原矩阵Post和逐Pre共同非空洞性仍未完成。
 
 实际WGMMA集体代次与源码迭代对应于2026-12-04T04:39:16.007922+00:00通过固定哈希源码检查、当前Proof入口与全项目标准三项公理审计。验证仍为完整模型stage576和公开证明前缀stage628之上的增量检查；既有源码fixtures按131个可达输入哈希复用，没有新GPU运行或新异步测试程序。
+
+CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage642；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。

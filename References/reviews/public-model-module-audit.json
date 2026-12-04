@@ -250,6 +250,16 @@
       "imported_by_common_ptx": true
     },
     {
+      "module": "Common.PTX.BarrierGenerationRules",
+      "path": "Common/PTX/BarrierGenerationRules.lean",
+      "sha256": "0065e50a09562366161e432d370e2bb91b8856fecd02f227dfa1fef10fdbbd3f",
+      "imports": [
+        "Common.PTX.Barrier",
+        "Mathlib.Data.List.Perm.Subperm"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
       "module": "Common.PTX.BulkByteTransport",
       "path": "Common/PTX/BulkByteTransport.lean",
       "sha256": "515a1cf9b1b0476a955435fb7cb57b661562bb9eb7be1171c1f4c6d3c3a0b534",
@@ -667,6 +677,17 @@
         "Common.PTX.MBarrierLife"
       ],
       "imported_by_common_ptx": true
+    },
+    {
+      "module": "Common.PTX.MBarrierPhaseOrderRules",
+      "path": "Common/PTX/MBarrierPhaseOrderRules.lean",
+      "sha256": "f6791edca6785b2009fb2aa18db7c185713f8e01246cbdba6f0d991400505309",
+      "imports": [
+        "Common.PTX.MBarrierCountFrameRules",
+        "Common.PTX.MBarrierLifeDataRules",
+        "Common.PTX.MBarrierProtocol"
+      ],
+      "imported_by_common_ptx": false
     },
     {
       "module": "Common.PTX.MBarrierProtocol",
@@ -1565,24 +1586,24 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "d30fea6aca8b0ac89cbf8ef81006e05cf9ad66da",
-    "checked_at_utc": "2026-12-04T04:40:30.842631+00:00",
+    "base": "2fcf2ae57bb8a0eb47fb9f7b1e8f3d5bd2dca395",
+    "checked_at_utc": "2026-12-04T05:17:28.808813+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof entry imports collective source-order proof; original four declarations retained",
+    "only_existing_lean_change": "Hopper Proof imports checked counter/CTA source synchronization and phase-order lemmas; original four declarations unchanged",
     "original_same_graph_candidate_constraints": 22,
-    "new_kernel_specific_proof_modules": 8,
-    "new_common_proof_helpers": 1,
-    "new_common_helper_has_no_kernel_specific_choices": true,
+    "new_kernel_specific_proof_modules": 13,
+    "new_common_proof_helpers": 2,
+    "new_common_helpers_have_no_kernel_specific_choices": true,
     "not_a_semantic_faithfulness_certificate": true
   },
   "admission_source_sha256": "9d2c14d5cb92b2f31953cb09b5846f2883d02cf7bea1dcf1136b021d99c032e5",
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T04:39:16.007922+00:00",
-  "validation_mode": "Existing Common145 sources unchanged; one generic optional proof helper, eight kernel source proofs, current Proof entry and exhaustive audit642. Runtime full576 and proof628 accepted prefix retained.",
+  "checked_at_utc": "2026-12-04T05:16:29.400198+00:00",
+  "validation_mode": "Existing Common146 unchanged; two optional generic proof helpers,13 kernel proofs, current Proof and exhaustive audit663. Full576/public642 accepted prefix retained.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

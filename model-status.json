@@ -3640,7 +3640,7 @@
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T04:39:16.007922+00:00",
+    "checked_at_utc": "2026-12-04T05:16:29.400198+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -3673,7 +3673,18 @@
     "collective_generation_numbers_assumed_consecutive": false,
     "latest_collective_proof_incremental_audit": 642,
     "collective_proof_validation_mode": "9 exact-hash source checks, updated Proof and exhaustive current-project audit; unchanged full576 and public628 prefix retained",
-    "collective_proof_scope": "All actual Complete runs and original same-graph WGMMA group rules; no new Pre, expected Oracle, dense generation numbering or data rule."
+    "collective_proof_scope": "All actual Complete runs and original same-graph WGMMA group rules; no new Pre, expected Oracle, dense generation numbering or data rule.",
+    "actual_wgmma_matched_source_ordinals_and_counters_equal": true,
+    "actual_cta_source_projection_and_clocks": true,
+    "actual_cta_arrival_and_return_source_lists_identical": true,
+    "actual_cta_generation_sequences_identical_in_source_order": true,
+    "actual_cta_same_source_ordinal_has_original_barrier_sw": true,
+    "actual_cta_generation_numbers_assumed_consecutive": false,
+    "actual_mbarrier_successful_wait_phase_monotone_without_invalidate": true,
+    "consumer_wait_phase_equals_own_tile_stage_rank": false,
+    "latest_cta_synchronization_incremental_audit": 663,
+    "cta_synchronization_validation_mode": "15 exact-hash positive proof sources, updated Proof, exhaustive current-project audit; full576 and public642 prefix retained",
+    "cta_synchronization_proof_scope": "Original actual Complete runs and same-graph22; original source, Pre, Oracle, guards and protocol unchanged. Control synchronization only, not matrix Post."
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",
