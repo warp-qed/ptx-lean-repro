@@ -217,8 +217,8 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .fence semantics _ =>
       if semantics==.acqRel || semantics==.sc then none
       else some "restricted or single-direction fence admission has not been connected"
-  | .proxyFence (.async _) | .aliasFence => none
-  | .proxyFence _ => some "directional proxy fence admission has not been connected"
+  | .proxyFence (.async _) | .proxyFence (.tensormapRelease _)
+  | .proxyFence (.tensormapAcquire _ _) | .aliasFence => none
   | .barrier spec =>
       if foundationFullCTABarrierForm spec then none
       else some "only supported full-CTA sync barrier forms are admitted"

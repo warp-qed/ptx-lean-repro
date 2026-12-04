@@ -168,8 +168,8 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "connection_scope": "Admitted bidirectional async proxy and alias fences only; directional/restricted/fabric forms remain unadmitted. Existing byte-covered cause rules unchanged; full semantic correspondence pending.",
-      "last_revalidated_at_utc": "2026-12-03T06:22:09.071031+00:00"
+      "connection_scope": "Admitted bidirectional async/alias plus represented generic-to-tensormap release/acquire; real128B acquire footprint, scope/CTA/alias rules retained. Restricted/fabric forms unadmitted; full correspondence pending.",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00"
     },
     {
       "name": "proxy and alias fences",
@@ -180,8 +180,8 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "connection_scope": "Admitted bidirectional async proxy and alias fences only; directional/restricted/fabric forms remain unadmitted. Existing byte-covered cause rules unchanged; full semantic correspondence pending.",
-      "last_revalidated_at_utc": "2026-12-03T06:22:09.071031+00:00"
+      "connection_scope": "Admitted bidirectional async/alias plus represented generic-to-tensormap release/acquire; real128B acquire footprint, scope/CTA/alias rules retained. Restricted/fabric forms unadmitted; full correspondence pending.",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00"
     },
     {
       "name": "barrier and shuffle matching",
@@ -212,7 +212,7 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "connection_scope": "Ordinary cp.async plus modeled linear bulk and bulk full/read groups; incoming tiled2D TMA and explicit mbarrier also admitted. Original22 constraints unchanged; final full regression571 pending."
+      "connection_scope": "Ordinary cp.async plus modeled linear bulk and bulk full/read groups; incoming tiled2D TMA and explicit mbarrier also admitted. Original22 constraints unchanged; full frozen regression571 passed, retained in576."
     },
     {
       "name": "TMA and mbarrier",
@@ -693,13 +693,16 @@
       "implementation": "partial_bidirectional_async_state_space_runtime_tensor_map_range",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "async strong-flag directional and full semantic correspondence pending",
-        "sync-restricted and fabric forms not implemented"
-      ]
+        "other proxy/restricted/fabric forms remain unsupported",
+        "descriptor editing and cross-launch tensor-map updates incomplete",
+        "full ISA/target correspondence pending"
+      ],
+      "connection_scope": "All three represented ProxyFenceInstruction constructors admitted with actual-record validity and unchanged same-graph constraints; no full source execution witness for descriptor editing.",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00"
     },
     {
       "name": "proxy fence component regressions",
@@ -855,8 +858,8 @@
       "semantic_review": "pending",
       "known_limitations": [],
       "connected_to_step": true,
-      "connection_scope": "Admitted bidirectional async proxy and alias fences only; directional/restricted/fabric forms remain unadmitted. Existing byte-covered cause rules unchanged; full semantic correspondence pending.",
-      "last_revalidated_at_utc": "2026-12-03T06:22:09.071031+00:00"
+      "connection_scope": "Admitted bidirectional async/alias plus represented generic-to-tensormap release/acquire; real128B acquire footprint, scope/CTA/alias rules retained. Restricted/fabric forms unadmitted; full correspondence pending.",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00"
     },
     {
       "name": "cross CTA proxy fence regression",
@@ -996,7 +999,8 @@
       "lean_build_passed": true,
       "semantic_review": "pending",
       "connection_scope": "Admitted dense m64nNk16 half/BF16-to-f32 with original computed synchronization guard; full regression and semantic correspondence pending.",
-      "known_limitations": []
+      "known_limitations": [],
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00"
     },
     {
       "name": "remote bulk WGMMA completion scope and proxy regressions",
@@ -2274,7 +2278,7 @@
   "unified_entry": {
     "module": "Common/PTX/Consistency.lean",
     "admission": "Common/PTX/Admission.lean",
-    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, full-CTA sync with same-invocation arrival/return generation, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control, ordinary cp.async ca/cg and copy-family commit/full-wait/wait_all, plain real binary arithmetic and ex2.approx.f32, supported ordinary/alias/bidirectional async proxy fences, explicit form-valid mbarrier controls, four shfl.sync.b32 modes with matched-generation register communication, ordered exact-real f32/f64 setp and selp, existing incoming tiled 2D TMA with explicit supported shared destination/barrier spaces, supported four-route linear bulk copy, copy-mbarrier tracking, and bulk-group full/read waits",
+    "scope": "integer/predicate, typed ordinary f32/f64 memory, f32/f64 moves and rounded plain FMA, integer atomics, full-CTA sync with same-invocation arrival/return generation, supported synchronous MMA/ldmatrix and guarded dense WGMMA/control, ordinary cp.async ca/cg and copy-family commit/full-wait/wait_all, plain real binary arithmetic and ex2.approx.f32, supported ordinary/alias/bidirectional async proxy fences, explicit form-valid mbarrier controls, four shfl.sync.b32 modes with matched-generation register communication, ordered exact-real f32/f64 setp and selp, existing incoming tiled 2D TMA with explicit supported shared destination/barrier spaces, supported four-route linear bulk copy, copy-mbarrier tracking, and bulk-group full/read waits, represented scoped generic-to-tensormap release/acquire proxy fences with actual global128B acquire range",
     "all_candidate_constraints_retained": true,
     "full_paper_scope": false,
     "audit": "References/reviews/public-model-integration.md",
@@ -2305,7 +2309,7 @@
     ],
     "constraint_count_correction": "Earlier progress prose said 23; direct source enumeration gives 22. No field was deleted or weakened.",
     "current_tree_revalidation_pending": false,
-    "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+    "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
     "latest_integration_audit": "References/reviews/unified-model-connection.md"
   },
   "kernel_migration_progress": {
@@ -2330,7 +2334,7 @@
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "scope": "unified foundational admission; full paper model remains incomplete",
       "checked_at_utc": "2026-12-02T11:06:43.350675+00:00",
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "next_dependency": "Migration closed in current unified foundational admission; revalidate whenever generic model capabilities expand.",
       "current_tree_revalidation_pending": false
     },
@@ -2359,7 +2363,7 @@
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "migration_validation": "full isolated build/source/proof/axiom regression passed",
       "checked_at_utc": "2026-12-02T12:35:40.185764+00:00",
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2372,7 +2376,7 @@
       "joint_nonvacuity": true,
       "migration_complete": true,
       "scope": "New independent 18-instruction paper Elementwise reproduction; actual oracle/byte-memory model, no legacy local semantics.",
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "actual_complete_trace_normal_form": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "actual_parameter_graph_events": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
       "index_coverage_and_uniqueness": "full_regression_passed_2026-12-02T17:14:36.771241+00:00",
@@ -2403,7 +2407,7 @@
       "migration_complete": true,
       "scope": "Independent paper 42-instruction row-major f32 scalar matmul, 2-D grid/CTA, arbitrary u32 M/N/K including K=0, exact reals, u64 matrix byte offsets.",
       "next_dependency": "Migration closed in the current unified foundational model. Continue necessary full-CTA invocation/generation protocol and the remaining Ampere/Hopper/FlashAttention/MoE applications; full paper reconstruction remains incomplete.",
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "actual_parameter_prefix_and_graph_membership": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_dispatch_and_loop_initialization": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
       "actual_scalar_input_read_and_fma_data": "full_regression_passed_2026-12-02T19:30:27.733950+00:00",
@@ -2473,7 +2477,7 @@
       "actual_blocker": "Proved original-Pre actual Consistent Complete counterexample to Post under current public definitions. All 22 constraints on one graph; mixed-size race disables guarded memory laws. This is the independent 109-instruction reconstruction, not an author-artifact or hardware counterexample.",
       "review": "References/reviews/parameter-bootstrap.md",
       "next_dependency": "Resolve source-level launch-parameter semantics against primary evidence; cannot prove universal Post under unchanged current model. Do not strengthen Pre/Consistent or count diagnostic as migration.",
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_checkpoint_validation": "Full same-source audit/build/export/fresh-core/fresh-diagnostic/standard-axiom checks passed 2026-12-03T13:01:31.321854+00:00. Actual original-Pre Consistent Complete and NOTPost proved. Universal correctness is blocked under unchanged current definitions; general perPre nonvacuity remains incomplete.",
       "actual_arbitrary_parameter_dimension_words": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
       "actual_thread_warp_tile_coordinate_prefix": "full_regression_passed_2026-12-03T04:09:04.942577+00:00",
@@ -2627,7 +2631,7 @@
       "current_tree_revalidation_pending": false,
       "actual_blocker": "No remaining migration obligation in the current admitted model. Complete paper semantic correspondence remains uncertified.",
       "next_dependency": "Continue remaining Ampere, Hopper and three-kernel MoE applications and required common coverage; no extra FlashAttention witness or boundary project.",
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_checkpoint_validation": "Fresh isolated source audits/build/all proof sources/all-declarations axiom regression passed; source-export suite retained from byte-identical stage95 dependencies. Universal correctness, per-Pre same-graph complete Consistent execution and independent Pre satisfiability all checked.",
       "actual_memory_origins_and_exits": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_for_arbitrary_finite_runs",
       "complete_no_mixed_size_race": "full_regression_passed_2026-12-03T00:27:28.649053+00:00_without_Pre_or_parameter_value_assumptions",
@@ -2715,7 +2719,7 @@
       "checked": true,
       "scope": "Actual independently reconstructed PTX; original Pre and all 22 same-graph CandidateConstraints; arbitrary completed consistent candidates and valid observation domains, plus per-Pre joint nonvacuity. Exact-real floating abstraction.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": ".isolation/stage400-check.json"
     },
@@ -2801,7 +2805,7 @@
       "checked": true,
       "scope": "Actual independently reconstructed PTX; original Pre and all 22 same-graph CandidateConstraints; arbitrary completed consistent candidates and valid observation domains, plus per-Pre joint nonvacuity. Exact-real floating abstraction.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": ".isolation/stage400-check.json"
     },
@@ -2855,7 +2859,7 @@
       "checked": true,
       "scope": "Actual independently reconstructed PTX; original Pre and all 22 same-graph CandidateConstraints; arbitrary completed consistent candidates and valid observation domains, plus per-Pre joint nonvacuity. Exact-real floating abstraction.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": ".isolation/stage400-check.json"
     }
@@ -2872,7 +2876,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false
     },
     "SimpleMegakernel": {
@@ -2885,7 +2889,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false
     },
     "Elementwise": {
@@ -2902,7 +2906,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false
     },
     "ScalarMatmul": {
@@ -2922,7 +2926,7 @@
       "checked": true,
       "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false
     },
     "FlashAttention": {
@@ -2976,7 +2980,7 @@
       "checked": true,
       "scope": "Current unified admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Independent 74-instruction source, exact-real arithmetic and explicit scale ABI; not certification of author source or full paper semantic correspondence.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false
     },
     "MoERouting": {
@@ -3020,7 +3024,7 @@
       "checked": true,
       "scope": "Actual independently reconstructed PTX; original Pre and all 22 same-graph CandidateConstraints; arbitrary completed consistent candidates and valid observation domains, plus per-Pre joint nonvacuity. Exact-real floating abstraction.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": ".isolation/stage400-check.json"
     },
@@ -3106,7 +3110,7 @@
       "checked": true,
       "scope": "Actual independently reconstructed PTX; original Pre and all 22 same-graph CandidateConstraints; arbitrary completed consistent candidates and valid observation domains, plus per-Pre joint nonvacuity. Exact-real floating abstraction.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": ".isolation/stage400-check.json"
     },
@@ -3160,7 +3164,7 @@
       "checked": true,
       "scope": "Actual independently reconstructed PTX; original Pre and all 22 same-graph CandidateConstraints; arbitrary completed consistent candidates and valid observation domains, plus per-Pre joint nonvacuity. Exact-real floating abstraction.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-04T00:35:15.562002+00:00",
+      "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": ".isolation/stage400-check.json"
     }
@@ -3322,11 +3326,12 @@
       "fence.sc.scope",
       "default fence.scope = acq_rel",
       "fence.proxy.alias",
-      "fence.proxy.async with all/global/shared::cta/shared::cluster domain"
+      "fence.proxy.async with all/global/shared::cta/shared::cluster domain",
+      "fence.proxy.tensormap::generic.release.scope",
+      "fence.proxy.tensormap::generic.acquire.scope [actual generic-global address],128"
     ],
     "still_rejected": [
       "single-direction ordinary/restricted fences",
-      "tensormap release/acquire admission",
       "fabric",
       "legacy membar target-dependent synonyms",
       "unsupported qualifiers/operands"
@@ -3336,11 +3341,11 @@
     "candidate_constraint_field_count": 22,
     "target_ABI_validation_complete": false,
     "semantic_correspondence_certified": false,
-    "validation": "full_regression_passed_2026-12-03T06:22:09.071031+00:00",
+    "validation": "full_frozen_regression_stage576_passed",
     "review": "References/reviews/fence-integration.md",
-    "last_revalidated_at_utc": "2026-12-03T06:22:09.071031+00:00",
+    "last_revalidated_at_utc": "2026-12-04T02:22:03.519337+00:00",
     "source_export_validation": "fresh_source_export_suite_passed_in_same_snapshot",
-    "kernel_closures_revalidated": 5
+    "kernel_closures_revalidated": 8
   },
   "launch_parameter_diagnostic": {
     "execution": "Tests/Execution/ParameterBootstrap.lean",
@@ -3625,7 +3630,7 @@
     "per_pre_joint_nonvacuity": false,
     "pre_satisfiability": "T3 instance, not a Complete execution witness",
     "previous_frozen_basis": 563,
-    "current_unified_extension_revalidation_stage": 571,
+    "current_unified_extension_revalidation_stage": 576,
     "remaining": [
       "launch parameter/noMixed bootstrap",
       "selected barrier phase vs tile generation and TMA writes",
@@ -3635,11 +3640,24 @@
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T00:35:15.562002+00:00"
+    "checked_at_utc": "2026-12-04T02:22:03.519337+00:00"
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",
     "isa": "ISA_MAPPING.md",
     "trust": "TRUSTED_COMPUTING_BASE.md"
+  },
+  "directional_proxy_integration": {
+    "status": "full_frozen_regression_and_fresh_source_boundary_passed",
+    "targeted_stage": 575,
+    "source_boundary": "stage575-fence-boundary-b",
+    "forms": "existing generic-to-tensormap release/acquire, real generic-global128B acquire range, retained scopes/direction, exact source spellings",
+    "same_original_22_constraints": true,
+    "no_new_async_program_or_observer_witness": true,
+    "full_regression_stage": 576,
+    "full_regression_rc": 0,
+    "checked_at_utc": "2026-12-04T02:22:03.519337+00:00",
+    "source_export_checked_at_utc": "2026-12-04T02:33:33.488302+00:00",
+    "same_graph_legacy_bulk_gate_certificate_preservation": true
   }
 }

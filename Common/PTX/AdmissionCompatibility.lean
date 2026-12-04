@@ -47,7 +47,7 @@ def legacyOpcodeReason (length : Nat) : Opcode → Option String
 
 
 /-- Every formerly admitted source instruction remains admitted. The only
-capability changes are explicit bulk/copy-mbarrier/group forms. -/
+capability changes are explicit bulk/copy-mbarrier/group and represented tensor-map fence forms. -/
 theorem legacy_supported_still_supported (length : Nat) (opcode : Opcode)
     (old : legacyOpcodeReason length opcode=none) :
     foundationOpcodeReason length opcode=none := by
@@ -60,7 +60,7 @@ theorem legacy_supported_still_supported (length : Nat) (opcode : Opcode)
     by_cases admitted : foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait
     · simp only [foundationOpcodeReason,admitted,Bool.true_or,reduceIte]
     · simp [legacyOpcodeReason,admitted] at old
-  | proxyFence spec=>cases spec <;> exact old
+  | proxyFence spec=>cases spec <;> simp_all [legacyOpcodeReason,foundationOpcodeReason]
   | _=>exact old
 
 theorem legacy_program_still_admitted (program : List Instruction)
@@ -82,4 +82,81 @@ theorem legacy_component_certificate_preserved {kernel : KernelLaunch}
 #print axioms legacy_supported_still_supported
 #print axioms legacy_program_still_admitted
 #print axioms legacy_component_certificate_preserved
+/-- Literal capability boundary at published9a9578b, before directional
+tensor-map fences were connected. Existing helper definitions are unchanged. -/
+def bulkIntegratedOpcodeReason (length : Nat) : Opcode → Option String
+  | .scalar opcode => foundationScalarReason length opcode
+  | .load spec =>
+      if foundationOrdinaryForm true spec.type spec.space spec.attributes
+      then none else some "ordinary load form is outside foundational admission"
+  | .store spec =>
+      if foundationOrdinaryForm false spec.type spec.space spec.attributes &&
+          (match spec.value with | .register _ => true | _ => false)
+      then none else some "ordinary store requires a supported form and register source"
+  | .atomic spec =>
+      if foundationAtomicForm spec then none else some "scalar atomic form is outside foundational admission"
+  | .shuffle spec =>
+      if spec.predicateDst.all (fun dst=>dst != spec.dst) then none
+      else some "shuffle output and predicate destinations must differ"
+  | .mbarrier spec =>
+      if decide spec.formValid then none else some "unsupported explicit mbarrier instruction form"
+  | .cpAsync spec =>
+      if foundationOrdinaryCopyForm spec then none
+      else some "unsupported ordinary cp.async cache/size combination"
+  | .copyWaitAll => none
+  | .bulkCopy spec =>
+      if foundationBulkCopyForm spec then none else some "unsupported bulk-copy route, completion or scope form"
+  | .copyMBarrier spec =>
+      if foundationCopyMBarrierForm spec then none else some "unsupported copy-mbarrier state space"
+  | .tma2D spec =>
+      if foundationTma2DForm spec then none else some "unsupported incoming tiled 2D TMA state space"
+  | .wgmma spec =>
+      if foundationWgmmaForm spec then none else some "unsupported dense half-to-f32 WGMMA form"
+  | .wgmmaFence => none
+  | .mma16816 spec =>
+      if foundationMmaForm spec then none else some "unsupported synchronous m16n8k16 form"
+  | .ldMatrix spec =>
+      if foundationLdMatrixForm spec then none else some "unsupported m8n8.b16 ldmatrix form"
+  | .asyncCommit _ => none
+  | .asyncWait wait =>
+      if foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait || foundationBulkWaitForm wait then none
+      else some "unsupported async-wait family, completion mode or pending count"
+  | .fence semantics _ =>
+      if semantics==.acqRel || semantics==.sc then none
+      else some "restricted or single-direction fence admission has not been connected"
+  | .proxyFence (.async _) | .aliasFence => none
+  | .proxyFence _ => some "directional proxy fence admission has not been connected"
+  | .barrier spec =>
+      if foundationFullCTABarrierForm spec then none
+      else some "only supported full-CTA sync barrier forms are admitted"
+
+
+theorem bulk_integrated_supported_still_supported (length : Nat) (opcode : Opcode)
+    (old : bulkIntegratedOpcodeReason length opcode=none) :
+    foundationOpcodeReason length opcode=none := by
+  cases opcode with
+  | proxyFence spec=>cases spec <;> simp_all [bulkIntegratedOpcodeReason,foundationOpcodeReason]
+  | _=>exact old
+
+theorem bulk_integrated_program_still_admitted (program : List Instruction)
+    (old : ∀ instruction∈program,bulkIntegratedOpcodeReason program.length instruction.opcode=none) :
+    checkFoundationProgram program=.ok () :=
+  (checkFoundationProgram_ok_iff program).mpr (fun instruction member=>
+    bulk_integrated_supported_still_supported program.length instruction.opcode (old instruction member))
+
+/-- Reuse the SAME component graph, relations and construct matching from the
+published bulk-integrated boundary. No value or observation witness is added. -/
+theorem bulk_integrated_component_certificate_preserved {kernel : KernelLaunch}
+    (e : ObservedExecution kernel)
+    (geometry : kernel.geometry.structuralValidity)
+    (windows : kernel.memory.addressing.compatibleWindows)
+    (old : ∀ instruction∈kernel.program,
+      bulkIntegratedOpcodeReason kernel.program.length instruction.opcode=none)
+    (components : ComponentConsistent e) : Consistent e :=
+  components.to_consistent ⟨geometry,bulk_integrated_program_still_admitted kernel.program old,windows⟩
+
+#print axioms bulk_integrated_supported_still_supported
+#print axioms bulk_integrated_program_still_admitted
+#print axioms bulk_integrated_component_certificate_preserved
+
 end PTX.Model

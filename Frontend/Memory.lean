@@ -146,7 +146,7 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   | "selp" :: _ => decodeSelpOpcode env opcode operands
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands
   | "atom" :: _ => decodeScalarAtomic env opcode operands
-  | "fence" :: _ | "membar" :: _ => decodeFenceOpcode opcode operands
+  | "fence" :: _ | "membar" :: _ => decodeFenceOpcode opcode operands env
   | "mma" :: _ => decodeMma16816Opcode env opcode operands
   | "wgmma" :: _ => decodeWgmmaOpcode env opcode operands
   | "fma" :: _ | "ex2" :: _ => decodeEntryRealOpcode env opcode operands

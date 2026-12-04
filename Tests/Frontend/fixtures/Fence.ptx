@@ -1,4 +1,4 @@
-.version 8.0
+.version 8.3
 .target sm_90
 .address_size 64
 .visible .entry fence_forms() {
@@ -11,5 +11,7 @@
   fence.proxy.async.global;
   fence.proxy.async.shared::cta;
   fence.proxy.async.shared::cluster;
+  fence.proxy.tensormap::generic.release.gpu;
+  fence.proxy.tensormap::generic.acquire.gpu [0], 128;
   ret;
 }

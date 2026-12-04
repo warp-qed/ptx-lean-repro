@@ -29,6 +29,8 @@ AmpereTiledMatmul 的原 Pre 诊断仍阻止全称正确性闭环，Hopper 应�
 
 MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
 
+本次接入已有 generic→tensormap 的 release/acquire proxy fence：源码保留方向和scope，acquire 的128B范围由实际地址求值得出。统一入口仍使用同一22项约束；普通单向/受限/fabric形式继续明确拒绝。完整检查时间见 validation.json；这不建立 descriptor 编辑、跨launch刷新或 Hopper 原矩阵 Post。
+
 ## 阅读入口
 
 - [Kernels/README.md](Kernels/README.md)：每个 kernel 文件夹的一般结构、各文件职责和说明文档的写法。

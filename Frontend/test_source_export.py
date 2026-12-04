@@ -144,10 +144,36 @@ theorem ExportFixture.Test.source_shuffle_program_admitted :
         self.check_lean(source,assertions,imports="import Frontend.Entry\nimport Common.PTX.Admission")
 
     def test_fence_source_to_unified_admission(self):
-        # Preserve exact scope, semantics and proxy domain. This exercises the
-        # external parser/serializer boundary, not hardware correspondence.
+        # Preserve existing controls and the actual directional range operand.
         source=(ROOT/"Tests/Frontend/fixtures/Fence.ptx").read_text(encoding="utf-8")
-        assertions='open PTX.Model\ndef ExportFixture.Test.fenceTags (program : List Instruction) : List Nat :=\n  program.map (fun instruction=>match instruction.opcode with\n    | .fence .acqRel .cta=>0 | .fence .sc .cluster=>1\n    | .fence .acqRel .gpu=>2 | .fence .sc .sys=>3\n    | .aliasFence=>4 | .proxyFence (.async .all)=>5\n    | .proxyFence (.async .global)=>6 | .proxyFence (.async .sharedCTA)=>7\n    | .proxyFence (.async .sharedCluster)=>8 | .scalar .exit=>9 | _=>99)\ntheorem ExportFixture.Test.source_fence_forms_preserved :\n  (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).map\n    ExportFixture.Test.fenceTags=.ok [0,1,2,3,4,5,6,7,8,9] := rfl\ntheorem ExportFixture.Test.source_fence_program_admitted :\n  (match PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 [] with\n    | .ok program=>(checkFoundationProgram program).toOption.isSome=true\n    | .error _=>False) := by rfl\n#print axioms ExportFixture.Test.source_fence_forms_preserved\n#print axioms ExportFixture.Test.source_fence_program_admitted\n'
+        assertions="""open PTX.Model
+def ExportFixture.Test.fenceTags (program : List Instruction) : List Nat :=
+  program.map (fun instruction=>match instruction.opcode with
+    | .fence .acqRel .cta=>0 | .fence .sc .cluster=>1
+    | .fence .acqRel .gpu=>2 | .fence .sc .sys=>3
+    | .aliasFence=>4 | .proxyFence (.async .all)=>5
+    | .proxyFence (.async .global)=>6 | .proxyFence (.async .sharedCTA)=>7
+    | .proxyFence (.async .sharedCluster)=>8
+    | .proxyFence (.tensormapRelease .gpu)=>9
+    | .proxyFence (.tensormapAcquire .gpu _)=>10
+    | .scalar .exit=>11 | _=>99)
+theorem ExportFixture.Test.source_fence_forms_preserved :
+  (PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []).map
+    ExportFixture.Test.fenceTags=.ok [0,1,2,3,4,5,6,7,8,9,10,11] := rfl
+theorem ExportFixture.Test.source_fence_program_admitted :
+  (match PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 [] with
+    | .ok program=>(checkFoundationProgram program).toOption.isSome=true
+    | .error _=>False) := by rfl
+theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
+  (do
+    let program←PTX.Model.Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []
+    pure (program[10]?.map (fun (instruction : Instruction)=>match instruction.opcode with
+      | .proxyFence (.tensormapAcquire scope address)=>some (scope,address)
+      | _=>none)))=.ok (some (some (Scope.gpu,(⟨.immediate (.bits 64 0),0⟩ : MemoryOperand)))) := rfl
+#print axioms ExportFixture.Test.source_fence_forms_preserved
+#print axioms ExportFixture.Test.source_fence_program_admitted
+#print axioms ExportFixture.Test.source_tensormap_acquire_address_preserved
+"""
         self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
 
     def test_wgmma_register_and_shared_forms_to_unified_admission(self):

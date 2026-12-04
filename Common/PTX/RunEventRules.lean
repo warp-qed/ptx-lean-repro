@@ -1,3 +1,4 @@
+import Common.PTX.ProxyFenceUnifiedFrameRules
 import Common.PTX.BulkUnifiedFrameRules
 import Common.PTX.Admission
 import Common.PTX.CpAsyncDataRules
@@ -310,6 +311,19 @@ theorem evalAsyncProxyFence_events_extend (s next : MachineState) (geometry : La
 #print axioms evalAliasFence_events_extend
 #print axioms evalAsyncProxyFence_events_extend
 
+theorem evalProxyFence_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (spec : ProxyFenceInstruction)
+    (h : s.evalProxyFence geometry thread environment spec=.ok next) :
+    EventsExtend s next := by
+  obtain ⟨fence,record,nextState⟩:=evalProxyFence_data_provenance s next geometry thread environment spec h
+  refine ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,.proxyFence fence⟩],?_⟩
+  rw [nextState]
+  rfl
+
+#print axioms evalProxyFence_events_extend
+
+
+
 private theorem mbarrier_error_bind {α β : Type} (fault : MachineFault)
     (f : α → Except MachineFault β) :
     (Except.error fault >>= f)=.error fault := rfl
@@ -428,10 +442,7 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   | ldMatrix spec => exact evalLdMatrix_events_extend s next geometry thread environment O spec h
   | fence semantics scope => exact evalFence_events_extend s next geometry thread profile environment O semantics scope h
   | aliasFence => exact evalAliasFence_events_extend s next geometry thread profile environment O h
-  | proxyFence spec =>
-      cases spec with
-      | async space => exact evalAsyncProxyFence_events_extend s next geometry thread environment space h
-      | _ => simp [foundationOpcodeReason] at supported
+  | proxyFence spec => exact evalProxyFence_events_extend s next geometry thread environment spec h
   | barrier spec =>
       have hform : foundationFullCTABarrierForm spec=true := by
         simpa [foundationOpcodeReason] using supported

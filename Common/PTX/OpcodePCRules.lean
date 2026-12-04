@@ -149,13 +149,8 @@ theorem evalOpcode_pc (s next : MachineState) (geometry : LaunchGeometry)
     rw [nextState]
     rfl
   | proxyFence spec=>
-    cases spec with
-    | async space=>
-      change s.evalProxyFence geometry thread environment (.async space)=.ok next at h
-      simp only [evalProxyFence,proxyFenceRecord,pure,Except.pure,bind,Except.bind,Except.ok.injEq] at h
-      subst next
-      rfl
-    | _=>simp [foundationOpcodeReason] at supported
+    change s.evalProxyFence geometry thread environment spec=.ok next at h
+    exact (evalProxyFence_control_frame s next geometry thread environment spec h).1
   | asyncCommit family=>
     cases family <;> simp only [evalOpcode,Except.ok.injEq] at h <;> subst next <;> rfl
   | asyncWait wait=>

@@ -1046,3 +1046,12 @@ See [the component review](References/reviews/moe-pipeline-components.md). Routi
 MoE 三个实际 Kernel 的完整证明及实际三阶段组合于 2026-12-03T19:46:32.517778+00:00 通过公开工作树完整隔离回归。实际交接使用前一阶段 observe，并逐阶段初始化私有 ABI；公共语义、原 Pre 和全部 22 项约束均未改变。详见 [MoEPipeline](Kernels/MoEPipeline/README.md) 与 [顺序闭环审查](References/reviews/moe-sequential-closure.md)。
 
 详细审查见 [MoE 顺序闭环](References/reviews/moe-sequential-closure.md)。完整论文范围及语义对应仍未完成。
+
+
+## generic→tensormap proxy fence 统一接入
+
+已表示的 release/acquire 构造使用原有求值器与方向性关系；新增源码精确译码、统一准入、实际事件/寄存器/时钟保持证明，以及与此前bulk准入的保留关系。acquire 地址通过真实 memoryPointer 与 generic-global128B footprint 检查；没有从证明回调提供范围或结果。release无操作数，acquire要求字面量128；未知限定符、受限/fabric/反向拼写不会被忽略。
+
+Common/PTX/AdmissionCompatibility.lean 分别保留早期准入和9a9578b的bulk集成准入，证明旧程序及同一图、关系、匹配上的组件证书可以迁移。ComponentConsistent不自动推出Consistent：仍须满足KernelAdmitted；最终Consistent仍为二者合取。原22项约束、已有Kernel源/Pre、求值器和所有异步完成规则保持原哈希。
+
+此接入没有新增异步数据程序、Observer或存在性见证。已有控制fixture增加release/acquire两条指令并继续检查拒绝边界；当前所有项目源码和既有跨语言fixtures接受同一冻结快照检查。后续原始矩阵Post、参数语义、Hopper阶段与数据绑定、逐Pre共同非空洞性及完整规范对应仍属未完成。
