@@ -1380,6 +1380,15 @@
       "imported_by_common_ptx": true
     },
     {
+      "module": "Common.PTX.WgmmaGenerationRules",
+      "path": "Common/PTX/WgmmaGenerationRules.lean",
+      "sha256": "7679e3c8badb4b2e7ee492275328dce8c187399f32f02948d87b414bbf35780d",
+      "imports": [
+        "Common.PTX.WgmmaProtocolCore"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
       "module": "Common.PTX.WgmmaGroupRecordRules",
       "path": "Common/PTX/WgmmaGroupRecordRules.lean",
       "sha256": "2c169ea9b076f0fe66baf2b48313b8821f331d3a2155fbf3c9f79f9d24d18e0e",
@@ -1556,23 +1565,24 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "59d8c1a9e63381855900373fc5f680affc82198d",
-    "checked_at_utc": "2026-12-04T04:21:26.434205+00:00",
+    "base": "d30fea6aca8b0ac89cbf8ef81006e05cf9ad66da",
+    "checked_at_utc": "2026-12-04T04:40:30.842631+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof entry adds source/history/generation proof imports; original four declarations retained",
+    "only_existing_lean_change": "Hopper Proof entry imports collective source-order proof; original four declarations retained",
     "original_same_graph_candidate_constraints": 22,
-    "new_kernel_specific_proof_modules": 18,
-    "new_common_modules": 0,
+    "new_kernel_specific_proof_modules": 8,
+    "new_common_proof_helpers": 1,
+    "new_common_helper_has_no_kernel_specific_choices": true,
     "not_a_semantic_faithfulness_certificate": true
   },
   "admission_source_sha256": "9d2c14d5cb92b2f31953cb09b5846f2883d02cf7bea1dcf1136b021d99c032e5",
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T04:19:31.724401+00:00",
-  "validation_mode": "Common145 module sources unchanged; kernel-only actual source/history ordinal proof extension checked with exhaustive audit628. Full model576 retained, no new empty-cache regression claimed.",
+  "checked_at_utc": "2026-12-04T04:39:16.007922+00:00",
+  "validation_mode": "Existing Common145 sources unchanged; one generic optional proof helper, eight kernel source proofs, current Proof entry and exhaustive audit642. Runtime full576 and proof628 accepted prefix retained.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

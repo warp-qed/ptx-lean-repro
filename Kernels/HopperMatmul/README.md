@@ -84,6 +84,17 @@ $$
 
 这里的T是实际加载字，不是未经证明便替换成Pre的启动参数。范围界是局部定理中明确列出的未消除义务，没有加进Pre或Consistent。该结论也没有把consumer wait、TMA完成或共享读值自动绑定到g。
 
+37. SourceWgmmaBaseProof/EntryProof/LoopProof/OutputProof/ClockProof/LookupProof：完整实际源码中每轮恰有一个WGMMA发射，所有真实program point按实际runState指令编号递增；入口、TMA、任意有限轮询、refill、输出及ret不伪造额外发射。对加载到的T，实际发射数是max(1,T)，保留源码T=0仍执行首轮的行为。
+38. 公共[WgmmaGenerationRules](../../Common/PTX/WgmmaGenerationRules.lean)只从原有WgmmaGroupRules提取完整warpgroup参与关系，不含本例的线程配置、源码、矩阵或期望计数。CollectiveGenerationProof连接本例全部128线程，证明它们具有相同的实际generation集合；CTA barrier对已退出线程的豁免不能代替这一步。
+39. [CollectiveSourceOrderProof](CollectiveSourceOrderProof.lean)将完整源码投影、同一实际图的唯一program point、完整参与及generationOrder合并，得到各线程实际generation序列逐项相同：
+
+$$
+L_t=L_{t'},\qquad
+\max(1,T_t)=\max(1,T_{t'}).
+$$
+
+其中generation编号可以有间隔，不预设从0连续编号。若某个实际加载字满足T≥2，则所有线程的实际加载T均与它相等。T=0/1仍被原源码视为一次迭代；没有把这两个不同加载值无条件判等。证明中的pointGeneration只是读取既有见证generation的辅助函数，实际发射域上的查找值已由真实事件和唯一program point证明；它不参与Oracle、解释器、Pre或Consistent。上述结果仍未把任一线程加载到的T绑定到原Pre的启动参数。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -105,3 +116,5 @@ $$
 控制历史证明扩展于2026-12-04T03:24:10.033215+00:00通过当前Proof入口及全项目传递公理审计，仅使用Lean标准三项公理。底层执行、前端、测试与原Kernel规约按精确哈希复用2026-12-04T02:22:03.519337+00:00的全新缓存模型回归；22项源码边界检查完成于2026-12-04T02:33:33.488302+00:00，其131个可达编译输入保持原哈希。这里记录的是增量证明检查，并未重新执行源码fixtures或建立原矩阵Post/逐Pre非空洞性。
 
 源码/控制历史代数扩展于2026-12-04T04:19:31.724401+00:00通过当前Proof入口与全项目传递公理审计；本批18个源码模块均按固定哈希逐项检查。底层完整模型回归仍为stage576，既有22项源码边界结果通过131个可达编译输入的哈希复核复用；这是增量证明验证，并非新空缓存全量回归。原矩阵Post和逐Pre共同非空洞性仍未完成。
+
+实际WGMMA集体代次与源码迭代对应于2026-12-04T04:39:16.007922+00:00通过固定哈希源码检查、当前Proof入口与全项目标准三项公理审计。验证仍为完整模型stage576和公开证明前缀stage628之上的增量检查；既有源码fixtures按131个可达输入哈希复用，没有新GPU运行或新异步测试程序。
