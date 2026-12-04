@@ -126,6 +126,11 @@ $$
 63. TmaSourceCoordinateProof/TmaInitialDataProof/PrefillMatrixDataProof把坐标符号和目标地址接回原源码及完整EntrySnapshot：四次初始调用在stage0/1的真实swizzle地址写入A/B前两个tile。ATileWrites/BTileWrites只是实际事件的证明后条件，不是Pre、准入或Consistent约束。
 64. RefillPointerDataProof/RefillMatrixDataProof/[AllSourceMatrixDataProof](AllSourceMatrixDataProof.lean)进一步连接实际计算后仍保存的两份buffer指针、refill寄存器10的坐标与原T界限。同一个CTA/WGMMA/refill联合日志中的每个启用项都写入slice=counter+2的原始矩阵字节，目标为源码指定的当前stage。该传输侧数据连接在显式同图内存公理下成立；消费者RF/读值、逐copy完成phase、安全reuse、全T累加、矩阵Post及逐Pre非空洞性仍未闭合。详见[TMA矩阵数据证明边界](../../References/reviews/hopper-tma-matrix-data.md)。
 
+65. [TmaTransferCompletionProof](TmaTransferCompletionProof.lean)把真实TmaTransfer生成的data issue和implicit complete-tx同时定位到原候选图，证明同一identity、barrier地址、实际map字节数及原bulkCompleteTxOf；原BulkCompletionProtocol排除另一完成事件替代它。这里没有加入issue到控制事件的BC边。
+66. [TmaCompletionAddressProof](TmaCompletionAddressProof.lean)验证initial/refill指令实际访问的物理屏障来自源码stage，A/B原map的完成字节数为2048/256。[SourceTmaCompletionProof](SourceTmaCompletionProof.lean)接到四次实际prefill和任意启用refill；寄存器13的屏障指针由真实stage/poll/WGMMA/dispatch过程保持，不由期望phase反推。
+67. [AllSourceTmaCompletionProof](AllSourceTmaCompletionProof.lean)把矩阵写入和完成事件放在同一联合日志、同一实际IterationSnapshot和同一对refill调用中；解释器确定性用于核对两份证明选择的中间状态。保留原CTA/WGMMA/arrival三个投影，并可投影回既有SourceRefillMatrixData。
+68. [TmaCompletionHistoryProof](TmaCompletionHistoryProof.lean)从原22项约束取得实际complete-tx在stageObject历史中的位置、活动计数状态、epoch=0、真实计数更新和唯一性。其primary保留为实际状态字段，**没有证明它等于floor(slice/2)**。SourceCopyCompletion/SourceRefillMatrixCompletion均只是证明后条件，不是新Pre或接受条件。详见[完成事件与phase的边界](../../References/reviews/hopper-completion-endpoint-and-phase.md)。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -161,3 +166,5 @@ CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固
 全循环map寄存器与refill map读取于2026-12-04T06:48:56.300265+00:00通过3份固定哈希正向源码、Proof入口与全项目标准公理审计728；完整576/公开723及source fixtures按哈希保留。
 
 TMA实际矩阵数据于2026-12-04T07:35:37.107180+00:00通过14份固定哈希正向证明源码、当前Proof入口与全项目标准公理审计750；沿用完整576/公开728及source fixtures的相同源码哈希前缀，不是空缓存全量重建。
+
+实际TMA调用、原矩阵写入和自身完成端点/控制历史于2026-12-04T08:11:12.368312+00:00通过5份固定哈希正向证明、当前Proof入口与全项目标准公理审计763；完整576/公开750及source fixtures按源码哈希保留。这是增量检查，不是空缓存全量回归。

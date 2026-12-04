@@ -201,3 +201,5 @@ Hopper新增实际输出写入来源、原Pre下逐byte缓冲区分离及条件�
 Hopper的条件化map恢复现已传播到同一实际控制日志的全部循环项及启用的refill调用；原始全局noMixed guard仍未闭合，矩阵Post/逐Pre非空洞性未完成。
 
 Hopper在显式同图EnabledMemoryLaws下已连接实际TMA传输的矩阵字节：覆盖四次prefill及同一实际联合日志的全部启用refill，保留真实source坐标、stage地址和shared-write事件。消费者数据可见性、完成phase、矩阵Post与逐Pre非空洞性仍未完成。详见[TMA矩阵数据证明](References/reviews/hopper-tma-matrix-data.md)。
+
+Hopper实际TMA调用及其自身complete-tx已接到同图身份、source stage对象、2048/256字节计数和原控制历史；所有启用refill的矩阵写入与完成端点来自同一对调用。完成phase与消费者wait的对应仍未证明，未增加Pre或Consistent条件。见[完成事件与phase边界](References/reviews/hopper-completion-endpoint-and-phase.md)。

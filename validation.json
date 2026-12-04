@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
-  "checked_at_utc": "2026-12-04T07:36:19.609578+00:00",
+  "checked_at_utc": "2026-12-04T08:12:37.939850+00:00",
   "host": "hina",
   "root": "/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现",
-  "command": "Exact-hash accepted full576/public728,14positive Hopper proof sources,updatedHopperProof and exhaustive audit750;promoted source and diff checks",
+  "command": "Exact-hash accepted full576/public750,5 positive Hopper completion endpoint/history proof sources,updatedHopperProof and exhaustive audit763;promoted source and diff checks",
   "status": "passed",
   "lean_version": "4.35.0",
   "python_version": "3.10.12",
-  "model_build": "Existing Common149/runtime/Frontend/Tests and original kernels unchanged;one optional generic fold reachability helper and13 Hopper matrix data proof modules incrementally checked",
-  "proof_check": "Actual TMA prefill and all same-log enabled refills emit original matrix fragment bytes at source stage addresses,under explicit same-graph enabled laws. Consumer RF/value/completion-phase/reuse,global noMixed,matrixPost and perPre witness remain incomplete.",
+  "model_build": "Existing Common150/runtime/Frontend/Tests and original kernels unchanged;5 Hopper proof modules incrementally checked",
+  "proof_check": "Actual TMA completion endpoints,source stage objects,2048/256 counts and original control history;all source refills matrix writes and own completions use same calls. Phase observation,global noMixed,matrixPost and perPre witness remain incomplete.",
   "theorem_dependencies": {
     "AmpereTiledMatmul.Buffer.a.sizeOf_spec": [],
     "AmpereTiledMatmul.Buffer.b.sizeOf_spec": [],
@@ -12077,6 +12077,11 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.ComputeSnapshot.tma_barrier_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.ComputeSnapshot.tma_pointer_register": [
       "Classical.choice",
       "Quot.sound",
@@ -12158,6 +12163,11 @@
       "propext"
     ],
     "HopperMatmul.EntrySnapshot.prefill_matrix_writes_of_enabled_laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.EntrySnapshot.prefill_source_completions_of_enabled_laws": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -12373,6 +12383,11 @@
       "propext"
     ],
     "HopperMatmul.IterationSnapshot.refill_matrix_writes_of_enabled_laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.IterationSnapshot.refill_source_completions_of_enabled_laws": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13038,6 +13053,15 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.SourceCopyCompletion.history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.SourceCopyCompletion.history._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.SourceIterationTrace.brecOn": [],
     "HopperMatmul.SourceIterationTrace.counter_at": [
       "Classical.choice",
@@ -13122,12 +13146,25 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.SourceMapControlIteration.refill_matrix_completion_of_enabled_laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.SourceMapControlIteration.refill_matrix_data_of_enabled_laws": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "HopperMatmul.SourceMapControlIteration.to_source_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.SourceRefillMatrixCompletion._proof_1": [
+      "propext"
+    ],
+    "HopperMatmul.SourceRefillMatrixCompletion.matrix_data": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -13270,6 +13307,11 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.TmaTransfer.initial_source_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.TmaTransfer.instruction": [
       "Classical.choice",
       "Quot.sound",
@@ -13280,7 +13322,22 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.TmaTransfer.own_completion_in_same_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.TmaTransfer.own_completion_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.TmaTransfer.pc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.TmaTransfer.refill_source_completion": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -15121,6 +15178,15 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.graph_all_source_refill_matrix_completion_of_enabled_laws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.graph_all_source_refill_matrix_completion_of_enabled_laws._proof_1_1": [
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.graph_all_source_refill_matrix_data_of_enabled_laws": [
       "Classical.choice",
       "Quot.sound",
@@ -15793,6 +15859,11 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.initial_tma_completion_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.initial_tma_coordinates": [
       "Classical.choice",
       "Quot.sound",
@@ -16321,6 +16392,12 @@
     ],
     "HopperMatmul.objectAddress.eq_1": [],
     "HopperMatmul.ordinary_accumulator_touch_site": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HopperMatmul.originalTensorMap.eq_1": [],
+    "HopperMatmul.original_map_transfer_bytes": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -17156,6 +17233,11 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.refill_tma_completion_address": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "HopperMatmul.refill_tma_coordinates": [
       "Classical.choice",
       "Quot.sound",
@@ -17180,6 +17262,7 @@
       "Quot.sound",
       "propext"
     ],
+    "HopperMatmul.roleTransferBytes.eq_1": [],
     "HopperMatmul.run_descriptor_control": [
       "Classical.choice",
       "Quot.sound",
@@ -67283,6 +67366,7 @@
     "Kernels/HopperMatmul/AllBarrierGraphProof.lean": "023178f21b4a0449b5cbd6c19d9ffb1938ade2d4d9f6e20bd1bad6d7e3ca7091",
     "Kernels/HopperMatmul/AllSourceMapValueProof.lean": "b6bec221e71b7e54cdbd54ad82be4591a1ebf2943d3ffeb422282e560da55814",
     "Kernels/HopperMatmul/AllSourceMatrixDataProof.lean": "0eb79e262cbb8430e735fcb1c48c9a7e971a676d30c94476453a7e69af442ec8",
+    "Kernels/HopperMatmul/AllSourceTmaCompletionProof.lean": "10b3f77b4519a0f4b205e5fa9b2d5533722d6d232bf07c379b497004fea44aba",
     "Kernels/HopperMatmul/ArrivalWaitPhaseOrderProof.lean": "7b1f2d428e4fbfec6f5c653dc8bac46cda4e42c5db3f47a16927b9e99ff840cf",
     "Kernels/HopperMatmul/BarrierAddressProof.lean": "728968fc5ac22df806f0637d7392e207fda7760d4652da5a9ce7136dd1d15772",
     "Kernels/HopperMatmul/BarrierArrivalOrderProof.lean": "d3c342c165a06b00645b238cec92d07409864840a77f23bd5ddc01d7ce98bb21",
@@ -67375,9 +67459,9 @@
     "Kernels/HopperMatmul/ProgramMBarrierShapeGraphProof.lean": "526ee84baf122711b709c761f61103b56b7e23cedb8ffe276b36371ad82f2648",
     "Kernels/HopperMatmul/ProgramMBarrierShapeLoopProof.lean": "9c9ca71300963c8a18e554470e692649f55cd14089d6c442043342e481ffbf12",
     "Kernels/HopperMatmul/ProgramMBarrierShapeOutputProof.lean": "41627c5d636ca99dacf7c91cf60335560b90353473aa5c2d9b6604514fb7425e",
-    "Kernels/HopperMatmul/Proof.lean": "514a36bc38d087606835e61769e451474f3be87578bae5ec640fbfaa8b7f4bcb",
+    "Kernels/HopperMatmul/Proof.lean": "c1bba5de10de4b6961c0d31dbffb108e35b08f4faf3cc3c117aace5f339a99ea",
     "Kernels/HopperMatmul/Ptx.lean": "1a0fdec0158df54abb9bd74684d42d4ceb9ff0432a2611906f1b72c555b0a096",
-    "Kernels/HopperMatmul/README.md": "8ff845a5d47eae3bf7d5e23d3376b7b1ee41d721444cf12aadfff5196f0d18b3",
+    "Kernels/HopperMatmul/README.md": "7c3c2c61e86e21c647bdce65d789b31340f2401a16bad8a1b9f0cd7d8f0bb32c",
     "Kernels/HopperMatmul/RawExecutionProof.lean": "a319357a962d37c6daafadfddcd98b24cf890c0c380ac869b3ab4b4d4620c564",
     "Kernels/HopperMatmul/RefillControlProof.lean": "fd6deccabe2e201438371913d74e536a8b38bdb5a471a18b3ebc04e3a63c749e",
     "Kernels/HopperMatmul/RefillDispatchProof.lean": "3c4b47f584c4eae9399761cf3253eec3e7da8d224531aab42d36065d37d992a3",
@@ -67419,6 +67503,7 @@
     "Kernels/HopperMatmul/SourceGenerationStageRankProof.lean": "4db950ccd1c9735b67b7a524dcb89157e8066005c6943db0596e4e3dace2a328",
     "Kernels/HopperMatmul/SourceHistoryOrderProof.lean": "232b93d0b22153b611cd4b5147be2c6f6d499b45e66a1993f4d661367bfa2afe",
     "Kernels/HopperMatmul/SourceRegionProof.lean": "9100f9edb28c07eee468574d9e8d937c4368b2113322890be22bfc908af35be0",
+    "Kernels/HopperMatmul/SourceTmaCompletionProof.lean": "44b010ad798471e4f0476bb615c9786a2726209979020ac10dc50fdc6aab5843",
     "Kernels/HopperMatmul/SourceWaitPhaseLowerBoundProof.lean": "8763d40d772f9e6c391d32425432cf102f251181df7993271a9024cc9852b0e9",
     "Kernels/HopperMatmul/SourceWaitPhaseUniquenessProof.lean": "48e14a8d417e1e3ac74649326344b11339e21c6634ef891ef5e933a40d8f5065",
     "Kernels/HopperMatmul/SourceWaitPhaseUpperBoundProof.lean": "ffd95001edebd72ad083fbf76002d46f60a9f0067e8c510bbe71dad4200f616d",
@@ -67433,12 +67518,15 @@
     "Kernels/HopperMatmul/TensorMapProof.lean": "8d98720675c16b995f25f14e4bc5d3987e7067f97dc2b65c4e530e96c701b392",
     "Kernels/HopperMatmul/TensorMapValueProof.lean": "fdf2c21ecdd6cf0425de9b4db89bef537a34c6250bc6637186640e5eb3efb159",
     "Kernels/HopperMatmul/ThreadHeaderProof.lean": "7a3c0e5e67cb53cf194957a8510660c03bbe937d5dbc893cdfb9f405ff54839c",
+    "Kernels/HopperMatmul/TmaCompletionAddressProof.lean": "6173b0f5e602c78f3ce9123d75c1b9dc98b608c3f3c9d27dc67d64886bf88890",
+    "Kernels/HopperMatmul/TmaCompletionHistoryProof.lean": "a885408c27fc57e0a76d1991aefe797453c74da48b56c2ba94941e62ca53bbf5",
     "Kernels/HopperMatmul/TmaCompletionScopeProof.lean": "506f84d9a0648d429b5a0d8c2aa0ef2db9b459c65a659a28fef0dbb45efc3875",
     "Kernels/HopperMatmul/TmaElementValueBaseProof.lean": "fb3642be3df53c5ba8101aee9f4a77d19e4cf850a0c444f3e3acde847c95bcc4",
     "Kernels/HopperMatmul/TmaElementWriteValueProof.lean": "c56b74ea817332a92346d672a2a37df29c879c078f91bf81845ce084d305bd6c",
     "Kernels/HopperMatmul/TmaInitialDataProof.lean": "50eea41ae06c830c6e664048cdce1624a4fefff755e4016c6aaab365e6e106a8",
     "Kernels/HopperMatmul/TmaMapSourceProof.lean": "3d445460e8c6090e5106364e9020594dcf22ddff2fbd44d0d101bdc5a4ea72c5",
     "Kernels/HopperMatmul/TmaSourceCoordinateProof.lean": "05a85666c94f12591c9057925b2e3da4f7bb4e4cd903a6fc65365cc4e3484960",
+    "Kernels/HopperMatmul/TmaTransferCompletionProof.lean": "d2eb1196c06dea8a543394c12511362bc1ed69acf73004ef445afe34fe9f598d",
     "Kernels/HopperMatmul/TmaTransferWriteValueProof.lean": "de56601eddc02ec70967823e87e5e741c6d907ffe3070279f96e6bf6eed27edb",
     "Kernels/HopperMatmul/WaitInstructionProof.lean": "0915d5ba4665507a29e3fcab342332fda739d3406c261f9d8aad12884d42c975",
     "Kernels/HopperMatmul/WaitPhaseUpperBoundProof.lean": "bc728e8ed38bb3f134bd847b6ba7b5d09756430cdbf6cd3c3178157dcab52a85",
@@ -67663,12 +67751,13 @@
     "Kernels/TwoThreadAdd/test_frontend.py": "766eb31b14f836d00826c9be3b204250c3e9ededdcc40c04523f8f20d49c7e38",
     "MODEL_IMPLEMENTATION.md": "dd6027f761c500b925c92682590df279ec35e6e0eb62618e06c42d6a51fd91ee",
     "PAPER_MAPPING.md": "012a8ce024e40d7610990ffd578b283ba48edf3fe748281c4b18f5a50e053a4e",
-    "README.md": "b9806a0a386a7e93966d052dca48e32f5d3f9041f500a1a16163a394d65d4266",
+    "README.md": "af12d9ff7a9e96b2529aea6d80fdf1141e023f0b5ac61e881970ce10b7934bea",
     "References/public-model-inventory.json": "0d735a33d3d81e5b8d305e312cd22a14d0742879644e11263fbb96af43eb3925",
     "References/reviews/ampere-bootstrap-counterexample.md": "5ad3dee7959e91314d4c059cc2eda2a036228c24be4e6e885d2eb122d4d24d74",
     "References/reviews/cp-async-data-and-groups.md": "b8be0a5e387ef2647942b112f62831a6856be5726afe7a3fabf4855ae53ff306",
     "References/reviews/cta-barrier-generation.md": "5e8045e31f61c1f0f76348eb582e9ccb2e718f0e7c0bd6ea672e75d7b521f882",
     "References/reviews/fence-integration.md": "1d68fddd9c1d79488b58c0940c65a80f0281339d7e55fcc2bbcd33e1527c0333",
+    "References/reviews/hopper-completion-endpoint-and-phase.md": "fdcfb7de19b176d764b9d07c786ce6f20ca05d77c4ed46d255a9ea18647ede50",
     "References/reviews/hopper-output-and-input-readonly.md": "d63dc0ecc06932767a09dfddc8ed5465f50eede76969f1e18b771562efbb04a0",
     "References/reviews/hopper-parameter-and-completion-scope.md": "4eaf2e4bc5e43da0e82e4cd6a0d149791b44b77bf62fd3e92982d84073de1ae4",
     "References/reviews/hopper-source-history-generation.md": "49a9fe731f461022443b748177fad9f2d1205a68d6bb7e1a62e31a11f0e6ddb6",
@@ -67781,7 +67870,7 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "lakefile.toml": "cbacffdfb45bad880d8d90fd07a12f8d67ac0c014b9926f6b7714c3e930b80d2",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "model-status.json": "2c0b361b525682c55687bfbb9fbbcf70c345c58d3f6a2009f6adb6e98599084c",
+    "model-status.json": "66f258e952deb298853df8ac8b700b264b50e2c7ca52a14aab4143c3f1d2ee7c",
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c",
     "scripts/bootstrap.sh": "4a83e1e1c861f2ca74777026d8ebfe61f412c7acc5bab769e1513be5f6205406",
     "scripts/bootstrap_mathlib.sh": "3622f1e3a0d75be778239307541e52dec49f03c39960f3cbac6357b7a4972bd3",
@@ -67806,9 +67895,10 @@
     "OriginalPre now supplies actual loaded T bounds conditional on explicitly enabled same-graph memory laws. Global noMixed guard remains unproved; no new Pre/Consistent assumptions adopted. Per-copy completion phase,TMA byte visibility/reuse,matrix Post and joint witness incomplete.",
     "Hopper output/input/map recovery remains conditional on same-graph EnabledMemoryLaws; local refill map proof retains entry-map invariant. Global noMixed bootstrap,all-iteration binding,TMA data/phase,matrixPost and joint witness remain incomplete. No new Pre/Consistent assumption.",
     "Hopper output/input/map recovery remains conditional on same-graph EnabledMemoryLaws; map-register propagation now covers all actual source iterations under the explicit laws. Global noMixed bootstrap,TMA data/phase,matrixPost and joint witness remain incomplete. No new Pre/Consistent assumption.",
-    "Hopper actual prefill and all same-log enabled refills now write original matrix fragment bytes at source stage addresses under explicit EnabledMemoryLaws. Global noMixed,consumer RF/value,per-copy completion phase,safe reuse,matrixPost and perPre joint witness remain incomplete. No new Pre/Consistent assumption."
+    "Hopper actual prefill and all same-log enabled refills now write original matrix fragment bytes at source stage addresses under explicit EnabledMemoryLaws. Global noMixed,consumer RF/value,per-copy completion phase,safe reuse,matrixPost and perPre joint witness remain incomplete. No new Pre/Consistent assumption.",
+    "Hopper actual TMA own completion endpoints,source stage objects,2048/256 counts and original control history connected. Complete-tx phase vs consumer wait remains unproved. Private component diagnostic is not a generated execution or full Consistent counterexample. No new Pre/Consistent condition."
   ],
-  "check_seconds": 6326.523505618796,
+  "check_seconds": 6403.584412348457,
   "paper_correspondence": {
     "kernel": "SimpleMegakernel",
     "paper": "https://arxiv.org/html/2611.04447v1#S4.SS2",
@@ -67830,7 +67920,7 @@
     "lean_run_locally_on_windows": false,
     "MATHLIB_NO_CACHE_ON_UPDATE": "1"
   },
-  "checked_scope": "Entire current project theorem corpus axiom-audited;full576/public728/22sourcefixtures retained by exact hashes. Not a fresh whole-tree regression.",
+  "checked_scope": "Entire current project theorem corpus axiom-audited;full576/public750/22sourcefixtures retained by exact hashes. Not a fresh whole-tree regression.",
   "full_model_complete": false,
   "kernels_migrated_to_new_model": [
     "TwoThreadAdd",
@@ -69781,14 +69871,16 @@
     "end_to_end_full_consistent": false
   },
   "source_export_validation": {
-    "status": "fresh_source_export_suite_passed",
-    "receipt": ".isolation/stage400-check.json",
-    "finished_at_utc": "2026-12-03T19:46:32.517778+00:00",
+    "status": "fresh_source_export_suite_passed_then_reused_by_exact_hash",
+    "receipt": ".isolation/stage576-source-export.json",
+    "finished_at_utc": "2026-12-04T02:33:33.488302+00:00",
     "phase": {
       "phase": "source_export",
       "rc": 0,
-      "seconds": 676.2491787094623
-    }
+      "seconds": 686.6940147960559
+    },
+    "current_reuse_audit": ".isolation/stage763-source-export-reuse-audit.json",
+    "not_rerun_for_stage763": true
   },
   "generic_matrix_register_writeback_frame_actual_dependency": {
     "path": "Common/PTX/MatrixRegisterFrameRules.lean",
@@ -74801,6 +74893,58 @@
       "phase": "promoted_source_audit",
       "rc": 0,
       "seconds": 0.5594803458079696
+    },
+    {
+      "phase": "positive_source_check",
+      "source_stage": 756,
+      "source": "Kernels/HopperMatmul/TmaTransferCompletionProof.lean",
+      "rc": 0,
+      "seconds": 2.7721040174365044
+    },
+    {
+      "phase": "positive_source_check",
+      "source_stage": 757,
+      "source": "Kernels/HopperMatmul/TmaCompletionAddressProof.lean",
+      "rc": 0,
+      "seconds": 2.6709519904106855
+    },
+    {
+      "phase": "positive_source_check",
+      "source_stage": 758,
+      "source": "Kernels/HopperMatmul/SourceTmaCompletionProof.lean",
+      "rc": 0,
+      "seconds": 2.020185752771795
+    },
+    {
+      "phase": "positive_source_check",
+      "source_stage": 760,
+      "source": "Kernels/HopperMatmul/AllSourceTmaCompletionProof.lean",
+      "rc": 0,
+      "seconds": 2.370871588587761
+    },
+    {
+      "phase": "positive_source_check",
+      "source_stage": 762,
+      "source": "Kernels/HopperMatmul/TmaCompletionHistoryProof.lean",
+      "rc": 0,
+      "seconds": 2.119102190248668
+    },
+    {
+      "phase": "current_incremental_source",
+      "source": "Kernels/HopperMatmul/Proof.lean",
+      "rc": 0,
+      "seconds": 36.60673160851002
+    },
+    {
+      "phase": "current_incremental_source",
+      "source": "Audit.lean",
+      "rc": 0,
+      "seconds": 28.034136745147407
+    },
+    {
+      "phase": "promoted_source_audit",
+      "rc": 0,
+      "seconds": 0.4571881368756294
     }
   ],
   "moe_routing_component": {
@@ -74956,12 +75100,12 @@
     "full_three_kernel_moe_complete": true
   },
   "previous_successful_public_receipt": {
-    "commit": "f9a3575c292131382091fb4b39ac535d370e8e7c",
+    "commit": "b911170c9aad1ebe7e7a4d72eb7afb3aa3f25b31",
     "status": "passed",
-    "checked_at_utc": "2026-12-04T06:49:42.773454+00:00",
+    "checked_at_utc": "2026-12-04T07:36:19.609578+00:00",
     "full_fresh_model_regression_stage": 576,
     "source_export22_stage": 576,
-    "proof_incremental_stage": 728
+    "proof_incremental_stage": 750
   },
   "moe_private_integrated_closure": {
     "receipts": [
@@ -75037,7 +75181,7 @@
       "per-originalPre all22 joint witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T07:35:37.107180+00:00",
+    "checked_at_utc": "2026-12-04T08:11:12.368312+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -75136,23 +75280,41 @@
     "actual_per_copy_complete_tx_phase_matches_consumer_tile": false,
     "latest_tma_matrix_data_incremental_audit": 750,
     "tma_matrix_data_validation_mode": "14 exact-hash positive proof sources,updated Proof and exhaustive audit750;full576/public728 retained",
-    "tma_matrix_data_proof_scope": "Original actual Complete source;explicit same-graph EnabledMemoryLaws. Every actual prefill and enabled refill writes correct original matrix fragments at real source stage addresses. No consumer RF/value/completion-phase/reuse,original matrixPost or joint nonvacuity claim."
+    "tma_matrix_data_proof_scope": "Original actual Complete source;explicit same-graph EnabledMemoryLaws. Every actual prefill and enabled refill writes correct original matrix fragments at real source stage addresses. No consumer RF/value/completion-phase/reuse,original matrixPost or joint nonvacuity claim.",
+    "actual_tma_issue_and_own_complete_tx_located_in_same_graph": true,
+    "actual_tma_completion_source_stage_object_and_2048_256_counts": true,
+    "actual_four_prefill_completion_endpoints_under_enabled_memory_laws": true,
+    "actual_all_enabled_refill_matrix_writes_and_own_completions_same_calls": true,
+    "actual_copy_complete_tx_located_in_original_object_history_with_active_state_epoch_and_transition": true,
+    "latest_completion_endpoint_incremental_audit": 763,
+    "completion_endpoint_proof_scope": "Actual evalTma2D issue/own completion endpoints,source stage object,original map counts and original control history. Same joint log and same calls as matrix writes. Map/value recovery still explicitly conditional on EnabledMemoryLaws;copy-to-consumer phase association,RF/untaint,reuse,Post and perPre witness remain incomplete.",
+    "completion_phase_review": {
+      "component_diagnostic_proved": true,
+      "component_constraints_checked": [
+        "MBarrierProtocol",
+        "BulkCompletionProtocol",
+        "AsyncIdentityRules"
+      ],
+      "generated_execution_counterexample_proved": false,
+      "full_consistent_counterexample_proved": false,
+      "new_phase_rule_adopted": false
+    }
   },
   "preservation_audit": {
-    "base": "f9a3575c292131382091fb4b39ac535d370e8e7c",
-    "checked_at_utc": "2026-12-04T07:36:19.609578+00:00",
+    "base": "b911170c9aad1ebe7e7a4d72eb7afb3aa3f25b31",
+    "checked_at_utc": "2026-12-04T08:12:37.939850+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof imports actual write provenance and conditional map recovery; original four declarations unchanged",
+    "only_existing_lean_change": "Hopper Proof adds completion endpoint/history proof import; original four declarations unchanged",
     "original_same_graph_candidate_constraints": 22,
-    "new_kernel_specific_proof_modules": 13,
-    "new_common_proof_helpers": 1,
-    "no_new_async_test_observer_or_witness": true,
+    "new_kernel_specific_proof_modules": 5,
+    "new_common_proof_helpers": 0,
+    "no_new_public_async_test_observer_or_witness": true,
     "not_a_semantic_faithfulness_certificate": true
   },
   "source_cache_is_new_and_empty_at_start": false,
-  "audit_theorem_declarations": 18177,
+  "audit_theorem_declarations": 18196,
   "historical_component_records_note": "Inherited component fields retain their original check scope; current whole-tree evidence is validation_phases, source_sha256 and the current Kernel certificates. Full PTX/paper semantic correspondence is not certified.",
   "directional_proxy_integration": {
     "status": "full_frozen_regression_and_fresh_source_boundary_passed",
@@ -75170,10 +75332,10 @@
   "incremental_validation_basis": {
     "parent_full_stage": 576,
     "parent_full_rc": 0,
-    "parent_public_proof_stage": 728,
+    "parent_public_proof_stage": 750,
     "parent_source_export22_rc": 0,
-    "current_incremental_stage": 750,
-    "new_positive_proof_sources": 14,
+    "current_incremental_stage": 763,
+    "new_positive_proof_sources": 5,
     "current_kernel_proof_entry_checked": true,
     "exhaustive_current_project_audit": true,
     "existing_model_frontend_tests_kernel_ptx_pre_unchanged": true,

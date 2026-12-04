@@ -1,3 +1,4 @@
+import Kernels.HopperMatmul.TmaCompletionHistoryProof
 import Kernels.HopperMatmul.AllSourceMatrixDataProof
 import Kernels.HopperMatmul.AllSourceMapValueProof
 import Kernels.HopperMatmul.PrefillMapValueProof
