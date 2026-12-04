@@ -1586,15 +1586,15 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "2fcf2ae57bb8a0eb47fb9f7b1e8f3d5bd2dca395",
-    "checked_at_utc": "2026-12-04T05:17:28.808813+00:00",
+    "base": "b6a96b5494a381af82562305724845e105716625",
+    "checked_at_utc": "2026-12-04T05:36:39.295844+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof imports checked counter/CTA source synchronization and phase-order lemmas; original four declarations unchanged",
+    "only_existing_lean_change": "Hopper Proof imports actual source wait-phase theorem; original four declarations unchanged",
     "original_same_graph_candidate_constraints": 22,
-    "new_kernel_specific_proof_modules": 13,
-    "new_common_proof_helpers": 2,
+    "new_kernel_specific_proof_modules": 11,
+    "new_common_proof_helpers": 0,
     "new_common_helpers_have_no_kernel_specific_choices": true,
     "not_a_semantic_faithfulness_certificate": true
   },
@@ -1602,8 +1602,8 @@
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T05:16:29.400198+00:00",
-  "validation_mode": "Existing Common146 unchanged; two optional generic proof helpers,13 kernel proofs, current Proof and exhaustive audit663. Full576/public642 accepted prefix retained.",
+  "checked_at_utc": "2026-12-04T05:36:15.370522+00:00",
+  "validation_mode": "Common148/runtime unchanged;11 kernel source/control proofs,current Proof and exhaustive audit679. Full576/public663 accepted prefix retained.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

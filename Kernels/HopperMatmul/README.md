@@ -101,6 +101,12 @@ $$
 43. [CtaSourceSynchronizationProof](CtaSourceSynchronizationProof.lean)：同一实际源码屏障序号的消费者arrival与生产者return之间存在原模型的barrierSW同步边。循环counter为g的屏障在整个源码屏障清单中为g+1，序号0为入口屏障。代次编号允许有间隔；没有把WGMMA集体参与误作内存同步。
 44. 公共[MBarrierPhaseOrderRules](../../Common/PTX/MBarrierPhaseOrderRules.lean)与本例[BarrierWaitOrderProof](BarrierWaitOrderProof.lean)：在实际受协议约束且没有invalidate的对象历史中，primary不随更新倒退；同对象上按源码先后发生的成功wait，选择的phase不倒退。请求不同parity时至少前进一次。该结论仍未单独证明wait选择floor(g/2)，不能代替消费者等待与实际tile的完整对应。
 
+45. [IterationControlClockProof](IterationControlClockProof.lean)与[SourceControlLogProof](SourceControlLogProof.lean)：把同一轮真实counter、CTA屏障、WGMMA发射与启用的refill放进一份共同清单。相对CTA调用位置，WGMMA在前3条、成功wait在前10条、启用的生产者refill arrive在后6条动态指令；这些位置由真实快照和解释器运行证明，保留所有失败轮询。
+46. [WaitRefillControlOrderProof](WaitRefillControlOrderProof.lean)：对实际启用refill的轮次g，消费者成功wait经“本线程po → CTA arrival → 原barrierSW → 生产者return → po”到达tile g+2的生产者arrive。这是原w.base中的控制链，原mbarrierSerialization据此排列同一对象的历史；没有加入TMA数据到控制的虚构边。
+47. [SourceWaitPhaseLowerBoundProof](SourceWaitPhaseLowerBoundProof.lean)：按真实源码序号归纳，g与g−2使用同一物理屏障且请求相反parity。原成功wait历史单调性迫使phase至少前进一次，因此该轮选择phase≥floor(g/2)。这一下界不要求加载T等于预期参数。
+48. [JointSourceGenerationPhaseProof](JointSourceGenerationPhaseProof.lean)与[SourceWaitPhaseUpperBoundProof](SourceWaitPhaseUpperBoundProof.lean)：在生产者实际加载T满足2≤T≤2^27时，已有生产者phase证明接到共同清单的具体refill arrive，控制链给出消费者phase≤floor(g/2)。[SourceArrivalTotalCountProof](SourceArrivalTotalCountProof.lean)处理没有后续refill的最后两块：每个物理屏障的真实arrival总数为floor((T+1-stage)/2)，原成功wait计数平衡限制其phase，不能等待不存在的未来phase。
+49. [CompleteSourceWaitPhaseProof](CompleteSourceWaitPhaseProof.lean)与[SourceWaitPhaseUniquenessProof](SourceWaitPhaseUniquenessProof.lean)将上下界合并：对同一实际Complete图、同一原22项约束、任意线程及任意有限轮询，在生产者实际加载T的上述局部范围下，每个实际counter g对应的成功wait选择phase=floor(g/2)。相同源码成功位置的任意实际事件ID也满足该结论，由原uniqueProgramPoints排除查找选择的影响。实际加载T与原Pre参数的绑定仍缺失；该定理没有增加Pre或Consistent条件，也不是TMA数据值、矩阵Post或非空洞性证明。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -126,3 +132,5 @@ $$
 实际WGMMA集体代次与源码迭代对应于2026-12-04T04:39:16.007922+00:00通过固定哈希源码检查、当前Proof入口与全项目标准三项公理审计。验证仍为完整模型stage576和公开证明前缀stage628之上的增量检查；既有源码fixtures按131个可达输入哈希复用，没有新GPU运行或新异步测试程序。
 
 CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage642；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
+
+带实际加载T局部范围的消费者wait/tile phase对应于2026-12-04T05:36:15.370522+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage663；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。

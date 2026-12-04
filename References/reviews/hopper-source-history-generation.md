@@ -25,3 +25,15 @@ WGMMA participation supplies equal actual iteration counts, hence equal CTA sour
 Separately, matched WGMMA generations identify equal actual source counters, and original mbarrier histories prove successful wait phase monotonicity without invalidate. These are necessary control lemmas. The consumer wait-to-own-tile phase equality, loaded-parameter binding, TMA byte visibility/reuse, matrix Post and per-originalPre joint witness remain incomplete. No new admission or memory constraint was added.
 
 Validation663 is an exact-hash incremental proof check plus updated Proof and exhaustive current-project axiom audit over accepted full576/public642. Source-export22 reuse was re-audited across 131 reachable inputs. It is not a fresh empty-cache whole regression or new fixture execution.
+
+## Complete actual-source wait/tile phase correspondence under loaded-word bounds
+
+One joint source log retains actual counters, CTA invocations, WGMMA issues and enabled producer refill arrivals. Relative to the CTA invocation, the real successful wait is ten dynamic instructions earlier, WGMMA three earlier, and enabled refill arrive six later. Failed polls remain in the runtime clocks.
+
+For a refilled iteration g, original po/barrierSW/po gives BC from the consumer wait to the producer arrive for tile g+2. Original mbarrierSerialization orders their opaque-object history positions. The existing producer source-rank proof, transferred to the joint log, then bounds the consumer phase from above. For the last two tiles there is no future refill: exact per-stage arrival totals and the original count balance instead bound the successful wait phase. Source-ordered same-stage waits g-2/g have opposite requested parities, giving the lower bound by induction.
+
+Consequently, for arbitrary actual Complete executions and original same-graph22 constraints, if the producer's actual loaded word satisfies 2<=T<=2^27, every actual source iteration g has its successful acquiring wait select floor(g/2). The universal-ID corollary uses original program-point uniqueness, not a chosen expected wait ID.
+
+The loaded-word range remains an explicit local obligation. It has NOT been derived from original Pre, and no new Pre/Consistent assumption was added. The actual T/host-parameter binding, TMA byte visibility/reuse and operand values, matrix Post and per-originalPre joint witness remain incomplete. Thus neither matrix migration nor full paper reproduction is claimed.
+
+Validation679 is the exact-hash full576/public663 accepted prefix plus11 positive source checks, updated Proof and exhaustive current-project standard-three-axiom audit. Source-export22 reuse was re-audited through131 unchanged reachable inputs; neither a fresh whole regression nor fresh fixture execution is claimed.

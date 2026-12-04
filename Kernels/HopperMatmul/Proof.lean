@@ -11,6 +11,7 @@ import Kernels.HopperMatmul.CollectiveSourceOrderProof
 import Kernels.HopperMatmul.CollectiveSourceCounterProof
 import Kernels.HopperMatmul.BarrierWaitOrderProof
 import Kernels.HopperMatmul.CtaSourceSynchronizationProof
+import Kernels.HopperMatmul.SourceWaitPhaseUniquenessProof
 
 /- Checked partial proof entry. Original matrix Post and joint nonvacuity remain incomplete. -/
 namespace HopperMatmul
