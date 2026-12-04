@@ -199,3 +199,5 @@ AdmissionCompatibility.lean证明旧准入程序仍可准入，已有ComponentCo
 Hopper新增实际输出写入来源、原Pre下逐byte缓冲区分离及条件化输入/map恢复。原始全局noMixed guard保持不变；仅在同一图EnabledMemoryLaws明确前提下恢复C指针与TMA descriptor，未完成原矩阵Post或逐Pre非空洞性。详见[Hopper证明过程](Kernels/HopperMatmul/README.md)与[输出及输入只读边界](References/reviews/hopper-output-and-input-readonly.md)。
 
 Hopper的条件化map恢复现已传播到同一实际控制日志的全部循环项及启用的refill调用；原始全局noMixed guard仍未闭合，矩阵Post/逐Pre非空洞性未完成。
+
+Hopper在显式同图EnabledMemoryLaws下已连接实际TMA传输的矩阵字节：覆盖四次prefill及同一实际联合日志的全部启用refill，保留真实source坐标、stage地址和shared-write事件。消费者数据可见性、完成phase、矩阵Post与逐Pre非空洞性仍未完成。详见[TMA矩阵数据证明](References/reviews/hopper-tma-matrix-data.md)。

@@ -120,6 +120,12 @@ $$
 
 59. [MapControlLogProof](MapControlLogProof.lean)在同一个实际CTA/WGMMA/refill联合日志中传播两份map寄存器不变式；[OriginalPreMapControlProof](OriginalPreMapControlProof.lean)用原Pre参数恢复提供初始不变式，得到全部实际源循环项的入口map寄存器。[AllSourceMapValueProof](AllSourceMapValueProof.lean)再连接每个实际循环项中启用的两次refill，恢复A/B map。这补上第58项在阶段723保留的全循环入口义务；结果仍显式依赖同图EnabledMemoryLaws，不意味着全局noMixed、实际矩阵数据或矩阵Post已证明。
 
+60. InputByteLayoutProof/InputReadValueProof/InputMatrixByteProof/InputElementValueProof把原Pre的物理矩阵布局、只读初始字节与真实global access连接起来。A按row-major、B按column-major定位元素；两byte payload恢复为论文精确实数模型中的f16 realBytes。所有数值恢复仍明确依赖同图EnabledMemoryLaws。
+61. 公共[TmaElementReachabilityRules](../../Common/PTX/TmaElementReachabilityRules.lean)补上实际foldlM的正向元素可达性：每个合法元素都有真实element-step，它发出的事件保留在完整传输中。该需求来自当前kernel数据证明，没有加入异步协议、测试或排序边，也不把列表枚举解释成事件间因果顺序。
+62. TmaElementValueBaseProof/TmaElementWriteValueProof/TmaTransferWriteValueProof重用原TmaDataRules的实际求值来源，先定位同一图中的真实global read，再将同一payload的矩阵字节传给真实shared write。结果包含实际access构造器、异步事件身份与每个byte的值，不预设正确Oracle答案。
+63. TmaSourceCoordinateProof/TmaInitialDataProof/PrefillMatrixDataProof把坐标符号和目标地址接回原源码及完整EntrySnapshot：四次初始调用在stage0/1的真实swizzle地址写入A/B前两个tile。ATileWrites/BTileWrites只是实际事件的证明后条件，不是Pre、准入或Consistent约束。
+64. RefillPointerDataProof/RefillMatrixDataProof/[AllSourceMatrixDataProof](AllSourceMatrixDataProof.lean)进一步连接实际计算后仍保存的两份buffer指针、refill寄存器10的坐标与原T界限。同一个CTA/WGMMA/refill联合日志中的每个启用项都写入slice=counter+2的原始矩阵字节，目标为源码指定的当前stage。该传输侧数据连接在显式同图内存公理下成立；消费者RF/读值、逐copy完成phase、安全reuse、全T累加、矩阵Post及逐Pre非空洞性仍未闭合。详见[TMA矩阵数据证明边界](../../References/reviews/hopper-tma-matrix-data.md)。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -153,3 +159,5 @@ CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固
 输出来源与条件化输入/map恢复于2026-12-04T06:41:31.407888+00:00通过12份固定哈希正向证明源码、更新后的Proof入口和全项目标准公理审计723。完整模型stage576/公开前缀700继续按源码哈希保留；22项source fixtures的131个可达编译输入未变，未重新运行。这不是空缓存全量重建。
 
 全循环map寄存器与refill map读取于2026-12-04T06:48:56.300265+00:00通过3份固定哈希正向源码、Proof入口与全项目标准公理审计728；完整576/公开723及source fixtures按哈希保留。
+
+TMA实际矩阵数据于2026-12-04T07:35:37.107180+00:00通过14份固定哈希正向证明源码、当前Proof入口与全项目标准公理审计750；沿用完整576/公开728及source fixtures的相同源码哈希前缀，不是空缓存全量重建。

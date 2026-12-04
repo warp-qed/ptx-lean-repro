@@ -3632,15 +3632,15 @@
     "previous_frozen_basis": 563,
     "current_unified_extension_revalidation_stage": 576,
     "remaining": [
-      "launch parameter/noMixed bootstrap",
-      "consumer wait vs its intended tile and TMA writes/completion",
-      "actual shared read RF/value/untainted input and safe stage reuse",
+      "global noMixed bootstrap (byte-value results retain explicit same-graph EnabledMemoryLaws)",
+      "per-copy implicit complete-tx phase vs actual consumer tile wait",
+      "actual shared read RF/value/untaint and safe stage reuse",
       "all-slice matrix accumulation",
       "Observer Post",
-      "per-originalPre all22 witness"
+      "per-originalPre all22 joint witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T06:48:56.300265+00:00",
+    "checked_at_utc": "2026-12-04T07:35:37.107180+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -3728,7 +3728,18 @@
     "actual_joint_control_log_with_original_map_registers_under_enabled_memory_laws": true,
     "latest_all_source_map_incremental_audit": 728,
     "all_source_map_validation_mode": "3 exact-hash positive Hopper proofs,updated Proof and exhaustive audit728;full576/public723 retained",
-    "all_source_map_proof_scope": "Same actual CTA/WGMMA/refill source log preserves source map registers,initialized by originalPre parameter recovery under explicit same-graph EnabledMemoryLaws;every enabled actual refill reads originalA/B maps. Guard noMixed,payload,completion phases,matrixPost and perPre joint witness remain incomplete."
+    "all_source_map_proof_scope": "Same actual CTA/WGMMA/refill source log preserves source map registers,initialized by originalPre parameter recovery under explicit same-graph EnabledMemoryLaws;every enabled actual refill reads originalA/B maps. Guard noMixed,payload,completion phases,matrixPost and perPre joint witness remain incomplete.",
+    "actual_tma_source_access_bytes_bound_to_original_matrix_under_enabled_memory_laws": true,
+    "actual_tma_element_shared_write_payload_bound_to_matrix_under_enabled_memory_laws": true,
+    "actual_four_prefill_matrix_tile_writes_under_enabled_memory_laws": true,
+    "actual_all_source_enabled_refill_matrix_tile_writes_under_enabled_memory_laws": true,
+    "actual_refill_source_coordinates_and_stage_addresses_bound_to_original_source": true,
+    "actual_joint_cta_wgmma_refill_log_with_matrix_write_postconditions_under_enabled_memory_laws": true,
+    "actual_wgmma_shared_operand_reads_bound_to_original_matrices": false,
+    "actual_per_copy_complete_tx_phase_matches_consumer_tile": false,
+    "latest_tma_matrix_data_incremental_audit": 750,
+    "tma_matrix_data_validation_mode": "14 exact-hash positive proof sources,updated Proof and exhaustive audit750;full576/public728 retained",
+    "tma_matrix_data_proof_scope": "Original actual Complete source;explicit same-graph EnabledMemoryLaws. Every actual prefill and enabled refill writes correct original matrix fragments at real source stage addresses. No consumer RF/value/completion-phase/reuse,original matrixPost or joint nonvacuity claim."
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",
