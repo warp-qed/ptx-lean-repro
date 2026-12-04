@@ -37,3 +37,13 @@ Consequently, for arbitrary actual Complete executions and original same-graph22
 The loaded-word range remains an explicit local obligation. It has NOT been derived from original Pre, and no new Pre/Consistent assumption was added. The actual T/host-parameter binding, TMA byte visibility/reuse and operand values, matrix Post and per-originalPre joint witness remain incomplete. Thus neither matrix migration nor full paper reproduction is claimed.
 
 Validation679 is the exact-hash full576/public663 accepted prefix plus11 positive source checks, updated Proof and exhaustive current-project standard-three-axiom audit. Source-export22 reuse was re-audited through131 unchanged reachable inputs; neither a fresh whole regression nor fresh fixture execution is claimed.
+
+## Actual parameter recovery with the guarded-law obligation retained
+
+All actual completed Hopper source paths write only global/shared spaces; this is independent of parameter answers, transfer maps, finite polls or WGMMA results. A general WGMMA helper proves that operand reads and register writeback cannot create a memory write. Kernel-specific layout separation then proves no actual write targets ABI allocation3, and parameter reads are untainted.
+
+On the same witness graph, explicitly enabled memory laws recover the actual four parameter-load payloads from the original initialized bytes, then the actual entry registers. Original Pre bounds consequently imply the loaded T bounds used by the complete-source wait-phase theorem. This is a conditional intermediate theorem. The global noMixed guard remains unproved, so neither unconditional parameter recovery nor original matrix correctness/nonvacuity is claimed.
+
+Actual matched release/primary-wait phases now reconstruct original mbarrierPhaseSW with real CTA scopes. A copy's own release.cluster complete-tx also lies in scope of the source acquire.cta wait, using original identity ownership. Scope is not copy-phase matching: per-copy completion phase, TMA byte visibility/reuse and matrix input values remain obligations.
+
+Validation700 retains full576/public679 and source-export22 by exact hashes, adds13 positive proof sources, checks updated Proof and audits the entire current project. It is not a fresh whole-tree regression or new async test execution.

@@ -1521,6 +1521,15 @@
       "imported_by_common_ptx": true
     },
     {
+      "module": "Common.PTX.WgmmaReadOnlyRules",
+      "path": "Common/PTX/WgmmaReadOnlyRules.lean",
+      "sha256": "81e113ef005bee465eca09066f47d3dd160f5f22a2f1dfeb34350d8fd05f1154",
+      "imports": [
+        "Common.PTX.WgmmaInputShapeRules"
+      ],
+      "imported_by_common_ptx": false
+    },
+    {
       "module": "Common.PTX.WgmmaRecordExecutionRules",
       "path": "Common/PTX/WgmmaRecordExecutionRules.lean",
       "sha256": "d37dfc63f4530e75f87cae22efe829d43955d3a9e1f89b2ffca31e4bae6e53be",
@@ -1586,15 +1595,15 @@
     "memory"
   ],
   "baseline_preservation": {
-    "base": "b6a96b5494a381af82562305724845e105716625",
-    "checked_at_utc": "2026-12-04T05:36:39.295844+00:00",
+    "base": "b8dd90f30192803bec8693404cd8314e11138b33",
+    "checked_at_utc": "2026-12-04T06:14:38.762147+00:00",
     "all_existing_common_semantic_sources_byte_identical": true,
     "all_existing_frontend_and_test_sources_byte_identical": true,
     "all_kernel_ptx_models_and_original_pre_byte_identical": true,
-    "only_existing_lean_change": "Hopper Proof imports actual source wait-phase theorem; original four declarations unchanged",
+    "only_existing_lean_change": "Hopper Proof imports conditional original-Pre parameter/wait bridge and actual completion scope proofs; original four declarations unchanged",
     "original_same_graph_candidate_constraints": 22,
-    "new_kernel_specific_proof_modules": 11,
-    "new_common_proof_helpers": 0,
+    "new_kernel_specific_proof_modules": 12,
+    "new_common_proof_helpers": 1,
     "new_common_helpers_have_no_kernel_specific_choices": true,
     "not_a_semantic_faithfulness_certificate": true
   },
@@ -1602,8 +1611,8 @@
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T05:36:15.370522+00:00",
-  "validation_mode": "Common148/runtime unchanged;11 kernel source/control proofs,current Proof and exhaustive audit679. Full576/public663 accepted prefix retained.",
+  "checked_at_utc": "2026-12-04T06:13:35.619463+00:00",
+  "validation_mode": "Existing Common148/runtime unchanged;one optional generic WGMMA read-only proof helper,12 Hopper parameter/scope proofs,current Proof and exhaustive audit700. Full576/public679 retained.",
   "current_proof_incremental_audit_rc": 0,
   "full_model_regression_stage": 576
 }

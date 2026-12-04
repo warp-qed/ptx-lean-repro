@@ -107,6 +107,12 @@ $$
 48. [JointSourceGenerationPhaseProof](JointSourceGenerationPhaseProof.lean)与[SourceWaitPhaseUpperBoundProof](SourceWaitPhaseUpperBoundProof.lean)：在生产者实际加载T满足2≤T≤2^27时，已有生产者phase证明接到共同清单的具体refill arrive，控制链给出消费者phase≤floor(g/2)。[SourceArrivalTotalCountProof](SourceArrivalTotalCountProof.lean)处理没有后续refill的最后两块：每个物理屏障的真实arrival总数为floor((T+1-stage)/2)，原成功wait计数平衡限制其phase，不能等待不存在的未来phase。
 49. [CompleteSourceWaitPhaseProof](CompleteSourceWaitPhaseProof.lean)与[SourceWaitPhaseUniquenessProof](SourceWaitPhaseUniquenessProof.lean)将上下界合并：对同一实际Complete图、同一原22项约束、任意线程及任意有限轮询，在生产者实际加载T的上述局部范围下，每个实际counter g对应的成功wait选择phase=floor(g/2)。相同源码成功位置的任意实际事件ID也满足该结论，由原uniqueProgramPoints排除查找选择的影响。实际加载T与原Pre参数的绑定仍缺失；该定理没有增加Pre或Consistent条件，也不是TMA数据值、矩阵Post或非空洞性证明。
 
+50. [ArrivalWaitPhaseOrderProof](ArrivalWaitPhaseOrderProof.lean)与[SourceBarrierSynchronizationProof](SourceBarrierSynchronizationProof.lean)：匹配到同一真实primary phase的生产者release arrive，必须先于消费者成功acquire wait出现在同一对象历史中；反向顺序会要求primary从q+1倒退至q。两条源指令的真实cta scope覆盖全部128线程，据此重建原mbarrierPhaseSW。
+51. [TmaCompletionScopeProof](TmaCompletionScopeProof.lean)从原AsyncIdentityRules.issueOwner和实际copy/complete-tx归属推出complete-tx的真实issuer；其release.cluster与本例acquire.cta互相在scope内。该引理保留实际issue emitter前提，不把issue或其前驱放到隐式complete-tx之前的BC中。每个具体copy的完成phase与tile的对应仍需继续证明。
+52. 公共[WgmmaReadOnlyRules](../../Common/PTX/WgmmaReadOnlyRules.lean)证明任意实际WGMMA不会新增内存写入，只改变既有寄存器结果；与kernel专用WriteSpaceBase/Entry/Loop/OutputProof结合，得到所有实际Complete源码路径只写global/shared空间。这一步允许任意加载参数、TMA map、有限轮询和Oracle结果，不依赖Pre或noMixed。
+53. [ParameterReadonlyProof](ParameterReadonlyProof.lean)再用本例物理layout证明ABI allocation3没有写入、参数读取不被taint；[ParameterReadGraphProof](ParameterReadGraphProof.lean)定位四条真实ld.param事件，包含逐byte地址映射。[ParameterValueProof](ParameterValueProof.lean)和[ParameterPrefixValueProof](ParameterPrefixValueProof.lean)在同一witness的EnabledMemoryLaws明确前提下，将真实Oracle参数、解释器入口寄存器恢复为原Pre初始化的MapA、MapB、C、T。
+54. [OriginalPreWaitPhaseProof](OriginalPreWaitPhaseProof.lean)把参数恢复接到完整wait phase证明：原Pre的T≥2与16T≤2^31现在能推出实际加载T的范围，随后每轮成功wait选择floor(g/2)。其EnabledMemoryLaws仍是条件化中间义务，不能由当前Consistent在缺少全局noMixed证明时无条件使用。没有增加Pre字段、改变Consistent、预设Oracle值，或宣称完成Hopper矩阵Post/逐Pre非空洞性。详见[参数与完成scope复核](../../References/reviews/hopper-parameter-and-completion-scope.md)。
+
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
 下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
@@ -134,3 +140,5 @@ $$
 CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage642；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
 
 带实际加载T局部范围的消费者wait/tile phase对应于2026-12-04T05:36:15.370522+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage663；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
+
+参数只读及同图启用内存公理下的原Pre/wait连接于2026-12-04T06:13:35.619463+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage679；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。

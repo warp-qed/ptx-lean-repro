@@ -3640,7 +3640,7 @@
       "per-originalPre all22 witness"
     ],
     "current_unified_extension_revalidation_passed": true,
-    "checked_at_utc": "2026-12-04T05:36:15.370522+00:00",
+    "checked_at_utc": "2026-12-04T06:13:35.619463+00:00",
     "actual_graph_mbarrier_record_shapes": true,
     "actual_init_two_exact_producer_points": true,
     "actual_arrivals_single_real_producer": true,
@@ -3695,7 +3695,20 @@
     "consumer_wait_phase_same_source_position_universal_event_id": true,
     "latest_source_wait_phase_incremental_audit": 679,
     "source_wait_phase_validation_mode": "11 exact-hash positive proof sources,updated Proof and exhaustive audit;full576/public663 prefix retained",
-    "source_wait_phase_proof_scope": "Actual Complete runs and original same-graph22,under explicit actual loaded-word bounds. Original source,Pre,Oracle,guards and protocols unchanged. Not matrix Post."
+    "source_wait_phase_proof_scope": "Actual Complete runs and original same-graph22,under explicit actual loaded-word bounds. Original source,Pre,Oracle,guards and protocols unchanged. Not matrix Post.",
+    "actual_matched_source_release_wait_phase_sw_scoped": true,
+    "actual_complete_tx_scoped_to_wait_given_real_issue_emitter": true,
+    "actual_completed_source_writes_only_global_or_shared_before_value_recovery": true,
+    "actual_abi_parameter_allocation_unwritten_and_reads_untainted": true,
+    "actual_parameter_load_events_bytewise_in_same_graph": true,
+    "actual_all_four_parameters_recovered_under_enabled_memory_laws": true,
+    "actual_loaded_T_bound_to_original_pre_under_enabled_memory_laws": true,
+    "original_pre_wait_phase_connection_under_enabled_memory_laws": true,
+    "enabled_memory_laws_guard_proved_from_original_pre_and_consistent": false,
+    "no_new_pre_or_consistency_assumption_adopted": true,
+    "latest_parameter_scope_incremental_audit": 700,
+    "parameter_scope_validation_mode": "13 exact-hash positive proof sources,updated Proof and exhaustive audit;full576/public679 prefix retained",
+    "parameter_scope_proof_scope": "Original arbitrary actual Complete runs; readonly ABI is unconditional. Parameter values and original-Pre wait phases require explicit same-graph EnabledMemoryLaws. Global noMixed,per-copy completion phase,data visibility,matrixPost and joint witness remain incomplete."
   },
   "traceability_documents": {
     "paper": "PAPER_MAPPING.md",
