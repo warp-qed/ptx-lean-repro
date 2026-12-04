@@ -3776,5 +3776,24 @@
     "checked_at_utc": "2026-12-04T02:22:03.519337+00:00",
     "source_export_checked_at_utc": "2026-12-04T02:33:33.488302+00:00",
     "same_graph_legacy_bulk_gate_certificate_preservation": true
+  },
+  "latest_public_model_structural_audit": {
+    "checked_at_utc": "2026-12-04T08:18:08.803186+00:00",
+    "base_commit": "ce75e5aac40f249e303fc513967713c5f87ed92e",
+    "scope": "structural source audit,not new Lean test execution or PTX correspondence certificate",
+    "all_Common_modules": 150,
+    "runtime_import_closure_Common_modules": 113,
+    "optional_Common_modules": 37,
+    "all_hashes_imports_reachability_match": true,
+    "current_admission_sha256": "9d2c14d5cb92b2f31953cb09b5846f2883d02cf7bea1dcf1136b021d99c032e5",
+    "current_component_constraints_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
+    "full_Lean_reexecuted": false,
+    "source_fixtures_reexecuted": false,
+    "review": "References/reviews/current-model-integration-20261204.md",
+    "kernels_migrated": 8,
+    "paper_application_families_closed": 5,
+    "paper_application_families_total": 7,
+    "common_sources_or_semantics_changed": false,
+    "lean_proof_sources_changed": false
   }
 }

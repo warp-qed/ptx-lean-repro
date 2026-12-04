@@ -1549,5 +1549,7 @@
   "status_note": "Imports/reachability refreshed from source; stale blanket WGMMA/cp.async rejection descriptions corrected against the existing published Admission and integration table. Stage105 full validation passed 2026-12-03T05:24:00.041312+00:00; no semantic definitions changed.",
   "record_scope": "Historical snapshot identified by snapshot_base_commit; retained for audit.",
   "current_module_inventory": "reviews/public-model-module-audit.json",
-  "current_integration_review": "reviews/unified-model-connection.md"
+  "current_integration_review": "reviews/current-model-integration-20261204.md",
+  "latest_structural_audit_base": "ce75e5aac40f249e303fc513967713c5f87ed92e",
+  "latest_structural_audit_utc": "2026-12-04T08:18:08.803186+00:00"
 }

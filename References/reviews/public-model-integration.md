@@ -1,8 +1,8 @@
 # 当前公共模型接入与证明闭环
 
-最近完整核验：2026-12-03T19:46:32.517778+00:00。以下为当前状态；后文保留早期审计记录。
+最新源码结构与接入审查：2026-12-04，代码基准ce75e5a。完整150模块分类、当前准入及实际闭环障碍以[当前审查](current-model-integration-20261204.md)为准。下方早期逐模块表仅为历史记录，不能用其中旧的“尚未准入”描述覆盖当前Admission。
 
-最近完整公开回归：2026-12-03T19:46:32.517778+00:00。目前闭环 8 个实际 Kernel：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention、MoERouting、MoEExperts、MoECombine；各自具备当前统一模型内的全称输出证明、逐 Pre 的 Consistent∧Complete 见证和独立 Pre 可满足实例。实际三阶段 MoE 另有顺序组合证书，不重复计入 Kernel 数。对应论文 5/7 类应用；TwoThreadAdd 是基础练习，Ampere、Hopper 尚未闭环。
+最近空缓存完整模型回归：2026-12-04T02:22:03.519337+00:00；22项源码fixtures结束于02:33:33.488302+00:00。最新证明增量为763，并非新空缓存全量重建。目前闭环 8 个实际 Kernel：TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention、MoERouting、MoEExperts、MoECombine；各自具备当前统一模型内的全称输出证明、逐 Pre 的 Consistent∧Complete 见证和独立 Pre 可满足实例。实际三阶段 MoE 另有顺序组合证书，不重复计入 Kernel 数。对应论文 5/7 类应用；TwoThreadAdd 是基础练习，Ampere、Hopper 尚未闭环。
 
 公共入口仍为 Consistent = KernelAdmitted ∧ ComponentConsistent，全部 22 项约束作用于同一个实际图及见证。有 KernelAdmitted 时，已有 ComponentConsistent 证明可直接提升为 Consistent；不替换执行或 Observer。所有未支持形式仍明确拒绝。
 
@@ -21,14 +21,16 @@
 | 普通 cp.async | 实际数据读写、issue 身份、commit/wait、完成规则与完整因果组装已接入 | 不把 bulkCopy 或 copyMBarrier 的组件实现自动算作公共准入完成 |
 | mbarrier | 已实现形式的 init/inval/arrive/expect_tx/complete_tx/wait 及 primary/conditional phase 组件，通过原 formValid 准入、真实事件、生命周期及因果兼容约束 | 全部 ISA 形式和版本的对应仍待复核；保留已通过的异步证明 |
 | TMA | 已有 incoming tiled 2D、非 interleaved 传输形式，从源码到 evalTma2D 与准入、descriptor/data 身份、字节数据及 mbarrier 完成约束已接入 | 其他维度/模式/qualifier 不能静默降低；这不等于 Hopper 应用已完成 |
-| bulkCopy / copyMBarrier | backend、事件数据和协议组件及代表性证明保留 | foundationOpcodeReason 仍明确拒绝这两个构造及 bulk async groups；公共步进事件保持与准入接入未完成 |
+| bulkCopy / copyMBarrier | 支持的non-tensor/non-multicast bulk路线、generic/sharedCTA copy-mbarrier与bulk full/read组已准入，保留原事件/协议 | 动态范围/对齐/owner与静态route/scope/barrier/cache组合仍检查；未实现的模式无fallback，不代表完整异步语义对应已认证 |
 | MMA 与 ldmatrix | m16n8k16 的 f16/bf16→f32、m8n8.b16 的支持形式已接入源码、实际 packed fragments、scalar read 事件与真实供应线程匹配；Ampere 诊断图上完整协议已检查 | 不等于任意 MMA/ldmatrix 形状或浮点位模式均支持；一般 K 的 Ampere 内存值/输出证明尚未闭环 |
 | WGMMA | 已有 dense m64nNk16 half/BF16-to-f32、descriptor/swizzle/数据片段、组和寄存器完成协议、实际执行连接及准入 | 完整 Hopper TMA 双缓冲应用尚无端到端证明；完整语义对应未认证 |
-| fence / proxy | 已接入 ordinary acq_rel/sc、alias、支持域内双向 async proxy fence，保留实际方向/范围相关约束 | 单向/restricted/fabric 及 tensormap release/acquire 的统一准入尚未完成 |
+| fence / proxy | acq_rel/sc、alias、支持域双向async及已表示的generic/tensormap release/acquire已准入，真实128B acquire与scope/方向/范围检查保留 | 单向普通fence、restricted/fabric等形式仍拒绝；跨launch tensormap缓存协议仍未实现 |
 | 多 Kernel 顺序组合 | SequentialStage.input 从上一阶段实际 observe 传递全局字节，逐阶段继续用同一 Consistent/Complete；API 顺序计划与一般正确性/非空洞性组合已实现 | 当前 SequentialStage.protocolSupported 明确拒绝 TMA；不能宣称已实现跨 launch tensormap cache 刷新；三 Kernel MoE 已闭环；完整 ISA/模型语义对应仍未认证 |
 
 
 ## 历史审计与实现证据
+
+以下保留旧快照，包含后来已完成的接入义务；当前状态请读取上方链接及当前Admission。
 
 # 公共 PTX 模型接入审查与迁移优先级
 

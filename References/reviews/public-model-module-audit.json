@@ -1,7 +1,6 @@
 {
   "scope": "structural import inventory; does not establish semantic completeness or a kernel certificate",
-  "base_head": "9dac57a67cf95e6898dce78dc4f6cd4efb566db8",
-  "candidate_regression": 599,
+  "base_head": "ce75e5aac40f249e303fc513967713c5f87ed92e",
   "modules": [
     {
       "module": "Common.Functions",
@@ -1620,8 +1619,19 @@
   "component_constraint_source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
   "interpretation": "Import reachability is structural only. New optional proof helpers are used by Hopper Proof.lean and need not be imported by runtime Common.PTX; their absence there is not a missing evaluator. All semantic correspondence remains uncertified.",
   "full_regression_rc": 0,
-  "checked_at_utc": "2026-12-04T07:35:37.107180+00:00",
-  "validation_mode": "Existing149 Common/runtime modules unchanged;one optional generic TMA fold reachability proof helper,13 Hopper matrix data proofs,current Proof and exhaustive audit750. Full576/public728 retained.",
+  "checked_at_utc": "2026-12-04T08:18:08.803186+00:00",
+  "validation_mode": "150 current Common modules exact source/import/runtime-reachability check. All Lean sources unchanged from public ce75e5a; full576/proof763 and22sourcefixtures retained,not reexecuted for this documentation audit.",
   "current_proof_incremental_audit_rc": 0,
-  "full_model_regression_stage": 576
+  "full_model_regression_stage": 576,
+  "previous_structural_audit_metadata": {
+    "base_head": "9dac57a67cf95e6898dce78dc4f6cd4efb566db8",
+    "candidate_regression": 599,
+    "checked_at_utc": "2026-12-04T07:35:37.107180+00:00",
+    "validation_mode": "Existing149 Common/runtime modules unchanged;one optional generic TMA fold reachability proof helper,13 Hopper matrix data proofs,current Proof and exhaustive audit750. Full576/public728 retained."
+  },
+  "runtime_reachable_common_modules": 113,
+  "optional_common_proof_or_interface_modules": 37,
+  "current_proof_incremental_stage": 763,
+  "current_integration_review": "current-model-integration-20261204.md",
+  "structural_audit_lean_reexecuted": false
 }
