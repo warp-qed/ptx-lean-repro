@@ -1,6 +1,6 @@
 {
-  "status": "checked_actual_descriptor_bootstrap_diagnostic_without_Consistent_or_counterexample",
-  "checked_at_utc": "2026-12-05T19:41:05.729630+00:00",
+  "status": "checked_actual_conflict_and_forward_base_exclusion_without_Consistent_or_counterexample",
+  "checked_at_utc": "2026-12-05T20:21:43.633716+00:00",
   "host": "hina",
   "lean_version": "4.35.0",
   "base_public_commit": "2e7933f8b38882ab9495fef058bf30090e58bc5e",
@@ -15,10 +15,17 @@
     "actual async four-byte TMA A1 write [4096,4100) and first async WGMMA B read [4098,4100) in SAME execution and arbitrary observed graph over it",
     "overlap and actual physical conflict at allocation6 byte4098; nonuniform footprints and no moral strength for the pair",
     "no observation-order prefix from either weak async endpoint",
-    "exhaustive original cause alternatives reduce to forward/reverse actual base paths or forward actual TMA acquiring-completion publication"
+    "exhaustive original cause alternatives reduce to forward/reverse actual base paths or forward actual TMA acquiring-completion publication",
+    "actual A1 transfer retained through full execution with its own2240-byte stage1 mbarrier issue and implicit completeTx event atslot1121",
+    "actual conflicting write bound to that SAME A1 issue; existing generic identity rules exclude all group-wait completion for its data effect",
+    "universal conditional exclusion under original constraints: every outgoing base path of this actual copy write first passes same-launch kernelEnd",
+    "actual two consumer computations retained; first issue clock31,required group waitclock33,and second stage1 acquiring waitclock49 derived from actual runState",
+    "same-graph first real WGMMA input read reaches that real later mbarrier wait via its own required group completion and program order",
+    "actual later ret connects that mbarrier wait to same-launch kernelEnd; a return base path from end to the first read contradicts original mbarrierCausalityCompatible at the actual history position",
+    "universal conditional exclusion under original CandidateConstraints: the actual conflicting A1-write/first-B-read pair has NO forward base path; forward cause still requires ORIGINAL nontransitive bulkToWgmmaCause"
   ],
   "not_proved": [
-    "absence of the remaining base paths",
+    "absence of the reverse base path",
     "absence of the actual TMA acquiring-completion publication path",
     "valid simultaneous matching of all22 CandidateConstraints",
     "Consistent for the diagnostic candidate",
@@ -56,7 +63,18 @@
     "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean": "11e9a365f0e7f03b2c0ed1777c3b8cc6578fdda84e612123f21eb4c218f8b840",
     "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean": "12a2fe8b1af251cdc2f6a64aab398c0f28d81a0bae05ab3ab4294490d9ea791b",
     "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": "c6d5d5dd79a5c7683cf0426d2e9999253f1e5977572325f9e2b58668184f20b2",
-    "Audit.lean": "fb55ff56493852b83bda12ab51a930771d3508529b2f23b770d03f6cd7b434af"
+    "Audit.lean": "afa716668575a498f0d1560660d8f5769506a0be6c3cb5c87c6733da542f2051",
+    "Common/PTX/BaseCausalityPathRules.lean": "dc9d35766697de7837ea405991fb90f6dd7506c7e9460c387e71613a83d66b84",
+    "Common/PTX/MBarrierEffectOrderRules.lean": "e398f7fb9cb06b5e8834e38a7f80367ec0604abc786f443438c6b8b4fc251900",
+    "Kernels/HopperMatmul/DescriptorBootstrapCompletionProof.lean": "937e61b5c4d32eeb1084f5698a296558fdd6c769ca5d965868d1eb7a4fa43300",
+    "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean": "9ca378d791d8fd0e91129d569cb8be12b6d31f03a47f60fbfb8f35af30b20661",
+    "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean": "8ceb2bd55453f5fe3cdf58da6c13ca8bd047dd139f6694a5f1e85698e6b8966e",
+    "Kernels/HopperMatmul/DescriptorBootstrapOwnedWriteProof.lean": "264a193cbaf102012fa5eb1258da084af2d8dd72f0a39f94a06d1a7b747187a1",
+    "Kernels/HopperMatmul/DescriptorBootstrapReadClockProof.lean": "4b0f79a024113f181e9e43cb69212a8a444898c21cf86a5bdce8345adee6b0ab",
+    "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean": "61f3960a02abce046501096ddef41e335a7d7fd88a8301574e0e9c614da93ce1",
+    "Kernels/HopperMatmul/DescriptorBootstrapReadLoopProof.lean": "1c5e8e2f7454bdbef97d230464f0991851a3f891ff3845910f9bce021e78fb43",
+    "Kernels/HopperMatmul/DescriptorBootstrapSourceTransferProof.lean": "61202f7cec45470c0242f45cbbe353f3b53caea272e30d3e9e3aad4db1390d39",
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteBaseProof.lean": "b411c451b616ec638be2fb370744266f1d398d0cd0122714d0eedc6ab17e0a81"
   },
   "last_successful_compile_stage": {
     "Common/PTX/AsyncWeakMemoryRules.lean": 1343,
@@ -79,7 +97,18 @@
     "Kernels/HopperMatmul/DescriptorBootstrapReadProof.lean": 1339,
     "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean": 1328,
     "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean": 1338,
-    "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": 1337
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": 1337,
+    "Common/PTX/BaseCausalityPathRules.lean": 1357,
+    "Common/PTX/MBarrierEffectOrderRules.lean": 1355,
+    "Kernels/HopperMatmul/DescriptorBootstrapCompletionProof.lean": 1350,
+    "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean": 1363,
+    "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean": 1364,
+    "Kernels/HopperMatmul/DescriptorBootstrapOwnedWriteProof.lean": 1353,
+    "Kernels/HopperMatmul/DescriptorBootstrapReadClockProof.lean": 1360,
+    "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean": 1361,
+    "Kernels/HopperMatmul/DescriptorBootstrapReadLoopProof.lean": 1358,
+    "Kernels/HopperMatmul/DescriptorBootstrapSourceTransferProof.lean": 1348,
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteBaseProof.lean": 1357
   },
   "positive_delta_chain": [
     {
@@ -378,18 +407,196 @@
           "seconds": 30.696625391952693
         }
       ]
+    },
+    {
+      "stage": 1348,
+      "receipt_sha256": "2067d346507de51ff6b3030794fb3e177b04ff758a5c840ff677148d933b17a2",
+      "finished_at_utc": "2026-12-05T19:46:35.373465+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapSourceTransferProof.lean",
+          "rc": 0,
+          "seconds": 14.651574323885143
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.489741823635995
+        }
+      ]
+    },
+    {
+      "stage": 1350,
+      "receipt_sha256": "5fd3a370256b46364effd1d5cef6045963a95934f2082588d5e03d4e16677a3b",
+      "finished_at_utc": "2026-12-05T19:48:09.268207+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCompletionProof.lean",
+          "rc": 0,
+          "seconds": 2.4207018492743373
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.33656115550548
+        }
+      ]
+    },
+    {
+      "stage": 1353,
+      "receipt_sha256": "93ac2a0e83f35f10105d078519037c5ac175a604d62f1516dc1f5a87382cbd34",
+      "finished_at_utc": "2026-12-05T19:55:57.767475+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapOwnedWriteProof.lean",
+          "rc": 0,
+          "seconds": 2.5716761965304613
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.0995805170387
+        }
+      ]
+    },
+    {
+      "stage": 1355,
+      "receipt_sha256": "6d68184fed1007165bdbbbde30ac587a86a28c4cb08ede7344a153cc3ac5aa76",
+      "finished_at_utc": "2026-12-05T19:59:18.004207+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/MBarrierEffectOrderRules.lean",
+          "rc": 0,
+          "seconds": 2.4704989288002253
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 32.240658576600254
+        }
+      ]
+    },
+    {
+      "stage": 1357,
+      "receipt_sha256": "860ee6f25e4a6b916a222006d27ce8f56309aee0cdef40152a96fb37fdbe2584",
+      "finished_at_utc": "2026-12-05T20:02:34.510994+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/BaseCausalityPathRules.lean",
+          "rc": 0,
+          "seconds": 2.369600490666926
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWriteBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.221376937814057
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.249128953553736
+        }
+      ]
+    },
+    {
+      "stage": 1358,
+      "receipt_sha256": "bd10813ff1731da64af40b6dc563cefe33e14047063b16ed41be0e2c64fbd11a",
+      "finished_at_utc": "2026-12-05T20:04:46.810856+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.3704156521707773
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 32.69382896088064
+        }
+      ]
+    },
+    {
+      "stage": 1360,
+      "receipt_sha256": "cdbefdaea2792705ff113bb9f812c7903ba9c7d5a2833442fcc4155c67c35523",
+      "finished_at_utc": "2026-12-05T20:07:36.705499+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadClockProof.lean",
+          "rc": 0,
+          "seconds": 17.76013865880668
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.14041586406529
+        }
+      ]
+    },
+    {
+      "stage": 1361,
+      "receipt_sha256": "cb802a4ff5ff8c5a685e95fdd6f23883ac56b8500c9deec6196b3c66ee57f95d",
+      "finished_at_utc": "2026-12-05T20:09:07.425463+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean",
+          "rc": 0,
+          "seconds": 11.040025362744927
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.395128726027906
+        }
+      ]
+    },
+    {
+      "stage": 1363,
+      "receipt_sha256": "9abe171b5d403037d10e588a52e45c1c211f63010a891807aba6dbc8b7d09091",
+      "finished_at_utc": "2026-12-05T20:13:52.238386+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean",
+          "rc": 0,
+          "seconds": 15.006571114994586
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.74063635803759
+        }
+      ]
+    },
+    {
+      "stage": 1364,
+      "receipt_sha256": "a692debded475eaf95e2059da2f92a11e85c0d46f9862ecd0b3c63c7ce847828",
+      "finished_at_utc": "2026-12-05T20:20:24.967687+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.120686366222799
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 35.661721111275256
+        }
+      ]
     }
   ],
-  "regression_method": "Exact unchanged source AND transitive-dependency cache reuse from public stage1323 and subsequent successful delta checks; all-module theorem axiom Audit rerun at stage1346; not an empty-cache rebuild",
+  "regression_method": "Exact unchanged source AND transitive-dependency cache reuse through publicstage1346,successful followup delta checks,and all-module exhaustive Audit rerun atstage1364 including canonical revalidation;not an empty-cache rebuild",
   "older_nine_kernel_certificate_sources_and_dependencies_unchanged": true,
   "existing_tests_unchanged": true,
   "canonical_revalidation_pending": false,
   "canonical_revalidation": {
     "rc": 0,
-    "seconds": 32.84658053983003,
-    "finished_at_utc": "2026-12-05T19:41:40.071280+00:00",
-    "receipt_sha256": "0535b58cdb95851f0486e4ce4e0b6bae33500dc24c14fa7c1d8b8e2d07efa6fd",
+    "seconds": 33.30297311488539,
+    "finished_at_utc": "2026-12-05T20:22:18.293946+00:00",
+    "receipt_sha256": "8a5ff4e5b7b7d358f974dfb81cd3871a7ab2ee110ff28f7ea6a49b519f4c678a",
     "unapproved_axioms": []
   },
-  "source_audit": "Frontend/audit_sources.py passed after integration;10 original certificate closures unchanged,9 kernels migrated"
+  "source_audit": "Fresh Frontend/audit_sources.py passed after stage1364 integration;10 original certificate closures unchanged,9 kernels migrated",
+  "previous_published_base": "cd87969061c273c52064ed2beaa04b54d7873b86",
+  "previous_audit_source_sha256": "fb55ff56493852b83bda12ab51a930771d3508529b2f23b770d03f6cd7b434af",
+  "causal_exclusion_scope": "These are universal implications FROM the existing same-graph CandidateConstraints,not a constructed valid22-witness. Original instruction-specific publication remains unchanged."
 }

@@ -172,3 +172,13 @@ DescriptorBootstrap 系列在原 PTX、原 Pre/Post 和公共求值器均不变�
 DescriptorBootstrapCauseProof / CauseReductionProof / BaseCauseProof 逐项保留并排查原因果规则：这对访问没有 observation-order 前缀；正向因果关系只可能来自真实 base 路径或 TMA 获取式完成等待到 WGMMA 的发布，反向只可能来自真实 base 路径。这里证明的是必要条件，尚未证明这些路径不存在。事件列表的索引只用于定位，未当作因果顺序。
 
 **边界：** 尚未构造同时满足全部22项约束的匹配，也未证明实际数据竞争、Consistent 或 Observer 结果违反 Post。因此不能把这个诊断称为模型、Kernel、论文或硬件反例；Hopper 仍未完成迁移。此项工作用于排查阻碍全称证明的核心语义依赖，没有更改异步语义、添加测试或 Observer 证明。详细证据见 [描述符诊断检查记录](../../References/hopper-descriptor-bootstrap-check.json)。
+
+### 将冲突连接到真实同步路径
+
+DescriptorBootstrapSourceTransferProof / CompletionProof / OwnedWriteProof 保留同一 A1 求值快照、自己的 mbarrier issue、2240字节 implicit complete-tx 及真实4字节写事件。现有公共身份规则据此排除 descriptor 的 bulk-group wait 完成数据写入；没有新增或替换完成协议。
+
+ReadLoopProof / ReadClockProof / ReadCompletionProof 保留消费者两轮真实计算。第一轮 WGMMA 指令时钟31、对应 group wait 时钟33、第二轮 stage1 acquiring wait 时钟49 均由实际 runState 得到。这些时钟用于同线程程序顺序，不是事件枚举索引。原 group-completion 规则将实际 B 读取连接到自己的 wait，再连接到后续真实 mbarrier wait。
+
+EndOrderProof / ForwardBaseProof 进一步证明：若同一图满足原 CandidateConstraints，这条实际 TMA 写到第一轮 B 读取之间不存在正向 base 路径。具体原因是该写的 base 路径必须先经过同一 launch 的 kernelEnd；若 kernelEnd 再返回该读取，就会经过后续真实 mbarrier wait 构成 base 环，违反原 mbarrier 历史约束。这里没有增加全局无环公理，也没有删除边界后的路径。
+
+**仍未解决：** 正向字节因果关系仍可能来自原有非传递性 TMA acquiring-completion 发布，反向 base 路径也尚未排除。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。

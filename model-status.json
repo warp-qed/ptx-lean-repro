@@ -2387,13 +2387,16 @@
     "References/reviews/public-model-module-audit.json"
   ],
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "checked_actual_descriptor_bootstrap_diagnostic_without_Consistent_or_counterexample",
+    "status": "checked_actual_conflict_and_forward_base_exclusion_without_Consistent_or_counterexample",
     "record": "References/hopper-descriptor-bootstrap-check.json",
     "actual_same_candidate_physical_conflict": true,
     "race_proved": false,
     "all22_consistency_proved": false,
     "counterexample_proved": false,
-    "remaining": "actual base paths,acquiring-completion publication,and all22 simultaneous matching",
-    "kernel_migration_count_unchanged": true
+    "remaining": "reverse actual base path,original acquiring-completion publication,and all22 simultaneous matching",
+    "kernel_migration_count_unchanged": true,
+    "forward_base_excluded_under_original_constraints": true,
+    "forward_bulk_publication_excluded": false,
+    "reverse_base_excluded": false
   }
 }
