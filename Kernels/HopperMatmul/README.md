@@ -192,3 +192,16 @@ PrefixWaitProof / WaitListRules / ThreadWaitProof / GraphWaitProof 覆盖整个�
 CtaTraceProof / CtaOrderProof 复用实际 CTA 投影和原同源码序号的 barrierSW，证明第一轮读取及任何拥有该读取的 WGMMA 操作先于每个 stage1 wait。NoForwardCauseProof 据此排除原 bulkToWgmmaCause 的两条路径：直接等待到操作的路径，以及通过 proxy fence 到读取的路径，都会在同一个真实 wait 上形成 base 环，违反原 mbarrier 历史约束。结合已完成的正向 base 排除，实际访问对的**完整正向字节因果关系**现已排除。
 
 **边界仍然明确：** 反向路径必须返回 A1 的真实 issue，但尚未证明这条返回路径不可能。也尚未构造同时满足全部22项约束的共同见证，没有 Observer Post 失败或模型反例定理。以上结果均为原约束下的条件推导；Hopper 全称矩阵 Post 和联合非空洞性仍未完成。
+
+
+### 反向路径：实际写语义与早期前缀
+
+WeakWriteBase/Entry/Loop/OutputProof 从实际源程序执行推出：每个完整线程运行的所有写入都是 weak，包括 TMA 目的写和最终输出；WGMMA 输入不新增写。NoStrongWriteProof 将该性质提升到同一 Observer 图：Observer 只读、边界不访存，所以没有 strong write，普通和异步 release pattern 以及相应 acquire/release SW 均不成立。该性质不要求 Consistent、正确的描述符值或无竞争，也没有改写 mbarrier 自身的 release/acquire 语义。
+
+Common 的 AsyncIssueIncomingRules 只提供与具体 Kernel 无关的入边反演。ReverseProgramProof 使用上述已证明的写语义：原约束下，反向路径若能到达 A1 写入，必须先到达同一复制的实际 issue，再经过生产者更早的真实程序指令和最后一条 PO 边进入 issue。复制的实际发出时钟17来自既有执行证据，不是新的 Pre。
+
+InitialCtaIncomingProof 与 EarlyCtaProof 处理 CTA 分支：当前真实 T=2 执行的每个线程只有初始化、第一轮和第二轮三次完整 CTA 调用；进入早期返回的同步边必须来自初始化轮的到达。证明使用原 generation 匹配、pairedReturn 和 uniqueArrival，允许 generation 标签有空隙，没有从事件列表顺序推导同步。
+
+EarlyControlBase/Entry/Loop/GraphProof 核对同一执行的早期边界19：初始 TMA issue 的时钟不超过18，首次冲突读取为31；所有 group wait 和实际 mbarrier phase SW 的目的事件均不在该早期部分。19只是证明中的分类界线，不限制执行调度，不新增模型约束。这些证明保留每个实际线程的两轮计算、所有既有 TMA 效果和输出。
+
+**尚未完成：** 仍需证明其余 primitive 入边保持该早期分类，并将这些分支合成完整反向路径排除；还需构造全部22项约束的共同见证。当前没有反向路径不可能、实际竞争、Consistent 反例或 Hopper 矩阵 Post 定理。九个已迁移 Kernel 的证明与依赖保持不变。
