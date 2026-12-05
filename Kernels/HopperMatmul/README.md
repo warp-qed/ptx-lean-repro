@@ -26,7 +26,7 @@ PreSatisfiabilityProof 接受任意输入和权重，构造 T=3 的 Pre 实例�
 
 1. Proof：完整 PTX 的 Lean 译码、68 条指令、28 字节 ABI 和统一准入。
 2. SharedLayoutProof/TensorMapProof/SharedBoundsProof：实际 TMA 源矩阵坐标、事务字节数、共享目标边界/对齐，以及与 WGMMA descriptor 逐元素地址相同。descriptor 字段仍以 16 字节为单位，计算全部使用字节。
-3. ParameterProof：实际四条参数加载和任意 Complete 执行的原始读值前缀；没有把返回值预设为 Pre 中的值。
+3. ParameterProof/DirectParameterProof：四条实际入口参数指令从固定启动镜像直接读取 MapA、MapB、C、T；任意普通数据 Oracle 下均不消费查询，不存在旧版 Oracle 参数读取或回退。
 4. ThreadHeaderProof/GeometryProof：真实线程编号、生产者条件、全部 warpgroup 参与者和分支。
 5. BarrierAddressProof/BarrierInitProof/ProducerInitProof：真实对象字节访问、初始化事件、proxy fence 和生产者路径。
 6. FirstBarrierProof/PrefillDispatchProof：各线程以自己的真实步数和时钟到达首个 CTA barrier，再分发到生产者预取或消费者循环初始化。
@@ -144,3 +144,13 @@ $$
 当前入口参数采用固定28字节镜像。四条实际 ld.param 的任意数据 Oracle 前缀/寄存器证明已通过；原 Pre 到 wait phase 的连接也已通过。9份既有 witness helpers 已移植到直接参数接口，并与全部当前模块、既有测试及穷尽公理审计一起通过。22项 Python→Lean 源码边界检查结果均已通过（21项相同输入复用、1项修复后重检）。通过范围与源码哈希以当前 validation.json 及检查记录为准；这不是原矩阵 Post 或逐 Pre 联合见证。
 
 论文报告98条指令，本源码为68条独立重建，没有作者源码身份或逐条一致声明。完整 PTX/ISA 对应、CUDA tensor-map 二进制编码、IEEE舍入、UB-freedom、一般终止性和GPU硬件对应均未认证。
+
+## 从原始 Pre 正向构造执行
+
+WitnessInitialTmaProof、WitnessPrefillOracleProof、WitnessPrefillRunProof、WitnessPrefillConstructionProof 和 WitnessLoopEntryProof 构造原程序四次初始 TMA 及生产者/消费者各自的真实入口路径。载荷取自固定初始 global 字节；所有入口 ld.param 仍直接读取固定参数。构造在不假设 Complete 或 Consistent 的情况下到达 PC24，四个累加器为0。
+
+WitnessWgmmaReadProof/WitnessWgmmaIssueProof 通过公共 descriptor、swizzle、共享访问和 WGMMA 求值器，构造每线程8个 A 输入、1个 B 输入和4个结果回答及其真实数据事件。WitnessComputeRunProof 正向执行8条阶段指令、2条成功轮询指令、5条 descriptor 指令、WGMMA、commit、wait-group 和 CTA barrier，共19条真实指令。WitnessFirstComputeProof 将它与原始 Pre 下的初始化连接；WitnessComputeFrameProof 证明累加器结果、后续 refill 所需寄存器和循环参数的保持。
+
+WitnessRefillTransferProof 复用同一原始布局和公共求值器，构造合法原输入 slice 的 refill 调用，并连接 expect-tx、A、B 三条原指令。完整 refill 控制器与多轮执行见证仍待拼接。
+
+以上普通 Oracle 回答是存在性构造的选择，不是新增 Pre 或通用执行的限制。成功等待的阶段合法性、WGMMA 回答的矩阵方程，以及数据可见性均仍须由同一执行图上的完整22项约束证明。首次计算前缀不等于完整 Complete/Consistent，更不等于矩阵 Post。本轮没有修改原 PTX、Pre、Post、公共语义或既有测试。检查记录见 [构造前缀记录](../../References/hopper-constructive-prefix-check.json)。

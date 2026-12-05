@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
   "host": "hina",
-  "status": "passed_current_source_scope",
-  "updated_at_utc": "2026-12-05T14:14:11.010385+00:00",
+  "status": "checked_direct_parameters_and_partial_Hopper_constructive_prefix",
+  "updated_at_utc": "2026-12-05T15:49:52.685671+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -218,23 +218,6 @@
     "rc": 0,
     "scope": "no placeholders/custom axioms; pinned syntax tooling/generated ASTs; current kernel portable source closures"
   },
-  "whole_source_regression": {
-    "stage": 1282,
-    "rc": 0,
-    "finished_at_utc": "2026-12-05T14:32:39.580406+00:00",
-    "current_project_Lean_modules": 961,
-    "preserved_test_modules": 66,
-    "incremental_exact_source_dependency_reuse": true,
-    "exhaustive_all_module_axiom_audit": {
-      "rc": 0,
-      "declarations_audited": 19528,
-      "permitted_axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    }
-  },
   "axioms_allowed": [
     "propext",
     "Classical.choice",
@@ -258,7 +241,59 @@
     "changed_fixture_rechecked": 1,
     "initial_full_run_stage": 1282,
     "successful_delta_stage": 1283,
-    "checked_at_utc": "2026-12-05T14:46:14.825444+00:00"
+    "checked_at_utc": "2026-12-05T14:46:14.825444+00:00",
+    "current_Python_and_existing_fixture_Lean_dependencies_unchanged": true
   },
-  "checked_at_utc": "2026-12-05T14:46:14.825444+00:00"
+  "checked_at_utc": "2026-12-05T15:49:52.685671+00:00",
+  "whole_source_regression_baseline": {
+    "stage": 1282,
+    "rc": 0,
+    "finished_at_utc": "2026-12-05T14:32:39.580406+00:00",
+    "current_project_Lean_modules": 961,
+    "preserved_test_modules": 66,
+    "incremental_exact_source_dependency_reuse": true,
+    "exhaustive_all_module_axiom_audit": {
+      "rc": 0,
+      "declarations_audited": 19528,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "whole_source_regression": {
+    "stage": 1306,
+    "rc": 0,
+    "finished_at_utc": "2026-12-05T15:49:52.685671+00:00",
+    "current_project_Lean_modules": 973,
+    "preserved_test_modules": 66,
+    "baseline_stage": 1282,
+    "incremental_exact_source_dependency_reuse": true,
+    "new_Hopper_source_delta_chain": [
+      1286,
+      1289,
+      1290,
+      1291,
+      1292,
+      1295,
+      1297,
+      1298,
+      1301,
+      1302,
+      1303,
+      1305,
+      1306
+    ],
+    "exhaustive_all_module_axiom_audit": {
+      "rc": 0,
+      "declarations_audited": 19620,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "hopper_constructive_prefix_record": "References/hopper-constructive-prefix-check.json"
 }

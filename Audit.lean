@@ -1,4 +1,8 @@
 import Lean
+import Kernels.HopperMatmul.WitnessRefillTransferProof
+import Kernels.HopperMatmul.WitnessComputeFrameProof
+import Kernels.HopperMatmul.WitnessFirstComputeProof
+import Kernels.HopperMatmul.WitnessComputeRunProof
 import Common
 import Common.Functions
 import Common.PTX
@@ -702,13 +706,21 @@ import Kernels.HopperMatmul.WgmmaSignatureLoopProof
 import Kernels.HopperMatmul.WgmmaSignatureOutputProof
 import Kernels.HopperMatmul.WitnessAccessProof
 import Kernels.HopperMatmul.WitnessBufferAccessProof
+import Kernels.HopperMatmul.WitnessComputeOracleProof
 import Kernels.HopperMatmul.WitnessDescriptorAccessProof
 import Kernels.HopperMatmul.WitnessEntryProof
+import Kernels.HopperMatmul.WitnessInitialTmaProof
+import Kernels.HopperMatmul.WitnessLoopEntryProof
 import Kernels.HopperMatmul.WitnessParameterProof
+import Kernels.HopperMatmul.WitnessPrefillConstructionProof
+import Kernels.HopperMatmul.WitnessPrefillOracleProof
+import Kernels.HopperMatmul.WitnessPrefillRunProof
 import Kernels.HopperMatmul.WitnessTmaCallProof
 import Kernels.HopperMatmul.WitnessTmaElementProof
 import Kernels.HopperMatmul.WitnessTmaElementsProof
 import Kernels.HopperMatmul.WitnessTmaHalfProof
+import Kernels.HopperMatmul.WitnessWgmmaIssueProof
+import Kernels.HopperMatmul.WitnessWgmmaReadProof
 import Kernels.HopperMatmul.WriteSpaceBaseProof
 import Kernels.HopperMatmul.WriteSpaceEntryProof
 import Kernels.HopperMatmul.WriteSpaceLoopProof
@@ -959,7 +971,6 @@ import Tests.MemoryModel.Wgmma
 import Tests.MemoryModel.WgmmaData
 import Tests.MemoryModel.WgmmaOrdering
 import Tests.MemoryModel.WgmmaRegisters
-
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 32768
 

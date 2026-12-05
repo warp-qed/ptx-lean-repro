@@ -314,7 +314,7 @@
     "entry": "Kernels/MoEPipeline/Certificate.lean"
   },
   "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
-  "note": "Only direct immutable host entry parameters remain active. All current source/import/proof/tests and22 source fixture results checked with exact source/method dependency reuse; nine kernels and actual MoE composition are certified in this model. Full paper/ISA semantic correspondence and Hopper matrix closure remain incomplete.",
+  "note": "Only direct immutable host entry parameters remain active. Nine kernels and actual MoE composition remain certified with unchanged dependency hashes. All current modules and preserved tests checked through exact-source reuse plus Hopper deltas and exhaustive axiom audit. Hopper actual initialization/first compute is now constructible without Complete; full witness and matrix Post remain incomplete.",
   "components": [
     {
       "name": "unbounded relational paths",
@@ -2366,7 +2366,11 @@
       "all-slice matrix accumulation and Observer Post",
       "per-originalPre all22 joint witness"
     ],
-    "partial_proof_basis_revalidated_stage": 1282
+    "partial_proof_basis_revalidated_stage": 1306,
+    "actual_original_pre_first_compute_prefix_checked": true,
+    "actual_compute_block_steps": 19,
+    "full_Complete_witness": false,
+    "constructive_prefix_record": "References/hopper-constructive-prefix-check.json"
   },
   "current_remaining_priorities": [
     "Close Hopper original Post and per-originalPre joint witness using preserved TMA/WGMMA mechanisms; investigate and repair any demonstrated core semantic error.",

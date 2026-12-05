@@ -1,3 +1,15 @@
+import Kernels.HopperMatmul.WitnessRefillTransferProof
+import Kernels.HopperMatmul.WitnessComputeFrameProof
+import Kernels.HopperMatmul.WitnessFirstComputeProof
+import Kernels.HopperMatmul.WitnessComputeRunProof
+import Kernels.HopperMatmul.WitnessComputeOracleProof
+import Kernels.HopperMatmul.WitnessWgmmaIssueProof
+import Kernels.HopperMatmul.WitnessWgmmaReadProof
+import Kernels.HopperMatmul.WitnessLoopEntryProof
+import Kernels.HopperMatmul.WitnessPrefillConstructionProof
+import Kernels.HopperMatmul.WitnessPrefillRunProof
+import Kernels.HopperMatmul.WitnessPrefillOracleProof
+import Kernels.HopperMatmul.WitnessInitialTmaProof
 import Kernels.HopperMatmul.WitnessTmaCallProof
 import Kernels.HopperMatmul.TmaCompletionHistoryProof
 import Kernels.HopperMatmul.AllSourceMatrixDataProof

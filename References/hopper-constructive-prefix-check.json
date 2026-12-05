@@ -1,0 +1,597 @@
+{
+  "status": "checked_constructive_execution_prefix_only",
+  "checked_at_utc": "2026-12-05T15:49:52.685671+00:00",
+  "host": "hina",
+  "lean_version": "4.35.0",
+  "source_program_unchanged": true,
+  "original_Pre_unchanged": true,
+  "original_Post_proved": false,
+  "full_Consistent_witness": false,
+  "full_Complete_witness": false,
+  "counted_as_migrated_kernel": false,
+  "entry_parameters": "direct_immutable_byte_image_without_Oracle_fallback",
+  "scope": [
+    "construct original four initial TMA calls and both source roles to PC24 without Complete",
+    "execute actual19-instruction compute block and compose first block under every original Pre",
+    "construct original bounded-slice refill TMA evaluator and exact three-instruction refill pair; controller and full loop witness remain pending"
+  ],
+  "ordinary_Oracle_choices_are_witness_construction_not_Pre": true,
+  "original_22_constraints_unchanged": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checked_new_sources": [
+    "Kernels/HopperMatmul/WitnessWgmmaReadProof.lean",
+    "Kernels/HopperMatmul/WitnessComputeFrameProof.lean",
+    "Kernels/HopperMatmul/WitnessLoopEntryProof.lean",
+    "Kernels/HopperMatmul/WitnessWgmmaIssueProof.lean",
+    "Kernels/HopperMatmul/WitnessPrefillOracleProof.lean",
+    "Kernels/HopperMatmul/WitnessFirstComputeProof.lean",
+    "Kernels/HopperMatmul/WitnessPrefillRunProof.lean",
+    "Kernels/HopperMatmul/WitnessInitialTmaProof.lean",
+    "Kernels/HopperMatmul/WitnessComputeRunProof.lean",
+    "Kernels/HopperMatmul/WitnessComputeOracleProof.lean",
+    "Kernels/HopperMatmul/WitnessPrefillConstructionProof.lean",
+    "Kernels/HopperMatmul/WitnessRefillTransferProof.lean"
+  ],
+  "positive_delta_chain": [
+    {
+      "stage": 1286,
+      "receipt_sha256": "0ab6593c9ad3cfe5a7063113c44bf5256389587050e948eaede9e274656bdf74",
+      "finished_at_utc": "2026-12-05T14:58:30.315670+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessInitialTmaProof.lean",
+          "rc": 0,
+          "seconds": 2.5698634469881654
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 35.00635979138315
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.170023888349533
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 29.534099709242582
+        }
+      ]
+    },
+    {
+      "stage": 1289,
+      "receipt_sha256": "440a60d72da1eb76fed09a4957b29c8032400f3aaaa0cfe394a2983a79b8f869",
+      "finished_at_utc": "2026-12-05T15:06:33.906223+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessPrefillOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.971287257038057
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 35.15696309413761
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 1.9194514947012067
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 32.29956174176186
+        }
+      ]
+    },
+    {
+      "stage": 1290,
+      "receipt_sha256": "4223e54a5763bdb4bed7bda1f66068759d83584efd7f3fd4f444edb28161dbee",
+      "finished_at_utc": "2026-12-05T15:08:30.144710+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessPrefillRunProof.lean",
+          "rc": 0,
+          "seconds": 2.819794765673578
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 35.798307984136045
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.622065633535385
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 29.936536006629467
+        }
+      ]
+    },
+    {
+      "stage": 1291,
+      "receipt_sha256": "4cee52d6b0c17cb0fb90730d9a8648d0ee6447b8ffd2d5d395e6554570422c29",
+      "finished_at_utc": "2026-12-05T15:11:13.314626+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessPrefillConstructionProof.lean",
+          "rc": 0,
+          "seconds": 2.819498198106885
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.09834494814277
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.1207397310063243
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.09767897892743
+        }
+      ]
+    },
+    {
+      "stage": 1292,
+      "receipt_sha256": "201e3248f275a055ad83e68ae3958fec31d6b750f387c6d3c2e640d9288c7775",
+      "finished_at_utc": "2026-12-05T15:14:04.013375+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessLoopEntryProof.lean",
+          "rc": 0,
+          "seconds": 2.770240425132215
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.14889004640281
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 1.8694080309942365
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.08188836555928
+        }
+      ]
+    },
+    {
+      "stage": 1295,
+      "receipt_sha256": "b3c86b7f54466684b680a3cb642512194e0917ed5a997be6bb227b7bee7938ef",
+      "finished_at_utc": "2026-12-05T15:27:52.521636+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessWgmmaReadProof.lean",
+          "rc": 0,
+          "seconds": 2.569073607213795
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.00452111661434
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.1680641984567046
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.392410235479474
+        }
+      ]
+    },
+    {
+      "stage": 1297,
+      "receipt_sha256": "77fc49b87427bd349dd43e71b25a7b93ca50e11f5e4ebc456d74a7346bc471d3",
+      "finished_at_utc": "2026-12-05T15:32:49.016778+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessWgmmaIssueProof.lean",
+          "rc": 0,
+          "seconds": 2.4204575521871448
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 35.642518723383546
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.167295567691326
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.235492443665862
+        }
+      ]
+    },
+    {
+      "stage": 1298,
+      "receipt_sha256": "113739541c0fa31f8c4e5ced253f5e3ac0e2d931b2325bf7c9e280025a6e371e",
+      "finished_at_utc": "2026-12-05T15:35:14.196814+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessComputeOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.6703633842989802
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 35.24609526153654
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.2194117438048124
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.238187773153186
+        }
+      ]
+    },
+    {
+      "stage": 1301,
+      "receipt_sha256": "f3f2cecec74912cc1a4f2a476245cf80a76439b1b8a02b58ce1dc89698b75e14",
+      "finished_at_utc": "2026-12-05T15:41:34.140089+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.708044041879475
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 1.9679523492231965
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.994436762295663
+        }
+      ]
+    },
+    {
+      "stage": 1302,
+      "receipt_sha256": "0578deea507acae1c40d65dcb87d0a9d5b5c2910e1f612d130b41f06dff2dd62",
+      "finished_at_utc": "2026-12-05T15:42:55.277765+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessFirstComputeProof.lean",
+          "rc": 0,
+          "seconds": 2.5199092915281653
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.249178962782025
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.320412256754935
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 29.034942729398608
+        }
+      ]
+    },
+    {
+      "stage": 1303,
+      "receipt_sha256": "cd03100adbc842455374239939f223d299d3ba22e45deca349b9332992fb45a4",
+      "finished_at_utc": "2026-12-05T15:44:34.522328+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessComputeFrameProof.lean",
+          "rc": 0,
+          "seconds": 2.6206992464140058
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.44949774071574
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.219203643500805
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 32.19178505986929
+        }
+      ]
+    },
+    {
+      "stage": 1305,
+      "receipt_sha256": "a638bf9e8b9e8a552f49d0c2c51f5b45ddc89d27052aba25faa533bd57506fa8",
+      "finished_at_utc": "2026-12-05T15:46:34.059631+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/WitnessRefillTransferProof.lean",
+          "rc": 0,
+          "seconds": 3.0704705715179443
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 35.29747986793518
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.32121501583606
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 29.590129245072603
+        }
+      ]
+    },
+    {
+      "stage": 1306,
+      "receipt_sha256": "aa5b6e05df0ddf8e105922d4885cffc7f0c5deb2c9ef89fca2ea6ecdb61e3e58",
+      "finished_at_utc": "2026-12-05T15:49:52.685671+00:00",
+      "successful_phases": [
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 36.816134040243924
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.1703070262447
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.749281677417457
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "Kernels.lean": "7d59c0ac474b4eed1f315b9f63441354b8fdf74733007c7e9aa0c24cf4099046",
+    "Audit.lean": "959e3326d4cf43a095ac4a5f0508dfedd3c96cd14a306ff7469dc3e2ea4f0604",
+    "Kernels/HopperMatmul/ParameterPrefixValueProof.lean": "7481f15c0a4a8305f42befc2e8da764cfacd9b43753a376b1dc44777a0fd65a8",
+    "Kernels/HopperMatmul/PrefillDispatchProof.lean": "298d0c8dbdd82054a1e31d00e3ae4b74c27b2b0d7fbb3137073b16965dadf49a",
+    "Kernels/HopperMatmul/CtaSourceSynchronizationProof.lean": "16421f38518ce099b0a184b86df0e8da97ebae693e9cdc03bf85e20cb7222fa4",
+    "Kernels/HopperMatmul/CtaCollectiveSourceOrderProof.lean": "84200aad179207e2b867246a2f1d6975df81221fb40205884e69835b1351f7ae",
+    "Kernels/HopperMatmul/SnapshotControlProof.lean": "b6c83315e9e728fd7612b7302c8486cf752dec0e78b055bbfae7c2bba0f01004",
+    "Kernels/HopperMatmul/SourceArrivalHistoryBijectionProof.lean": "2af4468cfd7b052256b328d9eb81cdd67256e13f708071422fd0b13b2019ec88",
+    "Kernels/HopperMatmul/WitnessEntryProof.lean": "af6a60d3aaf096e5e4eb6f8ee995b7f214197687a1e8b3e09566312921cdb87c",
+    "Kernels/HopperMatmul/WaitInstructionProof.lean": "0915d5ba4665507a29e3fcab342332fda739d3406c261f9d8aad12884d42c975",
+    "Kernels/HopperMatmul/SharedWriteEntryProof.lean": "06650689147612e4d61e5f018552c7affe55341bb78fe1f1354479903f835de4",
+    "Kernels/HopperMatmul/WitnessWgmmaReadProof.lean": "3decc7e1fa90c55ffb0e655b51d87f23c48a9a715602fb4acd8e13a293dcc212",
+    "Kernels/HopperMatmul/WgmmaSignatureLoopProof.lean": "aa014bc94d9690b4e543520bf643734553f12182190f49a950c753d12450b19d",
+    "Kernels/HopperMatmul/SourceArrivalHistoryProjectionProof.lean": "01cc1f141246dc1fcf0ca2ea4e75ac61b88e54ba4a43dc8cf235d5f1b40a34a3",
+    "Kernels/HopperMatmul/WitnessComputeFrameProof.lean": "5c6d01b39ae4f9fc9b1e4d128b1aec39a6435680fb278de5e195aa09038569cd",
+    "Kernels/HopperMatmul/SourceTmaCompletionProof.lean": "44b010ad798471e4f0476bb615c9786a2726209979020ac10dc50fdc6aab5843",
+    "Kernels/HopperMatmul/WaitRefillControlOrderProof.lean": "e1edb6a5692ee068b7230c5cd73c002916e75d13f1a666246ed7a0cbacf87604",
+    "Kernels/HopperMatmul/WriteSpaceLoopProof.lean": "3e532f3eab49ce015a4563036a1ea43dc0ce63feaacd7e3192d5b6450656f419",
+    "Kernels/HopperMatmul/ProgramMBarrierShapeGraphProof.lean": "526ee84baf122711b709c761f61103b56b7e23cedb8ffe276b36371ad82f2648",
+    "Kernels/HopperMatmul/MapControlLogProof.lean": "e20789251f8c88192cb6f177ab30cb836622173df7c046235a317746922364c2",
+    "Kernels/HopperMatmul/AccumulatorUseProof.lean": "459e5c352134844182b0bc766c2f26d7345eb0f062d0b331683c753e653acf61",
+    "Kernels/HopperMatmul/TmaSourceCoordinateProof.lean": "05a85666c94f12591c9057925b2e3da4f7bb4e4cd903a6fc65365cc4e3484960",
+    "Kernels/HopperMatmul/SourceWaitPhaseUniquenessProof.lean": "48e14a8d417e1e3ac74649326344b11339e21c6634ef891ef5e933a40d8f5065",
+    "Kernels/HopperMatmul/EntryFramesProof.lean": "aeb92692de069547bb92464b6ab1840ad5e9b78c7a49ac0287050dfc67e801a2",
+    "Kernels/HopperMatmul/SourceWgmmaClockProof.lean": "5c6685c3228070d83d948d5e217b2008f06cdef197af8be335ebe066188e41c7",
+    "Kernels/HopperMatmul/WgmmaGraphOperandLayoutProof.lean": "b867234387f8668dfc31034289d1f290abda4b69424adccf29f3cf0c2ed2f309",
+    "Kernels/HopperMatmul/SourceCtaBaseProof.lean": "38f9625e113e196be933e4b206c78ecd7f092dd099b3c37e5fe6a1f00b4d2cec",
+    "Kernels/HopperMatmul/SourceGenerationProof.lean": "9b7c6c787029d0793655875acf80c31ba9ef2137f500c4dc2a7570791e28a675",
+    "Kernels/HopperMatmul/ParameterProof.lean": "4b08ea6401d9f2a0c0e1bed2cae961fdb209f1df9ea81e70dbd9a04b33b6be07",
+    "Kernels/HopperMatmul/SourceWgmmaLookupProof.lean": "cc02a83e718a61621e25b32f0c4c521745ecba5b991ad787cf1cd573684fb304",
+    "Kernels/HopperMatmul/LoopArithmeticProof.lean": "8329f5744f8db0502bb333ce6b626c86cda7a0e10d4a4f7f386cc3c30d9feb9d",
+    "Kernels/HopperMatmul/PrefillProof.lean": "7967376f10f745c748d9ec4ef89c66fd5c24817051b9b795e7870fa11ab8cde4",
+    "Kernels/HopperMatmul/InputElementValueProof.lean": "054ea76b2d5acb869ad5c3e64fbac6991c86e34935888b22e797b88aab1a5000",
+    "Kernels/HopperMatmul/InputByteLayoutProof.lean": "ee1d37572790d150f8f17d40f8042f8e73dcb369e12bcc93f95fb328f9501db6",
+    "Kernels/HopperMatmul/SourceWgmmaLoopProof.lean": "cda91cf366631c8d76081e80c3eeaca536002861b182ab09eae6906e139eeca9",
+    "Kernels/HopperMatmul/OutputAddressProof.lean": "e2e0a1e77b039c63484b66ebdb1d4d1c4f3587441329e30bf58a103deecd299a",
+    "Kernels/HopperMatmul/ComputeSuccessfulAcquireProof.lean": "157b38b72c59783bf4692fecfd62c63cf75e5a73b30ea82891a31e763dd8ad2c",
+    "Kernels/HopperMatmul/IterationFramesProof.lean": "f566ecfaa27de750acddb685173bc120a5bd7a63330139acc3749a3997e3e505",
+    "Kernels/HopperMatmul/WgmmaMemoryObligationsProof.lean": "cd5b57de6c35b4f44b3cd638aeb171beda749f4f37ad5976d1347312edc2eca0",
+    "Kernels/HopperMatmul/SourceWgmmaEntryProof.lean": "82206c6ca254913d35b7012a24ccba0c3a8eec64d415cc641e03b738738a1bf8",
+    "Kernels/HopperMatmul/WitnessLoopEntryProof.lean": "76c49d12065c09d3f027f7bb4ce4bcd9a53b545b04e660ca3596f8988ff39a58",
+    "Kernels/HopperMatmul/SourceGenerationBindingProof.lean": "33e623025bb06a6a552981299a897dff7c4e7d4cd7b1aeb32ea55ad187d79adb",
+    "Kernels/HopperMatmul/ProgramMBarrierShapeEntryProof.lean": "1b80fc77cbfcfe4ce8f5ed7e6411e51d30e85c6a78e4e4cbe220b7e0e3fee884",
+    "Kernels/HopperMatmul/CollectiveSourceOrderProof.lean": "9ca6089a2f7c661d473a818a6a821a52e0e1747567ade75466ddf3551167e975",
+    "Kernels/HopperMatmul/LoopBackedgeProof.lean": "3cdbaac4aa5d8fa523adfec1ccf089c74ad4f9f8914f676c8bfae784e11b7a0e",
+    "Kernels/HopperMatmul/WaitPhaseUpperBoundProof.lean": "bc728e8ed38bb3f134bd847b6ba7b5d09756430cdbf6cd3c3178157dcab52a85",
+    "Kernels/HopperMatmul/ObjectAddressProof.lean": "943162c5cea29c081630287d4e56c67a89639c67c3407d38fa7fc0cf8684fb90",
+    "Kernels/HopperMatmul/OutputStoreProof.lean": "0eaf14bd195523dac0cc6f39ab968e32050dfc4800a99e91f541d82b0fc69a62",
+    "Kernels/HopperMatmul/RefillDispatchProof.lean": "3c4b47f584c4eae9399761cf3253eec3e7da8d224531aab42d36065d37d992a3",
+    "Kernels/HopperMatmul/WitnessTmaElementProof.lean": "3070cb94114624c9f55e0b5212a970d4772a545629db82d249bb0e7c7bafb463",
+    "Kernels/HopperMatmul/ComputeSnapshotProof.lean": "6418564a32f02176162aedada5cb054bd4c6d60db6411f45b62aaa92251c2593",
+    "Kernels/HopperMatmul/BarrierInitProof.lean": "f71d2e6c552aa650f139a04d19611045451b87f406db71349545d1ac80ead0c1",
+    "Kernels/HopperMatmul/SourceWaitPhaseUpperBoundProof.lean": "ffd95001edebd72ad083fbf76002d46f60a9f0067e8c510bbe71dad4200f616d",
+    "Kernels/HopperMatmul/IterationControlClockProof.lean": "2f151754ee58cc82867f10b6c707b26f593c5b6c473ad40c3b23bc6542955a77",
+    "Kernels/HopperMatmul/ProgramMBarrierShapeOutputProof.lean": "41627c5d636ca99dacf7c91cf60335560b90353473aa5c2d9b6604514fb7425e",
+    "Kernels/HopperMatmul/WitnessAccessProof.lean": "88dc3d5d8efae845cdde4f4dbdd079edad26a01a73f3cd43d33fd942848ef231",
+    "Kernels/HopperMatmul/Ptx.lean": "1a0fdec0158df54abb9bd74684d42d4ceb9ff0432a2611906f1b72c555b0a096",
+    "Kernels/HopperMatmul/WriteSpaceOutputProof.lean": "9cee56f904670dfd9df5c4344a996085275174f32b66b50bedc456c980355885",
+    "Kernels/HopperMatmul/PollLoopProof.lean": "e82180b7cfb596d506848054611387b859c482088666e1967a4551bc0c38e42d",
+    "Kernels/HopperMatmul/WgmmaRecordOperandsProof.lean": "86a473eb52077e07637b2291dbf4b74d5cb11e0668ced3126f3e62a370b7e362",
+    "Kernels/HopperMatmul/WitnessWgmmaIssueProof.lean": "989df01157be04297ed11827940469f0777cfad2241cfc75070cba1a8c9ba4f2",
+    "Kernels/HopperMatmul/WgmmaPropertyLoopProof.lean": "c5273708e68fdf0daec90cef1eb4a5856e42b1fdd58fcb80f5a28e904ce72c74",
+    "Kernels/HopperMatmul/TmaCompletionHistoryProof.lean": "a885408c27fc57e0a76d1991aefe797453c74da48b56c2ba94941e62ca53bbf5",
+    "Kernels/HopperMatmul/SourceArrivalProjectionOrderProof.lean": "e1c6315cbc62ac07b3d95356728230b57dd1bfa56e61222184ca3b093083b232",
+    "Kernels/HopperMatmul/WriteSpaceBaseProof.lean": "225661022f840d09329c88099729d05f7a48e033a1f965e4741462fb587d3d5b",
+    "Kernels/HopperMatmul/SourceArrivalOutputProof.lean": "ef860a648666b65835c9d2e38b22b9d9ffffb5507de10a6d72b847dabe1f8f93",
+    "Kernels/HopperMatmul/ParameterReadonlyProof.lean": "25bb09f16cbdbd3008ab1bb64c0965eb0d71ad6c6d36a1509e814891fb153bd9",
+    "Kernels/HopperMatmul/PrefillMatrixDataProof.lean": "ee074e7694d4448858f15bfdc9d93f714dd2c3b45149a9a2d39dce335f6574f8",
+    "Kernels/HopperMatmul/LoopInitializationProof.lean": "65a3198e4fe673cf7cf8c9fd11717362767699168b188d3cff384a5ba778a874",
+    "Kernels/HopperMatmul/InitialTmaProof.lean": "628889e3c8eadddf3ae7a7b337fd400ba353873477579deb7f076c6a17e42ee0",
+    "Kernels/HopperMatmul/SourceArrivalEntryProof.lean": "5e7f4b282a615ff1addb3a45e6b508ebe8ee18a29609f52534d33420c8a73fab",
+    "Kernels/HopperMatmul/SourceArrivalHistoryRankProof.lean": "cc99823ca1bb89ee4374d94691f499474525e7477bcef5022e5f8a0b71fe2121",
+    "Kernels/HopperMatmul/LoopTraceProof.lean": "5ca5e18a5ec404e79b8ff5942fca0730de5643100582775810c331f276063f59",
+    "Kernels/HopperMatmul/ProgramMBarrierShapeBaseProof.lean": "9e22ca493872899683fd361b74424cbe8f065439df5955bb553c7f2a55b3bfd9",
+    "Kernels/HopperMatmul/WgmmaPropertyOutputProof.lean": "9f92b7ab6db523671ff1ff4d3aeba2ab036c4f7f2711daddc16fae83959497f6",
+    "Kernels/HopperMatmul/SharedBoundsProof.lean": "a087396e23fe647215cdda6c922421d14d2b01a3a3bae75c2d29ea41031c8b49",
+    "Kernels/HopperMatmul/WaitProvenanceProof.lean": "3318501413ecd5c3e57266706548a940314ef01a95f391d648913c55f9ac2424",
+    "Kernels/HopperMatmul/MultiplyControlProof.lean": "012bc68a958c1c4baa13afc65039852c1b3fe732344537aa6abc5905503e93e4",
+    "Kernels/HopperMatmul/StageControlProof.lean": "c8042319b7dd8790e031ea4358eacdd4d6ea4b4d68e1e8b53afd5b8a59b52d87",
+    "Kernels/HopperMatmul/BarrierAddressProof.lean": "728968fc5ac22df806f0637d7392e207fda7760d4652da5a9ce7136dd1d15772",
+    "Kernels/HopperMatmul/NonprogramBarrierLoopProof.lean": "a1f4dbf2d04d07629d460b07f74ae0017cccbfcf01e5d27d5d0b79fe10be18a4",
+    "Kernels/HopperMatmul/IterationProof.lean": "42ca47bb92bddd90541b9b252cc11b9d5f05ea5a6903b3207622579eab79bec1",
+    "Kernels/HopperMatmul/WgmmaGraphSignatureProof.lean": "92e4afca2cff34dbfa8713cb47202a9568a239a515535edf394700451faf9930",
+    "Kernels/HopperMatmul/OutputLayoutProof.lean": "f416fb8cdefc74b312afeda63b9b8ed886aa41ad623cfb0de89b096bfd87d5dc",
+    "Kernels/HopperMatmul/SourceCtaEntryProof.lean": "685286733a23ea384f9c6a1e7a90671022f958db2404ea9206dd9a384a01942f",
+    "Kernels/HopperMatmul/Proof.lean": "a7e59b63acf84198be3b575a061344f0e5f4382fcc131ed8bf2725a8d14449d7",
+    "Kernels/HopperMatmul/ParameterValueProof.lean": "f1fad131f2e0e14ed2f650350917131b8e67b135fe3432f2a108f1df6e925ba7",
+    "Kernels/HopperMatmul/InitializationFenceEventsProof.lean": "0b798f4e2fe793beb57e8b807c5ebd65cd30d928f6783bcc969a469e19ab2f9a",
+    "Kernels/HopperMatmul/StageAddressProof.lean": "0b3695b6b014e46b1d70d2daa2b3bab2372d3238c8b164e2e25dab1586e4e265",
+    "Kernels/HopperMatmul/WitnessParameterProof.lean": "37c3704d54cc9a106a409a617af084fe70a2a0332673500ebffea7b02e2cf766",
+    "Kernels/HopperMatmul/CollectiveSourceOrdinalProof.lean": "6f586cd4f6640eee5cc753faf605f568754b98d5f8ac1d854ba876236006af70",
+    "Kernels/HopperMatmul/CompleteSourceWaitPhaseProof.lean": "56d748f6f1a111736e2a148673e65062b3af737703a91531bbf2b047b0a1c9ff",
+    "Kernels/HopperMatmul/WitnessDescriptorAccessProof.lean": "c44ce7a7366d56d71fd19fecbfcfd8b01240bac4f019a15999535206e2ba486b",
+    "Kernels/HopperMatmul/TmaTransferCompletionProof.lean": "d2eb1196c06dea8a543394c12511362bc1ed69acf73004ef445afe34fe9f598d",
+    "Kernels/HopperMatmul/AllBarrierGraphProof.lean": "023178f21b4a0449b5cbd6c19d9ffb1938ade2d4d9f6e20bd1bad6d7e3ca7091",
+    "Kernels/HopperMatmul/LoopResultRegistersProof.lean": "6cc1d6f68d8e6c6f81b8e6545dd483ff7f4c0cb26ff8f714a34ad3eea7146f43",
+    "Kernels/HopperMatmul/SourceWgmmaOutputProof.lean": "e1e420df590ec4c06da53c5258a672416f5495748841eed81d745cdac1462613",
+    "Kernels/HopperMatmul/TensorMapProof.lean": "8d98720675c16b995f25f14e4bc5d3987e7067f97dc2b65c4e530e96c701b392",
+    "Kernels/HopperMatmul/WitnessPrefillOracleProof.lean": "1f1e7fad8fafc1c9b082959429dc4153b8e59bd8065e5e1a562a5dae1d2c690f",
+    "Kernels/HopperMatmul/SourceHistoryOrderProof.lean": "232b93d0b22153b611cd4b5147be2c6f6d499b45e66a1993f4d661367bfa2afe",
+    "Kernels/HopperMatmul/SourceControlLogProof.lean": "ce2b6537e95715c6c9428f8832b14278e6097983a90189ff9085ac2235a773a9",
+    "Kernels/HopperMatmul/SourceGenerationStageRankProof.lean": "4db950ccd1c9735b67b7a524dcb89157e8066005c6943db0596e4e3dace2a328",
+    "Kernels/HopperMatmul/DescriptorProof.lean": "ad1bc195fd2ba20f9486a0d33d4583ae56b58c4ef099837d69c691501aab73f4",
+    "Kernels/HopperMatmul/WitnessTmaCallProof.lean": "871eb484eff42090ac29481702098e252a148f768a9ec83da657525034e5b00a",
+    "Kernels/HopperMatmul/TmaCompletionAddressProof.lean": "6173b0f5e602c78f3ce9123d75c1b9dc98b608c3f3c9d27dc67d64886bf88890",
+    "Kernels/HopperMatmul/RefillIterationProof.lean": "d48b962ed1dfcb1e3819699fa06b6aa62e6de5fffce71e14906a7099d3a61bb4",
+    "Kernels/HopperMatmul/ProducerInitProof.lean": "a2b696a2b37ce659c367d816220c587c81e1128ca344123a70e6c4a214b7ef25",
+    "Kernels/HopperMatmul/PollStepProof.lean": "9bdefcaa3bfad942ec4235a9632ba6f0cfbdd425ea555295467fac3e25291c81",
+    "Kernels/HopperMatmul/WitnessFirstComputeProof.lean": "673e36f2333b5276cf0885f5d0791fa19888b4d731ac569844271913a9f6321f",
+    "Kernels/HopperMatmul/ProducerGenerationPhaseProof.lean": "8a9f4a414eac29fe869e7c4103d56a349395d1452412f3bb0c5000aaf372d7bf",
+    "Kernels/HopperMatmul/WgmmaPropertyEntryProof.lean": "22c9349d3c95df66eb1443a4de86012ad59f7663b7ee8c4296133afaae6f353f",
+    "Kernels/HopperMatmul/WitnessPrefillRunProof.lean": "529dfcf7fb96b672356b6c4c766bac915eef8b439b599d82ce964161be216385",
+    "Kernels/HopperMatmul/BarrierWaitOrderProof.lean": "be9ee38f0de47f6e25f94f07b0049db651fee066fd569e9945148e0c478c4e04",
+    "Kernels/HopperMatmul/OriginalPreWaitPhaseProof.lean": "3b2aebaaeeace380077878cdf32ae2debbb10ba7f27ab665ba71ce018002fb32",
+    "Kernels/HopperMatmul/ArrivalWaitPhaseOrderProof.lean": "7b1f2d428e4fbfec6f5c653dc8bac46cda4e42c5db3f47a16927b9e99ff840cf",
+    "Kernels/HopperMatmul/InitialPairProof.lean": "2e9ef741089c0c53929e9caa72f29c909c25306ff75c97d059f496f22ddbc9ed",
+    "Kernels/HopperMatmul/PreSatisfiabilityProof.lean": "df3bc4c40b26b54b15e90eadd977d77ec6d70751d2e1e9b0fe4a7b64f3742db3",
+    "Kernels/HopperMatmul/RefillControlProof.lean": "fd6deccabe2e201438371913d74e536a8b38bdb5a471a18b3ebc04e3a63c749e",
+    "Kernels/HopperMatmul/ConsistentGroupProof.lean": "26d210f972610631fc0cafb8083d2d9e656341c912d16c51f0cb0fbb6283d1ad",
+    "Kernels/HopperMatmul/OutputStoreLayoutProof.lean": "ac65897ccec79bd2018ca9693ca8607758f763c43fa20673e5db4d60814074fa",
+    "Kernels/HopperMatmul/SourceArrivalLookupProof.lean": "cb5dfc3f139de253c9343301a3310c6a65f81f8d7f5f7d60ff94edf8ab2d13e5",
+    "Kernels/HopperMatmul/ParameterFoundationProof.lean": "72b6f4ba9fd76238568a2392c8c533bb9b042d980144343a68dc456476315a31",
+    "Kernels/HopperMatmul/ParameterReadGraphProof.lean": "beb2e6aa6691b511cc21f0d8c57c9e0ede2c3aededb85d264ea32539bf0432a7",
+    "Kernels/HopperMatmul/ComputeRegisterSafeProof.lean": "83aaa5d706062f3f9c362f8068a7119f21f5dec9f39d6f71b09d01e4543fa4df",
+    "Kernels/HopperMatmul/InputReadonlyProof.lean": "f9434f2cd5abc3f678034304dbee314d57a0acd435a6c8d3dd1d987d47911ba4",
+    "Kernels/HopperMatmul/ParameterShapesProof.lean": "3316bab7b6c9973d1d2b728e4fcfffca20abb4cd0cf52ddcad0b4dc7d6e88b0e",
+    "Kernels/HopperMatmul/RefillMapValueProof.lean": "a3dc9b1d921b3fe3882eb55dd1d69b816e6faf4d7577c49d9a60713800ed1ded",
+    "Kernels/HopperMatmul/JointSourceGenerationPhaseProof.lean": "e8ccbecdb69457ea5d0ed77b383945296b48db8f01ecbd6c192bd482acaf752f",
+    "Kernels/HopperMatmul/ThreadHeaderProof.lean": "7a3c0e5e67cb53cf194957a8510660c03bbe937d5dbc893cdfb9f405ff54839c",
+    "Kernels/HopperMatmul/ComputeRequiredWaitProof.lean": "52e9724ed26dee194c4e53ce42b35411674f8b8ef14d497078acd2d0d238ea08",
+    "Kernels/HopperMatmul/SourceArrivalTotalCountProof.lean": "8a3f1cf19754aa1d98e66fb3947bc8f4677b8318e598478f2a44f0dc7274bf2d",
+    "Kernels/HopperMatmul/WgmmaDotUpdateProof.lean": "045b9c5c5b786a4f7c34658dabb165f67221dae17b9be1fe51c4b0c5e54c8653",
+    "Kernels/HopperMatmul/WgmmaLoopRegisterSafetyProof.lean": "774f93d26e1237f60ba09b084781196ef0f07145c9864d84e39aca06e8d704f7",
+    "Kernels/HopperMatmul/GeometryProof.lean": "0d9933819da88b04ffefe7590e902c4cbde8f3dbba73fb5e979b8f65636b43c1",
+    "Kernels/HopperMatmul/SourceRegionProof.lean": "9100f9edb28c07eee468574d9e8d937c4368b2113322890be22bfc908af35be0",
+    "Kernels/HopperMatmul/RefillMatrixDataProof.lean": "fb0be52389a3ff01804277ee972e2d752a7a33645a2b580d41568e79006fc2a4",
+    "Kernels/HopperMatmul/SourceArrivalGraphProof.lean": "96efdd61c020545798e6df2928f1eeb0e84f55d4402eb0adb992de1540fbe793",
+    "Kernels/HopperMatmul/SourceCtaClockProof.lean": "6367df8b771b55a017ab530a8e4b519a309cb1b2e18b9d002ee366ecbfc94e15",
+    "Kernels/HopperMatmul/RawExecutionProof.lean": "a319357a962d37c6daafadfddcd98b24cf890c0c380ac869b3ab4b4d4620c564",
+    "Kernels/HopperMatmul/OutputExitProof.lean": "51069d48172a0d4bda052ce70640343e9e5e2ebd5037576ab8027fd5617e46bd",
+    "Kernels/HopperMatmul/CtaSourceGenerationProof.lean": "8fa591e62ac29174c8892af82e7e032b01788017a48854808359887ad8a95b77",
+    "Kernels/HopperMatmul/SourceCtaLookupProof.lean": "5c783e7d782f2714b69890ed9671521c0c4f43fedcb95ae554380d2db3f32f2d",
+    "Kernels/HopperMatmul/BarrierHistoryCountProof.lean": "3cda3c442dba7ba24d5bc480f95f5cade02adec4a6fab572c0aaa4a7772c8982",
+    "Kernels/HopperMatmul/SharedLayoutProof.lean": "c4b3bfbe8084f6a67dc6c2467529874926f72fbb45fe25d5c5df72e0c87f3b02",
+    "Kernels/HopperMatmul/WitnessInitialTmaProof.lean": "080cbf589769d4e912bd682453e09e991e3b4081117ff57f3066b9049f9fc590",
+    "Kernels/HopperMatmul/FixedWitnessGroupProof.lean": "75f7ca52cfe8ee208d6da4098efb0bf875289a3efc8cc8bb402bed5fd562c153",
+    "Kernels/HopperMatmul/BarrierLifetimeProof.lean": "238ab45269ca3a0b17a1d7649abf9d8f38d1faff48ec6d4241053cbc38016d99",
+    "Kernels/HopperMatmul/TmaElementValueBaseProof.lean": "fb3642be3df53c5ba8101aee9f4a77d19e4cf850a0c444f3e3acde847c95bcc4",
+    "Kernels/HopperMatmul/SourceArrivalClockProof.lean": "134aa952ea10459844da318a12c12fe04470681af883423a2cac6694c46a3601",
+    "Kernels/HopperMatmul/SourceBarrierSynchronizationProof.lean": "4f54a065e2c40c1742bb0de6d06659a3c9ca7c919eb391948f8f3c351e478941",
+    "Kernels/HopperMatmul/ExpectProof.lean": "52759b9857acfa81895f2c00e564812eafb2e358d59bf26fce8d31eef5ce5cbb",
+    "Kernels/HopperMatmul/ComputeCompletionEventsProof.lean": "5bd4fcf81163d49dbce5b23a0c35f50ddeef3d7e853bb56bcb5127dc499bb539",
+    "Kernels/HopperMatmul/TmaInitialDataProof.lean": "50eea41ae06c830c6e664048cdce1624a4fefff755e4016c6aaab365e6e106a8",
+    "Kernels/HopperMatmul/TmaElementWriteValueProof.lean": "c56b74ea817332a92346d672a2a37df29c879c078f91bf81845ce084d305bd6c",
+    "Kernels/HopperMatmul/AllSourceTmaCompletionProof.lean": "58d30405c24cd9c52be1935b0f43db5a57d0e7d6656c86cb95e27b904b6427b5",
+    "Kernels/HopperMatmul/ComputeWaitRegisterUseProof.lean": "076f55ab7af6df2500e1c1e7128c8163fb96335769cee5e61ae305d2ca512b9b",
+    "Kernels/HopperMatmul/AllSourceMapValueProof.lean": "b6bec221e71b7e54cdbd54ad82be4591a1ebf2943d3ffeb422282e560da55814",
+    "Kernels/HopperMatmul/OriginalPreMapControlProof.lean": "1c7ff4860440ad32f883ee9eacdb4759f0273740db9168917261975f02d45bb8",
+    "Kernels/HopperMatmul/WgmmaSignatureOutputProof.lean": "28a41441b291e4e63fd471536dbfb80813bc81ea3f0fcdb5e3c25cbd81ee547b",
+    "Kernels/HopperMatmul/FirstBarrierProof.lean": "abf6c2ac1f0425222bcfb3bead9a6cb55636e2e3df158631e6de14b7bb0e9441",
+    "Kernels/HopperMatmul/GlobalBufferLayoutProof.lean": "8c022bc34530267b09322c072e305abd568392bb6bdb006bff81fa1662ca5332",
+    "Kernels/HopperMatmul/TmaMapSourceProof.lean": "3d445460e8c6090e5106364e9020594dcf22ddff2fbd44d0d101bdc5a4ea72c5",
+    "Kernels/HopperMatmul/GlobalWriteSourceProof.lean": "2b3d6a25de87d0ec7aa197825bd491c0e4801535388783a6fa7c662ec9c2befc",
+    "Kernels/HopperMatmul/WitnessComputeRunProof.lean": "9eb5dba49cff19a15bddb8327cc7aa305f42e1ee7fd72d5e7bcc2d8eb6e62294",
+    "Kernels/HopperMatmul/ComputeFenceNoTouchProof.lean": "4a260345321630e7861508f59073bbab8f11a8aa59af4f75c17980b56bf3c2da",
+    "Kernels/HopperMatmul/TmaTransferWriteValueProof.lean": "de56601eddc02ec70967823e87e5e741c6d907ffe3070279f96e6bf6eed27edb",
+    "Kernels/HopperMatmul/WgmmaSignatureBaseProof.lean": "d0287d8afdada5a5bcce152f977cb0fe2029b89c13ad65de70fda4314b44bd71",
+    "Kernels/HopperMatmul/SourceCtaPairingProof.lean": "28f7bcefd2d8742321ea42ba8ddc04d228f9f9539ca3935893dfa688df67cc6a",
+    "Kernels/HopperMatmul/TensorMapValueProof.lean": "a214c77ab53bab0c1465a1b6c7f2b6bf54b584efd7559a073d0aff59e0f8549f",
+    "Kernels/HopperMatmul/RefillPointerDataProof.lean": "4348ab45d3e3aa07c551e8d83794bdcfe8b522276329dc30744bd6722d0bdbcd",
+    "Kernels/HopperMatmul/DirectParameterProof.lean": "0b421fd841c45749f76df9274dde8e03791208e916a4e08f9fb7956f1bf1103c",
+    "Kernels/HopperMatmul/InputMatrixByteProof.lean": "10d3be6a57013084c352817fcedec48e7a95d5431260f3cec3ba4f00cd73c648",
+    "Kernels/HopperMatmul/WitnessBufferAccessProof.lean": "6d6be72532e5ae8afe699ae90cd07d6de065b7815583ece5f22e91dde84c2e6b",
+    "Kernels/HopperMatmul/WitnessComputeOracleProof.lean": "ffc093ba9464c610812488844e85318e3f3d723219abe43cef60e6ecdb6722a1",
+    "Kernels/HopperMatmul/WitnessPrefillConstructionProof.lean": "9287c4c6c6281a4d2833b325679d9d7573abfad051fdc21079f609f5b676cc5a",
+    "Kernels/HopperMatmul/NonprogramBarrierOutputProof.lean": "e304af08188c510ab85ace17b0cd9a6d6feae442607097bda11548baf2fe2350",
+    "Kernels/HopperMatmul/EntrySnapshotProof.lean": "98a949a24fe799ae94535e7f49c493ff93d56dc0242dc0993bdec4a5e18171cf",
+    "Kernels/HopperMatmul/NonprogramBarrierBaseProof.lean": "87d14dbdb7c3ff0173089140190170e81d80cbee5752af79f26bc5f1fc494368",
+    "Kernels/HopperMatmul/BarrierArrivalOrderProof.lean": "d3c342c165a06b00645b238cec92d07409864840a77f23bd5ddc01d7ce98bb21",
+    "Kernels/HopperMatmul/AllSourceMatrixDataProof.lean": "062fdc57518f802451f7d95995ae0aebd91741d6c10e289784a9448db2f26b98",
+    "Kernels/HopperMatmul/CollectiveGenerationProof.lean": "3febade670cc7c85529f12539afdb37aa9a91a7c9c5cd44d079ccfd4a2c1ac59",
+    "Kernels/HopperMatmul/SourceControlGraphProof.lean": "5b7add46a61055475670e9a8ca6201d80965f10697909939f9b236e39465b335",
+    "Kernels/HopperMatmul/SourceCtaOutputProof.lean": "8ea6464b4dff27ed898e333a017ae8e50e4ea0045915b7c58e6646cd3b773826",
+    "Kernels/HopperMatmul/SourceWgmmaBaseProof.lean": "50a264c6ee15d646fd10e1ea509d275017fd4a275e310f6eee08ee5713209354",
+    "Kernels/HopperMatmul/LoopReadyProof.lean": "eaf07f56df4f6c959c19c805ffea5a601eac9d8fffcfb76b18f399a1961bcf8e",
+    "Kernels/HopperMatmul/CollectiveSourceCounterProof.lean": "9c856ccf393e5687c049f572608219eb106c604fc4d61a2da82c621a64f2804c",
+    "Kernels/HopperMatmul/BarrierProducerProof.lean": "be06b043f2a9cd77b16e8930f50d9b564b6b1a3657658c066a6f2366c30ff0df",
+    "Kernels/HopperMatmul/WgmmaSignatureEntryProof.lean": "c8fa7b729a94d98020fcd237cb58cfa6b52cb4826f367f13bd2bd4254bf4b96a",
+    "Kernels/HopperMatmul/MultiplyIssueProof.lean": "ddcafc692c6cf163620ce62d08cb72cfd0d1e8895e8291d3a2b962ac3e2541d8",
+    "Kernels/HopperMatmul/ComputeRegisterWaitProof.lean": "a7b1545bbc8307f6de2c2fda78e1fd88ff700ee0afd9193654d59b9e019f789c",
+    "Kernels/HopperMatmul/WgmmaGraphRegisterSafetyProof.lean": "b96f723d840f4ab8242be3502bc0719d2f6f3461fed675ab9c233e8359aa5810",
+    "Kernels/HopperMatmul/BarrierArrivalPhaseProof.lean": "f203292a595b1fc3568647d66052c33d8b537954b056217b1e5a4d6db3b98be2",
+    "Kernels/HopperMatmul/SourceCtaLoopProof.lean": "2d9b5ee36aee3ac415a10cd8b217d899af958bf9f4d3bf5513925a3ddaf58a4f",
+    "Kernels/HopperMatmul/WitnessRefillTransferProof.lean": "2cc2d535e8a5e429cccb41916541a937528675f20381be7d4a9519bd9a8bbba9",
+    "Kernels/HopperMatmul/WriteSpaceEntryProof.lean": "67dae041a250a1ff8454bfa2227cb3051ed59069de79b9464da38a50daba42e1",
+    "Kernels/HopperMatmul/SourceArrivalBaseProof.lean": "6c9161798f195d12b8a2ca92c8a0b59b3bf32f301dd5addae68ee5a5a2309e9f",
+    "Kernels/HopperMatmul/BarrierCountProof.lean": "fe7aa8b0ec5d24d9a86b441130877e24c60829c8c9085c09d808cb4218f44962",
+    "Kernels/HopperMatmul/SharedWriteBaseProof.lean": "e1282934939791f751daf98a059d85fcd78dda09223808c6ae160191b706b55c",
+    "Kernels/HopperMatmul/WitnessTmaHalfProof.lean": "405206b3e1004b53baa0c578bb948b1e22f474ce4a5ef0870862692fbbe2c71e",
+    "Kernels/HopperMatmul/RefillTransferProof.lean": "ebf7e458999b4747620f0b510f788f8051d8878dea8803f7ee648c1628458580",
+    "Kernels/HopperMatmul/ProgramMBarrierShapeLoopProof.lean": "9c9ca71300963c8a18e554470e692649f55cd14089d6c442043342e481ffbf12",
+    "Kernels/HopperMatmul/WitnessTmaElementsProof.lean": "d9d512d871136df79530612713b90fa0996f00963ecca33eee817db4d57467ab",
+    "Kernels/HopperMatmul/InputReadValueProof.lean": "146ca191edc408c8097fd72e35f77ba43bb63956d55e9cbc861ce6d19364bb39",
+    "Kernels/HopperMatmul/SourceWaitPhaseLowerBoundProof.lean": "8763d40d772f9e6c391d32425432cf102f251181df7993271a9024cc9852b0e9",
+    "Kernels/HopperMatmul/SharedWriteLoopProof.lean": "71a56fde05400a47389e2c7f03b7c757e5deafccc9010e3b884823261ddd3061",
+    "Kernels/HopperMatmul/WgmmaPropertyBaseProof.lean": "c78ee9454ea0ad11675bd90d15764f45fe757e0f9f511c1732d0b020ba65d120",
+    "Kernels/HopperMatmul/SourceArrivalLoopProof.lean": "5818379fdb3415184b876d2542f57ea1e75a06b305f7f42cdb20a484d04cdd97",
+    "Kernels/HopperMatmul/ComputeAcquirePhaseProof.lean": "6cc4fd6cfa5cafd3bfada9c57e028fab60aeed94aa8cc4494c77e19d94656b2a",
+    "Kernels/HopperMatmul/MapRegisterFrameProof.lean": "2c9d3500a7b70b651c95f1ea7a3ae9f0ae5e9f3d14ec0096aec034c229fad87d",
+    "Kernels/HopperMatmul/Kernel.lean": "a211f1fb4399efbb4a83c2cc975626d6511519545abb0a542446c099e2be0686",
+    "Kernels/HopperMatmul/NonprogramBarrierEntryProof.lean": "a40f4985ed060b445e2831c5b08a4961567bbdf44b2ebd913f0bf0350d0a3d32",
+    "Kernels/HopperMatmul/TmaCompletionScopeProof.lean": "506f84d9a0648d429b5a0d8c2aa0ef2db9b459c65a659a28fef0dbb45efc3875",
+    "Kernels/HopperMatmul/PrefillMapValueProof.lean": "6f62aadf4852401cfd433879aa5334c0b6518417b5371b017cc6319ea08e2d29"
+  }
+}
