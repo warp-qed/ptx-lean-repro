@@ -137,7 +137,7 @@ $$
 
 ## 存在性与附加结论
 
-已有独立 Pre 可满足实例。完整执行及 22 项约束的共同见证尚未构造；当前不计入已迁移 Kernel 数。
+已有独立 Pre 可满足实例；现已为每个原始 Pre 构造实际 Complete 且 FaultFree 的候选。尚未为同一个候选证明全部22项约束，因此联合非空洞性仍未完成，当前不计入已迁移 Kernel 数。
 
 ## 验证记录与边界
 
@@ -151,6 +151,14 @@ WitnessInitialTmaProof、WitnessPrefillOracleProof、WitnessPrefillRunProof、Wi
 
 WitnessWgmmaReadProof/WitnessWgmmaIssueProof 通过公共 descriptor、swizzle、共享访问和 WGMMA 求值器，构造每线程8个 A 输入、1个 B 输入和4个结果回答及其真实数据事件。WitnessComputeRunProof 正向执行8条阶段指令、2条成功轮询指令、5条 descriptor 指令、WGMMA、commit、wait-group 和 CTA barrier，共19条真实指令。WitnessFirstComputeProof 将它与原始 Pre 下的初始化连接；WitnessComputeFrameProof 证明累加器结果、后续 refill 所需寄存器和循环参数的保持。
 
-WitnessRefillTransferProof 复用同一原始布局和公共求值器，构造合法原输入 slice 的 refill 调用，并连接 expect-tx、A、B 三条原指令。完整 refill 控制器与多轮执行见证仍待拼接。
+WitnessRefillTransferProof 复用同一原始布局和公共求值器，构造合法原输入 slice 的 refill 调用，并连接 expect-tx、A、B 三条原指令。WitnessRefillIterationProof 已连接真实范围判断、生产者分支和原始 t+2 坐标；WitnessIterationProof 将其与计算和回边组合为完整实际迭代。
 
-以上普通 Oracle 回答是存在性构造的选择，不是新增 Pre 或通用执行的限制。成功等待的阶段合法性、WGMMA 回答的矩阵方程，以及数据可见性均仍须由同一执行图上的完整22项约束证明。首次计算前缀不等于完整 Complete/Consistent，更不等于矩阵 Post。本轮没有修改原 PTX、Pre、Post、公共语义或既有测试。检查记录见 [构造前缀记录](../../References/hopper-constructive-prefix-check.json)。
+以上普通 Oracle 回答是存在性构造的选择，不是新增 Pre 或通用执行的限制。成功等待的阶段合法性、WGMMA 回答的矩阵方程，以及数据可见性均仍须由同一执行图上的完整22项约束证明。首次计算前缀本身不等于矩阵 Post。本轮没有修改原 PTX、Pre、Post、公共语义或既有测试。后续完整操作执行及其证明边界见下文。
+
+## 任意 T 的完整实际执行
+
+WitnessComputeTraceProof 从任意有限 WaitTrace 及真实操作数记录正向得到中间 runState，不依赖 Complete。WitnessLoopOracleProof/WitnessLoopProof 以实际剩余切片数递归，将每轮计算、可选 refill 与回边连接为原程序的完整 LoopTrace；该数严格等于 T-counter，T 没有固定或枚举。
+
+WitnessLoopInitializationProof/WitnessSourceLoopProof 用原始 Pre 连接真实入口、固定参数、两个初始切片、零累加器与全部迭代，到达输出 PC54。WitnessOutputProof 验证真实输出地址、四次字节写入及 ret。WitnessExecutionProof 为每个原始 Pre 构造一个公共 ExecutionCandidate，并证明其 Complete 和 FaultFree。
+
+这只是操作执行存在性。所选普通 Oracle 的矩阵结果仍需满足原 WGMMA 协议，读取仍需满足内存公理；同一个候选的 Consistent 尚未证明，故不能据此声称联合非空洞性或矩阵 Post。全局 noMixed 也不能通过预设正确描述符来循环证明。记录见 [完整操作执行检查](../../References/hopper-operational-execution-check.json)。

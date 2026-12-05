@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
   "host": "hina",
-  "status": "checked_direct_parameters_and_partial_Hopper_constructive_prefix",
-  "updated_at_utc": "2026-12-05T15:49:52.685671+00:00",
+  "status": "checked_direct_parameters_and_Hopper_operational_execution_without_Consistent",
+  "updated_at_utc": "2026-12-05T16:29:46.786736+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -244,7 +244,7 @@
     "checked_at_utc": "2026-12-05T14:46:14.825444+00:00",
     "current_Python_and_existing_fixture_Lean_dependencies_unchanged": true
   },
-  "checked_at_utc": "2026-12-05T15:49:52.685671+00:00",
+  "checked_at_utc": "2026-12-05T16:29:46.786736+00:00",
   "whole_source_regression_baseline": {
     "stage": 1282,
     "rc": 0,
@@ -263,10 +263,10 @@
     }
   },
   "whole_source_regression": {
-    "stage": 1306,
+    "stage": 1323,
     "rc": 0,
-    "finished_at_utc": "2026-12-05T15:49:52.685671+00:00",
-    "current_project_Lean_modules": 973,
+    "finished_at_utc": "2026-12-05T16:29:46.786736+00:00",
+    "current_project_Lean_modules": 984,
     "preserved_test_modules": 66,
     "baseline_stage": 1282,
     "incremental_exact_source_dependency_reuse": true,
@@ -283,11 +283,21 @@
       1302,
       1303,
       1305,
-      1306
+      1306,
+      1307,
+      1308,
+      1310,
+      1311,
+      1313,
+      1316,
+      1317,
+      1318,
+      1322,
+      1323
     ],
     "exhaustive_all_module_axiom_audit": {
       "rc": 0,
-      "declarations_audited": 19620,
+      "declarations_audited": 19679,
       "permitted_axioms": [
         "propext",
         "Classical.choice",
@@ -295,5 +305,5 @@
       ]
     }
   },
-  "hopper_constructive_prefix_record": "References/hopper-constructive-prefix-check.json"
+  "hopper_operational_execution_record": "References/hopper-operational-execution-check.json"
 }

@@ -10,7 +10,7 @@
 
 TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自的 Kernel.lean 和 Proof.lean。旧局部解释器与对应的片段导出器已移除。
 
-实际 MoE 三阶段顺序组合已通过本轮检查，见 References/moepipeline-direct-parameter-check.json。Hopper 已构造原始 Pre 下的真实初始化与首次计算前缀，完整 Post 与联合见证仍未完成。已验证异步组件保留；完整回归通过前，不将专项检查描述为整个项目已完成。
+实际 MoE 三阶段顺序组合已通过本轮检查，见 References/moepipeline-direct-parameter-check.json。Hopper 已构造原始 Pre 下任意 T 的完整实际执行，包括输出和 ret；已证明候选 Complete 且 FaultFree，尚未证明同一候选的 Consistent、矩阵 Post 或联合非空洞性。已验证异步组件保留；完整回归通过前，不将专项检查描述为整个项目已完成。
 
 - [各 Kernel 与目录结构](Kernels/README.md)
 - [公共模型](Common/PTX.lean)

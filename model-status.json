@@ -314,7 +314,7 @@
     "entry": "Kernels/MoEPipeline/Certificate.lean"
   },
   "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
-  "note": "Only direct immutable host entry parameters remain active. Nine kernels and actual MoE composition remain certified with unchanged dependency hashes. All current modules and preserved tests checked through exact-source reuse plus Hopper deltas and exhaustive axiom audit. Hopper actual initialization/first compute is now constructible without Complete; full witness and matrix Post remain incomplete.",
+  "note": "Direct immutable host entry parameters only; no Oracle fallback. Nine kernel certificates and actual MoE composition remain checked with unchanged source closures. Hopper now has actual arbitraryT Complete/FaultFree operational candidates under original Pre; same-candidate Consistent and matrix Post remain unproved. Entire current source tree audited with exact-source dependency reuse.",
   "components": [
     {
       "name": "unbounded relational paths",
@@ -2360,17 +2360,20 @@
     "basis_stage": 1278,
     "nine_ported_witness_helpers_revalidation_pending": false,
     "remaining": [
-      "global noMixed bootstrap",
+      "global noMixed bootstrap without circular descriptor-value assumptions",
       "actual own completion phase and consumer wait correspondence",
       "shared read RF/value/untaint and safe stage reuse",
-      "all-slice matrix accumulation and Observer Post",
-      "per-originalPre all22 joint witness"
+      "all-slice numerical accumulation and Observer Post",
+      "per-originalPre all22 joint consistency witness for the constructed Complete candidate"
     ],
-    "partial_proof_basis_revalidated_stage": 1306,
+    "partial_proof_basis_revalidated_stage": 1323,
     "actual_original_pre_first_compute_prefix_checked": true,
     "actual_compute_block_steps": 19,
-    "full_Complete_witness": false,
-    "constructive_prefix_record": "References/hopper-constructive-prefix-check.json"
+    "unconstrained_Complete_execution_checked": true,
+    "actual_original_Pre_allT_source_execution_checked": true,
+    "actual_output_and_ret_checked": true,
+    "full_Consistent_Complete_joint_witness": false,
+    "operational_execution_record": "References/hopper-operational-execution-check.json"
   },
   "current_remaining_priorities": [
     "Close Hopper original Post and per-originalPre joint witness using preserved TMA/WGMMA mechanisms; investigate and repair any demonstrated core semantic error.",
