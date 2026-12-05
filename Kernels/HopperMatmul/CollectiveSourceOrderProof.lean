@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.SourceWgmmaLookupProof
 import Kernels.HopperMatmul.CollectiveGenerationProof
 
@@ -45,7 +46,7 @@ noncomputable def threadWgmmaGenerations
 theorem thread_wgmma_generation_mem_iff
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (thread : ThreadCoord (geometry p)) (generation : Nat) :
     generation∈threadWgmmaGenerations p profile initial e w thread ↔
       (w.graph e).wgmmaGenerationPresent w.wgmma ((geometry p).threadId thread) generation := by
@@ -67,7 +68,7 @@ theorem thread_wgmma_generation_mem_iff
 theorem thread_wgmma_generations_ordered
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ()) (thread : ThreadCoord (geometry p)) :
     (threadWgmmaGenerations p profile initial e w thread).Pairwise (· < ·) := by
   have ordered:=complete_thread_source_wgmma_points_ordered p profile thread
@@ -103,7 +104,7 @@ uses full collective participation rather than a CTA exit-exemption argument. -/
 theorem graph_thread_wgmma_generation_lists_equal
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p)) :
     threadWgmmaGenerations p profile initial e w first=
@@ -130,7 +131,7 @@ This independent source projection agrees with the fixed launch-parameter prefix
 theorem graph_actual_wgmma_iteration_counts_equal
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p))
     (firstSnapshot : RawExecutionSnapshot p profile first (e.execution.oracle first) (e.execution.steps first))
@@ -148,7 +149,7 @@ theorem graph_actual_wgmma_iteration_counts_equal
 theorem graph_loaded_trip_counts_agree
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p))
     (firstSnapshot : RawExecutionSnapshot p profile first (e.execution.oracle first) (e.execution.steps first))

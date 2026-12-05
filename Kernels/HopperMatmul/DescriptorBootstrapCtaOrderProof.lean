@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapCtaTraceProof
 import Common.PTX.WgmmaReadSourceRules
 namespace HopperMatmul.DescriptorBootstrap
@@ -17,7 +18,7 @@ theorem FirstReadCompletion.group_wait_before_stage1
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
     (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
-    (constraints : CandidateConstraints e w) (thread : ThreadCoord (geometry params)) (wait : Nat)
+    (constraints : CausalityProtocolEvidence e w) (thread : ThreadCoord (geometry params)) (wait : Nat)
     (waitHere : (w.graph e).event? wait=some (successfulAcquireEvent params thread 1 (prefillSteps params thread+40))) :
     (w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers read.wait wait:=by
   let first:=coord params 8
@@ -64,7 +65,7 @@ theorem FirstReadCompletion.before_stage1
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
     (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
-    (constraints : CandidateConstraints e w) (thread : ThreadCoord (geometry params)) (wait : Nat)
+    (constraints : CausalityProtocolEvidence e w) (thread : ThreadCoord (geometry params)) (wait : Nat)
     (waitHere : (w.graph e).event? wait=some (successfulAcquireEvent params thread 1 (prefillSteps params thread+40))) :
     (w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers read.id wait ∧
       ∀ operation,(w.graph e).wgmmaReadOf operation read.id →

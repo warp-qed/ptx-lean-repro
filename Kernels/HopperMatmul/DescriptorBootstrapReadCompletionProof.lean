@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapReadClockProof
 import Kernels.HopperMatmul.ComputeRequiredWaitProof
 namespace HopperMatmul.DescriptorBootstrap
@@ -28,7 +29,7 @@ structure FirstReadCompletion {profile : MachineProfile} {initial : InitialMemor
 
 theorem ReadLoopEvidence.first_read_completion {profile : MachineProfile} {initial : InitialMemory}
     {e : ObservedExecution (kernel params profile initial)} (w : ConsistencyWitness)
-    (loop : ReadLoopEvidence e.execution) (constraints : CandidateConstraints e w)
+    (loop : ReadLoopEvidence e.execution) (constraints : CausalityProtocolEvidence e w)
     (admitted : KernelAdmitted (kernel params profile initial)) :
     Nonempty (FirstReadCompletion e w loop):=by
   let thread:=coord params 8
@@ -57,8 +58,14 @@ theorem ReadLoopEvidence.first_read_completion {profile : MachineProfile} {initi
     (MachineState.wgmmaReadEvent ((geometry params).threadId thread) 31 8 access) member
   have here : g.event? id=some (MachineState.wgmmaReadEvent ((geometry params).threadId thread) 31 8 access):=
     found w.rf w.co w.sc
-  obtain ⟨operation,group,operationHere,matched,launched,result⟩:=compute_group_with_witness params profile initial e w
-    constraints admitted loop.complete thread 15 0 loop.entry snapshot loop.first.computeRun loop.entryPC loop.entryRunning
+  obtain ⟨operation,operationHere⟩:=MachineState.completed_run_wgmma_record_event e admitted loop.complete thread
+    (15+8+snapshot.polls+5) state snapshot.issued multiplySpec snapshot.data loop.first.computeRun.inputRun
+    (inputControl.2.trans loop.entryRunning)
+    (by change program[(descriptorPrefix (0:BitVec 32) snapshot.waited 5).pc]?=some ⟨none,.wgmma multiplySpec⟩
+        rw [inputControl.1];exact multiply_source) snapshot.valid w.rf w.co w.sc
+  change g.wgmmaIssue? operation=some
+    (⟨(geometry params).threadId thread,state.instruction,0,0⟩,
+      ⟨multiplySpec.n,snapshot.data.record state⟩) at operationHere
   obtain ⟨issue,commit,wait,async,commitHere,waitHere,required⟩:=compute_required_group_wait params profile initial e w
     constraints admitted loop.complete thread 15 0 loop.entry snapshot loop.first.computeRun loop.entryPC loop.entryRunning
     operation operationHere

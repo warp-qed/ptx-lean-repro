@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.SourceCtaLookupProof
 import Kernels.HopperMatmul.CollectiveSourceOrderProof
 import Common.PTX.BarrierGenerationRules
@@ -46,7 +47,7 @@ noncomputable def threadCtaGenerations
 theorem thread_cta_generation_mem_iff
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (thread : ThreadCoord (geometry p)) (generation : Nat) :
     generation∈threadCtaGenerations p profile initial e w thread ↔
       ∃ id,(w.graph e).arrivalOf w.barriers ((geometry p).threadId thread) 0 generation id := by
@@ -69,7 +70,7 @@ theorem thread_cta_generation_mem_iff
 theorem thread_cta_generations_ordered
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ()) (thread : ThreadCoord (geometry p)) :
     (threadCtaGenerations p profile initial e w thread).Pairwise (· < ·) := by
   have ordered:=complete_thread_source_cta_points_ordered p profile thread
@@ -102,7 +103,7 @@ and generation, using original pairedReturn and uniqueProgramPoints. -/
 theorem source_cta_point_has_same_generation_return
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (thread : ThreadCoord (geometry p)) (point : ProgramPoint) (use : BarrierUse)
     (member : (point,use)∈sourceCtaPoints false (e.execution.finalState thread).events) :
     ∃ ret actual,(w.graph e).barrierReturn? ret=some (actual,use) ∧

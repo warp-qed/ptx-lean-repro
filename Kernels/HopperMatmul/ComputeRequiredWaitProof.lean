@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.ComputeCompletionEventsProof
 import Common.PTX.AsyncProgramPointRules
 namespace HopperMatmul
@@ -9,7 +10,7 @@ set_option maxRecDepth 32768
 on the one fixed graph/witness. No scheduling or expected-value input is used. -/
 theorem compute_required_group_wait (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (admitted : KernelAdmitted (kernel p profile initial))
+    (constraints : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel p profile initial))
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (start : Nat)
     (counter : BitVec 32) (entry : MachineState)
     (snapshot : ComputeSnapshot p thread (e.execution.oracle thread) counter entry)

@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapForwardBaseProof
 import Common.PTX.MBarrierEffectIncomingRules
 namespace HopperMatmul.DescriptorBootstrap
@@ -12,7 +13,7 @@ theorem AccessPair.reverse_base_requires_own_issue
     {e : ObservedExecution (kernel params profile initial)} {w : ConsistencyWitness}
     (pair : AccessPair (w.graph e)) (copy : A1CompletionEvidence e w)
     (owned : (w.graph e).asyncEffectOf copy.issue pair.writeId)
-    (constraints : CandidateConstraints e w)
+    (constraints : CausalityProtocolEvidence e w)
     (path : (w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers pair.readId pair.writeId) :
     (w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers pair.readId copy.issue:=by
   have prefixPath:=(w.graph e).mbarrier_store_base_passes_own_issue constraints.asyncIdentities constraints.scStructure
@@ -34,7 +35,7 @@ theorem A1CompletionEvidence.pair_remaining_causes
     {profile : MachineProfile} {initial : InitialMemory}
     {e : ObservedExecution (kernel params profile initial)} {w : ConsistencyWitness}
     {loop : ReadLoopEvidence e.execution} (copy : A1CompletionEvidence e w)
-    (read : FirstReadCompletion e w loop) (constraints : CandidateConstraints e w)
+    (read : FirstReadCompletion e w loop) (constraints : CausalityProtocolEvidence e w)
     (admitted : KernelAdmitted (kernel params profile initial)) :
     ∃ pair : AccessPair (w.graph e),pair.readId=read.id ∧
       (w.graph e).asyncEffectOf copy.issue pair.writeId ∧

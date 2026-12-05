@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapEndOrderProof
 namespace HopperMatmul.DescriptorBootstrap
 open PTX.Model
@@ -12,7 +13,7 @@ theorem A1CompletionEvidence.pair_without_forward_base
     {profile : MachineProfile} {initial : InitialMemory}
     {e : ObservedExecution (kernel params profile initial)} {w : ConsistencyWitness}
     {loop : ReadLoopEvidence e.execution} (copy : A1CompletionEvidence e w)
-    (read : FirstReadCompletion e w loop) (constraints : CandidateConstraints e w)
+    (read : FirstReadCompletion e w loop) (constraints : CausalityProtocolEvidence e w)
     (admitted : KernelAdmitted (kernel params profile initial)) :
     ∃ pair : AccessPair (w.graph e),pair.readId=read.id ∧
       (w.graph e).asyncEffectOf copy.issue pair.writeId ∧
@@ -42,7 +43,7 @@ theorem A1CompletionEvidence.pair_forward_cause_requires_bulk
     {profile : MachineProfile} {initial : InitialMemory}
     {e : ObservedExecution (kernel params profile initial)} {w : ConsistencyWitness}
     {loop : ReadLoopEvidence e.execution} (copy : A1CompletionEvidence e w)
-    (read : FirstReadCompletion e w loop) (constraints : CandidateConstraints e w)
+    (read : FirstReadCompletion e w loop) (constraints : CausalityProtocolEvidence e w)
     (admitted : KernelAdmitted (kernel params profile initial)) :
     ∃ pair : AccessPair (w.graph e),pair.readId=read.id ∧
       (w.graph e).asyncEffectOf copy.issue pair.writeId ∧

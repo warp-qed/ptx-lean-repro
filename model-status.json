@@ -2387,17 +2387,17 @@
     "References/reviews/public-model-module-audit.json"
   ],
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "checked_actual_conflict_and_full_forward_cause_exclusion_without_Consistent_or_counterexample",
+    "status": "checked_both_byte_cause_directions_and_memory_free_noMixed_implication_without_Consistent_or_counterexample",
     "record": "References/hopper-descriptor-bootstrap-check.json",
     "actual_same_candidate_physical_conflict": true,
     "race_proved": false,
     "all22_consistency_proved": false,
     "counterexample_proved": false,
-    "remaining": "remaining primitive clock-cut preservation cases;complete reverse base-path exclusion;valid all22 simultaneous witness;Observer matrixPost",
+    "remaining": "construct SAME common8 causality protocols and remaining original22 fields;valid Consistent diagnostic,Observer Post and full Hopper matrix proof remain unproved",
     "kernel_migration_count_unchanged": true,
     "forward_base_excluded_under_original_constraints": true,
     "forward_bulk_publication_excluded": true,
-    "reverse_base_excluded": false,
+    "reverse_base_excluded": true,
     "full_forward_byte_cause_excluded_under_original_constraints": true,
     "all_actual_waits_classified_for_diagnostic_candidate": true,
     "reverse_base_reduced_to_same_copy_issue": true,
@@ -2405,6 +2405,8 @@
     "source_writes_proved_weak": true,
     "release_acquire_SW_excluded_from_actual_source": true,
     "clock19_group_mbarrier_and_cta_branches_checked": true,
-    "all_primitive_cut_branches_closed": false
+    "all_primitive_cut_branches_closed": true,
+    "memory_free_noMixed_implication_proved": true,
+    "original_memory_axioms_field_derived_without_memory_premise": true
   }
 }

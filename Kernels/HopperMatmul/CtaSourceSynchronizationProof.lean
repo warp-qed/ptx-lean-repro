@@ -1,3 +1,4 @@
+import Common.PTX.CausalityProtocolEvidence
 import Kernels.HopperMatmul.CtaCollectiveSourceOrderProof
 namespace HopperMatmul
 open PTX.Model
@@ -7,7 +8,7 @@ set_option maxRecDepth 32768
 theorem graph_cta_generations_at_same_source_ordinal
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p)) (ordinal : Nat)
     (pointA pointB : ProgramPoint) (useA useB : BarrierUse)
@@ -26,7 +27,7 @@ WGMMA participation edge is substituted for this CTA synchronization. -/
 theorem graph_cta_same_source_ordinal_synchronizes
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CandidateConstraints e w) (complete : e.execution.Complete)
+    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p)) (ordinal : Nat)
     (pointA pointB : ProgramPoint) (useA useB : BarrierUse)

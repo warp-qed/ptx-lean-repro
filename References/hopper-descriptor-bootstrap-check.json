@@ -1,6 +1,6 @@
 {
-  "status": "checked_actual_conflict_and_full_forward_cause_exclusion_without_Consistent_or_counterexample",
-  "checked_at_utc": "2026-12-05T21:45:09.856899+00:00",
+  "status": "checked_both_byte_cause_directions_and_memory_free_noMixed_implication_without_Consistent_or_counterexample",
+  "checked_at_utc": "2026-12-05T22:39:13.463616+00:00",
   "host": "hina",
   "lean_version": "4.35.0",
   "base_public_commit": "2e7933f8b38882ab9495fef058bf30090e58bc5e",
@@ -35,11 +35,16 @@
     "generic incoming-program-issue inversion used by actual pair:reverse base path must first reach an earlier actual program instruction of the producer before its final PO edge into SAME A1 issue",
     "original generation alignment and uniqueArrival bind every CTA edge entering an actual initial return to the emitting threads actual initial arrival",
     "actual whole two-iteration/output trace proves no early program ordinary fence or group wait before uniform clock19;every actual groupCompletionOrder and mbarrierPhaseSW target is outside that early part",
-    "every original CTA barrierSW edge preserves the proof-only real clock19 cut;no event-list order or dense generation assumption"
+    "every original CTA barrierSW edge preserves the proof-only real clock19 cut;no event-list order or dense generation assumption",
+    "every primitive source BC generator and the original nested closures preserve the actual clock19 cut backwards;PO,API kernelStart,copy issue/identity,copy read/write and WGMMA proxy-fence branches retained",
+    "all actual completed-source events,on every origin,are ordinary-fence-free;SC edges excluded using ORIGINAL SCStructure rather than assumed empty SC;proxy/WGMMA fence controls retained",
+    "actual first read31 has no reverse base path to SAME A1 issue17;BOTH original byte-cause directions are excluded for ONE actual nonuniform physically conflicting pair",
+    "causal argument generalized to CausalityProtocolEvidence:exactly8 ORIGINAL same-graph fields(programPoints,asyncIdentities,SCStructure,CTA,mbarrier,mbarrierSerialization,bulkCompletion,WGMMA);memory field absent;final Consistent and all22 acceptance fields unchanged",
+    "actual read and required group-completion evidence derived from source snapshots and8 protocols,not supplied as an additional assumption",
+    "global noMixed guard failure proved from actual candidate and8 protocols WITHOUT memory axioms;ORIGINAL conditional MemoryAxioms field can then be constructed noncircularly from that implication"
   ],
   "not_proved": [
-    "closure of every remaining primitive base-edge case under the early real-clock cut;the cut is not yet a reverse-path exclusion",
-    "absence of the remaining reverse base path back to the actual A1 issue",
+    "existence of the common8-protocol witness for this actual candidate",
     "valid simultaneous matching of all22 CandidateConstraints",
     "Consistent for the diagnostic candidate",
     "observer Post failure",
@@ -76,27 +81,27 @@
     "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean": "11e9a365f0e7f03b2c0ed1777c3b8cc6578fdda84e612123f21eb4c218f8b840",
     "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean": "12a2fe8b1af251cdc2f6a64aab398c0f28d81a0bae05ab3ab4294490d9ea791b",
     "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": "c6d5d5dd79a5c7683cf0426d2e9999253f1e5977572325f9e2b58668184f20b2",
-    "Audit.lean": "4019e76ca1e4c81e8fcaa0a75561826726c1a72e481311eb2b1ea2ce0f7ce67e",
+    "Audit.lean": "f832c3cf4603de208d8bb77c1b0e2f4f23c566c967d9a21f0ade4b1189175fbd",
     "Common/PTX/BaseCausalityPathRules.lean": "dc9d35766697de7837ea405991fb90f6dd7506c7e9460c387e71613a83d66b84",
     "Common/PTX/MBarrierEffectOrderRules.lean": "e398f7fb9cb06b5e8834e38a7f80367ec0604abc786f443438c6b8b4fc251900",
     "Kernels/HopperMatmul/DescriptorBootstrapCompletionProof.lean": "ab4d21c06da36afc4f6c081ce04ad959f5cfdaa86162ed491937d2337b838388",
-    "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean": "9ca378d791d8fd0e91129d569cb8be12b6d31f03a47f60fbfb8f35af30b20661",
-    "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean": "8ceb2bd55453f5fe3cdf58da6c13ca8bd047dd139f6694a5f1e85698e6b8966e",
+    "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean": "aed665da6776f9c9f5a6057e98ffd8bc1196ab3b64ebab489c6cb96fb2e72542",
+    "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean": "1fcbaa9e26db3f5fe2aa08b71847eec95f2bc5570e0a4f17378d8e4a40f68884",
     "Kernels/HopperMatmul/DescriptorBootstrapOwnedWriteProof.lean": "264a193cbaf102012fa5eb1258da084af2d8dd72f0a39f94a06d1a7b747187a1",
     "Kernels/HopperMatmul/DescriptorBootstrapReadClockProof.lean": "4b0f79a024113f181e9e43cb69212a8a444898c21cf86a5bdce8345adee6b0ab",
-    "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean": "61f3960a02abce046501096ddef41e335a7d7fd88a8301574e0e9c614da93ce1",
+    "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean": "4cbfc3a1740f975a85c46b14f07d73182f402415cf7b078a13bed874370f4936",
     "Kernels/HopperMatmul/DescriptorBootstrapReadLoopProof.lean": "1c5e8e2f7454bdbef97d230464f0991851a3f891ff3845910f9bce021e78fb43",
     "Kernels/HopperMatmul/DescriptorBootstrapSourceTransferProof.lean": "8c64de8356b28c9b296ace14a506d0c32d360c18205c5c6ed2db19ffad09c00c",
     "Kernels/HopperMatmul/DescriptorBootstrapWriteBaseProof.lean": "b411c451b616ec638be2fb370744266f1d398d0cd0122714d0eedc6ab17e0a81",
     "Common/PTX/MBarrierEffectIncomingRules.lean": "367d0c3bfdc8f8eb8f730b4a6e6caf902865f7f78634bf9dc75199346341d2d7",
     "Common/PTX/WgmmaReadSourceRules.lean": "b509f87b1cdd4f36622b3005173eaba251392b4a80266a6519e8a338d390d37c",
-    "Kernels/HopperMatmul/DescriptorBootstrapAcquiringWaitProof.lean": "3fc7c4e6f52ee265b3095bc882e2989929a7356adb67baf28f7aec21eb53c09c",
-    "Kernels/HopperMatmul/DescriptorBootstrapCtaOrderProof.lean": "c6e7e40a9caa8d23a4444f0d82e3dc0d06ac880590e4e7b1b4496f98ae4a124c",
+    "Kernels/HopperMatmul/DescriptorBootstrapAcquiringWaitProof.lean": "87745bc99bde721cc94d74508eba76ea300bfc8fcb26d6daa15adf5719c1e004",
+    "Kernels/HopperMatmul/DescriptorBootstrapCtaOrderProof.lean": "fc6da247ab8db3438b020998302335db13aae740d0a96702b2ff75fcd340b364",
     "Kernels/HopperMatmul/DescriptorBootstrapCtaTraceProof.lean": "391a97b0c79e5d377b1747583cc2063295d9c959d575e18ad2d54a06c233f258",
     "Kernels/HopperMatmul/DescriptorBootstrapGraphWaitProof.lean": "ec58e506d6f8e4988d53a31cf02e91e26521cbe5256365ba844a9c4bf679d8ae",
-    "Kernels/HopperMatmul/DescriptorBootstrapNoForwardCauseProof.lean": "2b56f41bf31c98647ff469f2c68c19991da69b440964895c67dd29163a344ead",
+    "Kernels/HopperMatmul/DescriptorBootstrapNoForwardCauseProof.lean": "bff5fc3fc44d6c10fc3c12272e5d5d9c619e8ea642f36a3beb93d9ae53870824",
     "Kernels/HopperMatmul/DescriptorBootstrapPrefixWaitProof.lean": "7f1e96d36af5d5d106ff8d3f197e9b2aecc809218ab2eea662a8c67898090393",
-    "Kernels/HopperMatmul/DescriptorBootstrapReverseIssueProof.lean": "498b2827bff331d53ac9131b0493490dc29c2fca7a5f9230d825a341e0d5e794",
+    "Kernels/HopperMatmul/DescriptorBootstrapReverseIssueProof.lean": "59eb3c2a83090f690db75e17babd56daea2d4509d4f9c822dcc5710fd1fe1cf6",
     "Kernels/HopperMatmul/DescriptorBootstrapThreadWaitProof.lean": "83a34be14d0b449dd8ac3dd7c53ab3fbd3ec2cf7c6c07eab12a6ef3d759ba4bf",
     "Kernels/HopperMatmul/DescriptorBootstrapWaitListRules.lean": "778fa6bc7b771b950823a2526e620bf825669c3da9f3310f86f722120e2f4bbb",
     "Common/PTX/AsyncIssueIncomingRules.lean": "4c6ec00330b9e37f9a5e5b2b5d72ba4b3daf83c7c9e523b6afef7fb62778245b",
@@ -104,16 +109,31 @@
     "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlEntryProof.lean": "95ecc2d1bc6fb936a7c290df7858b71b23e3e7f66aa427758a5e7e796adb6afa",
     "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlGraphProof.lean": "4a6d11874594e2b153e66ebe29c390626274e34288cae5d4e27a5ad758c1f567",
     "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlLoopProof.lean": "8d5c9989272ba66a2aec80613c14fa07ddbc5393583737d4bb37eb53a6d53856",
-    "Kernels/HopperMatmul/DescriptorBootstrapEarlyCtaProof.lean": "f305df1ae89dbce9118c2b06f38aaf6af0e13f8bbb8c4318f83086dab1813aff",
-    "Kernels/HopperMatmul/DescriptorBootstrapInitialCtaIncomingProof.lean": "62e7809b8415f9824e9d6cafa43167955afd99921159b8e915e77c456d82ab5e",
+    "Kernels/HopperMatmul/DescriptorBootstrapEarlyCtaProof.lean": "8488a64c896647c18d60b338686dc080e848704ecde5d0168ca8bc1d8e7176de",
+    "Kernels/HopperMatmul/DescriptorBootstrapInitialCtaIncomingProof.lean": "7ad253fc7ab7f37a68e110b288379b09128c6c4a1091a786ab6a3541d0fce85b",
     "Kernels/HopperMatmul/DescriptorBootstrapReverseProgramProof.lean": "b3fc0fddd261b2e3c11fcb0e625280ec6fd17de4db37feb6da4ccbe70d250e2b",
     "Kernels/HopperMatmul/NoStrongWriteProof.lean": "bbcf40d3cb7877d47209bfd8888fc55be294993bbdab84990348e4393d7be617",
     "Kernels/HopperMatmul/WeakWriteBaseProof.lean": "5cfb6d47c690dd35b51ee87adcd1798409c4c71241d48a522e2dc1e5d4eedccf",
     "Kernels/HopperMatmul/WeakWriteEntryProof.lean": "188265ec0fa399bc63e87e0c2c92879363aac73de9df3b405feeeb815d0ec24b",
     "Kernels/HopperMatmul/WeakWriteLoopProof.lean": "5f6d01216d7716882969f2f71fd6c92817afdac4e8a4aa9e415935e61cb10965",
-    "Kernels/HopperMatmul/WeakWriteOutputProof.lean": "c95b224142c28f9afc71d3e6326252ce6dc6ebb359cb77a78f7017f11a17a5ce"
+    "Kernels/HopperMatmul/WeakWriteOutputProof.lean": "c95b224142c28f9afc71d3e6326252ce6dc6ebb359cb77a78f7017f11a17a5ce",
+    "Kernels/HopperMatmul/DescriptorBootstrapNoReverseCauseProof.lean": "cc95aac1388f5bf285241220b6da6c0729d5e103baa5467fc686c415d2d90518",
+    "Kernels/HopperMatmul/NoOrdinaryFenceEntryProof.lean": "35202dbd0130502fc90a3113dd0ef9bd59c3bb1e96c311081b14b88ce3a66774",
+    "Kernels/HopperMatmul/DescriptorBootstrapEarlyClosureProof.lean": "d9bc7b0dba51d073d620d85318ef262c2f5b6d53026444f094323f1030ea42dc",
+    "Kernels/HopperMatmul/NoOrdinaryFenceGraphProof.lean": "d0425b80f29b9b9030d18cf91bf3b7664eeeec64a8e148f924f1ff3ed05a3eca",
+    "Kernels/HopperMatmul/CollectiveGenerationProof.lean": "7b03f555b715af9494c07a6140de09b74c822d4fcee1b808d1433506686bfad6",
+    "Kernels/HopperMatmul/NoOrdinaryFenceBaseProof.lean": "be2c51874c79ef29e44073775d9daf6a1506f432de82d8690c6e9316a5064fab",
+    "Kernels/HopperMatmul/CollectiveSourceOrderProof.lean": "1a3cf43f05bacaa8ef7cba33260bdd5d429752ba3a05753c688b1379935f633d",
+    "Kernels/HopperMatmul/CtaCollectiveSourceOrderProof.lean": "ef58daa0925c31d3bab0872f8a551d03577808fcd733207c66a4ea6a6ecfc4be",
+    "Common/PTX/CausalityProtocolEvidence.lean": "f8b7dad2d72067e7c8721b8f1d02db492a4f1726c09028af7564561fe709a638",
+    "Kernels/HopperMatmul/DescriptorBootstrapEarlyOrderProof.lean": "94ba9343b176bee590dd18435639cec526bdc7ff55a09f0eb3b82a58395bffcf",
+    "Kernels/HopperMatmul/CtaSourceSynchronizationProof.lean": "dc5797f317c0363f50fc793e9314de9de090f3a80e1eef7b545ed79f6374d567",
+    "Kernels/HopperMatmul/NoOrdinaryFenceLoopProof.lean": "b6f5d046cf36f1c01dcf537725bbf3adc71cf002257e6d3883f5ea61d4700429",
+    "Kernels/HopperMatmul/ComputeRequiredWaitProof.lean": "32871f5e7f900368705526c9b7dac846a8a535afa57f515006171132fd771bab",
+    "Kernels/HopperMatmul/NoOrdinaryFenceOutputProof.lean": "16629e938983055aff4938aad3f246555e7662354fdf487bbf580cc7de2cce5c",
+    "Kernels/HopperMatmul/CtaSourceGenerationProof.lean": "3ca48d935146794242e589e859819a32fe8067674140b6fb05f0c809ce87c505"
   },
-  "last_successful_compile_stage": 1398,
+  "last_successful_compile_stage": 1408,
   "positive_delta_chain": [
     {
       "stage": 1325,
@@ -1173,24 +1193,803 @@
           "seconds": 33.35144345741719
         }
       ]
+    },
+    {
+      "stage": 1400,
+      "receipt_sha256": "796337cdf8ce6acd7be4a71b8cc466b35fbfb02a2f6384b812866ef51e6061a8",
+      "finished_at_utc": "2026-12-05T21:51:31.725367+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.721990172751248
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.452092027291656
+        }
+      ]
+    },
+    {
+      "stage": 1402,
+      "receipt_sha256": "831e08a70fab8608b4ac40eb2115503d4c43fb8f53ecd7cdfde1b77626072859",
+      "finished_at_utc": "2026-12-05T21:53:33.216023+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/NoOrdinaryFenceBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.86980701982975
+        },
+        {
+          "source": "Kernels/HopperMatmul/NoOrdinaryFenceEntryProof.lean",
+          "rc": 0,
+          "seconds": 2.6205373127013445
+        },
+        {
+          "source": "Kernels/HopperMatmul/NoOrdinaryFenceLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.420191081240773
+        },
+        {
+          "source": "Kernels/HopperMatmul/NoOrdinaryFenceOutputProof.lean",
+          "rc": 0,
+          "seconds": 2.1706684678792953
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.999779309146106
+        }
+      ]
+    },
+    {
+      "stage": 1403,
+      "receipt_sha256": "3f375625e9f501a53f003e5a9a40f95be5b8d7458c4eeb9dc514566ad1ddf7df",
+      "finished_at_utc": "2026-12-05T21:54:52.321632+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/NoOrdinaryFenceGraphProof.lean",
+          "rc": 0,
+          "seconds": 7.033558218739927
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.25531852245331
+        }
+      ]
+    },
+    {
+      "stage": 1404,
+      "receipt_sha256": "9cba1ae65f8b22a5129a9e9758846c1372ceddac1d2924a84e0ffe9ecb364c71",
+      "finished_at_utc": "2026-12-05T21:57:42.206003+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyClosureProof.lean",
+          "rc": 0,
+          "seconds": 2.170673618093133
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.0525568947196
+        }
+      ]
+    },
+    {
+      "stage": 1405,
+      "receipt_sha256": "9c3b7cafe3789661b626a15c325951c33aebc476f502f03687553d6e75db4ba0",
+      "finished_at_utc": "2026-12-05T21:59:10.501630+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapNoReverseCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.3212306685745716
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 32.201231638900936
+        }
+      ]
+    },
+    {
+      "stage": 1406,
+      "receipt_sha256": "50efb73bde79abdfd555705798a65f4d65119687d568a0f30e5e8e7a373f9273",
+      "finished_at_utc": "2026-12-05T22:20:23.746158+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/CausalityProtocolEvidence.lean",
+          "rc": 0,
+          "seconds": 2.9700469439849257
+        },
+        {
+          "source": "Kernels/HopperMatmul/CollectiveGenerationProof.lean",
+          "rc": 0,
+          "seconds": 1.8683925168588758
+        },
+        {
+          "source": "Kernels/HopperMatmul/CollectiveSourceOrderProof.lean",
+          "rc": 0,
+          "seconds": 24.424895172007382
+        },
+        {
+          "source": "Kernels/HopperMatmul/CtaSourceGenerationProof.lean",
+          "rc": 0,
+          "seconds": 22.17001250665635
+        },
+        {
+          "source": "Kernels/HopperMatmul/CtaCollectiveSourceOrderProof.lean",
+          "rc": 0,
+          "seconds": 18.36540329270065
+        },
+        {
+          "source": "Kernels/HopperMatmul/CtaSourceSynchronizationProof.lean",
+          "rc": 0,
+          "seconds": 6.73100645840168
+        },
+        {
+          "source": "Kernels/HopperMatmul/IterationControlClockProof.lean",
+          "rc": 0,
+          "seconds": 2.2205472607165575
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceControlLogProof.lean",
+          "rc": 0,
+          "seconds": 2.471020855009556
+        },
+        {
+          "source": "Kernels/HopperMatmul/MapControlLogProof.lean",
+          "rc": 0,
+          "seconds": 2.322922927327454
+        },
+        {
+          "source": "Kernels/HopperMatmul/OriginalPreMapControlProof.lean",
+          "rc": 0,
+          "seconds": 6.385144456289709
+        },
+        {
+          "source": "Kernels/HopperMatmul/AllSourceMapValueProof.lean",
+          "rc": 0,
+          "seconds": 2.1206388054415584
+        },
+        {
+          "source": "Kernels/HopperMatmul/InputByteLayoutProof.lean",
+          "rc": 0,
+          "seconds": 2.370521922595799
+        },
+        {
+          "source": "Kernels/HopperMatmul/InputReadValueProof.lean",
+          "rc": 0,
+          "seconds": 2.0696331299841404
+        },
+        {
+          "source": "Kernels/HopperMatmul/InputMatrixByteProof.lean",
+          "rc": 0,
+          "seconds": 2.7233163183555007
+        },
+        {
+          "source": "Kernels/HopperMatmul/InputElementValueProof.lean",
+          "rc": 0,
+          "seconds": 2.4716277485713363
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessBufferAccessProof.lean",
+          "rc": 0,
+          "seconds": 2.823455582372844
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessWgmmaReadProof.lean",
+          "rc": 0,
+          "seconds": 2.3717798041179776
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessWgmmaIssueProof.lean",
+          "rc": 0,
+          "seconds": 2.5721517438068986
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessTmaHalfProof.lean",
+          "rc": 0,
+          "seconds": 2.3216810869053006
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaElementValueBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.421221174299717
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessTmaElementProof.lean",
+          "rc": 0,
+          "seconds": 2.7201776523143053
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessTmaElementsProof.lean",
+          "rc": 0,
+          "seconds": 2.4716452583670616
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessDescriptorAccessProof.lean",
+          "rc": 0,
+          "seconds": 2.62203530035913
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessTmaCallProof.lean",
+          "rc": 0,
+          "seconds": 2.32177328877151
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaElementWriteValueProof.lean",
+          "rc": 0,
+          "seconds": 2.8717706920579076
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaTransferWriteValueProof.lean",
+          "rc": 0,
+          "seconds": 2.6728548016399145
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaSourceCoordinateProof.lean",
+          "rc": 0,
+          "seconds": 2.42171021271497
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessInitialTmaProof.lean",
+          "rc": 0,
+          "seconds": 2.621590370312333
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessPrefillOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.6229100795462728
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessPrefillRunProof.lean",
+          "rc": 0,
+          "seconds": 2.270408899523318
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessPrefillConstructionProof.lean",
+          "rc": 0,
+          "seconds": 2.5719900615513325
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessLoopEntryProof.lean",
+          "rc": 0,
+          "seconds": 2.172151019796729
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessComputeOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.5717507796362042
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessComputeRunProof.lean",
+          "rc": 0,
+          "seconds": 6.480601703748107
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessFirstComputeProof.lean",
+          "rc": 0,
+          "seconds": 2.422148421406746
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessComputeFrameProof.lean",
+          "rc": 0,
+          "seconds": 2.2716892305761576
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaInitialDataProof.lean",
+          "rc": 0,
+          "seconds": 2.271538682281971
+        },
+        {
+          "source": "Kernels/HopperMatmul/PrefillMatrixDataProof.lean",
+          "rc": 0,
+          "seconds": 14.258000830188394
+        },
+        {
+          "source": "Kernels/HopperMatmul/RefillPointerDataProof.lean",
+          "rc": 0,
+          "seconds": 2.873401479795575
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessRefillTransferProof.lean",
+          "rc": 0,
+          "seconds": 2.57166694290936
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessRefillOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.1718144454061985
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessRefillPairProof.lean",
+          "rc": 0,
+          "seconds": 2.3208742951974273
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessRefillIterationProof.lean",
+          "rc": 0,
+          "seconds": 2.9219412691891193
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessComputeTraceProof.lean",
+          "rc": 0,
+          "seconds": 5.9327347269281745
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessIterationProof.lean",
+          "rc": 0,
+          "seconds": 2.571610599756241
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessLoopOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.3710598442703485
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.5718987369909883
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessLoopInitializationProof.lean",
+          "rc": 0,
+          "seconds": 2.272224709391594
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessSourceLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.0713558718562126
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessOutputProof.lean",
+          "rc": 0,
+          "seconds": 2.5726500367745757
+        },
+        {
+          "source": "Kernels/HopperMatmul/WitnessExecutionProof.lean",
+          "rc": 0,
+          "seconds": 10.494765937328339
+        },
+        {
+          "source": "Kernels/HopperMatmul/RefillMatrixDataProof.lean",
+          "rc": 0,
+          "seconds": 14.402935042977333
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceTmaCompletionProof.lean",
+          "rc": 0,
+          "seconds": 2.322001190856099
+        },
+        {
+          "source": "Kernels/HopperMatmul/AllSourceMatrixDataProof.lean",
+          "rc": 0,
+          "seconds": 2.321830035187304
+        },
+        {
+          "source": "Kernels/HopperMatmul/AllSourceTmaCompletionProof.lean",
+          "rc": 0,
+          "seconds": 2.5219388650730252
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaCompletionHistoryProof.lean",
+          "rc": 0,
+          "seconds": 2.2209612429142
+        },
+        {
+          "source": "Kernels/HopperMatmul/CollectiveSourceOrdinalProof.lean",
+          "rc": 0,
+          "seconds": 2.1713325567543507
+        },
+        {
+          "source": "Kernels/HopperMatmul/CollectiveSourceCounterProof.lean",
+          "rc": 0,
+          "seconds": 10.493174074217677
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceControlGraphProof.lean",
+          "rc": 0,
+          "seconds": 10.792957440018654
+        },
+        {
+          "source": "Kernels/HopperMatmul/WaitRefillControlOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.3214806942269206
+        },
+        {
+          "source": "Kernels/HopperMatmul/JointSourceGenerationPhaseProof.lean",
+          "rc": 0,
+          "seconds": 2.272498902864754
+        },
+        {
+          "source": "Kernels/HopperMatmul/WaitPhaseUpperBoundProof.lean",
+          "rc": 0,
+          "seconds": 2.170646990649402
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceWaitPhaseUpperBoundProof.lean",
+          "rc": 0,
+          "seconds": 2.321359982714057
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceWaitPhaseLowerBoundProof.lean",
+          "rc": 0,
+          "seconds": 11.346574706956744
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceArrivalTotalCountProof.lean",
+          "rc": 0,
+          "seconds": 6.632499314844608
+        },
+        {
+          "source": "Kernels/HopperMatmul/CompleteSourceWaitPhaseProof.lean",
+          "rc": 0,
+          "seconds": 10.99392847251147
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceWaitPhaseUniquenessProof.lean",
+          "rc": 0,
+          "seconds": 2.220028465613723
+        },
+        {
+          "source": "Kernels/HopperMatmul/OriginalPreWaitPhaseProof.lean",
+          "rc": 0,
+          "seconds": 2.270881603471935
+        },
+        {
+          "source": "Kernels/HopperMatmul/ArrivalWaitPhaseOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.2719684056937695
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceBarrierSynchronizationProof.lean",
+          "rc": 0,
+          "seconds": 2.221414769999683
+        },
+        {
+          "source": "Kernels/HopperMatmul/TmaCompletionScopeProof.lean",
+          "rc": 0,
+          "seconds": 2.621213996782899
+        },
+        {
+          "source": "Kernels/HopperMatmul/Proof.lean",
+          "rc": 0,
+          "seconds": 37.25987527053803
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapBaseProof.lean",
+          "rc": 0,
+          "seconds": 6.43235785420984
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapElementProof.lean",
+          "rc": 0,
+          "seconds": 2.269136738963425
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean",
+          "rc": 0,
+          "seconds": 2.770746319554746
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapOracleProof.lean",
+          "rc": 0,
+          "seconds": 2.4688254417851567
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapPrefillProof.lean",
+          "rc": 0,
+          "seconds": 2.4704278875142336
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapInitializationProof.lean",
+          "rc": 0,
+          "seconds": 2.2702365340664983
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.3713111206889153
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapExecutionProof.lean",
+          "rc": 0,
+          "seconds": 10.642976152710617
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWaitListRules.lean",
+          "rc": 0,
+          "seconds": 2.4708745162934065
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapThreadWaitProof.lean",
+          "rc": 0,
+          "seconds": 2.522079045884311
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapGraphWaitProof.lean",
+          "rc": 0,
+          "seconds": 10.390396405942738
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean",
+          "rc": 0,
+          "seconds": 2.1187942139804363
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean",
+          "rc": 0,
+          "seconds": 14.048022991977632
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadProof.lean",
+          "rc": 0,
+          "seconds": 1.9182036286219954
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadExecutionProof.lean",
+          "rc": 0,
+          "seconds": 14.039929966442287
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapPairProof.lean",
+          "rc": 0,
+          "seconds": 2.3708068476989865
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapConflictProof.lean",
+          "rc": 0,
+          "seconds": 2.320862064138055
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.1691306652501225
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCauseReductionProof.lean",
+          "rc": 0,
+          "seconds": 2.3196619786322117
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapBaseCauseProof.lean",
+          "rc": 0,
+          "seconds": 1.8699857033789158
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapSourceTransferProof.lean",
+          "rc": 0,
+          "seconds": 14.199296185746789
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCompletionProof.lean",
+          "rc": 0,
+          "seconds": 2.371034531854093
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapOwnedWriteProof.lean",
+          "rc": 0,
+          "seconds": 2.420332567766309
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWriteBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.1690093018114567
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.1200523180887103
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadClockProof.lean",
+          "rc": 0,
+          "seconds": 18.158299717120826
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean",
+          "rc": 0,
+          "seconds": 10.789175579324365
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean",
+          "rc": 0,
+          "seconds": 14.299299570731819
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.1702400939539075
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReverseIssueProof.lean",
+          "rc": 0,
+          "seconds": 2.070181961171329
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapAcquiringWaitProof.lean",
+          "rc": 0,
+          "seconds": 2.420899941585958
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCtaTraceProof.lean",
+          "rc": 0,
+          "seconds": 10.589144429191947
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.622311182320118
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlGraphProof.lean",
+          "rc": 0,
+          "seconds": 16.654145839624107
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapInitialCtaIncomingProof.lean",
+          "rc": 0,
+          "seconds": 6.128902067430317
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyCtaProof.lean",
+          "rc": 0,
+          "seconds": 2.6717207189649343
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.721524273045361
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyClosureProof.lean",
+          "rc": 0,
+          "seconds": 2.2193958330899477
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCtaOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.070552726276219
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapNoForwardCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.0701546613126993
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapNoReverseCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.218770442530513
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReverseProgramProof.lean",
+          "rc": 0,
+          "seconds": 2.1693203346803784
+        },
+        {
+          "source": "Kernels.lean",
+          "rc": 0,
+          "seconds": 2.0691364547237754
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 32.79358398448676
+        }
+      ]
+    },
+    {
+      "stage": 1408,
+      "receipt_sha256": "13ccd36c3cd31b396f3c06ca3ab8802047eaa87636d9be379d09d3a2e106a2b0",
+      "finished_at_utc": "2026-12-05T22:36:03.038907+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadCompletionProof.lean",
+          "rc": 0,
+          "seconds": 22.324394525960088
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEndOrderProof.lean",
+          "rc": 0,
+          "seconds": 14.104828531853855
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapForwardBaseProof.lean",
+          "rc": 0,
+          "seconds": 2.1711561921983957
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReverseIssueProof.lean",
+          "rc": 0,
+          "seconds": 2.171079303137958
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapAcquiringWaitProof.lean",
+          "rc": 0,
+          "seconds": 2.2703384859487414
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCtaTraceProof.lean",
+          "rc": 0,
+          "seconds": 10.791323171928525
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlLoopProof.lean",
+          "rc": 0,
+          "seconds": 2.672126960940659
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyControlGraphProof.lean",
+          "rc": 0,
+          "seconds": 16.752204592339694
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapInitialCtaIncomingProof.lean",
+          "rc": 0,
+          "seconds": 6.529657542705536
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyCtaProof.lean",
+          "rc": 0,
+          "seconds": 2.6218571895733476
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.5214701993390918
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapEarlyClosureProof.lean",
+          "rc": 0,
+          "seconds": 2.219538745470345
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCtaOrderProof.lean",
+          "rc": 0,
+          "seconds": 2.2702968949452043
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapNoForwardCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.219592231325805
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapNoReverseCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.3202859489247203
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReverseProgramProof.lean",
+          "rc": 0,
+          "seconds": 2.419408593326807
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 35.55732874572277
+        }
+      ]
     }
   ],
-  "regression_method": "Exact source AND transitive-dependency cache reuse from public1381;all13 new modules and Audit force-rechecked in1398 before canonical integration;old9 kernel and actual3stageMoE source closures unchanged;not an empty-cache rebuild",
+  "regression_method": "Exact source AND transitive-dependency reuse from public1398;all new proofs checked;generalization rechecked116 affected modules in1406;read construction affected source checked via successful1407 prefix with exact dependency equality and corrected17-module1408 suffix;all-module Audit passed;canonical check and fresh source audit pending;not an empty-cache rebuild;canonical1408 Audit rc0 and fresh Frontend source audit passed",
   "older_nine_kernel_certificate_sources_and_dependencies_unchanged": true,
   "existing_tests_unchanged": true,
   "canonical_revalidation_pending": false,
-  "source_audit": "Fresh Frontend/audit_sources.py passed after1398 integration;10 original portable certificate closures unchanged,9 kernels migrated;full coverage INCOMPLETE",
-  "previous_published_base": "02bee40a3e01bdef0a9b88c0861aa37768db4406",
+  "source_audit": "Fresh Frontend/audit_sources.py passed after1408 integration;10 original portable source closures unchanged,9 kernels migrated;full coverage INCOMPLETE",
+  "previous_published_base": "26006dc7494271ed45cf21da6b084d67ba9de072",
   "previous_audit_source_sha256": "afa716668575a498f0d1560660d8f5769506a0be6c3cb5c87c6733da542f2051",
-  "causal_exclusion_scope": "Universal implications FROM the original CandidateConstraints on the SAME actual candidate,not a constructed valid22-witness. Both original bulkToWgmma branches are proved impossible for this source copy and first read;no protocol or Pre is strengthened.",
+  "causal_exclusion_scope": "Actual same candidate;both byte-cause directions and guard failure follow from8 original protocol fields,without memory;no common matching witness constructed,no extraPre or semantics restriction",
   "forward_bulk_publication_excluded_under_original_constraints": true,
   "full_forward_byte_cause_excluded_under_original_constraints": true,
-  "reverse_cause_excluded": false,
+  "reverse_cause_excluded": true,
   "canonical_revalidation_previous": {
     "rc": 0,
-    "seconds": 32.35843610111624,
-    "finished_at_utc": "2026-12-05T21:05:29.133090+00:00",
-    "receipt_sha256": "4f48c095fa24ce6ad56bf0d84046cac02359bda4a784de9cb02ff5f583a5ec1c",
+    "seconds": 32.30503185931593,
+    "finished_at_utc": "2026-12-05T21:44:19.297335+00:00",
+    "receipt_sha256": "bbd6d339eee93c268d5474dbd0bd5f7e919a5c91ae33dc1c0d45330626b39930",
     "unapproved_axioms": []
   },
   "final_new_source_recheck_stage": 1398,
@@ -1198,13 +1997,121 @@
   "release_acquire_SW_excluded_from_actual_source": true,
   "reverse_base_reduced_to_earlier_producer_instruction": true,
   "clock19_group_mbarrier_and_cta_branches_checked": true,
-  "all_primitive_cut_branches_closed": false,
+  "all_primitive_cut_branches_closed": true,
   "final_new_source_recheck_complete": true,
+  "successful_phase_prefix_reuse": {
+    "batch": 1407,
+    "overall_batch_passed": false,
+    "reused_positive_phase_sources": {
+      "Kernels/HopperMatmul/ComputeRequiredWaitProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaSignatureBaseProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaSignatureEntryProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaSignatureLoopProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaSignatureOutputProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaGraphSignatureProof.lean": 1407,
+      "Kernels/HopperMatmul/ComputeWaitRegisterUseProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceRegionProof.lean": 1407,
+      "Kernels/HopperMatmul/InitializationFenceEventsProof.lean": 1407,
+      "Kernels/HopperMatmul/ComputeFenceNoTouchProof.lean": 1407,
+      "Kernels/HopperMatmul/ComputeRegisterSafeProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaPropertyBaseProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaPropertyEntryProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaPropertyLoopProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaLoopRegisterSafetyProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaPropertyOutputProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaGraphRegisterSafetyProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaMemoryObligationsProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaRecordOperandsProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessWgmmaReadProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessWgmmaIssueProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessComputeOracleProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessComputeRunProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessFirstComputeProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessComputeFrameProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessRefillTransferProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessRefillOracleProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessRefillPairProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessRefillIterationProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessComputeTraceProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessIterationProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessLoopOracleProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessLoopProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessLoopInitializationProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessSourceLoopProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessOutputProof.lean": 1407,
+      "Kernels/HopperMatmul/WitnessExecutionProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaGraphOperandLayoutProof.lean": 1407,
+      "Kernels/HopperMatmul/WgmmaDotUpdateProof.lean": 1407,
+      "Kernels/HopperMatmul/ComputeSuccessfulAcquireProof.lean": 1407,
+      "Kernels/HopperMatmul/ComputeAcquirePhaseProof.lean": 1407,
+      "Kernels/HopperMatmul/BarrierArrivalPhaseProof.lean": 1407,
+      "Kernels/HopperMatmul/BarrierArrivalOrderProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceHistoryOrderProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceArrivalLookupProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceArrivalHistoryProjectionProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceArrivalHistoryBijectionProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceArrivalHistoryRankProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceGenerationBindingProof.lean": 1407,
+      "Kernels/HopperMatmul/TmaCompletionHistoryProof.lean": 1407,
+      "Kernels/HopperMatmul/ProducerGenerationPhaseProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceControlGraphProof.lean": 1407,
+      "Kernels/HopperMatmul/WaitRefillControlOrderProof.lean": 1407,
+      "Kernels/HopperMatmul/JointSourceGenerationPhaseProof.lean": 1407,
+      "Kernels/HopperMatmul/WaitPhaseUpperBoundProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceWaitPhaseUpperBoundProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceWaitPhaseLowerBoundProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceArrivalTotalCountProof.lean": 1407,
+      "Kernels/HopperMatmul/CompleteSourceWaitPhaseProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceWaitPhaseUniquenessProof.lean": 1407,
+      "Kernels/HopperMatmul/OriginalPreWaitPhaseProof.lean": 1407,
+      "Kernels/HopperMatmul/ArrivalWaitPhaseOrderProof.lean": 1407,
+      "Kernels/HopperMatmul/SourceBarrierSynchronizationProof.lean": 1407,
+      "Kernels/HopperMatmul/TmaCompletionScopeProof.lean": 1407,
+      "Kernels/HopperMatmul/Proof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapBaseProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapElementProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapOracleProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapPrefillProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapInitializationProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapLoopProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapExecutionProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapWaitListRules.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapThreadWaitProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapGraphWaitProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapReadProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapReadExecutionProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapPairProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapConflictProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapCauseProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapCauseReductionProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapBaseCauseProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapSourceTransferProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapCompletionProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapOwnedWriteProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapWriteBaseProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapReadLoopProof.lean": 1407,
+      "Kernels/HopperMatmul/DescriptorBootstrapReadClockProof.lean": 1407
+    },
+    "method": "reuse only rc0 phase with exact source AND transitive dependency source equality;failed ReadCompletion phase not reused;final1408 checks corrected source and all affected dependents"
+  },
+  "reverse_cause_exclusion_scope": "From8 original same-graph causality protocols,not an assumed valid22 witness;real copy/read snapshots derived from actual candidate",
+  "memory_free_noMixed_implication_proved": true,
+  "original_memory_axioms_field_derived_without_memory_premise": true,
+  "memory_free_implication_is_not_protocol_witness_existence": true,
+  "proof_dependency_audit": {
+    "record": "private .isolation/protocol-dependency-audit4.json",
+    "rc": 0,
+    "source_sha256": "2df547d8721e662c0c647ca33bbafdca32e96154d973b55182a91ec2fb840eaa",
+    "scope": "Recursive project proof-value traversal motivated explicit8-field extraction;published memory-free theorem is independently Lean-checked"
+  },
   "canonical_revalidation": {
     "rc": 0,
-    "seconds": 32.30503185931593,
-    "finished_at_utc": "2026-12-05T21:44:19.297335+00:00",
-    "receipt_sha256": "bbd6d339eee93c268d5474dbd0bd5f7e919a5c91ae33dc1c0d45330626b39930",
+    "seconds": 31.80150802899152,
+    "finished_at_utc": "2026-12-05T22:37:35.475134+00:00",
+    "receipt_sha256": "abc7c5f0e7b180435488da191ba83966ad9595c8ba3897fdd30ff7087542a9a9",
     "unapproved_axioms": []
   }
 }

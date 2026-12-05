@@ -181,7 +181,7 @@ ReadLoopProof / ReadClockProof / ReadCompletionProof 保留消费者两轮真实
 
 EndOrderProof / ForwardBaseProof 进一步证明：若同一图满足原 CandidateConstraints，这条实际 TMA 写到第一轮 B 读取之间不存在正向 base 路径。具体原因是该写的 base 路径必须先经过同一 launch 的 kernelEnd；若 kernelEnd 再返回该读取，就会经过后续真实 mbarrier wait 构成 base 环，违反原 mbarrier 历史约束。这里没有增加全局无环公理，也没有删除边界后的路径。
 
-**当前边界：** 正向字节因果关系已由下文 NoForwardCauseProof 排除；反向 base 路径仍未排除。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。
+**当前边界：** 正向字节因果关系已由下文 NoForwardCauseProof 排除；反向 base 路径现已由后续 NoReverseCauseProof 排除（条件为原协议字段）。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。
 
 ### 排除完整正向字节因果关系
 
@@ -191,7 +191,7 @@ PrefixWaitProof / WaitListRules / ThreadWaitProof / GraphWaitProof 覆盖整个�
 
 CtaTraceProof / CtaOrderProof 复用实际 CTA 投影和原同源码序号的 barrierSW，证明第一轮读取及任何拥有该读取的 WGMMA 操作先于每个 stage1 wait。NoForwardCauseProof 据此排除原 bulkToWgmmaCause 的两条路径：直接等待到操作的路径，以及通过 proxy fence 到读取的路径，都会在同一个真实 wait 上形成 base 环，违反原 mbarrier 历史约束。结合已完成的正向 base 排除，实际访问对的**完整正向字节因果关系**现已排除。
 
-**边界仍然明确：** 反向路径必须返回 A1 的真实 issue，但尚未证明这条返回路径不可能。也尚未构造同时满足全部22项约束的共同见证，没有 Observer Post 失败或模型反例定理。以上结果均为原约束下的条件推导；Hopper 全称矩阵 Post 和联合非空洞性仍未完成。
+**边界仍然明确：** 反向路径必须返回 A1 的真实 issue，其不可能性现已由后续 NoReverseCauseProof 证明（原协议字段下）。也尚未构造同时满足全部22项约束的共同见证，没有 Observer Post 失败或模型反例定理。以上结果均为原约束下的条件推导；Hopper 全称矩阵 Post 和联合非空洞性仍未完成。
 
 
 ### 反向路径：实际写语义与早期前缀
@@ -204,4 +204,13 @@ InitialCtaIncomingProof 与 EarlyCtaProof 处理 CTA 分支：当前真实 T=2 �
 
 EarlyControlBase/Entry/Loop/GraphProof 核对同一执行的早期边界19：初始 TMA issue 的时钟不超过18，首次冲突读取为31；所有 group wait 和实际 mbarrier phase SW 的目的事件均不在该早期部分。19只是证明中的分类界线，不限制执行调度，不新增模型约束。这些证明保留每个实际线程的两轮计算、所有既有 TMA 效果和输出。
 
-**尚未完成：** 仍需证明其余 primitive 入边保持该早期分类，并将这些分支合成完整反向路径排除；还需构造全部22项约束的共同见证。当前没有反向路径不可能、实际竞争、Consistent 反例或 Hopper 矩阵 Post 定理。九个已迁移 Kernel 的证明与依赖保持不变。
+**当前边界：** 完整反向排除已有原协议字段下的条件证明；仍需构造全部22项约束的共同见证，才能判断可接受执行上的竞争。Consistent 反例和 Hopper 矩阵 Post 定理仍未完成。九个已迁移 Kernel 的证明与依赖保持不变。
+
+
+### 两方向排除与无循环的内存约束推导
+
+EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGMMA proxy fence 的全部原分支，证明每条边反向保持实际时钟19分类。NoOrdinaryFenceBase/Entry/Loop/Output/GraphProof 对任意完整源运行的所有事件来源证明普通内存 fence 缺席；由原 SCStructure 排除 SC 边，未假设 sc 为空，proxy fence 和 WGMMA fence 控制保留。EarlyClosureProof 将所有 primitive 分支合成为原嵌套 BC 的分类保持性。读取31不能经完整 BC 返回实际 issue17，NoReverseCauseProof 因而在原协议字段下将同一实际访问对的两个字节因果方向均排除。
+
+为避免先假设内存公理、再用其构造自身字段，相关引理现只消费 [CausalityProtocolEvidence](../../Common/PTX/CausalityProtocolEvidence.lean) 中8项原协议：programPoints、asyncIdentities、scStructure、barriers、mbarriers、mbarrierSerialization、bulkCompletion 和 wgmma。该记录是证明中间证据，不含 memory 字段，不替代 Consistent 的22项检查；完整22项约束定义未改。原完整约束可以投影为它，因此既有组件证明继续复用。
+
+`investigation_noMixed_failure_without_memory` 从实际候选和这8项协议推出全局 noMixed 不成立；所需读取及 group-wait 证据由实际执行快照构造，不作为额外假设。`investigation_memory_axioms_from_protocols` 据此构造原条件内存公理字段。这是无循环的条件推导，尚未构造该候选的共同8项协议见证或完整22项见证，因此没有 Consistent、Observer Post 失败、作者实现/论文/硬件反例或 Hopper 完整矩阵证明的声明。
