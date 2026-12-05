@@ -214,3 +214,17 @@ EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGM
 为避免先假设内存公理、再用其构造自身字段，相关引理现只消费 [CausalityProtocolEvidence](../../Common/PTX/CausalityProtocolEvidence.lean) 中8项原协议：programPoints、asyncIdentities、scStructure、barriers、mbarriers、mbarrierSerialization、bulkCompletion 和 wgmma。该记录是证明中间证据，不含 memory 字段，不替代 Consistent 的22项检查；完整22项约束定义未改。原完整约束可以投影为它，因此既有组件证明继续复用。
 
 `investigation_noMixed_failure_without_memory` 从实际候选和这8项协议推出全局 noMixed 不成立；所需读取及 group-wait 证据由实际执行快照构造，不作为额外假设。`investigation_memory_axioms_from_protocols` 据此构造原条件内存公理字段。这是无循环的条件推导，尚未构造该候选的共同8项协议见证或完整22项见证，因此没有 Consistent、Observer Post 失败、作者实现/论文/硬件反例或 Hopper 完整矩阵证明的声明。
+
+## 同一见证的程序点、异步标识与 CTA 规则
+
+本阶段先构造共同一致性见证的必要字段，再判断描述符诊断是否为可接受执行。所有 PTX、原 Pre/Post、执行语义和原 22 项接受约束均保持不变。
+
+证明先沿真实执行轨迹维护两项源码不变量：程序点没有重复且属于发射线程；异步效果能找到实际 issue，同一异步标识不能对应不同 issue。[SourceProgramIdentityEntryProof](SourceProgramIdentityEntryProof.lean)、[SourceProgramIdentityLoopProof](SourceProgramIdentityLoopProof.lean) 和 [SourceProgramIdentityOutputProof](SourceProgramIdentityOutputProof.lean) 建立程序点不变量；[SourceIdentityEntryProof](SourceIdentityEntryProof.lean)、[SourceIdentityLoopProof](SourceIdentityLoopProof.lean) 和 [SourceIdentityOutputProof](SourceIdentityOutputProof.lean) 将它与异步来源不变量一起沿实际执行保持。这些结论适用于任意已完成的本 Kernel 执行，包括普通 Oracle 的任意合法回答、任意有限等待重试和实际 refill，无需假设 Pre 或 Consistent。全线程聚合利用逻辑线程标识的单射性，不把事件列表顺序加入内存因果关系。
+
+[DescriptorBootstrapWitness](DescriptorBootstrapWitness.lean) 为已有 T=2 诊断候选显式选择同一组 rf/co/sc 与匹配；定义本身不宣称满足协议。TMA 数据和 complete-tx 保留 agent0，描述符读取保留独立 agent1；WGMMA 输入仍不自动获得 issue 到输入的因果边。
+
+[DescriptorBootstrapWitnessCtaBaseProof](DescriptorBootstrapWitnessCtaBaseProof.lean) 将三次真实 CTA 调用映射到所选代次。[DescriptorBootstrapWitnessCtaProof](DescriptorBootstrapWitnessCtaProof.lean) 验证全部六项原规则：资源范围、自身 arrival、唯一 arrival、代次顺序、全 CTA 就绪，以及同次 arrival/return 配对。返回点的 slot=1、phase=1 来自真实解释器，不由归一化投影假定。
+
+[DescriptorBootstrapWitnessIdentityProof](DescriptorBootstrapWitnessIdentityProof.lean) 的 diagnosticWitness_four_protocol_fields 在**同一个见证**上组合程序点唯一性、AsyncIdentityRules、SCStructure 和 FullCTABarrierRules；还证明所有实际 CTA arrival/return 都使用完整 CTA 形式。
+
+**尚未完成：** mbarrier 历史及其因果兼容、bulk completion、完整 WGMMA 协议，以及原 22 项接受条件的其他剩余字段。mbarrier matching 仍是未解决的输入，故这四项不能替代完整八项协议或 Consistent。Hopper 全称矩阵 Post、逐原 Pre 的联合非空洞性和模型/论文/硬件反例均未得到证明。检查范围与源码哈希见 [共同见证检查记录](../../References/hopper-core-witness-check.json)。

@@ -2,7 +2,7 @@
   "schema_version": 4,
   "host": "hina",
   "status": "checked_direct_parameters_and_Hopper_operational_execution_without_Consistent",
-  "updated_at_utc": "2026-12-05T22:39:13.463616+00:00",
+  "updated_at_utc": "2026-12-05T23:53:33.245888+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -214,9 +214,9 @@
     "missing_or_malformed": "fault"
   },
   "source_audit": {
-    "stage": 1283,
+    "stage": 1435,
     "rc": 0,
-    "scope": "no placeholders/custom axioms; pinned syntax tooling/generated ASTs; current kernel portable source closures"
+    "scope": "fresh no-placeholder/pin/AST check and10 unchanged portable source closures (9 kernels+actual MoE composition)"
   },
   "axioms_allowed": [
     "propext",
@@ -244,7 +244,7 @@
     "checked_at_utc": "2026-12-05T14:46:14.825444+00:00",
     "current_Python_and_existing_fixture_Lean_dependencies_unchanged": true
   },
-  "checked_at_utc": "2026-12-05T16:29:46.786736+00:00",
+  "checked_at_utc": "2026-12-05T23:53:33.245888+00:00",
   "whole_source_regression_baseline": {
     "stage": 1282,
     "rc": 0,
@@ -303,6 +303,15 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    "latest_checked_extension": {
+      "stage": 1435,
+      "record": "References/hopper-core-witness-check.json",
+      "canonical_rc": 0,
+      "exact_source_dependency_reuse": true,
+      "theorem_declarations_audited": 20318,
+      "new_Lean_modules": 21,
+      "only_changed_existing_Lean": "Audit.lean"
     }
   },
   "hopper_operational_execution_record": "References/hopper-operational-execution-check.json",
@@ -328,5 +337,18 @@
     "all_primitive_cut_branches_closed": true,
     "memory_free_noMixed_implication_proved": true,
     "original_memory_axioms_field_derived_without_memory_premise": true
+  },
+  "hopper_core_witness": {
+    "record": "References/hopper-core-witness-check.json",
+    "checked_at_utc": "2026-12-05T23:53:33.245888+00:00",
+    "same_graph_fields": [
+      "programPoints",
+      "asyncIdentities",
+      "scStructure",
+      "barriers"
+    ],
+    "all_eight_protocols": false,
+    "all_22_constraints": false,
+    "Hopper_migration_complete": false
   }
 }

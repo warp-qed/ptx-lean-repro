@@ -2408,5 +2408,18 @@
     "all_primitive_cut_branches_closed": true,
     "memory_free_noMixed_implication_proved": true,
     "original_memory_axioms_field_derived_without_memory_premise": true
+  },
+  "hopper_core_witness": {
+    "record": "References/hopper-core-witness-check.json",
+    "checked_at_utc": "2026-12-05T23:53:33.245888+00:00",
+    "same_graph_fields": [
+      "programPoints",
+      "asyncIdentities",
+      "scStructure",
+      "barriers"
+    ],
+    "all_eight_protocols": false,
+    "all_22_constraints": false,
+    "Hopper_migration_complete": false
   }
 }
