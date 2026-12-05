@@ -29,7 +29,7 @@ theorem witness_memory_cases (p : Params) (profile : MachineProfile) (initial : 
     (id : Nat) (op : MemoryOperation SymbolicByte)
     (h : ((witnessObserved p profile initial first second pre).toGraph rf co sc).memory? id=some op) :
     (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot),
-      op=parameterOperation p thread slot (witnessAnswers p slot)) ∨
+      op=parameterOperation p thread slot (parameterArguments p slot)) ∨
     (∃ (thread : ThreadCoord (geometry p)) (hr : row p thread<p.arena.n.toNat)
       (hc : col p thread<p.arena.h.toNat) (buffer : Buffer),
       op=canonicalOperation p thread buffer (canonicalAccess p initial first second pre thread hr hc buffer) ∧
@@ -97,16 +97,16 @@ theorem witness_write_cases (p : Params) (profile : MachineProfile) (initial : I
 
 theorem witness_parameter_payload (p : Params) (initial : InitialMemory)
     (first second : Fin p.arena.n.toNat → Fin p.arena.h.toNat → ℝ) (pre : Pre p initial first second)
-    (slot : ParameterSlot) (i : Fin (witnessAnswers p slot).encoded.size) :
-    (witnessAnswers p slot).encoded.bytes i=initial ⟨3,slotOffset slot+i.val⟩ :=
+    (slot : ParameterSlot) (i : Fin (parameterArguments p slot).encoded.size) :
+    (parameterArguments p slot).encoded.bytes i=initial ⟨3,slotOffset slot+i.val⟩ :=
   (pre_parameter_bytes p initial first second pre slot i).symm
 theorem witness_parameter_read_initial (p : Params) (initial : InitialMemory)
     (first second : Fin p.arena.n.toNat → Fin p.arena.h.toNat → ℝ) (pre : Pre p initial first second)
     (slot : ParameterSlot) (byte : PhysicalByte) (value : SymbolicByte)
-    (h : (parameterAccess p slot (witnessAnswers p slot).encoded (witnessAnswers p slot).size).atPhysical
+    (h : (parameterAccess p slot (parameterArguments p slot).encoded (parameterArguments p slot).size).atPhysical
       (memory p).layout byte value) : byte.allocation=3 ∧ value=initial byte := by
   obtain ⟨i,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp h
-  have resolved:=parameter_byte_resolves p slot (witnessAnswers p slot).encoded (witnessAnswers p slot).size i
+  have resolved:=parameter_byte_resolves p slot (parameterArguments p slot).encoded (parameterArguments p slot).size i
   have equal:=Option.some.inj (hl.symm.trans resolved)
   refine ⟨congrArg PhysicalByte.allocation equal,?_⟩
   rw [equal]

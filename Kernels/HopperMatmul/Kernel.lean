@@ -75,7 +75,7 @@ def memory (p : Params) : MemoryEnvironment :=
       if owner.cluster.device=p.launch.device ∧ owner.cluster.grid=p.launch.grid ∧
           owner.cluster.cluster=0 ∧ owner.block=0 ∧ address.offset.toNat<4624 then
         some ⟨6,address.offset.toNat⟩ else none
-    | _=>none⟩
+    | _=>none,EntryParameters.imageOfBytes p.launch 28 (parameterByte p)⟩
 
 noncomputable def matrixByte (format : FloatFormat) (columnMajor : Bool)
     (rows cols : Nat) (matrix : Matrix rows cols)

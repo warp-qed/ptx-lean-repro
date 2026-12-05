@@ -21,7 +21,7 @@ def layout (a : ByteAddress) : Option PhysicalByte :=
     | .shared owner => if owner = thread.cta then some ⟨1,a.offset.toNat⟩ else none
     | _ => none
   else none
-def memory : MemoryEnvironment := ⟨addressModel,layout⟩
+def memory : MemoryEnvironment := ⟨addressModel,layout,fun _ => none⟩
 
 theorem truncate64 (x : BitVec 64) : AddressWidth.b64.truncate x = x := by
   simp [AddressWidth.truncate,AddressWidth.bits,Nat.mod_eq_of_lt x.isLt,BitVec.ofNat_toNat]

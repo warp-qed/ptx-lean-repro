@@ -74,7 +74,7 @@ theorem consistent_route_dispatch (p : Params) (profile : MachineProfile) (initi
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (activeRow : rowInactive p thread p.arena.n=false) (activeCol : colInactive p thread p.arena.h=false) :
     ∃ (value : BitVec 32) (access : MemoryAccess SymbolicByte),
-      e.execution.oracle thread 9=.scalar (.bits 32 value) ∧
+      e.execution.oracle thread 0=.scalar (.bits 32 value) ∧
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
         (p.arena.pointer 2+routeOffset p thread) (encodeInteger .w32 value) 4=.ok access ∧
       runState p profile thread (e.execution.oracle thread) 31=

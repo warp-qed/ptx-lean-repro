@@ -1,3 +1,4 @@
+import Common.PTX.LoadSourceRules
 import Kernels.FlashAttention.OuterLoopProof
 namespace FlashAttention.Online
 open PTX.Model
@@ -21,10 +22,10 @@ theorem score_source_fetch : program[50]?=some ⟨none,.scalar scoreOpcode⟩ :=
 
 theorem value_source_fetch : program[51]?=some ⟨none,.load valueLoad⟩ := rfl
 
-theorem actual_score (p : Params) (profile : MachineProfile)
+theorem actual_score {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (dot scale : ℝ)
     (hd : s.registers 27=some (.real .f32 dot)) (hs : s.registers 23=some (.real .f32 scale)) :
-    s.evalOpcode (geometry p) thread profile (memory p) O (.scalar scoreOpcode)=
+    s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O (.scalar scoreOpcode)=
       .ok (scoreResult s dot scale) := by
   simp [scoreOpcode,scoreResult,MachineState.evalOpcode,MachineState.evalScalar,
     MachineState.operand,MachineState.real,MachineState.saturateReal,realBinary,hd,hs,
@@ -36,64 +37,67 @@ theorem value_pointer_of_register (p : Params) (thread : ThreadCoord (geometry p
   simp [valueLoad,MachineState.memoryPointer,MachineState.pointerBits,MachineState.operand,
     hp,pure,Except.pure,bind,Except.bind]
 
-theorem actual_value_load (p : Params) (thread : ThreadCoord (geometry p))
+theorem actual_value_load {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (O : Oracle) (raw : BitVec 64) (x : ℝ) (access : MemoryAccess SymbolicByte)
     (hp : s.memoryPointer (geometry p) thread valueLoad.address=.ok raw)
     (ho : O s.query=.scalar (.real .f32 x))
-    (ha : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
+    (ha : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
-    s.evalLoad (geometry p) thread (memory p) O valueLoad=.ok (valueReadResult p thread s x access) := by
+    s.evalLoad (geometry p) thread (memory (initial:=initial) p) O valueLoad=.ok (valueReadResult p thread s x access) := by
   simp only [MachineState.evalLoad]
   rw [hp]
-  simp [valueLoad,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+  simp [valueLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,valueReadResult,pure,bind,Except.bind,Except.pure,Except.mapError]
 
-theorem successful_value_load (p : Params) (thread : ThreadCoord (geometry p))
+theorem successful_value_load {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s next : MachineState) (O : Oracle)
-    (h : s.evalLoad (geometry p) thread (memory p) O valueLoad=.ok next) :
+    (h : s.evalLoad (geometry p) thread (memory (initial:=initial) p) O valueLoad=.ok next) :
     ∃ (raw : BitVec 64) (x : ℝ) (access : MemoryAccess SymbolicByte),
       s.memoryPointer (geometry p) thread valueLoad.address=.ok raw ∧
       O s.query=.scalar (.real .f32 x) ∧
-      MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
+      MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global raw
         ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access ∧ next=valueReadResult p thread s x access := by
   obtain ⟨raw,value,encoded,access,hr,ho,ht,he,hwide,hproxy,haccess,hsem,hwf,hn⟩:=
-    MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O valueLoad h
+    MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) O valueLoad h
+  have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
+    (memory (initial:=initial) p) ((geometry p).threadId thread) O s.query
+    valueLoad.space raw valueLoad.type value (by decide) ho
   obtain ⟨x,rfl⟩:=real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
-  exact ⟨raw,x,access,hr,ho,haccess,hn⟩
+  exact ⟨raw,x,access,hr,oracleRead,haccess,hn⟩
 
-theorem complete_score_value (p : Params) (profile : MachineProfile)
+theorem complete_score_value {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps current : Nat)
     (s : MachineState) (dot scale : ℝ) (vptr : BitVec 64)
-    (hexit : (runState p profile thread O steps).status=.exited)
-    (hcurrent : runState p profile thread O current=s) (hpc : s.pc=50) (hs : s.status=.running)
+    (hexit : (runState (initial:=initial) p profile thread O steps).status=.exited)
+    (hcurrent : runState (initial:=initial) p profile thread O current=s) (hpc : s.pc=50) (hs : s.status=.running)
     (hd : s.registers 27=some (.real .f32 dot)) (hscale : s.registers 23=some (.real .f32 scale))
     (hp : s.registers 17=some (.bits 64 vptr)) :
     ∃ (value : ℝ) (access : MemoryAccess SymbolicByte),
       O s.query=.scalar (.real .f32 value) ∧
-      MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global vptr
+      MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global vptr
         ⟨4,by decide,realBytes .f32 value⟩ 4=.ok access ∧
-      runState p profile thread O (current+2)=valueReadResult p thread (scoreResult s dot scale) value access := by
-  have hscore:=MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O current
+      runState (initial:=initial) p profile thread O (current+2)=valueReadResult p thread (scoreResult s dot scale) value access := by
+  have hscore:=MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O current
     s (scoreResult s dot scale) (.scalar scoreOpcode) hcurrent hs
-    (by rw [hpc];exact score_source_fetch) (actual_score p profile thread O s dot scale hd hscale)
-  change runState p profile thread O (current+1)=scoreResult s dot scale at hscore
+    (by rw [hpc];exact score_source_fetch) (actual_score (initial:=initial) p profile thread O s dot scale hd hscale)
+  change runState (initial:=initial) p profile thread O (current+1)=scoreResult s dot scale at hscore
   have hss : (scoreResult s dot scale).status=.running:=hs
   have hsp : (scoreResult s dot scale).pc=51:=by change s.pc+1=51;rw [hpc]
   have hsptr : (scoreResult s dot scale).registers 17=some (.bits 64 vptr) := by
     simp [scoreResult,MachineState.write,MachineState.advance,PTX.put,hp]
-  have hsr : (runState p profile thread O (current+1)).status=.running:=by rw [hscore];exact hss
+  have hsr : (runState (initial:=initial) p profile thread O (current+1)).status=.running:=by rw [hscore];exact hss
   have before:=MachineState.running_index_before_exit program (geometry p) thread profile
-    (memory p) O steps (current+1) hexit hsr
+    (memory (initial:=initial) p) O steps (current+1) hexit hsr
   obtain ⟨next,heval,hrun⟩:=MachineState.run_unconditional_load_success_of_exit program
-    (geometry p) thread profile (memory p) O steps (current+1) valueLoad hexit before hsr (by
+    (geometry p) thread profile (memory (initial:=initial) p) O steps (current+1) valueLoad hexit before hsr (by
       change program[(runState p profile thread O (current+1)).pc]?=some ⟨none,.load valueLoad⟩
       rw [hscore,hsp];exact value_source_fetch)
-  change (runState p profile thread O (current+1)).evalLoad (geometry p) thread (memory p) O valueLoad=.ok next at heval
+  change (runState (initial:=initial) p profile thread O (current+1)).evalLoad (geometry p) thread (memory (initial:=initial) p) O valueLoad=.ok next at heval
   rw [hscore] at heval
-  obtain ⟨raw,value,access,hptr,ho,ha,hnext⟩:=successful_value_load p thread _ next O heval
+  obtain ⟨raw,value,access,hptr,ho,ha,hnext⟩:=successful_value_load (initial:=initial) p thread _ next O heval
   have hraw : raw=vptr:=Except.ok.inj (hptr.symm.trans (value_pointer_of_register p thread _ vptr hsptr))
   subst raw
   exact ⟨value,access,ho,ha,hrun.trans hnext⟩
@@ -126,11 +130,11 @@ def firstPrefix (s : MachineState) (score value : ℝ) : Nat → MachineState
 theorem first_source_fetch (i : Fin 3) : program[64+i.val]?=some ⟨none,.scalar (firstOpcode i)⟩ := by
   fin_cases i <;> rfl
 
-theorem actual_first_step (p : Params) (profile : MachineProfile)
+theorem actual_first_step {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (score value : ℝ)
     (hscore : s.registers 30=some (.real .f32 score))
     (hvalue : s.registers 31=some (.real .f32 value)) (i : Fin 3) :
-    (firstPrefix s score value i.val).evalOpcode (geometry p) thread profile (memory p) O
+    (firstPrefix s score value i.val).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (firstOpcode i))=.ok (firstPrefix s score value (i.val+1)) := by
   fin_cases i <;>
     simp [firstPrefix,firstDst,firstValue,firstOpcode,
@@ -201,7 +205,7 @@ noncomputable def generalPrefix (s : MachineState) (maximum normalizer numerator
 theorem general_source_fetch (i : Fin 10) : program[54+i.val]?=some ⟨none,.scalar (generalOpcode i)⟩ := by
   fin_cases i <;> rfl
 
-theorem actual_general_step (p : Params) (profile : MachineProfile)
+theorem actual_general_step {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (maximum normalizer numerator score value : ℝ)
     (hm : s.registers 24=some (.real .f32 maximum))
@@ -210,7 +214,7 @@ theorem actual_general_step (p : Params) (profile : MachineProfile)
     (hs : s.registers 30=some (.real .f32 score))
     (hv : s.registers 31=some (.real .f32 value)) (i : Fin 10) :
     (generalPrefix s maximum normalizer numerator score value i.val).evalOpcode
-      (geometry p) thread profile (memory p) O (.scalar (generalOpcode i))=
+      (geometry p) thread profile (memory (initial:=initial) p) O (.scalar (generalOpcode i))=
       .ok (generalPrefix s maximum normalizer numerator score value (i.val+1)) := by
   fin_cases i <;>
     simp [generalPrefix,generalOpcode,generalDst,generalValue,oldWeight,newWeight,
@@ -246,26 +250,26 @@ theorem general_registers (s : MachineState) (maximum normalizer numerator score
 #print axioms general_prefix_frame
 #print axioms general_registers
 
-theorem first_run_of_branch (p : Params) (profile : MachineProfile)
+theorem first_run_of_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (score value : ℝ)
     (current : Nat) (hpc : s.pc=64) (hs : s.status=.running)
     (hscore : s.registers 30=some (.real .f32 score))
     (hvalue : s.registers 31=some (.real .f32 value))
-    (hcurrent : runState p profile thread O current=s) :
-    ∀ count,count≤3 → runState p profile thread O (current+count)=firstPrefix s score value count := by
+    (hcurrent : runState (initial:=initial) p profile thread O current=s) :
+    ∀ count,count≤3 → runState (initial:=initial) p profile thread O (current+count)=firstPrefix s score value count := by
   intro count hc
   induction count with
   | zero=>exact hcurrent
   | succ count ih=>
     let i : Fin 3:=⟨count,by omega⟩
     have frame:=first_prefix_frame s score value count (by omega)
-    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+count)
+    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+count)
       (firstPrefix s score value count) (firstPrefix s score value (count+1))
       (.scalar (firstOpcode i)) (ih (by omega)) (frame.2.1.trans hs)
       (by rw [frame.1,hpc];exact first_source_fetch i)
-      (actual_first_step p profile thread O s score value hscore hvalue i)
+      (actual_first_step (initial:=initial) p profile thread O s score value hscore hvalue i)
 
-theorem general_run_of_branch (p : Params) (profile : MachineProfile)
+theorem general_run_of_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (maximum normalizer numerator score value : ℝ) (current : Nat)
     (hpc : s.pc=54) (hrunning : s.status=.running)
@@ -274,8 +278,8 @@ theorem general_run_of_branch (p : Params) (profile : MachineProfile)
     (ho : s.registers 26=some (.real .f32 numerator))
     (hs : s.registers 30=some (.real .f32 score))
     (hv : s.registers 31=some (.real .f32 value))
-    (hcurrent : runState p profile thread O current=s) :
-    ∀ count,count≤10 → runState p profile thread O (current+count)=generalPrefix s maximum normalizer numerator score value count := by
+    (hcurrent : runState (initial:=initial) p profile thread O current=s) :
+    ∀ count,count≤10 → runState (initial:=initial) p profile thread O (current+count)=generalPrefix s maximum normalizer numerator score value count := by
   intro count hc
   induction count with
   | zero=>exact hcurrent
@@ -285,12 +289,12 @@ theorem general_run_of_branch (p : Params) (profile : MachineProfile)
     have less : count≠10:=by omega
     have pcAt : (generalPrefix s maximum normalizer numerator score value count).pc=54+count := by
       rw [frame.1,ite_eq_right less,hpc]
-    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+count)
+    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+count)
       (generalPrefix s maximum normalizer numerator score value count)
       (generalPrefix s maximum normalizer numerator score value (count+1))
       (.scalar (generalOpcode i)) (ih (by omega)) (frame.2.1.trans hrunning)
       (by rw [pcAt];exact general_source_fetch i)
-      (actual_general_step p profile thread O s maximum normalizer numerator score value hm hl ho hs hv i)
+      (actual_general_step (initial:=initial) p profile thread O s maximum normalizer numerator score value hm hl ho hs hv i)
 
 theorem first_registers_online (s : MachineState) (scores values : Nat → ℝ) :
     (firstPrefix s (scores 0) (values 0) 3).registers 24=some (.real .f32 (scores 0)) ∧
@@ -320,45 +324,45 @@ def firstGuarded (s : MachineState) (j : BitVec 32) : MachineState :=
   if keyZero j then {(firstCompared s j).advance with pc:=64}
   else (firstCompared s j).advance
 
-theorem actual_first_compare (p : Params) (profile : MachineProfile)
+theorem actual_first_compare {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (j : BitVec 32)
     (hj : s.registers 9=some (.bits 32 j)) :
-    s.evalOpcode (geometry p) thread profile (memory p) O
+    s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (.compare .eq (.unsigned .w32) 0 none (.register 9) (.immediate (.bits 32 0)) none))=
       .ok (firstCompared s j) := by
   simp [firstCompared,keyZero,MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,
     MachineState.bits,hj,IntegerWidth.bits,combinePredicates,pure,Except.pure,bind,Except.bind]
   rfl
 
-theorem actual_first_branch (p : Params) (profile : MachineProfile)
+theorem actual_first_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (j : BitVec 32)
     (hs : s.status=.running) :
-    (firstCompared s j).step (geometry p) thread profile (memory p) O
+    (firstCompared s j).step (geometry p) thread profile (memory (initial:=initial) p) O
       ⟨some ⟨0,false⟩,.scalar (.branch 64)⟩=firstGuarded s j := by
   cases h : keyZero j <;>
     simp [firstCompared,firstGuarded,h,MachineState.step,MachineState.predicate,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.write,MachineState.advance,
       PTX.put,hs,pure,Except.pure]
 
-theorem first_guard_of_prefix (p : Params) (profile : MachineProfile)
+theorem first_guard_of_prefix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (j : BitVec 32)
     (current : Nat) (hpc : s.pc=52) (hs : s.status=.running)
-    (hj : s.registers 9=some (.bits 32 j)) (hcurrent : runState p profile thread O current=s) :
-    runState p profile thread O (current+2)=firstGuarded s j := by
-  have hnext:=MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O current
+    (hj : s.registers 9=some (.bits 32 j)) (hcurrent : runState (initial:=initial) p profile thread O current=s) :
+    runState (initial:=initial) p profile thread O (current+2)=firstGuarded s j := by
+  have hnext:=MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O current
     s (firstCompared s j)
     (.scalar (.compare .eq (.unsigned .w32) 0 none (.register 9) (.immediate (.bits 32 0)) none))
-    hcurrent hs (by rw [hpc];rfl) (actual_first_compare p profile thread O s j hj)
-  change runState p profile thread O (current+1)=firstCompared s j at hnext
-  change MachineState.tick program (geometry p) thread profile (memory p) O
-    (runState p profile thread O (current+1))=_
+    hcurrent hs (by rw [hpc];rfl) (actual_first_compare (initial:=initial) p profile thread O s j hj)
+  change runState (initial:=initial) p profile thread O (current+1)=firstCompared s j at hnext
+  change MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+    (runState (initial:=initial) p profile thread O (current+1))=_
   rw [hnext]
   have hstatus : (firstCompared s j).status=.running:=hs
   have hcpc : (firstCompared s j).pc=53 := by change s.pc+1=53;rw [hpc]
   simp only [MachineState.tick,hstatus,hcpc]
-  change (firstCompared s j).step (geometry p) thread profile (memory p) O
+  change (firstCompared s j).step (geometry p) thread profile (memory (initial:=initial) p) O
     ⟨some ⟨0,false⟩,.scalar (.branch 64)⟩=_
-  exact actual_first_branch p profile thread O s j hs
+  exact actual_first_branch (initial:=initial) p profile thread O s j hs
 #print axioms first_run_of_branch
 #print axioms general_run_of_branch
 #print axioms first_registers_online
@@ -391,13 +395,13 @@ def nextPrefix (s : MachineState) (kptr vptr stride : BitVec 64) (j : Nat) : Nat
 theorem next_source_fetch (i : Fin 4) : program[67+i.val]?=some ⟨none,.scalar (nextOpcode i)⟩ := by
   fin_cases i <;> rfl
 
-theorem actual_next_step (p : Params) (profile : MachineProfile)
+theorem actual_next_step {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (kptr vptr stride : BitVec 64) (j : Nat)
     (hk : s.registers 16=some (.bits 64 kptr)) (hv : s.registers 17=some (.bits 64 vptr))
     (hs : s.registers 18=some (.bits 64 stride))
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j))) (i : Fin 4) :
-    (nextPrefix s kptr vptr stride j i.val).evalOpcode (geometry p) thread profile (memory p) O
+    (nextPrefix s kptr vptr stride j i.val).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (nextOpcode i))=.ok (nextPrefix s kptr vptr stride j (i.val+1)) := by
   fin_cases i <;>
     simp [nextPrefix,nextDst,nextValue,nextOpcode,MachineState.evalOpcode,MachineState.evalScalar,
@@ -415,15 +419,15 @@ theorem next_prefix_frame (s : MachineState) (kptr vptr stride : BitVec 64) (j c
   have cases : count=0 ∨ count=1 ∨ count=2 ∨ count=3 ∨ count=4 := by omega
   rcases cases with rfl | rfl | rfl | rfl | rfl <;> simp [nextPrefix,MachineState.write,MachineState.advance]
 
-theorem next_run_of_update (p : Params) (profile : MachineProfile)
+theorem next_run_of_update {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (kptr vptr stride : BitVec 64) (j current : Nat)
     (hpc : s.pc=67) (hrunning : s.status=.running)
     (hk : s.registers 16=some (.bits 64 kptr)) (hv : s.registers 17=some (.bits 64 vptr))
     (hs : s.registers 18=some (.bits 64 stride))
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j)))
-    (hcurrent : runState p profile thread O current=s) :
-    ∀ count,count≤4 → runState p profile thread O (current+count)=nextPrefix s kptr vptr stride j count := by
+    (hcurrent : runState (initial:=initial) p profile thread O current=s) :
+    ∀ count,count≤4 → runState (initial:=initial) p profile thread O (current+count)=nextPrefix s kptr vptr stride j count := by
   intro count hc
   induction count with
   | zero=>exact hcurrent
@@ -432,11 +436,11 @@ theorem next_run_of_update (p : Params) (profile : MachineProfile)
     have frame:=next_prefix_frame s kptr vptr stride j count (by omega)
     have less : count≠4:=by omega
     have pcAt : (nextPrefix s kptr vptr stride j count).pc=67+count := by rw [frame.1,ite_eq_right less,hpc]
-    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+count)
+    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+count)
       (nextPrefix s kptr vptr stride j count) (nextPrefix s kptr vptr stride j (count+1))
       (.scalar (nextOpcode i)) (ih (by omega)) (frame.2.1.trans hrunning)
       (by rw [pcAt];exact next_source_fetch i)
-      (actual_next_step p profile thread O s kptr vptr stride j hk hv hs hj i)
+      (actual_next_step (initial:=initial) p profile thread O s kptr vptr stride j hk hv hs hj i)
 
 theorem next_registers (s : MachineState) (kptr vptr stride : BitVec 64) (j : Nat) :
     (nextPrefix s kptr vptr stride j 4).registers 16=some (.bits 64 (kptr+stride)) ∧

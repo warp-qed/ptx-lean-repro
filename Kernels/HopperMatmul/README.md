@@ -45,7 +45,7 @@ PreSatisfiabilityProof 接受任意输入和权重，构造 T=3 的 Pre 实例�
 16. RefillTransferProof/RefillIterationProof/LoopBackedgeProof：条件填充真实 arrive.expect_tx 与两次 TMA，全路径到达计数器更新；实际加一、比较和循环回边。
 17. ComputeSnapshotProof/IterationFramesProof/IterationProof/LoopTraceProof：实际计算、可选填充和回边组成完整迭代；Complete 前提下拼接任意有限长度的整轮轨迹，保留每次轮询和完整异步记录，不通过固定 T 展开替代循环。这不是一般终止性证明。
 18. OutputAddressProof/OutputLayoutProof/OutputStoreProof/LoopResultRegistersProof/OutputExitProof：九条真实地址指令、全部 128×4 输出位置与 WGMMA 分布的严格对应、四次真实字节写回、最后 WGMMA 结果寄存器保持、ret 及给定完成步数上的最终状态相同。写出的数值尚未识别为矩阵乘。
-19. ParameterShapesProof/EntryFramesProof/EntrySnapshotProof/RawExecutionProof：从实际参数读取到完整入口、全循环和退出，生成 RawExecutionSnapshot。它只在已经给定 Complete 时抽取实际记录，不能当作存在 Complete 执行的证明；也没有把 Oracle 参数字默认等同于 Pre 参数。
+19. ParameterShapesProof/EntryFramesProof/EntrySnapshotProof/RawExecutionProof：从实际参数读取到完整入口、全循环和退出，生成 RawExecutionSnapshot。它只在已经给定 Complete 时抽取实际记录，不能当作存在 Complete 执行的证明；入口参数字由固定启动镜像直接读取，普通数据读取仍由 Oracle 提供。
 20. ConsistentGroupProof/SnapshotControlProof：真实发射记录与统一 Consistent 的同一执行图接入，取得实际 warpgroup 匹配；数值结论仍保留既有的计算同步条件。新的通用 WGMMA 记录唯一性和寄存器访问上界引理只包含可供所有 Kernel 使用的公共事实，未改变模型语义。
 
 21. WgmmaSignatureBaseProof/EntryProof/LoopProof/OutputProof 与 WgmmaGraphSignatureProof：对完整实际执行中的全部 WGMMA 记录证明源程序签名，推导任意两次实际发射间适用的默认累加顺序，没有把此顺序添加为输入假设。
@@ -82,7 +82,7 @@ $$
 \mathrm{primary}(\mathrm{arrive}_g)=\lfloor g/2\rfloor.
 $$
 
-这里的T是实际加载字，不是未经证明便替换成Pre的启动参数。范围界是局部定理中明确列出的未消除义务，没有加进Pre或Consistent。该结论也没有把consumer wait、TMA完成或共享读值自动绑定到g。
+这里的局部定理以实际加载字 T 的范围为前提；DirectParameterProof / ParameterPrefixValueProof 将它等同于固定启动 T，OriginalPreWaitPhaseProof 再用原 Pre 消除范围义务。没有增加 Pre 或 Consistent 条件。该结论也没有把consumer wait、TMA完成或共享读值自动绑定到g。
 
 37. SourceWgmmaBaseProof/EntryProof/LoopProof/OutputProof/ClockProof/LookupProof：完整实际源码中每轮恰有一个WGMMA发射，所有真实program point按实际runState指令编号递增；入口、TMA、任意有限轮询、refill、输出及ret不伪造额外发射。对加载到的T，实际发射数是max(1,T)，保留源码T=0仍执行首轮的行为。
 38. 公共[WgmmaGenerationRules](../../Common/PTX/WgmmaGenerationRules.lean)只从原有WgmmaGroupRules提取完整warpgroup参与关系，不含本例的线程配置、源码、矩阵或期望计数。CollectiveGenerationProof连接本例全部128线程，证明它们具有相同的实际generation集合；CTA barrier对已退出线程的豁免不能代替这一步。
@@ -93,7 +93,7 @@ L_t=L_{t'},\qquad
 \max(1,T_t)=\max(1,T_{t'}).
 $$
 
-其中generation编号可以有间隔，不预设从0连续编号。若某个实际加载字满足T≥2，则所有线程的实际加载T均与它相等。T=0/1仍被原源码视为一次迭代；没有把这两个不同加载值无条件判等。证明中的pointGeneration只是读取既有见证generation的辅助函数，实际发射域上的查找值已由真实事件和唯一program point证明；它不参与Oracle、解释器、Pre或Consistent。上述结果仍未把任一线程加载到的T绑定到原Pre的启动参数。
+其中generation编号可以有间隔，不预设从0连续编号。若某个实际加载字满足T≥2，则所有线程的实际加载T均与它相等。T=0/1仍被原源码视为一次迭代；该局部源码计数结论不将0/1判等；实际入口的固定参数等式由单独的直接读取定理给出。证明中的pointGeneration只是读取既有见证generation的辅助函数，实际发射域上的查找值已由真实事件和唯一program point证明；它不参与Oracle、解释器、Pre或Consistent。入口参数的直接读取证明另行给出了各线程加载 T 与固定启动参数的等式。
 
 40. [CollectiveSourceOrdinalProof](CollectiveSourceOrdinalProof.lean)与[CollectiveSourceCounterProof](CollectiveSourceCounterProof.lean)：相同实际WGMMA generation对应相同实际源码序号，再由真实循环清单确定其32位counter相同。这里使用的是完整源码实际运行的清单，不是假定描述符相同就表示同一块数据。
 41. SourceCtaBaseProof/EntryProof/LoopProof/OutputProof/ClockProof/LookupProof与[SourceCtaPairingProof](SourceCtaPairingProof.lean)：实际源码中有一次入口CTA屏障，每轮再有一次。计数为1+max(1,T_t)，包括T=0/1的源码路径、任意有限轮询及生产者/消费者不同长度的入口。到达与返回的清单来自同一实际路径，逐项对应。返回投影仅将其真实slot1/phase1位置规范到调用基点，原始事件及原pairedReturn约束均保留。
@@ -105,20 +105,20 @@ $$
 46. [WaitRefillControlOrderProof](WaitRefillControlOrderProof.lean)：对实际启用refill的轮次g，消费者成功wait经“本线程po → CTA arrival → 原barrierSW → 生产者return → po”到达tile g+2的生产者arrive。这是原w.base中的控制链，原mbarrierSerialization据此排列同一对象的历史；没有加入TMA数据到控制的虚构边。
 47. [SourceWaitPhaseLowerBoundProof](SourceWaitPhaseLowerBoundProof.lean)：按真实源码序号归纳，g与g−2使用同一物理屏障且请求相反parity。原成功wait历史单调性迫使phase至少前进一次，因此该轮选择phase≥floor(g/2)。这一下界不要求加载T等于预期参数。
 48. [JointSourceGenerationPhaseProof](JointSourceGenerationPhaseProof.lean)与[SourceWaitPhaseUpperBoundProof](SourceWaitPhaseUpperBoundProof.lean)：在生产者实际加载T满足2≤T≤2^27时，已有生产者phase证明接到共同清单的具体refill arrive，控制链给出消费者phase≤floor(g/2)。[SourceArrivalTotalCountProof](SourceArrivalTotalCountProof.lean)处理没有后续refill的最后两块：每个物理屏障的真实arrival总数为floor((T+1-stage)/2)，原成功wait计数平衡限制其phase，不能等待不存在的未来phase。
-49. [CompleteSourceWaitPhaseProof](CompleteSourceWaitPhaseProof.lean)与[SourceWaitPhaseUniquenessProof](SourceWaitPhaseUniquenessProof.lean)将上下界合并：对同一实际Complete图、同一原22项约束、任意线程及任意有限轮询，在生产者实际加载T的上述局部范围下，每个实际counter g对应的成功wait选择phase=floor(g/2)。相同源码成功位置的任意实际事件ID也满足该结论，由原uniqueProgramPoints排除查找选择的影响。实际加载T与原Pre参数的绑定仍缺失；该定理没有增加Pre或Consistent条件，也不是TMA数据值、矩阵Post或非空洞性证明。
+49. [CompleteSourceWaitPhaseProof](CompleteSourceWaitPhaseProof.lean)与[SourceWaitPhaseUniquenessProof](SourceWaitPhaseUniquenessProof.lean)将上下界合并：对同一实际Complete图、同一原22项约束、任意线程及任意有限轮询，在生产者实际加载T的上述局部范围下，每个实际counter g对应的成功wait选择phase=floor(g/2)。相同源码成功位置的任意实际事件ID也满足该结论，由原uniqueProgramPoints排除查找选择的影响。实际加载 T 与固定启动参数的绑定由 DirectParameterProof / ParameterPrefixValueProof 提供；该定理没有增加Pre或Consistent条件，也不是TMA数据值、矩阵Post或非空洞性证明。
 
 50. [ArrivalWaitPhaseOrderProof](ArrivalWaitPhaseOrderProof.lean)与[SourceBarrierSynchronizationProof](SourceBarrierSynchronizationProof.lean)：匹配到同一真实primary phase的生产者release arrive，必须先于消费者成功acquire wait出现在同一对象历史中；反向顺序会要求primary从q+1倒退至q。两条源指令的真实cta scope覆盖全部128线程，据此重建原mbarrierPhaseSW。
 51. [TmaCompletionScopeProof](TmaCompletionScopeProof.lean)从原AsyncIdentityRules.issueOwner和实际copy/complete-tx归属推出complete-tx的真实issuer；其release.cluster与本例acquire.cta互相在scope内。该引理保留实际issue emitter前提，不把issue或其前驱放到隐式complete-tx之前的BC中。每个具体copy的完成phase与tile的对应仍需继续证明。
 52. 公共[WgmmaReadOnlyRules](../../Common/PTX/WgmmaReadOnlyRules.lean)证明任意实际WGMMA不会新增内存写入，只改变既有寄存器结果；与kernel专用WriteSpaceBase/Entry/Loop/OutputProof结合，得到所有实际Complete源码路径只写global/shared空间。这一步允许任意加载参数、TMA map、有限轮询和Oracle结果，不依赖Pre或noMixed。
-53. [ParameterReadonlyProof](ParameterReadonlyProof.lean)再用本例物理layout证明ABI allocation3没有写入、参数读取不被taint；[ParameterReadGraphProof](ParameterReadGraphProof.lean)定位四条真实ld.param事件，包含逐byte地址映射。[ParameterValueProof](ParameterValueProof.lean)和[ParameterPrefixValueProof](ParameterPrefixValueProof.lean)在同一witness的EnabledMemoryLaws明确前提下，将真实Oracle参数、解释器入口寄存器恢复为原Pre初始化的MapA、MapB、C、T。
-54. [OriginalPreWaitPhaseProof](OriginalPreWaitPhaseProof.lean)把参数恢复接到完整wait phase证明：原Pre的T≥2与16T≤2^31现在能推出实际加载T的范围，随后每轮成功wait选择floor(g/2)。其EnabledMemoryLaws仍是条件化中间义务，不能由当前Consistent在缺少全局noMixed证明时无条件使用。没有增加Pre字段、改变Consistent、预设Oracle值，或宣称完成Hopper矩阵Post/逐Pre非空洞性。详见[参数与完成scope复核](../../References/reviews/hopper-parameter-and-completion-scope.md)。
+53. [ParameterReadonlyProof](ParameterReadonlyProof.lean)再用本例物理layout证明ABI allocation3没有写入、参数读取不被taint；[ParameterReadGraphProof](ParameterReadGraphProof.lean)定位四条真实ld.param事件，包含逐byte地址映射。[ParameterFoundationProof](ParameterFoundationProof.lean)构造固定28字节入口镜像和唯一 ParameterArgument；[DirectParameterProof](DirectParameterProof.lean)证明四条实际 ld.param 对任意数据 Oracle 返回启动的 MapA、MapB、C、T 且查询编号保持0。[ParameterValueProof](ParameterValueProof.lean)仅保留原Pre字节条件，[ParameterPrefixValueProof](ParameterPrefixValueProof.lean)直接给出入口寄存器等式，不需要 EnabledMemoryLaws。
+54. [OriginalPreWaitPhaseProof](OriginalPreWaitPhaseProof.lean)把参数恢复接到完整wait phase证明：原Pre的T≥2与16T≤2^31现在能推出实际加载T的范围，随后每轮成功wait选择floor(g/2)。这条参数到 wait-phase 的连接已不依赖 EnabledMemoryLaws；共享数据值等后续结论仍保留必要的内存条件。没有增加Pre字段、改变Consistent、预设Oracle值，或宣称完成Hopper矩阵Post/逐Pre非空洞性。详见[参数与完成scope复核](../../References/reviews/hopper-parameter-and-completion-scope.md)。
 
 55. SharedWriteBase/Entry/LoopProof把已有写空间证明加强为“输出前缀只写shared”；[GlobalWriteSourceProof](GlobalWriteSourceProof.lean)据实际StoreTrace定位每一个global写，保留真实访问构造器、payload和源指令时钟。这些来源结论不依赖Pre或预设Oracle值。
-56. [GlobalBufferLayoutProof](GlobalBufferLayoutProof.lean)只用原Pre的noWrap/disjoint证明每个缓冲区的逐byte物理layout；[OutputStoreLayoutProof](OutputStoreLayoutProof.lean)把128线程×4条实际输出store的每个byte定位至C。[InputReadonlyProof](InputReadonlyProof.lean)在显式启用同一图内存公理、恢复真实C指针后，推出全部实际写入仅在C allocation2或shared allocation6，A/B及MapA/MapB均无写入且不被taint。
+56. [GlobalBufferLayoutProof](GlobalBufferLayoutProof.lean)只用原Pre的noWrap/disjoint证明每个缓冲区的逐byte物理layout；[OutputStoreLayoutProof](OutputStoreLayoutProof.lean)把128线程×4条实际输出store的每个byte定位至C。[InputReadonlyProof](InputReadonlyProof.lean)由固定参数得到真实 C 指针，无需启用内存公理，推出全部实际写入仅在C allocation2或shared allocation6，A/B及MapA/MapB均无写入且不被taint。
 57. [TensorMapValueProof](TensorMapValueProof.lean)对实际descriptor-read事件恢复原始tensor map；[TmaMapSourceProof](TmaMapSourceProof.lean)将真实TmaTransfer的descriptor事件放回同一Complete图。[PrefillMapValueProof](PrefillMapValueProof.lean)连接原EntrySnapshot中四次预填充调用，推出它们实际查询的map依次为A、B、A、B。没有将正确descriptor或正确Oracle答案加入Pre。
 58. [MapRegisterFrameProof](MapRegisterFrameProof.lean)证明两份map指针寄存器经过任意有限轮询、实际WGMMA计算、refill调度及回边保持不变；[RefillMapValueProof](RefillMapValueProof.lean)对实际迭代快照中的补充调用，在入口map寄存器已知时恢复A/B map。把入口不变式统一接到所有源循环迭代仍是后续义务，不能把局部refill引理写成全循环数值正确性。
 
-59. [MapControlLogProof](MapControlLogProof.lean)在同一个实际CTA/WGMMA/refill联合日志中传播两份map寄存器不变式；[OriginalPreMapControlProof](OriginalPreMapControlProof.lean)用原Pre参数恢复提供初始不变式，得到全部实际源循环项的入口map寄存器。[AllSourceMapValueProof](AllSourceMapValueProof.lean)再连接每个实际循环项中启用的两次refill，恢复A/B map。这补上第58项在阶段723保留的全循环入口义务；结果仍显式依赖同图EnabledMemoryLaws，不意味着全局noMixed、实际矩阵数据或矩阵Post已证明。
+59. [MapControlLogProof](MapControlLogProof.lean)在同一个实际CTA/WGMMA/refill联合日志中传播两份map寄存器不变式；[OriginalPreMapControlProof](OriginalPreMapControlProof.lean)用原Pre参数恢复提供初始不变式，得到全部实际源循环项的入口map寄存器。[AllSourceMapValueProof](AllSourceMapValueProof.lean)再连接每个实际循环项中启用的两次refill，恢复A/B map。这补上第58项在阶段723保留的全循环入口义务；map寄存器控制日志已不依赖 EnabledMemoryLaws；真实 descriptor 内容恢复仍显式依赖同图 EnabledMemoryLaws。这不意味着全局 noMixed 或矩阵 Post 已证明。
 
 60. InputByteLayoutProof/InputReadValueProof/InputMatrixByteProof/InputElementValueProof把原Pre的物理矩阵布局、只读初始字节与真实global access连接起来。A按row-major、B按column-major定位元素；两byte payload恢复为论文精确实数模型中的f16 realBytes。所有数值恢复仍明确依赖同图EnabledMemoryLaws。
 61. 公共[TmaElementReachabilityRules](../../Common/PTX/TmaElementReachabilityRules.lean)补上实际foldlM的正向元素可达性：每个合法元素都有真实element-step，它发出的事件保留在完整传输中。该需求来自当前kernel数据证明，没有加入异步协议、测试或排序边，也不把列表枚举解释成事件间因果顺序。
@@ -133,7 +133,7 @@ $$
 
 [Proof.lean](Proof.lean) 现在导入上述控制历史证明、既有条件点积/成功wait证明与Pre实例，作为当前部分证明的统一入口。它仍没有原矩阵Post或逐Pre非空洞性定理。
 
-下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；参数绑定与 noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
+下一步连接consumer wait与实际tile、各轮TMA完成、共享数据来源和阶段复用的全局约束；固定参数绑定已完成，noMixed bootstrap 仍须独立解决。随后才能证明矩阵 Post、Observer 和共同 22 项约束的完整执行见证。不能用完整轨迹证明代替这些最终定理。
 
 ## 存在性与附加结论
 
@@ -141,30 +141,6 @@ $$
 
 ## 验证记录与边界
 
-本目录基于统一公共模型接受冻结源码全量检查，随后按相同代码哈希发布。原公共解释器、Consistent结构、全部22项约束及旧Kernel规约均保留；本批另外连接已有bulk准入，没有改变其数据或完成语义。
+当前入口参数采用固定28字节镜像。四条实际 ld.param 的任意数据 Oracle 前缀/寄存器证明已通过；原 Pre 到 wait phase 的连接也已通过。9份既有 witness helpers 已移植到直接参数接口，并与全部当前模块、既有测试及穷尽公理审计一起通过。22项 Python→Lean 源码边界检查结果均已通过（21项相同输入复用、1项修复后重检）。通过范围与源码哈希以当前 validation.json 及检查记录为准；这不是原矩阵 Post 或逐 Pre 联合见证。
 
-论文报告 98 条指令；本源码为 68 条独立重建指令，没有作者源码身份或逐条一致声明。完整 PTX/ISA 语义对应、CUDA tensor-map 实际二进制编码、IEEE 舍入、UB-freedom、一般终止性和 GPU 硬件对应均未认证。
-
-当前冻结证据：stage493 完整入口到退出轨迹的源模块及传递公理审计通过。stage545 对完整轨迹及单次发射寄存器协议的全量编译和传递公理审计已通过；stage558/562 因增量运行器冲突作废，不能使用其结果。独立缓存 stage563 基于冻结 stage545 重新检查全部新增模块及完整传递公理依赖，确认全部实际图寄存器安全、显式内存前提下点积更新和实际成功 wait/已完成主阶段连接通过；源码/公共模型哈希复核保持不变。PTX、原公共解释器、Pre 与一致性约束未修改。未计入公开已迁移 Kernel 数。
-
-最新检查：2026-12-04T00:35:15.562002+00:00 的全新缓存回归检查全部项目Lean源及传递公理；2026-12-04T00:46:32.452508+00:00 的Python→Lean源码边界检查通过。此结果验证上述部分证明，并未建立原矩阵Post或逐Pre非空洞性。
-
-控制历史证明扩展于2026-12-04T03:24:10.033215+00:00通过当前Proof入口及全项目传递公理审计，仅使用Lean标准三项公理。底层执行、前端、测试与原Kernel规约按精确哈希复用2026-12-04T02:22:03.519337+00:00的全新缓存模型回归；22项源码边界检查完成于2026-12-04T02:33:33.488302+00:00，其131个可达编译输入保持原哈希。这里记录的是增量证明检查，并未重新执行源码fixtures或建立原矩阵Post/逐Pre非空洞性。
-
-源码/控制历史代数扩展于2026-12-04T04:19:31.724401+00:00通过当前Proof入口与全项目传递公理审计；本批18个源码模块均按固定哈希逐项检查。底层完整模型回归仍为stage576，既有22项源码边界结果通过131个可达编译输入的哈希复核复用；这是增量证明验证，并非新空缓存全量回归。原矩阵Post和逐Pre共同非空洞性仍未完成。
-
-实际WGMMA集体代次与源码迭代对应于2026-12-04T04:39:16.007922+00:00通过固定哈希源码检查、当前Proof入口与全项目标准三项公理审计。验证仍为完整模型stage576和公开证明前缀stage628之上的增量检查；既有源码fixtures按131个可达输入哈希复用，没有新GPU运行或新异步测试程序。
-
-CTA源码序号与原barrierSW连接于2026-12-04T05:16:29.400198+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage642；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
-
-带实际加载T局部范围的消费者wait/tile phase对应于2026-12-04T05:36:15.370522+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage663；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
-
-参数只读及同图启用内存公理下的原Pre/wait连接于2026-12-04T06:13:35.619463+00:00通过固定哈希增量源码检查、当前Proof入口与全项目标准三项公理审计。沿用明确记录的完整模型stage576及公开证明前缀stage679；22项source fixtures按131个可达编译输入哈希复用，未重新执行，也未新增异步测试、Observer或存在性见证。
-
-输出来源与条件化输入/map恢复于2026-12-04T06:41:31.407888+00:00通过12份固定哈希正向证明源码、更新后的Proof入口和全项目标准公理审计723。完整模型stage576/公开前缀700继续按源码哈希保留；22项source fixtures的131个可达编译输入未变，未重新运行。这不是空缓存全量重建。
-
-全循环map寄存器与refill map读取于2026-12-04T06:48:56.300265+00:00通过3份固定哈希正向源码、Proof入口与全项目标准公理审计728；完整576/公开723及source fixtures按哈希保留。
-
-TMA实际矩阵数据于2026-12-04T07:35:37.107180+00:00通过14份固定哈希正向证明源码、当前Proof入口与全项目标准公理审计750；沿用完整576/公开728及source fixtures的相同源码哈希前缀，不是空缓存全量重建。
-
-实际TMA调用、原矩阵写入和自身完成端点/控制历史于2026-12-04T08:11:12.368312+00:00通过5份固定哈希正向证明、当前Proof入口与全项目标准公理审计763；完整576/公开750及source fixtures按源码哈希保留。这是增量检查，不是空缓存全量回归。
+论文报告98条指令，本源码为68条独立重建，没有作者源码身份或逐条一致声明。完整 PTX/ISA 对应、CUDA tensor-map 二进制编码、IEEE舍入、UB-freedom、一般终止性和GPU硬件对应均未认证。

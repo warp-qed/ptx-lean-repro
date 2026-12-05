@@ -13,25 +13,17 @@ theorem consistent_data_parameters (p : Params) (profile : MachineProfile) (init
     (score0 score1 : Fin p.n.toNat → ℝ) (pre : Pre p initial score0 score1)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
-    (d : ThreadData) (hd : d.valid p thread) (ha : d.oracleAnswers (e.execution.oracle thread)) :
+    (d : ThreadData) (hd : d.valid p thread) (ha : d.launchAndQueries p (e.execution.oracle thread)) :
     d.leftPtr=p.score0 ∧ d.rightPtr=p.score1 ∧ d.outputPtr=p.route ∧ d.n=p.n := by
   refine ⟨?_,?_,?_,?_⟩
   · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha.1 0).trans (congrArg OracleValue.scalar hd.1)).symm.trans
-      (consistent_parameter_score0 p profile initial score0 score1 pre e consistent complete thread)
+    exact hd.1.symm.trans (ha.1 0)
   · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha.1 1).trans (congrArg OracleValue.scalar hd.2.1)).symm.trans
-      (consistent_parameter_score1 p profile initial score0 score1 pre e consistent complete thread)
+    exact hd.2.1.symm.trans (ha.1 1)
   · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha.1 2).trans (congrArg OracleValue.scalar hd.2.2.1)).symm.trans
-      (consistent_parameter_route p profile initial score0 score1 pre e consistent complete thread)
+    exact hd.2.2.1.symm.trans (ha.1 2)
   · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha.1 3).trans (congrArg OracleValue.scalar hd.2.2.2.1)).symm.trans
-      (consistent_parameter_n p profile initial score0 score1 pre e consistent complete thread)
+    exact hd.2.2.2.1.symm.trans (ha.1 3)
 
 def elementAddress (p : Params) (buffer : Buffer) (i : Nat) : BitVec 64 :=
   p.pointer buffer+BitVec.ofNat 64 (4*i)

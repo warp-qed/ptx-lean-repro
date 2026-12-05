@@ -23,7 +23,7 @@ def memory : MemoryEnvironment :=
       else if 16 ≤ a.offset.toNat ∧ a.offset.toNat < 24 then some ⟨0,a.offset.toNat-16⟩
       else none
     | .shared owner => if owner=thread.cta ∧ a.offset.toNat < 8 then some ⟨1,a.offset.toNat⟩ else none
-    | _ => none⟩
+    | _ => none,fun _ => none⟩
 def inputBytes : Fin 8 → SymbolicByte := integerBytes 8 (0 : BitVec 64)
 def staleValue : BitVec 64 := 99
 def staleBytes : Fin 8 → SymbolicByte := integerBytes 8 staleValue
@@ -96,7 +96,7 @@ theorem actual_load : afterCopy.evalLoad geometry coord memory oracle loadSpec=.
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 staleValue)=some ⟨8,by decide,staleBytes⟩ := rfl
   have ha := load_access_valid
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterCopy,state,MachineState.initial,MachineState.advance,

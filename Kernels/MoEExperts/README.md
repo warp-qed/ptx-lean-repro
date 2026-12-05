@@ -1,65 +1,18 @@
-# MoEExperts：两个专家的线性层
+# MoEExperts
 
-本目录保存三 Kernel MoE 的第二阶段。实际 54 条 PTX 的完整 D 次 FMA 循环、未选中专家写零、越界退出都已连接统一公共模型。全称正确性、每个原 Pre 的同图一致且完成执行、独立 Pre 实例及全局 frame 已通过专项整合检查；当前公开工作树的完整隔离回归已通过（2026-12-03T19:46:32.517778+00:00）。
+每个 token 根据 route 选择两个专家中的一个。有效线程按专家、token 和输出列定位输出：选中专家计算完整内积，未选中专家写入 0。每个输出为 X 的一行与对应专家权重的一列之积；支持原始 Pre 中任意 N、D、H，包含 D=0。
 
-## 计算与线程映射
+实际 PTX、源 AST、公共模型实例、原始 Pre/Post 及全部专用证明保存在本目录。入口参数为 Route、X、W0、W1、E0、E1 六个指针及 N、D、H 三个维度，共 60 字节。ld.param 从固定 host 映像直接解码，保留实际事件与时钟，不消费 Oracle；路由读取使用数据查询 0，第 k 轮输入与权重读取使用 1+2*k、2+2*k。
 
-Route 为长度 N 的 u32 专家编号，X 为 N×D 输入，W0/W1 为两个 D×H 权重矩阵，E0/E1 为两个 N×H 输出。规约是：
+证明顺序：
 
-\[
-E_{e,i,j}=
-\begin{cases}
-\sum_{k=0}^{D-1}X_{i,k}W_{e,k,j},&e=Route_i,\\
-0,&e\ne Route_i.
-\end{cases}
-\]
+1. Proof/Admission/MemoryRegime/MemoryOrigin/MemoryGraph 检查源程序、ABI、准入及任意实际执行的访存结构。
+2. ParameterFoundationProof 定义参数槽和唯一的参数记录；DirectParameterProof 证明任意 Oracle 下真实参数前缀，ParameterGraph 保留这些实际事件的图上来源。
+3. Coordinate/ExpertCoordinate/Guard/Route/Initialization/Dot/Run 系列处理三维线程、边界、路由分支与全部内积轮次，分类任意完成的实际执行。
+4. ThreadData/InputValue/HistoryProduct/OutputValue/Correctness 系列从同图公共内存规则恢复输入与路由，将实际输出连接到原始 Post。
+5. Constructive 与 Witness 系列构造同一完成候选及全部 22 项 CandidateConstraints，证明逐原始 Pre 联合非空洞性。
+6. PreSatisfiabilityProof 给出具体 Pre 实例；FrameProof 证明未修改全局字节，为顺序组合交接提供依据。
 
-grid.z=2、block.z=1，blockIdx.z 选择专家 e。x/y 两个方向计算输出列和 token 行，每个有效线程负责一个 (e,i,j)。行列越界时退出；D=0 时点积为空和，结果为零。
+Certificate.lean 导出全称正确性、逐 Pre 联合非空洞性、联合定理及 Pre 可满足性。旧参数 Oracle 恢复模块和见证 Oracle 参数头部已删除；没有增加 Pre 条件、缩小循环长度或改变 PTX。
 
-## PTX 实现
-
-[kernel.ptx](kernel.ptx) 含 54 条指令，所有循环和分支均在文件中。[Ptx.lean](Ptx.lean) 保留完整源码 AST；[Proof.lean](Proof.lean) 检查译码、指令数、60 字节 ABI 和统一准入。
-
-九个参数为 Route/X/W0/W1/E0/E1 六个 u64 指针以及 N/D/H 三个 u32。程序选择专家权重和输出指针，读取路由，先将累加器置零。路由不匹配时直接写零；匹配时逐 k 读取 X 和权重、执行 fma.rn.f32、推进地址和计数器，循环后写回。
-
-实际执行分四类：行越界、列越界、有效但未选中专家、有效且选中专家。最后一类保留 D 次真实循环；其他三类也包含在全称定理及存在性构造内。
-
-## 规约与适用范围
-
-[Kernel.lean](Kernel.lean) 给出完整程序与 Pre/Post。Pre 描述两个专家的二维输出覆盖、坐标不溢出、九缓冲区 arena 的有效性、参数字节、路由编号与实数输入/权重字节。
-
-全部布局属于 MoE 这个应用，定义在 [MoEPipeline](../MoEPipeline/README.md)。本 Kernel 的参数、线程映射、状态、源码和专用证明均保留在本目录。全称证明不固定 Oracle；只有存在性证明选择用于构造见证的读值。
-
-## 证明过程
-
-1. MemoryRegimeProof、MemoryOriginProof、MemoryGraphProof 将任意实际有限执行的访存形状、事件归属和退出时钟接到统一图，证明完整执行的 noMixedSizeRace。这一步不先假定 Oracle 参数等于预期值，因此参数恢复不循环依赖自己。
-2. ParameterProof、ParameterGraphProof、ParameterByteProof、ParameterValueProof 从真实参数加载及统一 Consistent 的同一个见证恢复九个 ABI 参数。CoordinateProof、CoordinateRunRules、ExpertCoordinateProof 和 GuardProof 接着确定 (e,i,j) 与实际分支。
-3. 同目录的循环证明从真实状态建立地址、计数器和累加器不变式。第 k 次迭代前，累加器为前 k 项点积，输入指针为 X 的 (i,k)，权重指针为 W_e 的 (k,j)。读操作及 FMA 都由公共 step 执行。
-4. 实际事件分类证明所有写只落入 E0/E1 的物理分配 7/8。Route、X 和权重无人写入，故同一个一致性见证把真实读取绑定到原 Pre 中的输入；从而循环不变式给出选中专家的点积，另一专家写零。
-5. 输出线程映射的唯一性给出每个输出唯一的写事件。公共 API 完成因果和 Observer 读值引理把该写的字节值传到最终观察。最终入口为 [CorrectnessProof.lean](CorrectnessProof.lean) 的 universal_correctness。
-
-\[
-Pre \land Consistent(e)\land Complete(e)
-\Longrightarrow Post(observe(e)).
-\]
-
-这里的 Consistent 是公共定义，所有 22 项 CandidateConstraints 均保留；没有用较弱的组件谓词替代最终结论。
-
-## 存在性与附加结论
-
-[NonvacuityProof.lean](NonvacuityProof.lean) 的 joint_nonvacuity 对每个满足原 Pre 的启动，构造实际有限线程运行、有效全局观察域及同一候选上的完整一致性见证。构造覆盖全部四类控制路径，并逐项证明 22 项约束；正确性和非空洞性由 correctness_and_nonvacuity 合并。
-
-[PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean) 的 demo_pre_satisfiable 接受任意合法路由、输入和权重，给出 N=3、D=2、H=2 的原 Pre 实例。两个专家 CTA 各含 4×4 个线程，其中包含实际越界线程。这是 Pre 非空的独立证明，不把一个固定输入当作全称正确性。
-
-[FrameProof.lean](FrameProof.lean) 证明物理分配 7/8 外全部已分配全局字节保持原值，供后继阶段交接使用。
-
-## 验证记录与边界
-
-完整源码与证明的冻结整合检查已通过，依赖仅含标准 propext、Classical.choice、Quot.sound；公开完整隔离回归已通过（2026-12-03T19:46:32.517778+00:00）。机器可读记录见根目录 validation.json。
-
-~~~bash
-bash scripts/run.sh python -I Kernels/MoEExperts/export_kernel.py --check
-bash scripts/check.sh
-~~~
-
-这是按论文应用描述独立重建的源码，采用精确实数浮点抽象。没有声明与作者未公开 PTX 逐条相同，也没有完成硬件执行、IEEE 误差、UB-freedom、一般终止性或完整 PTX 语义对应认证。
+检查记录：[直接参数模型证书](../../References/moeexperts-direct-parameter-check.json)。完整论文模型及实际三阶段 MoE 组合的本轮验证仍未完成。

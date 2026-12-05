@@ -31,19 +31,19 @@ theorem consistent_initial_loop_entry (p : Params) (profile : MachineProfile) (i
     (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat),
-      let start:=runState p profile thread (e.execution.oracle thread) 35
+      let start:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 35
       start.pc=35 ∧ start.status=.running ∧
       LoopRegisters p alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ 0 start := by
-  let start:=runState p profile thread (e.execution.oracle thread) 8
+  let start:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 8
   have hkey:=active_keys_nonzero p initial q k v alpha pre thread hrow hcol
   have hr:=active_row_lt p thread pre.rowNoWrap hrow
   have hc:=active_col_lt p thread pre.colNoWrap hcol
   refine ⟨hr,hc,?_⟩
   dsimp only
-  obtain ⟨hp,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+  obtain ⟨hp,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hstate:=consistent_initial_prefix p profile initial q k v alpha pre e consistent complete thread hrow hcol 13 (by omega)
-  change runState p profile thread (e.execution.oracle thread) 35=initialPrefix p thread start 13 at hstate
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) 35=initialPrefix p thread start 13 at hstate
   have initFrame:=initial_prefix_frame p thread start 13 (by omega)
   have coordinates:=coordinate_prefix_frame p thread start 8 (by omega)
   have initPC : (initialPrefix p thread start 13).pc=35 := by
@@ -87,7 +87,7 @@ theorem consistent_active_to_division (p : Params) (profile : MachineProfile) (i
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) (finish : MachineState)
       (maximum : ℝ),
-      runState p profile thread (e.execution.oracle thread) (loopTime p p.n.toNat+2)=finish ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (loopTime p p.n.toNat+2)=finish ∧
       finish.pc=71 ∧ finish.status=.running ∧
       finish.registers 25=some (.real .f32
         (FlashAttention.normalizer (scoresFor p q k alpha ⟨row p thread,hr⟩) p.n.toNat maximum)) ∧

@@ -56,12 +56,12 @@ theorem initial_source_fetch (i : Fin 13) :
     program[22+i.val]?=some ⟨none,.scalar (initialOpcode i)⟩ := by
   fin_cases i <;> rfl
 
-theorem actual_initial_step (p : Params) (profile : MachineProfile)
+theorem actual_initial_step {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (alpha : ℝ)
     (hparams : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterExpectedValue p alpha slot))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false)
     (hkey : keyZero p.n=false) (i : Fin 13) :
-    (initialPrefix p thread s i.val).evalOpcode (geometry p) thread profile (memory p) O
+    (initialPrefix p thread s i.val).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (initialOpcode i))=.ok (initialPrefix p thread s (i.val+1)) := by
   have hq : s.registers 11=some (.bits 64 p.q):=hparams 0
   have hk : s.registers 12=some (.bits 64 p.k):=hparams 1
@@ -102,14 +102,14 @@ theorem initial_prefix_frame (p : Params) (thread : ThreadCoord (geometry p))
     simp only [initialPrefix,hlt,reduceDIte,MachineState.write,MachineState.advance]
     exact ⟨by omega,hs,hq,by omega,he⟩
 
-theorem initial_prefix_of_dispatch (p : Params) (profile : MachineProfile)
+theorem initial_prefix_of_dispatch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (alpha : ℝ)
     (hpc : s.pc=8) (hs : s.status=.running)
     (hparams : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterExpectedValue p alpha slot))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false)
     (hkey : keyZero p.n=false)
-    (h22 : runState p profile thread O 22=afterKeyGuard p thread s p.m p.d p.n) :
-    ∀ count,count≤13 → runState p profile thread O (22+count)=initialPrefix p thread s count := by
+    (h22 : runState (initial:=initial) p profile thread O 22=afterKeyGuard p thread s p.m p.d p.n) :
+    ∀ count,count≤13 → runState (initial:=initial) p profile thread O (22+count)=initialPrefix p thread s count := by
   have coordinates:=coordinate_prefix_frame p thread s 8 (by decide)
   have baseStatus : (afterKeyGuard p thread s p.m p.d p.n).status=.running := by
     simpa only [afterKeyGuard,hkey,Bool.false_eq_true,reduceIte,afterKeyCompare,
@@ -126,11 +126,11 @@ theorem initial_prefix_of_dispatch (p : Params) (profile : MachineProfile)
   | succ count ih=>
     let i : Fin 13:=⟨count,by omega⟩
     have frame:=initial_prefix_frame p thread s count (by omega)
-    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (22+count)
+    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (22+count)
       (initialPrefix p thread s count) (initialPrefix p thread s (count+1))
       (.scalar (initialOpcode i)) (ih (by omega)) (frame.2.1.trans baseStatus)
       (by rw [frame.1,basePC];exact initial_source_fetch i)
-      (actual_initial_step p profile thread O s alpha hparams hrow hcol hkey i)
+      (actual_initial_step (initial:=initial) p profile thread O s alpha hparams hrow hcol hkey i)
 
 theorem consistent_initial_prefix (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
@@ -138,11 +138,11 @@ theorem consistent_initial_prefix (p : Params) (profile : MachineProfile) (initi
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
-    ∀ count,count≤13 → runState p profile thread (e.execution.oracle thread) (22+count)=
-      initialPrefix p thread (runState p profile thread (e.execution.oracle thread) 8) count := by
-  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+    ∀ count,count≤13 → runState (initial:=initial) p profile thread (e.execution.oracle thread) (22+count)=
+      initialPrefix p thread (runState (initial:=initial) p profile thread (e.execution.oracle thread) 8) count := by
+  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
-  exact initial_prefix_of_dispatch p profile thread (e.execution.oracle thread) _ alpha hpc hs
+  exact initial_prefix_of_dispatch (initial:=initial) p profile thread (e.execution.oracle thread) _ alpha hpc hs
     (consistent_parameter_registers p profile initial q k v alpha pre e consistent complete thread)
     hrow hcol (active_keys_nonzero p initial q k v alpha pre thread hrow hcol)
     (consistent_key_guard p profile initial q k v alpha pre e consistent complete thread hrow hcol)

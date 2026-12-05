@@ -2,10 +2,10 @@ import Kernels.FlashAttention.InputValueProof
 namespace FlashAttention.Dot
 open PTX.Model
 
-theorem run_iteration_of_data (p : Params) (profile : MachineProfile)
+theorem run_iteration_of_data {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (current : Nat) (s : MachineState)
     (k : BitVec 32) (j : Nat) (acc : ℝ) (aPtr bPtr : BitVec 64)
-    (hcurrent : runState p profile thread O current=s)
+    (hcurrent : runState (initial:=initial) p profile thread O current=s)
     (hpc : s.pc=41) (hs : s.status=.running) (hj : j<k.toNat)
     (hjreg : s.registers 10=some (.bits 32 (BitVec.ofNat 32 j)))
     (hk : s.registers 3=some (.bits 32 k))
@@ -15,15 +15,15 @@ theorem run_iteration_of_data (p : Params) (profile : MachineProfile)
     (data : IterationData)
     (oracleA : O s.query=.scalar (.real .f32 data.q))
     (oracleB : O (s.query+1)=.scalar (.real .f32 data.k))
-    (accessA : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global aPtr
+    (accessA : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global aPtr
       ⟨4,by decide,realBytes .f32 data.q⟩ 4=.ok data.readA)
-    (accessB : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global bPtr
+    (accessB : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global bPtr
       ⟨4,by decide,realBytes .f32 data.k⟩ 4=.ok data.readB) :
-    runState p profile thread O (current+9)=iterationResult p thread s k j data acc aPtr bPtr := by
+    runState (initial:=initial) p profile thread O (current+9)=iterationResult p thread s k j data acc aPtr bPtr := by
   let guard := loopGuarded s k j
   have hactive := loop_guard_active k j hj
-  have hguard : runState p profile thread O (current+2)=guard :=
-    loop_guard_of_prefix p profile thread O s k j current hpc hs hjreg hk hcurrent
+  have hguard : runState (initial:=initial) p profile thread O (current+2)=guard :=
+    loop_guard_of_prefix (initial:=initial) p profile thread O s k j current hpc hs hjreg hk hcurrent
   have hgs : guard.status=.running := by
     simp [guard,loopGuarded,hactive,loopCompared,MachineState.write,MachineState.advance,hs]
   have hgp : guard.pc=43 := by
@@ -38,12 +38,12 @@ theorem run_iteration_of_data (p : Params) (profile : MachineProfile)
   let b:=data.k
   let readA:=data.readA
   let readB:=data.readB
-  have evalA:=actual_input_load p thread guard O .q aPtr a readA
+  have evalA:=actual_input_load (initial:=initial) p thread guard O .q aPtr a readA
     (input_pointer_of_register p thread guard .q aPtr hga)
     (by simpa only [hgq] using oracleA) accessA
-  have hrunA : runState p profile thread O (current+3)=
+  have hrunA : runState (initial:=initial) p profile thread O (current+3)=
       inputReadResult p thread guard .q a readA :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+2)
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+2)
       guard (inputReadResult p thread guard .q a readA) (.load (inputLoad .q))
       hguard hgs (by rw [hgp];exact input_source_fetch .q) evalA
   let sa := inputReadResult p thread guard .q a readA
@@ -57,12 +57,12 @@ theorem run_iteration_of_data (p : Params) (profile : MachineProfile)
     rw [hgq]
   have hsaB : sa.registers 20=some (.bits 64 bPtr) :=
     (input_read_register_frame p thread guard .q a readA 20 (by decide)).trans hgb
-  have evalB:=actual_input_load p thread sa O .k bPtr b readB
+  have evalB:=actual_input_load (initial:=initial) p thread sa O .k bPtr b readB
     (input_pointer_of_register p thread sa .k bPtr hsaB)
     (by simpa only [hsaQuery] using oracleB) accessB
-  have hrunB : runState p profile thread O (current+4)=
+  have hrunB : runState (initial:=initial) p profile thread O (current+4)=
       inputReadResult p thread sa .k b readB :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+3)
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+3)
       sa (inputReadResult p thread sa .k b readB) (.load (inputLoad .k))
       hrunA hsaStatus (by rw [hsaPC];exact input_source_fetch .k) evalB
   let sb := inputReadResult p thread sa .k b readB
@@ -80,25 +80,25 @@ theorem run_iteration_of_data (p : Params) (profile : MachineProfile)
       sb.registers r=s.registers r := by
     simp [sb,sa,inputReadResult,inputLoad,guard,loopGuarded,hactive,loopCompared,
       MachineState.write,MachineState.advance,MachineState.emitMemory,PTX.put,h0,h19,h20]
-  have htail := tail_run_of_reads p profile thread O sb a b acc aPtr bPtr j (current+4)
+  have htail := tail_run_of_reads (initial:=initial) p profile thread O sb a b acc aPtr bPtr j (current+4)
     hsbPC hsbStatus hsbA hsbB
     ((unchanged 27 (by decide) (by decide) (by decide)).trans hacc)
     ((unchanged 19 (by decide) (by decide) (by decide)).trans hpa)
     ((unchanged 20 (by decide) (by decide) (by decide)).trans hpb)
     ((unchanged 10 (by decide) (by decide) (by decide)).trans hjreg) hrunB 5 (by decide)
-  change runState p profile thread O (current+9)=tailPrefix sb a b acc aPtr bPtr j 5 at htail
+  change runState (initial:=initial) p profile thread O (current+9)=tailPrefix sb a b acc aPtr bPtr j 5 at htail
   exact htail
 
 
 -- ForwardHistory
-theorem run_history_of_valid (p : Params) (profile : MachineProfile)
+theorem run_history_of_valid {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (entryStep : Nat) (entry : MachineState)
     (k : BitVec 32) (a0 b0 : BitVec 64)
     (base : LoopInvariant entry k 0 0 a0 b0)
-    (runEntry : runState p profile thread O entryStep=entry)
+    (runEntry : runState (initial:=initial) p profile thread O entryStep=entry)
     (history : List IterationData)
-    (valid : HistoryValid p thread O entry k a0 b0 history) :
-    runState p profile thread O (entryStep+9*history.length)=historyState p thread entry k a0 b0 history := by
+    (valid : HistoryValid (initial:=initial) p thread O entry k a0 b0 history) :
+    runState (initial:=initial) p profile thread O (entryStep+9*history.length)=historyState p thread entry k a0 b0 history := by
   revert valid
   induction history with
   | nil=>
@@ -107,9 +107,9 @@ theorem run_history_of_valid (p : Params) (profile : MachineProfile)
   | cons data earlier ih=>
     intro valid
     obtain ⟨previousValid,hlt,hoa,hob,haccessA,haccessB⟩:=valid
-    have invariant:=history_invariant p thread O entry k a0 b0 base earlier previousValid
+    have invariant:=history_invariant (initial:=initial) p thread O entry k a0 b0 base earlier previousValid
     have previousRun:=ih previousValid
-    have next:=run_iteration_of_data p profile thread O (entryStep+9*earlier.length)
+    have next:=run_iteration_of_data (initial:=initial) p profile thread O (entryStep+9*earlier.length)
       (historyState p thread entry k a0 b0 earlier)
       k earlier.length (historyAccumulator earlier)
       (pointerAfter a0 4 earlier.length) (pointerAfter b0 4 earlier.length) 
@@ -196,7 +196,7 @@ theorem consistent_history_dot (p : Params) (profile : MachineProfile) (initial 
     (thread : ThreadCoord (geometry p)) (entry : MachineState)
     (r : Fin p.m.toNat) (key : Fin p.n.toNat)
     (history : List IterationData)
-    (valid : HistoryValid p thread (e.execution.oracle thread) entry p.d
+    (valid : HistoryValid (initial:=initial) p thread (e.execution.oracle thread) entry p.d
       (elementAddress p .q (r.val*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) history)
     (hEvents : ∀ event∈historyEvents p thread entry.instruction history,
       ∃ id : Nat,e.events[id]?=some event) :
@@ -211,11 +211,11 @@ theorem consistent_history_dot (p : Params) (profile : MachineProfile) (initial 
     obtain ⟨previousValid,hlt,hoa,hob,haccessA,haccessB⟩:=valid
     have hia : r.val*p.d.toNat+earlier.length<p.elements .q:=matrix_cell_lt r.isLt hlt
     have hib : key.val*p.d.toNat+earlier.length<p.elements .k:=matrix_cell_lt key.isLt hlt
-    have haActual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    have haActual : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
         (elementAddress p .q (r.val*p.d.toNat+earlier.length))
         ⟨4,by decide,realBytes .f32 data.q⟩ 4=.ok data.readA := by
       simpa only [pointer_after_cell] using haccessA
-    have hbActual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    have hbActual : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
         (elementAddress p .k (key.val*p.d.toNat+earlier.length))
         ⟨4,by decide,realBytes .f32 data.k⟩ 4=.ok data.readB := by
       simpa only [pointer_after_cell] using haccessB
@@ -254,22 +254,22 @@ theorem actual_history_events_in_observed (p : Params) (profile : MachineProfile
     (thread : ThreadCoord (geometry p)) (entryStep : Nat) (entry : MachineState)
     (dimension : BitVec 32) (q0 k0 : BitVec 64)
     (base : LoopInvariant entry dimension 0 0 q0 k0)
-    (runEntry : runState p profile thread (e.execution.oracle thread) entryStep=entry)
+    (runEntry : runState (initial:=initial) p profile thread (e.execution.oracle thread) entryStep=entry)
     (history : List IterationData)
-    (valid : HistoryValid p thread (e.execution.oracle thread) entry dimension q0 k0 history) :
+    (valid : HistoryValid (initial:=initial) p thread (e.execution.oracle thread) entry dimension q0 k0 history) :
     ∀ event∈historyEvents p thread entry.instruction history,∃ id : Nat,e.events[id]?=some event := by
-  have hrun:=run_history_of_valid p profile thread (e.execution.oracle thread) entryStep entry
+  have hrun:=run_history_of_valid (initial:=initial) p profile thread (e.execution.oracle thread) entryStep entry
     dimension q0 k0 base runEntry history valid
-  have invariant:=history_invariant p thread (e.execution.oracle thread) entry dimension q0 k0 base history valid
-  have running : (runState p profile thread (e.execution.oracle thread) (entryStep+9*history.length)).status=.running := by
+  have invariant:=history_invariant (initial:=initial) p thread (e.execution.oracle thread) entry dimension q0 k0 base history valid
+  have running : (runState (initial:=initial) p profile thread (e.execution.oracle thread) (entryStep+9*history.length)).status=.running := by
     rw [hrun];exact invariant.running
-  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory p)
+  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) (e.execution.steps thread) (entryStep+9*history.length) (complete thread) running
   intro event hmem
-  have hp : event∈(runState p profile thread (e.execution.oracle thread) (entryStep+9*history.length)).events := by
+  have hp : event∈(runState (initial:=initial) p profile thread (e.execution.oracle thread) (entryStep+9*history.length)).events := by
     rw [hrun,history_events p thread (e.execution.oracle thread) entry dimension q0 k0 history valid]
     exact List.mem_append_right _ hmem
-  have ht:=MachineState.run_event_mem_of_le program (geometry p) thread profile (memory p)
+  have ht:=MachineState.run_event_mem_of_le program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) consistent.1.instructions (entryStep+9*history.length)
     (e.execution.steps thread) (by omega) event hp
   exact List.mem_iff_getElem?.mp (raw_event_in_observed p profile initial e event
@@ -284,14 +284,14 @@ theorem consistent_complete_dot (p : Params) (profile : MachineProfile) (initial
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (entryStep : Nat) (entry : MachineState)
     (r : Fin p.m.toNat) (key : Fin p.n.toNat)
-    (runEntry : runState p profile thread (e.execution.oracle thread) entryStep=entry)
+    (runEntry : runState (initial:=initial) p profile thread (e.execution.oracle thread) entryStep=entry)
     (base : LoopInvariant entry p.d 0 0
       (elementAddress p .q (r.val*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat))) :
     ∃ history : List IterationData,
       history.length=p.d.toNat ∧
-      HistoryValid p thread (e.execution.oracle thread) entry p.d
+      HistoryValid (initial:=initial) p thread (e.execution.oracle thread) entry p.d
         (elementAddress p .q (r.val*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) history ∧
-      runState p profile thread (e.execution.oracle thread) (entryStep+9*p.d.toNat+2)=
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (entryStep+9*p.d.toNat+2)=
         loopGuarded (historyState p thread entry p.d
           (elementAddress p .q (r.val*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) history) p.d p.d.toNat ∧
       (loopGuarded (historyState p thread entry p.d
@@ -299,7 +299,7 @@ theorem consistent_complete_dot (p : Params) (profile : MachineProfile) (initial
       (loopGuarded (historyState p thread entry p.d
           (elementAddress p .q (r.val*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) history) p.d p.d.toNat).registers 27=
         some (.real .f32 (dot p q k r key)) := by
-  obtain ⟨history,hlen,hvalid,hrun,hpc,hacc⟩:=complete_dot_to_score p profile thread
+  obtain ⟨history,hlen,hvalid,hrun,hpc,hacc⟩:=complete_dot_to_score (initial:=initial) p profile thread
     (e.execution.oracle thread) (e.execution.steps thread) entryStep entry p.d
     (elementAddress p .q (r.val*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat))
     (complete thread) runEntry base

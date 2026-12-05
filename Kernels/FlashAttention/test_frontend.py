@@ -14,6 +14,6 @@ def main():
     assert sum(s.opcode=="ex2.approx.f32" for s in body)==2
     assert sum(s.opcode=="div.rn.f32" for s in body)==1
     assert body[-1].opcode=="ret"
-    print("FlashAttention: independent source structure checked; full kernel proof unfinished.")
+    print("FlashAttention: independent source structure checked; Lean proof status is checked separately.")
 if __name__=="__main__":
     main()

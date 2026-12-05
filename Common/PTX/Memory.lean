@@ -1,5 +1,6 @@
 import Common.PTX.Machine
 import Common.PTX.Addressing
+import Common.PTX.ParameterInput
 
 namespace PTX.Model
 
@@ -24,6 +25,7 @@ structure ScalarStore where
 structure MemoryEnvironment where
   addressing : AddressModel
   layout : Layout
+  entryParameters : EntryParameterImage := fun _=>none
 
 /-- PTX 9.4 §§9.7.10.1–9.7.10.2: strong ordinary accesses require
 resolved global/shared storage; volatile also permits local storage. Checking
@@ -98,15 +100,46 @@ def emitMemory (s : MachineState) (geometry : LaunchGeometry)
       { origin := .program ⟨geometry.threadId thread, s.instruction, 0, 0⟩
         kind := .memory operation }] }
 
-/-- A load queries the oracle and emits read bytes. It does not read a mutable
-global heap or sequentially execute other GPU threads. -/
+/-- Kernel entry parameters are fixed launch input data. Ordinary memory
+reads retain the original oracle-based weak-memory semantics. There is no
+parameter oracle mode, missing-input fallback, or later consistency filter. -/
+noncomputable def readLoadValue (environment : MemoryEnvironment) (thread : ThreadId)
+    (oracle : Oracle) (query : Nat) (space : AddressSpace) (raw : BitVec 64)
+    (type : ScalarType) : Except MachineFault Scalar := do
+  if space=.param then
+    let address←match environment.addressing.resolve thread .param raw with
+      | some address=>pure address
+      | none=>throw (.memory "unresolved kernel parameter address")
+    match address.space with
+    | .kernelParam ..=>
+      match EntryParameters.readValue environment.entryParameters address type with
+      | some (value,_)=>pure value
+      | none=>throw (.memory "missing or malformed kernel launch parameter")
+    | _=>throw (.memory "ld.param requires kernel parameter storage")
+  else
+    (readOracle oracle query >>= requireType type).mapError (fun _=>.oracleType)
+
+/-- Only an actual ordinary-memory oracle query advances the query cursor.
+A parameter read still emits its real memory event and advances the PC/clock. -/
+def loadNextQuery (space : AddressSpace) (query : Nat) : Nat :=
+  if space=.param then query else query+1
+
+theorem readLoadValue_parameter_oracle_irrelevant (environment : MemoryEnvironment) (thread : ThreadId)
+    (first second : Oracle) (firstQuery secondQuery : Nat) (raw : BitVec 64) (type : ScalarType) :
+    readLoadValue environment thread first firstQuery .param raw type=
+      readLoadValue environment thread second secondQuery .param raw type := rfl
+
+#print axioms readLoadValue_parameter_oracle_irrelevant
+
+/-- Direct entry input reads and oracle-driven ordinary reads share the
+same address, scalar-footprint, event and register machinery. -/
 noncomputable def evalLoad (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (load : ScalarLoad) : Except MachineFault MachineState := by
   classical
   exact do
     let raw ← s.memoryPointer geometry thread load.address
-    let result ← (readOracle oracle s.query >>= requireType load.type).mapError (fun _ => .oracleType)
+    let result ← readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type
     let encoded ← match encodeMemoryValue load.type result with
       | some bytes => pure bytes
       | none => throw .oracleType
@@ -125,8 +158,20 @@ noncomputable def evalLoad (s : MachineState) (geometry : LaunchGeometry)
         write := none }
     if operation.wellFormed then
       let state := (s.emitMemory geometry thread operation).advance
-      return ({ state with query := s.query + 1 }).write load.dst result
+      return ({ state with query := loadNextQuery load.space s.query }).write load.dst result
     else throw (.memory "illegal load semantics or scope")
+
+/-- Entire ld.param evaluation is independent of the oracle. Its real
+memory event, register update, PC and instruction clock are retained. -/
+theorem evalLoad_parameter_oracle_irrelevant (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (first second : Oracle)
+    (load : ScalarLoad) (parameter : load.space=.param) :
+    s.evalLoad geometry thread environment first load=s.evalLoad geometry thread environment second load := by
+  rcases load with ⟨type,space,attributes,dst,address⟩
+  cases parameter
+  rfl
+
+#print axioms evalLoad_parameter_oracle_irrelevant
 
 noncomputable def evalStore (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)

@@ -8,7 +8,7 @@ inductive ThreadOutcome where
   | inactive
   | active (left right : ℝ) (read0 read1 write : MemoryAccess SymbolicByte)
 structure ThreadData where
-  answers : ∀ slot,ParameterAnswer slot
+  answers : ∀ slot,ParameterArgument slot
   leftPtr : BitVec 64
   rightPtr : BitVec 64
   outputPtr : BitVec 64
@@ -32,11 +32,11 @@ def ThreadData.valid (d : ThreadData) (p : Params) (thread : ThreadCoord (geomet
     MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
       (d.outputPtr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
       (encodeInteger .w32 (routeWord left right)) 4=.ok write
-def ThreadData.oracleAnswers (d : ThreadData) (O : Oracle) : Prop :=
-  (∀ slot,O slot.val=.scalar (d.answers slot).value) ∧
+def ThreadData.launchAndQueries (d : ThreadData) (p : Params) (O : Oracle) : Prop :=
+  (∀ slot,(d.answers slot).value=(parameterArguments p slot).value) ∧
   match d.outcome with
   | .inactive=>True
-  | .active left right _ _ _=>O 4=.scalar (.real .f32 left) ∧ O 5=.scalar (.real .f32 right)
+  | .active left right _ _ _=>O 0=.scalar (.real .f32 left) ∧ O 1=.scalar (.real .f32 right)
 def ThreadData.exitInstruction (d : ThreadData) : Nat :=
   match d.outcome with | .inactive=>11 | .active ..=>20
 noncomputable def ThreadData.final (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) :
@@ -52,15 +52,15 @@ noncomputable def ThreadData.final (d : ThreadData) (p : Params) (thread : Threa
 theorem complete_thread_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (complete : (runState p profile thread O steps).status=.exited) :
-    ∃ d : ThreadData,d.valid p thread ∧ d.oracleAnswers O ∧
+    ∃ d : ThreadData,d.valid p thread ∧ d.launchAndQueries p O ∧
       runState p profile thread O steps=d.final p thread := by
   obtain ⟨answers,ho,hprefix⟩:=complete_parameter_normal_form p profile thread O steps complete
   obtain ⟨leftPtr,rightPtr,outputPtr,n,hl,hr,hout,hn,branch⟩:=
     complete_run_normal_form p profile thread O steps complete
-  have h0 : (answers 0).value=.bits 64 leftPtr:=OracleValue.scalar.inj ((ho 0).symm.trans hl)
-  have h1 : (answers 1).value=.bits 64 rightPtr:=OracleValue.scalar.inj ((ho 1).symm.trans hr)
-  have h2 : (answers 2).value=.bits 64 outputPtr:=OracleValue.scalar.inj ((ho 2).symm.trans hout)
-  have h3 : (answers 3).value=.bits 32 n:=OracleValue.scalar.inj ((ho 3).symm.trans hn)
+  have h0 : (answers 0).value=.bits 64 leftPtr:=(ho 0).trans hl
+  have h1 : (answers 1).value=.bits 64 rightPtr:=(ho 1).trans hr
+  have h2 : (answers 2).value=.bits 64 outputPtr:=(ho 2).trans hout
+  have h3 : (answers 3).value=.bits 32 n:=(ho 3).trans hn
   rcases branch with ⟨active,bound,final⟩ | ⟨active,left,right,read0,read1,write,o0,o1,ha,hb,hw,bound,final⟩
   · let d : ThreadData:=⟨answers,leftPtr,rightPtr,outputPtr,n,.inactive⟩
     refine ⟨d,⟨h0,h1,h2,h3,active⟩,⟨ho,trivial⟩,?_⟩
@@ -94,7 +94,7 @@ def ThreadData.events (d : ThreadData) (p : Params) (thread : ThreadCoord (geome
   [exitEvent p thread d.exitInstruction]
 
 theorem parameter_prefix_events (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) :
+    (answers : ∀ slot,ParameterArgument slot) :
     (parameterPrefix p thread answers 4).events=
       [⟨.program ⟨(geometry p).threadId thread,0,0,0⟩,.threadStart⟩]++
       (List.finRange 4).map (fun slot=>parameterEvent p thread slot (answers slot).encoded (answers slot).size) := by

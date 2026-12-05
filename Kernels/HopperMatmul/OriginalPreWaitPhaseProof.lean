@@ -5,17 +5,16 @@ open PTX.Model
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 32768
 
-/-- Original launch Pre now supplies the actual loaded bounds, conditional
-on enabling the SAME witness's guarded memory laws. All source iterations'
+/-- Original launch Pre now supplies the actual loaded bounds, from
+the immutable fixed launch parameters. All source iterations'
 successful wait phases follow, including final tiles and arbitrary polling.
 The guard remains a separate obligation; this is not matrix correctness. -/
-theorem graph_original_pre_source_wait_phases_of_enabled_laws
+theorem graph_original_pre_source_wait_phases
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (a : Matrix 64 (inner p)) (b : Matrix (inner p) 8) (pre : Pre p initial a b)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
     (constraints : CandidateConstraints e w) (admitted : KernelAdmitted (kernel p profile initial))
     (complete : e.execution.Complete) (admission : checkFoundationProgram program=.ok ())
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
     (thread : ThreadCoord (geometry p))
     (snapshot : RawExecutionSnapshot p profile thread
       (e.execution.oracle thread) (e.execution.steps thread))
@@ -32,10 +31,8 @@ theorem graph_original_pre_source_wait_phases_of_enabled_laws
         ∀ waitId instruction,
           (w.graph e).event? waitId=some (successfulAcquireEvent p thread counter instruction) →
           instruction+10=clock → w.mbarriers.selectedPhase waitId=counter.toNat/2 := by
-  have sourceWords:=entry_parameters_of_enabled_witness p profile initial a b pre e admitted complete
-    w laws thread snapshot.entry
-  have producerWords:=entry_parameters_of_enabled_witness p profile initial a b pre e admitted complete
-    w laws (coord p 0) producerSnapshot.entry
+  have sourceWords:=entry_parameters_from_launch p profile thread (e.execution.oracle thread) snapshot.entry
+  have producerWords:=entry_parameters_from_launch p profile (coord p 0) (e.execution.oracle (coord p 0)) producerSnapshot.entry
   have positive : 2 ≤ producerSnapshot.entry.tripCount.toNat := by
     rw [producerWords.2.2.2]
     exact pre.atLeastTwoSlices
@@ -50,5 +47,5 @@ theorem graph_original_pre_source_wait_phases_of_enabled_laws
   rw [sourceWords.2.2.2] at tests actual
   exact ⟨log,tests,actual,cta,phases⟩
 
-#print axioms graph_original_pre_source_wait_phases_of_enabled_laws
+#print axioms graph_original_pre_source_wait_phases
 end HopperMatmul

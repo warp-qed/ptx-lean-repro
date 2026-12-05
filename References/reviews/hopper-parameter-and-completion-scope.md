@@ -1,6 +1,6 @@
-# Hopper 参数恢复与完成 scope 的证明边界
+# Hopper 固定入口参数与完成 scope 的证明边界
 
-当前代码仍使用原始 PTX、原始 Pre/Post、原始全局 noMixed guard 和同一张图上的22项 CandidateConstraints；此处没有修改执行语义或准入条件。
+当前代码仍使用原始 PTX、原始 Pre/Post、原始全局 noMixed guard 和同一张图上的22项 CandidateConstraints；入口 ld.param 直接解码固定启动参数，其余读值、内存规则及准入条件保持不变。
 
 ## 已证明的实际路径性质
 
@@ -8,11 +8,11 @@ WriteSpaceBase/Entry/Loop/OutputProof覆盖入口参数读取、初始化、所�
 
 本例layout将ABI字节映射至allocation3，而global/shared写入均无法映射至该allocation。因此参数区无写入，参数读取不被taint。这些结论不假设Oracle读到正确值，也不要求先启用内存公理。
 
-ParameterReadGraphProof定位真实四个ld.param及每个byte的映射。ParameterValueProof在同一见证的EnabledMemoryLaws明确前提下，使用source/value约束及原Pre初始化恢复MapA、MapB、C、T。ParameterPrefixValueProof将其传回真实解释器入口；OriginalPreWaitPhaseProof据原Pre的T≥2和16T≤2^31取得实际T范围，接到已有每轮wait phase=floor(g/2)结果。
+ParameterFoundationProof 构造唯一的固定参数镜像与 ParameterArgument；DirectParameterProof 证明四次实际 ld.param 对任意数据 Oracle 均返回 MapA、MapB、C、T，不消费查询编号。ParameterReadGraphProof 保留对应的真实读事件和逐 byte 映射。ParameterValueProof 仅保留原 Pre 的参数字节条件；ParameterPrefixValueProof 直接得到真实入口寄存器值，无需 Pre、Complete、Consistent 或 EnabledMemoryLaws。OriginalPreWaitPhaseProof 据原 Pre 的 T≥2 和16T≤2^31取得实际 T 范围，接到已有每轮 wait phase=floor(g/2)结果。
 
 ## 尚未闭合的义务
 
-当前没有从原Pre与Consistent推出全局noMixed，也没有无条件启用原本受guard限制的内存规律。条件化参数恢复不能计作完整矩阵证明。逐copy的implicit complete-tx所属phase、数据可见性/reuse、TMA/WGMMA真实输入值、矩阵Post及逐Pre同图一致完整见证仍未完成。
+当前没有从原Pre与Consistent推出全局noMixed，也没有无条件启用原本受guard限制的内存规律。固定参数读取已经消除了入口值恢复对该 guard 的依赖，但不能计作完整矩阵证明。逐copy的implicit complete-tx所属phase、数据可见性/reuse、WGMMA共享输入值、矩阵Post及逐Pre同图一致完整见证仍未完成。
 
 ArrivalWaitPhaseOrderProof与SourceBarrierSynchronizationProof证明真实匹配phase下的源release/acquire同步及CTA scope。TmaCompletionScopeProof用实际issue身份归属证明自身complete-tx的release.cluster覆盖wait的acquire.cta；它不证明该copy已经处于消费者观察的phase，也不向BC添加issue→implicit complete-tx边。
 
@@ -23,3 +23,5 @@ ArrivalWaitPhaseOrderProof与SourceBarrierSynchronizationProof证明真实匹配
 [NVIDIA固定版本PTX ISA9.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)的§9.7.15.16.6–6.2用当前phase跟踪transaction完成；§8.9.1.1明确区分自身异步数据与隐式complete-tx控制的排序。scope、来源身份、byte count、实际phase及数据可见性是不同的证明义务，不能互相替代。
 
 上述范围核对没有构成PTX语义充分性认证，完整论文复现仍未完成。
+
+参数迁移的编译结果按当前检查记录判断；直接参数前缀已通过，当前 Hopper 部分证明入口及全部相关模块已重检通过。原 Post 与逐 Pre 联合见证尚未闭合。

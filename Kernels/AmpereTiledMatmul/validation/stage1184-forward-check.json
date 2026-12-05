@@ -1,0 +1,27 @@
+{
+  "rc": 0,
+  "seconds": 106.77288065105677,
+  "source_snapshot_sha256": {
+    "Kernels/HopperMatmul/Proof.lean": "c1bba5de10de4b6961c0d31dbffb108e35b08f4faf3cc3c117aace5f339a99ea",
+    "Audit.lean": "93b8175b76e92bd3f22aa16319f86583bc5a922b41e23993111b6f703924a69b",
+    "Kernels.lean": "6a11200c763de81f13337fc42cc136405679dc1f7e8b632835b717d8d85ca79d"
+  },
+  "phases": [
+    {
+      "source": "Kernels/HopperMatmul/Proof.lean",
+      "rc": 0,
+      "seconds": 68.0868465192616
+    },
+    {
+      "source": "Audit.lean",
+      "rc": 0,
+      "seconds": 36.26035913173109
+    },
+    {
+      "source": "Kernels.lean",
+      "rc": 0,
+      "seconds": 2.4208605587482452
+    }
+  ],
+  "finished_at_utc": "2026-12-05T08:29:20.585581+00:00"
+}

@@ -10,8 +10,8 @@ theorem run_outer_prefix (p : Params) (profile : MachineProfile) (initial : Init
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) :
     ∀ count,count≤p.n.toNat →
       ∃ next : MachineState,
-        runState p profile thread (oracle p q k v alpha thread) (loopTime p count)=next ∧
-        next.pc=35 ∧ next.status=.running ∧ next.query=8+count*readsPerKey p ∧
+        runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (loopTime p count)=next ∧
+        next.pc=35 ∧ next.status=.running ∧ next.query=count*readsPerKey p ∧
         LoopRegisters p alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ count next ∧
         (count=0 ∨ Online.OnlineInvariant next (scoresFor p q k alpha ⟨row p thread,hr⟩)
           (valuesFor p v ⟨col p thread,hc⟩) count) := by
@@ -35,9 +35,9 @@ theorem run_active (p : Params) (profile : MachineProfile) (initial : InitialMem
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) :
     ∃ division : MachineState,
       division.pc=71 ∧ division.status=.running ∧
-      runState p profile thread (oracle p q k v alpha thread) (loopTime p p.n.toNat+2)=division ∧
+      runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (loopTime p p.n.toNat+2)=division ∧
       let value:=attention p q k v alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩
-      runState p profile thread (oracle p q k v alpha thread) (loopTime p p.n.toNat+5)=
+      runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (loopTime p p.n.toNat+5)=
         exitResult p thread (outputResult p thread (division.advance.write 26 (.real .f32 value))
           (bufferAccess p .o (outputCell p thread hr hc) value (pre.noWrap .o))) := by
   have hrow:=row_active_of_lt p thread pre.rowNoWrap hr
@@ -52,7 +52,7 @@ theorem run_active (p : Params) (profile : MachineProfile) (initial : InitialMem
     run_outer_prefix p profile initial q k v alpha pre thread hr hc p.n.toNat (by omega)
   obtain ⟨maximum,hm,hl,ho⟩:=invariant.resolve_left (Nat.ne_of_gt positive)
   let division:=loopGuarded last p.n p.n.toNat
-  have runDivision:=loop_guard_of_prefix p profile thread (oracle p q k v alpha thread) last p.n p.n.toNat
+  have runDivision:=loop_guard_of_prefix (initial:=initial) p profile thread (oracle p q k v alpha thread) last p.n p.n.toNat
     (loopTime p p.n.toNat) lastPC lastRunning registers.counter registers.keys runLast
   have divisionPC : division.pc=71 := by simp [division,loopGuarded,Dot.loop_guard_at_limit]
   have divisionRunning : division.status=.running := by
@@ -80,7 +80,7 @@ theorem active_exited (p : Params) (profile : MachineProfile) (initial : Initial
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) :
-    (runState p profile thread (oracle p q k v alpha thread) (loopTime p p.n.toNat+5)).status=.exited := by
+    (runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (loopTime p p.n.toNat+5)).status=.exited := by
   obtain ⟨division,_,_,_,runFinal⟩:=run_active p profile initial q k v alpha pre thread hr hc
   rw [runFinal]
   rfl
@@ -89,51 +89,51 @@ theorem active_exited (p : Params) (profile : MachineProfile) (initial : Initial
 #print axioms run_active
 #print axioms active_exited
 
-theorem row_out_exited (p : Params) (profile : MachineProfile)
+theorem row_out_exited (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
-    (thread : ThreadCoord (geometry p)) (outside : rowInactive p thread p.m=true) :
-    (runState p profile thread (oracle p q k v alpha thread) 19).status=.exited := by
+    (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p)) (outside : rowInactive p thread p.m=true) :
+    (runState (initial:=initial) p profile thread (oracle p q k v alpha thread) 19).status=.exited := by
   let O:=oracle p q k v alpha thread
-  let answers:=parameterAnswer p alpha
+  let answers:=parameterArguments p alpha
   let start:=parameterPrefix p thread answers 8
-  have runStart : runState p profile thread O 8=start:=witness_parameter_prefix p profile q k v alpha thread 8 (by omega)
+  have runStart : runState (initial:=initial) p profile thread O 8=start:=witness_parameter_prefix p profile initial q k v alpha pre thread 8 (by omega)
   have parameterFrame:=parameter_prefix_frame p thread answers 8 (by omega)
   have hm : start.registers 1=some (.bits 32 p.m):=parameter_prefix_register p thread answers 4
-  have coordinatesRun:=run_coordinates p profile thread O start runStart parameterFrame.1 parameterFrame.2.1 8 (by omega)
-  have rowRun:=row_guard_of_coordinate_prefix p profile thread O start p.m parameterFrame.1 parameterFrame.2.1 hm coordinatesRun
+  have coordinatesRun:=run_coordinates (initial:=initial) p profile thread O start runStart parameterFrame.1 parameterFrame.2.1 8 (by omega)
+  have rowRun:=row_guard_of_coordinate_prefix (initial:=initial) p profile thread O start p.m parameterFrame.1 parameterFrame.2.1 hm coordinatesRun
   have coordinateFrame:=coordinate_prefix_frame p thread start 8 (by omega)
   have rowPC : (afterRowGuard p thread start p.m).pc=73 := by simp [afterRowGuard,outside]
   have rowRunning : (afterRowGuard p thread start p.m).status=.running := by
     simpa only [afterRowGuard,outside,reduceIte,afterRowCompare,MachineState.write,MachineState.advance] using
       coordinateFrame.2.1.trans parameterFrame.2.1
-  have finished : runState p profile thread O 19=exitResult p thread (afterRowGuard p thread start p.m) :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 18
+  have finished : runState (initial:=initial) p profile thread O 19=exitResult p thread (afterRowGuard p thread start p.m) :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 18
       _ _ (.scalar .exit) rowRun rowRunning (by rw [rowPC];rfl) rfl
   rw [finished]
   rfl
 
-theorem col_out_exited (p : Params) (profile : MachineProfile)
+theorem col_out_exited (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
-    (thread : ThreadCoord (geometry p)) (rowActive : rowInactive p thread p.m=false)
+    (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p)) (rowActive : rowInactive p thread p.m=false)
     (outside : colInactive p thread p.d=true) :
-    (runState p profile thread (oracle p q k v alpha thread) 21).status=.exited := by
+    (runState (initial:=initial) p profile thread (oracle p q k v alpha thread) 21).status=.exited := by
   let O:=oracle p q k v alpha thread
-  let answers:=parameterAnswer p alpha
+  let answers:=parameterArguments p alpha
   let start:=parameterPrefix p thread answers 8
-  have runStart : runState p profile thread O 8=start:=witness_parameter_prefix p profile q k v alpha thread 8 (by omega)
+  have runStart : runState (initial:=initial) p profile thread O 8=start:=witness_parameter_prefix p profile initial q k v alpha pre thread 8 (by omega)
   have parameterFrame:=parameter_prefix_frame p thread answers 8 (by omega)
   have hm : start.registers 1=some (.bits 32 p.m):=parameter_prefix_register p thread answers 4
   have hd : start.registers 3=some (.bits 32 p.d):=parameter_prefix_register p thread answers 6
-  have coordinatesRun:=run_coordinates p profile thread O start runStart parameterFrame.1 parameterFrame.2.1 8 (by omega)
-  have rowRun:=row_guard_of_coordinate_prefix p profile thread O start p.m parameterFrame.1 parameterFrame.2.1 hm coordinatesRun
-  have colRun:=col_guard_of_row_prefix p profile thread O start p.m p.d parameterFrame.1 parameterFrame.2.1 hd rowActive rowRun
+  have coordinatesRun:=run_coordinates (initial:=initial) p profile thread O start runStart parameterFrame.1 parameterFrame.2.1 8 (by omega)
+  have rowRun:=row_guard_of_coordinate_prefix (initial:=initial) p profile thread O start p.m parameterFrame.1 parameterFrame.2.1 hm coordinatesRun
+  have colRun:=col_guard_of_row_prefix (initial:=initial) p profile thread O start p.m p.d parameterFrame.1 parameterFrame.2.1 hd rowActive rowRun
   have coordinateFrame:=coordinate_prefix_frame p thread start 8 (by omega)
   have colPC : (afterColGuard p thread start p.m p.d).pc=73 := by simp [afterColGuard,outside]
   have colRunning : (afterColGuard p thread start p.m p.d).status=.running := by
     simpa only [afterColGuard,outside,reduceIte,afterColCompare,afterRowGuard,rowActive,Bool.false_eq_true,
       afterRowCompare,MachineState.write,MachineState.advance] using coordinateFrame.2.1.trans parameterFrame.2.1
-  have finished : runState p profile thread O 21=exitResult p thread (afterColGuard p thread start p.m p.d) :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 20
+  have finished : runState (initial:=initial) p profile thread O 21=exitResult p thread (afterColGuard p thread start p.m p.d) :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 20
       _ _ (.scalar .exit) colRun colRunning (by rw [colPC];rfl) rfl
   rw [finished]
   rfl
@@ -155,16 +155,16 @@ theorem execution_complete (p : Params) (profile : MachineProfile) (initial : In
     (pre : Pre p initial q k v alpha) :
     (execution p profile initial q k v alpha).Complete := by
   intro thread
-  change (runState p profile thread (oracle p q k v alpha thread) (steps p thread)).status=.exited
+  change (runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (steps p thread)).status=.exited
   cases hrow : rowInactive p thread p.m with
   | true=>
     simp only [steps,hrow,reduceIte]
-    exact row_out_exited p profile q k v alpha thread hrow
+    exact row_out_exited p profile initial q k v alpha pre thread hrow
   | false=>
     cases hcol : colInactive p thread p.d with
     | true=>
       simp only [steps,hrow,hcol,Bool.false_eq_true,reduceIte]
-      exact col_out_exited p profile q k v alpha thread hrow hcol
+      exact col_out_exited p profile initial q k v alpha pre thread hrow hcol
     | false=>
       simp only [steps,hrow,hcol,Bool.false_eq_true,reduceIte]
       exact active_exited p profile initial q k v alpha pre thread

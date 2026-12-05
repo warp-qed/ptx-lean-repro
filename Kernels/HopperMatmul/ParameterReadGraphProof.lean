@@ -13,19 +13,19 @@ def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : Para
 
 theorem complete_actual_parameter (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (complete : (runState p profile thread O steps).status=.exited) (slot : ParameterSlot) :
-    ∃ (value : Scalar) (encoded : EncodedScalar) (size : encoded.size=slotSize slot),
-      O slot.val=.scalar value ∧ (slotType slot).accepts value ∧
+    (_hexit : (runState p profile thread O steps).status=.exited)
+    (slot : ParameterSlot) :
+    ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot),
+      value=(parameterArguments p slot).value ∧ (slotType slot).accepts value ∧
       encodeMemoryValue (slotType slot) value=some encoded ∧
       runState p profile thread O (slot.val+1)=
-        parameterResult p thread (runState p profile thread O slot.val) slot value encoded size := by
-  have all:=complete_parameter_prefix p profile thread O steps complete 4 (by decide)
-  obtain ⟨next,evaluation,runNext⟩:=all.2.2.2.2 slot slot.isLt
-  obtain ⟨value,encoded,size,answer,typed,encoding,nextEq⟩:=
-    successful_parameter_load p thread (runState p profile thread O slot.val) next slot O evaluation
-  have clock:=(complete_parameter_prefix p profile thread O steps complete slot.val
-    (Nat.le_of_lt slot.isLt)).2.2.1
-  exact ⟨value,encoded,size,by simpa only [clock] using answer,typed,encoding,runNext.trans nextEq⟩
+        parameterResult p thread (runState p profile thread O slot.val) slot value encoded hsize := by
+  let arg:=parameterArguments p slot
+  refine ⟨arg.value,arg.encoded,arg.size,rfl,arg.typed,arg.encoding,?_⟩
+  rw [actual_parameter_prefix p profile thread O (slot.val+1) (by omega),
+    actual_parameter_prefix p profile thread O slot.val (by omega)]
+  simp only [parameterPrefix,slot.isLt,↓reduceDIte]
+  rfl
 
 theorem complete_parameter_read_in_graph (p : Params) (profile : MachineProfile)
     (initial : InitialMemory) (e : ObservedExecution (kernel p profile initial))
@@ -34,7 +34,7 @@ theorem complete_parameter_read_in_graph (p : Params) (profile : MachineProfile)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
     ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot) (id : Nat),
-      e.execution.oracle thread slot.val=.scalar value ∧
+      value=(parameterArguments p slot).value ∧
       (slotType slot).accepts value ∧ encodeMemoryValue (slotType slot) value=some encoded ∧
       (e.toGraph rf co sc).event? id=some (parameterEvent p thread slot encoded hsize) ∧
       ∀ i : Fin encoded.size,

@@ -147,7 +147,7 @@ theorem output_event_exists (p : Params) (profile : MachineProfile) (initial : I
   have hrow:=row_active_of_lt p thread pre.rowNoWrap hr
   have hcol:=col_active_of_lt p thread pre.colNoWrap hc
   have rawPresent : event∈(execution p profile initial q k v alpha).threadEvents thread := by
-    change event∈(runState p profile thread (oracle p q k v alpha thread) (steps p thread)).events
+    change event∈(runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (steps p thread)).events
     simp only [steps,hrow,hcol,Bool.false_eq_true,reduceIte]
     rw [active_trace p profile initial q k v alpha pre thread hr hc]
     simp [activeEvents,event,access]

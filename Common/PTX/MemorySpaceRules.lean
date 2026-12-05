@@ -10,7 +10,7 @@ theorem evalLoad_illegal_resolved_semantics (s : MachineState)
     (raw : BitVec 64) (value : Scalar) (encoded : EncodedScalar)
     (access : MemoryAccess SymbolicByte)
     (hraw : s.memoryPointer geometry thread load.address = .ok raw)
-    (hvalue : (readOracle oracle s.query >>= requireType load.type) = .ok value)
+    (hvalue : readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type = .ok value)
     (hencode : encodeMemoryValue load.type value = some encoded)
     (hwide : encoded.size ≤ 8) (hproxy : load.attributes.proxy = .generic)
     (haccess : makeMemoryAccess environment (geometry.threadId thread)
@@ -18,7 +18,6 @@ theorem evalLoad_illegal_resolved_semantics (s : MachineState)
     (hbad : ordinaryMemorySemanticsIn load.attributes.semantics access.footprint.space = false) :
     s.evalLoad geometry thread environment oracle load =
       .error (.memory "load semantics are illegal for resolved state space") := by
-  simp only [bind,Except.bind] at hvalue
   simp [evalLoad,hraw,hvalue,hencode,Nat.not_lt.mpr hwide,hproxy,haccess,hbad,
     bind,pure,Except.bind,Except.pure,Except.mapError,throw,throwThe]
   rfl

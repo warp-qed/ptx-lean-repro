@@ -31,10 +31,10 @@ def afterColGuard (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineS
   if colInactive p thread n then {(afterColCompare p thread s m n).advance with pc:=73}
   else (afterColCompare p thread s m n).advance
 
-theorem actual_row_compare (p : Params) (profile : MachineProfile)
+theorem actual_row_compare {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m : BitVec 32)
     (hm : s.registers 1=some (.bits 32 m)) :
-    (coordinatePrefix p thread s 8).evalOpcode (geometry p) thread profile (memory p) O
+    (coordinatePrefix p thread s 8).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 8) (.register 1) none)) =
       .ok (afterRowCompare p thread s m) := by
   have hr := (coordinates_actual_indices p thread s).2
@@ -45,10 +45,10 @@ theorem actual_row_compare (p : Params) (profile : MachineProfile)
     combinePredicates,pure,Except.pure,bind,Except.bind]
   rfl
 
-theorem actual_row_branch (p : Params) (profile : MachineProfile)
+theorem actual_row_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m : BitVec 32)
     (hs : s.status=.running) :
-    (afterRowCompare p thread s m).step (geometry p) thread profile (memory p) O
+    (afterRowCompare p thread s m).step (geometry p) thread profile (memory (initial:=initial) p) O
       ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩ = afterRowGuard p thread s m := by
   have hstatus := (coordinate_prefix_frame p thread s 8 (by decide)).2.1.trans hs
   cases h : rowInactive p thread m <;>
@@ -56,22 +56,22 @@ theorem actual_row_branch (p : Params) (profile : MachineProfile)
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.write,MachineState.advance,
       PTX.put,hstatus,pure,Except.pure]
 
-theorem row_guard_of_coordinate_prefix (p : Params) (profile : MachineProfile)
+theorem row_guard_of_coordinate_prefix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m : BitVec 32)
     (hpc : s.pc=8) (hs : s.status=.running) (hrm : s.registers 1=some (.bits 32 m))
-    (h14 : runState p profile thread O 16=coordinatePrefix p thread s 8) :
-    runState p profile thread O 18=afterRowGuard p thread s m := by
+    (h14 : runState (initial:=initial) p profile thread O 16=coordinatePrefix p thread s 8) :
+    runState (initial:=initial) p profile thread O 18=afterRowGuard p thread s m := by
   have frame := coordinate_prefix_frame p thread s 8 (by decide)
-  have h15 := MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 16
+  have h15 := MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 16
     (coordinatePrefix p thread s 8)
     (afterRowCompare p thread s m)
     (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 8) (.register 1) none))
     h14 (frame.2.1.trans hs)
     (by rw [frame.1,hpc];rfl)
-    (actual_row_compare p profile thread O _ m hrm)
-  change runState p profile thread O 17=_ at h15
-  change MachineState.tick program (geometry p) thread profile (memory p) O
-    (runState p profile thread O 17)=_
+    (actual_row_compare (initial:=initial) p profile thread O _ m hrm)
+  change runState (initial:=initial) p profile thread O 17=_ at h15
+  change MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+    (runState (initial:=initial) p profile thread O 17)=_
   rw [h15]
   have hstatus : (afterRowCompare p thread s m).status=.running := by
     simpa only [afterRowCompare,MachineState.write,MachineState.advance] using
@@ -81,13 +81,13 @@ theorem row_guard_of_coordinate_prefix (p : Params) (profile : MachineProfile)
     rw [frame.1,hpc]
   simp only [MachineState.tick,hstatus,hcpc]
   change (afterRowCompare p thread s m).step
-    (geometry p) thread profile (memory p) O ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩=_
-  exact actual_row_branch p profile thread O _ m hs
+    (geometry p) thread profile (memory (initial:=initial) p) O ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩=_
+  exact actual_row_branch (initial:=initial) p profile thread O _ m hs
 
-theorem actual_col_compare (p : Params) (profile : MachineProfile)
+theorem actual_col_compare {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m n : BitVec 32)
     (hn : s.registers 3=some (.bits 32 n)) (hrow : rowInactive p thread m=false) :
-    (afterRowGuard p thread s m).evalOpcode (geometry p) thread profile (memory p) O
+    (afterRowGuard p thread s m).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 7) (.register 3) none)) =
       .ok (afterColCompare p thread s m n) := by
   have hc := (coordinates_actual_indices p thread s).1
@@ -99,10 +99,10 @@ theorem actual_col_compare (p : Params) (profile : MachineProfile)
     combinePredicates,pure,Except.pure,bind,Except.bind]
   rfl
 
-theorem actual_col_branch (p : Params) (profile : MachineProfile)
+theorem actual_col_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m n : BitVec 32)
     (hs : s.status=.running) (hrow : rowInactive p thread m=false) :
-    (afterColCompare p thread s m n).step (geometry p) thread profile (memory p) O
+    (afterColCompare p thread s m n).step (geometry p) thread profile (memory (initial:=initial) p) O
       ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩ = afterColGuard p thread s m n := by
   have hstatus := (coordinate_prefix_frame p thread s 8 (by decide)).2.1.trans hs
   cases h : colInactive p thread n <;>
@@ -110,12 +110,12 @@ theorem actual_col_branch (p : Params) (profile : MachineProfile)
       MachineState.step,MachineState.predicate,MachineState.evalOpcode,MachineState.evalScalar,
       MachineState.write,MachineState.advance,PTX.put,hstatus,pure,Except.pure]
 
-theorem col_guard_of_row_prefix (p : Params) (profile : MachineProfile)
+theorem col_guard_of_row_prefix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m n : BitVec 32)
     (hpc : s.pc=8) (hs : s.status=.running) (hrn : s.registers 3=some (.bits 32 n))
     (hrow : rowInactive p thread m=false)
-    (h16 : runState p profile thread O 18=afterRowGuard p thread s m) :
-    runState p profile thread O 20=afterColGuard p thread s m n := by
+    (h16 : runState (initial:=initial) p profile thread O 18=afterRowGuard p thread s m) :
+    runState (initial:=initial) p profile thread O 20=afterColGuard p thread s m n := by
   have frame := coordinate_prefix_frame p thread s 8 (by decide)
   have hstatus : (afterRowGuard p thread s m).status=.running := by
     simp only [afterRowGuard,hrow,Bool.false_eq_true,reduceIte,afterRowCompare,
@@ -125,15 +125,15 @@ theorem col_guard_of_row_prefix (p : Params) (profile : MachineProfile)
     simp only [afterRowGuard,hrow,Bool.false_eq_true,reduceIte,afterRowCompare,
       MachineState.advance,MachineState.write]
     rw [frame.1,hpc]
-  have h17 := MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 18
+  have h17 := MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 18
     (afterRowGuard p thread s m)
     (afterColCompare p thread s m n)
     (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 7) (.register 3) none))
     h16 hstatus (by rw [hcpc];rfl)
-    (actual_col_compare p profile thread O _ m n hrn hrow)
-  change runState p profile thread O 19=_ at h17
-  change MachineState.tick program (geometry p) thread profile (memory p) O
-    (runState p profile thread O 19)=_
+    (actual_col_compare (initial:=initial) p profile thread O _ m n hrn hrow)
+  change runState (initial:=initial) p profile thread O 19=_ at h17
+  change MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+    (runState (initial:=initial) p profile thread O 19)=_
   rw [h17]
   have hcs : (afterColCompare p thread s m n).status=.running := by
     simpa only [afterColCompare,MachineState.write,MachineState.advance] using hstatus
@@ -142,8 +142,8 @@ theorem col_guard_of_row_prefix (p : Params) (profile : MachineProfile)
     rw [hcpc]
   simp only [MachineState.tick,hcs,hcp]
   change (afterColCompare p thread s m n).step
-    (geometry p) thread profile (memory p) O ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩=_
-  exact actual_col_branch p profile thread O _ m n hs hrow
+    (geometry p) thread profile (memory (initial:=initial) p) O ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩=_
+  exact actual_col_branch (initial:=initial) p profile thread O _ m n hs hrow
 
 #print axioms actual_row_compare
 #print axioms actual_row_branch
@@ -163,11 +163,11 @@ def afterKeyGuard (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineS
   if keyZero n then {(afterKeyCompare p thread s m d n).advance with pc:=73}
   else (afterKeyCompare p thread s m d n).advance
 
-theorem actual_key_compare (p : Params) (profile : MachineProfile)
+theorem actual_key_compare {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m d n : BitVec 32)
     (hn : s.registers 2=some (.bits 32 n)) (hrow : rowInactive p thread m=false)
     (hcol : colInactive p thread d=false) :
-    (afterColGuard p thread s m d).evalOpcode (geometry p) thread profile (memory p) O
+    (afterColGuard p thread s m d).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (.compare .eq (.unsigned .w32) 0 none (.register 2) (.immediate (.bits 32 0)) none)) =
       .ok (afterKeyCompare p thread s m d n) := by
   have hn' : (coordinatePrefix p thread s 8).registers 2=some (.bits 32 n) :=
@@ -178,11 +178,11 @@ theorem actual_key_compare (p : Params) (profile : MachineProfile)
     combinePredicates,pure,Except.pure,bind,Except.bind]
   rfl
 
-theorem actual_key_branch (p : Params) (profile : MachineProfile)
+theorem actual_key_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m d n : BitVec 32)
     (hs : s.status=.running) (hrow : rowInactive p thread m=false)
     (hcol : colInactive p thread d=false) :
-    (afterKeyCompare p thread s m d n).step (geometry p) thread profile (memory p) O
+    (afterKeyCompare p thread s m d n).step (geometry p) thread profile (memory (initial:=initial) p) O
       ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩ = afterKeyGuard p thread s m d n := by
   have hstatus := (coordinate_prefix_frame p thread s 8 (by decide)).2.1.trans hs
   cases h : keyZero n <;>
@@ -190,12 +190,12 @@ theorem actual_key_branch (p : Params) (profile : MachineProfile)
       MachineState.step,MachineState.predicate,MachineState.evalOpcode,MachineState.evalScalar,
       MachineState.write,MachineState.advance,PTX.put,hstatus,pure,Except.pure]
 
-theorem key_guard_of_col_prefix (p : Params) (profile : MachineProfile)
+theorem key_guard_of_col_prefix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m d n : BitVec 32)
     (hpc : s.pc=8) (hs : s.status=.running) (hrn : s.registers 2=some (.bits 32 n))
     (hrow : rowInactive p thread m=false) (hcol : colInactive p thread d=false)
-    (h20 : runState p profile thread O 20=afterColGuard p thread s m d) :
-    runState p profile thread O 22=afterKeyGuard p thread s m d n := by
+    (h20 : runState (initial:=initial) p profile thread O 20=afterColGuard p thread s m d) :
+    runState (initial:=initial) p profile thread O 22=afterKeyGuard p thread s m d n := by
   have frame := coordinate_prefix_frame p thread s 8 (by decide)
   have hstatus : (afterColGuard p thread s m d).status=.running := by
     simp only [afterColGuard,hcol,Bool.false_eq_true,reduceIte,afterColCompare,
@@ -205,14 +205,14 @@ theorem key_guard_of_col_prefix (p : Params) (profile : MachineProfile)
     simp only [afterColGuard,hcol,Bool.false_eq_true,reduceIte,afterColCompare,
       afterRowGuard,hrow,afterRowCompare,MachineState.advance,MachineState.write]
     rw [frame.1,hpc]
-  have h21 := MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 20
+  have h21 := MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 20
     (afterColGuard p thread s m d) (afterKeyCompare p thread s m d n)
     (.scalar (.compare .eq (.unsigned .w32) 0 none (.register 2) (.immediate (.bits 32 0)) none))
     h20 hstatus (by rw [hcpc];rfl)
-    (actual_key_compare p profile thread O _ m d n hrn hrow hcol)
-  change runState p profile thread O 21=_ at h21
-  change MachineState.tick program (geometry p) thread profile (memory p) O
-    (runState p profile thread O 21)=_
+    (actual_key_compare (initial:=initial) p profile thread O _ m d n hrn hrow hcol)
+  change runState (initial:=initial) p profile thread O 21=_ at h21
+  change MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+    (runState (initial:=initial) p profile thread O 21)=_
   rw [h21]
   have hcs : (afterKeyCompare p thread s m d n).status=.running := by
     simpa only [afterKeyCompare,MachineState.write,MachineState.advance] using hstatus
@@ -221,8 +221,8 @@ theorem key_guard_of_col_prefix (p : Params) (profile : MachineProfile)
     rw [hcpc]
   simp only [MachineState.tick,hcs,hcp]
   change (afterKeyCompare p thread s m d n).step
-    (geometry p) thread profile (memory p) O ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩=_
-  exact actual_key_branch p profile thread O _ m d n hs hrow hcol
+    (geometry p) thread profile (memory (initial:=initial) p) O ⟨some ⟨0,false⟩,.scalar (.branch 73)⟩=_
+  exact actual_key_branch (initial:=initial) p profile thread O _ m d n hs hrow hcol
 #print axioms actual_key_compare
 #print axioms actual_key_branch
 #print axioms key_guard_of_col_prefix
@@ -232,14 +232,14 @@ theorem consistent_row_guard (p : Params) (profile : MachineProfile) (initial : 
     (pre : Pre p initial q k v alpha)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    runState p profile thread (e.execution.oracle thread) 18=
-      afterRowGuard p thread (runState p profile thread (e.execution.oracle thread) 8) p.m := by
-  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+    runState (initial:=initial) p profile thread (e.execution.oracle thread) 18=
+      afterRowGuard p thread (runState (initial:=initial) p profile thread (e.execution.oracle thread) 8) p.m := by
+  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hrm:=consistent_parameter_registers p profile initial q k v alpha pre e consistent complete thread 4
-  have h16:=complete_coordinates p profile thread (e.execution.oracle thread)
+  have h16:=complete_coordinates (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
-  exact row_guard_of_coordinate_prefix p profile thread (e.execution.oracle thread) _ p.m hpc hs hrm h16
+  exact row_guard_of_coordinate_prefix (initial:=initial) p profile thread (e.execution.oracle thread) _ p.m hpc hs hrm h16
 
 theorem consistent_col_guard (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
@@ -247,13 +247,13 @@ theorem consistent_col_guard (p : Params) (profile : MachineProfile) (initial : 
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false) :
-    runState p profile thread (e.execution.oracle thread) 20=
-      afterColGuard p thread (runState p profile thread (e.execution.oracle thread) 8) p.m p.d := by
-  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+    runState (initial:=initial) p profile thread (e.execution.oracle thread) 20=
+      afterColGuard p thread (runState (initial:=initial) p profile thread (e.execution.oracle thread) 8) p.m p.d := by
+  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hrd:=consistent_parameter_registers p profile initial q k v alpha pre e consistent complete thread 6
   have h18:=consistent_row_guard p profile initial q k v alpha pre e consistent complete thread
-  exact col_guard_of_row_prefix p profile thread (e.execution.oracle thread) _ p.m p.d hpc hs hrd hrow h18
+  exact col_guard_of_row_prefix (initial:=initial) p profile thread (e.execution.oracle thread) _ p.m p.d hpc hs hrd hrow h18
 
 theorem consistent_key_guard (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
@@ -261,13 +261,13 @@ theorem consistent_key_guard (p : Params) (profile : MachineProfile) (initial : 
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
-    runState p profile thread (e.execution.oracle thread) 22=
-      afterKeyGuard p thread (runState p profile thread (e.execution.oracle thread) 8) p.m p.d p.n := by
-  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+    runState (initial:=initial) p profile thread (e.execution.oracle thread) 22=
+      afterKeyGuard p thread (runState (initial:=initial) p profile thread (e.execution.oracle thread) 8) p.m p.d p.n := by
+  obtain ⟨hpc,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hrn:=consistent_parameter_registers p profile initial q k v alpha pre e consistent complete thread 5
   have h20:=consistent_col_guard p profile initial q k v alpha pre e consistent complete thread hrow
-  exact key_guard_of_col_prefix p profile thread (e.execution.oracle thread) _ p.m p.d p.n hpc hs hrn hrow hcol h20
+  exact key_guard_of_col_prefix (initial:=initial) p profile thread (e.execution.oracle thread) _ p.m p.d p.n hpc hs hrn hrow hcol h20
 #print axioms consistent_row_guard
 #print axioms consistent_col_guard
 #print axioms consistent_key_guard

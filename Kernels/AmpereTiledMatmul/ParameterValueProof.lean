@@ -1,30 +1,7 @@
-import Kernels.AmpereTiledMatmul.WriteSpacesProof
+import Common.PTX
+import Kernels.AmpereTiledMatmul.DirectParameterProof
 namespace AmpereTiledMatmul
 open PTX.Model
-
-private theorem unsigned64_shape (value : Scalar)
-    (typed : (ScalarType.unsigned .w64).accepts value) :
-    ∃ bits : BitVec 64,value=.bits 64 bits := by
-  cases value with
-  | predicate _=>cases typed
-  | real _ _=>cases typed
-  | packedReal _ _ _=>cases typed
-  | bits width bits=>
-    change width=64 at typed
-    cases typed
-    exact ⟨bits,rfl⟩
-
-private theorem unsigned32_shape (value : Scalar)
-    (typed : (ScalarType.unsigned .w32).accepts value) :
-    ∃ bits : BitVec 32,value=.bits 32 bits := by
-  cases value with
-  | predicate _=>cases typed
-  | real _ _=>cases typed
-  | packedReal _ _ _=>cases typed
-  | bits width bits=>
-    change width=32 at typed
-    cases typed
-    exact ⟨bits,rfl⟩
 
 theorem pre_parameter_a (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
@@ -40,31 +17,6 @@ theorem pre_parameter_a (p : Params) (initial : InitialMemory)
   dsimp
   omega
 
-theorem parameter_a_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 0=.scalar (.bits 64 p.a) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩:=
-    parameter_bytes_of_enabled_witness p profile initial e admission complete w laws thread 0
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have valueEq : bits=p.a := by
-    apply integerBytes_injective 8
-    intro i
-    have hb : integerBytes 8 bits i=initial ⟨3,0+i.val⟩ := by
-      simpa [slotOffset] using hbytes i
-    exact hb.trans (pre_parameter_a p initial a b pre i)
-  simpa [valueEq] using ho
-
-#print axioms pre_parameter_a
-#print axioms parameter_a_of_enabled_witness
-
 theorem pre_parameter_b (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (pre : Pre p initial a b) (i : Fin 8) :
@@ -79,31 +31,6 @@ theorem pre_parameter_b (p : Params) (initial : InitialMemory)
   apply Fin.ext
   dsimp
   omega
-
-theorem parameter_b_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 1=.scalar (.bits 64 p.b) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩:=
-    parameter_bytes_of_enabled_witness p profile initial e admission complete w laws thread 1
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have valueEq : bits=p.b := by
-    apply integerBytes_injective 8
-    intro i
-    have hb : integerBytes 8 bits i=initial ⟨3,8+i.val⟩ := by
-      simpa [slotOffset] using hbytes i
-    exact hb.trans (pre_parameter_b p initial a b pre i)
-  simpa [valueEq] using ho
-
-#print axioms pre_parameter_b
-#print axioms parameter_b_of_enabled_witness
 
 theorem pre_parameter_c (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
@@ -121,31 +48,6 @@ theorem pre_parameter_c (p : Params) (initial : InitialMemory)
   dsimp
   omega
 
-theorem parameter_c_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 2=.scalar (.bits 64 p.c) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩:=
-    parameter_bytes_of_enabled_witness p profile initial e admission complete w laws thread 2
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have valueEq : bits=p.c := by
-    apply integerBytes_injective 8
-    intro i
-    have hb : integerBytes 8 bits i=initial ⟨3,16+i.val⟩ := by
-      simpa [slotOffset] using hbytes i
-    exact hb.trans (pre_parameter_c p initial a b pre i)
-  simpa [valueEq] using ho
-
-#print axioms pre_parameter_c
-#print axioms parameter_c_of_enabled_witness
-
 theorem pre_parameter_m (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (pre : Pre p initial a b) (i : Fin 4) :
@@ -162,31 +64,6 @@ theorem pre_parameter_m (p : Params) (initial : InitialMemory)
   apply Fin.ext
   dsimp
   omega
-
-theorem parameter_m_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 3=.scalar (.bits 32 p.m) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩:=
-    parameter_bytes_of_enabled_witness p profile initial e admission complete w laws thread 3
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have valueEq : bits=p.m := by
-    apply integerBytes_injective 4
-    intro i
-    have hb : integerBytes 4 bits i=initial ⟨3,24+i.val⟩ := by
-      simpa [slotOffset] using hbytes i
-    exact hb.trans (pre_parameter_m p initial a b pre i)
-  simpa [valueEq] using ho
-
-#print axioms pre_parameter_m
-#print axioms parameter_m_of_enabled_witness
 
 theorem pre_parameter_n (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
@@ -206,31 +83,6 @@ theorem pre_parameter_n (p : Params) (initial : InitialMemory)
   dsimp
   omega
 
-theorem parameter_n_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 4=.scalar (.bits 32 p.n) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩:=
-    parameter_bytes_of_enabled_witness p profile initial e admission complete w laws thread 4
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have valueEq : bits=p.n := by
-    apply integerBytes_injective 4
-    intro i
-    have hb : integerBytes 4 bits i=initial ⟨3,28+i.val⟩ := by
-      simpa [slotOffset] using hbytes i
-    exact hb.trans (pre_parameter_n p initial a b pre i)
-  simpa [valueEq] using ho
-
-#print axioms pre_parameter_n
-#print axioms parameter_n_of_enabled_witness
-
 theorem pre_parameter_k (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (pre : Pre p initial a b) (i : Fin 4) :
@@ -249,77 +101,20 @@ theorem pre_parameter_k (p : Params) (initial : InitialMemory)
   dsimp
   omega
 
-theorem parameter_k_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 5=.scalar (.bits 32 p.k) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩:=
-    parameter_bytes_of_enabled_witness p profile initial e admission complete w laws thread 5
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have valueEq : bits=p.k := by
-    apply integerBytes_injective 4
-    intro i
-    have hb : integerBytes 4 bits i=initial ⟨3,32+i.val⟩ := by
-      simpa [slotOffset] using hbytes i
-    exact hb.trans (pre_parameter_k p initial a b pre i)
-  simpa [valueEq] using ho
 
-#print axioms pre_parameter_k
-#print axioms parameter_k_of_enabled_witness
-
-
-/-- Expected launch arguments, used only as the conclusion of recovery. -/
+/-- The fixed launch argument represented by this parameter slot. -/
 def expectedParameterValue (p : Params) (slot : ParameterSlot) : Scalar :=
   match slot.val with
   | 0=>.bits 64 p.a | 1=>.bits 64 p.b | 2=>.bits 64 p.c
   | 3=>.bits 32 p.m | 4=>.bits 32 p.n | _=>.bits 32 p.k
 
-theorem parameter_oracle_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
-    e.execution.oracle thread slot.val=.scalar (expectedParameterValue p slot) := by
-  fin_cases slot
-  · exact parameter_a_of_enabled_witness p profile initial a b pre e admission complete w laws thread
-  · exact parameter_b_of_enabled_witness p profile initial a b pre e admission complete w laws thread
-  · exact parameter_c_of_enabled_witness p profile initial a b pre e admission complete w laws thread
-  · exact parameter_m_of_enabled_witness p profile initial a b pre e admission complete w laws thread
-  · exact parameter_n_of_enabled_witness p profile initial a b pre e admission complete w laws thread
-  · exact parameter_k_of_enabled_witness p profile initial a b pre e admission complete w laws thread
+theorem direct_parameter_register_value (p : Params) (profile : MachineProfile)
+    (thread : ThreadCoord (geometry p)) (O : Oracle) (slot : ParameterSlot) :
+    (runState p profile thread O 6).registers (slotDst slot)=some (expectedParameterValue p slot) := by
+  have h:=actual_parameter_register p profile thread O slot
+  have value : (parameterArguments p slot).value=expectedParameterValue p slot:=by
+    fin_cases slot <;> rfl
+  exact h.trans (congrArg some value)
 
-/-- Connect bytewise recovery to the actual interpreter prefix used by the
-existing coordinate and loop proofs. The explicit enabled-laws premise remains. -/
-theorem parameter_registers_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
-    (runState p profile thread (e.execution.oracle thread) 6).registers (slotDst slot)=
-      some (expectedParameterValue p slot) := by
-  obtain ⟨answers,ho,hprefix⟩:=complete_parameter_normal_form p profile thread
-    (e.execution.oracle thread) (e.execution.steps thread) (complete thread)
-  rw [hprefix 6 (by decide),parameter_prefix_register]
-  have known:=parameter_oracle_of_enabled_witness p profile initial a b pre e admission complete w laws thread slot
-  have eq:= (ho slot).symm.trans known
-  have valueEq : (answers slot).value=expectedParameterValue p slot := by
-    injection eq
-  rw [valueEq]
-
-#print axioms parameter_oracle_of_enabled_witness
-#print axioms parameter_registers_of_enabled_witness
-
+#print axioms direct_parameter_register_value
 end AmpereTiledMatmul

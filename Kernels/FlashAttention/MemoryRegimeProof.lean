@@ -23,17 +23,17 @@ def MemoryRegime (p : Params) (operation : MemoryOperation SymbolicByte) : Prop 
 def StateMemoryRegime (p : Params) (s : MachineState) : Prop :=
   ∀ event operation,event∈s.events → event.memory?=some operation → MemoryRegime p operation
 
-theorem global_access_regime (p : Params) (thread : ThreadCoord (geometry p))
+theorem global_access_regime {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (raw : BitVec 64) (encoded : EncodedScalar) (access : MemoryAccess SymbolicByte)
     (hfour : encoded.size=4)
-    (h : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread)
+    (h : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread)
       .global raw encoded=.ok access) :
     access.footprint.space=.global p.launch.device ∧
       access.footprint.size=4 ∧ access.footprint.base.toNat%4=0 := by
   obtain ⟨address,hr,hs,hbase,hsize,_,_,_,halign,_,_⟩:=
-    MachineState.makeMemoryAccess_sound (memory p) ((geometry p).threadId thread)
+    MachineState.makeMemoryAccess_sound (memory (initial:=initial) p) ((geometry p).threadId thread)
       .global raw encoded encoded.size access h
-  have expected : (memory p).addressing.resolve ((geometry p).threadId thread) .global raw=
+  have expected : (memory (initial:=initial) p).addressing.resolve ((geometry p).threadId thread) .global raw=
       some ⟨.global p.launch.device,raw⟩ := by
     simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,
       truncate64,geometry,LaunchGeometry.threadId]
@@ -43,15 +43,15 @@ theorem global_access_regime (p : Params) (thread : ThreadCoord (geometry p))
   rw [hbase,←hfour]
   exact halign
 
-theorem parameter_access_space (p : Params) (thread : ThreadCoord (geometry p))
+theorem parameter_access_space {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (raw : BitVec 64) (encoded : EncodedScalar) (access : MemoryAccess SymbolicByte)
-    (h : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread)
+    (h : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread)
       .param raw encoded=.ok access) :
     access.footprint.space=.kernelParam p.launch.device p.launch.grid := by
   obtain ⟨address,hr,hs,_,_,_,_,_,_,_,_⟩:=
-    MachineState.makeMemoryAccess_sound (memory p) ((geometry p).threadId thread)
+    MachineState.makeMemoryAccess_sound (memory (initial:=initial) p) ((geometry p).threadId thread)
       .param raw encoded encoded.size access h
-  have expected : (memory p).addressing.resolve ((geometry p).threadId thread) .param raw=
+  have expected : (memory (initial:=initial) p).addressing.resolve ((geometry p).threadId thread) .param raw=
       some ⟨.kernelParam p.launch.device p.launch.grid,raw⟩ := by
     simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,
       truncate64,geometry,LaunchGeometry.threadId]
@@ -60,16 +60,16 @@ theorem parameter_access_space (p : Params) (thread : ThreadCoord (geometry p))
   subst address
   exact hs
 
-theorem load_regime (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle)
+theorem load_regime {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle)
     (s next : MachineState) (load : ScalarLoad)
     (supported : dataProfile (.load load)=true)
-    (h : s.evalLoad (geometry p) thread (memory p) O load=.ok next) :
+    (h : s.evalLoad (geometry p) thread (memory (initial:=initial) p) O load=.ok next) :
     ∃ access,
       next.events=s.events++[⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,
         .memory ⟨.gpuThread ((geometry p).threadId thread),.load,load.attributes,some access,none⟩⟩] ∧
       MemoryRegime p ⟨.gpuThread ((geometry p).threadId thread),.load,load.attributes,some access,none⟩ := by
   obtain ⟨raw,value,encoded,access,_,_,ht,he,_,hproxy,haccess,_,_,hn⟩:=
-    MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O load h
+    MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) O load h
   refine ⟨access,by rw [hn];rfl,hproxy,?_⟩
   have forms : load.space=.param ∨ load.space=.global ∧ load.type=.float .f32 := by
     simpa [dataProfile] using supported
@@ -77,12 +77,12 @@ theorem load_regime (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle
   · apply Or.inl
     refine ⟨rfl,rfl,access,rfl,?_⟩
     rw [hparam] at haccess
-    exact parameter_access_space p thread raw encoded access haccess
+    exact parameter_access_space (initial:=initial) p thread raw encoded access haccess
   · apply Or.inr
     rw [hfloat] at ht he
     have hfour : encoded.size=4:=parameter_encoding_size 7 value encoded ht he
     rw [hglobal] at haccess
-    have facts:=global_access_regime p thread raw encoded access hfour haccess
+    have facts:=global_access_regime (initial:=initial) p thread raw encoded access hfour haccess
     intro other hfacet
     rcases hfacet with hr | hw
     · have heq : access=other:=Option.some.inj hr
@@ -90,23 +90,23 @@ theorem load_regime (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle
       exact facts
     · cases hw
 
-theorem store_regime (p : Params) (thread : ThreadCoord (geometry p))
+theorem store_regime {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s next : MachineState) (store : ScalarStore)
     (supported : dataProfile (.store store)=true)
-    (h : s.evalStore (geometry p) thread (memory p) store=.ok next) :
+    (h : s.evalStore (geometry p) thread (memory (initial:=initial) p) store=.ok next) :
     ∃ access,
       next.events=s.events++[⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,
         .memory ⟨.gpuThread ((geometry p).threadId thread),.store,store.attributes,none,some access⟩⟩] ∧
       MemoryRegime p ⟨.gpuThread ((geometry p).threadId thread),.store,store.attributes,none,some access⟩ := by
   obtain ⟨raw,value,encoded,access,_,_,ht,he,_,hproxy,_,_,haccess,_,_,_,hn⟩:=
-    MachineState.evalStore_data_provenance s next (geometry p) thread (memory p) store h
+    MachineState.evalStore_data_provenance s next (geometry p) thread (memory (initial:=initial) p) store h
   refine ⟨access,by rw [hn];rfl,hproxy,Or.inr ?_⟩
   have forms : store.space=.global ∧ store.type=.float .f32 := by
     simpa [dataProfile] using supported
   rw [forms.2] at ht he
   have hfour : encoded.size=4:=parameter_encoding_size 7 value encoded ht he
   rw [forms.1] at haccess
-  have facts:=global_access_regime p thread raw encoded access hfour haccess
+  have facts:=global_access_regime (initial:=initial) p thread raw encoded access hfour haccess
   intro other hfacet
   rcases hfacet with hr | hw
   · cases hr
@@ -114,10 +114,10 @@ theorem store_regime (p : Params) (thread : ThreadCoord (geometry p))
     subst other
     exact facts
 
-theorem evalOpcode_preserves_memory_regime (p : Params) (profile : MachineProfile)
+theorem evalOpcode_preserves_memory_regime {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s next : MachineState) (opcode : Opcode)
     (supported : dataProfile opcode=true) (before : StateMemoryRegime p s)
-    (h : s.evalOpcode (geometry p) thread profile (memory p) O opcode=.ok next) :
+    (h : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode=.ok next) :
     StateMemoryRegime p next := by
   cases opcode with
   | scalar opcode=>
@@ -125,7 +125,7 @@ theorem evalOpcode_preserves_memory_regime (p : Params) (profile : MachineProfil
     intro event operation he hm
     exact before event operation (frame event operation he hm) hm
   | load spec=>
-    obtain ⟨access,hnext,hregime⟩:=load_regime p thread O s next spec supported h
+    obtain ⟨access,hnext,hregime⟩:=load_regime (initial:=initial) p thread O s next spec supported h
     intro event operation he hm
     rw [hnext] at he
     rcases List.mem_append.mp he with old | fresh
@@ -136,7 +136,7 @@ theorem evalOpcode_preserves_memory_regime (p : Params) (profile : MachineProfil
       subst operation
       exact hregime
   | store spec=>
-    obtain ⟨access,hnext,hregime⟩:=store_regime p thread s next spec supported h
+    obtain ⟨access,hnext,hregime⟩:=store_regime (initial:=initial) p thread s next spec supported h
     intro event operation he hm
     rw [hnext] at he
     rcases List.mem_append.mp he with old | fresh
@@ -159,17 +159,17 @@ end FlashAttention
 namespace FlashAttention
 open PTX.Model
 
-theorem step_preserves_memory_regime (p : Params) (profile : MachineProfile)
+theorem step_preserves_memory_regime {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (instruction : Instruction)
     (supported : dataProfile instruction.opcode=true) (before : StateMemoryRegime p s) :
-    StateMemoryRegime p (s.step (geometry p) thread profile (memory p) O instruction) := by
+    StateMemoryRegime p (s.step (geometry p) thread profile (memory (initial:=initial) p) O instruction) := by
   rcases instruction with ⟨guard,opcode⟩
   have body : StateMemoryRegime p
-      (match s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+      (match s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
        | .ok next=>next | .error fault=>{s with status:=.fault fault}) := by
-    cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+    cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
     | error fault=>exact before
-    | ok next=>exact evalOpcode_preserves_memory_regime p profile thread O s next opcode supported before he
+    | ok next=>exact evalOpcode_preserves_memory_regime (initial:=initial) p profile thread O s next opcode supported before he
   cases hs : s.status with
   | running=>
     simp only [MachineState.step,hs]
@@ -184,17 +184,17 @@ theorem step_preserves_memory_regime (p : Params) (profile : MachineProfile)
         | false=>simpa only [hg,StateMemoryRegime,MachineState.advance] using before
         | true=>
           simp only [hg]
-          cases heval : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+          cases heval : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
           | error fault=>exact before
           | ok next=>
-            exact evalOpcode_preserves_memory_regime p profile thread O s next opcode supported before heval
+            exact evalOpcode_preserves_memory_regime (initial:=initial) p profile thread O s next opcode supported before heval
   | exited=>simpa only [MachineState.step,hs] using before
   | fault fault=>simpa only [MachineState.step,hs] using before
 
-theorem tick_preserves_memory_regime (p : Params) (profile : MachineProfile)
+theorem tick_preserves_memory_regime {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (before : StateMemoryRegime p s) :
-    StateMemoryRegime p (MachineState.tick program (geometry p) thread profile (memory p) O s) := by
+    StateMemoryRegime p (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O s) := by
   cases hs : s.status with
   | running=>
     simp only [MachineState.tick,hs]
@@ -203,16 +203,16 @@ theorem tick_preserves_memory_regime (p : Params) (profile : MachineProfile)
     | some instruction=>
       have member : instruction∈program:=List.mem_iff_getElem?.mpr ⟨s.pc,hf⟩
       have supported:=List.all_eq_true.mp program_data_profile instruction member
-      exact step_preserves_memory_regime p profile thread O s instruction supported before
+      exact step_preserves_memory_regime (initial:=initial) p profile thread O s instruction supported before
   | exited=>simpa only [MachineState.tick,hs] using before
   | fault fault=>simpa only [MachineState.tick,hs] using before
 
 /-- All arbitrary finite executions, even failed prefixes: actual global data
 accesses remain aligned f32, and parameter accesses are read-only. This uses
 the real interpreter and no oracle/Pre value or memory-consistency assumption. -/
-theorem run_memory_regime (p : Params) (profile : MachineProfile)
+theorem run_memory_regime {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat) :
-    StateMemoryRegime p (runState p profile thread O steps) := by
+    StateMemoryRegime p (runState (initial:=initial) p profile thread O steps) := by
   induction steps with
   | zero=>
     intro event operation he hm
@@ -222,9 +222,9 @@ theorem run_memory_regime (p : Params) (profile : MachineProfile)
     cases hm
   | succ steps ih=>
     change StateMemoryRegime p
-      (MachineState.tick program (geometry p) thread profile (memory p) O
-        (runState p profile thread O steps))
-    exact tick_preserves_memory_regime p profile thread O _ ih
+      (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+        (runState (initial:=initial) p profile thread O steps))
+    exact tick_preserves_memory_regime (initial:=initial) p profile thread O _ ih
 #print axioms step_preserves_memory_regime
 #print axioms tick_preserves_memory_regime
 #print axioms run_memory_regime

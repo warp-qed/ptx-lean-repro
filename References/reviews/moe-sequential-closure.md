@@ -6,7 +6,7 @@
 
 ## 公共模型与假设
 
-解释器、原 Pre、Consistent = KernelAdmitted ∧ ComponentConsistent、全部 22 项 CandidateConstraints 和保留异步语义不变。全称定理量化任意 Oracle、实际有限执行和有效观察域；存在性证明才选择构造用 Oracle。参数恢复先证明任意实际完整执行的 noMixed，再使用一致性恢复 ABI，避免循环前提。
+入口 ld.param 直接读取固定 host 参数镜像；原 Pre/Post、Consistent = KernelAdmitted ∧ ComponentConsistent、全部22项 CandidateConstraints 和异步语义保留。全称定理量化任意数据 Oracle、实际有限执行和有效观察域；存在性证明选择构造用数据 Oracle。实际参数不再依赖 noMixed 或内存公理恢复；普通数据读值仍需原同图内存规律。
 
 ## 专家闭环
 
@@ -18,10 +18,8 @@ Config 绑定同一九缓冲区 arena、三条实际 program、三个不同 laun
 
 ## 核验与统计
 
-冻结整合 stage380 与 stage398 均已通过，全项目可见定理依赖只允许标准三公理。公开全量隔离回归已通过（2026-12-03T19:46:32.517778+00:00）。已验收新增三个实际 Kernel；组合证书另列，不重复计数。当前正式统计为 8 个实际 Kernel、论文应用 5/7 类。
+固定参数语义的三个 Kernel 及实际组合证书见 ../moerouting-direct-parameter-check.json、../moeexperts-direct-parameter-check.json、../moecombine-direct-parameter-check.json 和 ../moepipeline-direct-parameter-check.json。实际公共入口、逐 Pre 联合见证、frame 和 Pre 可满足性已检查，仅使用标准三公理。当前正式统计为9个实际 Kernel、论文应用6/7类；MoE组合不重复计数。全项目源码与既有测试回归已通过（按精确源码哈希复用依赖）。
 
 ## 仍未认证
 
-完整 PTX ISA/论文模型语义对应、作者源码对应、IEEE 舍入误差、GPU/编译器正确性、UB-freedom、一般终止性仍未认证。Ampere 原 Pre 的诊断结论保留，Hopper 闭环待完成。本次成功不降低完整论文复现要求。
-
-完整公开快照回归通过于 2026-12-03T19:46:32.517778+00:00。包含源码审计、完整构建、全新源码导出、所有既有核心证明/测试、四个 MoE 目录全部证明和 Ampere 原诊断；每阶段上限 1800 秒。所有可见项目定理经枚举审计仅依赖标准三公理。
+完整 PTX ISA/论文模型语义对应、作者源码对应、IEEE 舍入误差、GPU/编译器正确性、UB-freedom、一般终止性仍未认证。Ampere 原 Pre/Post 已在直接参数版本闭环；Hopper 仍待完成。本次成功不降低完整论文复现要求。

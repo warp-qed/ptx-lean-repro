@@ -39,7 +39,7 @@ theorem history_events_increasing (p : Params) (thread : ThreadCoord (geometry p
 
 inductive EventCase (p : Params) (thread : ThreadCoord (geometry p)) : Event SymbolicByte → Prop where
   | start : EventCase p thread ⟨.program ⟨(geometry p).threadId thread,0,0,0⟩,.threadStart⟩
-  | parameter (slot : ParameterSlot) (answer : ParameterAnswer slot) :
+  | parameter (slot : ParameterSlot) (answer : ParameterArgument slot) :
       EventCase p thread (parameterEvent p thread slot answer.encoded answer.size)
   | input (clock : Nat) (access : MemoryAccess SymbolicByte) : EventCase p thread (inputEvent p thread clock access)
   | output (clock : Nat) (access : MemoryAccess SymbolicByte) : EventCase p thread (outputEvent p thread clock access)

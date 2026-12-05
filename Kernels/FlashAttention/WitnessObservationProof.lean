@@ -50,8 +50,8 @@ theorem observation_sites_unique (p : Params) :
   simp only [observationSites,List.map_map]
   exact (observation_pairs_unique p).map (observation_physical_injective p)
 
-theorem observation_sites_cover (p : Params) (device : Nat) (offset : BitVec 64) (physical : PhysicalByte)
-    (h : (memory p).layout ⟨.global device,offset⟩=some physical) :
+theorem observation_sites_cover {initial : InitialMemory} (p : Params) (device : Nat) (offset : BitVec 64) (physical : PhysicalByte)
+    (h : (memory (initial:=initial) p).layout ⟨.global device,offset⟩=some physical) :
     physical∈(observationSites p).map GlobalObservationSite.physical := by
   simp only [memory] at h
   split at h
@@ -88,7 +88,7 @@ theorem observation_sites_cover (p : Params) (device : Nat) (offset : BitVec 64)
 
 def observationDomain (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
-    (pre : Pre p initial q k v alpha) : GlobalObservationDomain (memory p).layout where
+    (pre : Pre p initial q k v alpha) : GlobalObservationDomain (memory (initial:=initial) p).layout where
   sites:=observationSites p
   global:=by
     intro site hs
@@ -99,7 +99,7 @@ def observationDomain (p : Params) (initial : InitialMemory)
     obtain ⟨⟨buffer,i⟩,_,rfl⟩:=List.mem_map.mp hs
     exact pre_buffer_layout p initial q k v alpha pre buffer i.val i.isLt
   unique:=observation_sites_unique p
-  covers:=observation_sites_cover p
+  covers:=observation_sites_cover (initial:=initial) p
 
 noncomputable def resultMemory (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ) : InitialMemory := fun byte=>

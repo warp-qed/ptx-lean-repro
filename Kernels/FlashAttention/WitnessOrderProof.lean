@@ -46,7 +46,7 @@ theorem event_case_program_owner (p : Params) (initial : InitialMemory)
 
 theorem parameter_event_range (p : Params) (alpha : ℝ) (thread : ThreadCoord (geometry p))
     (count : Nat) (bound : count≤8) (event : Event SymbolicByte)
-    (member : event∈(parameterPrefix p thread (parameterAnswer p alpha) count).events)
+    (member : event∈(parameterPrefix p thread (parameterArguments p alpha) count).events)
     (point : ProgramPoint) (hp : event.programPoint=some point) : point.instruction≤count := by
   rcases parameter_event_cases p alpha thread count bound event member with rfl|⟨slot,prior,rfl⟩
   · cases hp
@@ -57,17 +57,17 @@ theorem parameter_event_range (p : Params) (alpha : ℝ) (thread : ThreadCoord (
 
 theorem parameter_events_increasing (p : Params) (alpha : ℝ) (thread : ThreadCoord (geometry p)) :
     ∀ count,count≤8 →
-      ((parameterPrefix p thread (parameterAnswer p alpha) count).events).Pairwise sameThreadIncreasing := by
+      ((parameterPrefix p thread (parameterArguments p alpha) count).events).Pairwise sameThreadIncreasing := by
   intro count bound
   induction count with
   | zero=>simp [parameterPrefix,MachineState.initial]
   | succ count ih=>
     have less : count<8:=by omega
     let slot : ParameterSlot:=⟨count,less⟩
-    have clock : (parameterPrefix p thread (parameterAnswer p alpha) count).instruction=count+1 :=
-      (parameter_prefix_frame p thread (parameterAnswer p alpha) count (by omega)).2.2.2
-    have events : (parameterPrefix p thread (parameterAnswer p alpha) (count+1)).events=
-        (parameterPrefix p thread (parameterAnswer p alpha) count).events++[parameterEvent p alpha thread slot] := by
+    have clock : (parameterPrefix p thread (parameterArguments p alpha) count).instruction=count+1 :=
+      (parameter_prefix_frame p thread (parameterArguments p alpha) count (by omega)).2.2.2
+    have events : (parameterPrefix p thread (parameterArguments p alpha) (count+1)).events=
+        (parameterPrefix p thread (parameterArguments p alpha) count).events++[parameterEvent p alpha thread slot] := by
       simp only [parameterPrefix,less,reduceDIte,parameterResult,MachineState.write,MachineState.advance,
         MachineState.emitMemory,clock,parameterEvent,slot]
     rw [events]
@@ -201,7 +201,7 @@ theorem outer_events_increasing (p : Params) (initial : InitialMemory)
 
 theorem parameter_exit_events_increasing (p : Params) (alpha : ℝ) (thread : ThreadCoord (geometry p))
     (instruction : Nat) (lower : 9≤ instruction) :
-    ((parameterPrefix p thread (parameterAnswer p alpha) 8).events++[exitEvent p thread instruction]).Pairwise
+    ((parameterPrefix p thread (parameterArguments p alpha) 8).events++[exitEvent p thread instruction]).Pairwise
       sameThreadIncreasing := by
   apply List.pairwise_append.mpr
   refine ⟨parameter_events_increasing p alpha thread 8 (by omega),by simp,?_⟩

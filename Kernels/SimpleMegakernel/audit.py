@@ -290,9 +290,9 @@ def audit(refresh=False):
         },
         "reference_executions": positive, "negative_controls": negative,
         "formal_evidence_in_Proof_lean": [
-            "result_set_exact", "ticket_result_set_exact",
-            "removing_atomicity_admits_wrong_result",
-            "removing_counter_observation_admits_stale_result",
+            "SimpleMegakernel.Unified.universal_correctness",
+            "SimpleMegakernel.Unified.joint_nonvacuity",
+            "SimpleMegakernel.Unified.pre_satisfiable",
         ],
         "limits": [
             "Python executor enumerates SC instruction interleavings for the listed concrete launches only",

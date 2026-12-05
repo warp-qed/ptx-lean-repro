@@ -4,7 +4,7 @@ namespace PTX.Tests.GeneratedExit
 open PTX.Model
 
 def noMemory : MemoryEnvironment :=
-  ⟨⟨⟨.b64,.b64,.b64,.b64,.b64,.b64⟩,[]⟩,fun _ => none⟩
+  ⟨⟨⟨.b64,.b64,.b64,.b64,.b64,.b64⟩,[]⟩,fun _ => none,fun _ => none⟩
 
 def kernel (geometry : LaunchGeometry) (profile : MachineProfile) (initial : InitialMemory) :
     KernelLaunch :=

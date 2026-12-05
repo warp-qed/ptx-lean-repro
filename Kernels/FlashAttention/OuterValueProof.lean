@@ -46,22 +46,22 @@ def updateSteps (j : Nat) : Nat:=if j=0 then 3 else 10
 
 /-- Execute the actual first-key or general-key source path. At key zero,
 no prior maximum/normalizer/numerator value is required. -/
-theorem run_online_update (p : Params) (profile : MachineProfile)
+theorem run_online_update {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (current : Nat) (s : MachineState)
     (scores values : Nat → ℝ) (j : Nat) (bound : j<2^32)
-    (hcurrent : runState p profile thread O current=s)
+    (hcurrent : runState (initial:=initial) p profile thread O current=s)
     (hpc : s.pc=52) (hs : s.status=.running)
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j)))
     (hscore : s.registers 30=some (.real .f32 (scores j)))
     (hvalue : s.registers 31=some (.real .f32 (values j)))
     (old : j=0 ∨ OnlineInvariant s scores values j) :
     ∃ next : MachineState,
-      runState p profile thread O (current+2+updateSteps j)=next ∧
+      runState (initial:=initial) p profile thread O (current+2+updateSteps j)=next ∧
       next.pc=67 ∧ next.status=.running ∧
       OnlineInvariant next scores values (j+1) ∧
       ∀ r : Register,OnlinePreserved r → next.registers r=s.registers r := by
   let guard:=firstGuarded s (BitVec.ofNat 32 j)
-  have hguard:=first_guard_of_prefix p profile thread O s (BitVec.ofNat 32 j)
+  have hguard:=first_guard_of_prefix (initial:=initial) p profile thread O s (BitVec.ofNat 32 j)
     current hpc hs hj hcurrent
   have hgs : guard.status=.running := by
     unfold guard firstGuarded
@@ -75,7 +75,7 @@ theorem run_online_update (p : Params) (profile : MachineProfile)
     have hgp : guard.pc=64 := by
       simp [guard,firstGuarded,key_zero_at 0 (by decide),firstCompared,MachineState.write,MachineState.advance]
     let next:=firstPrefix guard (scores 0) (values 0) 3
-    have hrun:=first_run_of_branch p profile thread O guard (scores 0) (values 0)
+    have hrun:=first_run_of_branch (initial:=initial) p profile thread O guard (scores 0) (values 0)
       (current+2) hgp hgs hscoreG hvalueG hguard 3 (by omega)
     have frame:=first_prefix_frame guard (scores 0) (values 0) 3 (by omega)
     refine ⟨next,?_,?_,frame.2.1.trans hgs,?_,?_⟩
@@ -100,7 +100,7 @@ theorem run_online_update (p : Params) (profile : MachineProfile)
       (first_guard_register_frame s _ 26 (by decide)).trans ho
     let next:=generalPrefix guard maximum (FlashAttention.normalizer scores j maximum)
       (FlashAttention.numerator scores values j maximum) (scores j) (values j) 10
-    have hrun:=general_run_of_branch p profile thread O guard maximum
+    have hrun:=general_run_of_branch (initial:=initial) p profile thread O guard maximum
       (FlashAttention.normalizer scores j maximum) (FlashAttention.numerator scores values j maximum)
       (scores j) (values j) (current+2) hgp hgs hmg hlg hog hscoreG hvalueG hguard 10 (by omega)
     have frame:=general_prefix_frame guard maximum

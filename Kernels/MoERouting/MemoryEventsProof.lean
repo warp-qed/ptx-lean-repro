@@ -5,7 +5,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
 
 def parameterOperation (p : Params) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot) : MemoryOperation SymbolicByte :=
+    (slot : ParameterSlot) (answer : ParameterArgument slot) : MemoryOperation SymbolicByte :=
   ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
     some (parameterAccess p slot answer.encoded answer.size),none⟩
 
@@ -14,10 +14,10 @@ theorem complete_event_memory_cases (p : Params) (profile : MachineProfile) (ini
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (id : Nat) (op : MemoryOperation SymbolicByte) (h : (e.toGraph rf co sc).memory? id=some op) :
-    (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) (answer : ParameterAnswer slot),
+    (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) (answer : ParameterArgument slot),
       op=parameterOperation p thread slot answer) ∨
     (∃ (thread : ThreadCoord (geometry p)) (d : ThreadData),d.valid p thread ∧
-      d.oracleAnswers (e.execution.oracle thread) ∧ e.execution.finalState thread=d.final p thread ∧
+      d.launchAndQueries p (e.execution.oracle thread) ∧ e.execution.finalState thread=d.final p thread ∧
       ∃ (left right : ℝ) (read0 read1 write : MemoryAccess SymbolicByte),
         d.outcome=.active left right read0 read1 write ∧
         ((op=inputOperation p thread read0 ∧
@@ -92,7 +92,7 @@ theorem complete_write_global_access (p : Params) (profile : MachineProfile) (in
     (h : (e.toGraph rf co sc).toByteGraph.writes id byte value) :
     ∃ (thread : ThreadCoord (geometry p)) (d : ThreadData) (left right : ℝ)
       (read0 read1 write : MemoryAccess SymbolicByte),
-      d.valid p thread ∧ d.oracleAnswers (e.execution.oracle thread) ∧
+      d.valid p thread ∧ d.launchAndQueries p (e.execution.oracle thread) ∧
       d.outcome=.active left right read0 read1 write ∧
       e.execution.finalState thread=d.final p thread ∧
       (e.toGraph rf co sc).event? id=some (outputEvent p thread write) ∧

@@ -96,7 +96,7 @@ theorem write_cause_to_observer (p : Params) (profile : MachineProfile) (initial
 
 
 theorem parameter_access_allocation (p : Params) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot) (byte : PhysicalByte)
+    (slot : ParameterSlot) (answer : ParameterArgument slot) (byte : PhysicalByte)
     (value : SymbolicByte)
     (h : (parameterAccess p slot answer.encoded answer.size).atPhysical (memory p).layout byte value) :
     byte.allocation=3 := by
@@ -115,7 +115,7 @@ local notation "cause" => ExecutionGraph.wgmmaAwareCause (e.toGraph rf co sc) ba
 include complete
 
 theorem parameter_operation_no_race (id : Nat) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot)
+    (slot : ParameterSlot) (answer : ParameterArgument slot)
     (hm : (g).memory? id=some (parameterOperation p thread slot answer)) :
     ∀ other,¬(g).toByteGraph.dataRace (g).po cause id other ∧
       ¬(g).toByteGraph.dataRace (g).po cause other id := by

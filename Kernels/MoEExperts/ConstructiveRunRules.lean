@@ -5,8 +5,8 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 32768
 theorem run_parameters_of_answers (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle)
-    (answers : ∀ slot,ParameterAnswer slot)
-    (ho : ∀ slot,O slot.val=.scalar (answers slot).value) (count : Nat) (hc : count≤9) :
+    (answers : ∀ slot,ParameterArgument slot)
+    (ho : ∀ slot,(answers slot).value=(parameterArguments p slot).value) (count : Nat) (hc : count≤9) :
     runState p profile thread O count=parameterPrefix p thread answers count := by
   induction count with
   | zero=>rfl
@@ -19,9 +19,10 @@ theorem run_parameters_of_answers (p : Params) (profile : MachineProfile)
       s (parameterResult p thread s slot (answers slot).value (answers slot).encoded (answers slot).size)
       (.load (parameterLoad slot)) (ih (by omega)) hs
       (by change program[(parameterPrefix p thread answers count).pc]?=_;rw [hpc];exact source_parameter_fetch slot)
-      (actual_parameter_load p thread s slot (answers slot).value (answers slot).encoded
-        (answers slot).size (answers slot).typed (answers slot).encoding O
-        (by change O (parameterPrefix p thread answers count).query=_;rw [hq];exact ho slot))
+      (by
+        have same : answers slot=parameterArguments p slot:=
+          parameter_argument_value_injective _ _ (ho slot)
+        simpa only [MachineState.evalOpcode,←same] using actual_parameter_load p thread s slot O)
     change runState p profile thread O (count+1)=_ at hstep
     rw [hstep]
     simp [parameterPrefix,hlt,slot,s]
@@ -60,14 +61,23 @@ theorem actual_route_load (p : Params) (thread : ThreadCoord (geometry p)) (O : 
     (actual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
       (encodeInteger .w32 value) 4=.ok access) :
     s.evalLoad (geometry p) thread (memory p) O routeLoad=.ok (routeResult p thread s value access):=by
-  have typed : MachineState.requireType routeLoad.type (.bits 32 value)=.ok (.bits 32 value):=rfl
-  have encoded : encodeMemoryValue routeLoad.type (.bits 32 value)=some (encodeInteger .w32 value):=rfl
+  have encoded : encodeMemoryValue routeLoad.type (.bits 32 value)=
+      some (encodeInteger .w32 value):=rfl
   have size : (encodeInteger .w32 value).size=4:=rfl
+  have source : MachineState.readLoadValue (memory p) ((geometry p).threadId thread)
+      O s.query routeLoad.space raw routeLoad.type=.ok (.bits 32 value) := by
+    simp [MachineState.readLoadValue,routeLoad,MachineState.readOracle,
+      MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,answer,
+      pure,bind,Except.bind,Except.pure,Except.mapError]
   simp only [MachineState.evalLoad]
   rw [pointer]
-  simp only [MachineState.readOracle,answer,bind,Except.bind,typed,encoded,Except.pure,Except.mapError]
+  simp only [bind,Except.bind]
+  rw [source]
+  simp only [bind,Except.bind,encoded,Except.pure]
   simp [routeLoad,size,actual,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-    MemoryAttributes.wellFormed,routeResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+    MemoryAttributes.wellFormed,routeResult,MachineState.loadNextQuery,
+    pure,bind,Except.bind,Except.pure,Except.mapError]
+
 
 theorem run_output_and_exit (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (current : Nat) (s : MachineState)

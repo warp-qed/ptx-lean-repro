@@ -17,7 +17,7 @@ def memory : MemoryEnvironment :=
       | .global 0 => some ⟨0,a.offset.toNat⟩
       | .shared owner => if owner=thread.cta then some ⟨1,a.offset.toNat⟩ else none
       | _ => none
-    else none⟩
+    else none,fun _ => none⟩
 def read16 (bytes : Fin 16 → SymbolicByte) : MemoryAccess SymbolicByte :=
   ⟨⟨.global 0,0,16,by decide,by decide⟩,bytes⟩
 def read7 (bytes : Fin 7 → SymbolicByte) : MemoryAccess SymbolicByte :=

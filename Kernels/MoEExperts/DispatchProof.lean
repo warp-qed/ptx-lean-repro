@@ -120,7 +120,7 @@ theorem consistent_header_prefix (p : Params) (profile : MachineProfile) (initia
   have frame:=active_guard_frame p thread s p.arena.n p.arena.h activeRow activeCol
   have indices:=guard_indices p thread s p.arena.n p.arena.h
   have params : ∀ slot : ParameterSlot,
-      (afterColGuard p thread s p.arena.n p.arena.h).registers (slotDst slot)=some (expectedAnswer p slot).value := by
+      (afterColGuard p thread s p.arena.n p.arena.h).registers (slotDst slot)=some (parameterArguments p slot).value := by
     intro slot
     rw [guard_keeps_parameter_registers]
     exact consistent_parameter_registers p profile initial routes inputs weights pre e consistent complete thread slot

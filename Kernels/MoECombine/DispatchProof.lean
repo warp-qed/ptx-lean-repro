@@ -14,7 +14,7 @@ theorem consistent_row_guard (p : Params) (profile : MachineProfile) (initial : 
     (e.execution.steps thread) (complete thread) 5 (by omega)
   have hr : (runState p profile thread (e.execution.oracle thread) 5).registers 2=
       some (.bits 32 p.arena.n) := by
-    simpa [slotDst,expectedAnswer] using
+    simpa [slotDst,parameterArguments] using
       consistent_parameter_registers p profile initial first second pre e consistent complete thread 3
   exact row_guard_of_coordinate_prefix p profile thread (e.execution.oracle thread) _ p.arena.n hpc hs hr
     (complete_coordinates p profile thread (e.execution.oracle thread) (e.execution.steps thread)
@@ -31,7 +31,7 @@ theorem consistent_col_guard (p : Params) (profile : MachineProfile) (initial : 
     (e.execution.steps thread) (complete thread) 5 (by omega)
   have hr : (runState p profile thread (e.execution.oracle thread) 5).registers 3=
       some (.bits 32 p.arena.h) := by
-    simpa [slotDst,expectedAnswer] using
+    simpa [slotDst,parameterArguments] using
       consistent_parameter_registers p profile initial first second pre e consistent complete thread 4
   exact col_guard_of_row_prefix p profile thread (e.execution.oracle thread) _ p.arena.n p.arena.h
     hpc hs hr activeRow (consistent_row_guard p profile initial first second pre e consistent complete thread)

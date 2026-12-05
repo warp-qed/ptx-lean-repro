@@ -9,7 +9,7 @@ theorem consistent_thread_active_data (p : Params) (profile : MachineProfile) (i
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (hi : index p thread<p.n.toNat) :
     ∃ (d : ThreadData) (left right : ℝ) (read0 read1 write : MemoryAccess SymbolicByte),
-      d.valid p thread ∧ d.oracleAnswers (e.execution.oracle thread) ∧
+      d.valid p thread ∧ d.launchAndQueries p (e.execution.oracle thread) ∧
       e.execution.finalState thread=d.final p thread ∧ d.outcome=.active left right read0 read1 write := by
   obtain ⟨d,hd,ha,hfinal⟩:=complete_thread_data p profile thread
     (e.execution.oracle thread) (e.execution.steps thread) (complete thread)

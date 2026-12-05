@@ -2,7 +2,7 @@
 
 通过 `scripts/check.sh` 在 hina 隔离环境中逐文件检查，并审计全部项目定理的公理依赖。
 
-以下数量是组件测试中的 Lean 定理数量，不代表已验证 kernel 数量。当前完整 Consistent 的端到端 admission/non-vacuity 及 kernel 迁移仍未完成。
+以下数量是组件测试中的 Lean 定理数量，不代表已验证 kernel 数量。当前9个 Kernel 已有统一 Consistent 下的全称正确性、逐 Pre 联合见证与 Pre 实例；Hopper 与完整论文语义对应尚未完成。
 
 | 文件（MemoryModel/） | 定理数 | 检查范围 |
 | --- | ---: | --- |
@@ -35,7 +35,4 @@
 不作为新增 Kernel 闭环或硬件语义认证。全部既有异步检查保留并在同一完整回归中重新通过。
 
 
-[实际参数依赖诊断](Execution/ParameterBootstrap.lean) 与
-[共同一致性证明](Execution/ParameterConsistency.lean) 使用真实 step/run、
-实际 8/4 字节竞争和同一组全部 22 项约束。
-它们不是论文应用 Pre 下的反例；不增加 Kernel 迁移计数或修改公共语义。
+入口参数读取由 Common/PTX/ParameterInput.lean 与各 Kernel 的 DirectParameterProof.lean 检查；旧参数 Oracle 诊断已随对应实现移出当前源码。普通数据和保留异步测试继续使用实际统一解释器与原22项约束。

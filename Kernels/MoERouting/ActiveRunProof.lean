@@ -26,7 +26,7 @@ theorem complete_active_run_normal_form (p : Params) (profile : MachineProfile)
     (active : inactive p thread n=false)
     (guard : runState p profile thread O 10=afterGuard p thread (runState p profile thread O 4) n) :
     ∃ (left right : ℝ) (read0 read1 write : MemoryAccess SymbolicByte),
-      O 4=.scalar (.real .f32 left) ∧ O 5=.scalar (.real .f32 right) ∧
+      O 0=.scalar (.real .f32 left) ∧ O 1=.scalar (.real .f32 right) ∧
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
         (leftPtr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
         ⟨4,by decide,realBytes .f32 left⟩ 4=.ok read0 ∧

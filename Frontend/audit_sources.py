@@ -46,6 +46,24 @@ mathlib_pin = next(s["revision"] for s in pins if s["name"] == "Mathlib")
 packages = json.loads((root/"lake-manifest.json").read_text())["packages"]
 if next(p["rev"] for p in packages if p["name"] == "mathlib") != mathlib_pin:
     raise SystemExit("Mathlib dependency differs from pinned reference")
+# These hashes bind each current claim to its checked Lean dependency closure.
+# This is a source-identity check, not a replacement for Lean proof checking.
+records = sorted((root/"References").glob("*-direct-parameter-check.json"))
+for record in records:
+    claim = json.loads(record.read_text())
+    for relative, expected in claim["source_sha256"].items():
+        source = (root/relative).resolve()
+        if not source.is_relative_to(root.resolve()) or not source.is_file():
+            raise SystemExit(f"missing/invalid certificate source: {record.name}: {relative}")
+        if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+            raise SystemExit(f"stale certificate source: {record.name}: {relative}")
+for kernel, certificate in coverage["unified_kernel_certificates"].items():
+    if certificate.get("checked"):
+        record = root/certificate["record"]
+        if record not in records:
+            raise SystemExit(f"missing current kernel certificate record: {kernel}")
+print(f"Current portable certificate source closures match: {len(records)} (includes composition).")
+
 print("Full paper-model coverage: " +
       ("claimed complete" if coverage["full_model_complete"] else "INCOMPLETE") +
       "; kernels migrated: " + str(len(coverage["kernels_migrated_to_new_model"])))

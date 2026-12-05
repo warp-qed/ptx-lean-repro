@@ -16,6 +16,6 @@ def main():
     assert sum(s.opcode=="bar.sync" for s in instructions)==2
     assert sum(s.opcode=="cp.async.ca.shared.global" for s in instructions)==2
     assert instructions[-1].opcode=="ret"
-    print("AmpereTiledMatmul: complete independent source structure checked; end-to-end proof unfinished.")
+    print("AmpereTiledMatmul: complete independent source structure checked; Lean proof status is checked separately.")
 if __name__=="__main__":
     main()

@@ -21,7 +21,7 @@ def memory : MemoryEnvironment :=
     match a.space with
     | .global 0 => if 256 ≤ a.offset.toNat ∧ a.offset.toNat < 384 then some ⟨0,a.offset.toNat-256⟩ else none
     | .shared owner => if owner = thread.cta ∧ a.offset.toNat < 64 then some ⟨1,a.offset.toNat⟩ else none
-    | _ => none⟩
+    | _ => none,fun _ => none⟩
 
 def zero0 : MemoryAccess SymbolicByte :=
   ⟨⟨.shared thread.cta,0,8,by decide,by decide⟩,fun _ => .bits 0⟩
@@ -2257,7 +2257,7 @@ theorem actual_load (value : BitVec 64) :
       some ⟨8,by decide,integerBytes 8 value⟩ := rfl
   have ha := read_access_valid value
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
@@ -4643,7 +4643,7 @@ theorem polled_load_eval (s : MachineState) (O : Oracle) (value : BitVec 64)
       some ⟨8,by decide,integerBytes 8 value⟩ := rfl
   have ha := read_access_valid value
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,answer,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,polledLoadResult,polledLoadEvent,thread,
@@ -4782,17 +4782,17 @@ theorem load_eval_total (s : MachineState) (O : Oracle) :
       · subst width
         exact Or.inl ⟨value,rfl,polled_load_eval s O value h⟩
       · right
-        simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+        simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
           MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
           IntegerWidth.bits,hw,Except.mapError,pure,bind,Except.bind,Except.pure]
     | predicate value | real format value | packedReal format lanes values =>
       right
-      simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+      simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
         MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
         IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
   | tensorMap2D map | bytes size payload | permutation size order =>
     right
-    simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+    simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
       MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
       IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
 

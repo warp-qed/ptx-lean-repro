@@ -62,7 +62,7 @@ def memory (p : Params) : MemoryEnvironment :=
     | .kernelParam device grid=>
       if device=p.launch.device ∧ grid=p.launch.grid ∧ address.offset.toNat<32 then
         some ⟨3,address.offset.toNat⟩ else none
-    | _=>p.arena.globalLayout address⟩
+    | _=>p.arena.globalLayout address,EntryParameters.imageOfBytes p.launch 28 (parameterByte p)⟩
 
 structure Pre (p : Params) (initial : InitialMemory)
     (score0 score1 : Fin p.n.toNat → ℝ) : Prop where

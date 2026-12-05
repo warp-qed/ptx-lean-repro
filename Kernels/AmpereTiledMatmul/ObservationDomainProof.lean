@@ -1,4 +1,5 @@
-import Kernels.AmpereTiledMatmul.Proof
+import Common.PTX
+import Kernels.AmpereTiledMatmul.DirectParameterProof
 namespace AmpereTiledMatmul
 open PTX.Model
 set_option maxHeartbeats 1000000

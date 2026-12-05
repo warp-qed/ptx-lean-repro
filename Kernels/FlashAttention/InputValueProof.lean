@@ -15,7 +15,7 @@ theorem buffer_byte_address (p : Params) (buffer : Buffer) (i : Fin (p.elements 
 theorem pre_buffer_layout (p : Params) (initial : InitialMemory) (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (buffer : Buffer)
     (delta : Nat) (hdelta : delta<4*p.elements buffer) :
-    (memory p).layout ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+delta)⟩=
+    (memory (initial:=initial) p).layout ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+delta)⟩=
       some ⟨allocation buffer,delta⟩ := by
   have hn:=pre.noWrap buffer
   have hmod : ((p.pointer buffer).toNat+delta)%18446744073709551616=(p.pointer buffer).toNat+delta :=
@@ -46,7 +46,7 @@ theorem pre_buffer_layout (p : Params) (initial : InitialMemory) (q : Matrix p.m
 theorem buffer_byte_resolves (p : Params) (initial : InitialMemory) (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (buffer : Buffer)
     (i : Fin (p.elements buffer)) (value : ℝ) (j : Fin 4) :
-    (memory p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)=
+    (memory (initial:=initial) p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)=
       some ⟨allocation buffer,4*i.val+j.val⟩ := by
   rw [buffer_byte_address]
   simpa only [Nat.add_assoc] using pre_buffer_layout p initial q k v alpha pre buffer (4*i.val+j.val)
@@ -56,10 +56,10 @@ theorem buffer_byte_resolves (p : Params) (initial : InitialMemory) (q : Matrix 
 theorem buffer_access_valid (p : Params) (initial : InitialMemory) (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (buffer : Buffer) (i : Fin (p.elements buffer)) (value : ℝ) :
-    MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
       (elementAddress p buffer i.val) ⟨4,by decide,realBytes .f32 value⟩ 4=
       .ok (bufferAccess p buffer i value (pre.noWrap buffer)) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .global
+  apply MachineState.makeMemoryAccess_of_valid (memory (initial:=initial) p) ((geometry p).threadId thread) .global
     (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       geometry,LaunchGeometry.threadId]
@@ -76,7 +76,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory) (q : Matrix p
       AddressWidths.forSpace,truncate64,geometry,LaunchGeometry.threadId,Footprint.byteAt,
       BitVec.add_def,hj64]
   · intro j
-    change ((memory p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)).isSome=true
+    change ((memory (initial:=initial) p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)).isSome=true
     rw [buffer_byte_resolves p initial q k v alpha pre buffer i value j];rfl
 
 
@@ -163,26 +163,29 @@ theorem consistent_actual_load_value (p : Params) (profile : MachineProfile) (in
     (buffer : Buffer) (cell : Fin (p.elements buffer)) (expected : ℝ)
     (outside : allocation buffer≠3)
     (initialized : ∀ byte : Fin 4,initial ⟨allocation buffer,4*cell.val+byte.val⟩=realBytes .f32 expected byte)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (running : s.status=.running) (source : program[s.pc]?=some ⟨none,.load load⟩)
     (htype : load.type=.float .f32) (hspace : load.space=.global)
     (pointer : s.memoryPointer (geometry p) thread load.address=.ok (elementAddress p buffer cell.val)) :
     e.execution.oracle thread s.query=.scalar (.real .f32 expected) := by
-  have hrunStatus : (runState p profile thread (e.execution.oracle thread) current).status=.running := by
+  have hrunStatus : (runState (initial:=initial) p profile thread (e.execution.oracle thread) current).status=.running := by
     rw [hcurrent];exact running
-  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory p)
+  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) (e.execution.steps thread) current (complete thread) hrunStatus
   obtain ⟨next,heval,hrun⟩:=MachineState.run_unconditional_load_success_of_exit program
-    (geometry p) thread profile (memory p) (e.execution.oracle thread) (e.execution.steps thread) current load
+    (geometry p) thread profile (memory (initial:=initial) p) (e.execution.oracle thread) (e.execution.steps thread) current load
     (complete thread) before hrunStatus (by
       change program[(runState p profile thread (e.execution.oracle thread) current).pc]?=some ⟨none,.load load⟩
       rw [hcurrent];exact source)
-  change runState p profile thread (e.execution.oracle thread) (current+1)=next at hrun
-  change (runState p profile thread (e.execution.oracle thread) current).evalLoad
-    (geometry p) thread (memory p) (e.execution.oracle thread) load=.ok next at heval
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+1)=next at hrun
+  change (runState (initial:=initial) p profile thread (e.execution.oracle thread) current).evalLoad
+    (geometry p) thread (memory (initial:=initial) p) (e.execution.oracle thread) load=.ok next at heval
   rw [hcurrent] at heval
   obtain ⟨raw,value,encoded,access,hpointer,horacle,typed,hencode,_,_,haccess,_,_,hn⟩:=
-    MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) (e.execution.oracle thread) load heval
+    MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) (e.execution.oracle thread) load heval
+  have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
+    (memory (initial:=initial) p) ((geometry p).threadId thread) (e.execution.oracle thread)
+    s.query load.space raw load.type value (by rw [hspace];decide) horacle
   have hraw : raw=elementAddress p buffer cell.val:=Except.ok.inj (hpointer.symm.trans pointer)
   subst raw
   rw [htype] at typed hencode
@@ -198,10 +201,10 @@ theorem consistent_actual_load_value (p : Params) (profile : MachineProfile) (in
       some (bufferAccess p buffer cell value (pre.noWrap buffer)),none⟩
   let event : Event SymbolicByte:=⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,.memory operation⟩
   have hnextEvents : next.events=s.events++[event] := by rw [hn];rfl
-  have hprefix : event∈(runState p profile thread (e.execution.oracle thread) (current+1)).events := by
+  have hprefix : event∈(runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+1)).events := by
     rw [hrun,hnextEvents]
     simp
-  have ht:=MachineState.run_event_mem_of_le program (geometry p) thread profile (memory p)
+  have ht:=MachineState.run_event_mem_of_le program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) consistent.1.instructions (current+1) (e.execution.steps thread)
     (by omega) event hprefix
   have hrawEvent : event∈e.execution.events:=(e.execution.event_mem event).mpr ⟨thread,ht⟩
@@ -213,7 +216,7 @@ theorem consistent_actual_load_value (p : Params) (profile : MachineProfile) (in
     rfl
   have hvalue:=consistent_buffer_read_value p profile initial q k v alpha pre e consistent complete w constraints
     id operation buffer cell value expected outside initialized hm rfl
-  simpa only [hvalue] using horacle
+  simpa only [hvalue] using oracleRead
 #print axioms consistent_actual_load_value
 
 theorem consistent_q_load_value (p : Params) (profile : MachineProfile) (initial : InitialMemory)
@@ -223,7 +226,7 @@ theorem consistent_q_load_value (p : Params) (profile : MachineProfile) (initial
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (current : Nat) (s : MachineState) (load : ScalarLoad)
     (row : Fin p.m.toNat) (col : Fin p.d.toNat)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (running : s.status=.running) (source : program[s.pc]?=some ⟨none,.load load⟩)
     (htype : load.type=.float .f32) (hspace : load.space=.global)
     (pointer : s.memoryPointer (geometry p) thread load.address=
@@ -242,7 +245,7 @@ theorem consistent_k_load_value (p : Params) (profile : MachineProfile) (initial
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (current : Nat) (s : MachineState) (load : ScalarLoad)
     (row : Fin p.n.toNat) (col : Fin p.d.toNat)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (running : s.status=.running) (source : program[s.pc]?=some ⟨none,.load load⟩)
     (htype : load.type=.float .f32) (hspace : load.space=.global)
     (pointer : s.memoryPointer (geometry p) thread load.address=
@@ -261,7 +264,7 @@ theorem consistent_v_load_value (p : Params) (profile : MachineProfile) (initial
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (current : Nat) (s : MachineState) (load : ScalarLoad)
     (row : Fin p.n.toNat) (col : Fin p.d.toNat)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (running : s.status=.running) (source : program[s.pc]?=some ⟨none,.load load⟩)
     (htype : load.type=.float .f32) (hspace : load.space=.global)
     (pointer : s.memoryPointer (geometry p) thread load.address=

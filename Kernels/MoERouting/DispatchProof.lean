@@ -181,7 +181,7 @@ theorem actual_index_branch (p : Params) (profile : MachineProfile)
 theorem complete_guard_prefix (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (hexit : (runState p profile thread O steps).status=.exited) :
-    ∃ n : BitVec 32,O 3=.scalar (.bits 32 n) ∧
+    ∃ n : BitVec 32,(parameterArguments p 3).value=.bits 32 n ∧
       runState p profile thread O 10=afterGuard p thread (runState p profile thread O 4) n := by
   obtain ⟨left,right,output,n,hl,hr,hout,hn,hrl,hrr,hro,hrn⟩ :=
     complete_parameter_registers p profile thread O steps hexit

@@ -1,3 +1,4 @@
+import Common.PTX.LoadSourceRules
 import Kernels.MoEExperts.DotLoopControlProof
 namespace MoEExperts
 open PTX.Model
@@ -96,10 +97,13 @@ theorem successful_route_load (p : Params) (thread : ThreadCoord (geometry p))
         (encodeInteger .w32 value) 4=.ok access ∧ next=routeResult p thread s value access := by
   obtain ⟨raw,value,encoded,access,hr,ho,ht,he,hwide,hproxy,haccess,hsem,hwf,hn⟩:=
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O routeLoad success
+  have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
+    (memory p) ((geometry p).threadId thread) O s.query (routeLoad).space raw
+    (routeLoad).type value (by decide) ho
   obtain ⟨value,rfl⟩:=unsigned32_shape value ht
   change some (encodeInteger .w32 value)=some encoded at he
   cases he
-  exact ⟨raw,value,access,hr,ho,haccess,hn⟩
+  exact ⟨raw,value,access,hr,oracleRead,haccess,hn⟩
 
 #print axioms header_source_fetch
 #print axioms actual_header_step

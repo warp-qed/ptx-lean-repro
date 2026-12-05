@@ -40,7 +40,7 @@ theorem witness_history_valid (p : Params) (initial : InitialMemory)
     (weights : Fin 2 → Fin p.arena.d.toNat → Fin p.arena.h.toNat → ℝ)
     (pre : Pre p initial routes inputs weights) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.arena.n.toNat) (hc : col p thread<p.arena.h.toNat)
-    (entry : MachineState) (entryQuery : entry.query=10)
+    (entry : MachineState) (entryQuery : entry.query=1)
     (count : Nat) (bound : count≤p.arena.d.toNat) :
     HistoryValid p thread (witnessOracle p routes inputs weights pre.expertGrids thread) entry p.arena.d
       (p.arena.pointer 3+xRowBytes p thread) (selectedWeight p thread+columnBytes p thread) (strideBytes p)
@@ -56,14 +56,14 @@ theorem witness_history_valid (p : Params) (initial : InitialMemory)
       (witnessHistory p initial routes inputs weights pre thread hr hc count (by omega)) previous
     have query : (historyState p thread entry p.arena.d (p.arena.pointer 3+xRowBytes p thread)
         (selectedWeight p thread+columnBytes p thread) (strideBytes p)
-        (witnessHistory p initial routes inputs weights pre thread hr hc count (by omega))).query=10+2*count:=by
+        (witnessHistory p initial routes inputs weights pre thread hr hc count (by omega))).query=1+2*count:=by
       rw [metadata.1,entryQuery,length]
     simp only [witnessHistory,HistoryValid]
     refine ⟨previous,by rw [length];omega,?_,?_,?_,?_⟩
     · rw [query]
       exact witness_oracle_x p routes inputs weights pre.expertGrids thread hr hc ⟨count,by omega⟩
     · rw [query]
-      have index : 10+2*count+1=11+2*count:=by omega
+      have index : 1+2*count+1=2+2*count:=by omega
       rw [index]
       exact witness_oracle_weight p routes inputs weights pre.expertGrids thread hr hc ⟨count,by omega⟩
     · rw [length,input_x_pointer_closed p thread pre.rowNoWrap]

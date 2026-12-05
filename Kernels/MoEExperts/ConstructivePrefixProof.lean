@@ -19,7 +19,7 @@ theorem run_expert_of_parameters (p : Params) (profile : MachineProfile)
 theorem run_row_guard_of_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (pc : s.pc=9) (running : s.status=.running)
-    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (expectedAnswer p slot).value)
+    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterArguments p slot).value)
     (reached : runState p profile thread O 9=s) :
     runState p profile thread O 20=afterRowGuard p thread s p.arena.n:=
   row_guard_of_coordinate_prefix p profile thread O s p.arena.n pc running (params 6)
@@ -29,7 +29,7 @@ theorem run_route_of_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (value : BitVec 32) (access : MemoryAccess SymbolicByte)
     (pc : s.pc=9) (running : s.status=.running)
-    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (expectedAnswer p slot).value)
+    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterArguments p slot).value)
     (activeRow : rowInactive p thread p.arena.n=false) (activeCol : colInactive p thread p.arena.h=false)
     (reached : runState p profile thread O 9=s)
     (answer : O s.query=.scalar (.bits 32 value))
@@ -41,7 +41,7 @@ theorem run_route_of_data (p : Params) (profile : MachineProfile)
   have guard:=active_guard_frame p thread s p.arena.n p.arena.h activeRow activeCol
   have indices:=guard_indices p thread s p.arena.n p.arena.h
   have parameters : ∀ slot : ParameterSlot,
-      (afterColGuard p thread s p.arena.n p.arena.h).registers (slotDst slot)=some (expectedAnswer p slot).value:=by
+      (afterColGuard p thread s p.arena.n p.arena.h).registers (slotDst slot)=some (parameterArguments p slot).value:=by
     intro slot
     exact (guard_keeps_parameter_registers p thread s p.arena.n p.arena.h slot).trans (params slot)
   have headerRun:=run_header_of_prefix p profile thread O (afterColGuard p thread s p.arena.n p.arena.h)

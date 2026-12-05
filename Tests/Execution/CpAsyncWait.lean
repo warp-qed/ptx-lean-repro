@@ -26,7 +26,7 @@ theorem actual_load : afterWait.evalLoad geometry coord memory oracle loadSpec=.
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 staleValue)=some ⟨8,by decide,staleBytes⟩ := rfl
   have ha := load_access_valid
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterWait,afterCommit,afterCopy,state,MachineState.initial,MachineState.advance,

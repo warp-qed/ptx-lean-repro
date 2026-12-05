@@ -1,0 +1,27 @@
+{
+  "scope": "Auxiliary ABI semantic review only; not an executable/model/parser dependency",
+  "sources": [
+    {
+      "name": "LLVM NVPTX scalar formal argument input ABI",
+      "version": "llvmorg-21.1.8",
+      "revision": "2078da43e25a4623cab2d0d60decddf709aaea28",
+      "url": "https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/lib/Target/NVPTX/NVPTXISelLowering.cpp",
+      "sha256": "2151cbad1d278b84cf980604cceeece7b28317b1ff7652fcd4e1a76304dec104",
+      "role": "Auxiliary primary compiler implementation evidence for invariant scalar formal-argument loads; not normativePTX9.4, not paper artifact, not an ISA execution-inclusion proof",
+      "lines": [
+        3454,
+        3458
+      ],
+      "cached_source": ".isolation/llvm21-NVPTXISelLowering.cpp"
+    },
+    {
+      "name": "LLVM meaning of MOInvariant",
+      "version": "llvmorg-21.1.8",
+      "revision": "2078da43e25a4623cab2d0d60decddf709aaea28",
+      "url": "https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/include/llvm/CodeGen/MachineMemOperand.h",
+      "sha256": "69d449ca3dfc54825ee144531bbc476f77bc6693b5e33921b7bbfc83aa6492a8",
+      "role": "Auxiliary compiler flag definition: stable returned value or trap, not itself an initialization or PTX execution-set theorem",
+      "cached_source": ".isolation/llvm21-MachineMemOperand.h"
+    }
+  ]
+}

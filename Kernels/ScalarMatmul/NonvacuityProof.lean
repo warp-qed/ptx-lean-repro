@@ -217,26 +217,14 @@ theorem run_finish_of_access (p : Params) (profile : MachineProfile)
 -- ForwardDispatch
 theorem run_parameters_of_answers (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle)
-    (answers : ∀ slot,ParameterAnswer slot)
-    (ho : ∀ slot,O slot.val=.scalar (answers slot).value) (count : Nat) (hc : count≤6) :
+    (answers : ∀ slot,ParameterArgument slot)
+    (fixed : ∀ slot,(answers slot).value=(parameterArguments p slot).value)
+    (count : Nat) (hc : count≤6) :
     runState p profile thread O count=parameterPrefix p thread answers count := by
-  induction count with
-  | zero=>rfl
-  | succ count ih=>
-    have hlt : count<6:=by omega
-    let slot : ParameterSlot:=⟨count,hlt⟩
-    let s:=parameterPrefix p thread answers count
-    obtain ⟨hpc,hs,hq,hi⟩:=parameter_prefix_frame p thread answers count (by omega)
-    have hstep:=MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O count
-      s (parameterResult p thread s slot (answers slot).value (answers slot).encoded (answers slot).size)
-      (.load (parameterLoad slot)) (ih (by omega)) hs
-      (by change program[(parameterPrefix p thread answers count).pc]?=_;rw [hpc];exact source_parameter_fetch slot)
-      (actual_parameter_load p thread s slot (answers slot).value (answers slot).encoded
-        (answers slot).size (answers slot).typed (answers slot).encoding O
-        (by change O (parameterPrefix p thread answers count).query=_;rw [hq];exact ho slot))
-    change runState p profile thread O (count+1)=_ at hstep
-    rw [hstep]
-    simp [parameterPrefix,hlt,slot,s]
+  have same : answers=parameterArguments p:=funext (fun slot=>
+    parameter_argument_value_injective _ _ (fixed slot))
+  rw [same]
+  exact actual_parameter_prefix p profile thread O count hc
 #print axioms run_parameters_of_answers
 
 theorem run_coordinates_of_parameters (p : Params) (profile : MachineProfile)
@@ -325,7 +313,7 @@ theorem run_active_path (p : Params) (profile : MachineProfile)
 -- ForwardThread
 theorem run_thread_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (d : ThreadData)
-    (hd : d.Valid p thread O) (hOracle : d.ParameterOracle O) :
+    (hd : d.Valid p thread O) (hOracle : d.LaunchArguments p) :
     runState p profile thread O d.steps=d.finalState p thread := by
   let raw:=d.parameters
   let s:=raw.state p thread
@@ -379,12 +367,8 @@ def expectedParameterEncoding (p : Params) (slot : ParameterSlot) : EncodedScala
   | 4=>⟨4,by decide,integerBytes 4 p.n⟩
   | _=>⟨4,by decide,integerBytes 4 p.k⟩
 
-def witnessAnswer (p : Params) (slot : ParameterSlot) : ParameterAnswer slot where
-  value:=expectedParameterValue p slot
-  encoded:=expectedParameterEncoding p slot
-  size:=by fin_cases slot <;> rfl
-  typed:=by fin_cases slot <;> rfl
-  encoding:=by fin_cases slot <;> rfl
+def witnessAnswer (p : Params) (slot : ParameterSlot) : ParameterArgument slot :=
+  parameterArguments p slot
 
 def witnessParameters (p : Params) : RawParameters where
   answers:=witnessAnswer p
@@ -404,42 +388,31 @@ def witnessParameters (p : Params) : RawParameters where
 noncomputable def witnessOracle (p : Params)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (thread : ThreadCoord (geometry p)) : Oracle := fun query=>
-  if h : query<6 then .scalar ((witnessAnswer p ⟨query,h⟩).value)
-  else if hr : row p thread<p.m.toNat then
+  if hr : row p thread<p.m.toNat then
     if hc : col p thread<p.n.toNat then
-      if hj : (query-6)/2<p.k.toNat then
-        if (query-6)%2=0 then .scalar (.real .f32 (a ⟨row p thread,hr⟩ ⟨(query-6)/2,hj⟩))
-        else .scalar (.real .f32 (b ⟨(query-6)/2,hj⟩ ⟨col p thread,hc⟩))
+      if hj : query/2<p.k.toNat then
+        if query%2=0 then .scalar (.real .f32 (a ⟨row p thread,hr⟩ ⟨query/2,hj⟩))
+        else .scalar (.real .f32 (b ⟨query/2,hj⟩ ⟨col p thread,hc⟩))
       else .scalar (.bits 32 0)
     else .scalar (.bits 32 0)
   else .scalar (.bits 32 0)
 
-theorem witness_parameter_oracle (p : Params) (a : Matrix p.m.toNat p.k.toNat)
-    (b : Matrix p.k.toNat p.n.toNat) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
-    witnessOracle p a b thread slot.val=.scalar ((witnessAnswer p slot).value) := by
-  simp [witnessOracle,slot.isLt]
-
 theorem witness_oracle_a (p : Params) (a : Matrix p.m.toNat p.k.toNat)
     (b : Matrix p.k.toNat p.n.toNat) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) (j : Fin p.k.toNat) :
-    witnessOracle p a b thread (6+2*j.val)=.scalar (.real .f32 (a ⟨row p thread,hr⟩ j)) := by
-  have hge : ¬6+2*j.val<6:=by omega
-  have hsub : 6+2*j.val-6=2*j.val:=by omega
+    witnessOracle p a b thread (2*j.val)=.scalar (.real .f32 (a ⟨row p thread,hr⟩ j)) := by
   have hdiv : (2*j.val)/2=j.val:=by omega
   have hmod : (2*j.val)%2=0:=by omega
-  simp [witnessOracle,hge,hr,hc,hsub,hdiv,hmod,j.isLt]
+  simp [witnessOracle,hr,hc,hdiv,hmod,j.isLt]
 
 theorem witness_oracle_b (p : Params) (a : Matrix p.m.toNat p.k.toNat)
     (b : Matrix p.k.toNat p.n.toNat) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) (j : Fin p.k.toNat) :
-    witnessOracle p a b thread (6+2*j.val+1)=.scalar (.real .f32 (b j ⟨col p thread,hc⟩)) := by
-  have hge : ¬6+2*j.val+1<6:=by omega
-  have hsub : 6+2*j.val+1-6=2*j.val+1:=by omega
+    witnessOracle p a b thread (2*j.val+1)=.scalar (.real .f32 (b j ⟨col p thread,hc⟩)) := by
   have hdiv : (2*j.val+1)/2=j.val:=by omega
   have hmod : (2*j.val+1)%2≠0:=by omega
-  simp [witnessOracle,hge,hr,hc,hsub,hdiv,hmod,j.isLt]
+  simp [witnessOracle,hr,hc,hdiv,hmod,j.isLt]
 
-#print axioms witness_parameter_oracle
 #print axioms witness_oracle_a
 #print axioms witness_oracle_b
 
@@ -523,16 +496,16 @@ theorem witness_history_valid (p : Params) (initial : InitialMemory)
       (strideBytes p.n) previous previousValid
     have hquery : (historyState p thread ((witnessParameters p).entry p thread)
         p.k ((witnessParameters p).a0 p thread) ((witnessParameters p).b0 p thread)
-        (strideBytes p.n) previous).query=6+2*count := by
+        (strideBytes p.n) previous).query=0+2*count := by
       rw [histMeta.1,entryMeta.1,hlen]
     change HistoryValid p thread (witnessOracle p a b thread) ((witnessParameters p).entry p thread)
       p.k ((witnessParameters p).a0 p thread) ((witnessParameters p).b0 p thread) (strideBytes p.n)
       (witnessIteration p initial a b pre thread hr hc ⟨count,hlt⟩::previous)
     refine ⟨previousValid,by rw [hlen];exact hlt,?_,?_,?_,?_⟩
     · rw [hquery]
-      exact witness_oracle_a p a b thread hr hc ⟨count,hlt⟩
+      simpa only [Nat.zero_add,witnessIteration] using witness_oracle_a p a b thread hr hc ⟨count,hlt⟩
     · rw [hquery]
-      exact witness_oracle_b p a b thread hr hc ⟨count,hlt⟩
+      simpa only [Nat.zero_add,witnessIteration] using witness_oracle_b p a b thread hr hc ⟨count,hlt⟩
     · simpa only [hlen,RawParameters.a0,witnessParameters] using
         (witness_iteration_access p initial a b pre thread hr hc ⟨count,hlt⟩).1
     · simpa only [hlen,RawParameters.b0,witnessParameters] using
@@ -557,12 +530,12 @@ noncomputable def witnessData (p : Params) (initial : InitialMemory)
       else .colOut
     else .rowOut
 
-theorem witness_data_parameter_oracle (p : Params) (initial : InitialMemory)
+theorem witness_data_launch_arguments (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (thread : ThreadCoord (geometry p)) :
-    (witnessData p initial a b pre thread).ParameterOracle (witnessOracle p a b thread) := by
+    (witnessData p initial a b pre thread).LaunchArguments p := by
   intro slot
-  exact witness_parameter_oracle p a b thread slot
+  rfl
 
 theorem witness_data_valid (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
@@ -594,7 +567,7 @@ theorem witness_thread_run (p : Params) (profile : MachineProfile) (initial : In
     runState p profile thread (witnessOracle p a b thread)
       (witnessData p initial a b pre thread).steps=(witnessData p initial a b pre thread).finalState p thread :=
   run_thread_data p profile thread (witnessOracle p a b thread) (witnessData p initial a b pre thread)
-    (witness_data_valid p initial a b pre thread) (witness_data_parameter_oracle p initial a b pre thread)
+    (witness_data_valid p initial a b pre thread) (witness_data_launch_arguments p initial a b pre thread)
 
 theorem witness_thread_complete (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
@@ -604,7 +577,7 @@ theorem witness_thread_complete (p : Params) (profile : MachineProfile) (initial
   rw [witness_thread_run]
   exact thread_data_exited p thread (witnessData p initial a b pre thread)
 
-#print axioms witness_data_parameter_oracle
+#print axioms witness_data_launch_arguments
 #print axioms witness_data_valid
 #print axioms witness_thread_run
 #print axioms witness_thread_complete
@@ -1056,40 +1029,16 @@ theorem witness_event_basic (p : Params) (profile : MachineProfile) (initial : I
 -- WitnessValues
 theorem witness_any_data_parameters (p : Params) (a : Matrix p.m.toNat p.k.toNat)
     (b : Matrix p.k.toNat p.n.toNat) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (ha : d.ParameterOracle (witnessOracle p a b thread)) :
+    (ha : d.LaunchArguments p) :
     d.parameters.aPtr=p.a ∧ d.parameters.bPtr=p.b ∧ d.parameters.cPtr=p.c ∧
     d.parameters.m=p.m ∧ d.parameters.n=p.n ∧ d.parameters.k=p.k := by
-  refine ⟨?_,?_,?_,?_,?_,?_⟩
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha 0).trans (congrArg OracleValue.scalar d.parameters.aValue)).symm.trans
-      (witness_parameter_oracle p a b thread 0)
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha 1).trans (congrArg OracleValue.scalar d.parameters.bValue)).symm.trans
-      (witness_parameter_oracle p a b thread 1)
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha 2).trans (congrArg OracleValue.scalar d.parameters.cValue)).symm.trans
-      (witness_parameter_oracle p a b thread 2)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha 3).trans (congrArg OracleValue.scalar d.parameters.mValue)).symm.trans
-      (witness_parameter_oracle p a b thread 3)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha 4).trans (congrArg OracleValue.scalar d.parameters.nValue)).symm.trans
-      (witness_parameter_oracle p a b thread 4)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha 5).trans (congrArg OracleValue.scalar d.parameters.kValue)).symm.trans
-      (witness_parameter_oracle p a b thread 5)
+  exact data_launch_parameters p d ha
 
 theorem witness_history_product (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (thread : ThreadCoord (geometry p)) (raw : RawParameters) (hk : raw.k=p.k)
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat)
-    (entryQuery : (raw.entry p thread).query=6)
+    (entryQuery : (raw.entry p thread).query=0)
     (history : List IterationData)
     (valid : HistoryValid p thread (witnessOracle p a b thread) (raw.entry p thread)
       raw.k (raw.a0 p thread) (raw.b0 p thread) raw.stride history) :
@@ -1107,9 +1056,10 @@ theorem witness_history_product (p : Params) (initial : InitialMemory)
     have hframe:=history_metadata p thread (witnessOracle p a b thread) (raw.entry p thread)
       raw.k (raw.a0 p thread) (raw.b0 p thread) raw.stride earlier previousValid
     have hquery : (historyState p thread (raw.entry p thread)
-        raw.k (raw.a0 p thread) (raw.b0 p thread) raw.stride earlier).query=6+2*earlier.length := by
+        raw.k (raw.a0 p thread) (raw.b0 p thread) raw.stride earlier).query=0+2*earlier.length := by
       rw [hframe.1,entryQuery]
     rw [hquery] at hoa hob
+    simp only [Nat.zero_add] at hoa hob
     have hA := hoa.symm.trans (witness_oracle_a p a b thread hr hc ⟨earlier.length,hj⟩)
     have hB := hob.symm.trans (witness_oracle_b p a b thread hr hc ⟨earlier.length,hj⟩)
     have haValue : data.a=a ⟨row p thread,hr⟩ ⟨earlier.length,hj⟩ := by
@@ -1126,7 +1076,7 @@ theorem witness_history_product (p : Params) (initial : InitialMemory)
 theorem witness_any_active_output_access (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.Valid p thread (witnessOracle p a b thread)) (ha : d.ParameterOracle (witnessOracle p a b thread))
+    (hd : d.Valid p thread (witnessOracle p a b thread)) (ha : d.LaunchArguments p)
     (history : List IterationData) (write : MemoryAccess SymbolicByte)
     (ho : d.outcome=.active history write) :
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat)
@@ -1156,7 +1106,7 @@ theorem witness_any_active_output_access (p : Params) (initial : InitialMemory)
 theorem witness_any_active_product (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.Valid p thread (witnessOracle p a b thread)) (ha : d.ParameterOracle (witnessOracle p a b thread))
+    (hd : d.Valid p thread (witnessOracle p a b thread)) (ha : d.LaunchArguments p)
     (history : List IterationData) (write : MemoryAccess SymbolicByte)
     (ho : d.outcome=.active history write) :
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat),
@@ -1421,7 +1371,7 @@ theorem witness_store_event (p : Params) (profile : MachineProfile) (initial : I
   let write:=bufferAccess p .c (outputCell p thread hr hc) (historyAccumulator history) (pre.noWrap .c)
   have ho : d.outcome=.active history write := by simp [d,witnessData,hr,hc,history,write]
   have hd:=witness_data_valid p initial a b pre thread
-  have ha:=witness_data_parameter_oracle p initial a b pre thread
+  have ha:=witness_data_launch_arguments p initial a b pre thread
   obtain ⟨hr2,hc2,hproduct⟩:=witness_any_active_product p initial a b pre thread d hd ha history write ho
   have hcanonical : write=bufferAccess p .c (outputCell p thread hr hc)
       (outputProduct p a b thread hr hc) (pre.noWrap .c) := by

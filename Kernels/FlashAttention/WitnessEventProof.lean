@@ -8,27 +8,27 @@ theorem execution_thread_trace (p : Params) (profile : MachineProfile) (initial 
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p)) :
     (execution p profile initial q k v alpha).threadEvents thread=
-        (parameterPrefix p thread (parameterAnswer p alpha) 8).events++[exitEvent p thread 19] ∨
+        (parameterPrefix p thread (parameterArguments p alpha) 8).events++[exitEvent p thread 19] ∨
     (execution p profile initial q k v alpha).threadEvents thread=
-        (parameterPrefix p thread (parameterAnswer p alpha) 8).events++[exitEvent p thread 21] ∨
+        (parameterPrefix p thread (parameterArguments p alpha) 8).events++[exitEvent p thread 21] ∨
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat),
       (execution p profile initial q k v alpha).threadEvents thread=
         activeEvents p initial q k v alpha pre thread hr hc := by
   have actual : (execution p profile initial q k v alpha).threadEvents thread=
-      (runState p profile thread (oracle p q k v alpha thread) (steps p thread)).events:=rfl
+      (runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (steps p thread)).events:=rfl
   rw [actual]
   cases hrow : rowInactive p thread p.m with
   | true=>
     apply Or.inl
     simp only [steps,hrow,reduceIte]
-    exact row_out_trace p profile q k v alpha thread hrow
+    exact row_out_trace p profile initial q k v alpha pre thread hrow
   | false=>
     cases hcol : colInactive p thread p.d with
     | true=>
       apply Or.inr
       apply Or.inl
       simp only [steps,hrow,hcol,Bool.false_eq_true,reduceIte]
-      exact col_out_trace p profile q k v alpha thread hrow hcol
+      exact col_out_trace p profile initial q k v alpha pre thread hrow hcol
     | false=>
       apply Or.inr
       apply Or.inr
@@ -43,11 +43,11 @@ noncomputable def parameterEvent (p : Params) (alpha : ℝ) (thread : ThreadCoor
     (slot : ParameterSlot) : Event SymbolicByte :=
   ⟨.program ⟨(geometry p).threadId thread,slot.val+1,0,0⟩,
     .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
-      some (parameterAccess p slot (parameterAnswer p alpha slot).encoded (parameterAnswer p alpha slot).size),none⟩⟩
+      some (parameterAccess p slot (parameterArguments p alpha slot).encoded (parameterArguments p alpha slot).size),none⟩⟩
 
 theorem parameter_event_cases (p : Params) (alpha : ℝ) (thread : ThreadCoord (geometry p)) :
     ∀ count,count≤8 → ∀ event,
-      event∈(parameterPrefix p thread (parameterAnswer p alpha) count).events →
+      event∈(parameterPrefix p thread (parameterArguments p alpha) count).events →
       event=startEvent p thread ∨ ∃ slot : ParameterSlot,slot.val<count ∧ event=parameterEvent p alpha thread slot := by
   intro count bound
   induction count with
@@ -59,8 +59,8 @@ theorem parameter_event_cases (p : Params) (alpha : ℝ) (thread : ThreadCoord (
     intro event member
     have less : count<8:=by omega
     let slot : ParameterSlot:=⟨count,less⟩
-    have clock : (parameterPrefix p thread (parameterAnswer p alpha) count).instruction=count+1 :=
-      (parameter_prefix_frame p thread (parameterAnswer p alpha) count (by omega)).2.2.2
+    have clock : (parameterPrefix p thread (parameterArguments p alpha) count).instruction=count+1 :=
+      (parameter_prefix_frame p thread (parameterArguments p alpha) count (by omega)).2.2.2
     simp only [parameterPrefix,less,reduceDIte,parameterResult,MachineState.write,
       MachineState.emitMemory,MachineState.advance] at member
     rcases List.mem_append.mp member with old|fresh
@@ -182,7 +182,7 @@ theorem execution_event_classified (p : Params) (profile : MachineProfile) (init
     (event : Event SymbolicByte) (member : event∈(execution p profile initial q k v alpha).threadEvents thread) :
     EventCase p initial q k v alpha pre thread event := by
   have parameters (event : Event SymbolicByte)
-      (member : event∈(parameterPrefix p thread (parameterAnswer p alpha) 8).events) :
+      (member : event∈(parameterPrefix p thread (parameterArguments p alpha) 8).events) :
       EventCase p initial q k v alpha pre thread event := by
     rcases parameter_event_cases p alpha thread 8 (by omega) event member with rfl|⟨slot,_,rfl⟩
     · exact .start

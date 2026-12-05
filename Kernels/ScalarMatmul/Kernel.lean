@@ -84,7 +84,8 @@ def memory (p : Params) : MemoryEnvironment :=
     | .kernelParam device grid =>
       if device=p.launch.device ∧ grid=p.launch.grid ∧ address.offset.toNat<40 then
         some ⟨3,address.offset.toNat⟩ else none
-    | _ => none⟩
+    | _ => none,
+    EntryParameters.imageOfBytes p.launch 36 (parameterByte p)⟩
 
 structure Pre (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) : Prop where
@@ -233,9 +234,9 @@ def parameterAccess (p : Params) (slot : ParameterSlot) (encoded : EncodedScalar
 def parameterResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
     (slot : ParameterSlot) (value : Scalar) (encoded : EncodedScalar)
     (hsize : encoded.size=slotSize slot) : MachineState :=
-  ({(s.emitMemory (geometry p) thread
+  ((s.emitMemory (geometry p) thread
       ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
-        some (parameterAccess p slot encoded hsize),none⟩).advance with query:=s.query+1}).write
+        some (parameterAccess p slot encoded hsize),none⟩).advance).write
     (slotDst slot) value
 
 noncomputable abbrev runState (p : Params) (profile : MachineProfile) (thread : ThreadCoord (geometry p))
@@ -248,15 +249,25 @@ def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : Para
     .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
       some (parameterAccess p slot encoded hsize),none⟩⟩
 
-structure ParameterAnswer (slot : ParameterSlot) where
+structure ParameterArgument (slot : ParameterSlot) where
   value : Scalar
   encoded : EncodedScalar
   size : encoded.size=slotSize slot
   typed : (slotType slot).accepts value
   encoding : encodeMemoryValue (slotType slot) value=some encoded
 
+/-- The six host-passed scalar arguments, with their actual ABI encodings. -/
+def parameterArguments (p : Params) : ∀ slot : ParameterSlot,ParameterArgument slot :=
+  Fin.cases ⟨.bits 64 p.a,encodeInteger .w64 p.a,rfl,rfl,rfl⟩
+    (Fin.cases ⟨.bits 64 p.b,encodeInteger .w64 p.b,rfl,rfl,rfl⟩
+      (Fin.cases ⟨.bits 64 p.c,encodeInteger .w64 p.c,rfl,rfl,rfl⟩
+        (Fin.cases ⟨.bits 32 p.m,encodeInteger .w32 p.m,rfl,rfl,rfl⟩
+          (Fin.cases ⟨.bits 32 p.n,encodeInteger .w32 p.n,rfl,rfl,rfl⟩
+            (Fin.cases ⟨.bits 32 p.k,encodeInteger .w32 p.k,rfl,rfl,rfl⟩
+              (fun i=>Fin.elim0 i))))))
+
 def parameterPrefix (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) : Nat → MachineState
+    (answers : ∀ slot,ParameterArgument slot) : Nat → MachineState
   | 0=>MachineState.initial (geometry p) thread
   | n+1=>
     let previous:=parameterPrefix p thread answers n
@@ -550,7 +561,7 @@ def outputResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineSt
     ⟨.gpuThread ((geometry p).threadId thread),.store,⟨.weak,none,.generic⟩,none,some access⟩).advance
 
 structure RawParameters where
-  answers : ∀ slot,ParameterAnswer slot
+  answers : ∀ slot,ParameterArgument slot
   aPtr : BitVec 64
   bPtr : BitVec 64
   cPtr : BitVec 64
@@ -621,7 +632,7 @@ def ThreadData.Valid (data : ThreadData) (p : Params) (thread : ThreadCoord (geo
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
         (raw.finalAddress p thread) ⟨4,by decide,realBytes .f32 (historyAccumulator history)⟩ 4=.ok write
 
-def ThreadData.ParameterOracle (data : ThreadData) (O : Oracle) : Prop :=
-  ∀ slot,O slot.val=.scalar (data.parameters.answers slot).value
+def ThreadData.LaunchArguments (data : ThreadData) (p : Params) : Prop :=
+  ∀ slot,(data.parameters.answers slot).value=(parameterArguments p slot).value
 
 end ScalarMatmul

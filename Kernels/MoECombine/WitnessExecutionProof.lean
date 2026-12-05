@@ -4,7 +4,6 @@ open PTX.Model
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 32768
 
-def witnessAnswers (p : Params) : ∀ slot,ParameterAnswer slot:=expectedAnswer p
 def witnessValue (p : Params) (input : Fin p.arena.n.toNat → Fin p.arena.h.toNat → ℝ)
     (thread : ThreadCoord (geometry p)) : ℝ :=
   if hr : row p thread<p.arena.n.toNat then
@@ -12,15 +11,14 @@ def witnessValue (p : Params) (input : Fin p.arena.n.toNat → Fin p.arena.h.toN
   else 0
 def witnessOracle (p : Params) (first second : Fin p.arena.n.toNat → Fin p.arena.h.toNat → ℝ)
     (thread : ThreadCoord (geometry p)) : Oracle:=fun query=>
-  if parameter : query<5 then .scalar (witnessAnswers p ⟨query,parameter⟩).value
-  else if query=5 then .scalar (.real .f32 (witnessValue p first thread))
-  else if query=6 then .scalar (.real .f32 (witnessValue p second thread))
+  if query=0 then .scalar (.real .f32 (witnessValue p first thread))
+  else if query=1 then .scalar (.real .f32 (witnessValue p second thread))
   else .scalar (.bits 32 0)
 
 noncomputable def witnessData (p : Params) (initial : InitialMemory)
     (first second : Fin p.arena.n.toNat → Fin p.arena.h.toNat → ℝ) (pre : Pre p initial first second)
     (thread : ThreadCoord (geometry p)) : ThreadData :=
-  ⟨witnessAnswers p,
+  ⟨parameterArguments p,
     if hr : row p thread<p.arena.n.toNat then
       if hc : col p thread<p.arena.h.toNat then
         .active (first ⟨row p thread,hr⟩ ⟨col p thread,hc⟩) (second ⟨row p thread,hr⟩ ⟨col p thread,hc⟩)
@@ -48,7 +46,7 @@ theorem witness_data_valid (p : Params) (initial : InitialMemory)
   by_cases hr : row p thread<p.arena.n.toNat
   · by_cases hc : col p thread<p.arena.h.toNat
     · simp only [witnessData,hr,hc,reduceDIte,ThreadData.valid]
-      refine ⟨fun _=>rfl,?_,?_,?_,?_,?_⟩
+      refine ⟨fun _=>by trivial,?_,?_,?_,?_,?_⟩
       · rw [rowBool];exact decide_eq_false (by omega)
       · rw [colBool];exact decide_eq_false (by omega)
       · have actual:=buffer_access_valid p initial first second pre thread 0
@@ -68,17 +66,17 @@ theorem witness_data_valid (p : Params) (initial : InitialMemory)
         rw [←data_pointer_closed p thread 2 pre.rowNoWrap pre.columnNoWrap] at actual
         exact actual
     · simp only [witnessData,hr,hc,reduceDIte,ThreadData.valid]
-      refine ⟨fun _=>rfl,?_,?_⟩
+      refine ⟨fun _=>by trivial,?_,?_⟩
       · rw [rowBool];exact decide_eq_false (by omega)
       · rw [colBool];exact decide_eq_true (by omega)
   · simp only [witnessData,hr,reduceDIte,ThreadData.valid]
-    refine ⟨fun _=>rfl,?_⟩
+    refine ⟨fun _=>by trivial,?_⟩
     rw [rowBool];exact decide_eq_true (by omega)
 
 theorem witness_data_answers (p : Params) (initial : InitialMemory)
     (first second : Fin p.arena.n.toNat → Fin p.arena.h.toNat → ℝ) (pre : Pre p initial first second)
     (thread : ThreadCoord (geometry p)) :
-    (witnessData p initial first second pre thread).oracleAnswers (witnessOracle p first second thread) := by
+    (witnessData p initial first second pre thread).launchAndQueries p (witnessOracle p first second thread) := by
   constructor
   · intro slot;fin_cases slot <;> rfl
   · by_cases hr : row p thread<p.arena.n.toNat <;>

@@ -34,13 +34,13 @@ theorem consistent_iteration (p : Params) (profile : MachineProfile) (initial : 
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (current : Nat) (s : MachineState)
     (row : Fin p.m.toNat) (col : Fin p.d.toNat) (key : Fin p.n.toNat)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (hpc : s.pc=35) (hs : s.status=.running)
     (registers : LoopRegisters p alpha row col key.val s)
     (previous : key.val=0 ∨ Online.OnlineInvariant s
       (scoresFor p q k alpha row) (valuesFor p v col) key.val) :
     ∃ next : MachineState,
-      runState p profile thread (e.execution.oracle thread) (current+iterationSteps p key.val)=next ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+iterationSteps p key.val)=next ∧
       next.pc=35 ∧ next.status=.running ∧ LoopRegisters p alpha row col (key.val+1) next ∧
       Online.OnlineInvariant next (scoresFor p q k alpha row) (valuesFor p v col) (key.val+1) := by
   let scores:=scoresFor p q k alpha row
@@ -68,7 +68,7 @@ theorem consistent_iteration (p : Params) (profile : MachineProfile) (initial : 
     simpa only [values,valuesFor,dite_eq_left key.isLt] using valueValue
   have bound : key.val<2^32:=lt_trans key.isLt p.n.isLt
   obtain ⟨updated,updateRun,updatePC,updateRunning,updateInvariant,updateFrame⟩:=
-    Online.run_online_update p profile thread (e.execution.oracle thread)
+    Online.run_online_update (initial:=initial) p profile thread (e.execution.oracle thread)
       ((current+8+9*p.d.toNat)+2) valueState scores values key.val bound
       valueRun valuePC valueRunning valueCounter valueScore valueOperand old
   have beforeNextFrame (r : Register) (hr : r∈([2,3,9,15,16,17,18,21,23] : List Register)) :
@@ -82,7 +82,7 @@ theorem consistent_iteration (p : Params) (profile : MachineProfile) (initial : 
   let vptr:=elementAddress p .v (key.val*p.d.toNat+col.val)
   let stride:=BitVec.ofNat 64 (4*p.d.toNat)
   let next:=Online.nextPrefix updated kptr vptr stride key.val 4
-  have nextRun:=Online.next_run_of_update p profile thread (e.execution.oracle thread) updated
+  have nextRun:=Online.next_run_of_update (initial:=initial) p profile thread (e.execution.oracle thread) updated
     kptr vptr stride key.val (((current+8+9*p.d.toNat)+2)+2+Online.updateSteps key.val)
     updatePC updateRunning
     ((beforeNextFrame 16 (by simp)).trans registers.kRow)
@@ -137,12 +137,12 @@ theorem consistent_outer_prefix (p : Params) (profile : MachineProfile) (initial
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (start : MachineState)
     (row : Fin p.m.toNat) (col : Fin p.d.toNat)
-    (runStart : runState p profile thread (e.execution.oracle thread) 35=start)
+    (runStart : runState (initial:=initial) p profile thread (e.execution.oracle thread) 35=start)
     (startPC : start.pc=35) (startRunning : start.status=.running)
     (startRegisters : LoopRegisters p alpha row col 0 start) :
     ∀ count,count≤p.n.toNat →
       ∃ next : MachineState,
-        runState p profile thread (e.execution.oracle thread) (loopTime p count)=next ∧
+        runState (initial:=initial) p profile thread (e.execution.oracle thread) (loopTime p count)=next ∧
         next.pc=35 ∧ next.status=.running ∧ LoopRegisters p alpha row col count next ∧
         (count=0 ∨ Online.OnlineInvariant next (scoresFor p q k alpha row) (valuesFor p v col) count) := by
   intro count bound
@@ -166,11 +166,11 @@ theorem consistent_outer_to_division (p : Params) (profile : MachineProfile) (in
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (start : MachineState)
     (row : Fin p.m.toNat) (col : Fin p.d.toNat)
-    (runStart : runState p profile thread (e.execution.oracle thread) 35=start)
+    (runStart : runState (initial:=initial) p profile thread (e.execution.oracle thread) 35=start)
     (startPC : start.pc=35) (startRunning : start.status=.running)
     (startRegisters : LoopRegisters p alpha row col 0 start) (positive : 0<p.n.toNat) :
     ∃ finish : MachineState,
-      runState p profile thread (e.execution.oracle thread) (loopTime p p.n.toNat+2)=finish ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (loopTime p p.n.toNat+2)=finish ∧
       finish.pc=71 ∧ finish.status=.running ∧
       Online.OnlineInvariant finish (scoresFor p q k alpha row) (valuesFor p v col) p.n.toNat ∧
       finish.registers 21=some (.bits 64 (elementAddress p .o (row.val*p.d.toNat+col.val))) := by
@@ -179,7 +179,7 @@ theorem consistent_outer_to_division (p : Params) (profile : MachineProfile) (in
       thread start row col runStart startPC startRunning startRegisters p.n.toNat (by omega)
   have finalInvariant:=lastInvariant.resolve_left (Nat.ne_of_gt positive)
   let finish:=loopGuarded last p.n p.n.toNat
-  have hrun:=loop_guard_of_prefix p profile thread (e.execution.oracle thread) last p.n p.n.toNat
+  have hrun:=loop_guard_of_prefix (initial:=initial) p profile thread (e.execution.oracle thread) last p.n p.n.toNat
     (loopTime p p.n.toNat) lastPC lastRunning lastRegisters.counter lastRegisters.keys runLast
   refine ⟨finish,hrun,?_,?_,?_,?_⟩
   · simp [finish,loopGuarded,Dot.loop_guard_at_limit]

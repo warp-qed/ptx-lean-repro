@@ -1,3 +1,5 @@
+> 当前仅保留直接 ld.param 入口。9个 Kernel 和实际 MoE 顺序组合已有新语义证书；全项目源码与既有测试回归已通过（按精确源码哈希复用依赖），完整论文语义认证尚未完成。
+
 # 论文与当前实现的对应
 
 基准为[论文 v1](https://arxiv.org/html/2611.04447v1)。版本与来源哈希见 [sources.lock.json](References/sources.lock.json)。这里记录实现位置及剩余义务；Lean 构建通过与论文语义对应是两个不同结论。当前检查结果以 [validation.json](validation.json) 为准，完整复现仍未完成。
@@ -7,7 +9,7 @@
 | 论文位置 / 义务 | 实际实现 | 当前覆盖与限制 |
 | --- | --- | --- |
 | §3.2 浮点建模 | [Value](Common/PTX/Value.lean)、[Arithmetic](Common/PTX/Arithmetic.lean)、[RealFunctions](Common/PTX/RealFunctions.lean)、[Codec](Common/PTX/Codec.lean) | 使用带格式的精确实数及符号字节片段；不能推导 IEEE 舍入、NaN、溢出或量化误差结论。 |
-| §3.3 启动 K=(P,G,I) | [Launch](Common/PTX/Launch.lean)、[Execution](Common/PTX/Execution.lean) | 显式启动几何、地址布局与初始字节图。launch 参数经当前参数字节/读事件表示；它与论文 G 中参数的精确对应尚未解决。 |
+| §3.3 启动 K=(P,G,I) | [Launch](Common/PTX/Launch.lean)、[Execution](Common/PTX/Execution.lean) | 显式启动几何、地址布局与初始字节图。launch参数作为MemoryEnvironment.entryParameters中的固定字节映像；ld.param直接解码该输入并保留读取事件，当前正在重验对应证明。 |
 | §3.3 Oracle、状态、step、有限执行 | [Machine](Common/PTX/Machine.lean)、[Unified](Common/PTX/Unified.lean)、[Execution](Common/PTX/Execution.lean) | 一套实际解释器；外部回答带类型，错误操作进入 fault，fault 不算退出；Complete 要求每个启动线程已退出，不证明所有执行终止。 |
 | §3.1、§3.3 事件与 rf/co/sc | [Event](Common/PTX/Event.lean)、[ByteGraph](Common/PTX/ByteGraph.lean)、[RelationWellFormed](Common/PTX/RelationWellFormed.lean)、[Ordering](Common/PTX/Ordering.lean) | 逐物理字节关系、独立虚拟地址和动态事件身份；合并列表不产生跨线程顺序。 |
 | §3.3 内存公理适用条件 | [MemoryLaws](Common/PTX/MemoryLaws.lean)、[MemoryAxioms](Common/PTX/MemoryAxioms.lean) | 保留全执行 noMixedSizeRace 条件，以及 uniform race/taint 的读值例外。不能为了恢复参数值而删除保护条件。 |
@@ -25,11 +27,11 @@ MMA 与 ldmatrix 是论文 Ampere 应用的必要依赖，见 [ISA_MAPPING.md](I
 
 ## 应用对应与证据边界
 
-当前闭环为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention、MoERouting、MoEExperts、MoECombine，共8个实际 entry。TwoThreadAdd 是额外基础例子；MoE 三阶段组合另列，不当作第9个 entry。论文应用覆盖5/7类。
+当前闭环为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、FlashAttention、MoERouting、MoEExperts、MoECombine、AmpereTiledMatmul，共9个实际 entry。TwoThreadAdd 是额外基础例子；MoE 三阶段组合另列，不重复计数。论文应用覆盖6/7类，作者源码对应仍未认证。
 
 各闭环均要求实际统一模型下的全称 Post、逐原 Pre 的同图 Consistent ∧ Complete 见证、独立 Pre 可满足性。真实定理名称与最近检查时间保存在 model-status.json / validation.json 的 unified_kernel_certificates，证明仍在各自目录。不能把“给定 Complete 提取轨迹”当作 Complete 执行存在性。
 
-[Ampere](Kernels/AmpereTiledMatmul/README.md) 的独立重建有原 Pre 下的 Consistent ∧ Complete ∧ ¬Post 诊断，见[反例审查](References/reviews/ampere-bootstrap-counterexample.md)。这是当前重建模型的结果，不是作者实现或硬件反例。[Hopper](Kernels/HopperMatmul/README.md) 的实际轨迹、寄存器安全、操作数绑定、条件点积与 acquire 完成阶段已建立部分证明；原矩阵 Post 和逐 Pre 非空洞性尚未完成，不计入闭环。
+[Ampere](Kernels/AmpereTiledMatmul/README.md) 已在固定入口参数语义下完成原 Pre 的全称 Post、逐 Pre 一致完整见证与 Pre 可满足性，见[检查记录](References/ampere-direct-parameter-check.json)。原参数 Oracle 失败诊断所属实现已删除；当前源码不保留其并行模式。[Hopper](Kernels/HopperMatmul/README.md) 已迁移四条直接参数读取，原矩阵 Post 和逐 Pre 非空洞性尚未完成，不计入闭环。
 
 作者原始 Lean/PTX artifact 尚未取得。独立 PTX 的指令数、布局或启动范围差异必须在 Kernel README 中保留；计算目标相近不能证明源码身份或完整应用范围相同。
 
@@ -39,4 +41,4 @@ MMA 与 ldmatrix 是论文 Ampere 应用的必要依赖，见 [ISA_MAPPING.md](I
 
 论文 §3.3、§5.4 明确省略 NTA 与 Fence-SC 公理；当前也未添加它们，sc 产生的同步仍存在。§3.5 的 Cluster Launch Control 描述明确未形式化，不计为原论文 Lean 已完成机制。§3.2 的实数抽象及 §5.3 的外部 UB-freedom/编译器/硬件假设亦保留。
 
-当前额外未完成的准入、前端/ABI/目标检查、参数语义、访问粒度复核、受限 proxy 和两类应用闭环，均不是论文授权的省略。它们继续记录为未完成，不能因为构建通过而消除。
+当前额外未完成的准入、前端/ABI/目标检查、固定参数与规范的完整对应、访问粒度复核、受限 proxy 和 Hopper 应用闭环，均不是论文授权的省略。它们继续记录为未完成，不能因为构建通过而消除。

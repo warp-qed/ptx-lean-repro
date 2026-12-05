@@ -1,39 +1,20 @@
-import Kernels.AmpereTiledMatmul.Proof
+import Common.PTX.RunRules
+import Common.PTX
+import Kernels.AmpereTiledMatmul.DirectParameterProof
 namespace AmpereTiledMatmul
 open PTX.Model
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 
-/-- These are arbitrary values read by the actual hprefix, not the launch
-specification's expected parameters. No read-value assumption is added to Pre. -/
+/-- Dimension registers are fixed launch arguments for every oracle. -/
 theorem actual_parameter_dimensions (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (hexit : (runState p profile thread O steps).status=.exited) :
+    (_hexit : (runState p profile thread O steps).status=.exited) :
     ∃ m n : Word,
       (runState p profile thread O 6).registers 1=some (.bits 32 m) ∧
       (runState p profile thread O 6).registers 2=some (.bits 32 n) := by
-  obtain ⟨answers,_,hprefix⟩ := complete_parameter_normal_form p profile thread O steps hexit
-  have hm := (answers 3).typed
-  have hn := (answers 4).typed
-  have rm := parameter_prefix_register p thread answers 3
-  have rn := parameter_prefix_register p thread answers 4
-  rw [hprefix 6 (by decide)]
-  cases em : (answers 3).value with
-  | predicate value => simp [em,slotType,ScalarType.accepts] at hm
-  | real format value => simp [em,slotType,ScalarType.accepts] at hm
-  | packedReal format values => simp [em,slotType,ScalarType.accepts] at hm
-  | bits width value =>
-    have widthEq : width=32 := by simpa [slotType,ScalarType.accepts,IntegerWidth.bits,em] using hm
-    subst width
-    cases en : (answers 4).value with
-    | predicate value => simp [en,slotType,ScalarType.accepts] at hn
-    | real format value => simp [en,slotType,ScalarType.accepts] at hn
-    | packedReal format values => simp [en,slotType,ScalarType.accepts] at hn
-    | bits width valueN =>
-      have widthEq : width=32 := by simpa [slotType,ScalarType.accepts,IntegerWidth.bits,en] using hn
-      subst width
-      exact ⟨value,valueN,by simpa [slotDst,em] using rm,
-        by simpa [slotDst,en] using rn⟩
+  exact ⟨p.m,p.n,actual_parameter_register p profile thread O 3,
+    actual_parameter_register p profile thread O 4⟩
 
 def tidWord (p : Params) (thread : ThreadCoord (geometry p)) : Word :=
   BitVec.ofNat 32 thread.localThread.x.val
@@ -171,8 +152,8 @@ theorem coordinates_actual_tiles (p : Params) (thread : ThreadCoord (geometry p)
   simp [coordinatePrefix,coordinateDst,coordinateValue,
     MachineState.write,MachineState.advance,PTX.put]
 
-/-- Every complete actual candidate reaches this exact hprefix. m and n remain
-the actual typed read values: this theorem does not identify them with p.m/p.n. -/
+/-- Every complete actual candidate reaches the coordinate prefix. The
+parameter registers were already fixed by the direct launch reader. -/
 theorem complete_actual_coordinates (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (hexit : (runState p profile thread O steps).status=.exited) :

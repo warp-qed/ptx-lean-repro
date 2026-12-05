@@ -6,8 +6,8 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
 theorem run_parameters_of_answers (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle)
-    (answers : ∀ slot,ParameterAnswer slot)
-    (ho : ∀ slot,O slot.val=.scalar (answers slot).value) (count : Nat) (hc : count≤4) :
+    (answers : ∀ slot,ParameterArgument slot)
+    (ho : ∀ slot,(answers slot).value=(parameterArguments p slot).value) (count : Nat) (hc : count≤4) :
     runState p profile thread O count=parameterPrefix p thread answers count := by
   induction count with
   | zero=>rfl
@@ -20,9 +20,10 @@ theorem run_parameters_of_answers (p : Params) (profile : MachineProfile)
       s (parameterResult p thread s slot (answers slot).value (answers slot).encoded (answers slot).size)
       (.load (parameterLoad slot)) (ih (by omega)) hs
       (by change program[(parameterPrefix p thread answers count).pc]?=_;rw [hpc];exact source_parameter_fetch slot)
-      (actual_parameter_load p thread s slot (answers slot).value (answers slot).encoded
-        (answers slot).size (answers slot).typed (answers slot).encoding O
-        (by change O (parameterPrefix p thread answers count).query=_;rw [hq];exact ho slot))
+      (by
+        have same : answers slot=parameterArguments p slot:=
+          parameter_argument_value_injective _ _ (ho slot)
+        simpa only [MachineState.evalOpcode,←same] using actual_parameter_load p thread s slot O)
     change runState p profile thread O (count+1)=_ at hstep
     rw [hstep]
     simp [parameterPrefix,hlt,slot,s]
@@ -100,7 +101,7 @@ theorem actual_input_load (p : Params) (thread : ThreadCoord (geometry p))
     s.evalLoad (geometry p) thread (memory p) O inputLoad=.ok (inputResult p thread s x access) := by
   simp only [MachineState.evalLoad]
   rw [hp]
-  simp [inputLoad,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+  simp [inputLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,inputResult,pure,bind,Except.bind,Except.pure,Except.mapError]
 
@@ -113,7 +114,7 @@ theorem actual_second_load (p : Params) (thread : ThreadCoord (geometry p))
     s.evalLoad (geometry p) thread (memory p) O secondLoad=.ok (secondResult p thread s x access) := by
   simp only [MachineState.evalLoad]
   rw [hp]
-  simp [secondLoad,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+  simp [secondLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,secondResult,pure,bind,Except.bind,Except.pure,Except.mapError]
 

@@ -67,7 +67,7 @@ noncomputable def parameterByte (p : Params) (alpha : ℝ) (i : Fin 48) : Symbol
   else if hd : i.val<44 then integerBytes 4 p.d ⟨i.val-40,by omega⟩
   else realBytes .f32 (alpha/Real.log 2) ⟨i.val-44,by change i.val-44<4;omega⟩
 
-def memory (p : Params) : MemoryEnvironment :=
+def memory {initial : InitialMemory} (p : Params) : MemoryEnvironment :=
   ⟨⟨⟨.b64,.b64,.b64,.b64,.b64,.b64⟩,[]⟩,fun address=>
     match address.space with
     | .global device=>
@@ -85,7 +85,7 @@ def memory (p : Params) : MemoryEnvironment :=
     | .kernelParam device grid=>
       if device=p.launch.device ∧ grid=p.launch.grid ∧ address.offset.toNat<48 then
         some ⟨4,address.offset.toNat⟩ else none
-    | _=>none⟩
+    | _=>none,EntryParameters.imageOfBytes p.launch 48 (fun i=>initial ⟨4,i.val⟩)⟩
 
 structure Pre (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat)
@@ -215,7 +215,7 @@ def program : List Instruction :=
 
 
 def kernel (p : Params) (profile : MachineProfile) (initial : InitialMemory) : KernelLaunch :=
-  ⟨program,geometry p,profile,memory p,initial⟩
+  ⟨program,geometry p,profile,memory (initial:=initial) p,initial⟩
 abbrev ParameterSlot := Fin 8
 
 def slotOffset (slot : ParameterSlot) : Nat :=
@@ -239,14 +239,14 @@ def parameterAccess (p : Params) (slot : ParameterSlot) (encoded : EncodedScalar
 def parameterResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
     (slot : ParameterSlot) (value : Scalar) (encoded : EncodedScalar)
     (hsize : encoded.size=slotSize slot) : MachineState :=
-  ({(s.emitMemory (geometry p) thread
+  ((s.emitMemory (geometry p) thread
       ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
-        some (parameterAccess p slot encoded hsize),none⟩).advance with query:=s.query+1}).write
+        some (parameterAccess p slot encoded hsize),none⟩).advance).write
     (slotDst slot) value
 
-noncomputable abbrev runState (p : Params) (profile : MachineProfile) (thread : ThreadCoord (geometry p))
+noncomputable abbrev runState {initial : InitialMemory} (p : Params) (profile : MachineProfile) (thread : ThreadCoord (geometry p))
     (O : Oracle) (steps : Nat) :=
-  MachineState.run program (geometry p) thread profile (memory p) O steps
+  MachineState.run program (geometry p) thread profile (memory (initial:=initial) p) O steps
 
 def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot)
     (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot) : Event SymbolicByte :=
@@ -254,7 +254,7 @@ def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : Para
     .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
       some (parameterAccess p slot encoded hsize),none⟩⟩
 
-structure ParameterAnswer (slot : ParameterSlot) where
+structure ParameterArgument (slot : ParameterSlot) where
   value : Scalar
   encoded : EncodedScalar
   size : encoded.size=slotSize slot
@@ -262,7 +262,7 @@ structure ParameterAnswer (slot : ParameterSlot) where
   encoding : encodeMemoryValue (slotType slot) value=some encoded
 
 def parameterPrefix (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) : Nat → MachineState
+    (answers : ∀ slot,ParameterArgument slot) : Nat → MachineState
   | 0=>MachineState.initial (geometry p) thread
   | n+1=>
     let previous:=parameterPrefix p thread answers n

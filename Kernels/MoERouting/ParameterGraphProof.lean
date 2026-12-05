@@ -11,21 +11,19 @@ def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : Para
 
 theorem complete_actual_parameter (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (hexit : (runState p profile thread O steps).status=.exited)
+    (_hexit : (runState p profile thread O steps).status=.exited)
     (slot : ParameterSlot) :
     ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot),
-      O slot.val=.scalar value ∧ (slotType slot).accepts value ∧
+      value=(parameterArguments p slot).value ∧ (slotType slot).accepts value ∧
       encodeMemoryValue (slotType slot) value=some encoded ∧
       runState p profile thread O (slot.val+1)=
         parameterResult p thread (runState p profile thread O slot.val) slot value encoded hsize := by
-  obtain ⟨hpc,hrunning,hquery,hinstruction,hprefix⟩ :=
-    complete_parameter_prefix p profile thread O steps hexit 4 (by omega)
-  obtain ⟨next,heval,hnext⟩ := hprefix slot slot.isLt
-  obtain ⟨value,encoded,hsize,ho,ht,he,hn⟩ :=
-    successful_parameter_load p thread (runState p profile thread O slot.val) next slot O heval
-  obtain ⟨_,_,hq,_⟩ :=
-    complete_parameter_prefix p profile thread O steps hexit slot.val (by omega)
-  exact ⟨value,encoded,hsize,by simpa only [hq] using ho,ht,he,hnext.trans hn⟩
+  let arg:=parameterArguments p slot
+  refine ⟨arg.value,arg.encoded,arg.size,rfl,arg.typed,arg.encoding,?_⟩
+  rw [actual_parameter_prefix p profile thread O (slot.val+1) (by omega),
+    actual_parameter_prefix p profile thread O slot.val (by omega)]
+  simp only [parameterPrefix,slot.isLt,↓reduceDIte]
+  rfl
 
 theorem complete_parameter_read_in_graph (p : Params) (profile : MachineProfile)
     (initial : InitialMemory) (e : ObservedExecution (kernel p profile initial))
@@ -34,7 +32,7 @@ theorem complete_parameter_read_in_graph (p : Params) (profile : MachineProfile)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
     ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot) (id : Nat),
-      e.execution.oracle thread slot.val=.scalar value ∧
+      value=(parameterArguments p slot).value ∧
       (slotType slot).accepts value ∧ encodeMemoryValue (slotType slot) value=some encoded ∧
       (e.toGraph rf co sc).event? id=some (parameterEvent p thread slot encoded hsize) ∧
       ∀ i : Fin encoded.size,
@@ -75,60 +73,6 @@ theorem complete_parameter_read_in_graph (p : Params) (profile : MachineProfile)
   rw [hid]
   rfl
 
-theorem complete_parameter_normal_form (p : Params) (profile : MachineProfile)
-    (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (hexit : (runState p profile thread O steps).status=.exited) :
-    ∃ answers : ∀ slot,ParameterAnswer slot,
-      (∀ slot,O slot.val=.scalar (answers slot).value) ∧
-      ∀ count,count≤4 → runState p profile thread O count=parameterPrefix p thread answers count := by
-  classical
-  have existence : ∀ slot : ParameterSlot,
-      ∃ answer : ParameterAnswer slot,
-        O slot.val=.scalar answer.value ∧
-        runState p profile thread O (slot.val+1)=
-          parameterResult p thread (runState p profile thread O slot.val) slot
-            answer.value answer.encoded answer.size := by
-    intro slot
-    obtain ⟨value,encoded,hsize,ho,ht,he,hn⟩ :=
-      complete_actual_parameter p profile thread O steps hexit slot
-    exact ⟨⟨value,encoded,hsize,ht,he⟩,ho,hn⟩
-  let answers : ∀ slot,ParameterAnswer slot:=fun slot=>Classical.choose (existence slot)
-  have selected (slot : ParameterSlot) := Classical.choose_spec (existence slot)
-  refine ⟨answers,fun slot=>(selected slot).1,?_⟩
-  intro count hc
-  induction count with
-  | zero => rfl
-  | succ count ih =>
-    have hlt : count<4 := by omega
-    let slot : ParameterSlot:=⟨count,hlt⟩
-    have hnext := (selected slot).2
-    change runState p profile thread O (count+1)=
-      parameterResult p thread (runState p profile thread O count) slot
-        (answers slot).value (answers slot).encoded (answers slot).size at hnext
-    rw [hnext,ih (by omega)]
-    simp [parameterPrefix,hlt,slot]
-
-theorem parameter_prefix_frame (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) (count : Nat) (hc : count≤4) :
-    (parameterPrefix p thread answers count).pc=count ∧
-    (parameterPrefix p thread answers count).status=.running ∧
-    (parameterPrefix p thread answers count).query=count ∧
-    (parameterPrefix p thread answers count).instruction=count+1 := by
-  induction count with
-  | zero => exact ⟨rfl,rfl,rfl,rfl⟩
-  | succ count ih =>
-    obtain ⟨hpc,hs,hq,hi⟩:=ih (by omega)
-    have hlt : count<4 := by omega
-    simp only [parameterPrefix,hlt,↓reduceDIte,parameterResult,MachineState.write,
-      MachineState.advance,MachineState.emitMemory]
-    exact ⟨congrArg (·+1) hpc,hs,congrArg (·+1) hq,congrArg (·+1) hi⟩
-
-theorem parameter_prefix_register (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) (slot : ParameterSlot) :
-    (parameterPrefix p thread answers 4).registers (slotDst slot)=some (answers slot).value := by
-  fin_cases slot <;> simp [parameterPrefix,parameterResult,MachineState.write,
-    MachineState.advance,MachineState.emitMemory,MachineState.initial,slotDst,PTX.put]
-
 theorem unsigned64_shape (value : Scalar) (ht : (ScalarType.unsigned .w64).accepts value) :
     ∃ bits : BitVec 64,value=.bits 64 bits := by
   cases value with
@@ -167,26 +111,17 @@ theorem complete_parameter_registers (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (hexit : (runState p profile thread O steps).status=.exited) :
     ∃ (left right output : BitVec 64) (n : BitVec 32),
-      O 0=.scalar (.bits 64 left) ∧ O 1=.scalar (.bits 64 right) ∧
-      O 2=.scalar (.bits 64 output) ∧ O 3=.scalar (.bits 32 n) ∧
+      (parameterArguments p 0).value=.bits 64 left ∧ (parameterArguments p 1).value=.bits 64 right ∧
+      (parameterArguments p 2).value=.bits 64 output ∧ (parameterArguments p 3).value=.bits 32 n ∧
       (runState p profile thread O 4).registers 7=some (.bits 64 left) ∧
       (runState p profile thread O 4).registers 8=some (.bits 64 right) ∧
       (runState p profile thread O 4).registers 9=some (.bits 64 output) ∧
       (runState p profile thread O 4).registers 1=some (.bits 32 n) := by
-  obtain ⟨answers,ho,hstates⟩:=complete_parameter_normal_form p profile thread O steps hexit
-  obtain ⟨left,hl⟩:=unsigned64_shape (answers 0).value (answers 0).typed
-  obtain ⟨right,hr⟩:=unsigned64_shape (answers 1).value (answers 1).typed
-  obtain ⟨output,hout⟩:=unsigned64_shape (answers 2).value (answers 2).typed
-  obtain ⟨n,hn⟩:=unsigned32_shape (answers 3).value (answers 3).typed
-  refine ⟨left,right,output,n,?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · exact (ho 0).trans (congrArg OracleValue.scalar hl)
-  · exact (ho 1).trans (congrArg OracleValue.scalar hr)
-  · exact (ho 2).trans (congrArg OracleValue.scalar hout)
-  · exact (ho 3).trans (congrArg OracleValue.scalar hn)
-  · rw [hstates 4 (by omega)];exact (parameter_prefix_register p thread answers 0).trans (congrArg some hl)
-  · rw [hstates 4 (by omega)];exact (parameter_prefix_register p thread answers 1).trans (congrArg some hr)
-  · rw [hstates 4 (by omega)];exact (parameter_prefix_register p thread answers 2).trans (congrArg some hout)
-  · rw [hstates 4 (by omega)];exact (parameter_prefix_register p thread answers 3).trans (congrArg some hn)
+  refine ⟨p.score0,p.score1,p.route,p.n,rfl,rfl,rfl,rfl,?_,?_,?_,?_⟩
+  · exact actual_parameter_register p profile thread O 0
+  · exact actual_parameter_register p profile thread O 1
+  · exact actual_parameter_register p profile thread O 2
+  · exact actual_parameter_register p profile thread O 3
 
 
 #print axioms complete_actual_parameter

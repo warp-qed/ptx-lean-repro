@@ -6,7 +6,7 @@ set_option maxRecDepth 32768
 
 theorem run_thread_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (d : ThreadData)
-    (hd : d.valid p thread) (ha : d.oracleAnswers O) :
+    (hd : d.valid p thread) (ha : d.launchAndQueries p O) :
     runState p profile thread O 29=d.final p thread := by
   let s:=d.state p thread
   have h5 : runState p profile thread O 5=s:=
@@ -14,8 +14,8 @@ theorem run_thread_data (p : Params) (profile : MachineProfile)
   obtain ⟨hpc,hs,hq,hi⟩:=parameter_prefix_frame p thread d.answers 5 (by omega)
   change s.pc=5 at hpc
   change s.status=.running at hs
-  change s.query=5 at hq
-  have parameters : ∀ slot,s.registers (slotDst slot)=some (expectedAnswer p slot).value:=by
+  change s.query=0 at hq
+  have parameters : ∀ slot,s.registers (slotDst slot)=some (parameterArguments p slot).value:=by
     intro slot
     exact (parameter_prefix_register p thread d.answers slot).trans (congrArg some (hd.1 slot))
   have h13:=run_coordinates_of_prefix p profile thread O s hpc hs h5 8 (by omega)
@@ -46,7 +46,7 @@ theorem run_thread_data (p : Params) (profile : MachineProfile)
     have guard:=active_guard_frame p thread s p.arena.n p.arena.h valid.1 valid.2.1
     have indices:=guard_indices p thread s p.arena.n p.arena.h
     have guardParameters : ∀ slot,(afterColGuard p thread s p.arena.n p.arena.h).registers
-        (slotDst slot)=some (expectedAnswer p slot).value:=by
+        (slotDst slot)=some (parameterArguments p slot).value:=by
       intro slot
       rw [guard_keeps_parameter_registers]
       exact parameters slot

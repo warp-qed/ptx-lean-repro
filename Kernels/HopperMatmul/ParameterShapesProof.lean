@@ -56,7 +56,7 @@ theorem unsigned_parameter_shape (width : IntegerWidth) (value : Scalar)
     exact ⟨bits,rfl⟩
 
 /-- Shapes of the actual parameter load answers only. This does not identify
-these Oracle-returned words with the initial bytes required by Pre. -/
+these words with the initial bytes required by Pre. -/
 theorem complete_parameter_words (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (complete : (runState p profile thread O steps).status=.exited) :

@@ -8,7 +8,7 @@ noncomputable def ActiveOutcome (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (n : BitVec 32) (leftPtr rightPtr outputPtr : BitVec 64) : Prop :=
     ∃ (left right : ℝ) (read0 read1 write : MemoryAccess SymbolicByte),
-      O 4=.scalar (.real .f32 left) ∧ O 5=.scalar (.real .f32 right) ∧
+      O 0=.scalar (.real .f32 left) ∧ O 1=.scalar (.real .f32 right) ∧
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
         (leftPtr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
         ⟨4,by decide,realBytes .f32 left⟩ 4=.ok read0 ∧
@@ -33,8 +33,8 @@ noncomputable def InactiveOutcome (p : Params) (profile : MachineProfile)
 noncomputable def RawRunNormalForm (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat) : Prop :=
   ∃ (leftPtr rightPtr outputPtr : BitVec 64) (n : BitVec 32),
-    O 0=.scalar (.bits 64 leftPtr) ∧ O 1=.scalar (.bits 64 rightPtr) ∧
-    O 2=.scalar (.bits 64 outputPtr) ∧ O 3=.scalar (.bits 32 n) ∧
+    (parameterArguments p 0).value=.bits 64 leftPtr ∧ (parameterArguments p 1).value=.bits 64 rightPtr ∧
+    (parameterArguments p 2).value=.bits 64 outputPtr ∧ (parameterArguments p 3).value=.bits 32 n ∧
     (InactiveOutcome p profile thread O steps n ∨
       (inactive p thread n=false ∧ ActiveOutcome p profile thread O steps n leftPtr rightPtr outputPtr))
 
@@ -49,7 +49,7 @@ theorem complete_run_normal_form (p : Params) (profile : MachineProfile)
   obtain ⟨guardN,guardOracle,guard⟩:=complete_guard_prefix p profile thread O steps complete
   have sameN : guardN=n := by
     have h : Scalar.bits 32 guardN=Scalar.bits 32 n :=
-      OracleValue.scalar.inj (guardOracle.symm.trans hn)
+      guardOracle.symm.trans hn
     cases h
     rfl
   subst guardN

@@ -23,7 +23,7 @@ def ThreadData.events (d : ThreadData) (p : Params) (thread : ThreadCoord (geome
   [exitEvent p thread d.exitInstruction]
 
 theorem parameter_prefix_events (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) :
+    (answers : ∀ slot,ParameterArgument slot) :
     (parameterPrefix p thread answers 9).events=
       [⟨.program ⟨(geometry p).threadId thread,0,0,0⟩,.threadStart⟩]++
       (List.finRange 9).map (fun slot=>parameterEvent p thread slot (answers slot).encoded (answers slot).size) := by

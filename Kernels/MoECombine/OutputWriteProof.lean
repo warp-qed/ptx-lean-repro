@@ -10,7 +10,7 @@ theorem consistent_active_data (p : Params) (profile : MachineProfile) (initial 
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e) (complete : e.execution.Complete)
     (thread : ThreadCoord (geometry p)) (hr : row p thread<p.arena.n.toNat) (hc : col p thread<p.arena.h.toNat) :
     ∃ (d : ThreadData) (left right : ℝ) (readA readB write : MemoryAccess SymbolicByte),
-      d.valid p thread ∧ d.oracleAnswers (e.execution.oracle thread) ∧
+      d.valid p thread ∧ d.launchAndQueries p (e.execution.oracle thread) ∧
       e.execution.finalState thread=d.final p thread ∧ d.outcome=.active left right readA readB write := by
   obtain ⟨d,valid,answers,final⟩:=consistent_thread_data p profile initial first second pre e consistent complete thread
   cases kind : d.outcome with

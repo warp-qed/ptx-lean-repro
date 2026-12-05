@@ -1,3 +1,4 @@
+import Common.PTX.LoadSourceRules
 import Common.PTX
 namespace PTX.Model.RealMemory
 set_option maxHeartbeats 3000000
@@ -37,10 +38,13 @@ theorem successful_load (G : LaunchGeometry) (t : ThreadCoord G)
       next=readResult G t s dst value access := by
   obtain ⟨raw,value,encoded,access,hr,ho,ht,he,hwide,hproxy,haccess,hsem,hwf,hn⟩:=
     MachineState.evalLoad_data_provenance s next G t memory O (load dst address) success
+  have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
+    memory (G.threadId t) O s.query (load dst address).space raw
+    (load dst address).type value (by simp [load]) ho
   obtain ⟨value,rfl⟩:=real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 value⟩ : EncodedScalar)=some encoded at he
   cases he
-  exact ⟨raw,value,access,hr,ho,haccess,hn⟩
+  exact ⟨raw,value,access,hr,oracleRead,haccess,hn⟩
 
 theorem complete_load (P : List Instruction) (G : LaunchGeometry) (t : ThreadCoord G)
     (profile : MachineProfile) (memory : MemoryEnvironment) (O : Oracle)

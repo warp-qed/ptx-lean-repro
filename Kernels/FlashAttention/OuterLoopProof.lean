@@ -9,11 +9,11 @@ def loopGuarded (s : MachineState) (n : BitVec 32) (j : Nat) : MachineState :=
   if Dot.loopInactive n j then {(loopCompared s n j).advance with pc:=71}
   else (loopCompared s n j).advance
 
-theorem actual_loop_compare (p : Params) (profile : MachineProfile)
+theorem actual_loop_compare {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (n : BitVec 32) (j : Nat)
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j)))
     (hn : s.registers 2=some (.bits 32 n)) :
-    s.evalOpcode (geometry p) thread profile (memory p) O
+    s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 9) (.register 2) none))=
       .ok (loopCompared s n j) := by
   simp [loopCompared,Dot.loopInactive,MachineState.evalOpcode,MachineState.evalScalar,
@@ -21,38 +21,38 @@ theorem actual_loop_compare (p : Params) (profile : MachineProfile)
     pure,Except.pure,bind,Except.bind]
   rfl
 
-theorem actual_loop_branch (p : Params) (profile : MachineProfile)
+theorem actual_loop_branch {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (n : BitVec 32) (j : Nat)
     (hs : s.status=.running) :
-    (loopCompared s n j).step (geometry p) thread profile (memory p) O
+    (loopCompared s n j).step (geometry p) thread profile (memory (initial:=initial) p) O
       ⟨some ⟨0,false⟩,.scalar (.branch 71)⟩=loopGuarded s n j := by
   cases h : Dot.loopInactive n j <;>
     simp [loopCompared,loopGuarded,h,MachineState.step,MachineState.predicate,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.write,MachineState.advance,
       PTX.put,hs,pure,Except.pure]
 
-theorem loop_guard_of_prefix (p : Params) (profile : MachineProfile)
+theorem loop_guard_of_prefix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (n : BitVec 32) (j current : Nat)
     (hpc : s.pc=35) (hs : s.status=.running)
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j)))
     (hn : s.registers 2=some (.bits 32 n))
-    (hcurrent : runState p profile thread O current=s) :
-    runState p profile thread O (current+2)=loopGuarded s n j := by
-  have hnext:=MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O current
+    (hcurrent : runState (initial:=initial) p profile thread O current=s) :
+    runState (initial:=initial) p profile thread O (current+2)=loopGuarded s n j := by
+  have hnext:=MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O current
     s (loopCompared s n j)
     (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 9) (.register 2) none))
-    hcurrent hs (by rw [hpc];rfl) (actual_loop_compare p profile thread O s n j hj hn)
-  change runState p profile thread O (current+1)=loopCompared s n j at hnext
-  change MachineState.tick program (geometry p) thread profile (memory p) O
-    (runState p profile thread O (current+1))=_
+    hcurrent hs (by rw [hpc];rfl) (actual_loop_compare (initial:=initial) p profile thread O s n j hj hn)
+  change runState (initial:=initial) p profile thread O (current+1)=loopCompared s n j at hnext
+  change MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+    (runState (initial:=initial) p profile thread O (current+1))=_
   rw [hnext]
   have hstatus : (loopCompared s n j).status=.running := by
     simpa only [loopCompared,MachineState.write,MachineState.advance] using hs
   have hcpc : (loopCompared s n j).pc=36 := by change s.pc+1=36;rw [hpc]
   simp only [MachineState.tick,hstatus,hcpc]
-  change (loopCompared s n j).step (geometry p) thread profile (memory p) O
+  change (loopCompared s n j).step (geometry p) thread profile (memory (initial:=initial) p) O
     ⟨some ⟨0,false⟩,.scalar (.branch 71)⟩=_
-  exact actual_loop_branch p profile thread O s n j hs
+  exact actual_loop_branch (initial:=initial) p profile thread O s n j hs
 
 def resetDst (i : Fin 4) : Register :=
   match i.val with | 0=>27 | 1=>10 | 2=>19 | _=>20
@@ -78,10 +78,10 @@ theorem reset_source_fetch (i : Fin 4) :
     program[37+i.val]?=some ⟨none,.scalar (resetOpcode i)⟩ := by
   fin_cases i <;> rfl
 
-theorem actual_reset_step (p : Params) (profile : MachineProfile)
+theorem actual_reset_step {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (qptr kptr : BitVec 64)
     (hq : s.registers 15=some (.bits 64 qptr)) (hk : s.registers 16=some (.bits 64 kptr)) (i : Fin 4) :
-    (resetPrefix s qptr kptr i.val).evalOpcode (geometry p) thread profile (memory p) O
+    (resetPrefix s qptr kptr i.val).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (resetOpcode i))=.ok (resetPrefix s qptr kptr (i.val+1)) := by
   fin_cases i <;>
     simp [resetPrefix,resetDst,resetValue,resetOpcode,
@@ -103,23 +103,23 @@ theorem reset_prefix_frame (s : MachineState) (qptr kptr : BitVec 64) (count : N
     simp only [resetPrefix,hlt,reduceDIte,MachineState.write,MachineState.advance]
     exact ⟨by omega,hs,hq,by omega,he⟩
 
-theorem reset_run_of_guard (p : Params) (profile : MachineProfile)
+theorem reset_run_of_guard {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (qptr kptr : BitVec 64)
     (current : Nat) (hpc : s.pc=37) (hs : s.status=.running)
     (hq : s.registers 15=some (.bits 64 qptr)) (hk : s.registers 16=some (.bits 64 kptr))
-    (hcurrent : runState p profile thread O current=s) :
-    ∀ count,count≤4 → runState p profile thread O (current+count)=resetPrefix s qptr kptr count := by
+    (hcurrent : runState (initial:=initial) p profile thread O current=s) :
+    ∀ count,count≤4 → runState (initial:=initial) p profile thread O (current+count)=resetPrefix s qptr kptr count := by
   intro count hc
   induction count with
   | zero=>exact hcurrent
   | succ count ih=>
     let i : Fin 4:=⟨count,by omega⟩
     have frame:=reset_prefix_frame s qptr kptr count (by omega)
-    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+count)
+    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+count)
       (resetPrefix s qptr kptr count) (resetPrefix s qptr kptr (count+1))
       (.scalar (resetOpcode i)) (ih (by omega)) (frame.2.1.trans hs)
       (by rw [frame.1,hpc];exact reset_source_fetch i)
-      (actual_reset_step p profile thread O s qptr kptr hq hk i)
+      (actual_reset_step (initial:=initial) p profile thread O s qptr kptr hq hk i)
 
 theorem reset_dot_invariant (s : MachineState) (dimension : BitVec 32) (qptr kptr : BitVec 64)
     (hpc : s.pc=37) (hs : s.status=.running)
@@ -138,11 +138,11 @@ theorem reset_dot_invariant (s : MachineState) (dimension : BitVec 32) (qptr kpt
 #print axioms reset_run_of_guard
 #print axioms reset_dot_invariant
 
-theorem complete_key_dot (p : Params) (profile : MachineProfile)
+theorem complete_key_dot {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps current : Nat)
     (s : MachineState) (n dimension : BitVec 32) (j : Nat) (qptr kptr : BitVec 64)
-    (hexit : (runState p profile thread O steps).status=.exited)
-    (hcurrent : runState p profile thread O current=s)
+    (hexit : (runState (initial:=initial) p profile thread O steps).status=.exited)
+    (hcurrent : runState (initial:=initial) p profile thread O current=s)
     (hpc : s.pc=35) (hs : s.status=.running) (active : j<n.toNat)
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j)))
     (hn : s.registers 2=some (.bits 32 n))
@@ -150,15 +150,15 @@ theorem complete_key_dot (p : Params) (profile : MachineProfile)
     (hq : s.registers 15=some (.bits 64 qptr)) (hk : s.registers 16=some (.bits 64 kptr)) :
     let entry:=resetPrefix (loopGuarded s n j) qptr kptr 4
     ∃ history : List Dot.IterationData,
-      history.length=dimension.toNat ∧ Dot.HistoryValid p thread O entry dimension qptr kptr history ∧
-      runState p profile thread O (current+6+9*dimension.toNat+2)=
+      history.length=dimension.toNat ∧ Dot.HistoryValid (initial:=initial) p thread O entry dimension qptr kptr history ∧
+      runState (initial:=initial) p profile thread O (current+6+9*dimension.toNat+2)=
         Dot.loopGuarded (Dot.historyState p thread entry dimension qptr kptr history) dimension dimension.toNat ∧
       (Dot.loopGuarded (Dot.historyState p thread entry dimension qptr kptr history) dimension dimension.toNat).pc=50 ∧
       (Dot.loopGuarded (Dot.historyState p thread entry dimension qptr kptr history) dimension dimension.toNat).registers 27=
         some (.real .f32 (Dot.historyAccumulator history)) := by
   dsimp only
   have hactive:=Dot.loop_guard_active n j active
-  have hguard:=loop_guard_of_prefix p profile thread O s n j current hpc hs hj hn hcurrent
+  have hguard:=loop_guard_of_prefix (initial:=initial) p profile thread O s n j current hpc hs hj hn hcurrent
   have hgp : (loopGuarded s n j).pc=37 := by
     simp [loopGuarded,hactive,loopCompared,MachineState.write,MachineState.advance,hpc]
   have hgs : (loopGuarded s n j).status=.running := by
@@ -169,11 +169,11 @@ theorem complete_key_dot (p : Params) (profile : MachineProfile)
     simp [loopGuarded,hactive,loopCompared,MachineState.write,MachineState.advance,PTX.put,hq]
   have hgk : (loopGuarded s n j).registers 16=some (.bits 64 kptr) := by
     simp [loopGuarded,hactive,loopCompared,MachineState.write,MachineState.advance,PTX.put,hk]
-  have hreset:=reset_run_of_guard p profile thread O _ qptr kptr (current+2)
+  have hreset:=reset_run_of_guard (initial:=initial) p profile thread O _ qptr kptr (current+2)
     hgp hgs hgq hgk hguard 4 (by omega)
-  have hentry : runState p profile thread O (current+6)=resetPrefix (loopGuarded s n j) qptr kptr 4 := by
+  have hentry : runState (initial:=initial) p profile thread O (current+6)=resetPrefix (loopGuarded s n j) qptr kptr 4 := by
     simpa only [Nat.add_assoc] using hreset
-  exact Dot.complete_dot_to_score p profile thread O steps (current+6) _ dimension qptr kptr
+  exact Dot.complete_dot_to_score (initial:=initial) p profile thread O steps (current+6) _ dimension qptr kptr
     hexit hentry (reset_dot_invariant _ dimension qptr kptr hgp hgs hgd)
 #print axioms complete_key_dot
 
@@ -183,28 +183,28 @@ theorem consistent_first_key_dot (p : Params) (profile : MachineProfile) (initia
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
-    let s:=runState p profile thread (e.execution.oracle thread) 35
+    let s:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 35
     let qptr:=p.q+rowElements p thread*4
     let entry:=resetPrefix (loopGuarded s p.n 0) qptr p.k 4
     ∃ history : List Dot.IterationData,
-      history.length=p.d.toNat ∧ Dot.HistoryValid p thread (e.execution.oracle thread) entry p.d qptr p.k history ∧
-      runState p profile thread (e.execution.oracle thread) (35+6+9*p.d.toNat+2)=
+      history.length=p.d.toNat ∧ Dot.HistoryValid (initial:=initial) p thread (e.execution.oracle thread) entry p.d qptr p.k history ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (35+6+9*p.d.toNat+2)=
         Dot.loopGuarded (Dot.historyState p thread entry p.d qptr p.k history) p.d p.d.toNat ∧
       (Dot.loopGuarded (Dot.historyState p thread entry p.d qptr p.k history) p.d p.d.toNat).pc=50 ∧
       (Dot.loopGuarded (Dot.historyState p thread entry p.d qptr p.k history) p.d p.d.toNat).registers 27=
         some (.real .f32 (Dot.historyAccumulator history)) := by
   dsimp only
-  let start:=runState p profile thread (e.execution.oracle thread) 8
+  let start:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 8
   have hkey:=active_keys_nonzero p initial q k v alpha pre thread hrow hcol
   have hne : p.n≠0:=by simpa [keyZero,integerCompare] using hkey
   have hnpositive : 0<p.n.toNat := by
     by_contra hn
     have hz : p.n=0 := by apply BitVec.eq_of_toNat_eq;change p.n.toNat=0;omega
     exact hne hz
-  obtain ⟨hp,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+  obtain ⟨hp,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hstate:=consistent_initial_prefix p profile initial q k v alpha pre e consistent complete thread hrow hcol 13 (by omega)
-  change runState p profile thread (e.execution.oracle thread) 35=initialPrefix p thread start 13 at hstate
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) 35=initialPrefix p thread start 13 at hstate
   have initFrame:=initial_prefix_frame p thread start 13 (by omega)
   have coordinates:=coordinate_prefix_frame p thread start 8 (by omega)
   have initPC : (initialPrefix p thread start 13).pc=35 := by
@@ -225,7 +225,7 @@ theorem consistent_first_key_dot (p : Params) (profile : MachineProfile) (initia
   have dreg : (initialPrefix p thread start 13).registers 3=some (.bits 32 p.d) :=
     (initial_keeps_parameter_registers p thread start 6 hrow hcol hkey).trans
       (consistent_parameter_registers p profile initial q k v alpha pre e consistent complete thread 6)
-  apply complete_key_dot p profile thread (e.execution.oracle thread) (e.execution.steps thread) 35
+  apply complete_key_dot (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread) 35
     _ p.n p.d 0 (p.q+rowElements p thread*4) p.k (complete thread) rfl
   · rw [hstate];exact initPC
   · rw [hstate];exact initStatus

@@ -1,4 +1,5 @@
-import Common.PTX
+import Common.PTX.Admission
+import Common.PTX.Observation
 import Frontend.MatrixContext
 import Kernels.AmpereTiledMatmul.Ptx
 
@@ -200,7 +201,7 @@ def memory (p : Params) : MemoryEnvironment :=
       if owner.cluster.device=p.launch.device ∧ owner.cluster.grid=p.launch.grid ∧
           owner.cluster.cluster=owner.block ∧ owner.block<p.grid.toNat ∧ address.offset.toNat<768*p.warps then
         some ⟨4+owner.block,address.offset.toNat⟩ else none
-    | _=>none⟩
+    | _=>none,EntryParameters.imageOfBytes p.launch 36 (parameterByte p)⟩
 
 /-- Matrix bytes preserve the paper's symbolic real-fragment abstraction.
 The boolean selects physical row-major or column-major storage. -/
@@ -306,9 +307,9 @@ def parameterAccess (p : Params) (slot : ParameterSlot) (encoded : EncodedScalar
 def parameterResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineState)
     (slot : ParameterSlot) (value : Scalar) (encoded : EncodedScalar)
     (hsize : encoded.size=slotSize slot) : MachineState :=
-  ({(s.emitMemory (geometry p) thread
+  ((s.emitMemory (geometry p) thread
       ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
-        some (parameterAccess p slot encoded hsize),none⟩).advance with query:=s.query+1}).write
+        some (parameterAccess p slot encoded hsize),none⟩).advance).write
     (slotDst slot) value
 
 noncomputable abbrev runState (p : Params) (profile : MachineProfile) (thread : ThreadCoord (geometry p))
@@ -321,15 +322,25 @@ def parameterEvent (p : Params) (thread : ThreadCoord (geometry p)) (slot : Para
     .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
       some (parameterAccess p slot encoded hsize),none⟩⟩
 
-structure ParameterAnswer (slot : ParameterSlot) where
+structure ParameterArgument (slot : ParameterSlot) where
   value : Scalar
   encoded : EncodedScalar
   size : encoded.size=slotSize slot
   typed : (slotType slot).accepts value
   encoding : encodeMemoryValue (slotType slot) value=some encoded
 
+/-- The six host-passed scalar arguments, with their actual ABI encodings. -/
+def parameterArguments (p : Params) : ∀ slot : ParameterSlot,ParameterArgument slot :=
+  Fin.cases ⟨.bits 64 p.a,encodeInteger .w64 p.a,rfl,rfl,rfl⟩
+    (Fin.cases ⟨.bits 64 p.b,encodeInteger .w64 p.b,rfl,rfl,rfl⟩
+      (Fin.cases ⟨.bits 64 p.c,encodeInteger .w64 p.c,rfl,rfl,rfl⟩
+        (Fin.cases ⟨.bits 32 p.m,encodeInteger .w32 p.m,rfl,rfl,rfl⟩
+          (Fin.cases ⟨.bits 32 p.n,encodeInteger .w32 p.n,rfl,rfl,rfl⟩
+            (Fin.cases ⟨.bits 32 p.k,encodeInteger .w32 p.k,rfl,rfl,rfl⟩
+              (fun i=>Fin.elim0 i))))))
+
 def parameterPrefix (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) : Nat → MachineState
+    (answers : ∀ slot,ParameterArgument slot) : Nat → MachineState
   | 0=>MachineState.initial (geometry p) thread
   | n+1=>
     let previous:=parameterPrefix p thread answers n

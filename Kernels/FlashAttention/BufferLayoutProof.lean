@@ -151,7 +151,7 @@ theorem element_address_nat (p : Params) (buffer : Buffer) (i : Fin (p.elements 
 theorem pre_output_byte_layout (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (delta : Nat) (hdelta : delta<4*p.elements .o) :
-    (memory p).layout ⟨.global p.launch.device,BitVec.ofNat 64 (p.o.toNat+delta)⟩=some ⟨3,delta⟩ := by
+    (memory (initial:=initial) p).layout ⟨.global p.launch.device,BitVec.ofNat 64 (p.o.toNat+delta)⟩=some ⟨3,delta⟩ := by
   have hn:=pre.noWrap .o
   change p.o.toNat+4*p.elements .o≤2^64 at hn
   have hmod : (p.o.toNat+delta)%18446744073709551616=p.o.toNat+delta:=Nat.mod_eq_of_lt (by omega)
@@ -176,7 +176,7 @@ theorem output_access_allocation (p : Params) (initial : InitialMemory)
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false)
     (access : MemoryAccess SymbolicByte) (hspace : access.footprint.space=.global p.launch.device)
     (hbase : access.footprint.base=expectedOutputAddress p thread) (hsize : access.footprint.size=4)
-    (byte : PhysicalByte) (value : SymbolicByte) (h : access.atPhysical (memory p).layout byte value) :
+    (byte : PhysicalByte) (value : SymbolicByte) (h : access.atPhysical (memory (initial:=initial) p).layout byte value) :
     byte.allocation=3 := by
   have hr:=active_row_lt p thread pre.rowNoWrap hrow
   have hc:=active_col_lt p thread pre.colNoWrap hcol
@@ -207,7 +207,7 @@ theorem output_access_allocation (p : Params) (initial : InitialMemory)
     rw [hoff,Nat.mod_eq_of_lt address.offset.isLt]
   have ha : address=⟨.global p.launch.device,BitVec.ofNat 64 (p.o.toNat+delta)⟩ := by
     cases address;simp_all
-  have hout : (memory p).layout address=some ⟨3,delta⟩ := by
+  have hout : (memory (initial:=initial) p).layout address=some ⟨3,delta⟩ := by
     rw [ha]
     exact pre_output_byte_layout p initial q k v alpha pre delta hdelta
   exact congrArg PhysicalByte.allocation (Option.some.inj (hlayout.symm.trans hout))

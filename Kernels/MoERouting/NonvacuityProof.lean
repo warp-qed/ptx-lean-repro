@@ -29,7 +29,7 @@ theorem witness_read_is_observer (p : Params) (profile : MachineProfile) (initia
       · subst event;cases memory
       · obtain ⟨slot,_,rfl⟩:=List.mem_map.mp parameter
         cases memory;cases hr
-        have allocation:=parameter_access_allocation p thread slot (witnessAnswers p slot) byte value hphysical
+        have allocation:=parameter_access_allocation p thread slot (parameterArguments p slot) byte value hphysical
         omega
       · by_cases hi : index p thread<p.n.toNat
         · simp only [witnessData,hi,↓reduceDIte,List.mem_cons,List.not_mem_nil,or_false] at active

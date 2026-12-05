@@ -1,0 +1,63 @@
+import Kernels.AmpereTiledMatmul.ComponentACopyByteProof
+import Common.PTX.ReadIntervalRules
+
+namespace AmpereTiledMatmul.Verification
+open PTX.Model
+set_option maxRecDepth 8192
+set_option maxHeartbeats 6000000
+
+/-- Match each emitted A-read byte to a byte in the actual producer's copy
+access. Event identities and K-slice ordering are supplied separately. -/
+theorem actual_b_component_copy_byte (p : Params) (profile : MachineProfile)
+    (initial : InitialMemory) (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
+    (pre : Pre p initial a b) (e : ObservedExecution (kernel p profile initial))
+    (consistent : Consistent e) (complete : e.execution.Complete)
+    (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
+    (thread : ThreadCoord (geometry p)) (s : MachineState) (d : MachineState.LdMatrixData loadBInstruction)
+    (pc : s.pc=83) (id : Nat)
+    (found : (w.graph e).ldMatrix? id=
+      some (⟨(geometry p).threadId thread,s.instruction,0,0⟩,d.record s))
+    (matrix : Fin 2) (half : Fin 2)
+    (size : (d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.size=2)
+    (instruction : Nat) (event : Event SymbolicByte) (write : MemoryAccess SymbolicByte)
+    (classified : SharedCopyWriteAt p
+      (warpPeer p thread (bComponentProducer ((geometry p).threadId thread).lane ⟨2*matrix.val+half.val,by omega⟩))
+      true instruction event write) :
+    ∀ i : Fin (d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.size,
+      ∃ j : Fin write.footprint.size,
+        j.val=(bComponentCopyByte ((geometry p).threadId thread).lane ⟨2*matrix.val+half.val,by omega⟩ (i.cast size)).val ∧
+        (d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.byteAt i=
+          write.footprint.byteAt j := by
+  intro i
+  let element : Fin 4:=⟨2*matrix.val+half.val,by omega⟩
+  let lane:=((geometry p).threadId thread).lane
+  let producer:=warpPeer p thread (bComponentProducer lane element)
+  let selected:=bComponentCopyByte lane element (i.cast size)
+  have writeSize : write.footprint.size=8:=classified.2.2.2.1
+  let j : Fin write.footprint.size:=selected.cast writeSize.symm
+  refine ⟨j,rfl,?_⟩
+  have readAddress:=actual_b_component_address p profile initial a b pre e consistent complete w constraints
+    thread s d pc id found matrix half
+  have spaces : (d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.space=write.footprint.space:=by
+    exact readAddress.1.trans ((congrArg MemorySpace.shared (warp_peer_cta p thread _)).symm.trans classified.2.2.1.symm)
+  have writeBase : write.footprint.base.toNat=(sharedBCopy p producer).toNat:=by
+    rw [classified.2.2.2.2,shared_pointer_truncate_toNat]
+    rfl
+  have cover:=b_component_copy_cover p thread pre.fullWarps.2 element (i.cast size)
+  have offsets : ((d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.byteAt i).offset=
+      (write.footprint.byteAt j).offset:=by
+    apply BitVec.eq_of_toNat_eq
+    rw [Footprint.at_toNat,Footprint.at_toNat,readAddress.2,writeBase]
+    change warpRank p thread*768+512+2*bComponentLinear lane element+i.val=(sharedBCopy p producer).toNat+selected.val
+    exact cover.symm
+  have spaceAt : ((d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.byteAt i).space=
+      (write.footprint.byteAt j).space:=spaces
+  cases hread : (d.accesses (ldMatrixComponentIndex .two matrix half)).footprint.byteAt i with
+  | mk readSpace readOffset=>
+    cases hwrite : write.footprint.byteAt j with
+    | mk writeSpace writeOffset=>
+      simp only [hread,hwrite] at spaceAt offsets
+      cases spaceAt;cases offsets;rfl
+
+#print axioms actual_b_component_copy_byte
+end AmpereTiledMatmul.Verification

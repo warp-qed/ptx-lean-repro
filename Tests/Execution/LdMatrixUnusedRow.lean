@@ -10,7 +10,7 @@ def environment : MemoryEnvironment :=
   ⟨⟨⟨.b64,.b64,.b64,.b64,.b64,.b64⟩,
     [⟨.cta owner,.generic,4096,128,by decide,by decide,.shared owner⟩]⟩,
     fun address=>if address.space=.shared owner ∧ address.offset.toNat<128
-      then some ⟨0,address.offset.toNat⟩ else none⟩
+      then some ⟨0,address.offset.toNat⟩ else none,fun _ => none⟩
 def spec : LdMatrixInstruction:=⟨.one,false,.f16,.generic,⟨.immediate (.bits 64 0),0⟩,fun _=>0⟩
 def oracle : Oracle:=fun query=>
   match query with

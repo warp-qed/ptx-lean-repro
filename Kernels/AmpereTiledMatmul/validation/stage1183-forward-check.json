@@ -1,0 +1,27 @@
+{
+  "rc": 0,
+  "seconds": 38.25286335684359,
+  "source_snapshot_sha256": {
+    "Tests/Execution/LaunchInputIsolation.lean": "d36bdacf14fda991057d40565e11bd8de4ca76c6d0153f347e3c72a19b629d28",
+    "Audit.lean": "c344404178db6e756d445700bcad4f73a2dfdfd587187a2febbe4813f7900be2",
+    "Kernels.lean": "15150bb43b88bc93f2d111b97724bd5908a4337e8c470cd8531f060648380d30"
+  },
+  "phases": [
+    {
+      "source": "Tests/Execution/LaunchInputIsolation.lean",
+      "rc": 0,
+      "seconds": 3.4229711992666125
+    },
+    {
+      "source": "Audit.lean",
+      "rc": 0,
+      "seconds": 32.89793235901743
+    },
+    {
+      "source": "Kernels.lean",
+      "rc": 0,
+      "seconds": 1.9205588940531015
+    }
+  ],
+  "finished_at_utc": "2026-12-05T08:12:27.169191+00:00"
+}

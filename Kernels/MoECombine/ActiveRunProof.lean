@@ -29,7 +29,7 @@ theorem consistent_active_entry (p : Params) (profile : MachineProfile) (initial
   have frame:=active_guard_frame p thread s p.arena.n p.arena.h activeRow activeCol
   have indices:=guard_indices p thread s p.arena.n p.arena.h
   have parameters : ∀ slot : ParameterSlot,(afterColGuard p thread s p.arena.n p.arena.h).registers
-      (slotDst slot)=some (expectedAnswer p slot).value := by
+      (slotDst slot)=some (parameterArguments p slot).value := by
     intro slot
     rw [guard_keeps_parameter_registers]
     exact consistent_parameter_registers p profile initial first second pre e consistent complete thread slot
@@ -61,8 +61,8 @@ theorem consistent_active_run (p : Params) (profile : MachineProfile) (initial :
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (activeRow : rowInactive p thread p.arena.n=false) (activeCol : colInactive p thread p.arena.h=false) :
     ∃ (left right : ℝ) (readA readB write : MemoryAccess SymbolicByte),
-      e.execution.oracle thread 5=.scalar (.real .f32 left) ∧
-      e.execution.oracle thread 6=.scalar (.real .f32 right) ∧
+      e.execution.oracle thread 0=.scalar (.real .f32 left) ∧
+      e.execution.oracle thread 1=.scalar (.real .f32 right) ∧
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
         (p.arena.pointer 6+byteOffset (rowWord p thread) (colWord p thread) p.arena.h)
         ⟨4,by decide,realBytes .f32 left⟩ 4=.ok readA ∧

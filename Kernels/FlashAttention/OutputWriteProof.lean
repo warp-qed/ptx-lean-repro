@@ -41,16 +41,16 @@ theorem store_suffix_shape (spec : ScalarStore) (h : suffixForm (.store spec)=tr
     | mk base offset=>simp_all
   | _=>simp [suffixForm,hb] at h
 
-theorem suffix_store_output (p : Params) (thread : ThreadCoord (geometry p))
+theorem suffix_store_output {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s next : MachineState) (spec : ScalarStore) (expected : BitVec 64)
     (supported : suffixForm (.store spec)=true) (hp : s.registers 21=some (.bits 64 expected))
-    (h : s.evalStore (geometry p) thread (memory p) spec=.ok next) :
+    (h : s.evalStore (geometry p) thread (memory (initial:=initial) p) spec=.ok next) :
     ∃ access,next.events=s.events++[⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,
       .memory ⟨.gpuThread ((geometry p).threadId thread),.store,spec.attributes,none,some access⟩⟩] ∧
       access.footprint.space=.global p.launch.device ∧ access.footprint.base=expected ∧ access.footprint.size=4 := by
   obtain ⟨haddr,hspace,htype⟩:=store_suffix_shape spec supported
   obtain ⟨raw,value,encoded,access,hraw,_,ht,he,_,_,_,_,haccess,_,_,_,hn⟩:=
-    MachineState.evalStore_data_provenance s next (geometry p) thread (memory p) spec h
+    MachineState.evalStore_data_provenance s next (geometry p) thread (memory (initial:=initial) p) spec h
   have hpointer : s.memoryPointer (geometry p) thread spec.address=.ok expected := by
     rw [haddr]
     simp [MachineState.memoryPointer,MachineState.pointerBits,MachineState.operand,hp,
@@ -61,9 +61,9 @@ theorem suffix_store_output (p : Params) (thread : ThreadCoord (geometry p))
   have hfour : encoded.size=4:=parameter_encoding_size 7 value encoded ht he
   rw [hspace] at haccess
   obtain ⟨address,hresolve,hs,hbase,hsize,_,_,_,_,_,_⟩:=
-    MachineState.makeMemoryAccess_sound (memory p) ((geometry p).threadId thread)
+    MachineState.makeMemoryAccess_sound (memory (initial:=initial) p) ((geometry p).threadId thread)
       .global expected encoded encoded.size access haccess
-  have htarget : (memory p).addressing.resolve ((geometry p).threadId thread) .global expected=
+  have htarget : (memory (initial:=initial) p).addressing.resolve ((geometry p).threadId thread) .global expected=
       some ⟨.global p.launch.device,expected⟩ := by
     simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,
       truncate64,geometry,LaunchGeometry.threadId]
@@ -71,11 +71,11 @@ theorem suffix_store_output (p : Params) (thread : ThreadCoord (geometry p))
   subst address
   exact ⟨access,by rw [hn];rfl,hs,hbase,hsize.trans hfour⟩
 
-theorem evalOpcode_preserves_output_suffix (p : Params) (profile : MachineProfile)
+theorem evalOpcode_preserves_output_suffix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s next : MachineState)
     (opcode : Opcode) (expected : BitVec 64) (supported : suffixForm opcode=true)
     (before : OutputSuffixInvariant p expected s)
-    (h : s.evalOpcode (geometry p) thread profile (memory p) O opcode=.ok next) :
+    (h : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode=.ok next) :
     OutputSuffixInvariant p expected next := by
   obtain ⟨hpc,hreg,hevents⟩:=before
   cases opcode with
@@ -99,9 +99,9 @@ theorem evalOpcode_preserves_output_suffix (p : Params) (profile : MachineProfil
   | load spec=>
     have outside : 21≠spec.dst:=by simpa [suffixForm,ne_comm] using supported
     obtain ⟨value,_,hp,_,_,_,_,hother⟩:=
-      MachineState.evalLoad_state_frame s next (geometry p) thread (memory p) O spec h
+      MachineState.evalLoad_state_frame s next (geometry p) thread (memory (initial:=initial) p) O spec h
     obtain ⟨raw,value,encoded,access,_,_,_,_,_,_,_,_,_,hn⟩:=
-      MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O spec h
+      MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) O spec h
     refine ⟨by rw [hp];omega,(hother 21 outside).trans hreg,?_⟩
     intro event operation he hm access' hw
     rw [hn] at he
@@ -114,8 +114,8 @@ theorem evalOpcode_preserves_output_suffix (p : Params) (profile : MachineProfil
       subst operation
       cases hw
   | store spec=>
-    obtain ⟨hp,_,_,_,hr⟩:=MachineState.evalStore_state_frame s next (geometry p) thread (memory p) spec h
-    obtain ⟨access,hn,hshape⟩:=suffix_store_output p thread s next spec expected supported hreg h
+    obtain ⟨hp,_,_,_,hr⟩:=MachineState.evalStore_state_frame s next (geometry p) thread (memory (initial:=initial) p) spec h
+    obtain ⟨access,hn,hshape⟩:=suffix_store_output (initial:=initial) p thread s next spec expected supported hreg h
     refine ⟨by rw [hp];omega,(congrArg (fun regs=>regs 21) hr).trans hreg,?_⟩
     intro event operation he hm access' hw
     rw [hn] at he
@@ -134,18 +134,18 @@ theorem evalOpcode_preserves_output_suffix (p : Params) (profile : MachineProfil
 #print axioms suffix_store_output
 #print axioms evalOpcode_preserves_output_suffix
 
-theorem step_preserves_output_suffix (p : Params) (profile : MachineProfile)
+theorem step_preserves_output_suffix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (instruction : Instruction)
     (expected : BitVec 64) (supported : suffixForm instruction.opcode=true)
     (before : OutputSuffixInvariant p expected s) :
-    OutputSuffixInvariant p expected (s.step (geometry p) thread profile (memory p) O instruction) := by
+    OutputSuffixInvariant p expected (s.step (geometry p) thread profile (memory (initial:=initial) p) O instruction) := by
   rcases instruction with ⟨guard,opcode⟩
   have body : OutputSuffixInvariant p expected
-      (match s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+      (match s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
        | .ok next=>next | .error fault=>{s with status:=.fault fault}) := by
-    cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+    cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
     | error fault=>exact before
-    | ok next=>exact evalOpcode_preserves_output_suffix p profile thread O s next opcode expected supported before he
+    | ok next=>exact evalOpcode_preserves_output_suffix (initial:=initial) p profile thread O s next opcode expected supported before he
   have skipped : OutputSuffixInvariant p expected s.advance :=
     ⟨by change 35≤s.pc+1;have hb:=before.1;omega,before.2.1,before.2.2⟩
   cases hs : s.status with
@@ -161,16 +161,16 @@ theorem step_preserves_output_suffix (p : Params) (profile : MachineProfile)
         | false=>simpa only [hg] using skipped
         | true=>
           simp only [hg]
-          cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+          cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
           | error fault=>exact before
-          | ok next=>exact evalOpcode_preserves_output_suffix p profile thread O s next opcode expected supported before he
+          | ok next=>exact evalOpcode_preserves_output_suffix (initial:=initial) p profile thread O s next opcode expected supported before he
   | exited=>simpa only [MachineState.step,hs] using before
   | fault fault=>simpa only [MachineState.step,hs] using before
 
-theorem tick_preserves_output_suffix (p : Params) (profile : MachineProfile)
+theorem tick_preserves_output_suffix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (expected : BitVec 64)
     (before : OutputSuffixInvariant p expected s) :
-    OutputSuffixInvariant p expected (MachineState.tick program (geometry p) thread profile (memory p) O s) := by
+    OutputSuffixInvariant p expected (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O s) := by
   cases hs : s.status with
   | running=>
     simp only [MachineState.tick,hs]
@@ -183,22 +183,22 @@ theorem tick_preserves_output_suffix (p : Params) (profile : MachineProfile)
         refine ⟨s.pc-35,?_⟩
         simpa only [List.getElem?_drop,hindex] using hf
       have supported:=List.all_eq_true.mp program_suffix_form instruction member
-      exact step_preserves_output_suffix p profile thread O s instruction expected supported before
+      exact step_preserves_output_suffix (initial:=initial) p profile thread O s instruction expected supported before
   | exited=>simpa only [MachineState.tick,hs] using before
   | fault fault=>simpa only [MachineState.tick,hs] using before
 
-theorem run_suffix_output_writes (p : Params) (profile : MachineProfile)
+theorem run_suffix_output_writes {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (entryStep : Nat) (expected : BitVec 64)
-    (base : OutputSuffixInvariant p expected (runState p profile thread O entryStep)) (extra : Nat) :
-    OutputSuffixInvariant p expected (runState p profile thread O (entryStep+extra)) := by
+    (base : OutputSuffixInvariant p expected (runState (initial:=initial) p profile thread O entryStep)) (extra : Nat) :
+    OutputSuffixInvariant p expected (runState (initial:=initial) p profile thread O (entryStep+extra)) := by
   induction extra with
   | zero=>simpa only [Nat.add_zero] using base
   | succ extra ih=>
     rw [Nat.add_succ]
     change OutputSuffixInvariant p expected
-      (MachineState.tick program (geometry p) thread profile (memory p) O
-        (runState p profile thread O (entryStep+extra)))
-    exact tick_preserves_output_suffix p profile thread O _ expected ih
+      (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+        (runState (initial:=initial) p profile thread O (entryStep+extra)))
+    exact tick_preserves_output_suffix (initial:=initial) p profile thread O _ expected ih
 #print axioms step_preserves_output_suffix
 #print axioms tick_preserves_output_suffix
 #print axioms run_suffix_output_writes
@@ -207,7 +207,7 @@ def expectedOutputAddress (p : Params) (thread : ThreadCoord (geometry p)) : Bit
   p.o+(rowElements p thread*4+colBytes p thread)
 
 theorem parameter_prefix_output_writes (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) (expected : BitVec 64) :
+    (answers : ∀ slot,ParameterArgument slot) (expected : BitVec 64) :
     ∀ count,count≤8 → StateOutputWrites p expected (parameterPrefix p thread answers count) := by
   intro count hc
   induction count with
@@ -245,15 +245,15 @@ theorem initial_output_suffix (p : Params) (profile : MachineProfile) (initial :
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
-    (runState p profile thread (e.execution.oracle thread) 35).status=.running ∧
+    (runState (initial:=initial) p profile thread (e.execution.oracle thread) 35).status=.running ∧
       OutputSuffixInvariant p (expectedOutputAddress p thread)
-        (runState p profile thread (e.execution.oracle thread) 35) := by
-  let start:=runState p profile thread (e.execution.oracle thread) 8
+        (runState (initial:=initial) p profile thread (e.execution.oracle thread) 35) := by
+  let start:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 8
   have hkey:=active_keys_nonzero p initial q k v alpha pre thread hrow hcol
-  obtain ⟨hp,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+  obtain ⟨hp,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hstate:=consistent_initial_prefix p profile initial q k v alpha pre e consistent complete thread hrow hcol 13 (by omega)
-  change runState p profile thread (e.execution.oracle thread) 35=initialPrefix p thread start 13 at hstate
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) 35=initialPrefix p thread start 13 at hstate
   have initFrame:=initial_prefix_frame p thread start 13 (by omega)
   have coordinates:=coordinate_prefix_frame p thread start 8 (by omega)
   have initPC : (initialPrefix p thread start 13).pc=35 := by
@@ -272,7 +272,7 @@ theorem initial_output_suffix (p : Params) (profile : MachineProfile) (initial :
   refine ⟨initStatus,by rw [initPC],indices.2.2.2.2.2.1,?_⟩
   intro event operation he hm access hw
   rw [initial_events_eq p thread start hrow hcol hkey] at he
-  obtain ⟨answers,ho,hstates⟩:=complete_parameter_normal_form p profile thread
+  obtain ⟨answers,ho,hstates⟩:=complete_parameter_normal_form (initial:=initial) p profile thread
     (e.execution.oracle thread) (e.execution.steps thread) (complete thread)
   have hstart : start=parameterPrefix p thread answers 8:=hstates 8 (by omega)
   rw [hstart] at he
@@ -286,10 +286,10 @@ theorem complete_active_output_writes (p : Params) (profile : MachineProfile) (i
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
     StateOutputWrites p (expectedOutputAddress p thread) (e.execution.finalState thread) := by
   obtain ⟨running,base⟩:=initial_output_suffix p profile initial q k v alpha pre e consistent complete thread hrow hcol
-  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory p)
+  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) (e.execution.steps thread) 35 (complete thread) running
   have hindex : 35+(e.execution.steps thread-35)=e.execution.steps thread:=by omega
-  have all:=run_suffix_output_writes p profile thread (e.execution.oracle thread) 35 _ base (e.execution.steps thread-35)
+  have all:=run_suffix_output_writes (initial:=initial) p profile thread (e.execution.oracle thread) 35 _ base (e.execution.steps thread-35)
   rw [hindex] at all
   exact all.2.2
 #print axioms parameter_prefix_output_writes
@@ -301,7 +301,7 @@ def NoMemoryWrites (s : MachineState) : Prop :=
   ∀ event operation,event∈s.events → event.memory?=some operation → operation.write=none
 
 theorem parameter_prefix_no_writes (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) :
+    (answers : ∀ slot,ParameterArgument slot) :
     ∀ count,count≤8 → NoMemoryWrites (parameterPrefix p thread answers count) := by
   intro count hc
   induction count with
@@ -324,11 +324,11 @@ theorem parameter_prefix_no_writes (p : Params) (thread : ThreadCoord (geometry 
       subst operation
       rfl
 
-theorem actual_parameter_prefix_no_writes (p : Params) (profile : MachineProfile)
+theorem actual_parameter_prefix_no_writes {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (complete : (runState p profile thread O steps).status=.exited) :
-    NoMemoryWrites (runState p profile thread O 8) := by
-  obtain ⟨answers,ho,hstates⟩:=complete_parameter_normal_form p profile thread O steps complete
+    (complete : (runState (initial:=initial) p profile thread O steps).status=.exited) :
+    NoMemoryWrites (runState (initial:=initial) p profile thread O 8) := by
+  obtain ⟨answers,ho,hstates⟩:=complete_parameter_normal_form (initial:=initial) p profile thread O steps complete
   rw [hstates 8 (by omega)]
   exact parameter_prefix_no_writes p thread answers 8 (by omega)
 
@@ -345,27 +345,27 @@ theorem exit_result_no_writes (p : Params) (profile : MachineProfile)
     (geometry p) thread profile O .exit rfl
   intro event operation he hm
   exact before event operation (frame event operation he hm) hm
-theorem row_out_of_range_exits (p : Params) (profile : MachineProfile)
+theorem row_out_of_range_exits {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m : BitVec 32)
     (hs : s.status=.running) (hout : rowInactive p thread m=true)
-    (h16 : runState p profile thread O 18=afterRowGuard p thread s m) :
-    runState p profile thread O 19=exitResult p thread (afterRowGuard p thread s m) := by
+    (h16 : runState (initial:=initial) p profile thread O 18=afterRowGuard p thread s m) :
+    runState (initial:=initial) p profile thread O 19=exitResult p thread (afterRowGuard p thread s m) := by
   have hstatus := (coordinate_prefix_frame p thread s 8 (by decide)).2.1.trans hs
-  apply MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 18
+  apply MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 18
     (afterRowGuard p thread s m) (exitResult p thread (afterRowGuard p thread s m))
     (.scalar .exit) h16
   · simp [afterRowGuard,afterRowCompare,hout,MachineState.advance,MachineState.write,hstatus]
   · simp [afterRowGuard,hout,program]
   · rfl
 
-theorem col_out_of_range_exits (p : Params) (profile : MachineProfile)
+theorem col_out_of_range_exits {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (m n : BitVec 32)
     (hs : s.status=.running) (hrow : rowInactive p thread m=false)
     (hout : colInactive p thread n=true)
-    (h18 : runState p profile thread O 20=afterColGuard p thread s m n) :
-    runState p profile thread O 21=exitResult p thread (afterColGuard p thread s m n) := by
+    (h18 : runState (initial:=initial) p profile thread O 20=afterColGuard p thread s m n) :
+    runState (initial:=initial) p profile thread O 21=exitResult p thread (afterColGuard p thread s m n) := by
   have hstatus := (coordinate_prefix_frame p thread s 8 (by decide)).2.1.trans hs
-  apply MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O 20
+  apply MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O 20
     (afterColGuard p thread s m n) (exitResult p thread (afterColGuard p thread s m n))
     (.scalar .exit) h18
   · simp [afterColGuard,afterColCompare,afterRowGuard,afterRowCompare,hrow,hout,
@@ -400,30 +400,30 @@ theorem complete_row_out_no_writes (p : Params) (profile : MachineProfile) (init
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hout : rowInactive p thread p.m=true) : NoMemoryWrites (e.execution.finalState thread) := by
-  let start:=runState p profile thread (e.execution.oracle thread) 8
-  obtain ⟨_,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+  let start:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 8
+  obtain ⟨_,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hguard:=consistent_row_guard p profile initial q k v alpha pre e consistent complete thread
-  have hstatus : (runState p profile thread (e.execution.oracle thread) 18).status=.running := by
+  have hstatus : (runState (initial:=initial) p profile thread (e.execution.oracle thread) 18).status=.running := by
     rw [hguard]
     simpa only [afterRowGuard,hout,afterRowCompare,Bool.false_eq_true,reduceIte,
       MachineState.write,MachineState.advance] using
       (coordinate_prefix_frame p thread start 8 (by omega)).2.1.trans hs
-  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory p)
+  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) (e.execution.steps thread) 18 (complete thread) hstatus
-  have hexit:=row_out_of_range_exits p profile thread (e.execution.oracle thread) start p.m hs hout hguard
-  have exited : (runState p profile thread (e.execution.oracle thread) 19).status=.exited := by rw [hexit];rfl
-  have hafter:=MachineState.run_after_exit program (geometry p) thread profile (memory p)
+  have hexit:=row_out_of_range_exits (initial:=initial) p profile thread (e.execution.oracle thread) start p.m hs hout hguard
+  have exited : (runState (initial:=initial) p profile thread (e.execution.oracle thread) 19).status=.exited := by rw [hexit];rfl
+  have hafter:=MachineState.run_after_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) 19 (e.execution.steps thread-19) exited
   have hindex : 19+(e.execution.steps thread-19)=e.execution.steps thread:=by omega
-  change runState p profile thread (e.execution.oracle thread) (19+(e.execution.steps thread-19))=
-    runState p profile thread (e.execution.oracle thread) 19 at hafter
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) (19+(e.execution.steps thread-19))=
+    runState (initial:=initial) p profile thread (e.execution.oracle thread) 19 at hafter
   rw [hindex,hexit] at hafter
-  change NoMemoryWrites (runState p profile thread (e.execution.oracle thread) (e.execution.steps thread))
+  change NoMemoryWrites (runState (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread))
   rw [hafter]
   apply exit_result_no_writes p profile thread (e.execution.oracle thread)
   exact no_writes_of_events_eq start (afterRowGuard p thread start p.m) (row_guard_events_eq p thread start p.m)
-    (actual_parameter_prefix_no_writes p profile thread (e.execution.oracle thread) (e.execution.steps thread) (complete thread))
+    (actual_parameter_prefix_no_writes (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread) (complete thread))
 
 theorem complete_col_out_no_writes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
@@ -432,30 +432,30 @@ theorem complete_col_out_no_writes (p : Params) (profile : MachineProfile) (init
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread p.m=false)
     (hout : colInactive p thread p.d=true) : NoMemoryWrites (e.execution.finalState thread) := by
-  let start:=runState p profile thread (e.execution.oracle thread) 8
-  obtain ⟨_,hs,_⟩:=complete_parameter_prefix p profile thread (e.execution.oracle thread)
+  let start:=runState (initial:=initial) p profile thread (e.execution.oracle thread) 8
+  obtain ⟨_,hs,_⟩:=complete_parameter_prefix (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread) 8 (by omega)
   have hguard:=consistent_col_guard p profile initial q k v alpha pre e consistent complete thread hrow
-  have hstatus : (runState p profile thread (e.execution.oracle thread) 20).status=.running := by
+  have hstatus : (runState (initial:=initial) p profile thread (e.execution.oracle thread) 20).status=.running := by
     rw [hguard]
     simpa only [afterColGuard,hout,afterColCompare,afterRowGuard,hrow,afterRowCompare,Bool.false_eq_true,reduceIte,
       MachineState.write,MachineState.advance] using
       (coordinate_prefix_frame p thread start 8 (by omega)).2.1.trans hs
-  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory p)
+  have before:=MachineState.running_index_before_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) (e.execution.steps thread) 20 (complete thread) hstatus
-  have hexit:=col_out_of_range_exits p profile thread (e.execution.oracle thread) start p.m p.d hs hrow hout hguard
-  have exited : (runState p profile thread (e.execution.oracle thread) 21).status=.exited := by rw [hexit];rfl
-  have hafter:=MachineState.run_after_exit program (geometry p) thread profile (memory p)
+  have hexit:=col_out_of_range_exits (initial:=initial) p profile thread (e.execution.oracle thread) start p.m p.d hs hrow hout hguard
+  have exited : (runState (initial:=initial) p profile thread (e.execution.oracle thread) 21).status=.exited := by rw [hexit];rfl
+  have hafter:=MachineState.run_after_exit program (geometry p) thread profile (memory (initial:=initial) p)
     (e.execution.oracle thread) 21 (e.execution.steps thread-21) exited
   have hindex : 21+(e.execution.steps thread-21)=e.execution.steps thread:=by omega
-  change runState p profile thread (e.execution.oracle thread) (21+(e.execution.steps thread-21))=
-    runState p profile thread (e.execution.oracle thread) 21 at hafter
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) (21+(e.execution.steps thread-21))=
+    runState (initial:=initial) p profile thread (e.execution.oracle thread) 21 at hafter
   rw [hindex,hexit] at hafter
-  change NoMemoryWrites (runState p profile thread (e.execution.oracle thread) (e.execution.steps thread))
+  change NoMemoryWrites (runState (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread))
   rw [hafter]
   apply exit_result_no_writes p profile thread (e.execution.oracle thread)
   exact no_writes_of_events_eq start (afterColGuard p thread start p.m p.d) (col_guard_events_eq p thread start p.m p.d)
-    (actual_parameter_prefix_no_writes p profile thread (e.execution.oracle thread) (e.execution.steps thread) (complete thread))
+    (actual_parameter_prefix_no_writes (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread) (complete thread))
 #print axioms row_guard_events_eq
 #print axioms col_guard_events_eq
 #print axioms complete_row_out_no_writes

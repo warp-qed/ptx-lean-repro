@@ -36,10 +36,10 @@ theorem raw_memory_facts (p : Params) (profile : MachineProfile) (initial : Init
     op.wellFormed ∧ MemoryRegime p op ∧
       ∃ point,event.origin=.program point ∧ point.thread=(geometry p).threadId thread ∧
         point.instruction<retiredClock (e.execution.finalState thread) := by
-  exact ⟨run_memory_well_formed p profile thread (e.execution.oracle thread) (e.execution.steps thread)
+  exact ⟨run_memory_well_formed (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread)
       event op ht hm,
-    run_memory_regime p profile thread (e.execution.oracle thread) (e.execution.steps thread) event op ht hm,
-    run_memory_origins p profile thread (e.execution.oracle thread) (e.execution.steps thread) event op ht hm⟩
+    run_memory_regime (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread) event op ht hm,
+    run_memory_origins (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread) event op ht hm⟩
 
 theorem raw_event_in_observed (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (event : Event SymbolicByte)
@@ -54,7 +54,7 @@ theorem complete_exit_event (p : Params) (profile : MachineProfile) (initial : I
     (thread : ThreadCoord (geometry p)) :
     ∃ id,(e.toGraph rf co sc).event? id=some
       ⟨.program ⟨(geometry p).threadId thread,retiredClock (e.execution.finalState thread),0,0⟩,.threadExit⟩ := by
-  have ht := run_records_exit p profile thread (e.execution.oracle thread) (e.execution.steps thread)
+  have ht := run_records_exit (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread)
     (complete thread)
   have he:=raw_event_in_observed p profile initial e _
     ((e.execution.event_mem _).mpr ⟨thread,ht⟩)
@@ -140,9 +140,9 @@ theorem write_cause_to_observer (p : Params) (profile : MachineProfile) (initial
 #print axioms write_global_shape
 #print axioms write_cause_to_observer
 
-theorem global_byte_not_parameter (p : Params) (address : ByteAddress) (byte : PhysicalByte)
+theorem global_byte_not_parameter {initial : InitialMemory} (p : Params) (address : ByteAddress) (byte : PhysicalByte)
     (hspace : address.space=.global p.launch.device)
-    (h : (memory p).layout address=some byte) : byte.allocation≠4 := by
+    (h : (memory (initial:=initial) p).layout address=some byte) : byte.allocation≠4 := by
   simp only [memory,hspace] at h
   split at h
   · split at h
@@ -156,10 +156,10 @@ theorem global_byte_not_parameter (p : Params) (address : ByteAddress) (byte : P
           · cases h
   · cases h
 
-theorem parameter_access_allocation (p : Params) (access : MemoryAccess SymbolicByte)
+theorem parameter_access_allocation {initial : InitialMemory} (p : Params) (access : MemoryAccess SymbolicByte)
     (hspace : access.footprint.space=.kernelParam p.launch.device p.launch.grid)
     (byte : PhysicalByte) (value : SymbolicByte)
-    (h : access.atPhysical (memory p).layout byte value) : byte.allocation=4 := by
+    (h : access.atPhysical (memory (initial:=initial) p).layout byte value) : byte.allocation=4 := by
   obtain ⟨address,hvalue,hlayout⟩:=h
   have hc : access.footprint.contains address := by
     by_contra hn
@@ -182,7 +182,7 @@ theorem parameter_unwritten (p : Params) (profile : MachineProfile) (initial : I
   have hc : access.footprint.contains address := by
     by_contra hn
     simp [MemoryAccess.atAddress,hn] at hvalue
-  exact global_byte_not_parameter p address ⟨4,offset⟩ (hc.1.trans hspace) hlayout rfl
+  exact global_byte_not_parameter (initial:=initial) p address ⟨4,offset⟩ (hc.1.trans hspace) hlayout rfl
 
 theorem parameter_untainted (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial))
@@ -222,7 +222,7 @@ theorem parameter_operation_no_race (id : Nat) (operation : MemoryOperation Symb
     subst op
     have heq:=Option.some.inj (hr.symm.trans hread)
     subst access
-    have hb:=parameter_access_allocation p read hspace byte readValue hphysical
+    have hb:=parameter_access_allocation (initial:=initial) p read hspace byte readValue hphysical
     rcases byte with ⟨allocation,offset⟩
     change allocation=4 at hb
     subst allocation
@@ -249,7 +249,7 @@ theorem observer_operation_no_race (id : Nat) (site : GlobalObservationSite)
     have heq:=Option.some.inj (hop.symm.trans hm)
     subst operation
     cases hread
-    have hb:=observer_access_physical_unique (memory p).layout site (e.observed site.physical)
+    have hb:=observer_access_physical_unique (memory (initial:=initial) p).layout site (e.observed site.physical)
       byte readValue (e.domain.resolved site hs) hphysical
     rw [hb.1] at hw ⊢
     exact write_cause_to_observer p profile initial e complete rf co sc barriers mbarriers

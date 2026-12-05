@@ -18,7 +18,7 @@ theorem freeze_exited_result (p : Params) (profile : MachineProfile)
 
 theorem run_thread_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (d : ThreadData)
-    (valid : d.valid p thread O) (answers : d.oracleAnswers O) :
+    (valid : d.valid p thread O) (answers : d.launchAndQueries p O) :
     runState p profile thread O (47+9*p.arena.d.toNat)=d.final p thread:=by
   let s:=d.state p thread
   have reached : runState p profile thread O 9=s:=
@@ -26,8 +26,8 @@ theorem run_thread_data (p : Params) (profile : MachineProfile)
   have frame:=parameter_prefix_frame p thread d.answers 9 (by omega)
   have pc : s.pc=9:=frame.1
   have running : s.status=.running:=frame.2.1
-  have query : s.query=9:=frame.2.2.1
-  have params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (expectedAnswer p slot).value:=by
+  have query : s.query=0:=frame.2.2.1
+  have params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterArguments p slot).value:=by
     intro slot
     exact (parameter_prefix_register p thread d.answers slot).trans (congrArg some (valid.1 slot))
   have rowGuard:=run_row_guard_of_data p profile thread O s pc running params reached

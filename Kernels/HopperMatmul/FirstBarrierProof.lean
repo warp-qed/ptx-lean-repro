@@ -50,7 +50,7 @@ theorem complete_first_barrier_control (p : Params) (profile : MachineProfile)
     (complete : (runState p profile thread O steps).status=.exited) :
     (runState p profile thread O (firstBarrierSteps p thread)).pc=10 ∧
     (runState p profile thread O (firstBarrierSteps p thread)).status=.running ∧
-    (runState p profile thread O (firstBarrierSteps p thread)).query=4 ∧
+    (runState p profile thread O (firstBarrierSteps p thread)).query=0 ∧
     (runState p profile thread O (firstBarrierSteps p thread)).instruction=
       firstBarrierSteps p thread+1 := by
   have params:=complete_parameter_prefix p profile thread O steps complete 4 (by decide)

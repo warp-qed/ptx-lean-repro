@@ -6,7 +6,7 @@ set_option maxRecDepth 8192
 
 theorem run_thread_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (d : ThreadData)
-    (hd : d.valid p thread) (ha : d.oracleAnswers O) :
+    (hd : d.valid p thread) (ha : d.launchAndQueries p O) :
     runState p profile thread O 20=d.final p thread := by
   let s:=d.state p thread
   have h4 : runState p profile thread O 4=s :=
@@ -14,7 +14,7 @@ theorem run_thread_data (p : Params) (profile : MachineProfile)
   obtain ⟨hpc,hs,hq,hi⟩:=parameter_prefix_frame p thread d.answers 4 (by omega)
   change s.pc=4 at hpc
   change s.status=.running at hs
-  change s.query=4 at hq
+  change s.query=0 at hq
   have hl : s.registers 7=some (.bits 64 d.leftPtr) :=
     (parameter_prefix_register p thread d.answers 0).trans (congrArg some hd.1)
   have hr : s.registers 8=some (.bits 64 d.rightPtr) :=

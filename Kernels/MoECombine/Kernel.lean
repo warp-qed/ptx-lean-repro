@@ -28,7 +28,7 @@ def memory (p : Params) : MemoryEnvironment :=
     | .kernelParam device grid=>
       if device=p.launch.device ∧ grid=p.launch.grid ∧ address.offset.toNat<32
       then some ⟨3,address.offset.toNat⟩ else none
-    | _=>p.arena.globalLayout address⟩
+    | _=>p.arena.globalLayout address,EntryParameters.imageOfBytes p.launch 32 (parameterByte p)⟩
 noncomputable def kernel (p : Params) (profile : MachineProfile) (initial : InitialMemory) : KernelLaunch :=
   ⟨program,geometry p,profile,memory p,initial⟩
 structure Pre (p : Params) (initial : InitialMemory)

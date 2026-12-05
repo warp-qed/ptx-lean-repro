@@ -39,15 +39,13 @@ theorem shared_write_allocation (p : Params) (access : MemoryAccess SymbolicByte
     rfl
   · cases layout
 
-/-- With the same graph's explicitly enabled laws, original ABI recovery
-locates every actual write in C or shared storage. No descriptor or input
-value is assumed, and no global noMixed guard is asserted here. -/
-theorem graph_write_allocation_of_enabled_laws (p : Params) (profile : MachineProfile)
+/-- Direct immutable launch parameters fix the actual output allocation.
+This property does not require enabling the guarded memory axioms. -/
+theorem graph_write_allocation_of_original_pre (p : Params) (profile : MachineProfile)
     (initial : InitialMemory) (a : Matrix 64 (inner p)) (b : Matrix (inner p) 8)
     (pre : Pre p initial a b) (e : ObservedExecution (kernel p profile initial))
     (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
     (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
     (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
     (written : (w.graph e).toByteGraph.writes id byte value) :
     byte.allocation=2 ∨ byte.allocation=6 := by
@@ -61,8 +59,7 @@ theorem graph_write_allocation_of_enabled_laws (p : Params) (profile : MachinePr
     case global device=>
       obtain ⟨snapshot,_⟩:=complete_raw_execution p profile thread (e.execution.oracle thread)
         (e.execution.steps thread) (complete thread)
-      have recovered:=entry_parameters_of_enabled_witness p profile initial a b pre e admission
-        complete w laws thread snapshot.entry
+      have recovered:=entry_parameters_from_launch p profile thread (e.execution.oracle thread) snapshot.entry
       have member : event∈snapshot.output.final.events:=by
         change event∈(runState p profile thread (e.execution.oracle thread) (e.execution.steps thread)).events at inThread
         simpa only [snapshot.completedRun] using inThread
@@ -73,39 +70,37 @@ theorem graph_write_allocation_of_enabled_laws (p : Params) (profile : MachinePr
   · cases write
 
 /-- Inputs A/B, descriptors MapA/MapB and ABI storage remain unwritten
-under the explicit enabled-law boundary. -/
-theorem input_unwritten_of_enabled_laws (p : Params) (profile : MachineProfile)
+from the original Pre and actual complete source, without enabled memory laws. -/
+theorem input_unwritten_of_original_pre (p : Params) (profile : MachineProfile)
     (initial : InitialMemory) (a : Matrix 64 (inner p)) (b : Matrix (inner p) 8)
     (pre : Pre p initial a b) (e : ObservedExecution (kernel p profile initial))
     (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
     (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
     (byte : PhysicalByte) (notOutput : byte.allocation≠2) (notShared : byte.allocation≠6)
     (id : Nat) (value : SymbolicByte) :
     ¬(w.graph e).toByteGraph.writes id byte value := by
   intro written
-  rcases graph_write_allocation_of_enabled_laws p profile initial a b pre e admission complete w laws
+  rcases graph_write_allocation_of_original_pre p profile initial a b pre e admission complete w
     id byte value written with output | shared
   · exact notOutput output
   · exact notShared shared
 
-theorem input_untainted_of_enabled_laws (p : Params) (profile : MachineProfile)
+theorem input_untainted_of_original_pre (p : Params) (profile : MachineProfile)
     (initial : InitialMemory) (a : Matrix 64 (inner p)) (b : Matrix (inner p) 8)
     (pre : Pre p initial a b) (e : ObservedExecution (kernel p profile initial))
     (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
     (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
     (byte : PhysicalByte) (notOutput : byte.allocation≠2) (notShared : byte.allocation≠6)
     (id : Nat) : ¬(w.graph e).toByteGraph.tainted (w.graph e).po (w.cause e) id byte := by
   rintro (⟨write,value,written,_,_⟩ | ⟨write,other,value,otherValue,written,_,_,_⟩)
-  · exact input_unwritten_of_enabled_laws p profile initial a b pre e admission complete w laws
+  · exact input_unwritten_of_original_pre p profile initial a b pre e admission complete w
       byte notOutput notShared write value written
-  · exact input_unwritten_of_enabled_laws p profile initial a b pre e admission complete w laws
+  · exact input_unwritten_of_original_pre p profile initial a b pre e admission complete w
       byte notOutput notShared write value written
 
 #print axioms RawExecutionSnapshot.global_write_allocation
 #print axioms shared_write_allocation
-#print axioms graph_write_allocation_of_enabled_laws
-#print axioms input_unwritten_of_enabled_laws
-#print axioms input_untainted_of_enabled_laws
+#print axioms graph_write_allocation_of_original_pre
+#print axioms input_unwritten_of_original_pre
+#print axioms input_untainted_of_original_pre
 end HopperMatmul

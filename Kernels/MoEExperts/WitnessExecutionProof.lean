@@ -9,7 +9,7 @@ noncomputable def witnessData (p : Params) (initial : InitialMemory)
     (inputs : Fin p.arena.n.toNat → Fin p.arena.d.toNat → ℝ)
     (weights : Fin 2 → Fin p.arena.d.toNat → Fin p.arena.h.toNat → ℝ)
     (pre : Pre p initial routes inputs weights) (thread : ThreadCoord (geometry p)) : ThreadData:=
-  ⟨witnessAnswers p,
+  ⟨parameterArguments p,
     if hr : row p thread<p.arena.n.toNat then
       if hc : col p thread<p.arena.h.toNat then
         let value:=BitVec.ofNat 32 (routes ⟨row p thread,hr⟩).val
@@ -36,27 +36,27 @@ theorem witness_data_valid (p : Params) (initial : InitialMemory)
       have activeCol : colInactive p thread p.arena.h=false:=by rw [colBool];exact decide_eq_false (by omega)
       by_cases selected : routes ⟨row p thread,hr⟩=expertIndex p thread pre.expertGrids
       · simp only [witnessData,hr,hc,ite_eq_left selected,reduceDIte,reduceIte,ThreadData.valid]
-        refine ⟨fun _=>rfl,activeRow,activeCol,?_,witness_route_valid p initial routes inputs weights pre thread hr,
+        refine ⟨fun _=>by trivial,activeRow,activeCol,?_,witness_route_valid p initial routes inputs weights pre thread hr,
           witness_history_length p initial routes inputs weights pre thread hr hc _ _,?_,?_⟩
         · rw [route_different_choice p thread pre.expertGrids]
           simp [selected]
         · exact witness_history_valid p initial routes inputs weights pre thread hr hc
-            (selectedEntry p thread (parameterPrefix p thread (witnessAnswers p) 9)
+            (selectedEntry p thread (parameterPrefix p thread (parameterArguments p) 9)
               (BitVec.ofNat 32 (routes ⟨row p thread,hr⟩).val)
               (witnessRoute p initial routes inputs weights pre thread hr))
             (witness_entry_query p initial routes inputs weights pre thread hr hc) _ _
         · exact witness_write_valid p initial routes inputs weights pre thread hr hc _
       · simp only [witnessData,hr,hc,ite_eq_right selected,reduceDIte,reduceIte,ThreadData.valid]
-        refine ⟨fun _=>rfl,activeRow,activeCol,?_,witness_route_valid p initial routes inputs weights pre thread hr,
+        refine ⟨fun _=>by trivial,activeRow,activeCol,?_,witness_route_valid p initial routes inputs weights pre thread hr,
           witness_write_valid p initial routes inputs weights pre thread hr hc 0⟩
         rw [route_different_choice p thread pre.expertGrids]
         simp [selected]
     · simp only [witnessData,hr,hc,reduceDIte,ThreadData.valid]
-      refine ⟨fun _=>rfl,?_,?_⟩
+      refine ⟨fun _=>by trivial,?_,?_⟩
       · rw [rowBool];exact decide_eq_false (by omega)
       · rw [colBool];exact decide_eq_true (by omega)
   · simp only [witnessData,hr,reduceDIte,ThreadData.valid]
-    refine ⟨fun _=>rfl,?_⟩
+    refine ⟨fun _=>by trivial,?_⟩
     rw [rowBool];exact decide_eq_true (by omega)
 
 theorem witness_data_answers (p : Params) (initial : InitialMemory)
@@ -64,10 +64,10 @@ theorem witness_data_answers (p : Params) (initial : InitialMemory)
     (inputs : Fin p.arena.n.toNat → Fin p.arena.d.toNat → ℝ)
     (weights : Fin 2 → Fin p.arena.d.toNat → Fin p.arena.h.toNat → ℝ)
     (pre : Pre p initial routes inputs weights) (thread : ThreadCoord (geometry p)) :
-    (witnessData p initial routes inputs weights pre thread).oracleAnswers
+    (witnessData p initial routes inputs weights pre thread).launchAndQueries p
       (witnessOracle p routes inputs weights pre.expertGrids thread):=by
   constructor
-  · intro slot;exact witness_oracle_parameters p routes inputs weights pre.expertGrids thread slot
+  · intro slot;rfl
   · by_cases hr : row p thread<p.arena.n.toNat
     · by_cases hc : col p thread<p.arena.h.toNat
       · by_cases selected : routes ⟨row p thread,hr⟩=expertIndex p thread pre.expertGrids <;>

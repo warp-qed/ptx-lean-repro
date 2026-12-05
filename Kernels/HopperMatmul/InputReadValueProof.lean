@@ -29,9 +29,9 @@ theorem source_read_bytes_of_enabled_laws
     ⟨operation,found,access,read,access.footprint.byteAt i,access.atAddress_byteAt i,layout⟩
   exact ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
     laws.sources laws.values id ⟨buffer.allocation,offset+i.val⟩ (access.payload i) reads
-    (input_untainted_of_enabled_laws p profile initial a b pre e admission complete w laws
+    (input_untainted_of_original_pre p profile initial a b pre e admission complete w
       _ notOutput notShared id)
-    (fun write written=>input_unwritten_of_enabled_laws p profile initial a b pre e admission complete w laws
+    (fun write written=>input_unwritten_of_original_pre p profile initial a b pre e admission complete w
       _ notOutput notShared write written)
 
 #print axioms source_read_bytes_of_enabled_laws

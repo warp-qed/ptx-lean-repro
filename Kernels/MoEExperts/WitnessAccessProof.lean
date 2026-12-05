@@ -46,17 +46,17 @@ theorem witness_entry_query (p : Params) (initial : InitialMemory)
     (weights : Fin 2 → Fin p.arena.d.toNat → Fin p.arena.h.toNat → ℝ)
     (pre : Pre p initial routes inputs weights) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.arena.n.toNat) (hc : col p thread<p.arena.h.toNat) :
-    (selectedEntry p thread (parameterPrefix p thread (witnessAnswers p) 9)
+    (selectedEntry p thread (parameterPrefix p thread (parameterArguments p) 9)
       (BitVec.ofNat 32 (routes ⟨row p thread,hr⟩).val)
-      (witnessRoute p initial routes inputs weights pre thread hr)).query=10:=by
+      (witnessRoute p initial routes inputs weights pre thread hr)).query=1:=by
   have activeRow : rowInactive p thread p.arena.n=false:=by
     rw [row_inactive_nat p thread pre.rowNoWrap];exact decide_eq_false (by omega)
   have activeCol : colInactive p thread p.arena.h=false:=by
     rw [col_inactive_nat p thread pre.columnNoWrap];exact decide_eq_false (by omega)
-  have frame:=selected_entry_frame p thread (parameterPrefix p thread (witnessAnswers p) 9)
+  have frame:=selected_entry_frame p thread (parameterPrefix p thread (parameterArguments p) 9)
     (BitVec.ofNat 32 (routes ⟨row p thread,hr⟩).val) (witnessRoute p initial routes inputs weights pre thread hr)
     activeRow activeCol
-  rw [frame.2.1,(parameter_prefix_frame p thread (witnessAnswers p) 9 (by omega)).2.2.1]
+  rw [frame.2.1,(parameter_prefix_frame p thread (parameterArguments p) 9 (by omega)).2.2.1]
 
 #print axioms row_inactive_nat
 #print axioms col_inactive_nat

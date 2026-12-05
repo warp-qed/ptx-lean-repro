@@ -17,11 +17,11 @@ def outputResult (p : Params) (thread : ThreadCoord (geometry p)) (s : MachineSt
   (s.emitMemory (geometry p) thread
     ⟨.gpuThread ((geometry p).threadId thread),.store,⟨.weak,none,.generic⟩,none,some access⟩).advance
 
-theorem actual_final_division (p : Params) (profile : MachineProfile)
+theorem actual_final_division {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (numerator denominator : ℝ)
     (hn : s.registers 26=some (.real .f32 numerator))
     (hd : s.registers 25=some (.real .f32 denominator)) :
-    s.evalOpcode (geometry p) thread profile (memory p) O (.scalar finalDivision)=
+    s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O (.scalar finalDivision)=
       .ok (divisionResult s numerator denominator) := by
   simp [finalDivision,divisionResult,MachineState.evalOpcode,MachineState.evalScalar,
     MachineState.operand,MachineState.real,MachineState.saturateReal,realBinary,hn,hd,
@@ -33,7 +33,7 @@ theorem actual_output_store (p : Params) (_profile : MachineProfile) (initial : 
     (thread : ThreadCoord (geometry p)) (s : MachineState) (cell : Fin (p.elements .o)) (value : ℝ)
     (hp : s.registers 21=some (.bits 64 (elementAddress p .o cell.val)))
     (hv : s.registers 26=some (.real .f32 value)) :
-    s.evalStore (geometry p) thread (memory p) finalStore=
+    s.evalStore (geometry p) thread (memory (initial:=initial) p) finalStore=
       .ok (outputResult p thread s (bufferAccess p .o cell value (pre.noWrap .o))) := by
   have pointer : s.memoryPointer (geometry p) thread finalStore.address=
       .ok (elementAddress p .o cell.val) := by
@@ -57,7 +57,7 @@ theorem finish_of_division (p : Params) (profile : MachineProfile) (initial : In
     (pre : Pre p initial q k v alpha)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (current : Nat) (s : MachineState)
     (row : Fin p.m.toNat) (col : Fin p.d.toNat) (maximum : ℝ)
-    (hcurrent : runState p profile thread O current=s)
+    (hcurrent : runState (initial:=initial) p profile thread O current=s)
     (hpc : s.pc=71) (hs : s.status=.running)
     (hn : s.registers 26=some (.real .f32
       (numerator (scoresFor p q k alpha row) (valuesFor p v col) p.n.toNat maximum)))
@@ -68,20 +68,20 @@ theorem finish_of_division (p : Params) (profile : MachineProfile) (initial : In
     let cell : Fin (p.elements .o):=⟨row.val*p.d.toNat+col.val,matrix_cell_lt row.isLt col.isLt⟩
     let store:=s.advance.write 26 (.real .f32 value)
     let written:=outputResult p thread store (bufferAccess p .o cell value (pre.noWrap .o))
-    runState p profile thread O (current+3)=exitResult p thread written := by
+    runState (initial:=initial) p profile thread O (current+3)=exitResult p thread written := by
   dsimp only
   let value:=attention p q k v alpha row col
   let cell : Fin (p.elements .o):=⟨row.val*p.d.toNat+col.val,matrix_cell_lt row.isLt col.isLt⟩
   let store:=s.advance.write 26 (.real .f32 value)
   let access:=bufferAccess p .o cell value (pre.noWrap .o)
   let written:=outputResult p thread store access
-  have evalDivision:=actual_final_division p profile thread O s _ _ hn hd
+  have evalDivision:=actual_final_division (initial:=initial) p profile thread O s _ _ hn hd
   unfold divisionResult at evalDivision
   rw [show numerator (scoresFor p q k alpha row) (valuesFor p v col) p.n.toNat maximum/
       normalizer (scoresFor p q k alpha row) p.n.toNat maximum=value from
         online_ratio_matches_attention p q k v alpha row col maximum] at evalDivision
-  have storeRun : runState p profile thread O (current+1)=store :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O current s store
+  have storeRun : runState (initial:=initial) p profile thread O (current+1)=store :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O current s store
       (.scalar finalDivision) hcurrent hs (by rw [hpc];rfl) evalDivision
   have storePC : store.pc=72:=by change s.pc+1=72;omega
   have storeRunning : store.status=.running:=hs
@@ -90,12 +90,12 @@ theorem finish_of_division (p : Params) (profile : MachineProfile) (initial : In
   have storePointer : store.registers 21=some (.bits 64 (elementAddress p .o cell.val)) := by
     simpa [store,MachineState.write,MachineState.advance,PTX.put] using hp
   have evalStore:=actual_output_store p profile initial q k v alpha pre thread store cell value storePointer storeValue
-  have writtenRun : runState p profile thread O (current+2)=written :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+1) store written
+  have writtenRun : runState (initial:=initial) p profile thread O (current+2)=written :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+1) store written
       (.store finalStore) storeRun storeRunning (by rw [storePC];rfl) evalStore
   have writtenPC : written.pc=73:=by change store.pc+1=73;omega
   have writtenRunning : written.status=.running:=storeRunning
-  exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+2)
+  exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+2)
     written (exitResult p thread written) (.scalar .exit) writtenRun writtenRunning (by rw [writtenPC];rfl) rfl
 
 #print axioms actual_final_division
@@ -104,19 +104,19 @@ theorem finish_of_division (p : Params) (profile : MachineProfile) (initial : In
 
 /-- Any two exited finite prefixes of this deterministic oracle execution
 denote the same final state, regardless of the candidate's extra idle steps. -/
-theorem completed_run_eq (p : Params) (profile : MachineProfile)
+theorem completed_run_eq {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps finished : Nat) (final : MachineState)
-    (complete : (runState p profile thread O steps).status=.exited)
-    (runFinal : runState p profile thread O finished=final) (exited : final.status=.exited) :
-    runState p profile thread O steps=final := by
-  have finishedStatus : (runState p profile thread O finished).status=.exited:=by rw [runFinal];exact exited
+    (complete : (runState (initial:=initial) p profile thread O steps).status=.exited)
+    (runFinal : runState (initial:=initial) p profile thread O finished=final) (exited : final.status=.exited) :
+    runState (initial:=initial) p profile thread O steps=final := by
+  have finishedStatus : (runState (initial:=initial) p profile thread O finished).status=.exited:=by rw [runFinal];exact exited
   by_cases bound : finished≤steps
-  · have frozen:=MachineState.run_after_exit program (geometry p) thread profile (memory p) O
+  · have frozen:=MachineState.run_after_exit program (geometry p) thread profile (memory (initial:=initial) p) O
       finished (steps-finished) finishedStatus
     have index : finished+(steps-finished)=steps:=by omega
     rw [index] at frozen
     exact frozen.trans runFinal
-  · have frozen:=MachineState.run_after_exit program (geometry p) thread profile (memory p) O
+  · have frozen:=MachineState.run_after_exit program (geometry p) thread profile (memory (initial:=initial) p) O
       steps (finished-steps) complete
     have index : steps+(finished-steps)=finished:=by omega
     rw [index] at frozen
@@ -133,7 +133,7 @@ theorem consistent_active_final_state (p : Params) (profile : MachineProfile) (i
     (hrow : rowInactive p thread p.m=false) (hcol : colInactive p thread p.d=false) :
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) (division : MachineState),
       division.pc=71 ∧ division.status=.running ∧
-      runState p profile thread (e.execution.oracle thread) (Outer.loopTime p p.n.toNat+2)=division ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (Outer.loopTime p p.n.toNat+2)=division ∧
       let value:=attention p q k v alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩
       let cell : Fin (p.elements .o):=⟨row p thread*p.d.toNat+col p thread,matrix_cell_lt hr hc⟩
       e.execution.finalState thread=exitResult p thread
@@ -146,8 +146,8 @@ theorem consistent_active_final_state (p : Params) (profile : MachineProfile) (i
     (Outer.loopTime p p.n.toNat+2) division ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ maximum
     divisionRun divisionPC divisionRunning numerator denominator output
   refine ⟨hr,hc,division,divisionPC,divisionRunning,divisionRun,?_⟩
-  change runState p profile thread (e.execution.oracle thread) (e.execution.steps thread)=_
-  exact completed_run_eq p profile thread (e.execution.oracle thread) (e.execution.steps thread)
+  change runState (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread)=_
+  exact completed_run_eq (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread)
     ((Outer.loopTime p p.n.toNat+2)+3) _ (complete thread) finalRun rfl
 
 theorem consistent_active_output_event (p : Params) (profile : MachineProfile) (initial : InitialMemory)

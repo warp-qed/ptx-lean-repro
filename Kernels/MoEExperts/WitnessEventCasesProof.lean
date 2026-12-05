@@ -14,7 +14,7 @@ inductive WitnessEventCase (p : Params) (initial : InitialMemory)
   | start : WitnessEventCase p initial routes inputs weights pre thread
       ⟨.program ⟨(geometry p).threadId thread,0,0,0⟩,.threadStart⟩
   | parameter (slot : ParameterSlot) : WitnessEventCase p initial routes inputs weights pre thread
-      (parameterEvent p thread slot (witnessAnswers p slot).encoded (witnessAnswers p slot).size)
+      (parameterEvent p thread slot (parameterArguments p slot).encoded (parameterArguments p slot).size)
   | route (hr : row p thread<p.arena.n.toNat) : WitnessEventCase p initial routes inputs weights pre thread
       (routeEvent p thread 28 (witnessRoute p initial routes inputs weights pre thread hr))
   | x (hr : row p thread<p.arena.n.toNat) (hc : col p thread<p.arena.h.toNat) (k : Fin p.arena.d.toNat) :

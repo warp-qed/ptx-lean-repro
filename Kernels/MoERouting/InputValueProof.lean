@@ -68,7 +68,7 @@ theorem consistent_input_values (p : Params) (profile : MachineProfile) (initial
     (score0 score1 : Fin p.n.toNat → ℝ) (pre : Pre p initial score0 score1)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.valid p thread) (ha : d.oracleAnswers (e.execution.oracle thread))
+    (hd : d.valid p thread) (ha : d.launchAndQueries p (e.execution.oracle thread))
     (hfinal : e.execution.finalState thread=d.final p thread)
     (left right : ℝ) (read0 read1 write : MemoryAccess SymbolicByte)
     (ho : d.outcome=.active left right read0 read1 write) :

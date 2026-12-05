@@ -20,7 +20,7 @@
 ## Full paper-model reproduction requirement (2026-12-01)
 
 - The user explicitly rejected kernel-specific simplifications and requires the complete modeling scope of the paper, implemented independently where author code is unavailable and as close to the paper as sources permit.
-- Do not count the existing TwoThreadAdd or SimpleMegakernel local models as completed paper-model reproduction.
+- TwoThreadAdd and SimpleMegakernel use only the common PTX model in Kernel.lean and Proof.lean. The superseded local interpreters and their obsolete adapters have been removed; do not reintroduce them.
 - The target is the paper's stated model, including its documented boundaries; do not silently add further omissions, strengthen constraints, replace general axioms with kernel conclusions, impose fixed thread counts in the shared model, or substitute SC interleavings for PTX weak-memory semantics.
 - Unsupported semantics must remain explicitly unimplemented and must not be accepted by a fallback, a vacuous predicate, an uninterpreted callback presented as completed semantics, or an assumed observation rule.
 - Track definitions, Lean proof checking, semantic review, and end-to-end kernel migration separately. Compiling a module does not certify its faithfulness.

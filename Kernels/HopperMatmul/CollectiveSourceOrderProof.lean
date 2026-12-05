@@ -125,8 +125,8 @@ theorem graph_thread_wgmma_generation_lists_equal
   intro a b aMember bMember forward backward
   exact False.elim (Nat.lt_asymm forward backward)
 
-/-- The original collective rules force equal actual iteration counts even
-if threads were given different parameter-read Oracle answers. -/
+/-- The original collective rules force equal actual iteration counts.
+This independent source projection agrees with the fixed launch-parameter prefix. -/
 theorem graph_actual_wgmma_iteration_counts_equal
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)

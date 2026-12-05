@@ -37,10 +37,10 @@ theorem witness_parameter_read_initial (p : Params) (initial : InitialMemory)
     (inputs : Fin p.arena.n.toNat → Fin p.arena.d.toNat → ℝ)
     (weights : Fin 2 → Fin p.arena.d.toNat → Fin p.arena.h.toNat → ℝ)
     (pre : Pre p initial routes inputs weights) (slot : ParameterSlot) (byte : PhysicalByte) (value : SymbolicByte)
-    (h : (parameterAccess p slot (witnessAnswers p slot).encoded (witnessAnswers p slot).size).atPhysical
+    (h : (parameterAccess p slot (parameterArguments p slot).encoded (parameterArguments p slot).size).atPhysical
       (memory p).layout byte value) : byte.allocation=3 ∧ value=initial byte:=by
   obtain ⟨i,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp h
-  have resolved:=parameter_byte_resolves p slot (witnessAnswers p slot).encoded (witnessAnswers p slot).size i
+  have resolved:=parameter_byte_resolves p slot (parameterArguments p slot).encoded (parameterArguments p slot).size i
   have equal:=Option.some.inj (hl.symm.trans resolved)
   refine ⟨congrArg PhysicalByte.allocation equal,?_⟩
   rw [equal]

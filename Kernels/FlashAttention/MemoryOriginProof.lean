@@ -21,10 +21,10 @@ theorem retired_clock_mono_of_advance (s next : MachineState)
 def opcodeNextStatus (opcode : Opcode) (status : MachineStatus) : MachineStatus :=
   match opcode with | .scalar op=>MachineState.scalarNextStatus op status | _=>status
 
-theorem evalOpcode_control_frame (p : Params) (profile : MachineProfile)
+theorem evalOpcode_control_frame {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s next : MachineState) (opcode : Opcode)
     (supported : dataProfile opcode=true)
-    (h : s.evalOpcode (geometry p) thread profile (memory p) O opcode=.ok next) :
+    (h : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode=.ok next) :
     next.instruction=s.instruction+1 ∧ next.status=opcodeNextStatus opcode s.status := by
   cases opcode with
   | scalar opcode=>
@@ -32,21 +32,21 @@ theorem evalOpcode_control_frame (p : Params) (profile : MachineProfile)
     exact ⟨frame.2.1,frame.2.2⟩
   | load spec=>
     obtain ⟨value,ho,hp,hi,hq,hs,hreg,hother⟩:=
-      MachineState.evalLoad_state_frame s next (geometry p) thread (memory p) O spec h
+      MachineState.evalLoad_state_frame s next (geometry p) thread (memory (initial:=initial) p) O spec h
     exact ⟨hi,hs⟩
   | store spec=>
     obtain ⟨hp,hi,hq,hs,hreg⟩:=
-      MachineState.evalStore_state_frame s next (geometry p) thread (memory p) spec h
+      MachineState.evalStore_state_frame s next (geometry p) thread (memory (initial:=initial) p) spec h
     exact ⟨hi,hs⟩
   | _=>simp [dataProfile] at supported
 
-theorem evalOpcode_preserves_memory_origins (p : Params) (profile : MachineProfile)
+theorem evalOpcode_preserves_memory_origins {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s next : MachineState) (opcode : Opcode)
     (supported : dataProfile opcode=true) (running : s.status=.running)
     (before : MemoryOriginsBefore ((geometry p).threadId thread) s)
-    (h : s.evalOpcode (geometry p) thread profile (memory p) O opcode=.ok next) :
+    (h : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode=.ok next) :
     MemoryOriginsBefore ((geometry p).threadId thread) next := by
-  obtain ⟨clock,status⟩:=evalOpcode_control_frame p profile thread O s next opcode supported h
+  obtain ⟨clock,status⟩:=evalOpcode_control_frame (initial:=initial) p profile thread O s next opcode supported h
   have monotone:=retired_clock_mono_of_advance s next clock
   have old (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
       (he : event∈s.events) (hm : event.memory?=some operation) :
@@ -60,7 +60,7 @@ theorem evalOpcode_preserves_memory_origins (p : Params) (profile : MachineProfi
     intro event operation he hm
     exact old event operation (frame event operation he hm) hm
   | load spec=>
-    obtain ⟨access,hevents,_⟩:=load_regime p thread O s next spec supported h
+    obtain ⟨access,hevents,_⟩:=load_regime (initial:=initial) p thread O s next spec supported h
     intro event operation he hm
     rw [hevents] at he
     rcases List.mem_append.mp he with prior | fresh
@@ -72,7 +72,7 @@ theorem evalOpcode_preserves_memory_origins (p : Params) (profile : MachineProfi
       simp only [retiredClock,hs]
       omega
   | store spec=>
-    obtain ⟨access,hevents,_⟩:=store_regime p thread s next spec supported h
+    obtain ⟨access,hevents,_⟩:=store_regime (initial:=initial) p thread s next spec supported h
     intro event operation he hm
     rw [hevents] at he
     rcases List.mem_append.mp he with prior | fresh
@@ -90,12 +90,12 @@ theorem evalOpcode_preserves_memory_origins (p : Params) (profile : MachineProfi
 #print axioms evalOpcode_control_frame
 #print axioms evalOpcode_preserves_memory_origins
 
-theorem step_preserves_memory_origins (p : Params) (profile : MachineProfile)
+theorem step_preserves_memory_origins {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (instruction : Instruction)
     (supported : dataProfile instruction.opcode=true)
     (before : MemoryOriginsBefore ((geometry p).threadId thread) s) :
     MemoryOriginsBefore ((geometry p).threadId thread)
-      (s.step (geometry p) thread profile (memory p) O instruction) := by
+      (s.step (geometry p) thread profile (memory (initial:=initial) p) O instruction) := by
   rcases instruction with ⟨guard,opcode⟩
   cases hs : s.status with
   | running=>
@@ -110,9 +110,9 @@ theorem step_preserves_memory_origins (p : Params) (profile : MachineProfile)
     simp only [MachineState.step,hs]
     cases guard with
     | none=>
-      cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+      cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
       | error fault=>exact faulted fault
-      | ok next=>exact evalOpcode_preserves_memory_origins p profile thread O s next opcode supported hs before he
+      | ok next=>exact evalOpcode_preserves_memory_origins (initial:=initial) p profile thread O s next opcode supported hs before he
     | some predicate=>
       cases hg : s.predicate predicate with
       | error fault=>simpa only [hg] using faulted fault
@@ -121,17 +121,17 @@ theorem step_preserves_memory_origins (p : Params) (profile : MachineProfile)
         | false=>simpa only [hg] using skipped
         | true=>
           simp only [hg]
-          cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+          cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
           | error fault=>exact faulted fault
-          | ok next=>exact evalOpcode_preserves_memory_origins p profile thread O s next opcode supported hs before he
+          | ok next=>exact evalOpcode_preserves_memory_origins (initial:=initial) p profile thread O s next opcode supported hs before he
   | exited=>simpa only [MachineState.step,hs] using before
   | fault fault=>simpa only [MachineState.step,hs] using before
 
-theorem tick_preserves_memory_origins (p : Params) (profile : MachineProfile)
+theorem tick_preserves_memory_origins {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (before : MemoryOriginsBefore ((geometry p).threadId thread) s) :
     MemoryOriginsBefore ((geometry p).threadId thread)
-      (MachineState.tick program (geometry p) thread profile (memory p) O s) := by
+      (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O s) := by
   cases hs : s.status with
   | running=>
     simp only [MachineState.tick,hs]
@@ -140,13 +140,13 @@ theorem tick_preserves_memory_origins (p : Params) (profile : MachineProfile)
     | some instruction=>
       have member : instruction∈program:=List.mem_iff_getElem?.mpr ⟨s.pc,hf⟩
       have supported:=List.all_eq_true.mp program_data_profile instruction member
-      exact step_preserves_memory_origins p profile thread O s instruction supported before
+      exact step_preserves_memory_origins (initial:=initial) p profile thread O s instruction supported before
   | exited=>simpa only [MachineState.tick,hs] using before
   | fault fault=>simpa only [MachineState.tick,hs] using before
 
-theorem run_memory_origins (p : Params) (profile : MachineProfile)
+theorem run_memory_origins {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat) :
-    MemoryOriginsBefore ((geometry p).threadId thread) (runState p profile thread O steps) := by
+    MemoryOriginsBefore ((geometry p).threadId thread) (runState (initial:=initial) p profile thread O steps) := by
   induction steps with
   | zero=>
     intro event operation he hm
@@ -156,9 +156,9 @@ theorem run_memory_origins (p : Params) (profile : MachineProfile)
     cases hm
   | succ steps ih=>
     change MemoryOriginsBefore ((geometry p).threadId thread)
-      (MachineState.tick program (geometry p) thread profile (memory p) O
-        (runState p profile thread O steps))
-    exact tick_preserves_memory_origins p profile thread O _ ih
+      (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+        (runState (initial:=initial) p profile thread O steps))
+    exact tick_preserves_memory_origins (initial:=initial) p profile thread O _ ih
 #print axioms step_preserves_memory_origins
 #print axioms tick_preserves_memory_origins
 #print axioms run_memory_origins
@@ -173,25 +173,25 @@ theorem opcode_exit_form (opcode : Opcode)
   | scalar op=>cases op <;> simp_all [opcodeNextStatus,MachineState.scalarNextStatus]
   | _=>simp [opcodeNextStatus] at h
 
-theorem evalOpcode_records_exit (p : Params) (profile : MachineProfile)
+theorem evalOpcode_records_exit {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s next : MachineState) (opcode : Opcode)
     (supported : dataProfile opcode=true) (running : s.status=.running)
-    (h : s.evalOpcode (geometry p) thread profile (memory p) O opcode=.ok next) :
+    (h : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode=.ok next) :
     ExitRecorded ((geometry p).threadId thread) next := by
   intro exited
-  obtain ⟨clock,status⟩:=evalOpcode_control_frame p profile thread O s next opcode supported h
+  obtain ⟨clock,status⟩:=evalOpcode_control_frame (initial:=initial) p profile thread O s next opcode supported h
   have form : opcode=.scalar .exit:=opcode_exit_form opcode (by rw [←running,←status];exact exited)
   subst opcode
   simp only [MachineState.evalOpcode,MachineState.evalScalar,pure,Except.pure,Except.ok.injEq] at h
   subst next
   simp [retiredClock,MachineState.advance]
 
-theorem step_records_exit (p : Params) (profile : MachineProfile)
+theorem step_records_exit {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (instruction : Instruction)
     (supported : dataProfile instruction.opcode=true)
     (before : ExitRecorded ((geometry p).threadId thread) s) :
     ExitRecorded ((geometry p).threadId thread)
-      (s.step (geometry p) thread profile (memory p) O instruction) := by
+      (s.step (geometry p) thread profile (memory (initial:=initial) p) O instruction) := by
   rcases instruction with ⟨guard,opcode⟩
   cases hs : s.status with
   | running=>
@@ -202,9 +202,9 @@ theorem step_records_exit (p : Params) (profile : MachineProfile)
     simp only [MachineState.step,hs]
     cases guard with
     | none=>
-      cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+      cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
       | error fault=>exact faulted fault
-      | ok next=>exact evalOpcode_records_exit p profile thread O s next opcode supported hs he
+      | ok next=>exact evalOpcode_records_exit (initial:=initial) p profile thread O s next opcode supported hs he
     | some predicate=>
       cases hg : s.predicate predicate with
       | error fault=>simpa only [hg] using faulted fault
@@ -213,17 +213,17 @@ theorem step_records_exit (p : Params) (profile : MachineProfile)
         | false=>simpa only [hg] using skipped
         | true=>
           simp only [hg]
-          cases he : s.evalOpcode (geometry p) thread profile (memory p) O opcode with
+          cases he : s.evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O opcode with
           | error fault=>exact faulted fault
-          | ok next=>exact evalOpcode_records_exit p profile thread O s next opcode supported hs he
+          | ok next=>exact evalOpcode_records_exit (initial:=initial) p profile thread O s next opcode supported hs he
   | exited=>simpa only [MachineState.step,hs] using before
   | fault fault=>simpa only [MachineState.step,hs] using before
 
-theorem tick_records_exit (p : Params) (profile : MachineProfile)
+theorem tick_records_exit {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (before : ExitRecorded ((geometry p).threadId thread) s) :
     ExitRecorded ((geometry p).threadId thread)
-      (MachineState.tick program (geometry p) thread profile (memory p) O s) := by
+      (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O s) := by
   cases hs : s.status with
   | running=>
     simp only [MachineState.tick,hs]
@@ -232,20 +232,20 @@ theorem tick_records_exit (p : Params) (profile : MachineProfile)
     | some instruction=>
       have member : instruction∈program:=List.mem_iff_getElem?.mpr ⟨s.pc,hf⟩
       have supported:=List.all_eq_true.mp program_data_profile instruction member
-      exact step_records_exit p profile thread O s instruction supported before
+      exact step_records_exit (initial:=initial) p profile thread O s instruction supported before
   | exited=>simpa only [MachineState.tick,hs] using before
   | fault fault=>simpa only [MachineState.tick,hs] using before
 
-theorem run_records_exit (p : Params) (profile : MachineProfile)
+theorem run_records_exit {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat) :
-    ExitRecorded ((geometry p).threadId thread) (runState p profile thread O steps) := by
+    ExitRecorded ((geometry p).threadId thread) (runState (initial:=initial) p profile thread O steps) := by
   induction steps with
   | zero=>simp [ExitRecorded,runState,MachineState.run,MachineState.initial]
   | succ steps ih=>
     change ExitRecorded ((geometry p).threadId thread)
-      (MachineState.tick program (geometry p) thread profile (memory p) O
-        (runState p profile thread O steps))
-    exact tick_records_exit p profile thread O _ ih
+      (MachineState.tick program (geometry p) thread profile (memory (initial:=initial) p) O
+        (runState (initial:=initial) p profile thread O steps))
+    exact tick_records_exit (initial:=initial) p profile thread O _ ih
 #print axioms opcode_exit_form
 #print axioms evalOpcode_records_exit
 #print axioms step_records_exit

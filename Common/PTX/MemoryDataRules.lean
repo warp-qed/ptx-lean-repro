@@ -1,3 +1,4 @@
+import Common.PTX.ParameterInputRules
 import Common.PTX.Memory
 import Common.PTX.Event
 import Common.PTX.MemoryAccessRules
@@ -40,13 +41,39 @@ theorem typed_operand_value_sound (s : MachineState) (geometry : LaunchGeometry)
 #print axioms typed_oracle_value_sound
 #print axioms typed_operand_value_sound
 
+/-- The value source is direct launch input for ld.param, and an actual
+oracle answer only for ordinary memory. Neither mode falls back to the other. -/
+theorem readLoadValue_typed (environment : MemoryEnvironment) (thread : ThreadId)
+    (oracle : Oracle) (query : Nat) (space : AddressSpace) (raw : BitVec 64)
+    (type : ScalarType) (value : Scalar)
+    (read : readLoadValue environment thread oracle query space raw type=.ok value) :
+    type.accepts value := by
+  by_cases param : space=.param
+  · subst space
+    cases resolved : environment.addressing.resolve thread .param raw with
+    | none=>simp [readLoadValue,resolved,memoryData_throw,memoryData_error_bind] at read
+    | some address=>
+      cases kind : address.space with
+      | kernelParam device grid=>
+        cases actual : EntryParameters.readValue environment.entryParameters address type with
+        | none=>simp [readLoadValue,resolved,kind,actual] at read
+        | some pair=>
+          rcases pair with ⟨result,payload⟩
+          simp only [readLoadValue,↓reduceIte,resolved,pure,Except.pure,bind,Except.bind,kind,actual,Except.ok.injEq] at read
+          subst result
+          exact (EntryParameters.readValue_sound _ _ _ _ _ actual).1
+      | _=>simp [readLoadValue,resolved,kind] at read
+  · have ordinary : (readOracle oracle query >>= requireType type).mapError
+        (fun _=>MachineFault.oracleType)=.ok value := by simpa [readLoadValue,param] using read
+    exact (typed_oracle_value_sound oracle query type value ordinary).2
+
 theorem evalLoad_data_provenance
     (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
     (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
     (h : s.evalLoad geometry thread environment oracle load=.ok next) :
     ∃ raw value encoded access,
       s.memoryPointer geometry thread load.address=.ok raw ∧
-      oracle s.query=.scalar value ∧ load.type.accepts value ∧
+      readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type=.ok value ∧ load.type.accepts value ∧
       encodeMemoryValue load.type value=some encoded ∧ encoded.size ≤ 8 ∧
       load.attributes.proxy=.generic ∧
       makeMemoryAccess environment (geometry.threadId thread) load.space raw encoded=.ok access ∧
@@ -54,12 +81,13 @@ theorem evalLoad_data_provenance
       (MemoryOperation.mk (.gpuThread (geometry.threadId thread)) .load load.attributes (some access) none).wellFormed ∧
       next=({(s.emitMemory geometry thread
         ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩).advance with
-          query := s.query+1}).write load.dst value := by
+          query := loadNextQuery load.space s.query}).write load.dst value := by
   classical
   unfold evalLoad at h
   obtain ⟨raw,hraw,h⟩ := memoryData_bind_success _ _ _ h
   obtain ⟨value,hvalue,h⟩ := memoryData_bind_success _ _ _ h
-  obtain ⟨horacle,htype⟩ := typed_oracle_value_sound oracle s.query load.type value hvalue
+  have htype := readLoadValue_typed environment (geometry.threadId thread) oracle s.query load.space raw load.type value hvalue
+  have horacle := hvalue
   cases hencode : encodeMemoryValue load.type value with
   | none => simp [hencode,memoryData_throw,bind,Except.bind] at h
   | some encoded =>
@@ -143,17 +171,27 @@ theorem evalLoad_state_frame
     (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
     (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
     (h : s.evalLoad geometry thread environment oracle load=.ok next) :
-    ∃ value,oracle s.query=.scalar value ∧ next.pc=s.pc+1 ∧
-      next.instruction=s.instruction+1 ∧ next.query=s.query+1 ∧ next.status=s.status ∧
+    ∃ value,(∃ raw,s.memoryPointer geometry thread load.address=.ok raw ∧
+      readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type=.ok value) ∧ next.pc=s.pc+1 ∧
+      next.instruction=s.instruction+1 ∧ next.query=loadNextQuery load.space s.query ∧ next.status=s.status ∧
       next.registers load.dst=some value ∧
       ∀ reg,reg ≠ load.dst → next.registers reg=s.registers reg := by
-  obtain ⟨_,value,_,_,_,ho,_,_,_,_,_,_,_,hn⟩ :=
+  obtain ⟨raw,value,_,_,hraw,ho,_,_,_,_,_,_,_,hn⟩ :=
     evalLoad_data_provenance s next geometry thread environment oracle load h
   subst next
-  refine ⟨value,ho,rfl,rfl,rfl,rfl,?_,?_⟩
+  refine ⟨value,⟨raw,hraw,ho⟩,rfl,rfl,rfl,rfl,?_,?_⟩
   · simp [write,put]
   · intro reg hreg
     simp [write,put,hreg,advance,emitMemory]
+
+theorem evalLoad_parameter_query_unchanged (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
+    (parameter : load.space=.param) (success : s.evalLoad geometry thread environment oracle load=.ok next) :
+    next.query=s.query := by
+  obtain ⟨value,source,pc,clock,query,rest⟩:=evalLoad_state_frame s next geometry thread environment oracle load success
+  simpa [loadNextQuery,parameter] using query
+
+#print axioms evalLoad_parameter_query_unchanged
 
 theorem evalStore_state_frame
     (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
@@ -185,7 +223,7 @@ theorem evalLoad_data_event_in_context
     (hevents : g.events=before++next.events++after) :
     ∃ raw value encoded access,
       s.memoryPointer geometry thread load.address=.ok raw ∧
-      oracle s.query=.scalar value ∧ encodeMemoryValue load.type value=some encoded ∧
+      readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type=.ok value ∧ encodeMemoryValue load.type value=some encoded ∧
       makeMemoryAccess environment (geometry.threadId thread) load.space raw encoded=.ok access ∧
       access.footprint.size=encoded.size ∧
       (∀ i : Fin access.footprint.size,∃ j : Fin encoded.size,

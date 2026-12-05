@@ -26,7 +26,7 @@ class SourceExport(unittest.TestCase):
             env = os.environ.copy()
             if imports:
                 # Keep the generated module unchanged. Compile it first, then
-                # check the legacy interpreter imports in a separate proof file.
+                # check the common interpreter imports in a separate proof file.
                 path.write_text(generated,encoding="utf-8")
                 built = subprocess.run(["lean","-j1","--root="+directory,"-o",
                     str(Path(directory)/"Source.olean"),str(path)],cwd=ROOT,env=env,
@@ -330,7 +330,7 @@ theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.completed_copy_to_load\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.UnknownOracle.component_correct_and_nonvacuous\n")
-        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Common.PTX.LoadSourceRules\nimport Frontend.Entry")
 
 
     def test_bulk_read_reuse_source_to_actual_buffer_order(self):

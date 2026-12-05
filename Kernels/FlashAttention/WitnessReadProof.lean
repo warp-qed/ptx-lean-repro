@@ -41,21 +41,21 @@ theorem parameter_read_initial (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha)
     (slot : ParameterSlot) (byte : PhysicalByte) (value : SymbolicByte)
-    (physical : (parameterAccess p slot (parameterAnswer p alpha slot).encoded (parameterAnswer p alpha slot).size).atPhysical
-      (memory p).layout byte value) : byte.allocation≠3 ∧ value=initial byte := by
+    (physical : (parameterAccess p slot (parameterArguments p alpha slot).encoded (parameterArguments p alpha slot).size).atPhysical
+      (memory (initial:=initial) p).layout byte value) : byte.allocation≠3 ∧ value=initial byte := by
   obtain ⟨i,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp physical
-  have resolves:=parameter_byte_resolves p slot (parameterAnswer p alpha slot).encoded (parameterAnswer p alpha slot).size i
+  have resolves:=parameter_byte_resolves (initial:=initial) p slot (parameterArguments p alpha slot).encoded (parameterArguments p alpha slot).size i
   have byteEq : byte=⟨4,slotOffset slot+i.val⟩:=Option.some.inj (hl.symm.trans resolves)
   rw [byteEq]
   exact ⟨by change (4 : Nat)≠3;decide,hv.symm.trans (encoded_parameter_payload p initial q k v alpha pre slot
-    (parameterAnswer p alpha slot).encoded (parameterAnswer p alpha slot).encoding i)⟩
+    (parameterArguments p alpha slot).encoded (parameterArguments p alpha slot).encoding i)⟩
 
 theorem q_read_initial (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (row : Fin p.m.toNat) (d : Fin p.d.toNat)
     (byte : PhysicalByte) (value : SymbolicByte)
     (physical : (bufferAccess p .q ⟨row.val*p.d.toNat+d.val,matrix_cell_lt row.isLt d.isLt⟩
-      (q row d) (pre.noWrap .q)).atPhysical (memory p).layout byte value) :
+      (q row d) (pre.noWrap .q)).atPhysical (memory (initial:=initial) p).layout byte value) :
     byte.allocation≠3 ∧ value=initial byte := by
   obtain ⟨i,byteEq,valueEq⟩:=buffer_access_physical p initial q k v alpha pre .q
     ⟨row.val*p.d.toNat+d.val,matrix_cell_lt row.isLt d.isLt⟩ (q row d) byte value physical
@@ -67,7 +67,7 @@ theorem k_read_initial (p : Params) (initial : InitialMemory)
     (pre : Pre p initial q k v alpha) (key : Fin p.n.toNat) (d : Fin p.d.toNat)
     (byte : PhysicalByte) (value : SymbolicByte)
     (physical : (bufferAccess p .k ⟨key.val*p.d.toNat+d.val,matrix_cell_lt key.isLt d.isLt⟩
-      (k key d) (pre.noWrap .k)).atPhysical (memory p).layout byte value) :
+      (k key d) (pre.noWrap .k)).atPhysical (memory (initial:=initial) p).layout byte value) :
     byte.allocation≠3 ∧ value=initial byte := by
   obtain ⟨i,byteEq,valueEq⟩:=buffer_access_physical p initial q k v alpha pre .k
     ⟨key.val*p.d.toNat+d.val,matrix_cell_lt key.isLt d.isLt⟩ (k key d) byte value physical
@@ -79,7 +79,7 @@ theorem v_read_initial (p : Params) (initial : InitialMemory)
     (pre : Pre p initial q k v alpha) (key : Fin p.n.toNat) (col : Fin p.d.toNat)
     (byte : PhysicalByte) (value : SymbolicByte)
     (physical : (bufferAccess p .v ⟨key.val*p.d.toNat+col.val,matrix_cell_lt key.isLt col.isLt⟩
-      (v key col) (pre.noWrap .v)).atPhysical (memory p).layout byte value) :
+      (v key col) (pre.noWrap .v)).atPhysical (memory (initial:=initial) p).layout byte value) :
     byte.allocation≠3 ∧ value=initial byte := by
   obtain ⟨i,byteEq,valueEq⟩:=buffer_access_physical p initial q k v alpha pre .v
     ⟨key.val*p.d.toNat+col.val,matrix_cell_lt key.isLt col.isLt⟩ (v key col) byte value physical
@@ -93,7 +93,7 @@ theorem event_case_read_initial (p : Params) (initial : InitialMemory)
     (operation : MemoryOperation SymbolicByte) (access : MemoryAccess SymbolicByte)
     (byte : PhysicalByte) (value : SymbolicByte)
     (eventMemory : event.memory?=some operation) (read : operation.read=some access)
-    (physical : access.atPhysical (memory p).layout byte value) :
+    (physical : access.atPhysical (memory (initial:=initial) p).layout byte value) :
     byte.allocation≠3 ∧ value=initial byte := by
   cases classification with
   | start=>cases eventMemory
@@ -161,7 +161,7 @@ theorem observed_read_partition (p : Params) (profile : MachineProfile) (initial
       operation access byte value memoryAt readSlot physical)
   · have accessEq:=Option.some.inj readSlot
     subst access
-    have facts:=observer_access_physical_unique (memory p).layout site
+    have facts:=observer_access_physical_unique (memory (initial:=initial) p).layout site
       (resultMemory p initial q k v alpha site.physical) byte value
       ((observed p profile initial q k v alpha pre).domain.resolved site hs) physical
     exact Or.inr ⟨site,hs,eventAt,facts.1,by simpa only [facts.1] using facts.2⟩

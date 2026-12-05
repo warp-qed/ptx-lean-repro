@@ -11,13 +11,13 @@ inductive ThreadOutcome where
   | selected (value : BitVec 32) (route : MemoryAccess SymbolicByte)
       (history : List IterationData) (write : MemoryAccess SymbolicByte)
 structure ThreadData where
-  answers : ∀ slot,ParameterAnswer slot
+  answers : ∀ slot,ParameterArgument slot
   outcome : ThreadOutcome
 def ThreadData.state (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) : MachineState :=
   parameterPrefix p thread d.answers 9
 
 def ThreadData.valid (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle) : Prop :=
-  (∀ slot,(d.answers slot).value=(expectedAnswer p slot).value) ∧
+  (∀ slot,(d.answers slot).value=(parameterArguments p slot).value) ∧
   match d.outcome with
   | .rowInactive=>rowInactive p thread p.arena.n=true
   | .colInactive=>rowInactive p thread p.arena.n=false ∧ colInactive p thread p.arena.h=true
@@ -41,11 +41,11 @@ def ThreadData.valid (d : ThreadData) (p : Params) (thread : ThreadCoord (geomet
     MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
       (outputAddress (rowWord p thread) (colWord p thread) p.arena.h (selectedOutput p thread))
       ⟨4,by decide,realBytes .f32 (historyAccumulator history)⟩ 4=.ok write
-def ThreadData.oracleAnswers (d : ThreadData) (O : Oracle) : Prop :=
-  (∀ slot,O slot.val=.scalar (d.answers slot).value) ∧
+def ThreadData.launchAndQueries (d : ThreadData) (p : Params) (O : Oracle) : Prop :=
+  (∀ slot,(d.answers slot).value=(parameterArguments p slot).value) ∧
   match d.outcome with
   | .rowInactive | .colInactive=>True
-  | .unselected value .. | .selected value ..=>O 9=.scalar (.bits 32 value)
+  | .unselected value .. | .selected value ..=>O 0=.scalar (.bits 32 value)
 def ThreadData.exitInstruction (d : ThreadData) : Nat :=
   match d.outcome with
   | .rowInactive=>21
@@ -66,14 +66,11 @@ theorem consistent_thread_data (p : Params) (profile : MachineProfile) (initial 
     (pre : Pre p initial routes inputs weights)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    ∃ d : ThreadData,d.valid p thread (e.execution.oracle thread) ∧ d.oracleAnswers (e.execution.oracle thread) ∧
+    ∃ d : ThreadData,d.valid p thread (e.execution.oracle thread) ∧ d.launchAndQueries p (e.execution.oracle thread) ∧
       runState p profile thread (e.execution.oracle thread) (e.execution.steps thread)=d.final p thread := by
   obtain ⟨answers,oracle,states⟩:=complete_parameter_normal_form p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) (complete thread)
-  have values : ∀ slot,(answers slot).value=(expectedAnswer p slot).value:=by
-    intro slot
-    exact OracleValue.scalar.inj ((oracle slot).symm.trans
-      (consistent_parameters p profile initial routes inputs weights pre e consistent complete thread slot))
+  have values : ∀ slot,(answers slot).value=(parameterArguments p slot).value:=oracle
   have rowGuard:=consistent_row_guard p profile initial routes inputs weights pre e consistent complete thread
   cases hr : rowInactive p thread p.arena.n with
   | true=>
@@ -98,7 +95,7 @@ theorem consistent_thread_data (p : Params) (profile : MachineProfile) (initial 
         (e.execution.steps thread) (complete thread) 9 (by omega)
       have params : ∀ slot : ParameterSlot,
           (runState p profile thread (e.execution.oracle thread) 9).registers (slotDst slot)=
-            some (expectedAnswer p slot).value:=
+            some (parameterArguments p slot).value:=
         consistent_parameter_registers p profile initial routes inputs weights pre e consistent complete thread
       cases selected : routeDifferent p thread value with
       | true=>

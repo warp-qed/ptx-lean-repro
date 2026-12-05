@@ -26,7 +26,7 @@ theorem EntrySnapshot.prefill_source_maps_of_enabled_laws
     MachineState.readTensorMap2D (e.execution.oracle thread) (expectResult p thread 1 b0).query=.ok (aMap p) ∧
     MachineState.readTensorMap2D (e.execution.oracle thread) a1.query=.ok (bMap p) := by
   let entry:=prefillEntry p thread (runState p profile thread (e.execution.oracle thread) 4)
-  have recovered:=entry_parameters_of_enabled_witness p profile initial a b pre e admission complete w laws thread snapshot
+  have recovered:=entry_parameters_from_launch p profile thread (e.execution.oracle thread) snapshot
   have entryA : entry.registers 20=some (.bits 64 p.mapA):=
     (prefill_entry_parameter p thread _ 0).trans (snapshot.parameterWords.1.trans (by rw [recovered.1]))
   have entryB : entry.registers 21=some (.bits 64 p.mapB):=

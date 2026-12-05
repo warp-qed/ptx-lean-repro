@@ -94,8 +94,8 @@ theorem graph_all_source_refill_matrix_data_of_enabled_laws
           log.flatMap (fun iteration=>refillArrivalLog p thread snapshot.entry.tripCount
             (producerFlag p thread) (iteration.1,iteration.2+6)) := by
   obtain ⟨log,trace,actual,cta,wgmma,arrivals⟩:=
-    graph_original_pre_map_control_log_of_enabled_laws p profile initial a b pre e admission complete w laws thread snapshot
-  have recovered:=entry_parameters_of_enabled_witness p profile initial a b pre e admission complete w laws thread snapshot.entry
+    graph_original_pre_map_control_log p profile initial a b pre e admission complete w thread snapshot
+  have recovered:=entry_parameters_from_launch p profile thread (e.execution.oracle thread) snapshot.entry
   have before : (0:BitVec 32).toNat<snapshot.entry.tripCount.toNat:=by
     rw [recovered.2.2.2]
     have positive:=pre.atLeastTwoSlices

@@ -16,7 +16,7 @@ theorem buffer_access_physical (p : Params) (initial : InitialMemory)
     (q : Matrix p.m.toNat p.d.toNat) (k v : Matrix p.n.toNat p.d.toNat) (alpha : ℝ)
     (pre : Pre p initial q k v alpha) (buffer : Buffer)
     (i : Fin (p.elements buffer)) (value : ℝ) (byte : PhysicalByte) (written : SymbolicByte)
-    (h : (bufferAccess p buffer i value (pre.noWrap buffer)).atPhysical (memory p).layout byte written) :
+    (h : (bufferAccess p buffer i value (pre.noWrap buffer)).atPhysical (memory (initial:=initial) p).layout byte written) :
     ∃ j : Fin 4,byte=⟨allocation buffer,4*i.val+j.val⟩ ∧ written=realBytes .f32 value j := by
   obtain ⟨j,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp h
   have hr:=buffer_byte_resolves p initial q k v alpha pre buffer i value j
@@ -59,7 +59,7 @@ theorem consistent_output_event (p : Params) (profile : MachineProfile) (initial
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) :
     ∃ id : Nat,
-      (w.graph e).event? id=some (outputEvent p thread (outputInstruction p profile thread (e.execution.oracle thread))
+      (w.graph e).event? id=some (outputEvent p thread (outputInstruction (initial:=initial) p profile thread (e.execution.oracle thread))
         (bufferAccess p .o (outputCell p thread hr hc) (outputValue p q k v alpha thread hr hc) (pre.noWrap .o))) ∧
       ∀ byte : Fin 4,(w.graph e).toByteGraph.writes id ⟨3,4*(outputCell p thread hr hc).val+byte.val⟩
         (realBytes .f32 (outputValue p q k v alpha thread hr hc) byte) := by
@@ -68,7 +68,7 @@ theorem consistent_output_event (p : Params) (profile : MachineProfile) (initial
   obtain ⟨hr',hc',division,pc,running,runDivision,finalState⟩:=
     consistent_active_final_state p profile initial q k v alpha pre e consistent complete w constraints thread hrow hcol
   let access:=bufferAccess p .o (outputCell p thread hr hc) (outputValue p q k v alpha thread hr hc) (pre.noWrap .o)
-  let event:=outputEvent p thread (outputInstruction p profile thread (e.execution.oracle thread)) access
+  let event:=outputEvent p thread (outputInstruction (initial:=initial) p profile thread (e.execution.oracle thread)) access
   have present : event∈(e.execution.finalState thread).events := by
     rw [finalState]
     simp [event,outputEvent,outputInstruction,runDivision,access,outputCell,outputValue,
@@ -92,15 +92,15 @@ theorem consistent_output_write_unique (p : Params) (profile : MachineProfile) (
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat)
     (byte : Fin 4) (id : Nat)
-    (hid : (w.graph e).event? id=some (outputEvent p thread (outputInstruction p profile thread (e.execution.oracle thread))
+    (hid : (w.graph e).event? id=some (outputEvent p thread (outputInstruction (initial:=initial) p profile thread (e.execution.oracle thread))
       (bufferAccess p .o (outputCell p thread hr hc) (outputValue p q k v alpha thread hr hc) (pre.noWrap .o))))
     (other : Nat) (value : SymbolicByte)
     (hwrite : (w.graph e).toByteGraph.writes other ⟨3,4*(outputCell p thread hr hc).val+byte.val⟩ value) :
     other=id ∧ value=realBytes .f32 (outputValue p q k v alpha thread hr hc) byte := by
-  obtain ⟨operation,memory,access,write,physical⟩:=hwrite
+  obtain ⟨operation,hMemory,access,write,physical⟩:=hwrite
   obtain ⟨actual,hrActual,hcActual,eventAt,accessEq⟩:=
     complete_graph_write_event p profile initial q k v alpha pre e consistent complete w constraints
-      other operation access memory write
+      other operation access hMemory write
   rw [accessEq] at physical
   obtain ⟨j,byteEq,valueEq⟩:=buffer_access_physical p initial q k v alpha pre .o
     ⟨row p actual*p.d.toNat+col p actual,matrix_cell_lt hrActual hcActual⟩
@@ -124,7 +124,7 @@ theorem consistent_output_write_unique (p : Params) (profile : MachineProfile) (
   subst j
   constructor
   · apply constraints.programPoints other id
-      ⟨(geometry p).threadId thread,outputInstruction p profile thread (e.execution.oracle thread),0,0⟩
+      ⟨(geometry p).threadId thread,outputInstruction (initial:=initial) p profile thread (e.execution.oracle thread),0,0⟩
     · change e.events[other]?.bind Event.programPoint=_
       rw [eventAt]
       rfl
@@ -192,8 +192,8 @@ theorem output_observer_read (p : Params) (profile : MachineProfile) (initial : 
   refine ⟨op,?_,access,hreadSlot,?_⟩
   · change e.events[id]?.bind Event.memory?=some op
     rw [hid];exact hm
-  · change access.atPhysical (memory p).layout ⟨3,4*(outputCell p thread hr hc).val+j.val⟩ (e.observed ⟨3,4*(outputCell p thread hr hc).val+j.val⟩)
-    change access.atPhysical (memory p).layout site.physical (e.observed site.physical) at hphysicalRead
+  · change access.atPhysical (memory (initial:=initial) p).layout ⟨3,4*(outputCell p thread hr hc).val+j.val⟩ (e.observed ⟨3,4*(outputCell p thread hr hc).val+j.val⟩)
+    change access.atPhysical (memory (initial:=initial) p).layout site.physical (e.observed site.physical) at hphysicalRead
     simpa only [hphysical] using hphysicalRead
 
 theorem consistent_output_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)

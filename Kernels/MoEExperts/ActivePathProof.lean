@@ -19,7 +19,7 @@ theorem selected_entry_of_route (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState)
     (value : BitVec 32) (access : MemoryAccess SymbolicByte)
     (pc : s.pc=9) (running : s.status=.running)
-    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (expectedAnswer p slot).value)
+    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterArguments p slot).value)
     (activeRow : rowInactive p thread p.arena.n=false) (activeCol : colInactive p thread p.arena.h=false)
     (selected : routeDifferent p thread value=false)
     (reached : runState p profile thread O 31=routeStageState p thread s value access) :
@@ -36,7 +36,7 @@ theorem selected_entry_of_route (p : Params) (profile : MachineProfile)
   have pc31 : s31.pc=31:=by change (routeStageState p thread s value access).pc=31;rw [frame.1,selected,pc];rfl
   have running31 : s31.status=.running:=frame.2.1.trans running
   have parameters (slot : ParameterSlot) :
-      s31.registers (slotDst slot)=some (expectedAnswer p slot).value:=
+      s31.registers (slotDst slot)=some (parameterArguments p slot).value:=
     (route_stage_parameters p thread s value access slot).trans (params slot)
   have indices:=route_stage_indices p thread s value access
   have bases:=route_stage_selected p thread s value access
@@ -57,7 +57,7 @@ theorem complete_unselected_route (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat) (s : MachineState)
     (value : BitVec 32) (access : MemoryAccess SymbolicByte)
     (running : s.status=.running)
-    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (expectedAnswer p slot).value)
+    (params : ∀ slot : ParameterSlot,s.registers (slotDst slot)=some (parameterArguments p slot).value)
     (activeRow : rowInactive p thread p.arena.n=false) (activeCol : colInactive p thread p.arena.h=false)
     (unselected : routeDifferent p thread value=true)
     (complete : (runState p profile thread O steps).status=.exited)

@@ -1,3 +1,4 @@
+import Common.PTX.LoadSourceRules
 import Kernels.MoERouting.DispatchProof
 namespace MoERouting
 open PTX.Model
@@ -80,10 +81,12 @@ theorem successful_input_load (p : Params) (thread : ThreadCoord (geometry p))
       next=inputResult p thread s x access := by
   obtain ⟨raw,value,encoded,access,hr,ho,ht,he,hwide,hproxy,haccess,hsem,hwf,hn⟩ :=
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O inputLoad h
+  have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
+    (memory p) ((geometry p).threadId thread) O s.query inputLoad.space raw inputLoad.type value (by decide) ho
   obtain ⟨x,rfl⟩ := real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
-  exact ⟨raw,x,access,hr,ho,haccess,hn⟩
+  exact ⟨raw,x,access,hr,oracleRead,haccess,hn⟩
 
 theorem complete_active_input (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
@@ -93,7 +96,7 @@ theorem complete_active_input (p : Params) (profile : MachineProfile)
     (hinactive : inactive p thread n=false)
     (h11 : runState p profile thread O 10=afterGuard p thread (runState p profile thread O 4) n) :
     ∃ (x : ℝ) (access : MemoryAccess SymbolicByte),
-      O 4=.scalar (.real .f32 x) ∧
+      O 0=.scalar (.real .f32 x) ∧
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
         (xptr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
         ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access ∧

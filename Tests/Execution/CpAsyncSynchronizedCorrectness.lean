@@ -1,3 +1,4 @@
+import Common.PTX.LoadSourceRules
 import Common.PTX
 import Tests.Execution.CpAsyncSynchronized
 
@@ -144,7 +145,7 @@ theorem actual_load_of_oracle (O : Oracle) (bytes : Fin 8 → SymbolicByte) (val
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 value)=some ⟨8,by decide,integerBytes 8 value⟩ := rfl
   have ha := load_valid value
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     waited,committed,seed,state,MachineState.initial,MachineState.advance,MachineState.emitKinds,
@@ -167,12 +168,14 @@ theorem unsigned64_value_shape (value : Scalar)
 theorem successful_load_has_actual_oracle_value (O : Oracle) (bytes : Fin 8 → SymbolicByte) (next : MachineState)
     (h : (waited bytes).evalLoad geometry coord memory O loadSpec=.ok next) :
     ∃ value : BitVec 64,O 1=.scalar (.bits 64 value) ∧ next=loaded bytes value := by
-  obtain ⟨_,value,_,_,_,ho,htype,_⟩ :=
+  obtain ⟨raw,value,_,_,_,ho,htype,_⟩ :=
     MachineState.evalLoad_data_provenance (waited bytes) next geometry coord memory O loadSpec h
   have ht : (ScalarType.unsigned .w64).accepts value := htype
   obtain ⟨bits,rfl⟩ := unsigned64_value_shape value ht
-  change O 1=.scalar (.bits 64 bits) at ho
-  exact ⟨bits,ho,Except.ok.inj (h.symm.trans (actual_load_of_oracle O bytes bits ho))⟩
+  have source:=MachineState.readLoadValue_oracle_of_nonparam memory (geometry.threadId coord)
+    O (waited bytes).query loadSpec.space raw loadSpec.type (.bits 64 bits) (by decide) ho
+  change O 1=.scalar (.bits 64 bits) at source
+  exact ⟨bits,source,Except.ok.inj (h.symm.trans (actual_load_of_oracle O bytes bits source))⟩
 
 theorem actual_store (_O : Oracle) (bytes : Fin 8 → SymbolicByte) (value : BitVec 64) :
     (loaded bytes value).evalStore geometry coord memory storeSpec=.ok (stored bytes value) := by

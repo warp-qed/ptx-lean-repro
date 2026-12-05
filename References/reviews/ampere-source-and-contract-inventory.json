@@ -1,0 +1,18 @@
+{
+  "scope": "direct-parameter migration; inventory only, no current kernel completion claim",
+  "ptx_sha256": "e7b4b67e6e6f13102ec546fdbdddc75ac84af9061c36447f45baf79ea4564524",
+  "source_instructions": 109,
+  "author_reported_instructions": 94,
+  "author_source_identity": false,
+  "direct_parameter_module": "Common/PTX/ParameterInput.lean",
+  "old_ABI_filter_active": false,
+  "kernel_revalidation": "pending",
+  "current_model": "direct fixed launch parameter image; no parameter Oracle or input consistency filter",
+  "current_validation": {
+    "universal_correctness": true,
+    "per_Pre_joint_nonvacuity": true,
+    "Pre_satisfiable": true,
+    "record": "References/ampere-direct-parameter-check.json",
+    "whole_model_complete": false
+  }
+}

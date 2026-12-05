@@ -47,14 +47,14 @@ theorem loop_limit_metadata (s : MachineState) (k : BitVec 32) :
 
 theorem raw_entry_metadata (raw : RawParameters) (p : Params) (thread : ThreadCoord (geometry p))
     (hrow : rowInactive p thread raw.m=false) (hcol : colInactive p thread raw.n=false) :
-    (raw.entry p thread).query=6 ∧ (raw.entry p thread).instruction=28 ∧
+    (raw.entry p thread).query=0 ∧ (raw.entry p thread).instruction=28 ∧
     (raw.entry p thread).events=(raw.state p thread).events := by
   have parameters:=raw_parameter_frame raw p thread
   have guards:=col_guard_metadata p thread (raw.state p thread) raw.m raw.n
   have frame:=initial_prefix_frame p thread (raw.state p thread) raw.m raw.n raw.k raw.aPtr raw.bPtr 9 (by decide)
   have events:=initial_events_unchanged p thread (raw.state p thread) raw.m raw.n raw.k raw.aPtr raw.bPtr hrow hcol
   refine ⟨?_,?_,events⟩
-  · change (initialPrefix p thread (raw.state p thread) raw.m raw.n raw.k raw.aPtr raw.bPtr 9).query=6
+  · change (initialPrefix p thread (raw.state p thread) raw.m raw.n raw.k raw.aPtr raw.bPtr 9).query=0
     rw [frame.2.2.1,guards.1,parameters.2.2.1]
   · change (initialPrefix p thread (raw.state p thread) raw.m raw.n raw.k raw.aPtr raw.bPtr 9).instruction=28
     rw [frame.2.2.2.1,guards.2.1,parameters.2.2.2]
@@ -141,7 +141,7 @@ theorem complete_run_events (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
     (hexit : (runState p profile thread O steps).status=.exited) :
     ∃ data : ThreadData,
-      data.ParameterOracle O ∧ data.Valid p thread O ∧
+      data.LaunchArguments p ∧ data.Valid p thread O ∧
       data.steps≤steps ∧ (runState p profile thread O steps).events=data.events p thread := by
   obtain ⟨data,ho,hvalid,hsteps,hrun⟩:=complete_run_normal_form p profile thread O steps hexit
   exact ⟨data,ho,hvalid,hsteps,by rw [hrun];exact thread_data_events data p thread O hvalid⟩
@@ -151,7 +151,7 @@ theorem complete_run_events (p : Params) (profile : MachineProfile)
 
 -- MemoryCases
 def parameterOperation (p : Params) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot)
-    (answer : ParameterAnswer slot) : MemoryOperation SymbolicByte :=
+    (answer : ParameterArgument slot) : MemoryOperation SymbolicByte :=
   ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
     some (parameterAccess p slot answer.encoded answer.size),none⟩
 
@@ -234,11 +234,11 @@ theorem complete_event_memory_cases (p : Params) (profile : MachineProfile) (ini
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (id : Nat) (op : MemoryOperation SymbolicByte) (h : (e.toGraph rf co sc).memory? id=some op) :
-    (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) (answer : ParameterAnswer slot),
+    (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) (answer : ParameterArgument slot),
       op=parameterOperation p thread slot answer) ∨
     (∃ (thread : ThreadCoord (geometry p)) (data : ThreadData),
       data.Valid p thread (e.execution.oracle thread) ∧
-      data.ParameterOracle (e.execution.oracle thread) ∧
+      data.LaunchArguments p ∧
       e.execution.finalState thread=data.finalState p thread ∧
       ∃ (history : List IterationData) (write : MemoryAccess SymbolicByte),
         data.outcome=.active history write ∧
@@ -344,7 +344,7 @@ theorem complete_write_global_access (p : Params) (profile : MachineProfile) (in
     (h : (e.toGraph rf co sc).toByteGraph.writes id byte value) :
     ∃ (thread : ThreadCoord (geometry p)) (data : ThreadData)
       (history : List IterationData) (write : MemoryAccess SymbolicByte),
-      data.Valid p thread (e.execution.oracle thread) ∧ data.ParameterOracle (e.execution.oracle thread) ∧
+      data.Valid p thread (e.execution.oracle thread) ∧ data.LaunchArguments p ∧
       data.outcome=.active history write ∧ e.execution.finalState thread=data.finalState p thread ∧
       (e.toGraph rf co sc).event? id=some (outputEvent p thread (34+9*data.parameters.k.toNat) write) ∧
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
@@ -492,7 +492,7 @@ theorem write_cause_to_observer (p : Params) (profile : MachineProfile) (initial
 
 
 theorem parameter_access_allocation (p : Params) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot) (byte : PhysicalByte)
+    (slot : ParameterSlot) (answer : ParameterArgument slot) (byte : PhysicalByte)
     (value : SymbolicByte)
     (h : (parameterAccess p slot answer.encoded answer.size).atPhysical (memory p).layout byte value) :
     byte.allocation=3 := by
@@ -518,7 +518,7 @@ local notation "cause" => ExecutionGraph.wgmmaAwareCause (e.toGraph rf co sc) ba
 include complete
 
 theorem parameter_operation_no_race (id : Nat) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot)
+    (slot : ParameterSlot) (answer : ParameterArgument slot)
     (hm : (g).memory? id=some (parameterOperation p thread slot answer)) :
     ∀ other,¬(g).toByteGraph.dataRace (g).po cause id other ∧
       ¬(g).toByteGraph.dataRace (g).po cause other id := by
@@ -613,31 +613,6 @@ end MemoryRegime
 #print axioms complete_no_mixed_size_race
 
 -- ParameterBytes
-theorem consistent_parameter_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
-    ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot),
-      e.execution.oracle thread slot.val=.scalar value ∧
-      (slotType slot).accepts value ∧ encodeMemoryValue (slotType slot) value=some encoded ∧
-      ∀ i : Fin encoded.size,encoded.bytes i=initial ⟨3,slotOffset slot+i.val⟩ := by
-  obtain ⟨w,hw⟩:=consistent.witness
-  have hnomixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
-  have laws:=hw.enabled_memory_laws hnomixed
-  obtain ⟨value,encoded,hsize,id,ho,ht,he,hid,hreads⟩ :=
-    complete_parameter_read_in_graph p profile initial e consistent.1 complete w.rf w.co w.sc thread slot
-  refine ⟨value,encoded,hsize,ho,ht,he,?_⟩
-  intro i
-  have huntainted:=complete_parameter_untainted p profile initial e complete w.rf w.co w.sc
-    (w.cause e) (slotOffset slot+i.val) id
-  exact ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
-    laws.sources laws.values id ⟨3,slotOffset slot+i.val⟩ (encoded.bytes i) (hreads i) huntainted
-    (fun write written=>complete_parameter_unwritten p profile initial e complete w.rf w.co w.sc
-      (slotOffset slot+i.val) write written)
-
-
-#print axioms consistent_parameter_bytes
-
--- ParameterValues
 theorem pre_parameter_a (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (pre : Pre p initial a b) (i : Fin 8) :
@@ -646,26 +621,6 @@ theorem pre_parameter_a (p : Params) (initial : InitialMemory)
   have h:=pre.parameterBytes ⟨0+i.val,by omega⟩
   have hb8 : 0+i.val<8 := by omega
   simpa [parameterByte,hb8] using h
-
-theorem consistent_parameter_a (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 0=.scalar (.bits 64 p.a) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 0
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.a := by
-    apply integerBytes_injective 8
-    intro i
-    have h : integerBytes 8 bits i=initial ⟨3,0+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_a p initial a b pre i)
-  simpa [hvalue] using ho
-
-#print axioms pre_parameter_a
-#print axioms consistent_parameter_a
 
 theorem pre_parameter_b (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
@@ -676,26 +631,6 @@ theorem pre_parameter_b (p : Params) (initial : InitialMemory)
   have hb8 : ¬8+i.val<8 := by omega
   have hb16 : 8+i.val<16 := by omega
   simpa [parameterByte,hb8,hb16] using h
-
-theorem consistent_parameter_b (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 1=.scalar (.bits 64 p.b) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 1
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.b := by
-    apply integerBytes_injective 8
-    intro i
-    have h : integerBytes 8 bits i=initial ⟨3,8+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_b p initial a b pre i)
-  simpa [hvalue] using ho
-
-#print axioms pre_parameter_b
-#print axioms consistent_parameter_b
 
 theorem pre_parameter_c (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
@@ -708,26 +643,6 @@ theorem pre_parameter_c (p : Params) (initial : InitialMemory)
   have hb24 : 16+i.val<24 := by omega
   simpa [parameterByte,hb8,hb16,hb24] using h
 
-theorem consistent_parameter_c (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 2=.scalar (.bits 64 p.c) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 2
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.c := by
-    apply integerBytes_injective 8
-    intro i
-    have h : integerBytes 8 bits i=initial ⟨3,16+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_c p initial a b pre i)
-  simpa [hvalue] using ho
-
-#print axioms pre_parameter_c
-#print axioms consistent_parameter_c
-
 theorem pre_parameter_m (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (pre : Pre p initial a b) (i : Fin 4) :
@@ -739,26 +654,6 @@ theorem pre_parameter_m (p : Params) (initial : InitialMemory)
   have hb24 : ¬24+i.val<24 := by omega
   have hb28 : 24+i.val<28 := by omega
   simpa [parameterByte,hb8,hb16,hb24,hb28] using h
-
-theorem consistent_parameter_m (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 3=.scalar (.bits 32 p.m) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 3
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.m := by
-    apply integerBytes_injective 4
-    intro i
-    have h : integerBytes 4 bits i=initial ⟨3,24+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_m p initial a b pre i)
-  simpa [hvalue] using ho
-
-#print axioms pre_parameter_m
-#print axioms consistent_parameter_m
 
 theorem pre_parameter_n (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
@@ -773,26 +668,6 @@ theorem pre_parameter_n (p : Params) (initial : InitialMemory)
   have hb32 : 28+i.val<32 := by omega
   simpa [parameterByte,hb8,hb16,hb24,hb28,hb32] using h
 
-theorem consistent_parameter_n (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 4=.scalar (.bits 32 p.n) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 4
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.n := by
-    apply integerBytes_injective 4
-    intro i
-    have h : integerBytes 4 bits i=initial ⟨3,28+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_n p initial a b pre i)
-  simpa [hvalue] using ho
-
-#print axioms pre_parameter_n
-#print axioms consistent_parameter_n
-
 theorem pre_parameter_k (p : Params) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat)
     (pre : Pre p initial a b) (i : Fin 4) :
@@ -806,63 +681,14 @@ theorem pre_parameter_k (p : Params) (initial : InitialMemory)
   have hb32 : ¬32+i.val<32 := by omega
   simpa [parameterByte,hb8,hb16,hb24,hb28,hb32] using h
 
-theorem consistent_parameter_k (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 5=.scalar (.bits 32 p.k) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 5
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.k := by
-    apply integerBytes_injective 4
-    intro i
-    have h : integerBytes 4 bits i=initial ⟨3,32+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_k p initial a b pre i)
-  simpa [hvalue] using ho
-
-#print axioms pre_parameter_k
-#print axioms consistent_parameter_k
-
-theorem scalar_bits_injective (width : Nat) : Function.Injective (Scalar.bits width) := by
-  intro a b h
-  cases h
-  rfl
-
 theorem consistent_data_parameters (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
-    (d : ThreadData) (ha : d.ParameterOracle (e.execution.oracle thread)) :
+    (d : ThreadData) (ha : d.LaunchArguments p) :
     d.parameters.aPtr=p.a ∧ d.parameters.bPtr=p.b ∧ d.parameters.cPtr=p.c ∧
     d.parameters.m=p.m ∧ d.parameters.n=p.n ∧ d.parameters.k=p.k := by
-  refine ⟨?_,?_,?_,?_,?_,?_⟩
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha 0).trans (congrArg OracleValue.scalar d.parameters.aValue)).symm.trans
-      (consistent_parameter_a p profile initial a b pre e consistent complete thread)
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha 1).trans (congrArg OracleValue.scalar d.parameters.bValue)).symm.trans
-      (consistent_parameter_b p profile initial a b pre e consistent complete thread)
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha 2).trans (congrArg OracleValue.scalar d.parameters.cValue)).symm.trans
-      (consistent_parameter_c p profile initial a b pre e consistent complete thread)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha 3).trans (congrArg OracleValue.scalar d.parameters.mValue)).symm.trans
-      (consistent_parameter_m p profile initial a b pre e consistent complete thread)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha 4).trans (congrArg OracleValue.scalar d.parameters.nValue)).symm.trans
-      (consistent_parameter_n p profile initial a b pre e consistent complete thread)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha 5).trans (congrArg OracleValue.scalar d.parameters.kValue)).symm.trans
-      (consistent_parameter_k p profile initial a b pre e consistent complete thread)
+  exact data_launch_parameters p d ha
 
 #print axioms consistent_data_parameters
 
@@ -1062,7 +888,7 @@ theorem consistent_active_output_access (p : Params) (profile : MachineProfile) 
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.Valid p thread (e.execution.oracle thread)) (ha : d.ParameterOracle (e.execution.oracle thread))
+    (hd : d.Valid p thread (e.execution.oracle thread)) (ha : d.LaunchArguments p)
     (history : List IterationData) (write : MemoryAccess SymbolicByte)
     (ho : d.outcome=.active history write) :
     ∃ (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat)
@@ -1303,7 +1129,7 @@ theorem consistent_active_product (p : Params) (profile : MachineProfile) (initi
     (a : Matrix p.m.toNat p.k.toNat) (b : Matrix p.k.toNat p.n.toNat) (pre : Pre p initial a b)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.Valid p thread (e.execution.oracle thread)) (ha : d.ParameterOracle (e.execution.oracle thread))
+    (hd : d.Valid p thread (e.execution.oracle thread)) (ha : d.LaunchArguments p)
     (hfinal : e.execution.finalState thread=d.finalState p thread)
     (history : List IterationData) (write : MemoryAccess SymbolicByte)
     (ho : d.outcome=.active history write) :
@@ -1341,7 +1167,7 @@ theorem consistent_thread_active_data (p : Params) (profile : MachineProfile) (i
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.n.toNat) :
     ∃ (d : ThreadData) (history : List IterationData) (write : MemoryAccess SymbolicByte),
-      d.Valid p thread (e.execution.oracle thread) ∧ d.ParameterOracle (e.execution.oracle thread) ∧
+      d.Valid p thread (e.execution.oracle thread) ∧ d.LaunchArguments p ∧
       e.execution.finalState thread=d.finalState p thread ∧ d.outcome=.active history write := by
   obtain ⟨d,ha,hd,hsteps,hfinal⟩:=complete_run_normal_form p profile thread
     (e.execution.oracle thread) (e.execution.steps thread) (complete thread)

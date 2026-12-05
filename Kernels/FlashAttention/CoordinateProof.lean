@@ -48,9 +48,9 @@ theorem coordinate_source_fetch (i : Fin 8) :
     program[8+i.val]? = some ⟨none,.scalar (coordinateOpcode i)⟩ := by
   fin_cases i <;> rfl
 
-theorem actual_coordinate_step (p : Params) (profile : MachineProfile)
+theorem actual_coordinate_step {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (i : Fin 8) :
-    (coordinatePrefix p thread s i.val).evalOpcode (geometry p) thread profile (memory p) O
+    (coordinatePrefix p thread s i.val).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (coordinateOpcode i)) =
       .ok (coordinatePrefix p thread s (i.val+1)) := by
   fin_cases i <;>
@@ -77,27 +77,27 @@ theorem coordinate_prefix_frame (p : Params) (thread : ThreadCoord (geometry p))
     simp only [coordinatePrefix,hlt,reduceDIte,MachineState.write,MachineState.advance]
     exact ⟨by omega,hs,hq,by omega,he⟩
 
-theorem complete_coordinates (p : Params) (profile : MachineProfile)
+theorem complete_coordinates {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (hexit : (runState p profile thread O steps).status=.exited) :
+    (hexit : (runState (initial:=initial) p profile thread O steps).status=.exited) :
     ∀ count,count≤8 →
-      runState p profile thread O (8+count)=
-        coordinatePrefix p thread (runState p profile thread O 8) count := by
+      runState (initial:=initial) p profile thread O (8+count)=
+        coordinatePrefix p thread (runState (initial:=initial) p profile thread O 8) count := by
   obtain ⟨hpc,hs,hq,hi,_⟩ :=
-    complete_parameter_prefix p profile thread O steps hexit 8 (by omega)
+    complete_parameter_prefix (initial:=initial) p profile thread O steps hexit 8 (by omega)
   intro count hc
   induction count with
   | zero => rfl
   | succ count ih =>
     let i : Fin 8 := ⟨count,by omega⟩
-    have hframe := coordinate_prefix_frame p thread (runState p profile thread O 8) count (by omega)
-    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (8+count)
-      (coordinatePrefix p thread (runState p profile thread O 8) count)
-      (coordinatePrefix p thread (runState p profile thread O 8) (count+1))
+    have hframe := coordinate_prefix_frame p thread (runState (initial:=initial) p profile thread O 8) count (by omega)
+    exact MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (8+count)
+      (coordinatePrefix p thread (runState (initial:=initial) p profile thread O 8) count)
+      (coordinatePrefix p thread (runState (initial:=initial) p profile thread O 8) (count+1))
       (.scalar (coordinateOpcode i)) (ih (by omega))
       (hframe.2.1.trans hs)
       (by rw [hframe.1,hpc];exact coordinate_source_fetch i)
-      (actual_coordinate_step p profile thread O _ i)
+      (actual_coordinate_step (initial:=initial) p profile thread O _ i)
 
 theorem coordinates_keep_parameter_registers (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (slot : ParameterSlot) :

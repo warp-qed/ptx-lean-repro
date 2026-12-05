@@ -4,29 +4,17 @@ open PTX.Model
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 8192
 
-def witnessAnswers (p : Params) (slot : ParameterSlot) : ParameterAnswer slot :=
-  match slot with
-  | ⟨0,_⟩=>⟨.bits 64 p.score0,⟨8,by decide,integerBytes 8 p.score0⟩,rfl,rfl,rfl⟩
-  | ⟨1,_⟩=>⟨.bits 64 p.score1,⟨8,by decide,integerBytes 8 p.score1⟩,rfl,rfl,rfl⟩
-  | ⟨2,_⟩=>⟨.bits 64 p.route,⟨8,by decide,integerBytes 8 p.route⟩,rfl,rfl,rfl⟩
-  | ⟨3,_⟩=>⟨.bits 32 p.n,⟨4,by decide,integerBytes 4 p.n⟩,rfl,rfl,rfl⟩
-  | ⟨n+4,h⟩=>False.elim (by omega)
-
 noncomputable def witnessOracle (p : Params) (score0 score1 : Fin p.n.toNat → ℝ)
     (thread : ThreadCoord (geometry p)) : Oracle := fun query=>
   match query with
-  | 0=>.scalar (.bits 64 p.score0)
-  | 1=>.scalar (.bits 64 p.score1)
-  | 2=>.scalar (.bits 64 p.route)
-  | 3=>.scalar (.bits 32 p.n)
-  | 4=>.scalar (.real .f32 (if hi : index p thread<p.n.toNat then score0 ⟨index p thread,hi⟩ else 0))
-  | 5=>.scalar (.real .f32 (if hi : index p thread<p.n.toNat then score1 ⟨index p thread,hi⟩ else 0))
+  | 0=>.scalar (.real .f32 (if hi : index p thread<p.n.toNat then score0 ⟨index p thread,hi⟩ else 0))
+  | 1=>.scalar (.real .f32 (if hi : index p thread<p.n.toNat then score1 ⟨index p thread,hi⟩ else 0))
   | _=>.scalar (.bits 32 0)
 
 noncomputable def witnessData (p : Params) (initial : InitialMemory)
     (score0 score1 : Fin p.n.toNat → ℝ) (pre : Pre p initial score0 score1)
     (thread : ThreadCoord (geometry p)) : ThreadData :=
-  ⟨witnessAnswers p,p.score0,p.score1,p.route,p.n,
+  ⟨parameterArguments p,p.score0,p.score1,p.route,p.n,
     if hi : index p thread<p.n.toNat then
       .active (score0 ⟨index p thread,hi⟩) (score1 ⟨index p thread,hi⟩)
         (bufferAccess p .score0 ⟨index p thread,hi⟩ (realBytes .f32 (score0 ⟨index p thread,hi⟩)) (pre.noWrap .score0))
@@ -66,7 +54,7 @@ theorem witness_data_valid (p : Params) (initial : InitialMemory)
 theorem witness_data_answers (p : Params) (initial : InitialMemory)
     (score0 score1 : Fin p.n.toNat → ℝ) (pre : Pre p initial score0 score1)
     (thread : ThreadCoord (geometry p)) :
-    (witnessData p initial score0 score1 pre thread).oracleAnswers (witnessOracle p score0 score1 thread) := by
+    (witnessData p initial score0 score1 pre thread).launchAndQueries p (witnessOracle p score0 score1 thread) := by
   constructor
   · intro slot;fin_cases slot <;> rfl
   · by_cases hi : index p thread<p.n.toNat

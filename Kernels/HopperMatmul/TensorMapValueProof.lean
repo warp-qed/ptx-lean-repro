@@ -63,9 +63,9 @@ theorem tensor_map_of_actual_read_of_enabled_laws
   have notShared : (tensorMapBuffer role).allocation≠6:=by fin_cases role <;> decide
   have bytes:=ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
     laws.sources laws.values id ⟨(tensorMapBuffer role).allocation,0⟩ (.tensorMapFragment map ⟨0,by decide⟩)
-    read (input_untainted_of_enabled_laws p profile initial a b pre e admission complete w laws
+    read (input_untainted_of_original_pre p profile initial a b pre e admission complete w
       _ notOutput notShared id)
-    (fun write written=>input_unwritten_of_enabled_laws p profile initial a b pre e admission complete w laws
+    (fun write written=>input_unwritten_of_original_pre p profile initial a b pre e admission complete w
       _ notOutput notShared write written)
   have initialized : initial ⟨(tensorMapBuffer role).allocation,0⟩=
       .tensorMapFragment (originalTensorMap p role) ⟨0,by decide⟩:=by

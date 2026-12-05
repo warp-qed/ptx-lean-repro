@@ -1,4 +1,5 @@
-import Kernels.AmpereTiledMatmul.Proof
+import Common.PTX
+import Kernels.AmpereTiledMatmul.DirectParameterProof
 import Common.PTX.ScalarStateRules
 
 namespace AmpereTiledMatmul
@@ -341,30 +342,8 @@ theorem parameter_untainted (p : Params) (profile : MachineProfile) (initial : I
   · exact parameter_unwritten p profile initial e rf co sc offset w v hw
   · exact parameter_unwritten p profile initial e rf co sc offset w v hw
 
-/-- Deliberately conditional: noMixedSizeRace is an explicit obligation on the
-SAME witness graph, not a new Pre field and not an established Ampere theorem. -/
-theorem parameter_bytes_of_enabled_witness (p : Params) (profile : MachineProfile)
-    (initial : InitialMemory) (e : ObservedExecution (kernel p profile initial))
-    (admission : KernelAdmitted (kernel p profile initial)) (complete : e.execution.Complete)
-    (w : ConsistencyWitness)
-    (laws : (w.graph e).toByteGraph.EnabledMemoryLaws (w.graph e).po (w.cause e))
-    (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
-    ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot),
-      e.execution.oracle thread slot.val=.scalar value ∧
-      (slotType slot).accepts value ∧ encodeMemoryValue (slotType slot) value=some encoded ∧
-      ∀ i : Fin encoded.size,encoded.bytes i=initial ⟨3,slotOffset slot+i.val⟩ := by
-  obtain ⟨value,encoded,hsize,id,ho,ht,he,hid,hreads⟩:=
-    complete_parameter_read_in_graph p profile initial e admission complete w.rf w.co w.sc thread slot
-  refine ⟨value,encoded,hsize,ho,ht,he,?_⟩
-  intro i
-  exact ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
-    laws.sources laws.values id ⟨3,slotOffset slot+i.val⟩ (encoded.bytes i) (hreads i)
-    (parameter_untainted p profile initial e w.rf w.co w.sc (w.cause e) _ id)
-    (fun write written=>parameter_unwritten p profile initial e w.rf w.co w.sc _ write written)
-
 #print axioms writable_byte_not_parameter
 #print axioms parameter_unwritten
 #print axioms parameter_untainted
-#print axioms parameter_bytes_of_enabled_witness
 end AmpereTiledMatmul
 

@@ -41,7 +41,7 @@ theorem consistent_key_dot_value (p : Params) (profile : MachineProfile) (initia
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (current : Nat) (s : MachineState)
     (row : Fin p.m.toNat) (key : Fin p.n.toNat)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (hpc : s.pc=35) (hs : s.status=.running)
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 key.val)))
     (hn : s.registers 2=some (.bits 32 p.n))
@@ -49,7 +49,7 @@ theorem consistent_key_dot_value (p : Params) (profile : MachineProfile) (initia
     (hq : s.registers 15=some (.bits 64 (elementAddress p .q (row.val*p.d.toNat))))
     (hk : s.registers 16=some (.bits 64 (elementAddress p .k (key.val*p.d.toNat)))) :
     ∃ scoreState : MachineState,
-      runState p profile thread (e.execution.oracle thread) (current+8+9*p.d.toNat)=scoreState ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+8+9*p.d.toNat)=scoreState ∧
       scoreState.pc=50 ∧ scoreState.status=.running ∧
       scoreState.registers 27=some (.real .f32 (dot p q k row key)) ∧
       ∀ r : Register,DotPreserved r → scoreState.registers r=s.registers r := by
@@ -58,7 +58,7 @@ theorem consistent_key_dot_value (p : Params) (profile : MachineProfile) (initia
   let guard:=loopGuarded s p.n key.val
   let entry:=resetPrefix guard qptr kptr 4
   have active:=Dot.loop_guard_active p.n key.val key.isLt
-  have hguard:=loop_guard_of_prefix p profile thread (e.execution.oracle thread) s p.n key.val current
+  have hguard:=loop_guard_of_prefix (initial:=initial) p profile thread (e.execution.oracle thread) s p.n key.val current
     hpc hs hj hn hcurrent
   have hgp : guard.pc=37 := by
     simp [guard,loopGuarded,active,loopCompared,MachineState.write,MachineState.advance,hpc]
@@ -70,15 +70,15 @@ theorem consistent_key_dot_value (p : Params) (profile : MachineProfile) (initia
     (guard_register_frame s p.n key.val 15 (by decide)).trans hq
   have hgk : guard.registers 16=some (.bits 64 kptr) :=
     (guard_register_frame s p.n key.val 16 (by decide)).trans hk
-  have hreset:=reset_run_of_guard p profile thread (e.execution.oracle thread) guard qptr kptr
+  have hreset:=reset_run_of_guard (initial:=initial) p profile thread (e.execution.oracle thread) guard qptr kptr
     (current+2) hgp hgs hgq hgk hguard 4 (by omega)
-  have runEntry : runState p profile thread (e.execution.oracle thread) (current+6)=entry := by
+  have runEntry : runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+6)=entry := by
     simpa only [entry,Nat.add_assoc] using hreset
   have base : Dot.LoopInvariant entry p.d 0 0 qptr kptr :=
     reset_dot_invariant guard p.d qptr kptr hgp hgs hgd
   obtain ⟨history,hlen,hvalid,hrun,hscore,hacc⟩:=Dot.consistent_complete_dot p profile initial q k v alpha
     pre e consistent complete w constraints thread (current+6) entry row key runEntry base
-  have invariant:=Dot.history_invariant p thread (e.execution.oracle thread) entry p.d qptr kptr
+  have invariant:=Dot.history_invariant (initial:=initial) p thread (e.execution.oracle thread) entry p.d qptr kptr
     base history hvalid
   let scoreState:=Dot.loopGuarded (Dot.historyState p thread entry p.d qptr kptr history) p.d p.d.toNat
   refine ⟨scoreState,?_,hscore,?_,hacc,?_⟩
@@ -90,7 +90,7 @@ theorem consistent_key_dot_value (p : Params) (profile : MachineProfile) (initia
   · intro r hr
     obtain ⟨h0,h10,h19,h20,h27,h28,h29⟩:=hr
     exact (dot_guard_register_frame _ p.d p.d.toNat r h0).trans
-      ((Dot.history_register_frame p thread (e.execution.oracle thread) entry p.d qptr kptr
+      ((Dot.history_register_frame (initial:=initial) p thread (e.execution.oracle thread) entry p.d qptr kptr
         history hvalid r h0 h28 h29 h27 h19 h20 h10).trans
         ((reset_register_frame guard qptr kptr r h27 h10 h19 h20 4 (by omega)).trans
           (guard_register_frame s p.n key.val r h0)))
@@ -113,22 +113,22 @@ theorem consistent_score_value (p : Params) (profile : MachineProfile) (initial 
     (w : ConsistencyWitness) (constraints : CandidateConstraints e w)
     (thread : ThreadCoord (geometry p)) (current : Nat) (s : MachineState)
     (row : Fin p.m.toNat) (key : Fin p.n.toNat) (col : Fin p.d.toNat)
-    (hcurrent : runState p profile thread (e.execution.oracle thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (e.execution.oracle thread) current=s)
     (hpc : s.pc=50) (hs : s.status=.running)
     (hd : s.registers 27=some (.real .f32 (dot p q k row key)))
     (hscale : s.registers 23=some (.real .f32 (alpha/Real.log 2)))
     (hvptr : s.registers 17=some (.bits 64 (elementAddress p .v (key.val*p.d.toNat+col.val)))) :
     ∃ valueState : MachineState,
-      runState p profile thread (e.execution.oracle thread) (current+2)=valueState ∧
+      runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+2)=valueState ∧
       valueState.pc=52 ∧ valueState.status=.running ∧
       valueState.registers 30=some (.real .f32 (scoresFor p q k alpha row key.val)) ∧
       valueState.registers 31=some (.real .f32 (v key col)) ∧
       ∀ r : Register,r≠30 → r≠31 → valueState.registers r=s.registers r := by
   let score:=scoreResult s (dot p q k row key) (alpha/Real.log 2)
-  have scoreRun : runState p profile thread (e.execution.oracle thread) (current+1)=score :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) (e.execution.oracle thread)
+  have scoreRun : runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+1)=score :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) (e.execution.oracle thread)
       current s score (.scalar scoreOpcode) hcurrent hs (by rw [hpc];exact score_source_fetch)
-      (actual_score p profile thread (e.execution.oracle thread) s _ _ hd hscale)
+      (actual_score (initial:=initial) p profile thread (e.execution.oracle thread) s _ _ hd hscale)
   have scorePC : score.pc=51:=by change s.pc+1=51;rw [hpc]
   have scoreRunning : score.status=.running:=hs
   have scorePtr : score.registers 17=some (.bits 64 (elementAddress p .v (key.val*p.d.toNat+col.val))) := by
@@ -138,7 +138,7 @@ theorem consistent_score_value (p : Params) (profile : MachineProfile) (initial 
     (by rw [scorePC];exact value_source_fetch) rfl rfl
     (value_pointer_of_register p thread score _ scorePtr)
   change e.execution.oracle thread s.query=.scalar (.real .f32 (v key col)) at expected
-  obtain ⟨value,access,oracle,valid,hrun⟩:=complete_score_value p profile thread (e.execution.oracle thread)
+  obtain ⟨value,access,oracle,valid,hrun⟩:=complete_score_value (initial:=initial) p profile thread (e.execution.oracle thread)
     (e.execution.steps thread) current s (dot p q k row key) (alpha/Real.log 2)
     (elementAddress p .v (key.val*p.d.toNat+col.val)) (complete thread) hcurrent hpc hs hd hscale hvptr
   have hvalue : value=v key col := by simpa using oracle.symm.trans expected

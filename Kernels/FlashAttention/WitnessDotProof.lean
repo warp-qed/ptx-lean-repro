@@ -49,9 +49,9 @@ theorem dot_history_valid (p : Params) (initial : InitialMemory)
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat)
     (key : Fin p.n.toNat) (entry : MachineState)
-    (entryQuery : entry.query=8+key.val*readsPerKey p)
+    (entryQuery : entry.query=key.val*readsPerKey p)
     (count : Nat) (bound : count≤p.d.toNat) :
-    Dot.HistoryValid p thread (oracle p q k v alpha thread) entry p.d
+    Dot.HistoryValid (initial:=initial) p thread (oracle p q k v alpha thread) entry p.d
       (elementAddress p .q (row p thread*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat))
       (dotHistory p initial q k v alpha pre ⟨row p thread,hr⟩ key count) := by
   induction count with
@@ -61,12 +61,12 @@ theorem dot_history_valid (p : Params) (initial : InitialMemory)
     have previousValid:=ih (by omega)
     let earlier:=dotHistory p initial q k v alpha pre ⟨row p thread,hr⟩ key count
     have length : earlier.length=count:=dot_history_length p initial q k v alpha pre _ key count (by omega)
-    have metadata:=Dot.history_metadata p thread (oracle p q k v alpha thread) entry p.d
+    have metadata:=Dot.history_metadata (initial:=initial) p thread (oracle p q k v alpha thread) entry p.d
       (elementAddress p .q (row p thread*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat))
       earlier previousValid
     have query : (Dot.historyState p thread entry p.d
       (elementAddress p .q (row p thread*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) earlier).query=
-      8+key.val*readsPerKey p+2*count := by rw [metadata.1,entryQuery,length]
+      key.val*readsPerKey p+2*count := by rw [metadata.1,entryQuery,length]
     dsimp only [earlier] at query length
     simp only [dotHistory,less,reduceDIte,Dot.HistoryValid]
     refine ⟨previousValid,?_,?_,?_,?_,?_⟩
@@ -85,33 +85,33 @@ theorem run_dot (p : Params) (profile : MachineProfile) (initial : InitialMemory
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat)
     (key : Fin p.n.toNat) (entryStep : Nat) (entry : MachineState)
-    (runEntry : runState p profile thread (oracle p q k v alpha thread) entryStep=entry)
-    (entryQuery : entry.query=8+key.val*readsPerKey p)
+    (runEntry : runState (initial:=initial) p profile thread (oracle p q k v alpha thread) entryStep=entry)
+    (entryQuery : entry.query=key.val*readsPerKey p)
     (base : Dot.LoopInvariant entry p.d 0 0
       (elementAddress p .q (row p thread*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat))) :
     ∃ score : MachineState,
-      runState p profile thread (oracle p q k v alpha thread) (entryStep+9*p.d.toNat+2)=score ∧
-      score.pc=50 ∧ score.status=.running ∧ score.query=8+key.val*readsPerKey p+2*p.d.toNat ∧
+      runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (entryStep+9*p.d.toNat+2)=score ∧
+      score.pc=50 ∧ score.status=.running ∧ score.query=key.val*readsPerKey p+2*p.d.toNat ∧
       score.registers 27=some (.real .f32 (dot p q k ⟨row p thread,hr⟩ key)) ∧
       ∀ r : Register,Outer.DotPreserved r → score.registers r=entry.registers r := by
   let history:=dotHistory p initial q k v alpha pre ⟨row p thread,hr⟩ key p.d.toNat
   have length : history.length=p.d.toNat:=dot_history_length p initial q k v alpha pre _ key _ (by omega)
   have valid:=dot_history_valid p initial q k v alpha pre thread hr hc key entry entryQuery p.d.toNat (by omega)
-  have inv:=Dot.history_invariant p thread (oracle p q k v alpha thread) entry p.d _ _ base history valid
-  have historyRun:=Dot.run_history_of_valid p profile thread (oracle p q k v alpha thread) entryStep entry p.d _ _
+  have inv:=Dot.history_invariant (initial:=initial) p thread (oracle p q k v alpha thread) entry p.d _ _ base history valid
+  have historyRun:=Dot.run_history_of_valid (initial:=initial) p profile thread (oracle p q k v alpha thread) entryStep entry p.d _ _
     base runEntry history valid
   rw [length] at historyRun
   have counter : (Dot.historyState p thread entry p.d
       (elementAddress p .q (row p thread*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) history).registers 10=
       some (.bits 32 (BitVec.ofNat 32 p.d.toNat)) := by simpa only [length] using inv.counter
-  have guardRun:=Dot.loop_guard_of_prefix p profile thread (oracle p q k v alpha thread) _ p.d p.d.toNat
+  have guardRun:=Dot.loop_guard_of_prefix (initial:=initial) p profile thread (oracle p q k v alpha thread) _ p.d p.d.toNat
     (entryStep+9*p.d.toNat) inv.pc inv.running counter inv.inner historyRun
   let score:=Dot.loopGuarded (Dot.historyState p thread entry p.d
     (elementAddress p .q (row p thread*p.d.toNat)) (elementAddress p .k (key.val*p.d.toNat)) history) p.d p.d.toNat
   have acc:=dot_history_accumulator p initial q k v alpha pre ⟨row p thread,hr⟩ key p.d.toNat (by omega)
   rw [Dot.partial_dot_final] at acc
   change Dot.historyAccumulator history=dot p q k ⟨row p thread,hr⟩ key at acc
-  have clockFrame:=Dot.history_metadata p thread (oracle p q k v alpha thread) entry p.d _ _ history valid
+  have clockFrame:=Dot.history_metadata (initial:=initial) p thread (oracle p q k v alpha thread) entry p.d _ _ history valid
   refine ⟨score,guardRun,?_,?_,?_,?_,?_⟩
   · simp [score,Dot.loopGuarded,Dot.loop_guard_at_limit]
   · simpa only [score,Dot.loopGuarded,Dot.loop_guard_at_limit,reduceIte,Dot.loopCompared,
@@ -124,7 +124,7 @@ theorem run_dot (p : Params) (profile : MachineProfile) (initial : InitialMemory
   · intro r preserved
     obtain ⟨h0,h10,h19,h20,h27,h28,h29⟩:=preserved
     exact (Outer.dot_guard_register_frame _ p.d p.d.toNat r h0).trans
-      (Dot.history_register_frame p thread (oracle p q k v alpha thread) entry p.d _ _ history valid
+      (Dot.history_register_frame (initial:=initial) p thread (oracle p q k v alpha thread) entry p.d _ _ history valid
         r h0 h28 h29 h27 h19 h20 h10)
 
 #print axioms dot_history_length

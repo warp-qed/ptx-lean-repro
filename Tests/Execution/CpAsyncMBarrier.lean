@@ -13,7 +13,7 @@ def memory : MemoryEnvironment :=
       if a.offset.toNat < 8 then some ⟨2,a.offset.toNat⟩
       else if 16 ≤ a.offset.toNat ∧ a.offset.toNat < 24 then some ⟨0,a.offset.toNat-16⟩ else none
     | .shared owner => if owner=thread.cta ∧ a.offset.toNat < 16 then some ⟨1,a.offset.toNat⟩ else none
-    | _ => none⟩
+    | _ => none,fun _ => none⟩
 def barrierAddress : ByteAddress := ⟨.shared thread.cta,8⟩
 def barrierAccess : MemoryAccess SymbolicByte :=
   ⟨⟨.shared thread.cta,8,8,by decide,by decide⟩,fun _ => .bits 0⟩
@@ -151,7 +151,7 @@ theorem actual_load (sem : MemorySemantics) :
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 freshValue)=some ⟨8,by decide,inputBytes⟩ := rfl
   have ha := destination_valid
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterWait,afterTracking,afterCopy,afterInit,state,

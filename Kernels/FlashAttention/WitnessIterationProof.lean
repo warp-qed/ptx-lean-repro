@@ -9,12 +9,12 @@ theorem run_key_dot (p : Params) (profile : MachineProfile) (initial : InitialMe
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat)
     (key : Fin p.n.toNat) (current : Nat) (s : MachineState)
-    (hcurrent : runState p profile thread (oracle p q k v alpha thread) current=s)
-    (hpc : s.pc=35) (hs : s.status=.running) (hquery : s.query=8+key.val*readsPerKey p)
+    (hcurrent : runState (initial:=initial) p profile thread (oracle p q k v alpha thread) current=s)
+    (hpc : s.pc=35) (hs : s.status=.running) (hquery : s.query=key.val*readsPerKey p)
     (registers : LoopRegisters p alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ key.val s) :
     ∃ score : MachineState,
-      runState p profile thread (oracle p q k v alpha thread) (current+8+9*p.d.toNat)=score ∧
-      score.pc=50 ∧ score.status=.running ∧ score.query=8+key.val*readsPerKey p+2*p.d.toNat ∧
+      runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (current+8+9*p.d.toNat)=score ∧
+      score.pc=50 ∧ score.status=.running ∧ score.query=key.val*readsPerKey p+2*p.d.toNat ∧
       score.registers 27=some (.real .f32 (dot p q k ⟨row p thread,hr⟩ key)) ∧
       ∀ r : Register,DotPreserved r → score.registers r=s.registers r := by
   let O:=oracle p q k v alpha thread
@@ -23,7 +23,7 @@ theorem run_key_dot (p : Params) (profile : MachineProfile) (initial : InitialMe
   let guard:=loopGuarded s p.n key.val
   let entry:=resetPrefix guard qptr kptr 4
   have active:=Dot.loop_guard_active p.n key.val key.isLt
-  have hguard:=loop_guard_of_prefix p profile thread O s p.n key.val current
+  have hguard:=loop_guard_of_prefix (initial:=initial) p profile thread O s p.n key.val current
     hpc hs registers.counter registers.keys hcurrent
   have hgp : guard.pc=37 := by
     simp [guard,loopGuarded,active,loopCompared,MachineState.write,MachineState.advance,hpc]
@@ -35,13 +35,13 @@ theorem run_key_dot (p : Params) (profile : MachineProfile) (initial : InitialMe
     (guard_register_frame s p.n key.val 15 (by decide)).trans registers.qRow
   have hgk : guard.registers 16=some (.bits 64 kptr) :=
     (guard_register_frame s p.n key.val 16 (by decide)).trans registers.kRow
-  have hreset:=reset_run_of_guard p profile thread O guard qptr kptr
+  have hreset:=reset_run_of_guard (initial:=initial) p profile thread O guard qptr kptr
     (current+2) hgp hgs hgq hgk hguard 4 (by omega)
-  have runEntry : runState p profile thread O (current+6)=entry := by
+  have runEntry : runState (initial:=initial) p profile thread O (current+6)=entry := by
     simpa only [entry,Nat.add_assoc] using hreset
   have base : Dot.LoopInvariant entry p.d 0 0 qptr kptr :=
     reset_dot_invariant guard p.d qptr kptr hgp hgs hgd
-  have entryQuery : entry.query=8+key.val*readsPerKey p := by
+  have entryQuery : entry.query=key.val*readsPerKey p := by
     rw [(reset_prefix_frame guard qptr kptr 4 (by omega)).2.2.1]
     simp [guard,loopGuarded,active,loopCompared,MachineState.write,MachineState.advance,hquery]
   obtain ⟨score,runScore,scorePC,scoreRunning,scoreQuery,scoreDot,frame⟩:=
@@ -61,15 +61,15 @@ theorem run_score_value (p : Params) (profile : MachineProfile) (initial : Initi
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat) (key : Fin p.n.toNat)
     (current : Nat) (s : MachineState)
-    (hcurrent : runState p profile thread (oracle p q k v alpha thread) current=s)
+    (hcurrent : runState (initial:=initial) p profile thread (oracle p q k v alpha thread) current=s)
     (hpc : s.pc=50) (hs : s.status=.running)
-    (hquery : s.query=8+key.val*readsPerKey p+2*p.d.toNat)
+    (hquery : s.query=key.val*readsPerKey p+2*p.d.toNat)
     (hd : s.registers 27=some (.real .f32 (dot p q k ⟨row p thread,hr⟩ key)))
     (hscale : s.registers 23=some (.real .f32 (alpha/Real.log 2)))
     (hvptr : s.registers 17=some (.bits 64 (elementAddress p .v (key.val*p.d.toNat+col p thread)))) :
     ∃ result : MachineState,
-      runState p profile thread (oracle p q k v alpha thread) (current+2)=result ∧
-      result.pc=52 ∧ result.status=.running ∧ result.query=8+(key.val+1)*readsPerKey p ∧
+      runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (current+2)=result ∧
+      result.pc=52 ∧ result.status=.running ∧ result.query=(key.val+1)*readsPerKey p ∧
       result.registers 30=some (.real .f32 (scoresFor p q k alpha ⟨row p thread,hr⟩ key.val)) ∧
       result.registers 31=some (.real .f32 (v key ⟨col p thread,hc⟩)) ∧
       ∀ r : Register,r≠30 → r≠31 → result.registers r=s.registers r := by
@@ -79,10 +79,10 @@ theorem run_score_value (p : Params) (profile : MachineProfile) (initial : Initi
   let cell : Fin (p.elements .v):=⟨key.val*p.d.toNat+col p thread,matrix_cell_lt key.isLt hc⟩
   let access:=bufferAccess p .v cell value (pre.noWrap .v)
   let result:=Online.valueReadResult p thread score value access
-  have scoreRun : runState p profile thread O (current+1)=score :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O
+  have scoreRun : runState (initial:=initial) p profile thread O (current+1)=score :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O
       current s score (.scalar Online.scoreOpcode) hcurrent hs (by rw [hpc];exact Online.score_source_fetch)
-      (Online.actual_score p profile thread O s _ _ hd hscale)
+      (Online.actual_score (initial:=initial) p profile thread O s _ _ hd hscale)
   have scorePC : score.pc=51:=by change s.pc+1=51;rw [hpc]
   have scoreRunning : score.status=.running:=hs
   have scorePtr : score.registers 17=some (.bits 64 (elementAddress p .v cell.val)) := by
@@ -91,15 +91,15 @@ theorem run_score_value (p : Params) (profile : MachineProfile) (initial : Initi
     change O s.query=_
     rw [hquery]
     exact oracle_v p q k v alpha thread hr hc key
-  have eval:=Online.actual_value_load p thread score O (elementAddress p .v cell.val) value access
+  have eval:=Online.actual_value_load (initial:=initial) p thread score O (elementAddress p .v cell.val) value access
     (Online.value_pointer_of_register p thread score _ scorePtr) expected
     (buffer_access_valid p initial q k v alpha pre thread .v cell value)
-  have resultRun : runState p profile thread O (current+2)=result :=
-    MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+1)
+  have resultRun : runState (initial:=initial) p profile thread O (current+2)=result :=
+    MachineState.run_step_of_eval program (geometry p) thread profile (memory (initial:=initial) p) O (current+1)
       score result (.load Online.valueLoad) scoreRun scoreRunning (by rw [scorePC];exact Online.value_source_fetch) eval
   refine ⟨result,resultRun,?_,hs,?_,?_,?_,?_⟩
   · change s.pc+1+1=52;omega
-  · change s.query+1=8+(key.val+1)*readsPerKey p
+  · change s.query+1=(key.val+1)*readsPerKey p
     rw [hquery]
     unfold readsPerKey
     ring
@@ -114,22 +114,22 @@ theorem run_score_value (p : Params) (profile : MachineProfile) (initial : Initi
 #print axioms run_score_value
 
 open FlashAttention.Online
-theorem run_online_update_with_query (p : Params) (profile : MachineProfile)
+theorem run_online_update_with_query {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (current : Nat) (s : MachineState)
     (scores values : Nat → ℝ) (j : Nat) (bound : j<2^32)
-    (hcurrent : runState p profile thread O current=s)
+    (hcurrent : runState (initial:=initial) p profile thread O current=s)
     (hpc : s.pc=52) (hs : s.status=.running)
     (hj : s.registers 9=some (.bits 32 (BitVec.ofNat 32 j)))
     (hscore : s.registers 30=some (.real .f32 (scores j)))
     (hvalue : s.registers 31=some (.real .f32 (values j)))
     (old : j=0 ∨ OnlineInvariant s scores values j) :
     ∃ next : MachineState,
-      runState p profile thread O (current+2+updateSteps j)=next ∧
+      runState (initial:=initial) p profile thread O (current+2+updateSteps j)=next ∧
       next.pc=67 ∧ next.status=.running ∧ next.query=s.query ∧
       OnlineInvariant next scores values (j+1) ∧
       ∀ r : Register,OnlinePreserved r → next.registers r=s.registers r := by
   let guard:=firstGuarded s (BitVec.ofNat 32 j)
-  have hguard:=first_guard_of_prefix p profile thread O s (BitVec.ofNat 32 j)
+  have hguard:=first_guard_of_prefix (initial:=initial) p profile thread O s (BitVec.ofNat 32 j)
     current hpc hs hj hcurrent
   have hgs : guard.status=.running := by
     unfold guard firstGuarded
@@ -146,7 +146,7 @@ theorem run_online_update_with_query (p : Params) (profile : MachineProfile)
     have hgp : guard.pc=64 := by
       simp [guard,firstGuarded,key_zero_at 0 (by decide),firstCompared,MachineState.write,MachineState.advance]
     let next:=firstPrefix guard (scores 0) (values 0) 3
-    have hrun:=first_run_of_branch p profile thread O guard (scores 0) (values 0)
+    have hrun:=first_run_of_branch (initial:=initial) p profile thread O guard (scores 0) (values 0)
       (current+2) hgp hgs hscoreG hvalueG hguard 3 (by omega)
     have frame:=first_prefix_frame guard (scores 0) (values 0) 3 (by omega)
     refine ⟨next,?_,?_,frame.2.1.trans hgs,frame.2.2.1.trans query,?_,?_⟩
@@ -171,7 +171,7 @@ theorem run_online_update_with_query (p : Params) (profile : MachineProfile)
       (first_guard_register_frame s _ 26 (by decide)).trans ho
     let next:=generalPrefix guard maximum (FlashAttention.normalizer scores j maximum)
       (FlashAttention.numerator scores values j maximum) (scores j) (values j) 10
-    have hrun:=general_run_of_branch p profile thread O guard maximum
+    have hrun:=general_run_of_branch (initial:=initial) p profile thread O guard maximum
       (FlashAttention.normalizer scores j maximum) (FlashAttention.numerator scores values j maximum)
       (scores j) (values j) (current+2) hgp hgs hmg hlg hog hscoreG hvalueG hguard 10 (by omega)
     have frame:=general_prefix_frame guard maximum
@@ -198,14 +198,14 @@ theorem run_iteration (p : Params) (profile : MachineProfile) (initial : Initial
     (pre : Pre p initial q k v alpha) (thread : ThreadCoord (geometry p))
     (hr : row p thread<p.m.toNat) (hc : col p thread<p.d.toNat)
     (key : Fin p.n.toNat) (current : Nat) (s : MachineState)
-    (hcurrent : runState p profile thread (oracle p q k v alpha thread) current=s)
-    (hpc : s.pc=35) (hs : s.status=.running) (hquery : s.query=8+key.val*readsPerKey p)
+    (hcurrent : runState (initial:=initial) p profile thread (oracle p q k v alpha thread) current=s)
+    (hpc : s.pc=35) (hs : s.status=.running) (hquery : s.query=key.val*readsPerKey p)
     (registers : LoopRegisters p alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ key.val s)
     (previous : key.val=0 ∨ Online.OnlineInvariant s
       (scoresFor p q k alpha ⟨row p thread,hr⟩) (valuesFor p v ⟨col p thread,hc⟩) key.val) :
     ∃ next : MachineState,
-      runState p profile thread (oracle p q k v alpha thread) (current+iterationSteps p key.val)=next ∧
-      next.pc=35 ∧ next.status=.running ∧ next.query=8+(key.val+1)*readsPerKey p ∧
+      runState (initial:=initial) p profile thread (oracle p q k v alpha thread) (current+iterationSteps p key.val)=next ∧
+      next.pc=35 ∧ next.status=.running ∧ next.query=(key.val+1)*readsPerKey p ∧
       LoopRegisters p alpha ⟨row p thread,hr⟩ ⟨col p thread,hc⟩ (key.val+1) next ∧
       Online.OnlineInvariant next (scoresFor p q k alpha ⟨row p thread,hr⟩)
         (valuesFor p v ⟨col p thread,hc⟩) (key.val+1) := by
@@ -232,7 +232,7 @@ theorem run_iteration (p : Params) (profile : MachineProfile) (initial : Initial
     simpa only [values,valuesFor,dite_eq_left key.isLt] using valueValue
   have bound : key.val<2^32:=lt_trans key.isLt p.n.isLt
   obtain ⟨updated,updateRun,updatePC,updateRunning,updateQuery,updateInvariant,updateFrame⟩:=
-    run_online_update_with_query p profile thread (oracle p q k v alpha thread)
+    run_online_update_with_query (initial:=initial) p profile thread (oracle p q k v alpha thread)
       ((current+8+9*p.d.toNat)+2) valueState scores values key.val bound
       valueRun valuePC valueRunning valueCounter valueScore valueOperand old
   have beforeNextFrame (r : Register) (hr : r∈([2,3,9,15,16,17,18,21,23] : List Register)) :
@@ -246,7 +246,7 @@ theorem run_iteration (p : Params) (profile : MachineProfile) (initial : Initial
   let vptr:=elementAddress p .v (key.val*p.d.toNat+FlashAttention.col p thread)
   let stride:=BitVec.ofNat 64 (4*p.d.toNat)
   let next:=Online.nextPrefix updated kptr vptr stride key.val 4
-  have nextRun:=Online.next_run_of_update p profile thread (oracle p q k v alpha thread) updated
+  have nextRun:=Online.next_run_of_update (initial:=initial) p profile thread (oracle p q k v alpha thread) updated
     kptr vptr stride key.val (((current+8+9*p.d.toNat)+2)+2+Online.updateSteps key.val)
     updatePC updateRunning
     ((beforeNextFrame 16 (by simp)).trans registers.kRow)

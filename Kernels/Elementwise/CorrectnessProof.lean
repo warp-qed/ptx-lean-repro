@@ -1,3 +1,4 @@
+import Kernels.Elementwise.LaunchArgumentsProof
 import Kernels.Elementwise.Proof
 namespace Elementwise
 open PTX.Model
@@ -5,7 +6,7 @@ inductive ThreadOutcome where
   | inactive
   | active (input : ℝ) (read write : MemoryAccess SymbolicByte)
 structure ThreadData where
-  answers : ∀ slot,ParameterAnswer slot
+  answers : ∀ slot,ParameterArgument slot
   xptr : BitVec 64
   yptr : BitVec 64
   n : BitVec 32
@@ -15,7 +16,7 @@ structure ThreadData where
 
 def ThreadData.state (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) : MachineState :=
   parameterPrefix p thread d.answers 5
-def ThreadData.valid (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) : Prop :=
+def ThreadData.valid {initial : InitialMemory} (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) : Prop :=
   (d.answers 0).value=.bits 64 d.xptr ∧ (d.answers 1).value=.bits 64 d.yptr ∧
   (d.answers 2).value=.bits 32 d.n ∧ (d.answers 3).value=.real .f32 d.alpha ∧
   (d.answers 4).value=.real .f32 d.beta ∧
@@ -23,15 +24,15 @@ def ThreadData.valid (d : ThreadData) (p : Params) (thread : ThreadCoord (geomet
   | .inactive=>inactive p thread d.n=true
   | .active x read write=>
     inactive p thread d.n=false ∧
-    MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
       (d.xptr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok read ∧
-    MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
       (d.yptr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
       ⟨4,by decide,realBytes .f32 (d.alpha*x+d.beta)⟩ 4=.ok write
-def ThreadData.oracleAnswers (d : ThreadData) (O : Oracle) : Prop :=
-  (∀ slot,O slot.val=.scalar (d.answers slot).value) ∧
-  match d.outcome with | .inactive=>True | .active x _ _=>O 5=.scalar (.real .f32 x)
+def ThreadData.launchAndQueries {initial : InitialMemory} (d : ThreadData) (p : Params) (O : Oracle) : Prop :=
+  (∀ slot,argumentSource (initial:=initial) p slot (d.answers slot)) ∧
+  match d.outcome with | .inactive=>True | .active x _ _=>O 0=.scalar (.real .f32 x)
 def ThreadData.exitInstruction (d : ThreadData) : Nat :=
   match d.outcome with | .inactive=>12 | .active _ _ _=>18
 def ThreadData.final (d : ThreadData) (p : Params) (thread : ThreadCoord (geometry p)) : MachineState :=
@@ -40,19 +41,24 @@ def ThreadData.final (d : ThreadData) (p : Params) (thread : ThreadCoord (geomet
   | .active x read write=>exitResult p thread (outputResult p thread
       (afterOutputPointer p thread (d.state p thread) d.n d.xptr d.yptr d.alpha x d.beta read) write)
 
-theorem complete_thread_data (p : Params) (profile : MachineProfile)
+theorem complete_thread_data {initial : InitialMemory} (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)
-    (hexit : (runState p profile thread O steps).status=.exited) :
-    ∃ d : ThreadData,d.valid p thread ∧ d.oracleAnswers O ∧
-      runState p profile thread O steps=d.final p thread := by
-  obtain ⟨answers,ho,hprefix⟩ := complete_parameter_normal_form p profile thread O steps hexit
+    (hexit : (runState (initial:=initial) p profile thread O steps).status=.exited) :
+    ∃ d : ThreadData,d.valid (initial:=initial) p thread ∧ d.launchAndQueries (initial:=initial) p O ∧
+      runState (initial:=initial) p profile thread O steps=d.final p thread := by
+  obtain ⟨answers,ho,hprefix⟩ := complete_parameter_normal_form (initial:=initial) p profile thread O steps hexit
   obtain ⟨xptr,yptr,n,alpha,beta,hx,hy,hn,ha,hb,hfinal⟩ :=
-    complete_run_normal_form p profile thread O steps hexit
-  have h0 : (answers 0).value=.bits 64 xptr:=OracleValue.scalar.inj ((ho 0).symm.trans hx)
-  have h1 : (answers 1).value=.bits 64 yptr:=OracleValue.scalar.inj ((ho 1).symm.trans hy)
-  have h2 : (answers 2).value=.bits 32 n:=OracleValue.scalar.inj ((ho 2).symm.trans hn)
-  have h3 : (answers 3).value=.real .f32 alpha:=OracleValue.scalar.inj ((ho 3).symm.trans ha)
-  have h4 : (answers 4).value=.real .f32 beta:=OracleValue.scalar.inj ((ho 4).symm.trans hb)
+    complete_run_normal_form (initial:=initial) p profile thread O steps hexit
+  have h0 : (answers 0).value=.bits 64 xptr:=
+    argument_source_value_unique (initial:=initial) p 0 (answers 0) (.bits 64 xptr) (ho 0) hx
+  have h1 : (answers 1).value=.bits 64 yptr:=
+    argument_source_value_unique (initial:=initial) p 1 (answers 1) (.bits 64 yptr) (ho 1) hy
+  have h2 : (answers 2).value=.bits 32 n:=
+    argument_source_value_unique (initial:=initial) p 2 (answers 2) (.bits 32 n) (ho 2) hn
+  have h3 : (answers 3).value=.real .f32 alpha:=
+    argument_source_value_unique (initial:=initial) p 3 (answers 3) (.real .f32 alpha) (ho 3) ha
+  have h4 : (answers 4).value=.real .f32 beta:=
+    argument_source_value_unique (initial:=initial) p 4 (answers 4) (.real .f32 beta) (ho 4) hb
   rcases hfinal with ⟨hi,hs,hfinal⟩ | ⟨hi,x,read,write,hinput,hread,hwrite,hs,hfinal⟩
   · let d : ThreadData:=⟨answers,xptr,yptr,n,alpha,beta,.inactive⟩
     refine ⟨d,⟨h0,h1,h2,h3,h4,hi⟩,⟨ho,trivial⟩,?_⟩
@@ -83,15 +89,15 @@ def ThreadData.events (d : ThreadData) (p : Params) (thread : ThreadCoord (geome
   [exitEvent p thread d.exitInstruction]
 
 theorem parameter_prefix_events (p : Params) (thread : ThreadCoord (geometry p))
-    (answers : ∀ slot,ParameterAnswer slot) :
+    (answers : ∀ slot,ParameterArgument slot) :
     (parameterPrefix p thread answers 5).events=
       [⟨.program ⟨(geometry p).threadId thread,0,0,0⟩,.threadStart⟩]++
       (List.finRange 5).map (fun slot=>parameterEvent p thread slot (answers slot).encoded (answers slot).size) := by
   simp [parameterPrefix,parameterResult,MachineState.emitMemory,MachineState.advance,MachineState.write,
     MachineState.initial,parameterEvent,List.finRange]
 
-theorem final_events (p : Params) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.valid p thread) : (d.final p thread).events=d.events p thread := by
+theorem final_events {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p)) (d : ThreadData)
+    (hd : d.valid (initial:=initial) p thread) : (d.final p thread).events=d.events p thread := by
   have hf := parameter_prefix_frame p thread d.answers 5 (by omega)
   have hpc:=hf.1
   have hs:=hf.2.1
@@ -117,7 +123,7 @@ theorem final_events (p : Params) (thread : ThreadCoord (geometry p)) (d : Threa
 #print axioms final_events
 
 def parameterOperation (p : Params) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot) : MemoryOperation SymbolicByte :=
+    (slot : ParameterSlot) (answer : ParameterArgument slot) : MemoryOperation SymbolicByte :=
   ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
     some (parameterAccess p slot answer.encoded answer.size),none⟩
 
@@ -126,10 +132,10 @@ theorem complete_event_memory_cases (p : Params) (profile : MachineProfile) (ini
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (id : Nat) (op : MemoryOperation SymbolicByte) (h : (e.toGraph rf co sc).memory? id=some op) :
-    (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) (answer : ParameterAnswer slot),
+    (∃ (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) (answer : ParameterArgument slot),
       op=parameterOperation p thread slot answer) ∨
-    (∃ (thread : ThreadCoord (geometry p)) (d : ThreadData),d.valid p thread ∧
-      d.oracleAnswers (e.execution.oracle thread) ∧ e.execution.finalState thread=d.final p thread ∧
+    (∃ (thread : ThreadCoord (geometry p)) (d : ThreadData),d.valid (initial:=initial) p thread ∧
+      d.launchAndQueries (initial:=initial) p (e.execution.oracle thread) ∧ e.execution.finalState thread=d.final p thread ∧
       ∃ (x : ℝ) (read write : MemoryAccess SymbolicByte),d.outcome=.active x read write ∧
         ((op=inputOperation p thread read ∧ (e.toGraph rf co sc).event? id=some (inputEvent p thread read)) ∨
          (op=outputOperation p thread write ∧ (e.toGraph rf co sc).event? id=some (outputEvent p thread write)))) ∨
@@ -146,10 +152,10 @@ theorem complete_event_memory_cases (p : Params) (profile : MachineProfile) (ini
     rcases hmem with ((hstart | hraw) | hend) | hobs
     · subst event;cases hm
     · obtain ⟨thread,ht⟩:=(e.execution.event_mem event).mp hraw
-      obtain ⟨d,hd,ha,hfinal⟩:=complete_thread_data p profile thread
+      obtain ⟨d,hd,ha,hfinal⟩:=complete_thread_data (initial:=initial) p profile thread
         (e.execution.oracle thread) (e.execution.steps thread) (complete thread)
       have hf : e.execution.finalState thread=d.final p thread := hfinal
-      change event ∈ (runState p profile thread (e.execution.oracle thread) (e.execution.steps thread)).events at ht
+      change event ∈ (runState (initial:=initial) p profile thread (e.execution.oracle thread) (e.execution.steps thread)).events at ht
       rw [hfinal,final_events p thread d hd] at ht
       simp only [ThreadData.events,List.mem_append,List.mem_singleton] at ht
       rcases ht with ((hstart | hparam)|hactive)|hexit
@@ -174,9 +180,9 @@ theorem complete_event_memory_cases (p : Params) (profile : MachineProfile) (ini
       subst event
       exact Or.inr (Or.inr ⟨site,hs,(Option.some.inj hm).symm,rfl⟩)
 
-theorem global_byte_not_parameter (p : Params) (address : ByteAddress) (byte : PhysicalByte)
+theorem global_byte_not_parameter {initial : InitialMemory} (p : Params) (address : ByteAddress) (byte : PhysicalByte)
     (hspace : address.space=.global p.launch.device)
-    (h : (memory p).layout address=some byte) : byte.allocation≠2 := by
+    (h : (memory (initial:=initial) p).layout address=some byte) : byte.allocation≠2 := by
   simp only [memory,hspace] at h
   split at h
   · split at h
@@ -186,14 +192,14 @@ theorem global_byte_not_parameter (p : Params) (address : ByteAddress) (byte : P
       · cases h
   · cases h
 
-theorem actual_global4_shape (p : Params) (thread : ThreadCoord (geometry p))
+theorem actual_global4_shape {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (raw : BitVec 64) (value : ℝ) (access : MemoryAccess SymbolicByte)
-    (h : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
+    (h : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 value⟩ 4=.ok access) :
     access.footprint.space=.global p.launch.device ∧ access.footprint.size=4 ∧
       access.footprint.base.toNat%4=0 := by
   obtain ⟨address,hr,hs,hbase,hsize,_,_,_,halign,_⟩ :=
-    MachineState.makeMemoryAccess_sound (memory p) ((geometry p).threadId thread) .global raw
+    MachineState.makeMemoryAccess_sound (memory (initial:=initial) p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 value⟩ 4 access h
   have hm:=congrArg (Option.map ByteAddress.space) hr
   change some (MemorySpace.global p.launch.device)=some address.space at hm
@@ -206,16 +212,16 @@ theorem complete_write_global_access (p : Params) (profile : MachineProfile) (in
     (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
     (h : (e.toGraph rf co sc).toByteGraph.writes id byte value) :
     ∃ (thread : ThreadCoord (geometry p)) (d : ThreadData) (x : ℝ)
-      (read write : MemoryAccess SymbolicByte),d.valid p thread ∧ d.oracleAnswers (e.execution.oracle thread) ∧ d.outcome=.active x read write ∧
+      (read write : MemoryAccess SymbolicByte),d.valid (initial:=initial) p thread ∧ d.launchAndQueries (initial:=initial) p (e.execution.oracle thread) ∧ d.outcome=.active x read write ∧
       e.execution.finalState thread=d.final p thread ∧
       (e.toGraph rf co sc).event? id=some (outputEvent p thread write) ∧
-      MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+      MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
         (d.yptr+BitVec.ofNat 64 ((indexWord p thread).toNat*4))
         ⟨4,by decide,realBytes .f32 (d.alpha*x+d.beta)⟩ 4=.ok write ∧
-      write.atPhysical (memory p).layout byte value := by
+      write.atPhysical (memory (initial:=initial) p).layout byte value := by
   obtain ⟨op,hm,access,hw,hphysical⟩:=h
   change (e.toGraph rf co sc).memory? id=some op at hm
-  change access.atPhysical (memory p).layout byte value at hphysical
+  change access.atPhysical (memory (initial:=initial) p).layout byte value at hphysical
   rcases complete_event_memory_cases p profile initial e complete rf co sc id op hm with
     ⟨thread,slot,answer,rfl⟩ | ⟨thread,d,hd,ha,hfinal,x,read,write,ho,hkind⟩ | ⟨site,hs,rfl,he⟩
   · cases hw
@@ -237,13 +243,13 @@ theorem complete_parameter_unwritten (p : Params) (profile : MachineProfile) (in
   intro hw
   obtain ⟨thread,d,x,read,write,hd,ha,ho,hfinal,he,hwrite,hphysical⟩ :=
     complete_write_global_access p profile initial e complete rf co sc id ⟨2,offset⟩ value hw
-  have hshape:=actual_global4_shape p thread _ (d.alpha*x+d.beta) write hwrite
+  have hshape:=actual_global4_shape (initial:=initial) p thread _ (d.alpha*x+d.beta) write hwrite
   obtain ⟨address,hvalue,hlayout⟩:=hphysical
   have hc : write.footprint.contains address := by
     by_contra hn
     simp [MemoryAccess.atAddress,hn] at hvalue
   have hs : address.space=.global p.launch.device := hc.1.trans hshape.1
-  exact global_byte_not_parameter p address ⟨2,offset⟩ hs hlayout rfl
+  exact global_byte_not_parameter (initial:=initial) p address ⟨2,offset⟩ hs hlayout rfl
 
 theorem complete_parameter_untainted (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (complete : e.execution.Complete)
@@ -271,7 +277,7 @@ theorem complete_exit_event_for_data (p : Params) (profile : MachineProfile) (in
     (e : ObservedExecution (kernel p profile initial))
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
-    (thread : ThreadCoord (geometry p)) (d : ThreadData) (hd : d.valid p thread)
+    (thread : ThreadCoord (geometry p)) (d : ThreadData) (hd : d.valid (initial:=initial) p thread)
     (hfinal : e.execution.finalState thread=d.final p thread) :
     ∃ id,(e.toGraph rf co sc).event? id=some (exitEvent p thread d.exitInstruction) := by
   have ht : exitEvent p thread d.exitInstruction ∈ e.execution.threadEvents thread := by
@@ -353,13 +359,13 @@ theorem write_cause_to_observer (p : Params) (profile : MachineProfile) (initial
 #print axioms write_cause_to_observer
 
 
-theorem parameter_access_allocation (p : Params) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot) (byte : PhysicalByte)
+theorem parameter_access_allocation {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
+    (slot : ParameterSlot) (answer : ParameterArgument slot) (byte : PhysicalByte)
     (value : SymbolicByte)
-    (h : (parameterAccess p slot answer.encoded answer.size).atPhysical (memory p).layout byte value) :
+    (h : (parameterAccess p slot answer.encoded answer.size).atPhysical (memory (initial:=initial) p).layout byte value) :
     byte.allocation=2 := by
   obtain ⟨i,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp h
-  have hr:=parameter_byte_resolves p slot answer.encoded answer.size i
+  have hr:=parameter_byte_resolves (initial:=initial) p slot answer.encoded answer.size i
   exact congrArg PhysicalByte.allocation (Option.some.inj (hl.symm.trans hr))
 
 section MemoryRegime
@@ -373,7 +379,7 @@ local notation "cause" => ExecutionGraph.wgmmaAwareCause (e.toGraph rf co sc) ba
 include complete
 
 theorem parameter_operation_no_race (id : Nat) (thread : ThreadCoord (geometry p))
-    (slot : ParameterSlot) (answer : ParameterAnswer slot)
+    (slot : ParameterSlot) (answer : ParameterArgument slot)
     (hm : (g).memory? id=some (parameterOperation p thread slot answer)) :
     ∀ other,¬(g).toByteGraph.dataRace (g).po cause id other ∧
       ¬(g).toByteGraph.dataRace (g).po cause other id := by
@@ -388,7 +394,7 @@ theorem parameter_operation_no_race (id : Nat) (thread : ThreadCoord (geometry p
     have heq:=Option.some.inj (hop.symm.trans hm)
     subst operation
     cases hread
-    have hb:=parameter_access_allocation p thread slot answer byte readValue hphysical
+    have hb:=parameter_access_allocation (initial:=initial) p thread slot answer byte readValue hphysical
     rcases byte with ⟨allocation,offset⟩
     change allocation=2 at hb
     subst allocation
@@ -414,7 +420,7 @@ theorem observer_operation_no_race (id : Nat) (site : GlobalObservationSite)
     have heq:=Option.some.inj (hop.symm.trans hm)
     subst operation
     cases hread
-    have hb:=observer_access_physical_unique (memory p).layout site (e.observed site.physical)
+    have hb:=observer_access_physical_unique (memory (initial:=initial) p).layout site (e.observed site.physical)
       byte readValue (e.domain.resolved site hs) hphysical
     rw [hb.1] at hw ⊢
     exact write_cause_to_observer p profile initial e complete rf co sc barriers mbarriers
@@ -434,7 +440,7 @@ theorem complete_operation_memory_regime (id : Nat) (op : MemoryOperation Symbol
     have hvalid:=hd.2.2.2.2.2
     rw [ho] at hvalid
     rcases hkind with ⟨rfl,he⟩ | ⟨rfl,he⟩
-    · have hshape:=actual_global4_shape p thread _ x read hvalid.2.1
+    · have hshape:=actual_global4_shape (initial:=initial) p thread _ x read hvalid.2.1
       constructor
       · simp [inputOperation,MemoryOperation.wellFormed,MemoryAttributes.wellFormed]
       · intro access h
@@ -442,7 +448,7 @@ theorem complete_operation_memory_regime (id : Nat) (op : MemoryOperation Symbol
         · have heq : access=read := (Option.some.inj hr).symm
           subst access;exact hshape.2
         · cases hw
-    · have hshape:=actual_global4_shape p thread _ (d.alpha*x+d.beta) write hvalid.2.2
+    · have hshape:=actual_global4_shape (initial:=initial) p thread _ (d.alpha*x+d.beta) write hvalid.2.2
       constructor
       · simp [outputOperation,MemoryOperation.wellFormed,MemoryAttributes.wellFormed]
       · intro access h
@@ -467,173 +473,6 @@ end MemoryRegime
 #print axioms complete_no_mixed_size_race
 
 
-theorem consistent_parameter_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (slot : ParameterSlot) :
-    ∃ (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot),
-      e.execution.oracle thread slot.val=.scalar value ∧
-      (slotType slot).accepts value ∧ encodeMemoryValue (slotType slot) value=some encoded ∧
-      ∀ i : Fin encoded.size,encoded.bytes i=initial ⟨2,slotOffset slot+i.val⟩ := by
-  obtain ⟨w,hw⟩:=consistent.witness
-  have hnomixed:=complete_no_mixed_size_race p profile initial e complete w.rf w.co w.sc w.barriers w.mbarriers
-  have laws:=hw.enabled_memory_laws hnomixed
-  obtain ⟨value,encoded,hsize,id,ho,ht,he,hid,hreads⟩ :=
-    complete_parameter_read_in_graph p profile initial e consistent.1 complete w.rf w.co w.sc thread slot
-  refine ⟨value,encoded,hsize,ho,ht,he,?_⟩
-  intro i
-  have huntainted:=complete_parameter_untainted p profile initial e complete w.rf w.co w.sc
-    (w.cause e) (slotOffset slot+i.val) id
-  exact ByteGraph.observer_value_of_no_write (w.graph e).toByteGraph (w.graph e).po (w.cause e)
-    laws.sources laws.values id ⟨2,slotOffset slot+i.val⟩ (encoded.bytes i) (hreads i) huntainted
-    (fun write written=>complete_parameter_unwritten p profile initial e complete w.rf w.co w.sc
-      (slotOffset slot+i.val) write written)
-
-theorem pre_parameter_x (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
-    (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (i : Fin 8) :
-    initial ⟨2,i.val⟩=integerBytes 8 p.x i := by
-  have hi:=i.isLt
-  have h:=pre.parameterBytes ⟨i.val,by omega⟩
-  simpa [parameterByte,hi] using h
-
-theorem pre_parameter_y (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
-    (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (i : Fin 8) :
-    initial ⟨2,8+i.val⟩=integerBytes 8 p.y i := by
-  have hi:=i.isLt
-  have h8 : ¬8+i.val<8:=by omega
-  have h16 : 8+i.val<16:=by omega
-  have h:=pre.parameterBytes ⟨8+i.val,by omega⟩
-  simpa [parameterByte,h8,h16] using h
-
-theorem pre_parameter_n (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
-    (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (i : Fin 4) :
-    initial ⟨2,16+i.val⟩=integerBytes 4 p.n i := by
-  have hi:=i.isLt
-  have h8 : ¬16+i.val<8:=by omega
-  have h16 : ¬16+i.val<16:=by omega
-  have h20 : 16+i.val<20:=by omega
-  have h:=pre.parameterBytes ⟨16+i.val,by omega⟩
-  simpa [parameterByte,h8,h16,h20] using h
-
-theorem pre_parameter_alpha (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
-    (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (i : Fin 4) :
-    initial ⟨2,20+i.val⟩=realBytes .f32 alpha i := by
-  have hi:=i.isLt
-  have h8 : ¬20+i.val<8:=by omega
-  have h16 : ¬20+i.val<16:=by omega
-  have h20 : ¬20+i.val<20:=by omega
-  have h24 : 20+i.val<24:=by omega
-  have h:=pre.parameterBytes ⟨20+i.val,by omega⟩
-  have heq : initial ⟨2,20+i.val⟩=realBytes .f32 alpha ⟨i.val,by change i.val<4;exact i.isLt⟩ := by
-    simpa [parameterByte,h8,h16,h20,h24] using h
-  exact heq.trans (congrArg (realBytes .f32 alpha) (Fin.ext rfl))
-
-theorem pre_parameter_beta (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
-    (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (i : Fin 4) :
-    initial ⟨2,24+i.val⟩=realBytes .f32 beta i := by
-  have hi:=i.isLt
-  have h8 : ¬24+i.val<8:=by omega
-  have h16 : ¬24+i.val<16:=by omega
-  have h20 : ¬24+i.val<20:=by omega
-  have h24 : ¬24+i.val<24:=by omega
-  have h:=pre.parameterBytes ⟨24+i.val,by omega⟩
-  have heq : initial ⟨2,24+i.val⟩=realBytes .f32 beta ⟨i.val,by change i.val<4;exact i.isLt⟩ := by
-    simpa [parameterByte,h8,h16,h20,h24] using h
-  exact heq.trans (congrArg (realBytes .f32 beta) (Fin.ext rfl))
-
-theorem consistent_parameter_x (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 0=.scalar (.bits 64 p.x) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 0
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.x := by
-    apply integerBytes_injective 8
-    intro i
-    have h : integerBytes 8 bits i=initial ⟨2,i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_x p initial xs alpha beta pre i)
-  simpa [hvalue] using ho
-
-theorem consistent_parameter_y (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 1=.scalar (.bits 64 p.y) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 1
-  obtain ⟨bits,rfl⟩:=unsigned64_shape value ht
-  change some (⟨8,by decide,integerBytes 8 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.y := by
-    apply integerBytes_injective 8
-    intro i
-    have h : integerBytes 8 bits i=initial ⟨2,8+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_y p initial xs alpha beta pre i)
-  simpa [hvalue] using ho
-
-theorem consistent_parameter_n (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 2=.scalar (.bits 32 p.n) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 2
-  obtain ⟨bits,rfl⟩:=unsigned32_shape value ht
-  change some (⟨4,by decide,integerBytes 4 bits⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : bits=p.n := by
-    apply integerBytes_injective 4
-    intro i
-    have h : integerBytes 4 bits i=initial ⟨2,16+i.val⟩ := by simpa [slotOffset] using hbytes i
-    exact h.trans (pre_parameter_n p initial xs alpha beta pre i)
-  simpa [hvalue] using ho
-
-theorem consistent_parameter_alpha (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 3=.scalar (.real .f32 alpha) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 3
-  obtain ⟨x,rfl⟩:=real32_shape value ht
-  change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : x=alpha := by
-    apply represented_real_unique .f32 (realBytes .f32 x) x alpha
-    · exact realBytes_represents _ _
-    · intro i
-      have h : realBytes .f32 x i=initial ⟨2,20+i.val⟩ := by simpa [slotOffset] using hbytes i
-      exact h.trans (pre_parameter_alpha p initial xs alpha beta pre i)
-  simpa [hvalue] using ho
-
-theorem consistent_parameter_beta (p : Params) (profile : MachineProfile) (initial : InitialMemory)
-    (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
-    (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
-    (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) :
-    e.execution.oracle thread 4=.scalar (.real .f32 beta) := by
-  obtain ⟨value,encoded,hsize,ho,ht,he,hbytes⟩ :=
-    consistent_parameter_bytes p profile initial e consistent complete thread 4
-  obtain ⟨x,rfl⟩:=real32_shape value ht
-  change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
-  cases he
-  have hvalue : x=beta := by
-    apply represented_real_unique .f32 (realBytes .f32 x) x beta
-    · exact realBytes_represents _ _
-    · intro i
-      have h : realBytes .f32 x i=initial ⟨2,24+i.val⟩ := by simpa [slotOffset] using hbytes i
-      exact h.trans (pre_parameter_beta p initial xs alpha beta pre i)
-  simpa [hvalue] using ho
-#print axioms consistent_parameter_bytes
-#print axioms consistent_parameter_x
-#print axioms consistent_parameter_y
-#print axioms consistent_parameter_n
-#print axioms consistent_parameter_alpha
-#print axioms consistent_parameter_beta
-
-
 theorem scalar_bits_injective (width : Nat) : Function.Injective (Scalar.bits width) := by
   intro a b h
   cases h
@@ -643,33 +482,29 @@ theorem scalar_real_injective (format : FloatFormat) : Function.Injective (Scala
   cases h
   rfl
 
+theorem data_parameters_of_sources (p : Params) (initial : InitialMemory)
+    (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
+    (thread : ThreadCoord (geometry p)) (data : ThreadData)
+    (valid : data.valid (initial:=initial) p thread)
+    (sources : ∀ slot,argumentSource (initial:=initial) p slot (data.answers slot)) :
+    data.xptr=p.x ∧ data.yptr=p.y ∧ data.n=p.n ∧ data.alpha=alpha ∧ data.beta=beta := by
+  have same (slot : ParameterSlot) :
+      (data.answers slot).value=(parameterArguments p alpha beta slot).value :=
+    congrArg Prod.fst (Option.some.inj ((sources slot).symm.trans
+      (pre_argument_source p initial xs alpha beta pre slot)))
+  exact ⟨scalar_bits_injective 64 (valid.1.symm.trans (same 0)),
+    scalar_bits_injective 64 (valid.2.1.symm.trans (same 1)),
+    scalar_bits_injective 32 (valid.2.2.1.symm.trans (same 2)),
+    scalar_real_injective .f32 (valid.2.2.2.1.symm.trans (same 3)),
+    scalar_real_injective .f32 (valid.2.2.2.2.1.symm.trans (same 4))⟩
+
 theorem consistent_data_parameters (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p))
-    (d : ThreadData) (hd : d.valid p thread) (ha : d.oracleAnswers (e.execution.oracle thread)) :
+    (d : ThreadData) (hd : d.valid (initial:=initial) p thread) (ha : d.launchAndQueries (initial:=initial) p (e.execution.oracle thread)) :
     d.xptr=p.x ∧ d.yptr=p.y ∧ d.n=p.n ∧ d.alpha=alpha ∧ d.beta=beta := by
-  refine ⟨?_,?_,?_,?_,?_⟩
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha.1 0).trans (congrArg OracleValue.scalar hd.1)).symm.trans
-      (consistent_parameter_x p profile initial xs alpha beta pre e consistent complete thread)
-  · apply scalar_bits_injective 64
-    apply OracleValue.scalar.inj
-    exact ((ha.1 1).trans (congrArg OracleValue.scalar hd.2.1)).symm.trans
-      (consistent_parameter_y p profile initial xs alpha beta pre e consistent complete thread)
-  · apply scalar_bits_injective 32
-    apply OracleValue.scalar.inj
-    exact ((ha.1 2).trans (congrArg OracleValue.scalar hd.2.2.1)).symm.trans
-      (consistent_parameter_n p profile initial xs alpha beta pre e consistent complete thread)
-  · apply scalar_real_injective .f32
-    apply OracleValue.scalar.inj
-    exact ((ha.1 3).trans (congrArg OracleValue.scalar hd.2.2.2.1)).symm.trans
-      (consistent_parameter_alpha p profile initial xs alpha beta pre e consistent complete thread)
-  · apply scalar_real_injective .f32
-    apply OracleValue.scalar.inj
-    exact ((ha.1 4).trans (congrArg OracleValue.scalar hd.2.2.2.2.1)).symm.trans
-      (consistent_parameter_beta p profile initial xs alpha beta pre e consistent complete thread)
+  exact data_parameters_of_sources p initial xs alpha beta pre thread d hd ha.1
 
 def elementAddress (p : Params) (buffer : Buffer) (i : Nat) : BitVec 64 :=
   p.pointer buffer+BitVec.ofNat 64 (4*i)
@@ -696,7 +531,7 @@ theorem buffer_byte_address (p : Params) (buffer : Buffer) (i : Fin p.n.toNat) (
 theorem pre_buffer_layout (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
     (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (buffer : Buffer)
     (delta : Nat) (hdelta : delta<4*p.n.toNat) :
-    (memory p).layout ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+delta)⟩=
+    (memory (initial:=initial) p).layout ⟨.global p.launch.device,BitVec.ofNat 64 ((p.pointer buffer).toNat+delta)⟩=
       some ⟨allocation buffer,delta⟩ := by
   have hn:=pre.noWrap buffer
   have hmod : ((p.pointer buffer).toNat+delta)%18446744073709551616=(p.pointer buffer).toNat+delta :=
@@ -716,7 +551,7 @@ theorem pre_buffer_layout (p : Params) (initial : InitialMemory) (xs : Fin p.n.t
 theorem buffer_byte_resolves (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
     (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (buffer : Buffer)
     (i : Fin p.n.toNat) (value : ℝ) (j : Fin 4) :
-    (memory p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)=
+    (memory (initial:=initial) p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)=
       some ⟨allocation buffer,4*i.val+j.val⟩ := by
   rw [buffer_byte_address]
   simpa only [Nat.add_assoc] using pre_buffer_layout p initial xs alpha beta pre buffer (4*i.val+j.val)
@@ -730,10 +565,10 @@ theorem buffer_byte_resolves (p : Params) (initial : InitialMemory) (xs : Fin p.
 theorem buffer_access_valid (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
     (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (thread : ThreadCoord (geometry p))
     (buffer : Buffer) (i : Fin p.n.toNat) (value : ℝ) :
-    MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
       (elementAddress p buffer i.val) ⟨4,by decide,realBytes .f32 value⟩ 4=
       .ok (bufferAccess p buffer i value (pre.noWrap buffer)) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .global
+  apply MachineState.makeMemoryAccess_of_valid (memory (initial:=initial) p) ((geometry p).threadId thread) .global
     (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       geometry,LaunchGeometry.threadId]
@@ -750,7 +585,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory) (xs : Fin p.n
       AddressWidths.forSpace,truncate64,geometry,LaunchGeometry.threadId,Footprint.byteAt,
       BitVec.add_def,hj64]
   · intro j
-    change ((memory p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)).isSome=true
+    change ((memory (initial:=initial) p).layout ((bufferAccess p buffer i value (pre.noWrap buffer)).footprint.byteAt j)).isSome=true
     rw [buffer_byte_resolves p initial xs alpha beta pre buffer i value j];rfl
 
 theorem active_index_lt (p : Params) (thread : ThreadCoord (geometry p))
@@ -766,7 +601,7 @@ theorem consistent_active_accesses (p : Params) (profile : MachineProfile) (init
     (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.valid p thread) (ha : d.oracleAnswers (e.execution.oracle thread))
+    (hd : d.valid (initial:=initial) p thread) (ha : d.launchAndQueries (initial:=initial) p (e.execution.oracle thread))
     (x : ℝ) (read write : MemoryAccess SymbolicByte) (ho : d.outcome=.active x read write) :
     ∃ hi : index p thread<p.n.toNat,
       read=bufferAccess p .x ⟨index p thread,hi⟩ x (pre.noWrap .x) ∧
@@ -780,14 +615,14 @@ theorem consistent_active_accesses (p : Params) (profile : MachineProfile) (init
   have hword : (indexWord p thread).toNat=index p thread :=
     index_word_no_wrap p thread pre.indexNoWrap
   refine ⟨hindex,?_,?_⟩
-  · have hactual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+  · have hactual : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
         (elementAddress p .x (index p thread)) ⟨4,by decide,realBytes .f32 x⟩ 4=.ok read := by
       simpa only [hx,hword,elementAddress,Params.pointer,Nat.mul_comm] using hv.2.1
     exact Except.ok.inj (hactual.symm.trans (buffer_access_valid p initial xs alpha beta pre thread
       .x ⟨index p thread,hindex⟩ x))
   · have hwrite:=hv.2.2
     rw [halpha,hbeta] at hwrite
-    have hactual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
+    have hactual : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
         (elementAddress p .y (index p thread)) ⟨4,by decide,realBytes .f32 (alpha*x+beta)⟩ 4=.ok write := by
       simpa only [hy,hword,halpha,hbeta,elementAddress,Params.pointer,Nat.mul_comm] using hwrite
     exact Except.ok.inj (hactual.symm.trans (buffer_access_valid p initial xs alpha beta pre thread
@@ -800,7 +635,7 @@ theorem consistent_active_accesses (p : Params) (profile : MachineProfile) (init
 theorem buffer_access_physical (p : Params) (initial : InitialMemory) (xs : Fin p.n.toNat → ℝ)
     (alpha beta : ℝ) (pre : Pre p initial xs alpha beta) (buffer : Buffer)
     (i : Fin p.n.toNat) (x : ℝ) (byte : PhysicalByte) (value : SymbolicByte)
-    (h : (bufferAccess p buffer i x (pre.noWrap buffer)).atPhysical (memory p).layout byte value) :
+    (h : (bufferAccess p buffer i x (pre.noWrap buffer)).atPhysical (memory (initial:=initial) p).layout byte value) :
     ∃ j : Fin 4,byte=⟨allocation buffer,4*i.val+j.val⟩ ∧ value=realBytes .f32 x j := by
   obtain ⟨j,hl,hv⟩:=(MemoryAccess.atPhysical_iff_index _ _ _ _).mp h
   have hr:=buffer_byte_resolves p initial xs alpha beta pre buffer i x j
@@ -852,7 +687,7 @@ theorem complete_input_event_for_data (p : Params) (profile : MachineProfile) (i
     (e : ObservedExecution (kernel p profile initial))
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
-    (thread : ThreadCoord (geometry p)) (d : ThreadData) (hd : d.valid p thread)
+    (thread : ThreadCoord (geometry p)) (d : ThreadData) (hd : d.valid (initial:=initial) p thread)
     (hfinal : e.execution.finalState thread=d.final p thread)
     (x : ℝ) (read write : MemoryAccess SymbolicByte) (ho : d.outcome=.active x read write) :
     ∃ id,(e.toGraph rf co sc).event? id=some (inputEvent p thread read) := by
@@ -868,7 +703,7 @@ theorem consistent_input_value (p : Params) (profile : MachineProfile) (initial 
     (xs : Fin p.n.toNat → ℝ) (alpha beta : ℝ) (pre : Pre p initial xs alpha beta)
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (d : ThreadData)
-    (hd : d.valid p thread) (ha : d.oracleAnswers (e.execution.oracle thread))
+    (hd : d.valid (initial:=initial) p thread) (ha : d.launchAndQueries (initial:=initial) p (e.execution.oracle thread))
     (hfinal : e.execution.finalState thread=d.final p thread)
     (x : ℝ) (read write : MemoryAccess SymbolicByte) (ho : d.outcome=.active x read write) :
     ∃ hi : index p thread<p.n.toNat,x=xs ⟨index p thread,hi⟩ := by
@@ -909,9 +744,9 @@ theorem consistent_thread_active_data (p : Params) (profile : MachineProfile) (i
     (e : ObservedExecution (kernel p profile initial)) (consistent : Consistent e)
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (hi : index p thread<p.n.toNat) :
     ∃ (d : ThreadData) (x : ℝ) (read write : MemoryAccess SymbolicByte),
-      d.valid p thread ∧ d.oracleAnswers (e.execution.oracle thread) ∧
+      d.valid (initial:=initial) p thread ∧ d.launchAndQueries (initial:=initial) p (e.execution.oracle thread) ∧
       e.execution.finalState thread=d.final p thread ∧ d.outcome=.active x read write := by
-  obtain ⟨d,hd,ha,hfinal⟩:=complete_thread_data p profile thread
+  obtain ⟨d,hd,ha,hfinal⟩:=complete_thread_data (initial:=initial) p profile thread
     (e.execution.oracle thread) (e.execution.steps thread) (complete thread)
   obtain ⟨_,_,hn,_,_⟩:=consistent_data_parameters p profile initial xs alpha beta pre e consistent complete thread d hd ha
   cases ho : d.outcome with
@@ -1034,8 +869,8 @@ theorem output_observer_read (p : Params) (profile : MachineProfile) (initial : 
   refine ⟨op,?_,access,hr,?_⟩
   · change e.events[id]?.bind Event.memory?=some op
     rw [hid];exact hm
-  · change access.atPhysical (memory p).layout ⟨1,4*index p thread+j.val⟩ (e.observed ⟨1,4*index p thread+j.val⟩)
-    change access.atPhysical (memory p).layout site.physical (e.observed site.physical) at hphysicalRead
+  · change access.atPhysical (memory (initial:=initial) p).layout ⟨1,4*index p thread+j.val⟩ (e.observed ⟨1,4*index p thread+j.val⟩)
+    change access.atPhysical (memory (initial:=initial) p).layout site.physical (e.observed site.physical) at hphysicalRead
     simpa only [hphysical] using hphysicalRead
 
 theorem consistent_output_bytes (p : Params) (profile : MachineProfile) (initial : InitialMemory)
