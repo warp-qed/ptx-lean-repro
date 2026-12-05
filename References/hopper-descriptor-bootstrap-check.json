@@ -1,0 +1,395 @@
+{
+  "status": "checked_actual_descriptor_bootstrap_diagnostic_without_Consistent_or_counterexample",
+  "checked_at_utc": "2026-12-05T19:41:05.729630+00:00",
+  "host": "hina",
+  "lean_version": "4.35.0",
+  "base_public_commit": "2e7933f8b38882ab9495fef058bf30090e58bc5e",
+  "original_Pre_Post_PTX_and_runtime_semantics_unchanged": true,
+  "ordinary_descriptor_Oracle_retained": true,
+  "direct_entry_ld_param_retained": true,
+  "candidate_scope": "Original Hopper T=2 launch; alternative f32 TMA descriptors are Oracle choices only; initial host descriptor bytes remain original f16; not an accepted Consistent execution",
+  "proved": [
+    "original Pre instance with A=B=ones",
+    "actual four TMA transfers, initialization, two iterations, output stores and ret",
+    "actual Complete and FaultFree, producer88 steps and consumers79",
+    "actual async four-byte TMA A1 write [4096,4100) and first async WGMMA B read [4098,4100) in SAME execution and arbitrary observed graph over it",
+    "overlap and actual physical conflict at allocation6 byte4098; nonuniform footprints and no moral strength for the pair",
+    "no observation-order prefix from either weak async endpoint",
+    "exhaustive original cause alternatives reduce to forward/reverse actual base paths or forward actual TMA acquiring-completion publication"
+  ],
+  "not_proved": [
+    "absence of the remaining base paths",
+    "absence of the actual TMA acquiring-completion publication path",
+    "valid simultaneous matching of all22 CandidateConstraints",
+    "Consistent for the diagnostic candidate",
+    "observer Post failure",
+    "kernel,model,paper or hardware counterexample",
+    "Hopper universal Post or joint nonvacuity"
+  ],
+  "counted_as_additional_migrated_kernel": false,
+  "original_22_constraints_unchanged": true,
+  "no_new_tests_or_Observer_proofs": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": {
+    "Common/PTX/AsyncWeakMemoryRules.lean": "b0fdea466668e513066f234aa30237aabf104b1f137cc0a9c81a1be0b553c914",
+    "Common/PTX/ProxyBasePathRules.lean": "5982c1b12bfcb6f4d77c648fb043bdfefd5e446a930d38c672efbc40c6da671a",
+    "Common/PTX/TmaElementForwardRules.lean": "793181f8388ff54ad77c25ea1ebb898d0c4e1d14a224479ddf721526f248b66b",
+    "Common/PTX/WgmmaSharedReadRules.lean": "a724b339d101e1a15a86f31391c332b1a0e99bcef65bbb99681baf225663949b",
+    "Kernels/HopperMatmul/DescriptorBootstrapBaseCauseProof.lean": "de9ae4c2325f00690822d15d46499a80bb8307b8bac7da57ad506772719bcd83",
+    "Kernels/HopperMatmul/DescriptorBootstrapBaseProof.lean": "e6b7f7648dd6b9ad9c346b6ca468a7f10a4cd9fb1c4284ac301424fa796e0fc4",
+    "Kernels/HopperMatmul/DescriptorBootstrapCauseProof.lean": "5b4f646a3730c2dfad53373c7a49cb7c5ce276fbb699abfd50d8b1cc0fd6bda0",
+    "Kernels/HopperMatmul/DescriptorBootstrapCauseReductionProof.lean": "3b7b1b91307b820691b31725484f4652285efaed82bd98b583407c69477307b2",
+    "Kernels/HopperMatmul/DescriptorBootstrapConflictProof.lean": "c1465b39ec16d5489ac7fe83a06ef8cc36c7d183bcd3a9eeab3e6ebd6aa7d38f",
+    "Kernels/HopperMatmul/DescriptorBootstrapElementProof.lean": "5533edfd739ff1e6650e91fb8fe74bdf3ed212f3efe58b030adf630c04ceeb7a",
+    "Kernels/HopperMatmul/DescriptorBootstrapExecutionProof.lean": "66b98ceee9290d5695bc4d33ea47aa28ae1b4eeb2bc76974dc30bc0763b67e51",
+    "Kernels/HopperMatmul/DescriptorBootstrapInitializationProof.lean": "de5f8197539026064c86615db267dc8c5e8f1653f89f4ee3bd830d433079a868",
+    "Kernels/HopperMatmul/DescriptorBootstrapLoopProof.lean": "80a9830ea2d1b60398a0f16608f7ddcd8373a37c3ef0b4f22c807ca6dff60964",
+    "Kernels/HopperMatmul/DescriptorBootstrapOracleProof.lean": "68ea0be1ebdac93c91b4e13e8e41eff1e1b651dd56aa341280d40ac3aa6c960c",
+    "Kernels/HopperMatmul/DescriptorBootstrapPairProof.lean": "03dfc8b7f50d7afcda19f5e969a2ae4d44411da9c502e55c0eb7840495006bd7",
+    "Kernels/HopperMatmul/DescriptorBootstrapPrefillProof.lean": "88356601933f3ec366c578fb200e0c8529eaf01b983737007ef51d254335680a",
+    "Kernels/HopperMatmul/DescriptorBootstrapReadExecutionProof.lean": "6c7c9cc6348c48b6a49e5b4a88430b6e326e39bfcadea92748b11376bc084055",
+    "Kernels/HopperMatmul/DescriptorBootstrapReadProof.lean": "6c81ae660e485f28038de5be9d5c5fe1dd669ca90765817d52874b7cf326112a",
+    "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean": "11e9a365f0e7f03b2c0ed1777c3b8cc6578fdda84e612123f21eb4c218f8b840",
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean": "12a2fe8b1af251cdc2f6a64aab398c0f28d81a0bae05ab3ab4294490d9ea791b",
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": "c6d5d5dd79a5c7683cf0426d2e9999253f1e5977572325f9e2b58668184f20b2",
+    "Audit.lean": "fb55ff56493852b83bda12ab51a930771d3508529b2f23b770d03f6cd7b434af"
+  },
+  "last_successful_compile_stage": {
+    "Common/PTX/AsyncWeakMemoryRules.lean": 1343,
+    "Common/PTX/ProxyBasePathRules.lean": 1346,
+    "Common/PTX/TmaElementForwardRules.lean": 1325,
+    "Common/PTX/WgmmaSharedReadRules.lean": 1339,
+    "Kernels/HopperMatmul/DescriptorBootstrapBaseCauseProof.lean": 1346,
+    "Kernels/HopperMatmul/DescriptorBootstrapBaseProof.lean": 1325,
+    "Kernels/HopperMatmul/DescriptorBootstrapCauseProof.lean": 1343,
+    "Kernels/HopperMatmul/DescriptorBootstrapCauseReductionProof.lean": 1344,
+    "Kernels/HopperMatmul/DescriptorBootstrapConflictProof.lean": 1342,
+    "Kernels/HopperMatmul/DescriptorBootstrapElementProof.lean": 1326,
+    "Kernels/HopperMatmul/DescriptorBootstrapExecutionProof.lean": 1335,
+    "Kernels/HopperMatmul/DescriptorBootstrapInitializationProof.lean": 1331,
+    "Kernels/HopperMatmul/DescriptorBootstrapLoopProof.lean": 1335,
+    "Kernels/HopperMatmul/DescriptorBootstrapOracleProof.lean": 1329,
+    "Kernels/HopperMatmul/DescriptorBootstrapPairProof.lean": 1341,
+    "Kernels/HopperMatmul/DescriptorBootstrapPrefillProof.lean": 1330,
+    "Kernels/HopperMatmul/DescriptorBootstrapReadExecutionProof.lean": 1340,
+    "Kernels/HopperMatmul/DescriptorBootstrapReadProof.lean": 1339,
+    "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean": 1328,
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean": 1338,
+    "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean": 1337
+  },
+  "positive_delta_chain": [
+    {
+      "stage": 1325,
+      "receipt_sha256": "57486c20facbf49f366bb38aa72a2510347c14c7792cb41ae5b5b5218bbe2d2c",
+      "finished_at_utc": "2026-12-05T16:46:26.590204+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/TmaElementForwardRules.lean",
+          "rc": 0,
+          "seconds": 3.4222937896847725
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapBaseProof.lean",
+          "rc": 0,
+          "seconds": 6.985243713483214
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.50809255242348
+        }
+      ]
+    },
+    {
+      "stage": 1326,
+      "receipt_sha256": "1372e8ca88f0be9637b7701afd44260971d054ae002ae56315e2fa8d18f8d558",
+      "finished_at_utc": "2026-12-05T16:47:26.761055+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapElementProof.lean",
+          "rc": 0,
+          "seconds": 2.8210556944832206
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 29.288614047691226
+        }
+      ]
+    },
+    {
+      "stage": 1328,
+      "receipt_sha256": "d62bb5bdc540e7069681cfa006fbab001f542fa0fdf9f4c009aebd9b0f1c0393",
+      "finished_at_utc": "2026-12-05T16:57:22.227264+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapTransferProof.lean",
+          "rc": 0,
+          "seconds": 9.688512047752738
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 34.50403132662177
+        }
+      ]
+    },
+    {
+      "stage": 1329,
+      "receipt_sha256": "8da6bf19bf0768036d9edd4c742a969a9e3e68be47b52943dd550f201974561f",
+      "finished_at_utc": "2026-12-05T16:58:08.100336+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapOracleProof.lean",
+          "rc": 0,
+          "seconds": 3.022874191403389
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.28983503766358
+        }
+      ]
+    },
+    {
+      "stage": 1330,
+      "receipt_sha256": "80c48935a9213e62c82d3da4c40f19dc852aa8f0c3a88a0b2933b875c4be4877",
+      "finished_at_utc": "2026-12-05T16:59:26.547383+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapPrefillProof.lean",
+          "rc": 0,
+          "seconds": 3.572989764623344
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.300472014583647
+        }
+      ]
+    },
+    {
+      "stage": 1331,
+      "receipt_sha256": "3c753a8223d0b0a462774d57dbcaa776e1215810b7e52ffde8f036b92404d2ae",
+      "finished_at_utc": "2026-12-05T17:04:10.842904+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapInitializationProof.lean",
+          "rc": 0,
+          "seconds": 7.9895405592396855
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 33.09489181637764
+        }
+      ]
+    },
+    {
+      "stage": 1335,
+      "receipt_sha256": "ecf3c186bda50f50f17ff10ce8fd03420c3b9b10d80150df1bcfd5a115495d02",
+      "finished_at_utc": "2026-12-05T17:08:17.429158+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapLoopProof.lean",
+          "rc": 0,
+          "seconds": 3.5227815471589565
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapExecutionProof.lean",
+          "rc": 0,
+          "seconds": 10.543249243870378
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.094737471081316
+        }
+      ]
+    },
+    {
+      "stage": 1337,
+      "receipt_sha256": "b47f697f09a5a5eb3ae15b320a847357c1eefcacc3180e846cf9d17e312bf1dd",
+      "finished_at_utc": "2026-12-05T19:24:57.675050+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWriteProof.lean",
+          "rc": 0,
+          "seconds": 2.418834396637976
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 41.76405588444322
+        }
+      ]
+    },
+    {
+      "stage": 1338,
+      "receipt_sha256": "818551866e68cc7f1f7a957a3d3759ffd20b423d12416072a708672dba4c447c",
+      "finished_at_utc": "2026-12-05T19:26:30.882896+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapWriteExecutionProof.lean",
+          "rc": 0,
+          "seconds": 14.955523415468633
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.639272548258305
+        }
+      ]
+    },
+    {
+      "stage": 1339,
+      "receipt_sha256": "b17e22951fc1abacf32c63ae397a412d803046904f405e2258ab5cacc134ecb3",
+      "finished_at_utc": "2026-12-05T19:28:05.754972+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/WgmmaSharedReadRules.lean",
+          "rc": 0,
+          "seconds": 2.6203642934560776
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadProof.lean",
+          "rc": 0,
+          "seconds": 2.320016202516854
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 34.60090627986938
+        }
+      ]
+    },
+    {
+      "stage": 1340,
+      "receipt_sha256": "94c0f55438b41eacfa13bdb4e026a19dd5d2122ef4d21820e2dfc124082ceab4",
+      "finished_at_utc": "2026-12-05T19:29:42.008503+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapReadExecutionProof.lean",
+          "rc": 0,
+          "seconds": 15.75038654729724
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 34.7029056660831
+        }
+      ]
+    },
+    {
+      "stage": 1341,
+      "receipt_sha256": "532ac5f582b2fe998caec03f93979b46147975ee71e0954b58ca84f3fb30b76f",
+      "finished_at_utc": "2026-12-05T19:31:56.971400+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapPairProof.lean",
+          "rc": 0,
+          "seconds": 2.6216504983603954
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.5976791838184
+        }
+      ]
+    },
+    {
+      "stage": 1342,
+      "receipt_sha256": "f3e8ccf18e3cb68ddb7dfaf3e7ab4ab00380cf886ce6f6b42ddc520b4f4c9ff0",
+      "finished_at_utc": "2026-12-05T19:33:22.248065+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapConflictProof.lean",
+          "rc": 0,
+          "seconds": 2.0195286301895976
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 31.73427896760404
+        }
+      ]
+    },
+    {
+      "stage": 1343,
+      "receipt_sha256": "aa06bfb039fe27c5c1d0c50a010a8bd167b853915fb7c11be805b96e83c5fc8e",
+      "finished_at_utc": "2026-12-05T19:35:47.868417+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/AsyncWeakMemoryRules.lean",
+          "rc": 0,
+          "seconds": 2.369831120595336
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.3184475796297193
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 35.458679848350585
+        }
+      ]
+    },
+    {
+      "stage": 1344,
+      "receipt_sha256": "d272431184c1dfe937d89e21571ebea96427cd10c13197edd8b614eccf1b156b",
+      "finished_at_utc": "2026-12-05T19:37:21.343877+00:00",
+      "phases": [
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapCauseReductionProof.lean",
+          "rc": 0,
+          "seconds": 2.4717200975865126
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.999666151590645
+        }
+      ]
+    },
+    {
+      "stage": 1346,
+      "receipt_sha256": "b0773a720766f187bb0eb017a546201e149ee4e5187a0347e8f888a83a881244",
+      "finished_at_utc": "2026-12-05T19:39:34.507593+00:00",
+      "phases": [
+        {
+          "source": "Common/PTX/ProxyBasePathRules.lean",
+          "rc": 0,
+          "seconds": 2.2693836940452456
+        },
+        {
+          "source": "Kernels/HopperMatmul/DescriptorBootstrapBaseCauseProof.lean",
+          "rc": 0,
+          "seconds": 2.2708173682913184
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 30.696625391952693
+        }
+      ]
+    }
+  ],
+  "regression_method": "Exact unchanged source AND transitive-dependency cache reuse from public stage1323 and subsequent successful delta checks; all-module theorem axiom Audit rerun at stage1346; not an empty-cache rebuild",
+  "older_nine_kernel_certificate_sources_and_dependencies_unchanged": true,
+  "existing_tests_unchanged": true,
+  "canonical_revalidation_pending": false,
+  "canonical_revalidation": {
+    "rc": 0,
+    "seconds": 32.84658053983003,
+    "finished_at_utc": "2026-12-05T19:41:40.071280+00:00",
+    "receipt_sha256": "0535b58cdb95851f0486e4ce4e0b6bae33500dc24c14fa7c1d8b8e2d07efa6fd",
+    "unapproved_axioms": []
+  },
+  "source_audit": "Frontend/audit_sources.py passed after integration;10 original certificate closures unchanged,9 kernels migrated"
+}

@@ -162,3 +162,13 @@ WitnessComputeTraceProof 从任意有限 WaitTrace 及真实操作数记录正�
 WitnessLoopInitializationProof/WitnessSourceLoopProof 用原始 Pre 连接真实入口、固定参数、两个初始切片、零累加器与全部迭代，到达输出 PC54。WitnessOutputProof 验证真实输出地址、四次字节写入及 ret。WitnessExecutionProof 为每个原始 Pre 构造一个公共 ExecutionCandidate，并证明其 Complete 和 FaultFree。
 
 这只是操作执行存在性。所选普通 Oracle 的矩阵结果仍需满足原 WGMMA 协议，读取仍需满足内存公理；同一个候选的 Consistent 尚未证明，故不能据此声称联合非空洞性或矩阵 Post。全局 noMixed 也不能通过预设正确描述符来循环证明。记录见 [完整操作执行检查](../../References/hopper-operational-execution-check.json)。
+
+## 描述符与全局 noMixed 的循环依赖诊断
+
+DescriptorBootstrap 系列在原 PTX、原 Pre/Post 和公共求值器均不变的情况下，构造 T=2 的诊断候选。初始内存中的描述符仍为原 f16 map；普通 descriptor Oracle 选择替代的合法 f32 map。这不是新的 Kernel 变体，也不是已满足 Consistent 的执行。
+
+已通过检查的结论包括：四次真实 TMA、初始化、两轮计算、输出与 ret 均实际执行；生产者88步、其余线程79步退出。同一候选中真实存在 A1 的4字节异步写 `[4096,4100)` 和第一次 WGMMA 的2字节异步 B 读取 `[4098,4100)`，且二者在原 layout 下共享物理 allocation6 的 byte4098。两者覆盖范围不一致，也不构成 morally strong 访问对。
+
+DescriptorBootstrapCauseProof / CauseReductionProof / BaseCauseProof 逐项保留并排查原因果规则：这对访问没有 observation-order 前缀；正向因果关系只可能来自真实 base 路径或 TMA 获取式完成等待到 WGMMA 的发布，反向只可能来自真实 base 路径。这里证明的是必要条件，尚未证明这些路径不存在。事件列表的索引只用于定位，未当作因果顺序。
+
+**边界：** 尚未构造同时满足全部22项约束的匹配，也未证明实际数据竞争、Consistent 或 Observer 结果违反 Post。因此不能把这个诊断称为模型、Kernel、论文或硬件反例；Hopper 仍未完成迁移。此项工作用于排查阻碍全称证明的核心语义依赖，没有更改异步语义、添加测试或 Observer 证明。详细证据见 [描述符诊断检查记录](../../References/hopper-descriptor-bootstrap-check.json)。

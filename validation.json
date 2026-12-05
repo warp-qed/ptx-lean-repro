@@ -305,5 +305,15 @@
       ]
     }
   },
-  "hopper_operational_execution_record": "References/hopper-operational-execution-check.json"
+  "hopper_operational_execution_record": "References/hopper-operational-execution-check.json",
+  "hopper_descriptor_bootstrap_diagnostic": {
+    "status": "checked_actual_descriptor_bootstrap_diagnostic_without_Consistent_or_counterexample",
+    "record": "References/hopper-descriptor-bootstrap-check.json",
+    "actual_same_candidate_physical_conflict": true,
+    "race_proved": false,
+    "all22_consistency_proved": false,
+    "counterexample_proved": false,
+    "remaining": "actual base paths,acquiring-completion publication,and all22 simultaneous matching",
+    "kernel_migration_count_unchanged": true
+  }
 }
