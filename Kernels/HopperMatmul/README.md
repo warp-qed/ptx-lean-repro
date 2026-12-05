@@ -169,7 +169,7 @@ DescriptorBootstrap 系列在原 PTX、原 Pre/Post 和公共求值器均不变�
 
 已通过检查的结论包括：四次真实 TMA、初始化、两轮计算、输出与 ret 均实际执行；生产者88步、其余线程79步退出。同一候选中真实存在 A1 的4字节异步写 `[4096,4100)` 和第一次 WGMMA 的2字节异步 B 读取 `[4098,4100)`，且二者在原 layout 下共享物理 allocation6 的 byte4098。两者覆盖范围不一致，也不构成 morally strong 访问对。
 
-DescriptorBootstrapCauseProof / CauseReductionProof / BaseCauseProof 逐项保留并排查原因果规则：这对访问没有 observation-order 前缀；正向因果关系只可能来自真实 base 路径或 TMA 获取式完成等待到 WGMMA 的发布，反向只可能来自真实 base 路径。这里证明的是必要条件，尚未证明这些路径不存在。事件列表的索引只用于定位，未当作因果顺序。
+DescriptorBootstrapCauseProof / CauseReductionProof / BaseCauseProof 逐项保留并排查原因果规则：这对访问没有 observation-order 前缀；正向因果关系只可能来自真实 base 路径或 TMA 获取式完成等待到 WGMMA 的发布，反向只可能来自真实 base 路径。这里列出后续排查的必要路径；其中正向路径的进一步排除见下文。事件列表的索引只用于定位，未当作因果顺序。
 
 **边界：** 尚未构造同时满足全部22项约束的匹配，也未证明实际数据竞争、Consistent 或 Observer 结果违反 Post。因此不能把这个诊断称为模型、Kernel、论文或硬件反例；Hopper 仍未完成迁移。此项工作用于排查阻碍全称证明的核心语义依赖，没有更改异步语义、添加测试或 Observer 证明。详细证据见 [描述符诊断检查记录](../../References/hopper-descriptor-bootstrap-check.json)。
 
@@ -181,4 +181,14 @@ ReadLoopProof / ReadClockProof / ReadCompletionProof 保留消费者两轮真实
 
 EndOrderProof / ForwardBaseProof 进一步证明：若同一图满足原 CandidateConstraints，这条实际 TMA 写到第一轮 B 读取之间不存在正向 base 路径。具体原因是该写的 base 路径必须先经过同一 launch 的 kernelEnd；若 kernelEnd 再返回该读取，就会经过后续真实 mbarrier wait 构成 base 环，违反原 mbarrier 历史约束。这里没有增加全局无环公理，也没有删除边界后的路径。
 
-**仍未解决：** 正向字节因果关系仍可能来自原有非传递性 TMA acquiring-completion 发布，反向 base 路径也尚未排除。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。
+**当前边界：** 正向字节因果关系已由下文 NoForwardCauseProof 排除；反向 base 路径仍未排除。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。
+
+### 排除完整正向字节因果关系
+
+IncomingRules / ReverseIssueProof 从实际事件和原身份约束反推反向路径入口：任何进入 A1 数据写入的 primitive edge 都必须来自自己的 issue，完整反向 base 路径也必须先到达这个真实 issue。SourceTransferProof / CompletionProof 现保留 A1 的真实发出时钟17；旧存在性接口继续可用。ExecutionProof 保留原构造中每个线程的两轮计算和输出快照，没有新建 Oracle 或更换退出步数。
+
+PrefixWaitProof / WaitListRules / ThreadWaitProof / GraphWaitProof 覆盖整个实际候选的 mbarrier waits：每个 wait 都是所属线程两轮计算中的一个真实成功轮询，时钟分别为 `prefillSteps+15` 和 `prefillSteps+40`。这不是只选出两个 wait 的存在性论证；参数、初始化、预填充、refill 和输出均不产生额外 wait，异步 complete-tx 另由原来源规则分类。AcquiringWaitProof 使用原身份唯一性、自己完成事件的唯一性及物理屏障历史，将 A1 的获取式完成等待绑定到真实 stage1 后续 wait。
+
+CtaTraceProof / CtaOrderProof 复用实际 CTA 投影和原同源码序号的 barrierSW，证明第一轮读取及任何拥有该读取的 WGMMA 操作先于每个 stage1 wait。NoForwardCauseProof 据此排除原 bulkToWgmmaCause 的两条路径：直接等待到操作的路径，以及通过 proxy fence 到读取的路径，都会在同一个真实 wait 上形成 base 环，违反原 mbarrier 历史约束。结合已完成的正向 base 排除，实际访问对的**完整正向字节因果关系**现已排除。
+
+**边界仍然明确：** 反向路径必须返回 A1 的真实 issue，但尚未证明这条返回路径不可能。也尚未构造同时满足全部22项约束的共同见证，没有 Observer Post 失败或模型反例定理。以上结果均为原约束下的条件推导；Hopper 全称矩阵 Post 和联合非空洞性仍未完成。

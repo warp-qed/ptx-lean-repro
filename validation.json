@@ -2,7 +2,7 @@
   "schema_version": 4,
   "host": "hina",
   "status": "checked_direct_parameters_and_Hopper_operational_execution_without_Consistent",
-  "updated_at_utc": "2026-12-05T20:29:10.715716+00:00",
+  "updated_at_utc": "2026-12-05T21:06:39.609124+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -307,16 +307,19 @@
   },
   "hopper_operational_execution_record": "References/hopper-operational-execution-check.json",
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "checked_actual_conflict_and_forward_base_exclusion_without_Consistent_or_counterexample",
+    "status": "checked_actual_conflict_and_full_forward_cause_exclusion_without_Consistent_or_counterexample",
     "record": "References/hopper-descriptor-bootstrap-check.json",
     "actual_same_candidate_physical_conflict": true,
     "race_proved": false,
     "all22_consistency_proved": false,
     "counterexample_proved": false,
-    "remaining": "reverse actual base path,original acquiring-completion publication,and all22 simultaneous matching",
+    "remaining": "reverse actual base path back to the copy issue,and valid all22 simultaneous matching",
     "kernel_migration_count_unchanged": true,
     "forward_base_excluded_under_original_constraints": true,
-    "forward_bulk_publication_excluded": false,
-    "reverse_base_excluded": false
+    "forward_bulk_publication_excluded": true,
+    "reverse_base_excluded": false,
+    "full_forward_byte_cause_excluded_under_original_constraints": true,
+    "all_actual_waits_classified_for_diagnostic_candidate": true,
+    "reverse_base_reduced_to_same_copy_issue": true
   }
 }

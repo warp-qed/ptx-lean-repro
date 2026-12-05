@@ -26,6 +26,27 @@ structure A1CompletionEvidence {profile : MachineProfile} {initial : InitialMemo
       .mbarrier ⟨objectAddress params (coord params 0) 1,.release,.cluster,.update (.completeTx 2240) none⟩⟩
   own : (w.graph e).bulkCompleteTxOf issue complete
 
+/-- Preserve the evaluator snapshot while packaging its own issue and
+completion evidence. This is proof construction,not an acceptance rule. -/
+theorem completion_evidence_of_transfer
+    {profile : MachineProfile} {initial : InitialMemory}
+    (e : ObservedExecution (kernel params profile initial)) (w : ConsistencyWitness)
+    (state next : MachineState)
+    (transfer : TmaTransfer params (coord params 0) (e.execution.oracle (coord params 0)) (initialTmaSpec 1 0) state next)
+    (mapRead : MachineState.readTensorMap2D (e.execution.oracle (coord params 0)) state.query=.ok (alternativeMap 0))
+    (retained : next.events⊆e.execution.threadEvents (coord params 0)) :
+    ∃ copy : A1CompletionEvidence e w,copy.state=state:=by
+  obtain ⟨barrier,issue,complete,address,issueHere,completeHere,own⟩:=
+    transfer.own_completion_in_same_graph e w (coord params 0) state next _ _ mapRead retained
+  have barrierEq:=Except.ok.inj (address.symm.trans
+    (initial_tma_completion_address params (coord params 0) state 1 0 (alternativeMap 0)))
+  subst barrier
+  refine ⟨⟨state,next,transfer,mapRead,retained,issue,complete,?_,?_,own⟩,rfl⟩
+  · simp only [ExecutionGraph.asyncIssue?,issueHere]
+    rfl
+  · simpa only [show (alternativeMap 0).elements=560 from by decide,
+      show (alternativeMap 0).transferBytes=2240 from by decide] using completeHere
+
 theorem investigation_A1_completion_exists
     (profile : MachineProfile) (initial : InitialMemory)
     (a : Matrix 64 (inner params)) (b : Matrix (inner params) 8) (pre : Pre params initial a b)
@@ -40,16 +61,25 @@ theorem investigation_A1_completion_exists
   have actualMap : MachineState.readTensorMap2D (e.execution.oracle (coord params 0)) state.query=
       .ok (alternativeMap 0):=by rw [same];exact mapRead
   have actualRetained : next.events⊆e.execution.threadEvents (coord params 0):=by rw [same];exact retained
-  obtain ⟨barrier,issue,complete,address,issueHere,completeHere,own⟩:=
-    actualTransfer.own_completion_in_same_graph e w (coord params 0) state next _ _ actualMap actualRetained
-  have barrierEq:=Except.ok.inj (address.symm.trans
-    (initial_tma_completion_address params (coord params 0) state 1 0 (alternativeMap 0)))
-  subst barrier
-  refine ⟨⟨state,next,actualTransfer,actualMap,actualRetained,issue,complete,?_,?_,own⟩⟩
-  · simp only [ExecutionGraph.asyncIssue?,issueHere]
-    rfl
-  · simpa only [show (alternativeMap 0).elements=560 from by decide,
-      show (alternativeMap 0).transferBytes=2240 from by decide] using completeHere
+  obtain ⟨copy,source⟩:=completion_evidence_of_transfer e w state next actualTransfer actualMap actualRetained
+  exact ⟨copy⟩
+
+theorem investigation_A1_completion_with_clock
+    (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix 64 (inner params)) (b : Matrix (inner params) 8) (pre : Pre params initial a b)
+    (answers : ThreadCoord (geometry params) → Witness.LoopAnswers)
+    (tail : ThreadCoord (geometry params) → Oracle)
+    (e : ObservedExecution (kernel params profile initial))
+    (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness) :
+    ∃ copy : A1CompletionEvidence e w,copy.state.instruction=17:=by
+  obtain ⟨state,next,transfer,mapRead,clock,retained⟩:=investigation_A1_transfer_with_clock profile initial a b pre answers tail
+  have actualTransfer : TmaTransfer params (coord params 0) (e.execution.oracle (coord params 0))
+      (initialTmaSpec 1 0) state next:=by rw [same];exact transfer
+  have actualMap : MachineState.readTensorMap2D (e.execution.oracle (coord params 0)) state.query=
+      .ok (alternativeMap 0):=by rw [same];exact mapRead
+  have actualRetained : next.events⊆e.execution.threadEvents (coord params 0):=by rw [same];exact retained
+  obtain ⟨copy,source⟩:=completion_evidence_of_transfer e w state next actualTransfer actualMap actualRetained
+  exact ⟨copy,by rw [source];exact clock⟩
 
 /-- Once a caller supplies the SAME graph's existing completion protocol,
 no unrelated implicit completion can stand in for this source copy. -/
@@ -59,6 +89,8 @@ theorem A1CompletionEvidence.unique {profile : MachineProfile} {initial : Initia
     (other : Nat) (completion : (w.graph e).bulkCompleteTxOf evidence.issue other) :
     other=evidence.complete:=rules.unique evidence.issue other evidence.complete completion evidence.own
 
+#print axioms completion_evidence_of_transfer
+#print axioms investigation_A1_completion_with_clock
 #print axioms investigation_A1_completion_exists
 #print axioms A1CompletionEvidence.unique
 end HopperMatmul.DescriptorBootstrap
