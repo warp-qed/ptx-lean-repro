@@ -90,7 +90,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory)
       (elementAddress p buffer i.val) ⟨4,by decide,bytes⟩ 4=
       .ok (bufferAccess p buffer i bytes (pre.noWrap buffer)) := by
   have positive : 0<p.n.toNat := by have hi:=i.isLt;omega
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .global
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) ((geometry p).threadId thread) .global
     (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       geometry,LaunchGeometry.threadId]

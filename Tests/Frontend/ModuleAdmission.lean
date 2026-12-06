@@ -64,4 +64,18 @@ theorem reqntid_rejects_equal_volume_wrong_dimensions :
     ¬(SourceLaunchConstraints.mk (some ⟨2,1,1⟩) none).compatible
       ⟨⟨0,0⟩,⟨1,1,1⟩,⟨1,2,1⟩,⟨1,1,1⟩⟩:=by
   simp [SourceLaunchConstraints.compatible]
+
+def cvtaEntry (source : PTX.Syntax.Operand) : PTX.Syntax.Function:=
+  {entry with body:=[.declaration [".reg",".b64","%rd0"],
+    .instruction none "cvta.param.u64" [.register "%rd0",source]]}
+
+theorem actual_parameter_cvta_symbol_accepted :
+    (decodeSourceEntryABI hopper [] (cvtaEntry (.symbol "pointer")) validSymbols).toOption.isSome=true:=by decide
+
+theorem shared_symbol_cannot_masquerade_as_parameter : rejected
+    (decodeSourceEntryABI hopper [⟨"dynamic",128⟩] (cvtaEntry (.symbol "dynamic"))
+      (validSymbols++[⟨"dynamic",64,0⟩]))=true:=by decide
+
+theorem literal_cannot_masquerade_as_source_address_symbol : rejected
+    (decodeFlatEntryBody (cvtaEntry (.literal "0")) validSymbols)=true:=by decide
 end PTX.Model.Tests.ModuleAdmission

@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryLoadCursorRules
 import Common.PTX.LoadSourceRules
 import Kernels.MoEExperts.DotLoopControlProof
 namespace MoEExperts
@@ -99,10 +100,13 @@ theorem successful_route_load (p : Params) (thread : ThreadCoord (geometry p))
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O routeLoad success
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
     (memory p) ((geometry p).threadId thread) O s.query (routeLoad).space raw
-    (routeLoad).type value (by decide) ho
+    (routeLoad).type value (by decide) (by first | rfl | cases input <;> rfl) ho
   obtain ⟨value,rfl⟩:=unsigned32_shape value ht
   change some (encodeInteger .w32 value)=some encoded at he
   cases he
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory p)
+    routeLoad raw (by decide) hr (by rfl)
+  rw [cursor] at hn
   exact ⟨raw,value,access,hr,oracleRead,haccess,hn⟩
 
 #print axioms header_source_fetch

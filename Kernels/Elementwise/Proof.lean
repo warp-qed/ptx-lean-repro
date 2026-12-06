@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryLoadCursorRules
 import Kernels.Elementwise.DirectParameterProof
 
 namespace Elementwise
@@ -40,7 +41,8 @@ theorem complete_parameter_prefix {initial : InitialMemory} (p : Params) (profil
     refine ⟨?_,?_,?_,?_,?_⟩
     · rw [hnext,hpcnext,hpc]
     · rw [hnext,hsnext,hrunning]
-    · rw [hnext,hqnext,hquery];rfl
+    · rw [hnext,hqnext]
+      simpa only [parameterLoad,MachineState.loadNextQuery,↓reduceIte] using hquery
     · rw [hnext,hinext,hinstruction]
     · intro earlier hlt
       by_cases hearlier : earlier.val<count
@@ -508,7 +510,10 @@ theorem successful_input_load {initial : InitialMemory} (p : Params) (thread : T
   cases he
   have oracleSource:=MachineState.readLoadValue_oracle_of_nonparam
     (memory (initial:=initial) p) ((geometry p).threadId thread) O s.query .global raw
-    (.float .f32) (.real .f32 x) (by decide) ho
+    (.float .f32) (.real .f32 x) (by decide) (by first | rfl | cases input <;> rfl) ho
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory (initial:=initial) p)
+    inputLoad raw (by decide) hr (by rfl)
+  rw [cursor] at hn
   exact ⟨raw,x,access,hr,oracleSource,haccess,hn⟩
 
 theorem complete_active_input {initial : InitialMemory} (p : Params) (profile : MachineProfile)

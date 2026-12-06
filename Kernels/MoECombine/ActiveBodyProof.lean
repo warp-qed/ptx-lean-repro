@@ -58,7 +58,7 @@ theorem complete_active_body (p : Params) (profile : MachineProfile)
     rw [pc];exact data_source_fetch 0
   obtain ⟨left,readA,oracleA,accessA,first⟩:=RealMemory.complete_load program (geometry p) thread
     profile (memory p) O steps 24 s 70 ⟨.register 37,0⟩ a complete reached running fetchA
-    (pointer_of_register p thread s 37 a ha)
+    (pointer_of_register p thread s 37 a ha) (by intro address;rfl)
   let firstState:=RealMemory.readResult (geometry p) thread s 70 left readA
   have firstRunning : firstState.status=.running:=running
   have firstPC : firstState.pc=25:=by change s.pc+1=25;omega
@@ -69,7 +69,7 @@ theorem complete_active_body (p : Params) (profile : MachineProfile)
     rw [firstPC];exact data_source_fetch 1
   obtain ⟨right,readB,oracleB,accessB,second⟩:=RealMemory.complete_load program (geometry p) thread
     profile (memory p) O steps 25 firstState 71 ⟨.register 38,0⟩ b complete first firstRunning fetchB
-    (pointer_of_register p thread firstState 38 b firstB)
+    (pointer_of_register p thread firstState 38 b firstB) (by intro address;rfl)
   let secondState:=RealMemory.readResult (geometry p) thread firstState 71 right readB
   have secondRunning : secondState.status=.running:=running
   have secondPC : secondState.pc=26:=by change s.pc+1+1=26;omega

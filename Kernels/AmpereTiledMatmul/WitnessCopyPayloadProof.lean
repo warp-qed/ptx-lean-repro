@@ -1,3 +1,4 @@
+import Common.PTX.CpAsyncOrdinaryDataRules
 import Kernels.AmpereTiledMatmul.WitnessInputReadValueProof
 
 namespace AmpereTiledMatmul.Witness
@@ -19,8 +20,8 @@ theorem a_actual_copy_payload (p : Params) (c : ActiveInput p) (tail : Oracle)
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId c.thread) .sharedCTA
         ((sharedACopy p c.thread).setWidth 64) (aPayload p c slice) 16=.ok write := by
   obtain ⟨payload,access,_,_,readOracle,readMade,readEq,_,writeMade⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source state (geometry p) c.thread (memory p)
-      (chosenOracle p c tail) copyAInstruction _ _ 16 (by decide) read write nextQuery data
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source state (geometry p) c.thread (memory p)
+      (chosenOracle p c tail) copyAInstruction _ _ 16 (by decide) read write nextQuery data (by rfl)
   have expected : MachineState.readOracleBytes (chosenOracle p c tail) state.query 16 (by decide)=
       .ok (aPayload p c slice):=by
     rw [query]
@@ -50,8 +51,8 @@ theorem b_actual_copy_payload (p : Params) (c : ActiveInput p) (tail : Oracle)
       MachineState.makeMemoryAccess (memory p) ((geometry p).threadId c.thread) .sharedCTA
         ((sharedBCopy p c.thread).setWidth 64) (bPayload p c slice) 8=.ok write := by
   obtain ⟨payload,access,_,_,readOracle,readMade,readEq,_,writeMade⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source state (geometry p) c.thread (memory p)
-      (chosenOracle p c tail) copyBInstruction _ _ 8 (by decide) read write nextQuery data
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source state (geometry p) c.thread (memory p)
+      (chosenOracle p c tail) copyBInstruction _ _ 8 (by decide) read write nextQuery data (by rfl)
   have expected : MachineState.readOracleBytes (chosenOracle p c tail) state.query 8 (by decide)=
       .ok (bPayload p c slice):=by
     rw [query]

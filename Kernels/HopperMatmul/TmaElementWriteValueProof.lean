@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryByteInputRules
 import Kernels.HopperMatmul.TmaElementValueBaseProof
 namespace HopperMatmul
 open PTX.Model
@@ -41,8 +42,11 @@ theorem actual_tma_a_element_write_value_of_enabled_laws
       (e.execution.oracle thread) spec (aMap p) (16*(slice:Int)) 0 destination query nextQuery
       (row.val*16+k.val) (p.a.toNat+2*(row.val*inner p+(16*slice+k.val))) reversed (piece::reversed) source step
   have pieceEq:= (List.cons.inj pieces).1
+  have ordinaryBytes:=(MachineState.readMemoryBytes_ordinary_success (memory p)
+    ((geometry p).threadId thread) (e.execution.oracle thread) query .global _ _ _ payload nextQuery
+    (by rfl) bytes).1
   obtain ⟨two,oracle⟩:=MachineState.readOracleBytes_sound (e.execution.oracle thread) query
-    (aMap p).element.bytes (aMap p).element.bytes_positive payload bytes
+    (aMap p).element.bytes (aMap p).element.bytes_positive payload ordinaryBytes
   change payload.size=2 at two
   let sourceEvent : Event SymbolicByte:=⟨.asynchronous ((geometry p).threadId thread) state.instruction 0 (2*(row.val*16+k.val)+1),
       .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.async⟩,some read,none⟩⟩
@@ -99,8 +103,11 @@ theorem actual_tma_b_element_write_value_of_enabled_laws
       (e.execution.oracle thread) spec (bMap p) (16*(slice:Int)) 0 destination query nextQuery
       (column.val*16+k.val) (p.b.toNat+2*(column.val*inner p+(16*slice+k.val))) reversed (piece::reversed) source step
   have pieceEq:= (List.cons.inj pieces).1
+  have ordinaryBytes:=(MachineState.readMemoryBytes_ordinary_success (memory p)
+    ((geometry p).threadId thread) (e.execution.oracle thread) query .global _ _ _ payload nextQuery
+    (by rfl) bytes).1
   obtain ⟨two,oracle⟩:=MachineState.readOracleBytes_sound (e.execution.oracle thread) query
-    (bMap p).element.bytes (bMap p).element.bytes_positive payload bytes
+    (bMap p).element.bytes (bMap p).element.bytes_positive payload ordinaryBytes
   change payload.size=2 at two
   let sourceEvent : Event SymbolicByte:=⟨.asynchronous ((geometry p).threadId thread) state.instruction 0 (2*(column.val*16+k.val)+1),
       .memory ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.async⟩,some read,none⟩⟩

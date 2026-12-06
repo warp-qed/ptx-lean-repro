@@ -56,10 +56,11 @@ theorem evalStore_illegal_resolved_semantics (s : MachineState)
     (haccess : makeMemoryAccess environment (geometry.threadId thread)
       store.space raw encoded = .ok access)
     (hwritable : ordinaryStoreWritable access.footprint.space = true)
+    (inputWritable : checkEntryParameterWrite environment (geometry.threadId thread) access.footprint=.ok ())
     (hbad : ordinaryMemorySemanticsIn store.attributes.semantics access.footprint.space = false) :
     s.evalStore geometry thread environment store =
       .error (.memory "store semantics are illegal for resolved state space") := by
-  simp [evalStore,hraw,hvalue,htype,hencode,Nat.not_lt.mpr hwide,hproxy,hspace,haccess,hwritable,hbad,
+  simp [evalStore,hraw,hvalue,htype,hencode,Nat.not_lt.mpr hwide,hproxy,hspace,haccess,hwritable,inputWritable,hbad,
     bind,pure,Except.bind,Except.pure,throw,throwThe]
   rfl
 

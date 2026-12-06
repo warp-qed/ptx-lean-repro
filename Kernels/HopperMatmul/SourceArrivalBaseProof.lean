@@ -46,7 +46,7 @@ theorem source_arrivals_after_tma (p : Params) (thread : ThreadCoord (geometry p
     (O : Oracle) (spec : Tma2DInstruction) (state next : MachineState)
     (success : state.evalTma2D (geometry p) thread (memory p) O spec=.ok next) :
     sourceArrivals next.events=sourceArrivals state.events := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,
     mapRead,descriptorRead,data,events,queries⟩:=
     MachineState.evalTma2D_event_provenance state next (geometry p) thread (memory p) O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=

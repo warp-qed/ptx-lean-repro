@@ -762,7 +762,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory) (a : Matrix p
     MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global
       (elementAddress p buffer i.val) ⟨4,by decide,realBytes .f32 value⟩ 4=
       .ok (bufferAccess p buffer i value (pre.noWrap buffer)) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .global
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) ((geometry p).threadId thread) .global
     (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       geometry,LaunchGeometry.threadId]

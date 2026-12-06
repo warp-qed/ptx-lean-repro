@@ -71,6 +71,7 @@ invented completed register writes. -/
 def Opcode.registerFootprint : Opcode → RegisterFootprint
   | .scalar scalarOpcode => scalarOpcode.registerFootprint
   | .wgmma spec => ⟨spec.parameterRegisters ++ spec.fragmentRegisters, spec.destinationRegisters⟩
+  | .cvtaParam spec => ⟨spec.source.registers,[spec.dst]⟩
   | .load spec => ⟨spec.address.registers, [spec.dst]⟩
   | .store spec => ⟨spec.address.registers ++ spec.value.registers, []⟩
   | .atomic spec => ⟨spec.address.registers ++ spec.argument.registers ++

@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryLoadCursorRules
 import Kernels.MoEExperts.ConstructiveIterationProof
 namespace MoEExperts
 open PTX.Model
@@ -61,21 +62,25 @@ theorem actual_route_load (p : Params) (thread : ThreadCoord (geometry p)) (O : 
     (actual : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
       (encodeInteger .w32 value) 4=.ok access) :
     s.evalLoad (geometry p) thread (memory p) O routeLoad=.ok (routeResult p thread s value access):=by
+  have ordinary : (memory p).addressing.entryParameterAddress ((geometry p).threadId thread) .global raw=.ok none:=rfl
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory p) routeLoad raw
+    (by decide) pointer (by rfl)
   have encoded : encodeMemoryValue routeLoad.type (.bits 32 value)=
       some (encodeInteger .w32 value):=rfl
   have size : (encodeInteger .w32 value).size=4:=rfl
   have source : MachineState.readLoadValue (memory p) ((geometry p).threadId thread)
       O s.query routeLoad.space raw routeLoad.type=.ok (.bits 32 value) := by
-    simp [MachineState.readLoadValue,routeLoad,MachineState.readOracle,
+    simp [ordinary,MachineState.readLoadValue,routeLoad,MachineState.readOracle,
       MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,answer,
       pure,bind,Except.bind,Except.pure,Except.mapError]
   simp only [MachineState.evalLoad]
   rw [pointer]
   simp only [bind,Except.bind]
   rw [source]
+  rw [cursor]
   simp only [bind,Except.bind,encoded,Except.pure]
   simp [routeLoad,size,actual,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-    MemoryAttributes.wellFormed,routeResult,MachineState.loadNextQuery,
+    MemoryAttributes.wellFormed,routeResult,
     pure,bind,Except.bind,Except.pure,Except.mapError]
 
 
@@ -105,6 +110,10 @@ theorem run_output_and_exit (p : Params) (profile : MachineProfile)
   have evaluated:=RealMemory.actual_store (geometry p) thread (memory p) target (.register 100)
     ⟨.register 57,0⟩ (outputAddress r c h base) acc write pointer valueHere actual
     (global_access_writable p thread _ acc write actual)
+    (by
+      rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl]
+      have writable:=global_access_writable p thread _ acc write actual
+      cases kind : write.footprint.space <;> first | rfl | simp [ordinaryStoreWritable,kind] at writable)
   have stored:=MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O (current+5)
     target (outputResult p thread target write) (.store outputStore)
     segmentRun targetRunning (by rw [targetPC];exact output_store_source_fetch) evaluated

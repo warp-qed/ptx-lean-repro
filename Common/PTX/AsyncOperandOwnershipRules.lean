@@ -23,9 +23,9 @@ private theorem ownership_bind_success {α β : Type} (input : Except MachineFau
 in-bounds reads/writes and out-of-bounds fill writes are included. -/
 theorem tma2DElements_ownership (state : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (oracle : Oracle)
-    (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64)
+    (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat}
     (query : Nat) (events : List (Event SymbolicByte))
-    (success : state.tma2DElements geometry thread memory oracle spec map x y destination=.ok (query,events)) :
+    (success : state.tma2DElements geometry thread memory oracle spec map x y destination firstDataQuery=.ok (query,events)) :
     ∀ event∈events,event.ownershipOK:=by
   intro event member operation memoryHere
   have identity:=tma2DElements_async_identity state geometry thread memory oracle spec map x y destination query events

@@ -219,7 +219,8 @@ theorem actual_data_load (p : Params) (s : MachineState) (t : Tid) (O : Oracle)
   dsimp [thread] at ha
   dsimp [dataLoad] at hraw
   simp only [MachineState.evalLoad,dataLoad]
-  simp [hraw,IntegerWidth.bits,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,ho,
+  have ordinary : (memory p).addressing.entryParameterAddress (geometry.threadId (coord t)) .global raw=.ok none:=rfl
+  simp [ordinary,MachineState.inputNextQuery,hraw,IntegerWidth.bits,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,ho,
     he,ha,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     loadResult,MachineState.emitMemory,MachineState.advance,MachineState.write,thread,
     Except.mapError,pure,bind,Except.bind,Except.pure]
@@ -242,8 +243,16 @@ theorem successful_data_load (p : Params) (s next : MachineState) (t : Tid) (O :
   cases hencode
   have oracleSource:=MachineState.readLoadValue_oracle_of_nonparam (memory p)
     (geometry.threadId (coord t)) O s.query .global raw (.unsigned .w32) (.bits 32 bits)
-    (by decide) ho
-  exact ⟨raw,bits,access,oracleSource,hraw,haccess,hn⟩
+    (by decide) (by first | rfl | cases input <;> rfl) ho
+  refine ⟨raw,bits,access,oracleSource,hraw,haccess,?_⟩
+  change s.memoryPointer geometry (coord t) ⟨.register ptr,0⟩=.ok raw at hraw
+  have query : s.loadNextQuery geometry (coord t) (memory p) (dataLoad dst ptr)=s.query+1:=by
+    unfold MachineState.loadNextQuery
+    simp only [dataLoad,show AddressSpace.global≠.param by decide,ite_eq_right]
+    rw [hraw]
+    rfl
+  rw [query] at hn
+  exact hn
 
 
 theorem input_a_pointer (t : Tid) (a b c : BitVec 64) :
@@ -292,7 +301,9 @@ theorem actual_output (p : Params) (t : Tid) (a b c : BitVec 64) (left right : W
   rw [hraw]
   simp only [bind,Except.bind]
   rw [hv]
-  simp [MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,ha,
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory p) (geometry.threadId (coord t)) writeC.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
+  simp [parametersWritable,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,ha,
     ordinaryStoreWritable,hspace,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     afterOutput,storeResult,thread,MachineState.emitMemory,MachineState.advance,
     pure,bind,Except.bind,Except.pure]
@@ -795,7 +806,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory) (a b : Tid �
       (BitVec.ofNat 64 (p.base buffer)+offset t) ⟨4,by decide,integerBytes 4 value⟩ 4=
       .ok (bufferAccess p buffer t value (pre.noWrap buffer)) := by
   rw [←bufferAddress_eq_add]
-  apply MachineState.makeMemoryAccess_of_valid (memory p) (thread t) .global
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) (thread t) .global
     (bufferAddress p buffer t) _ 4 ⟨.global 0,bufferAddress p buffer t⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       thread,geometry,coord,LaunchGeometry.threadId]

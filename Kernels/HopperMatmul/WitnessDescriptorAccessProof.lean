@@ -27,7 +27,7 @@ theorem descriptor_access_exists (p : Params) (initial : InitialMemory)
   let footprint : Footprint:=⟨.global p.launch.device,p.pointer buffer,128,by decide,bounded⟩
   let access : MemoryAccess SymbolicByte:=⟨footprint,fun i=>.tensorMapFragment map i⟩
   refine ⟨access,?_,rfl⟩
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread)
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) ((geometry p).threadId thread)
     .generic (p.pointer buffer) ⟨128,by decide,fun i=>.tensorMapFragment map i⟩ 64
     ⟨.global p.launch.device,p.pointer buffer⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressModel.matchingWindows,

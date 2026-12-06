@@ -2,6 +2,7 @@ import Common.PTX.Atomic
 import Common.PTX.MemoryDataRules
 
 namespace PTX.Model.MachineState
+attribute [local irreducible] checkEntryParameterWrite
 private theorem atomicData_bind_success {α β : Type} (x : Except MachineFault α)
     (f : α → Except MachineFault β) (b : β) (h : (x >>= f)=.ok b) :
     ∃ a,x=.ok a ∧ f a=.ok b := by
@@ -46,6 +47,7 @@ def AtomicData.valid (d : AtomicData) (s next : MachineState) (geometry : Launch
   makeMemoryAccess environment (geometry.threadId thread) spec.space d.raw d.oldBytes=.ok d.read ∧
   makeMemoryAccess environment (geometry.threadId thread) spec.space d.raw d.newBytes=.ok d.write ∧
   ((∃ device,d.read.footprint.space=.global device) ∨ (∃ owner,d.read.footprint.space=.shared owner)) ∧
+  checkEntryParameterWrite environment (geometry.threadId thread) d.write.footprint=.ok () ∧
   spec.attributes.proxy=.generic ∧ (d.operation geometry thread spec).wellFormed ∧
   next=d.next s geometry thread spec
 
@@ -76,6 +78,8 @@ theorem evalAtomic_data_provenance (s next : MachineState) (geometry : LaunchGeo
       simp only [hnewBytes,pure,Except.pure,bind,Except.bind] at h
       obtain ⟨read,hread,h⟩:=atomicData_bind_success _ _ _ h
       obtain ⟨write,hwrite,h⟩:=atomicData_bind_success _ _ _ h
+      obtain ⟨checked,hparameters,h⟩:=atomicData_bind_success _ _ _ h
+      cases checked
       cases hspace : read.footprint.space
       all_goals simp only [hspace,atomicData_throw,atomicData_error_bind,pure,Except.pure,bind,Except.bind] at h
       all_goals try { solve | cases h }
@@ -89,7 +93,7 @@ theorem evalAtomic_data_provenance (s next : MachineState) (geometry : LaunchGeo
       all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
       all_goals refine ⟨⟨raw,old,argument,replacement,newValue,oldBytes,newBytes,read,write⟩,
         hraw,horacleTyped.1,horacleTyped.2,harg.1,harg.2,hreplacement,hnew,hold,hnewBytes,
-        hread,hwrite,hvalidSpace,?_,hwellformed,?_⟩
+        hread,hwrite,hvalidSpace,hparameters,?_,hwellformed,?_⟩
       all_goals first
         | simpa using hproxy
         | exact h.symm
@@ -100,13 +104,13 @@ theorem evalAtomic_of_data (s next : MachineState) (geometry : LaunchGeometry)
     (d : AtomicData) (valid : d.valid s next geometry thread environment oracle spec) :
     s.evalAtomic geometry thread environment oracle spec=.ok next := by
   classical
-  obtain ⟨hraw,ho,htold,harg,htarg,hreplacement,hnew,hold,hnewBytes,hread,hwrite,hspace,hproxy,hwf,hnext⟩:=valid
+  obtain ⟨hraw,ho,htold,harg,htarg,hreplacement,hnew,hold,hnewBytes,hread,hwrite,hspace,hparameters,hproxy,hwf,hnext⟩:=valid
   rw [hnext]
   have hwell : (MemoryOperation.mk (.gpuThread (geometry.threadId thread)) .atomic spec.attributes
       (some d.read) (some d.write)).wellFormed := hwf
   rcases hspace with ⟨device,hspace⟩ | ⟨owner,hspace⟩
   all_goals simp [evalAtomic,hraw,readOracle,ho,requireType,htold,htarg,harg,hreplacement,hnew,hold,hnewBytes,
-    hread,hwrite,hspace,hproxy,hwell,AtomicData.next,AtomicData.operation,Except.mapError,
+    hread,hwrite,hspace,hparameters,hproxy,hwell,AtomicData.next,AtomicData.operation,Except.mapError,
     pure,bind,Except.bind,Except.pure]
   all_goals cases spec.dst <;> rfl
 

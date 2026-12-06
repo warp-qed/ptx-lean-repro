@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryInputRules
 import Kernels.HopperMatmul.WitnessSourceLoopProof
 import Common.PTX.RealMemoryForwardRules
 namespace HopperMatmul.Witness
@@ -85,6 +86,7 @@ theorem original_output_writes_exists
       have evaluated:=RealMemory.actual_store (geometry p) thread (memory p) state
         (.register (30+element.val)) (outputStoreAddress element) _ (values element) access
         pointerRead valueRead made (by rw [space];rfl)
+        (by rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,space])
       have writtenRun:=MachineState.run_step_of_eval program (geometry p) thread profile (memory p) O
         (index+count) state (RealMemory.writeResult (geometry p) thread state access)
         (.store (outputStoreSpec element)) executed (frame.2.1.trans running)

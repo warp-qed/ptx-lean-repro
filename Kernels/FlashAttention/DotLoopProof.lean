@@ -1,3 +1,5 @@
+import Common.PTX.RealMemoryForwardRules
+import Common.PTX.OrdinaryLoadCursorRules
 import Common.PTX.LoadSourceRules
 import Kernels.FlashAttention.InitializationProof
 namespace FlashAttention.Dot
@@ -112,12 +114,9 @@ theorem actual_input_load {initial : InitialMemory} (p : Params) (thread : Threa
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
     s.evalLoad (geometry p) thread (memory (initial:=initial) p) O (inputLoad input)=
       .ok (inputReadResult p thread s input x access) := by
-  simp only [MachineState.evalLoad]
-  rw [hp]
-  cases input <;>
-    simp [inputLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
-      encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-      MemoryAttributes.wellFormed,inputReadResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  have result:=RealMemory.actual_load (geometry p) thread (memory (initial:=initial) p) O s
+    (inputLoad input).dst (inputLoad input).address raw x access hp (by rfl) ho ha
+  cases input <;> exact result
 
 theorem successful_input_load {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s next : MachineState) (O : Oracle) (input : MatrixInput)
@@ -133,12 +132,15 @@ theorem successful_input_load {initial : InitialMemory} (p : Params) (thread : T
   have globalSpace : (inputLoad input).space≠.param:=by cases input <;> decide
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
     (memory (initial:=initial) p) ((geometry p).threadId thread) O s.query
-    (inputLoad input).space raw (inputLoad input).type value globalSpace ho
+    (inputLoad input).space raw (inputLoad input).type value globalSpace (by first | rfl | cases input <;> rfl) ho
   have typeEq : (inputLoad input).type=.float .f32 := by cases input <;> rfl
   rw [typeEq] at ht he
   obtain ⟨x,rfl⟩ := real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory (initial:=initial) p)
+    (inputLoad input) raw (by cases input <;> decide) hr (by cases input <;> rfl)
+  rw [cursor] at hn
   cases input <;> exact ⟨raw,x,access,hr,oracleRead,haccess,hn⟩
 
 theorem input_read_frame (p : Params) (thread : ThreadCoord (geometry p))

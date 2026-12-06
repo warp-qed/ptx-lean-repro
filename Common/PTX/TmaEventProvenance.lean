@@ -41,10 +41,13 @@ theorem evalTma2D_descriptor_pair_in_context
     (before after : List (Event SymbolicByte))
     (heval : s.evalTma2D geometry thread environment oracle spec = .ok next)
     (hevents : g.events = before ++ next.events ++ after) :
-    ∃ map, MachineState.readTensorMap2D oracle s.query = .ok map ∧
+    ∃ map, (∃ descriptorAddress firstDataQuery,
+      s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+      MachineState.readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+        .ok (map,firstDataQuery)) ∧
       g.tmaDescriptorReadOf (before.length+s.events.length)
         (before.length+s.events.length+2) := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,hm,hd,_,he,_⟩ :=
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,hm,hd,_,he,_⟩ :=
     MachineState.evalTma2D_event_provenance s next geometry thread environment oracle spec heval
   obtain ⟨raw,access,_,_,hdescriptor⟩ :=
     MachineState.tensorMapRead_event_provenance s geometry thread environment spec map descriptor hd
@@ -54,7 +57,8 @@ theorem evalTma2D_descriptor_pair_in_context
           .memory ⟨.gpuThread (geometry.threadId thread),.load,
             ⟨.weak,none,.tensormap⟩,some access,none⟩⟩ effects ++ after := by
     simpa only [he,hdescriptor,List.append_assoc] using hevents
-  refine ⟨map,hm,?_⟩
+  obtain ⟨descriptorAddress,pointer,input⟩:=hm
+  refine ⟨map,⟨descriptorAddress,firstDataQuery,pointer,input⟩,?_⟩
   simpa only [List.length_append] using
     tma2DEvents_descriptor_pair_in_context g (geometry.threadId thread) s.instruction
       (before++s.events) after barrier map access effects hcontext

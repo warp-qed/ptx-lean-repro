@@ -44,15 +44,17 @@ namespace MachineState
 noncomputable def bulkCopyChunk (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : BulkCopyInstruction)
-    (source destination : BitVec 64) (chunk : Nat) :
+    (source destination : BitVec 64) (chunk : Nat) (firstQuery : Nat := s.query+chunk) :
     Except MachineFault (List (Event SymbolicByte)) := do
   let issuer := geometry.threadId thread
   let attributes := spec.semantics.attributes
-  let payload ← readOracleBytes oracle (s.query + chunk) 16 (by decide)
+  let (payload,_) ← readMemoryBytes environment issuer oracle firstQuery spec.route.source
+    (source + BitVec.ofNat 64 (16 * chunk)) 16 (by decide)
   let sourceAccess ← makeMemoryAccess environment issuer spec.route.source
     (source + BitVec.ofNat 64 (16 * chunk)) payload 16
   let destinationAccess ← makeMemoryAccess environment issuer spec.route.destination
     (destination + BitVec.ofNat 64 (16 * chunk)) payload 16
+  checkEntryParameterWrite environment issuer destinationAccess.footprint
   if spec.route == .ctaToCluster then
     match destinationAccess.footprint.space with
     | .shared owner =>
@@ -77,17 +79,30 @@ noncomputable def bulkCopyChunk (s : MachineState) (geometry : LaunchGeometry)
           read := none, write := some destinationAccess } }
   return [read, write]
 
-/-- Each b128 element transports the actual 16 oracle-supplied bytes. Chunk
-enumeration assigns identities only: it creates no inter-chunk program order.
-This is not tensor-map addressing and does not infer payloads from a Post. -/
+/-- Query names depend only on fixed launch address metadata, not payloads.
+This linear pure pass preserves the original independent mapM event assembly;
+it does not order asynchronous chunks or sample an execution schedule. -/
+def bulkCopyQueryPlan (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (spec : BulkCopyInstruction) (source : BitVec 64) (chunks : Nat) :
+    Nat × List (Nat × Nat):=
+  let (query,reversed):=(List.range chunks).foldl (fun (query,reversed) chunk=>
+    (inputNextQuery environment (geometry.threadId thread) spec.route.source
+      (source+BitVec.ofNat 64 (16*chunk)) query,(chunk,query)::reversed)) (s.query,[])
+  (query,reversed.reverse)
+
+/-- Each b128 element transports the actual source bytes. The query plan
+handles both immutable and ordinary source chunks without changing their
+identities, transfer sizes or completion semantics. -/
 noncomputable def bulkCopyChunks (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : BulkCopyInstruction)
     (source destination : BitVec 64) (chunks : Nat) :
-    Except MachineFault (List (Event SymbolicByte)) := do
-  let pieces ← (List.range chunks).mapM fun chunk =>
-    s.bulkCopyChunk geometry thread environment oracle spec source destination chunk
-  return pieces.flatten
+    Except MachineFault (Nat × List (Event SymbolicByte)) := do
+  let plan:=s.bulkCopyQueryPlan geometry thread environment spec source chunks
+  let pieces←plan.2.mapM fun (chunk,query)=>
+    s.bulkCopyChunk geometry thread environment oracle spec source destination chunk query
+  return (plan.1,pieces.flatten)
 
 /-- The implicit complete-tx is an asynchronous object-control event, not an
 ordinary instruction and not a memory effect in the issuer's po. Its count is
@@ -113,7 +128,7 @@ noncomputable def evalBulkCopy (s : MachineState) (geometry : LaunchGeometry)
     bits 64 (← s.operand geometry thread policy)
   let issuer := geometry.threadId thread
   let chunks := size / 16
-  let effects ← s.bulkCopyChunks geometry thread environment oracle spec source destination chunks
+  let (query,effects) ← s.bulkCopyChunks geometry thread environment oracle spec source destination chunks
   let (completion, completionEvents) ←
     if spec.route == .ctaToGlobal then
       if spec.barrier.isSome then throw (.memory "bulk-group copy has no mbarrier operand")
@@ -142,7 +157,7 @@ noncomputable def evalBulkCopy (s : MachineState) (geometry : LaunchGeometry)
       kind := .asyncIssue ⟨⟨issuer, s.instruction, 0⟩, completion⟩ }
   let next : MachineState :=
     { s with
-      query := s.query + chunks
+      query := query
       events := s.events ++ [issue] ++ effects ++ completionEvents }
   return next.advance
 

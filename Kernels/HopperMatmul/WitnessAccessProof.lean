@@ -21,7 +21,7 @@ theorem global_access_exists (p : Params) (thread : ThreadCoord (geometry p))
   let access : MemoryAccess SymbolicByte:=
     ⟨⟨.global p.launch.device,raw,payload.size,payload.positive,bounded⟩,payload.bytes⟩
   refine ⟨access,?_,rfl,rfl,rfl,HEq.rfl⟩
-  apply MachineState.makeMemoryAccess_of_valid (memory p)
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p)
     ((geometry p).threadId thread) .global raw payload payload.size
     ⟨.global p.launch.device,raw⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,
@@ -70,7 +70,7 @@ theorem shared_access_exists (p : Params) (thread : ThreadCoord (geometry p))
     have ib:=i.isLt
     omega
   refine ⟨access,?_,rfl,rfl,rfl,HEq.rfl⟩
-  refine MachineState.makeMemoryAccess_of_valid (memory p)
+  refine MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p)
     ((geometry p).threadId thread) .sharedCTA raw payload payload.size
     ⟨.shared ((geometry p).threadId thread).cta,raw⟩ ?_
     positive aligned aligned bounded ?_ ?_

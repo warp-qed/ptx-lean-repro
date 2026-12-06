@@ -26,9 +26,11 @@ theorem makeMemoryAccess_sound
       split at h
       · split at h
         · split at h
-          · cases h
-            refine ⟨address,rfl,rfl,rfl,rfl,HEq.rfl,?_,?_,?_,?_,?_⟩
-            all_goals first | assumption | omega
+          · split at h
+            · cases h
+              refine ⟨address,rfl,rfl,rfl,rfl,HEq.rfl,?_,?_,?_,?_,?_⟩
+              all_goals first | assumption | omega
+            · cases h
           · cases h
         · cases h
       · cases h
@@ -47,6 +49,33 @@ theorem readOracleBytes_sound (oracle : Oracle) (query size : Nat)
     · cases h
   · cases h
 
+/-- The span guard is an actual evaluator condition, not a specification
+assumption or a later consistency filter. -/
+theorem makeMemoryAccess_input_span
+    (environment : MemoryEnvironment) (thread : ThreadId)
+    (space : AddressSpace) (raw : BitVec 64) (payload : EncodedScalar)
+    (alignment : Nat) (access : MemoryAccess SymbolicByte)
+    (success : makeMemoryAccess environment thread space raw payload alignment=.ok access) :
+    environment.addressing.parameterSpanCompatible thread space raw payload.size=true:=by
+  classical
+  cases resolved : environment.addressing.resolve thread space raw with
+  | none=>simp [makeMemoryAccess,resolved,bind,Except.bind,throw,throwThe] at success
+  | some address=>
+    simp only [makeMemoryAccess,resolved,bind,Except.bind,pure,Except.pure,throw,throwThe] at success
+    split at success
+    · cases success
+    · split at success
+      · split at success
+        · split at success
+          · split at success
+            · assumption
+            · cases success
+          · cases success
+        · cases success
+      · cases success
+
+#print axioms makeMemoryAccess_input_span
+
 theorem makeMemoryAccess_of_valid
     (environment : MemoryEnvironment) (thread : ThreadId)
     (space : AddressSpace) (raw : BitVec 64) (payload : EncodedScalar)
@@ -59,12 +88,13 @@ theorem makeMemoryAccess_of_valid
       ⟨address.space,address.offset,payload.size,payload.positive,hbound⟩)
     (hallocated : ∀ i : Fin payload.size,
       (environment.layout
-        ((⟨address.space,address.offset,payload.size,payload.positive,hbound⟩ : Footprint).byteAt i)).isSome) :
+        ((⟨address.space,address.offset,payload.size,payload.positive,hbound⟩ : Footprint).byteAt i)).isSome)
+    (hinput : environment.addressing.parameterSpanCompatible thread space raw payload.size=true) :
     makeMemoryAccess environment thread space raw payload alignment =
       .ok ⟨⟨address.space,address.offset,payload.size,payload.positive,hbound⟩,payload.bytes⟩ := by
   classical
   simp [makeMemoryAccess,hresolve,Nat.ne_of_gt hpositive,hraw,halign,hbound,hmatch,
-    hallocated,bind,pure,Except.bind,Except.pure]
+    hallocated,hinput,bind,pure,Except.bind,Except.pure]
 
 end PTX.Model.MachineState
 

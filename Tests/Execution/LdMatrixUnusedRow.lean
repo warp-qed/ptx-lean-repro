@@ -27,7 +27,7 @@ noncomputable def data : LdMatrixData spec :=
 theorem data_access_valid (i : Fin 2) :
     MachineState.makeMemoryAccess environment (geometry.threadId (coord 31)) .generic
       (BitVec.ofNat 64 (4220+2*i.val)) ⟨2,by decide,realBytes .f16 0⟩ 2=.ok (access i) := by
-  apply MachineState.makeMemoryAccess_of_valid environment (geometry.threadId (coord 31)) .generic
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) environment (geometry.threadId (coord 31)) .generic
     (BitVec.ofNat 64 (4220+2*i.val)) ⟨2,by decide,realBytes .f16 0⟩ 2
     ⟨.shared owner,BitVec.ofNat 64 (124+2*i.val)⟩
   · fin_cases i <;> rfl

@@ -38,13 +38,20 @@ theorem actual_tma_from_pieces
       x.toInt 0 destination=.ok (query,effects)) :
     state.evalTma2D (geometry p) thread (memory p) O spec=
       .ok (transferResult p thread state stage map descriptor query effects) := by
+  obtain ⟨raw,access,pointer,read,descriptorShape⟩:=
+    MachineState.tensorMapRead_event_provenance state (geometry p) thread (memory p)
+      spec map descriptor descriptorRead
+  have mapInput : MachineState.readTensorMapInput (memory p) ((geometry p).threadId thread)
+      O state.query .generic raw=.ok (map,state.query+1):=by
+    rw [MachineState.readTensorMapInput_ordinary _ _ _ _ _ _ (by rfl)]
+    simp [MachineState.readTensorMap2D,mapAnswer,Except.map]
   have barrierHere:=barrierRead
   simp only [barrierSpace] at barrierHere
   have resolved : (memory p).addressing.resolve ((geometry p).threadId thread) .sharedCTA destination=
       some ⟨.shared ((geometry p).threadId thread).cta,destination⟩:=by
     simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,
       truncate32_fixed destination small]
-  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,mapAnswer,supported,valid,
+  simp [MachineState.evalTma2D,pointer,mapInput,supported,valid,
     xRead,yRead,MachineState.bits,coordinate,space,barrierSpace,cache,destinationRead,
     aligned,resolved,barrierHere,descriptorRead,elementData,transferResult,objectAddress,
     bind,pure,Except.bind,Except.pure]

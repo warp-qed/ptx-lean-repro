@@ -1,3 +1,4 @@
+import Common.PTX.CvtaParamRules
 import Common.PTX.BulkUnifiedFrameRules
 import Common.PTX.InstructionClockRules
 import Common.PTX.AtomicDataRules
@@ -103,6 +104,7 @@ theorem evalOpcode_pc (s next : MachineState) (geometry : LaunchGeometry)
   unfold opcodeNextPC
   cases opcode with
   | scalar op=>exact (evalScalar_control_frame s next geometry thread profile oracle op h).1
+  | cvtaParam spec=>exact (evalCvtaParam_control_frame s next geometry thread environment spec h).1
   | load spec=>
     obtain ⟨value,answer,pc,rest⟩:=evalLoad_state_frame s next geometry thread environment oracle spec h
     exact pc
@@ -113,7 +115,7 @@ theorem evalOpcode_pc (s next : MachineState) (geometry : LaunchGeometry)
   | wgmma spec=>exact evalWgmma_pc s next geometry thread environment oracle spec h
   | atomic spec=>
     obtain ⟨data,valid⟩:=evalAtomic_data_provenance s next geometry thread environment oracle spec h
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,nextState⟩:=valid
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,nextState⟩:=valid
     rw [nextState]
     cases destination : spec.dst <;>
       simp [AtomicData.next,destination,MachineState.emitMemory,MachineState.advance,MachineState.write]

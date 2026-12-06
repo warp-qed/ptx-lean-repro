@@ -8,12 +8,12 @@ namespace MachineState
 theorem tma2DElements_slot_frame (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
-    (success : s.tma2DElements geometry thread environment oracle spec map x y destination=.ok (query,events)) :
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (query : Nat) (events : List (Event SymbolicByte))
+    (success : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery=.ok (query,events)) :
     TmaSlotFrame (geometry.threadId thread) s.instruction map.elements events:=by
   unfold tma2DElements at success
   cases fold : (List.range map.elements).foldlM
-      (s.tmaElementStep geometry thread environment oracle spec map x y destination) (s.query+1,[]) with
+      (s.tmaElementStep geometry thread environment oracle spec map x y destination) (firstDataQuery,[]) with
   | error fault=>simp [fold,bind,Except.bind] at success
   | ok mid=>
     have equal : (mid.1,mid.2.reverse.flatten)=(query,events):=by
@@ -78,7 +78,7 @@ theorem source_slot_identity_after_tma (s next : MachineState) (geometry : Launc
     (success : s.evalTma2D geometry thread memory O spec=.ok next) :
     StateSourceSlotIdentity (geometry.threadId thread) next:=by
   refine ⟨source_identity_after_tma s next geometry thread memory O spec property.1 success,?_⟩
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_inputs_and_data_provenance s next geometry thread memory O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=tensorMapRead_event_provenance s geometry thread memory spec map descriptor descriptorRead

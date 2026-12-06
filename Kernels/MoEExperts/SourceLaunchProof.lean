@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.MoEExperts.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace MoEExperts
 open PTX.Model
 namespace ModuleAdmission

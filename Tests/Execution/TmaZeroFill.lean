@@ -23,6 +23,21 @@ def memory : MemoryEnvironment :=
     | .shared owner => if owner = thread.cta ∧ a.offset.toNat < 64 then some ⟨1,a.offset.toNat⟩ else none
     | _ => none,fun _ => none⟩
 
+/-- Existing fixture has no parameter aliases. Keep using the actual shared
+input classifier while retaining its original ordinary descriptor/data path. -/
+@[simp] theorem fixture_descriptor_input (issuer : ThreadId) (O : Oracle) (query : Nat)
+    (raw : BitVec 64) :
+    MachineState.readTensorMapInput memory issuer O query .generic raw=
+      (MachineState.readTensorMap2D O query).map (fun map=>(map,query+1)):=
+  MachineState.readTensorMapInput_ordinary memory issuer O query .generic raw (by rfl)
+
+@[simp] theorem fixture_data_input (issuer : ThreadId) (O : Oracle) (query : Nat)
+    (raw : BitVec 64) (size : Nat) (positive : 0<size) :
+    MachineState.readMemoryBytes memory issuer O query .global raw size positive=
+      (MachineState.readOracleBytes O query size positive).map (fun payload=>(payload,query+1)):=
+  MachineState.readMemoryBytes_ordinary memory issuer O query .global raw size positive (by rfl)
+
+
 def zero0 : MemoryAccess SymbolicByte :=
   ⟨⟨.shared thread.cta,0,8,by decide,by decide⟩,fun _ => .bits 0⟩
 def zero8 : MemoryAccess SymbolicByte :=
@@ -35,25 +50,25 @@ def descriptorAccess : MemoryAccess SymbolicByte :=
 theorem zero0_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok zero0 := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem zero8_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 8
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok zero8 := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 8 _ 8 ⟨.shared thread.cta,8⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 8 _ 8 ⟨.shared thread.cta,8⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem barrier_access_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 32
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok barrierAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem descriptor_access_valid :
     MachineState.makeMemoryAccess memory thread .generic 256
       ⟨128,by decide,fun i => .tensorMapFragment tile i⟩ 64 = .ok descriptorAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .generic 256 _ 64 ⟨.global 0,256⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .generic 256 _ 64 ⟨.global 0,256⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 def spec : Tma2DInstruction :=
@@ -96,7 +111,7 @@ theorem zero_fill_instruction_can_execute :
   dsimp [thread,tile] at hb hd
   refine ⟨?_,?_,?_,?_⟩
   rotate_left 1
-  · simp [MachineState.evalTma2D,MachineState.readTensorMap2D,oracle,state,
+  · simp [MachineState.evalTma2D,MachineState.readTensorMap2D,Except.map,oracle,state,
       MachineState.initial,spec,tile,TensorElementType.transportSupported,TensorElementType.bytes,
       TensorMap2D.valid,
       MachineState.memoryPointer,MachineState.operand,MachineState.pointerBits,MachineState.bits,
@@ -188,7 +203,7 @@ theorem actual_tma_after_arrival :
   have hb := barrier_access_valid
   have hd := descriptor_access_valid
   dsimp [thread,tile] at hb hd
-  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,sequenceOracle,
+  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,Except.map,sequenceOracle,
     afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
     spec,tile,TensorElementType.transportSupported,TensorElementType.bytes,TensorMap2D.valid,
     MachineState.memoryPointer,MachineState.operand,MachineState.pointerBits,MachineState.bits,
@@ -2107,6 +2122,18 @@ def memory : MemoryEnvironment :=
         else PTX.Tests.TmaDataExecution.memory.layout a
     | _ => PTX.Tests.TmaDataExecution.memory.layout a }
 
+@[simp] theorem consumer_descriptor_input (issuer : ThreadId) (O : Oracle) (query : Nat)
+    (raw : BitVec 64) :
+    MachineState.readTensorMapInput memory issuer O query .generic raw=
+      (MachineState.readTensorMap2D O query).map (fun map=>(map,query+1)):=
+  MachineState.readTensorMapInput_ordinary memory issuer O query .generic raw (by rfl)
+
+@[simp] theorem consumer_data_input (issuer : ThreadId) (O : Oracle) (query : Nat)
+    (raw : BitVec 64) (size : Nat) (positive : 0<size) :
+    MachineState.readMemoryBytes memory issuer O query .global raw size positive=
+      (MachineState.readOracleBytes O query size positive).map (fun payload=>(payload,query+1)):=
+  MachineState.readMemoryBytes_ordinary memory issuer O query .global raw size positive (by rfl)
+
 def oracle (value : BitVec 64) : Oracle :=
   fun q => if q = 2 then .scalar (.bits 64 value) else sequenceOracle q
 
@@ -2115,25 +2142,25 @@ def oracle (value : BitVec 64) : Oracle :=
 theorem zero0_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok zero0 := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem zero8_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 8
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok zero8 := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 8 _ 8 ⟨.shared thread.cta,8⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 8 _ 8 ⟨.shared thread.cta,8⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem barrier_access_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 32
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok barrierAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem descriptor_access_valid :
     MachineState.makeMemoryAccess memory thread .generic 256
       ⟨128,by decide,fun i => .tensorMapFragment tile i⟩ 64 = .ok descriptorAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .generic 256 _ 64 ⟨.global 0,256⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .generic 256 _ 64 ⟨.global 0,256⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem actual_initialize (value : BitVec 64) :
@@ -2181,7 +2208,7 @@ theorem actual_tma_after_arrival (value : BitVec 64) :
   have hb := barrier_access_valid
   have hd := descriptor_access_valid
   dsimp [thread,tile] at hb hd
-  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,oracle,sequenceOracle,
+  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,Except.map,oracle,sequenceOracle,
     afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
     spec,tile,TensorElementType.transportSupported,TensorElementType.bytes,TensorMap2D.valid,
     MachineState.memoryPointer,MachineState.operand,MachineState.pointerBits,MachineState.bits,
@@ -2218,7 +2245,7 @@ def outputAccess (value : BitVec 64) : MemoryAccess SymbolicByte :=
 theorem read_access_valid (value : BitVec 64) :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0
       ⟨8,by decide,integerBytes 8 value⟩ 8 = .ok (readAccess value) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   · decide
   · decide
   · decide
@@ -2230,7 +2257,7 @@ theorem read_access_valid (value : BitVec 64) :
 theorem output_access_valid (value : BitVec 64) :
     MachineState.makeMemoryAccess memory thread .global 0
       ⟨8,by decide,integerBytes 8 value⟩ 8 = .ok (outputAccess value) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ 8 ⟨.global 0,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 0 _ 8 ⟨.global 0,0⟩
   · decide
   · decide
   · decide
@@ -2257,7 +2284,7 @@ theorem actual_load (value : BitVec 64) :
       some ⟨8,by decide,integerBytes 8 value⟩ := rfl
   have ha := read_access_valid value
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
@@ -4534,7 +4561,7 @@ theorem tma_any_oracle (O : Oracle) (hmap : O 0 = .tensorMap2D tile) :
   have hb := barrier_access_valid
   have hd := descriptor_access_valid
   dsimp [thread,tile] at hb hd
-  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,hmap,
+  simp [MachineState.evalTma2D,MachineState.readTensorMap2D,Except.map,hmap,
     afterArrive,afterInit,state,MachineState.initial,MachineState.advance,
     spec,tile,TensorElementType.transportSupported,TensorElementType.bytes,TensorMap2D.valid,
     MachineState.memoryPointer,MachineState.operand,MachineState.pointerBits,MachineState.bits,
@@ -4643,7 +4670,7 @@ theorem polled_load_eval (s : MachineState) (O : Oracle) (value : BitVec 64)
       some ⟨8,by decide,integerBytes 8 value⟩ := rfl
   have ha := read_access_valid value
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,answer,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,polledLoadResult,polledLoadEvent,thread,
@@ -4782,17 +4809,17 @@ theorem load_eval_total (s : MachineState) (O : Oracle) :
       · subst width
         exact Or.inl ⟨value,rfl,polled_load_eval s O value h⟩
       · right
-        simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+        simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
           MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
           IntegerWidth.bits,hw,Except.mapError,pure,bind,Except.bind,Except.pure]
     | predicate value | real format value | packedReal format lanes values =>
       right
-      simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+      simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
         MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
         IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
   | tensorMap2D map | bytes size payload | permutation size order =>
     right
-    simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+    simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
       MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
       IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
 
@@ -6246,8 +6273,10 @@ theorem successful_tma_eight_byte_elements (s next : MachineState) (O : Oracle)
     (h : s.evalTma2D geometry coord memory O spec = .ok next) :
     ∃ map, MachineState.readTensorMap2D O s.query = .ok map ∧
       map.element.bytes=8 := by
-  obtain ⟨map,x,y,hm,_,_,hx,_,ha⟩ :=
+  obtain ⟨map,x,y,firstDataQuery,⟨descriptorAddress,pointer,input⟩,_,_,hx,_,ha⟩ :=
     MachineState.evalTma2D_checked_inputs s next geometry coord memory O spec h
+  have hm:=(MachineState.readTensorMapInput_ordinary_success memory (geometry.threadId coord)
+    O s.query .generic descriptorAddress map firstDataQuery (by rfl) input).1
   have hex : x=BitVec.ofInt 32 (-2) := by
     simpa [spec,MachineState.operand,MachineState.bits,bind,Except.bind] using hx.symm
   subst x
@@ -6735,7 +6764,7 @@ def mapDescriptorEvent (map : TensorMap2D) : Event SymbolicByte :=
 theorem map_descriptor_access_valid (map : TensorMap2D) :
     MachineState.makeMemoryAccess memory thread .generic 256
       ⟨128,by decide,fun i => .tensorMapFragment map i⟩ 64=.ok (mapDescriptorAccess map) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .generic 256 _ 64 ⟨.global 0,256⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .generic 256 _ 64 ⟨.global 0,256⟩
   all_goals first
     | exact (by decide : memory.addressing.resolve thread .generic 256=some ⟨.global 0,256⟩)
     | exact (by decide : 0<64)
@@ -6775,9 +6804,13 @@ theorem unknown_seed_tma_inventory (O : Oracle) (query : Nat) (events : List (Ev
       MachineState.readTensorMap2D O 0=.ok map ∧ map.element.bytes=8 ∧
       afterArrive.tma2DElements geometry coord memory O spec map (-2) 0 0=.ok (query,effects) ∧
       events=afterArrive.events++tma2DEvents thread 3 barrierAddress map (mapDescriptorEvent map) effects := by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,q,hm,hx,hy,hd,hb,hdesc,he,hev,hq⟩ :=
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,q,firstDataQuery,
+    ⟨descriptorAddress,pointer,input⟩,hx,hy,hd,hb,hdesc,he,hev,hq⟩ :=
     MachineState.evalTma2D_inputs_and_data_provenance afterArrive (UnknownMap.seed query events)
       geometry coord memory O spec h
+  obtain ⟨hm,seed⟩:=MachineState.readTensorMapInput_ordinary_success memory (geometry.threadId coord)
+    O afterArrive.query .generic descriptorAddress map firstDataQuery (by rfl) input
+  rw [seed] at he
   have hxeq : x=BitVec.ofInt 32 (-2) := by
     simpa [spec,MachineState.operand,MachineState.bits,bind,Except.bind] using hx.symm
   have hyeq : y=0 := by
@@ -7478,11 +7511,11 @@ theorem complete_constraints_oracle_map (profile : MachineProfile)
   cases ho : e.execution.oracle coord 0 with
   | tensorMap2D actualMap =>
     have heq : actualMap=tile := by
-      simpa [MachineState.readTensorMap2D,ho] using hmap
+      simpa [MachineState.readTensorMap2D,Except.map,ho] using hmap
     subst actualMap
     rfl
   | scalar _ | bytes _ _ | permutation _ _ =>
-    simp [MachineState.readTensorMap2D,ho] at hmap
+    simp [MachineState.readTensorMap2D,Except.map,ho] at hmap
 
 theorem complete_component_oracle_map (profile : MachineProfile)
     (e : ObservedExecution (kernel profile))

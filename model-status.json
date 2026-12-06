@@ -20,98 +20,122 @@
     "TwoThreadAdd": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "current direct launch-parameter common model",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/TwoThreadAdd/Kernel.lean",
       "proof": "Kernels/TwoThreadAdd/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/twothreadadd-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T12:42:46.963546+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "SimpleMegakernel": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "current direct launch-parameter common model",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/SimpleMegakernel/Kernel.lean",
       "proof": "Kernels/SimpleMegakernel/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/simplemegakernel-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T12:42:46.963546+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "Elementwise": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "direct fixed host byte image; arbitrary real alpha,beta; unchanged Pre/Post",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/Elementwise/Kernel.lean",
       "proof": "Kernels/Elementwise/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/elementwise-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T12:19:24.881331+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "ScalarMatmul": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "current direct launch-parameter common model",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/ScalarMatmul/Kernel.lean",
       "proof": "Kernels/ScalarMatmul/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/scalarmatmul-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T11:22:06.553160+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "FlashAttention": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "current direct launch-parameter common model; independent 74-instruction PTX, exact-real arithmetic; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/FlashAttention/Kernel.lean",
       "proof": "Kernels/FlashAttention/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/flashattention-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T12:38:30.507068+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "MoERouting": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "direct fixed launch byte common model; original two-score top1 routing, arbitrary real scores; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/MoERouting/Kernel.lean",
       "proof": "Kernels/MoERouting/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/moerouting-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T12:49:00.673270+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "MoEExperts": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "direct fixed launch byte common model; original arbitrary N,D,H two-expert computation including D=0 and unselected zeros; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/MoEExperts/Kernel.lean",
       "proof": "Kernels/MoEExperts/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/moeexperts-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T13:24:43.930000+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "MoECombine": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "direct fixed launch byte common model; original arbitrary-dimensional elementwise expert-output sum; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "model": "Kernels/MoECombine/Kernel.lean",
       "proof": "Kernels/MoECombine/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/moecombine-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-05T12:59:13.328594+00:00"
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -121,9 +145,12 @@
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
-      "checked_at_utc": "2026-12-05T10:34:44.483121+00:00",
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "record": "References/ampere-direct-parameter-check.json",
-      "scope": "direct parameter unified model; independent full PTX reconstruction and original Pre/Post; full paper semantic correspondence remains uncertified"
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1646,
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     }
   },
   "unified_kernel_certificates": {
@@ -135,12 +162,14 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/twothreadadd-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/Kernel.lean",
@@ -150,12 +179,14 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Current unified foundational admission and all same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/simplemegakernel-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -165,12 +196,14 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; full paper PTX reconstruction remains incomplete",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/elementwise-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "ScalarMatmul": {
       "model": "Kernels/ScalarMatmul/Kernel.lean",
@@ -187,12 +220,14 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Current unified foundational admission and all 22 same-graph CandidateConstraints; arbitrary finite completed candidates and valid observation domains; per-Pre joint witness. Full paper PTX reconstruction remains incomplete.",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/scalarmatmul-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "FlashAttention": {
       "model": "Kernels/FlashAttention/Kernel.lean",
@@ -205,12 +240,14 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "current direct launch-parameter common model; independent 74-instruction PTX, exact-real arithmetic; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/flashattention-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "MoERouting": {
       "model": "Kernels/MoERouting/Kernel.lean",
@@ -223,13 +260,14 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "scope": "direct fixed launch byte common model; original two-score top1 routing, arbitrary real scores; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
-      "full_regression_receipt": ".isolation/stage400-check.json",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moerouting-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00"
     },
     "MoEExperts": {
       "model": "Kernels/MoEExperts/Kernel.lean",
@@ -242,13 +280,14 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "scope": "direct fixed launch byte common model; original arbitrary N,D,H two-expert computation including D=0 and unselected zeros; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
-      "full_regression_receipt": ".isolation/stage400-check.json",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moeexperts-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00"
     },
     "MoECombine": {
       "model": "Kernels/MoECombine/Kernel.lean",
@@ -261,13 +300,14 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "scope": "direct fixed launch byte common model; original arbitrary-dimensional elementwise expert-output sum; not full-paper semantic certification",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00",
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
       "current_tree_revalidation_pending": false,
-      "full_regression_receipt": ".isolation/stage400-check.json",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moecombine-direct-parameter-check.json",
-      "whole_source_regression_stage": 1282
+      "whole_source_regression_stage": 1646,
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00"
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -278,10 +318,12 @@
       "checked": true,
       "current_tree_revalidation_pending": false,
       "record": "References/ampere-direct-parameter-check.json",
-      "scope": "direct parameter common model; not full-paper semantic correspondence",
+      "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "whole_source_regression_stage": 1282,
-      "last_revalidated_at_utc": "2026-12-05T14:32:39.580406+00:00"
+      "whole_source_regression_stage": 1646,
+      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json"
     }
   },
   "moe_pipeline_certificate": {
@@ -298,7 +340,7 @@
       "MoECombine"
     ],
     "checked": true,
-    "checked_at_utc": "2026-12-05T13:31:03.747089+00:00",
+    "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
     "counted_as_additional_kernel": false,
     "actual_predecessor_observe_handoff": true,
     "private_parameter_abi_bytes": [
@@ -309,12 +351,14 @@
     "same_original_22_constraints_each_stage": true,
     "complete_paper_semantic_correspondence_certified": false,
     "current_tree_revalidation_pending": false,
-    "scope": "actual three-program sequential derivation in direct launch-parameter common model; not full-paper semantic certification",
+    "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
     "record": "References/moepipeline-direct-parameter-check.json",
-    "entry": "Kernels/MoEPipeline/Certificate.lean"
+    "entry": "Kernels/MoEPipeline/Certificate.lean",
+    "whole_source_regression_stage": 1646,
+    "full_regression_receipt": "References/fixed-input-cold-audit.json"
   },
   "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
-  "note": "Nine certificates and actual MoE composition retain unchanged checked source closures. SAME originalPreT2 Hopper candidate has fully proved observation domain, all22 ORIGINAL constraints, unified ConsistentComplete and NOT original Post (ones inputs expect32, observation0). Original universal Post for the CURRENT reconstructed model is formally refuted; primary-source model/source fidelity must be resolved. No author/paper/hardware counterexample or full-reproduction completion claim.",
+  "note": "Cold project build1616 and exact transitive-source verified continuations through1646 passed the current whole-project Audit. Nine kernel triples and actual MoE composition passed. New HopperMatmulParam has actual Complete-run decomposition and fixed input binding; numerical Post and joint non-vacuity remain unfinished.",
   "components": [
     {
       "name": "unbounded relational paths",
@@ -2338,7 +2382,18 @@
     "query_increment": 0,
     "Oracle_fallback": false,
     "actual_read_events_retained": true,
-    "missing_or_malformed": "fault"
+    "missing_or_malformed": "fault",
+    "note": "Every fixed entry object and checked ABI alias reads the actual immutable launch image; ordinary memory stays Oracle-driven. Full current source/axiom regression passed.",
+    "entry_objects_and_checked_global_generic_aliases_direct": true,
+    "ordinary_global_shared_reads_remain_oracle_based": true,
+    "tensor_map_input_requires_all_128_symbolic_fragments": true,
+    "tensor_map_native_binary_encoding_certified": false,
+    "whole_span_source_check": "actual makeMemoryAccess guard; mixed ordinary/immutable spans explicitly rejected",
+    "parameter_writes": "direct param and advertised global aliases rejected, including crossing writes",
+    "source_cvta_validation": "parameter-symbol/register syntax; whole-entry declaration kind; typed lowered opcode admission",
+    "new_tree_certificate_revalidation": "passed cold-based full Audit1646",
+    "review": "References/reviews/fixed-entry-input.md",
+    "validation_record": "References/fixed-input-cold-audit.json"
   },
   "current_tree_revalidation_pending": false,
   "paper_application_progress": {
@@ -2351,130 +2406,49 @@
     "extra_basic_entry_points": 1
   },
   "hopper_component": {
+    "active_variant": "HopperMatmulParam",
+    "independent_source_instruction_count": 68,
+    "author_source_identity_verified": false,
+    "source_and_ABI_checked": true,
+    "pre_satisfiable": true,
+    "actual_first4_from_Pre_for_every_Oracle": true,
+    "actual_complete_run_decomposition_checked": true,
+    "actual_entry_snapshot_host_values_checked": true,
+    "fixed_descriptor_input_and_data_cursor_checked": true,
+    "actual_output_and_ret_checked": true,
+    "unconditional_Complete_execution_witness": false,
     "original_matrix_post": false,
     "per_pre_joint_nonvacuity": false,
-    "pre_satisfiable": true,
-    "actual_direct_parameter_prefix_checked": true,
-    "actual_entry_values_require_enabled_memory_laws": false,
-    "original_pre_wait_phase_connection_checked": true,
-    "basis_stage": 1278,
-    "nine_ported_witness_helpers_revalidation_pending": false,
-    "remaining": [
-      "Resolve accepted originalPreT2 diagnostic with failed global noMixed guard by paper/source/ISA semantic review; do not assume correct Oracle or strengthen Pre",
-      "actual own completion phase and consumer wait correspondence for arbitrary T",
-      "shared read RF/value/untaint and safe stage reuse",
-      "all-slice numerical accumulation and Observer Post",
-      "per-originalPre full22 joint witness for arbitrary T"
-    ],
-    "partial_proof_basis_revalidated_stage": 1323,
-    "actual_original_pre_first_compute_prefix_checked": true,
-    "actual_compute_block_steps": 19,
-    "unconstrained_Complete_execution_checked": true,
-    "actual_original_Pre_allT_source_execution_checked": true,
-    "actual_output_and_ret_checked": true,
     "full_Consistent_Complete_joint_witness": false,
-    "operational_execution_record": "References/hopper-operational-execution-check.json",
-    "actual_T2_mbarrier_protocol_checked": true,
-    "T2_diagnostic_Consistent_Complete": true,
-    "original_universal_Post_refuted_in_current_reconstruction": true
+    "counted_as_migrated_kernel": false,
+    "record": "References/hopper-param-operational-check.json",
+    "remaining": [
+      "Bind all actual loop transfer/read sites to host inputs and derive memory-law guards from source footprints",
+      "Prove actual TMA completion/wait/shared-read correspondence and safe stage reuse",
+      "Prove all-slice accumulation and Observer matrix Post",
+      "Construct a per-Pre same-candidate ConsistentComplete witness"
+    ]
   },
   "current_remaining_priorities": [
-    "Resolve demonstrated original-contract obstruction by primary-source semantic/source-correspondence review. Extra proof lemmas cannot establish the disproved universal theorem. Do not strengthen Pre, force ordinary descriptor answers, insert prohibited WGMMA issue-data BC or call this an author/hardware bug.",
-    "Complete necessary general PTX mechanisms and full paper/ISA correspondence review without additional omissions.",
-    "Publish each coherent checked source version and retain truthful scope records."
+    "Complete active HopperMatmulParam matrix Post and per-Pre joint non-vacuity using preserved common mechanisms.",
+    "Finish required general PTX mechanisms and paper/ISA semantic correspondence review without additional omissions.",
+    "Publish coherent checked versions; preserve verified async components and avoid nonessential tests or proof branches."
   ],
   "traceability_documents": [
     "PAPER_MAPPING.md",
     "ISA_MAPPING.md",
     "References/reviews/current-model-integration-20261204.md",
-    "References/reviews/public-model-module-audit.json"
+    "References/reviews/public-model-module-audit.json",
+    "References/reviews/fixed-entry-input.md"
   ],
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "proved_concrete_originalPre_Consistent_Complete_NOT_originalPost_in_CURRENT_reconstructed_model",
-    "record": "References/hopper-current-model-post-obstruction-check.json",
-    "actual_same_candidate_physical_conflict": true,
-    "race_proved": true,
-    "all22_consistency_proved": true,
-    "counterexample_proved": true,
-    "remaining": "Resolve demonstrated original-contract obstruction by primary-source semantic/source-correspondence review. Extra proof lemmas cannot establish the disproved universal theorem. Do not strengthen Pre, force ordinary descriptor answers, insert prohibited WGMMA issue-data BC or call this an author/hardware bug.",
-    "kernel_migration_count_unchanged": true,
-    "forward_base_excluded_under_original_constraints": true,
-    "forward_bulk_publication_excluded": true,
-    "reverse_base_excluded": true,
-    "full_forward_byte_cause_excluded_under_original_constraints": true,
-    "all_actual_waits_classified_for_diagnostic_candidate": true,
-    "reverse_base_reduced_to_same_copy_issue": true,
-    "reverse_base_reduced_to_earlier_producer_instruction": true,
-    "source_writes_proved_weak": true,
-    "release_acquire_SW_excluded_from_actual_source": true,
-    "clock19_group_mbarrier_and_cta_branches_checked": true,
-    "all_primitive_cut_branches_closed": true,
-    "memory_free_noMixed_implication_proved": true,
-    "original_memory_axioms_field_derived_without_memory_premise": true,
-    "computed_guard_failure_on_actual8_protocol_candidate_proved": true,
-    "current_model_original_Post_counterexample_proved": true,
-    "author_paper_or_hardware_counterexample_proved": false
+    "variant": "HopperMatmul (retained global-descriptor diagnostic)",
+    "record": "References/hopper-descriptor-bootstrap-check.json",
+    "current_reconstructed_model_counterexample_proved": true,
+    "same_candidate_Consistent_Complete_and_not_original_Post": true,
+    "author_ISA_hardware_counterexample": false,
+    "new_by_value_variant_correctness_inferred": false,
+    "kernel_migration_count_unchanged": true
   },
-  "hopper_core_witness": {
-    "record": "References/hopper-current-model-post-obstruction-check.json",
-    "previous_record": "References/hopper-full-acceptance-witness-check.json",
-    "checked_at_utc": "2026-12-06T03:37:08.757835+00:00",
-    "same_graph_fields": [
-      "hardwarePlacement",
-      "faultFree",
-      "ownership",
-      "programPoints",
-      "asyncIdentities",
-      "asyncSlots",
-      "readsFromEndpoints",
-      "coherenceEndpoints",
-      "scStructure",
-      "proxyFenceForms",
-      "fullBarrierArrivals",
-      "fullBarrierReturns",
-      "barriers",
-      "mbarriers",
-      "mbarrierSerialization",
-      "bulkCompletion",
-      "copyMBarrierCompletion",
-      "shuffles",
-      "mma",
-      "ldMatrix",
-      "wgmma",
-      "memory"
-    ],
-    "all_eight_protocols": true,
-    "all_22_constraints": true,
-    "diagnostic_Consistent_Complete": true,
-    "Hopper_migration_complete": false,
-    "actual_global_guard_failure": true,
-    "EnabledMemoryLaws": false,
-    "original_matrix_Post": false,
-    "arbitrary_original_Pre_joint_nonvacuity": false,
-    "current_model_original_Post_counterexample_proved": true,
-    "author_paper_or_hardware_counterexample_proved": false
-  },
-  "updated_at_utc": "2026-12-06T04:42:00.180366+00:00",
-  "source_module_admission": {
-    "record": "References/source-module-admission-check.json",
-    "stage": 1549,
-    "source_entries_checked": 10,
-    "exact_existing_program_identity": true,
-    "source_launch_constraints_checked": true,
-    "full_source_ABI_certified": false,
-    "changes_to_execution_or_Consistent": false,
-    "kernel_migrations_added": 0
-  },
-  "source_launch_construction": {
-    "record": "References/source-launch-construction-check.json",
-    "stage": 1555,
-    "exact_existing_launch_identities": 10,
-    "original_Pre_source_level_closed_kernels": [
-      "TwoThreadAdd",
-      "SimpleMegakernel"
-    ],
-    "new_kernel_migrations": 0,
-    "Hopper_ABI_changed": false,
-    "full_runtime_ABI_certified": false
-  }
+  "whole_source_audit": "References/fixed-input-cold-audit.json"
 }

@@ -4,6 +4,7 @@ import Common.PTX.AtomicDataRules
 import Common.PTX.MmaDataRules
 import Common.PTX.LdMatrixDataRules
 import Common.PTX.RunEventRules
+import Common.PTX.CvtaParamRules
 namespace PTX.Model.MachineState
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 32768
@@ -29,6 +30,7 @@ theorem evalOpcode_instruction (s next : MachineState) (geometry : LaunchGeometr
     next.instruction=s.instruction+1 := by
   cases opcode with
   | scalar op=>exact (evalScalar_control_frame s next geometry thread profile oracle op h).2.1
+  | cvtaParam spec=>exact (evalCvtaParam_control_frame s next geometry thread environment spec h).2.1
   | load spec=>
     obtain ⟨_,_,_,instruction,_⟩:=evalLoad_state_frame s next geometry thread environment oracle spec h
     exact instruction
@@ -39,7 +41,7 @@ theorem evalOpcode_instruction (s next : MachineState) (geometry : LaunchGeometr
   | wgmma spec=>exact evalWgmma_instruction s next geometry thread environment oracle spec h
   | atomic spec=>
     obtain ⟨data,valid⟩:=evalAtomic_data_provenance s next geometry thread environment oracle spec h
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,nextState⟩:=valid
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,nextState⟩:=valid
     rw [nextState]
     cases destination : spec.dst <;>
       simp [AtomicData.next,destination,MachineState.emitMemory,MachineState.advance,MachineState.write]

@@ -36,13 +36,17 @@ theorem actual_half_tma_element (p : Params) (thread : ThreadCoord (geometry p))
     subst size
     rw [MachineState.readOracleBytes,answer]
     rfl
+  have inputBytes : MachineState.readMemoryBytes (memory p) ((geometry p).threadId thread)
+      O query .global (BitVec.ofNat 64 source) 2 (by decide)=.ok (payload,query+1):=by
+    rw [MachineState.readMemoryBytes_ordinary _ _ _ _ _ _ _ _ (by rfl),bytes]
+    rfl
   have noSourceOverflow : ¬source+2>2^64:=by omega
   have noSharedOverflow : ¬destination.toNat+element*2+2>2^64:=by omega
   have readHere:=madeRead
   have writeHere:=madeWrite
   simp only [two] at readHere writeHere
   simp only [MachineState.tmaElementStep,sourceHere,half,two,noSourceOverflow,noSharedOverflow,
-    ↓reduceIte,bytes,readHere,writeHere,bind,pure,Except.bind,Except.pure,List.cons_append,List.nil_append]
+    ↓reduceIte,inputBytes,readHere,writeHere,bind,pure,Except.bind,Except.pure,List.cons_append,List.nil_append]
 
 #print axioms actual_half_tma_element
 end HopperMatmul.Witness

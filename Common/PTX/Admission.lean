@@ -177,8 +177,21 @@ def foundationCopyMBarrierForm (spec : CopyMBarrierInstruction) : Bool :=
 
 def foundationBulkWaitForm (wait : AsyncWait) : Bool := wait.family==.bulkCopy
 
+/-- Lowered parameter symbols are typed address immediates. Dynamic registers
+are checked by the actual evaluator; special registers and non-bit values
+cannot stand in for a parameter-space address. Source syntax/provenance is
+additionally checked by the whole-entry frontend. -/
+def foundationCvtaParamForm (spec : CvtaParamInstruction) : Bool:=
+  match spec.source with
+  | .register _=>true
+  | .immediate (.bits width _)=>width==spec.width.bits
+  | _=>false
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
+  | .cvtaParam spec =>
+      if foundationCvtaParamForm spec then none
+      else some "cvta.param requires a width-correct address immediate or register"
   | .load spec =>
       if foundationOrdinaryForm true spec.type spec.space spec.attributes
       then none else some "ordinary load form is outside foundational admission"

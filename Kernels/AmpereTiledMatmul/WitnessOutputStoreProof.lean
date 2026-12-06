@@ -69,11 +69,14 @@ theorem eval_output_store (p : Params) (c : ActiveInput p) (s : MachineState)
   change MachineState.makeMemoryAccess (memory p) ((geometry p).threadId c.thread) .global
     (outputStoreAddress p c.thread i) ⟨4,by decide,realBytes .f32 (last i)⟩ 4=
       .ok (outputAccess p c last i) at made
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory p) ((geometry p).threadId c.thread)
+      (outputAccess p c last i).footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,space]
   simp only [MachineState.evalStore]
   rw [pointer]
   simp only [bind,Except.bind]
   rw [operand]
-  simp [outputStoreInstruction,MachineState.requireType,ScalarType.accepts,encodeMemoryValue,
+  simp [parametersWritable,outputStoreInstruction,MachineState.requireType,ScalarType.accepts,encodeMemoryValue,
     FloatFormat.bytes,made,space,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,storeNext,
     pure,bind,Except.bind,Except.pure,Except.mapError]

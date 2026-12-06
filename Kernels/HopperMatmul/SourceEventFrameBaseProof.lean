@@ -66,7 +66,7 @@ theorem source_event_frame_emit_kinds (p : Params) (thread : ThreadCoord (geomet
 theorem source_event_frame_after_tma (p : Params) (thread : ThreadCoord (geometry p)) (O : Oracle)
     (spec : Tma2DInstruction) (state next : MachineState) (property : SourceEventFrameState state)
     (success : state.evalTma2D (geometry p) thread (memory p) O spec=.ok next) : SourceEventFrameState next:=by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     MachineState.evalTma2D_inputs_and_data_provenance state next (geometry p) thread (memory p) O spec success
   intro event member

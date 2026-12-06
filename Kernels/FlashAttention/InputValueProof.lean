@@ -59,7 +59,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory) (q : Matrix p
     MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global
       (elementAddress p buffer i.val) ⟨4,by decide,realBytes .f32 value⟩ 4=
       .ok (bufferAccess p buffer i value (pre.noWrap buffer)) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory (initial:=initial) p) ((geometry p).threadId thread) .global
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory (initial:=initial) p) ((geometry p).threadId thread) .global
     (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       geometry,LaunchGeometry.threadId]
@@ -185,7 +185,7 @@ theorem consistent_actual_load_value (p : Params) (profile : MachineProfile) (in
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) (e.execution.oracle thread) load heval
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
     (memory (initial:=initial) p) ((geometry p).threadId thread) (e.execution.oracle thread)
-    s.query load.space raw load.type value (by rw [hspace];decide) horacle
+    s.query load.space raw load.type value (by rw [hspace];decide) (by rw [hspace];rfl) horacle
   have hraw : raw=elementAddress p buffer cell.val:=Except.ok.inj (hpointer.symm.trans pointer)
   subst raw
   rw [htype] at typed hencode

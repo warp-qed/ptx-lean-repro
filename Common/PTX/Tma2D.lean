@@ -1,4 +1,5 @@
 import Common.PTX.BulkCopy
+import Common.PTX.FixedTensorMapInput
 
 namespace PTX.Model
 
@@ -86,11 +87,6 @@ theorem tma_complete_tx_outside_po (issuer : ThreadId) (instruction : Nat)
 
 namespace MachineState
 
-def readTensorMap2D (oracle : Oracle) (query : Nat) : Except MachineFault TensorMap2D :=
-  match oracle query with
-  | .tensorMap2D map => .ok map
-  | _ => .error .oracleType
-
 /-- An abstract opaque-map read is still a 128-byte tensormap-proxy event.
 Host byte encoding correspondence is separate from these mathematical bytes. -/
 noncomputable def tensorMapRead (s : MachineState) (geometry : LaunchGeometry)
@@ -133,7 +129,8 @@ noncomputable def tmaElementStep (s : MachineState) (geometry : LaunchGeometry)
     | some address =>
         if address + map.element.bytes > 2^64 then
           throw (.memory "TMA source byte range overflows")
-        let payload ← readOracleBytes oracle query map.element.bytes map.element.bytes_positive
+        let (payload,nextQuery) ← readMemoryBytes environment issuer oracle query .global
+          (BitVec.ofNat 64 address) map.element.bytes map.element.bytes_positive
         let access ← makeMemoryAccess environment issuer .global
           (BitVec.ofNat 64 address) payload
         let event : Event SymbolicByte :=
@@ -141,7 +138,7 @@ noncomputable def tmaElementStep (s : MachineState) (geometry : LaunchGeometry)
             kind := .memory
               { issuer := .gpuThread issuer, kind := .load, attributes := attributes
                 read := some access, write := none } }
-        pure (payload, [event], query + 1)
+        pure (payload, [event], nextQuery)
   if destination.toNat + element * map.element.bytes + map.element.bytes > 2^64 then
     throw (.memory "TMA logical shared byte range overflows")
   let access ← makeMemoryAccess environment issuer spec.destinationSpace
@@ -160,17 +157,18 @@ are identities, not a fixed order among independent TMA elements. -/
 noncomputable def tma2DElements (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) :
+    (x y : Int) (destination : BitVec 64) (firstDataQuery : Nat := s.query+1) :
     Except MachineFault (Nat × List (Event SymbolicByte)) := do
   let (query, reversed) ← (List.range map.elements).foldlM
     (s.tmaElementStep geometry thread environment oracle spec map x y destination)
-    (s.query + 1, [])
+    (firstDataQuery, [])
   return (query, reversed.reverse.flatten)
 
 noncomputable def evalTma2D (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) : Except MachineFault MachineState := do
-  let map ← readTensorMap2D oracle s.query
+  let descriptorAddress←s.memoryPointer geometry thread spec.tensorMap
+  let (map,firstDataQuery)←readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress
   if !map.element.transportSupported then
     throw (.memory "TMA format conversion/FTZ transport is not implemented")
   if !decide map.valid then throw (.memory "invalid 2D tiled tensor-map properties")
@@ -207,7 +205,7 @@ noncomputable def evalTma2D (s : MachineState) (geometry : LaunchGeometry)
     bits 64 (← s.operand geometry thread policy)
   let descriptorRead ← s.tensorMapRead geometry thread environment spec map
   let (query, effects) ← s.tma2DElements geometry thread environment oracle spec map
-    x.toInt y.toInt destination
+    x.toInt y.toInt destination firstDataQuery
   let next : MachineState :=
     { s with query := query,events := s.events ++
         tma2DEvents issuer s.instruction barrier map descriptorRead effects }

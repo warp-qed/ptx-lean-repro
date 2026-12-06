@@ -51,7 +51,11 @@ theorem TmaTransfer.initial_bulk_issue_projection {p : Params} {thread : ThreadC
           .mbarrier (objectAddress p thread stage) map.transferBytes⟩⟩]:=by
   obtain ⟨actual,barrier,mapRead,address,events⟩:=MachineState.evalTma2D_bulk_issue_projection state next
     (geometry p) thread (memory p) O (initialTmaSpec stage role) transfer.evaluation
-  have mapEq:=Except.ok.inj (mapRead.symm.trans known)
+  obtain ⟨descriptorAddress,firstDataQuery,pointer,input⟩:=mapRead
+  have ordinary:=(MachineState.readTensorMapInput_ordinary_success (memory p)
+    ((geometry p).threadId thread) O state.query .generic descriptorAddress actual firstDataQuery
+      (by rfl) input).1
+  have mapEq:=Except.ok.inj (ordinary.symm.trans known)
   subst actual
   have barrierEq:=Except.ok.inj (address.symm.trans (initial_tma_completion_address p thread state stage role map))
   subst barrier

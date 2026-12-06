@@ -1,3 +1,4 @@
+import Common.PTX.RealMemoryForwardRules
 import Kernels.Elementwise.CorrectnessProof
 namespace Elementwise
 open PTX.Model
@@ -95,11 +96,9 @@ theorem actual_input_load {initial : InitialMemory} (p : Params) (thread : Threa
     (ha : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
     s.evalLoad (geometry p) thread (memory (initial:=initial) p) O inputLoad=.ok (inputResult p thread s x access) := by
-  simp only [MachineState.evalLoad]
-  rw [hp]
-  simp [inputLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
-    encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-    MemoryAttributes.wellFormed,inputResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  have result:=RealMemory.actual_load (geometry p) thread (memory (initial:=initial) p) O s
+    inputLoad.dst inputLoad.address raw x access hp (by rfl) ho ha
+  exact result
 
 theorem actual_output_store {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (raw : BitVec 64) (value : ℝ) (access : MemoryAccess SymbolicByte)
@@ -111,11 +110,13 @@ theorem actual_output_store {initial : InitialMemory} (p : Params) (thread : Thr
   have hop : s.operand (geometry p) thread outputStore.value=.ok (.real .f32 value) := by
     simp [outputStore,MachineState.operand,hv]
   have hspace:=(actual_global4_shape (initial:=initial) p thread raw value access ha).1
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory (initial:=initial) p) ((geometry p).threadId thread) access.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
   simp only [MachineState.evalStore]
   rw [hp]
   simp only [bind,Except.bind]
   rw [hop]
-  simp [inputLoad,outputStore,MachineState.requireType,hop,ScalarType.accepts,
+  simp [parametersWritable,inputLoad,outputStore,MachineState.requireType,hop,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,ha,hspace,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,outputResult,
     pure,bind,Except.bind,Except.pure,Except.mapError]

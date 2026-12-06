@@ -57,7 +57,7 @@ theorem alternative_initial_element_exists
   simpa only [Witness.tmaPiece] using MachineState.tmaElementStep_of_in_bounds state (geometry params) thread
     (memory params) O spec (alternativeMap role) 0 0 (BitVec.ofNat 64 (tileOffset 0 role)) query reversed
     element.val source payload read write (four.trans (alternative_width role).symm)
-    (alternative_initial_source role element) sourceBound logicalBound answer madeRead writeSpec
+    (alternative_initial_source role element) sourceBound logicalBound answer (by rfl) madeRead writeSpec
 
 /-- The second source prefill is actually OOB for these descriptors. Its
 zero-filled four-byte shared writes still occur and consume no element query.

@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.HopperMatmul.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace HopperMatmul
 open PTX.Model
 namespace ModuleAdmission

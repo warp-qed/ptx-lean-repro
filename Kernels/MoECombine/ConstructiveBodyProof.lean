@@ -29,7 +29,7 @@ theorem run_active_body (p : Params) (profile : MachineProfile)
     s (RealMemory.readResult (geometry p) thread s 70 left readA)
     (.load (RealMemory.load 70 ⟨.register 37,0⟩)) reached running (by rw [pc];exact data_source_fetch 0)
     (RealMemory.actual_load (geometry p) thread (memory p) O s 70 ⟨.register 37,0⟩ a left readA
-      (pointer_of_register p thread s 37 a ha) oracleA accessA)
+      (pointer_of_register p thread s 37 a ha) (by rfl) oracleA accessA)
   let firstState:=RealMemory.readResult (geometry p) thread s 70 left readA
   have firstRunning : firstState.status=.running:=running
   have firstPC : firstState.pc=25:=by change s.pc+1=25;omega
@@ -41,7 +41,7 @@ theorem run_active_body (p : Params) (profile : MachineProfile)
     (.load (RealMemory.load 71 ⟨.register 38,0⟩)) first firstRunning
     (by rw [firstPC];exact data_source_fetch 1)
     (RealMemory.actual_load (geometry p) thread (memory p) O firstState 71 ⟨.register 38,0⟩ b right readB
-      (pointer_of_register p thread firstState 38 b firstB) oracleB accessB)
+      (pointer_of_register p thread firstState 38 b firstB) (by rfl) oracleB accessB)
   let secondState:=RealMemory.readResult (geometry p) thread firstState 71 right readB
   have secondRunning : secondState.status=.running:=running
   have secondPC : secondState.pc=26:=by change s.pc+1+1=26;omega
@@ -68,7 +68,10 @@ theorem run_active_body (p : Params) (profile : MachineProfile)
     (.store (RealMemory.store (.register 72) ⟨.register 39,0⟩)) added sumRunning
     (by rw [sumPC];exact data_source_fetch 3)
     (RealMemory.actual_store (geometry p) thread (memory p) sum (.register 72) ⟨.register 39,0⟩
-      y (left+right) write (pointer_of_register p thread sum 39 y sumY) sumValue accessW writable)
+      y (left+right) write (pointer_of_register p thread sum 39 y sumY) sumValue accessW writable
+      (by
+        rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl]
+        cases kind : write.footprint.space <;> first | rfl | simp [ordinaryStoreWritable,kind] at writable))
   let storedState:=RealMemory.writeResult (geometry p) thread sum write
   have storedRunning : storedState.status=.running:=running
   have storedPC : storedState.pc=28:=by change s.pc+1+1+1+1=28;omega

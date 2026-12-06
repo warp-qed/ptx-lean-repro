@@ -36,16 +36,16 @@ def program : List Instruction :=
 
 theorem load_access_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0 ⟨8,by decide,freshBytes⟩ 8=.ok loadAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 theorem store_access_valid :
     MachineState.makeMemoryAccess memory thread .global 0 ⟨8,by decide,freshBytes⟩ 8=.ok storeAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ 8 ⟨.global 0,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 0 _ 8 ⟨.global 0,0⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem actual_copy : state.evalCpAsync geometry coord memory oracle copySpec=.ok afterCopy := by
   have hp : paddedBytes inputBytes 8=inputBytes := by funext i;simp [paddedBytes]
-  apply MachineState.evalCpAsync_nonempty state geometry coord memory oracle copySpec 16 0 8 (by decide)
+  apply MachineState.evalCpAsync_nonempty (ordinary := by rfl) state geometry coord memory oracle copySpec 16 0 8 (by decide)
     ⟨8,by decide,inputBytes⟩ sourceAccess copyAccess
   · rfl
   · rfl
@@ -63,7 +63,7 @@ theorem actual_load : afterWait.evalLoad geometry coord memory oracle loadSpec=.
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 freshValue)=some ⟨8,by decide,freshBytes⟩ := rfl
   have ha := load_access_valid
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterWait,afterCommit,afterCopy,state,MachineState.initial,

@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.Elementwise.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace Elementwise
 open PTX.Model
 namespace ModuleAdmission

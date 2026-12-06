@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.MoERouting.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace MoERouting
 open PTX.Model
 namespace ModuleAdmission

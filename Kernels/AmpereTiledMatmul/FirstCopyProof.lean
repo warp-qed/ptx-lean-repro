@@ -1,3 +1,4 @@
+import Common.PTX.CpAsyncOrdinaryDataRules
 import Kernels.AmpereTiledMatmul.LoopEntryProof
 namespace AmpereTiledMatmul
 open PTX.Model
@@ -103,11 +104,11 @@ theorem two_actual_initial_copies (p : Params) (profile : MachineProfile)
   have countEqB : countB=8:=Except.ok.inj hcountB.symm
   subst srcB;subst dstB;subst countB
   obtain ⟨_,_,_,_,_,_,_,queryStepA,_⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source s (geometry p) thread (memory p) O copyAInstruction
-      _ _ 16 (by decide) readA writeA queryA dataA
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source s (geometry p) thread (memory p) O copyAInstruction
+      _ _ 16 (by decide) readA writeA queryA dataA (by rfl)
   obtain ⟨_,_,_,_,_,_,_,queryStepB,_⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source sA (geometry p) thread (memory p) O copyBInstruction
-      _ _ 8 (by decide) readB writeB queryB dataB
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source sA (geometry p) thread (memory p) O copyBInstruction
+      _ _ 8 (by decide) readB writeB queryB dataB (by rfl)
   refine ⟨sA,sB,readA,readB,writeA,writeB,queryA,queryB,runA,runB,dataA,dataB,?_,?_,
     regsB.trans regsA,statusB.trans statusA,?_,?_⟩
   · simp only [eventsB,eventsA,instrA,List.append_assoc]

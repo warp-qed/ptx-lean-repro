@@ -1,3 +1,5 @@
+import Common.PTX.RealMemoryForwardRules
+import Common.PTX.OrdinaryLoadCursorRules
 import Kernels.MoERouting.CorrectnessProof
 import Common.PTX.IndependentWriterWitnessRules
 namespace MoERouting
@@ -99,11 +101,9 @@ theorem actual_input_load (p : Params) (thread : ThreadCoord (geometry p))
     (ha : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
     s.evalLoad (geometry p) thread (memory p) O inputLoad=.ok (inputResult p thread s x access) := by
-  simp only [MachineState.evalLoad]
-  rw [hp]
-  simp [inputLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
-    encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-    MemoryAttributes.wellFormed,inputResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  have result:=RealMemory.actual_load (geometry p) thread (memory p) O s
+    inputLoad.dst inputLoad.address raw x access hp (by rfl) ho ha
+  exact result
 
 theorem actual_second_load (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (O : Oracle) (raw : BitVec 64) (x : ℝ) (access : MemoryAccess SymbolicByte)
@@ -112,11 +112,9 @@ theorem actual_second_load (p : Params) (thread : ThreadCoord (geometry p))
     (ha : MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
     s.evalLoad (geometry p) thread (memory p) O secondLoad=.ok (secondResult p thread s x access) := by
-  simp only [MachineState.evalLoad]
-  rw [hp]
-  simp [secondLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
-    encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-    MemoryAttributes.wellFormed,secondResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  have result:=RealMemory.actual_load (geometry p) thread (memory p) O s
+    secondLoad.dst secondLoad.address raw x access hp (by rfl) ho ha
+  exact result
 
 theorem actual_output_store (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (raw : BitVec 64) (value : BitVec 32) (access : MemoryAccess SymbolicByte)
@@ -131,8 +129,10 @@ theorem actual_output_store (p : Params) (thread : ThreadCoord (geometry p))
   have typed : MachineState.requireType outputStore.type (.bits 32 value)=.ok (.bits 32 value) := rfl
   have encoded : encodeMemoryValue outputStore.type (.bits 32 value)=some (encodeInteger .w32 value) := rfl
   have size : (encodeInteger .w32 value).size=4 := rfl
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory p) ((geometry p).threadId thread) access.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
   simp only [MachineState.evalStore,hp,bind,Except.bind,hop,typed,encoded,Except.pure]
-  simp [size,outputStore,ha,hspace,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
+  simp [parametersWritable,size,outputStore,ha,hspace,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,outputResult,
     pure,bind,Except.bind,Except.pure,Except.mapError]
 

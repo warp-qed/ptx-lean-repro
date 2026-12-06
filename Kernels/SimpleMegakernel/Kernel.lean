@@ -88,6 +88,9 @@ def memory (p : Params) : MemoryEnvironment:=
     EntryParameters.imageOfBytes geometry.launch 24 (parameterByte p)⟩
 
 
+@[simp] theorem memory_windows (p : Params) : (memory p).addressing.windows=[]:=rfl
+
+
 def kernel (p : Params) (profile : MachineProfile) (initial : InitialMemory) : KernelLaunch:=
   ⟨program,geometry,profile,memory p,initial⟩
 

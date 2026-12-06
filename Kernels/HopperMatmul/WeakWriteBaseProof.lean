@@ -22,7 +22,7 @@ theorem weak_writes_after_tma (p : Params) (thread : ThreadCoord (geometry p))
     (property : StateWeakWrites state)
     (success : state.evalTma2D (geometry p) thread (memory p) O spec=.ok next) :
     StateWeakWrites next := by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     MachineState.evalTma2D_inputs_and_data_provenance state next (geometry p) thread (memory p) O spec success
   obtain ⟨raw,descriptorAccess,pointer,read,descriptorEq⟩:=

@@ -82,7 +82,7 @@ theorem buffer_access_valid (p : Params) (initial : InitialMemory)
   have positive : 0<p.arena.byteLength (bufferIndex buffer):=by
     rw [buffer_byte_length];have hi:=i.isLt;omega
   have aligned : (bufferPointer p buffer).toNat%4=0:=pre.arenaValid.aligned _ positive
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .global
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) ((geometry p).threadId thread) .global
     (elementAddress p buffer i.val) _ 4 ⟨.global p.launch.device,elementAddress p buffer i.val⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       geometry,LaunchGeometry.threadId]

@@ -1,5 +1,6 @@
 import Common.PTX.TmaExecutionRules
 import Common.PTX.MemoryAccessRules
+import Common.PTX.FixedInputRules
 namespace PTX.Model.MachineState
 private theorem except_error_bind {α β : Type} (fault : MachineFault)
     (f : α → Except MachineFault β) :
@@ -20,12 +21,12 @@ private theorem except_ok_bind {α β : Type} (a : α) (f : α → Except Machin
 theorem tma2DElements_decomposition (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) :
-    s.tma2DElements geometry thread environment oracle spec map x y destination =
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} :
+    s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery =
       (do
         let (query,reversed) ← (List.range map.elements).foldlM
           (s.tmaElementStep geometry thread environment oracle spec map x y destination)
-          (s.query+1,[])
+          (firstDataQuery,[])
         pure (query,reversed.reverse.flatten)) := rfl
 
 theorem tmaElementStep_oob_provenance
@@ -72,12 +73,13 @@ theorem tmaElementStep_inbounds_provenance
     (h : s.tmaElementStep geometry thread environment oracle spec map x y destination
       (query,reversed) element = .ok (nextQuery,nextReversed)) :
     ∃ payload read write,
-      readOracleBytes oracle query map.element.bytes map.element.bytes_positive = .ok payload ∧
+      readMemoryBytes environment (geometry.threadId thread) oracle query .global (BitVec.ofNat 64 address)
+        map.element.bytes map.element.bytes_positive = .ok (payload,nextQuery) ∧
       makeMemoryAccess environment (geometry.threadId thread) .global
         (BitVec.ofNat 64 address) payload = .ok read ∧
       makeMemoryAccess environment (geometry.threadId thread) spec.destinationSpace
         (map.sharedByte destination element) payload = .ok write ∧
-      nextQuery = query+1 ∧
+      nextQuery = inputNextQuery environment (geometry.threadId thread) .global (BitVec.ofNat 64 address) query ∧
       nextReversed =
         [⟨.asynchronous (geometry.threadId thread) s.instruction 0 (2*element+1),
           .memory ⟨.gpuThread (geometry.threadId thread),.load,
@@ -100,7 +102,8 @@ theorem tmaElementStep_inbounds_provenance
     · assumption
     · assumption
     · assumption
-    · rfl
+    · apply readMemoryBytes_query
+      assumption
     · rfl
 
 theorem tmaElementStep_oob_oracle_independent
@@ -122,6 +125,12 @@ def tmaReadCount (map : TensorMap2D) (x y : Int) (elements : List Nat) : Nat :=
   (elements.map fun element =>
     (map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth)).isSome.toNat).sum
 
+def tmaQueryCount (environment : MemoryEnvironment) (thread : ThreadId)
+    (map : TensorMap2D) (x y : Int) (elements : List Nat) : Nat:=
+  (elements.map fun element=>match map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth) with
+    | none=>0
+    | some address=>inputQueryIncrement environment thread .global (BitVec.ofNat 64 address)).sum
+
 theorem tmaElementStep_accounting
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
@@ -130,23 +139,22 @@ theorem tmaElementStep_accounting
     (reversed nextReversed : List (List (Event SymbolicByte)))
     (h : s.tmaElementStep geometry thread environment oracle spec map x y destination
       (query,reversed) element = .ok (nextQuery,nextReversed)) :
-    nextQuery = query +
-      (map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth)).isSome.toNat ∧
+    nextQuery = query + tmaQueryCount environment (geometry.threadId thread) map x y [element] ∧
     nextReversed.flatten.length = reversed.flatten.length+1+
       (map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth)).isSome.toNat := by
   cases hs : map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth) with
   | none =>
     obtain ⟨access,_,hq,he⟩ := tmaElementStep_oob_provenance s geometry thread environment
       oracle spec map x y destination query nextQuery element reversed nextReversed hs h
-    simp only [Option.isSome_none,Bool.toNat_false,Nat.add_zero]
+    simp only [tmaQueryCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,hs,Nat.add_zero,Option.isSome_none,Bool.toNat_false]
     rw [hq,he]
     simp [List.flatten_cons,Nat.add_comm]
   | some address =>
     obtain ⟨payload,read,write,_,_,_,hq,he⟩ := tmaElementStep_inbounds_provenance
       s geometry thread environment oracle spec map x y destination query nextQuery
       element address reversed nextReversed hs h
-    simp only [Option.isSome_some,Bool.toNat_true]
-    rw [hq,he]
+    simp only [tmaQueryCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,hs,Nat.add_zero,Option.isSome_some,Bool.toNat_true]
+    rw [hq,inputNextQuery_eq_add,he]
     simp [List.flatten_cons]
 
 private theorem tma_foldlM_accounting
@@ -158,14 +166,14 @@ private theorem tma_foldlM_accounting
     (h : elements.foldlM
       (s.tmaElementStep geometry thread environment oracle spec map x y destination)
       (query,reversed) = .ok (nextQuery,nextReversed)) :
-    nextQuery = query+tmaReadCount map x y elements ∧
+    nextQuery = query+tmaQueryCount environment (geometry.threadId thread) map x y elements ∧
       nextReversed.flatten.length =
         reversed.flatten.length+elements.length+tmaReadCount map x y elements := by
   induction elements generalizing query reversed with
   | nil =>
     simp only [List.foldlM_nil,pure,Except.pure,Except.ok.injEq,Prod.mk.injEq] at h
     obtain ⟨rfl,rfl⟩ := h
-    simp [tmaReadCount]
+    simp [tmaReadCount,tmaQueryCount]
   | cons element elements ih =>
     rw [List.foldlM_cons] at h
     cases hstep : s.tmaElementStep geometry thread environment oracle spec map x y destination
@@ -178,8 +186,11 @@ private theorem tma_foldlM_accounting
       obtain ⟨hnext,hsize⟩ := ih mid.1 mid.2 h
       have hcount : tmaReadCount map x y (element::elements) =
           (map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth)).isSome.toNat+
-            tmaReadCount map x y elements := by simp [tmaReadCount]
-      rw [hcount]
+            tmaReadCount map x y elements := by simp [tmaReadCount,tmaQueryCount]
+      have hqueries : tmaQueryCount environment (geometry.threadId thread) map x y (element::elements)=
+          tmaQueryCount environment (geometry.threadId thread) map x y [element]+
+            tmaQueryCount environment (geometry.threadId thread) map x y elements:=by simp [tmaQueryCount]
+      rw [hcount,hqueries]
       simp only [List.length_cons]
       constructor <;> omega
 
@@ -187,18 +198,18 @@ theorem tma2DElements_accounting
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (query : Nat)
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (query : Nat)
     (events : List (Event SymbolicByte))
-    (h : s.tma2DElements geometry thread environment oracle spec map x y destination =
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery =
       .ok (query,events)) :
-    query = s.query+1+tmaReadCount map x y (List.range map.elements) ∧
+    query = firstDataQuery+tmaQueryCount environment (geometry.threadId thread) map x y (List.range map.elements) ∧
       events.length = map.elements+tmaReadCount map x y (List.range map.elements) := by
   rw [tma2DElements_decomposition] at h
   obtain ⟨mid,hfold,h⟩ := except_bind_success _ _ _ h
   simp only [pure,Except.pure,Except.ok.injEq,Prod.mk.injEq] at h
   obtain ⟨rfl,rfl⟩ := h
   obtain ⟨hq,he⟩ := tma_foldlM_accounting s geometry thread environment oracle spec map
-    x y destination (List.range map.elements) (s.query+1) mid.1 [] mid.2 hfold
+    x y destination (List.range map.elements) firstDataQuery mid.1 [] mid.2 hfold
   refine ⟨hq,?_⟩
   simpa [List.length_flatten,List.map_reverse] using he
 
@@ -232,14 +243,14 @@ theorem tma2DElements_oob_oracle_independent
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (left right : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64)
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat}
     (hoob : ∀ element < map.elements,
       map.sourceByte x y (element%map.boxWidth) (element/map.boxWidth) = none) :
-    s.tma2DElements geometry thread environment left spec map x y destination =
-    s.tma2DElements geometry thread environment right spec map x y destination := by
+    s.tma2DElements geometry thread environment left spec map x y destination firstDataQuery =
+    s.tma2DElements geometry thread environment right spec map x y destination firstDataQuery := by
   rw [tma2DElements_decomposition,tma2DElements_decomposition]
   have hfold := tma_oob_fold_oracle_independent s geometry thread environment left right spec map
-    x y destination (List.range map.elements) (s.query+1,[])
+    x y destination (List.range map.elements) (firstDataQuery,[])
       (fun element he => hoob element (List.mem_range.mp he))
   rw [hfold]
 
@@ -255,7 +266,8 @@ theorem tmaElementStep_inbounds_transferred_bytes
     (h : s.tmaElementStep geometry thread environment oracle spec map x y destination
       (query,reversed) element = .ok (nextQuery,nextReversed)) :
     ∃ payload read write,
-      oracle query = .bytes payload.size payload.bytes ∧ payload.size = map.element.bytes ∧
+      readMemoryBytes environment (geometry.threadId thread) oracle query .global (BitVec.ofNat 64 address)
+         map.element.bytes map.element.bytes_positive=.ok (payload,nextQuery) ∧ payload.size = map.element.bytes ∧
       read.footprint.size = map.element.bytes ∧ write.footprint.size = map.element.bytes ∧
       HEq read.payload write.payload ∧
       makeMemoryAccess environment (geometry.threadId thread) .global
@@ -265,15 +277,15 @@ theorem tmaElementStep_inbounds_transferred_bytes
   obtain ⟨payload,read,write,hbytes,hr,hw,_,_⟩ :=
     tmaElementStep_inbounds_provenance s geometry thread environment oracle spec map
       x y destination query nextQuery element address reversed nextReversed hin h
-  obtain ⟨hsize,horacle⟩ := readOracleBytes_sound oracle query map.element.bytes
-    map.element.bytes_positive payload hbytes
+  have hsize:=readMemoryBytes_size environment (geometry.threadId thread) oracle query .global
+    (BitVec.ofNat 64 address) map.element.bytes map.element.bytes_positive payload nextQuery hbytes
   obtain ⟨_,_,_,_,hrs,hrb,_⟩ :=
     makeMemoryAccess_sound environment (geometry.threadId thread) .global
       (BitVec.ofNat 64 address) payload payload.size read hr
   obtain ⟨_,_,_,_,hws,hwb,_⟩ :=
     makeMemoryAccess_sound environment (geometry.threadId thread) spec.destinationSpace
       (map.sharedByte destination element) payload payload.size write hw
-  exact ⟨payload,read,write,horacle,hsize,hrs.trans hsize,hws.trans hsize,
+  exact ⟨payload,read,write,hbytes,hsize,hrs.trans hsize,hws.trans hsize,
     hrb.trans hwb.symm,hr,hw⟩
 
 theorem tmaElementStep_oob_zero_payload
@@ -306,15 +318,19 @@ theorem evalTma2D_query_and_event_count
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction)
     (h : s.evalTma2D geometry thread environment oracle spec = .ok next) :
-    ∃ map x y, readTensorMap2D oracle s.query = .ok map ∧
-      next.query = s.query+1+tmaReadCount map x y (List.range map.elements) ∧
+    ∃ map x y firstDataQuery,
+      (∃ descriptorAddress,
+        s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+        readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+          .ok (map,firstDataQuery)) ∧
+      next.query = firstDataQuery+tmaQueryCount environment (geometry.threadId thread) map x y (List.range map.elements) ∧
       next.events.length =
         s.events.length+4+map.elements+tmaReadCount map x y (List.range map.elements) := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,hm,_,he,hevents,hq⟩ :=
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,hm,_,he,hevents,hq⟩ :=
     evalTma2D_event_provenance s next geometry thread environment oracle spec h
   obtain ⟨hc,hs⟩ := tma2DElements_accounting s geometry thread environment oracle spec map
     x y destination query effects he
-  refine ⟨map,x,y,hm,hq.trans hc,?_⟩
+  refine ⟨map,x,y,firstDataQuery,hm,hq.trans hc,?_⟩
   rw [hevents,List.length_append,tma2DEvents_length,hs]
   omega
 
@@ -380,9 +396,9 @@ theorem tma2DElements_event_provenance
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (query : Nat)
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (query : Nat)
     (events : List (Event SymbolicByte))
-    (h : s.tma2DElements geometry thread environment oracle spec map x y destination =
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery =
       .ok (query,events)) :
     ∀ event ∈ events, ∃ element q reversed n piece,
       element < map.elements ∧
@@ -395,7 +411,7 @@ theorem tma2DElements_event_provenance
   intro event he
   have hm : event ∈ mid.2.flatten := by simpa [List.mem_flatten] using he
   rcases tma_fold_event_origin s geometry thread environment oracle spec map x y destination
-      (List.range map.elements) (s.query+1,[]) mid hfold event hm with hnil | hstep
+      (List.range map.elements) (firstDataQuery,[]) mid hfold event hm with hnil | hstep
   · simp at hnil
   · obtain ⟨e,q,r,n,p,hel,hex,hevent⟩ := hstep
     exact ⟨e,q,r,n,p,List.mem_range.mp hel,hex,hevent⟩
@@ -449,7 +465,8 @@ theorem tmaElementStep_access_shape
     obtain ⟨payload,read,write,hpayload,hr,hw,_,hpiece⟩ :=
       tmaElementStep_inbounds_provenance s geometry thread environment oracle spec map x y destination
         query nextQuery element address reversed (piece::reversed) hs h
-    have hsize := (readOracleBytes_sound oracle query map.element.bytes map.element.bytes_positive payload hpayload).1
+    have hsize := readMemoryBytes_size environment (geometry.threadId thread) oracle query .global
+      (BitVec.ofNat 64 address) map.element.bytes map.element.bytes_positive payload nextQuery hpayload
     have hp := (List.cons.inj hpiece).1
     rw [hp] at he
     rcases List.mem_cons.mp he with he | he
@@ -473,10 +490,10 @@ theorem tma2DElements_access_shape
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (query : Nat) (events : List (Event SymbolicByte))
     (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
     (access : MemoryAccess SymbolicByte)
-    (h : s.tma2DElements geometry thread environment oracle spec map x y destination = .ok (query,events))
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery = .ok (query,events))
     (he : event ∈ events) (hm : event.memory?=some operation)
     (ha : operation.read=some access ∨ operation.write=some access) :
     access.footprint.size=map.element.bytes ∧
@@ -524,7 +541,8 @@ theorem tmaElementStep_memory_form
     obtain ⟨payload,read,write,hpayload,hr,hw,_,hp⟩ := tmaElementStep_inbounds_provenance
       s geometry thread environment oracle spec map x y destination query nextQuery element
       address reversed (piece::reversed) hs h
-    have hsize := (readOracleBytes_sound oracle query map.element.bytes map.element.bytes_positive payload hpayload).1
+    have hsize := readMemoryBytes_size environment (geometry.threadId thread) oracle query .global
+      (BitVec.ofNat 64 address) map.element.bytes map.element.bytes_positive payload nextQuery hpayload
     have hp := (List.cons.inj hp).1
     rw [hp] at he
     rcases List.mem_cons.mp he with he | he
@@ -540,9 +558,9 @@ theorem tma2DElements_memory_form
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (query : Nat) (events : List (Event SymbolicByte))
     (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
-    (h : s.tma2DElements geometry thread environment oracle spec map x y destination=.ok (query,events))
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery=.ok (query,events))
     (he : event ∈ events) (hm : event.memory?=some operation) :
     ∃ (element : Nat) (payload : EncodedScalar),
       element< map.elements ∧ payload.size=map.element.bytes ∧
@@ -563,9 +581,9 @@ theorem tma2DElements_memory_wellFormed
     (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (query : Nat) (events : List (Event SymbolicByte))
     (event : Event SymbolicByte) (operation : MemoryOperation SymbolicByte)
-    (h : s.tma2DElements geometry thread environment oracle spec map x y destination=.ok (query,events))
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery=.ok (query,events))
     (he : event ∈ events) (hm : event.memory?=some operation) : operation.wellFormed := by
   obtain ⟨_,_,_,_,hform⟩ := tma2DElements_memory_form s geometry thread environment oracle spec map x y destination
     query events event operation h he hm

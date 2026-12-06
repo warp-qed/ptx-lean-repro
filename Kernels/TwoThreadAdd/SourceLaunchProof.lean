@@ -1,6 +1,7 @@
 import Frontend.Launch
 import Kernels.TwoThreadAdd.ModuleAdmissionProof
 import Kernels.TwoThreadAdd.Proof
+set_option maxRecDepth 32768
 namespace TwoThreadAdd.Unified
 open PTX.Model
 namespace ModuleAdmission

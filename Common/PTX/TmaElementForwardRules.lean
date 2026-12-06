@@ -16,6 +16,8 @@ theorem tmaElementStep_of_in_bounds
     (sourceBound : source+map.element.bytes≤2^64)
     (logicalBound : destination.toNat+element*map.element.bytes+map.element.bytes≤2^64)
     (answer : oracle query=.bytes payload.size payload.bytes)
+    (ordinary : environment.addressing.entryParameterAddress (geometry.threadId thread) .global
+      (BitVec.ofNat 64 source)=.ok none)
     (madeRead : makeMemoryAccess environment (geometry.threadId thread) .global
       (BitVec.ofNat 64 source) payload payload.size=.ok read)
     (madeWrite : makeMemoryAccess environment (geometry.threadId thread) spec.destinationSpace
@@ -31,9 +33,13 @@ theorem tmaElementStep_of_in_bounds
     change size=map.element.bytes at width
     subst size
     simp [readOracleBytes,answer]
+  have inputBytes : readMemoryBytes environment (geometry.threadId thread) oracle query .global
+      (BitVec.ofNat 64 source) map.element.bytes map.element.bytes_positive=.ok (payload,query+1):=by
+    rw [readMemoryBytes_ordinary _ _ _ _ _ _ _ _ ordinary,bytes]
+    rfl
   have noSource : ¬source+map.element.bytes>2^64:=by omega
   have noShared : ¬destination.toNat+element*map.element.bytes+map.element.bytes>2^64:=by omega
-  simp only [tmaElementStep,sourceHere,noSource,noShared,↓reduceIte,bytes,madeRead,madeWrite,
+  simp only [tmaElementStep,sourceHere,noSource,noShared,↓reduceIte,inputBytes,madeRead,madeWrite,
     bind,pure,Except.bind,Except.pure,List.cons_append,List.nil_append]
 
 /-- An out-of-bounds incoming TMA element still performs its actual shared

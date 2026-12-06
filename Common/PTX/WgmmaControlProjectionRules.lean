@@ -27,7 +27,7 @@ theorem evalTma2D_wgmma_control_projection (s next : MachineState) (geometry : L
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (O : Oracle) (spec : Tma2DInstruction)
     (success : s.evalTma2D geometry thread memory O spec=.ok next) :
     wgmmaControlEvents next.events=wgmmaControlEvents s.events:=by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_inputs_and_data_provenance s next geometry thread memory O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=tensorMapRead_event_provenance s geometry thread memory

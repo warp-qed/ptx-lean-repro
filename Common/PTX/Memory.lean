@@ -1,6 +1,7 @@
 import Common.PTX.Machine
 import Common.PTX.Addressing
 import Common.PTX.ParameterInput
+import Common.PTX.ParameterAddress
 
 namespace PTX.Model
 
@@ -89,7 +90,9 @@ noncomputable def makeMemoryAccess (environment : MemoryEnvironment) (thread : T
           ⟨address.space, address.offset, value.size, value.positive, hbound⟩
         if environment.addressing.footprintMatches thread space raw footprint then
           if ∀ i : Fin value.size, (environment.layout (footprint.byteAt i)).isSome then
-            return ⟨footprint, value.bytes⟩
+            if environment.addressing.parameterSpanCompatible thread space raw value.size then
+              return ⟨footprint, value.bytes⟩
+            else throw (.memory "memory access crosses immutable kernel parameter input boundary")
           else throw (.memory "unallocated memory byte")
         else throw (.memory "access crosses address-space window")
       else throw (.memory "memory access wraps address space")
@@ -117,12 +120,73 @@ noncomputable def readLoadValue (environment : MemoryEnvironment) (thread : Thre
       | none=>throw (.memory "missing or malformed kernel launch parameter")
     | _=>throw (.memory "ld.param requires kernel parameter storage")
   else
-    (readOracle oracle query >>= requireType type).mapError (fun _=>.oracleType)
+    let parameter←(environment.addressing.entryParameterAddress thread space raw).mapError MachineFault.memory
+    match parameter with
+    | some address=>
+      match EntryParameters.readValue environment.entryParameters address type with
+      | some (value,_)=>pure value
+      | none=>throw (.memory "missing or malformed kernel launch parameter")
+    | none=>(readOracle oracle query >>= requireType type).mapError (fun _=>.oracleType)
 
-/-- Only an actual ordinary-memory oracle query advances the query cursor.
-A parameter read still emits its real memory event and advances the PC/clock. -/
-def loadNextQuery (space : AddressSpace) (query : Nat) : Nat :=
-  if space=.param then query else query+1
+/-- Query accounting uses the common immutable-source classification.
+An error here is unreachable after a successful memory read; it does not
+supply bytes or make a failing read succeed. -/
+def inputNextQuery (environment : MemoryEnvironment) (thread : ThreadId)
+    (space : AddressSpace) (raw : BitVec 64) (query : Nat) : Nat:=
+  match environment.addressing.entryParameterAddress thread space raw with
+  | .ok (some _)=>query
+  | _=>query+1
+
+/-- The query cursor follows the ACTUAL immutable input source, including
+ generic/global aliases of entry parameters. Computing an address does not
+ consume an Oracle answer. A failed load never commits a changed cursor. -/
+def loadNextQuery (s : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (load : ScalarLoad) : Nat:=
+  if load.space=.param then s.query else
+    match s.memoryPointer geometry thread load.address with
+    | .error _=>s.query
+    | .ok raw=>inputNextQuery environment (geometry.threadId thread) load.space raw s.query
+
+/-- Memory-to-memory reads use the same fixed-input classification as scalar
+loads. All bytes must be present; ordinary storage consumes exactly one
+external byte query and immutable parameters consume none. -/
+noncomputable def readMemoryBytes (environment : MemoryEnvironment) (thread : ThreadId)
+    (oracle : Oracle) (query : Nat) (space : AddressSpace) (raw : BitVec 64)
+    (size : Nat) (positive : 0<size) : Except MachineFault (EncodedScalar × Nat):=do
+  let parameter←(environment.addressing.entryParameterAddress thread space raw).mapError MachineFault.memory
+  match parameter with
+  | some address=>
+    match EntryParameters.readBytes environment.entryParameters address size positive with
+    | some payload=>pure (payload,query)
+    | none=>throw (.memory "missing kernel launch parameter bytes")
+  | none=>do
+    let payload←readOracleBytes oracle query size positive
+    pure (payload,query+1)
+
+theorem readMemoryBytes_ordinary (environment : MemoryEnvironment) (thread : ThreadId)
+    (oracle : Oracle) (query : Nat) (space : AddressSpace) (raw : BitVec 64)
+    (size : Nat) (positive : 0<size)
+    (ordinary : environment.addressing.entryParameterAddress thread space raw=.ok none) :
+    readMemoryBytes environment thread oracle query space raw size positive=
+      (readOracleBytes oracle query size positive).map (fun payload=>(payload,query+1)):=by
+  simp only [readMemoryBytes,ordinary,Except.mapError,bind,Except.bind]
+  cases readOracleBytes oracle query size positive <;> rfl
+
+/-- A write cannot modify immutable entry parameters through an advertised
+ global alias. Every byte is checked, including a write that starts outside
+ the parameter window. This is shared by ordinary, atomic and bulk writes. -/
+def checkEntryParameterWrite (environment : MemoryEnvironment) (thread : ThreadId)
+    (footprint : Footprint) : Except MachineFault Unit:=do
+  match footprint.space with
+  | .kernelParam ..=>throw (.memory "kernel launch parameters are read-only")
+  | .global _=>
+    (List.range footprint.size).forM fun i=>do
+      let parameterReference←(environment.addressing.parameterAliasOfGlobal thread
+        (footprint.base+BitVec.ofNat 64 i)).mapError MachineFault.memory
+      match parameterReference with
+      | none=>pure ()
+      | some _=>throw (.memory "kernel launch parameter alias is read-only")
+  | _=>pure ()
 
 theorem readLoadValue_parameter_oracle_irrelevant (environment : MemoryEnvironment) (thread : ThreadId)
     (first second : Oracle) (firstQuery secondQuery : Nat) (raw : BitVec 64) (type : ScalarType) :
@@ -158,7 +222,7 @@ noncomputable def evalLoad (s : MachineState) (geometry : LaunchGeometry)
         write := none }
     if operation.wellFormed then
       let state := (s.emitMemory geometry thread operation).advance
-      return ({ state with query := loadNextQuery load.space s.query }).write load.dst result
+      return ({ state with query := loadNextQuery s geometry thread environment load }).write load.dst result
     else throw (.memory "illegal load semantics or scope")
 
 /-- Entire ld.param evaluation is independent of the oracle. Its real
@@ -192,6 +256,7 @@ noncomputable def evalStore (s : MachineState) (geometry : LaunchGeometry)
     let access ← makeMemoryAccess environment (geometry.threadId thread) store.space raw encoded
     if !ordinaryStoreWritable access.footprint.space then
       throw (.memory "resolved store destination is read-only")
+    checkEntryParameterWrite environment (geometry.threadId thread) access.footprint
     if !ordinaryMemorySemanticsIn store.attributes.semantics access.footprint.space then
       throw (.memory "store semantics are illegal for resolved state space")
     let operation : MemoryOperation SymbolicByte :=

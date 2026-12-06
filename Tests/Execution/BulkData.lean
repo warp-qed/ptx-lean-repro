@@ -41,7 +41,7 @@ theorem valid_access (space : AddressSpace) (base : Nat)
   let address := AddressModel.directTarget thread space (BitVec.ofNat 64 base)
   let fp : Footprint := ⟨address.space,address.offset,16,by decide,hbound⟩
   refine ⟨⟨fp,payload⟩,?_,rfl⟩
-  apply MachineState.makeMemoryAccess_of_valid memory thread space _ _ 16 address
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread space _ _ 16 address
   · rcases hspace with rfl | rfl <;>
       simp [memory,addressModel,AddressModel.resolve,AddressWidths.forSpace,truncate64,address]
   · decide
@@ -72,17 +72,25 @@ def outgoing : BulkCopyInstruction :=
     ⟨.immediate (.bits 64 64),0⟩,.immediate (.bits 32 16),none,none⟩
 
 theorem outgoing_chunk_can_execute :
-    ∃ events, state.bulkCopyChunks geometry coord memory oracle outgoing 0 64 1 = .ok events := by
+    ∃ events, state.bulkCopyChunks geometry coord memory oracle outgoing 0 64 1 = .ok (1,events) := by
   obtain ⟨read,hread,hreadspace⟩ :=
     valid_access .sharedCTA 0 (payload 0) (Or.inr rfl) (by decide) (by decide)
   obtain ⟨write,hwrite,hwritespace⟩ :=
     valid_access .global 64 (payload 0) (Or.inl rfl) (by decide) (by decide)
   dsimp [thread,AddressModel.directTarget] at hread hwrite hreadspace hwritespace
+  have inputBytes : MachineState.readMemoryBytes memory (geometry.threadId coord) oracle
+      0 .sharedCTA (BitVec.ofNat 64 0) 16 (by decide)=.ok (⟨16,by decide,payload 0⟩,1):=rfl
+  have writable : MachineState.checkEntryParameterWrite memory (geometry.threadId coord)
+      write.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hwritespace]
+    all_goals rfl
+  have plan : state.bulkCopyQueryPlan geometry coord memory outgoing 0 1=(1,[(0,0)]):=rfl
   refine ⟨?_,?_⟩
   swap
-  simp [MachineState.bulkCopyChunks,MachineState.bulkCopyChunk,List.mapM_cons,List.mapM_nil,
+  rw [MachineState.bulkCopyChunks,plan]
+  simp [MachineState.bulkCopyChunk,List.mapM_cons,List.mapM_nil,
     MachineState.readOracleBytes,oracle,state,MachineState.initial,outgoing,
-    BulkCopyRoute.source,BulkCopyRoute.destination,hread,hwrite,hreadspace,hwritespace,
+    BulkCopyRoute.source,BulkCopyRoute.destination,inputBytes,writable,hread,hwrite,hreadspace,hwritespace,
     pure,bind,Except.bind,Except.pure]
   all_goals rfl
 
@@ -98,10 +106,10 @@ theorem outgoing_instruction_can_execute :
       MachineState.uint32Operand,MachineState.operand,MachineState.bits,
       MachineState.memoryPointer,MachineState.pointerBits,hn,
       pure,bind,Except.bind,Except.pure]
-    rfl
+    all_goals rfl
   · rfl
   · have hc := MachineState.bulkCopyChunks_effect_count
-      state geometry coord memory oracle outgoing 0 64 1 events hevents
+      state geometry coord memory oracle outgoing 0 64 1 1 events hevents
     simp [MachineState.advance,hc]
 
 
@@ -139,22 +147,30 @@ def incomingBarrierAccess : MemoryAccess SymbolicByte :=
 theorem incoming_barrier_access_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 32
       ⟨8,by decide,fun _ => .bits 0⟩ 8 = .ok incomingBarrierAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 32 _ 8 ⟨.shared thread.cta,32⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 theorem incoming_chunks_can_execute (bytes : Fin 16 → SymbolicByte) :
     ∃ events, state.bulkCopyChunks geometry coord memory (incomingOracle bytes) incoming 0 64 1 =
-      .ok events := by
+      .ok (1,events) := by
   obtain ⟨read,hread,hreadspace⟩ :=
     valid_access .global 0 bytes (Or.inl rfl) (by decide) (by decide)
   obtain ⟨write,hwrite,hwritespace⟩ :=
     valid_access .sharedCTA 64 bytes (Or.inr rfl) (by decide) (by decide)
   dsimp [thread,AddressModel.directTarget] at hread hwrite hreadspace hwritespace
+  have inputBytes : MachineState.readMemoryBytes memory (geometry.threadId coord) (incomingOracle bytes)
+      0 .global (BitVec.ofNat 64 0) 16 (by decide)=.ok (⟨16,by decide,bytes⟩,1):=rfl
+  have writable : MachineState.checkEntryParameterWrite memory (geometry.threadId coord)
+      write.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hwritespace]
+    all_goals rfl
+  have plan : state.bulkCopyQueryPlan geometry coord memory incoming 0 1=(1,[(0,0)]):=rfl
   refine ⟨?_,?_⟩
   swap
-  simp [MachineState.bulkCopyChunks,MachineState.bulkCopyChunk,List.mapM_cons,List.mapM_nil,
+  rw [MachineState.bulkCopyChunks,plan]
+  simp [MachineState.bulkCopyChunk,List.mapM_cons,List.mapM_nil,
     MachineState.readOracleBytes,incomingOracle,state,MachineState.initial,incoming,
-    BulkCopyRoute.source,BulkCopyRoute.destination,hread,hwrite,hreadspace,hwritespace,
+    BulkCopyRoute.source,BulkCopyRoute.destination,inputBytes,writable,hread,hwrite,hreadspace,hwritespace,
     pure,bind,Except.bind,Except.pure]
   all_goals rfl
 
@@ -173,10 +189,10 @@ theorem incoming_instruction_can_execute (bytes : Fin 16 → SymbolicByte) :
       MachineState.memoryPointer,MachineState.pointerBits,hn,
       MachineState.mbarrierAddress,MBarrierInstruction.targetOwnerValid,
       incomingBarrierAccess,hb,pure,bind,Except.bind,Except.pure]
-    rfl
+    all_goals rfl
   · rfl
   · have hc := MachineState.bulkCopyChunks_effect_count
-      state geometry coord memory (incomingOracle bytes) incoming 0 64 1 events hevents
+      state geometry coord memory (incomingOracle bytes) incoming 0 64 1 1 events hevents
     simp [MachineState.advance,hc]
 
 theorem incoming_requires_barrier (bytes : Fin 16 → SymbolicByte) :
@@ -186,7 +202,7 @@ theorem incoming_requires_barrier (bytes : Fin 16 → SymbolicByte) :
   obtain ⟨events,hevents⟩ := incoming_chunks_can_execute bytes
   have hn := hevents
   change state.bulkCopyChunks geometry coord memory (incomingOracle bytes)
-    {incoming with barrier := none} 0 64 1 = .ok events at hn
+    {incoming with barrier := none} 0 64 1 = .ok (1,events) at hn
   dsimp [state,incoming,MachineState.initial] at hn
   simp [MachineState.evalBulkCopy,incoming,state,MachineState.initial,
     MachineState.uint32Operand,MachineState.operand,MachineState.bits,
@@ -206,11 +222,17 @@ theorem incoming_chunk_can_execute (bytes : Fin 16 → SymbolicByte) :
   obtain ⟨write,hwrite,hwritespace⟩ :=
     valid_access .sharedCTA 64 bytes (Or.inr rfl) (by decide) (by decide)
   dsimp [thread,AddressModel.directTarget] at hread hwrite hreadspace hwritespace
+  have inputBytes : MachineState.readMemoryBytes memory (geometry.threadId coord) (incomingOracle bytes)
+      0 .global (BitVec.ofNat 64 0) 16 (by decide)=.ok (⟨16,by decide,bytes⟩,1):=rfl
+  have writable : MachineState.checkEntryParameterWrite memory (geometry.threadId coord)
+      write.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hwritespace]
+    all_goals rfl
   refine ⟨?_,?_⟩
   swap
   simp [MachineState.bulkCopyChunk,
     MachineState.readOracleBytes,incomingOracle,state,MachineState.initial,incoming,
-    BulkCopyRoute.source,BulkCopyRoute.destination,hread,hwrite,hreadspace,hwritespace,
+    BulkCopyRoute.source,BulkCopyRoute.destination,inputBytes,writable,hread,hwrite,hreadspace,hwritespace,
     pure,bind,Except.bind,Except.pure]
   all_goals rfl
 
@@ -226,11 +248,11 @@ theorem incoming_actual_data_inventory (bytes : Fin 16 → SymbolicByte) :
          ⟨.asynchronous thread 1 0 1,
           .memory ⟨.gpuThread thread,.store,⟨.weak,none,.async⟩,none,some write⟩⟩] := by
   obtain ⟨events,he⟩ := incoming_chunk_can_execute bytes
-  obtain ⟨p,read,write,hbytes,hr,hw,hevents⟩ :=
+  obtain ⟨p,read,write,nextQuery,hbytes,hr,hw,hevents⟩ :=
     MachineState.bulkCopyChunk_event_provenance state geometry coord memory
-      (incomingOracle bytes) incoming 0 64 0 events he
-  change Except.ok ⟨16,by decide,bytes⟩ = .ok p at hbytes
-  cases hbytes
+      (incomingOracle bytes) incoming 0 64 0 0 events he
+  change Except.ok (⟨16,by decide,bytes⟩,1) = .ok (p,nextQuery) at hbytes
+  obtain ⟨rfl,rfl⟩:=Prod.mk.inj (Except.ok.inj hbytes)
   obtain ⟨_,_,_,_,_,hrBytes,_⟩ := MachineState.makeMemoryAccess_sound memory thread .global 0
     ⟨16,by decide,bytes⟩ 16 read hr
   obtain ⟨_,_,_,_,_,hwBytes,_⟩ := MachineState.makeMemoryAccess_sound memory thread .sharedCTA 64

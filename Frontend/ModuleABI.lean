@@ -59,6 +59,22 @@ def decodeSourceEntryABI (header : PTXModuleHeader) (globals : List ExternShared
   let parameters←parameterDeclarations entry.header
   unless ((parameters.map ParameterDecl.name)++(globals.map ExternSharedDecl.name)).Nodup do
     throw "parameter and module storage names overlap"
+  -- Body-only decoding has no declaration-kind certificate. Whole-entry
+  -- admission must distinguish an entry parameter from an extern shared
+  -- symbol even if both relocations happen to have the same numeric value.
+  let body←indexFlatEntryBody entry.body
+  let classes←registerClasses body.declarations
+  body.instructions.forM fun statement=>do
+    match statement with
+    | .instruction _ opcode operands=>
+      if (opcodeTokens opcode).head?=some "cvta" then
+        match operands with
+        | [_,.symbol name]=>
+          if (regMatches classes 0 name.toList).isEmpty then
+            unless parameters.any (fun parameter=>parameter.name==name) do
+              throw "cvta.param source symbol must name an actual entry parameter"
+        | _=>pure ()
+    | _=>pure ()
   let layout←parameterLayoutFromSymbols parameters symbols header.addressWidth
   globals.forM fun declaration=>do
     -- An unused external shared declaration needs no address relocation.

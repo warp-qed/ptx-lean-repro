@@ -31,9 +31,9 @@ theorem tmaElementStep_async_identity (s : MachineState) (geometry : LaunchGeome
 
 theorem tma2DElements_async_identity (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (oracle : Oracle)
-    (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64)
+    (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat}
     (query : Nat) (effects : List (Event SymbolicByte))
-    (success : s.tma2DElements geometry thread memory oracle spec map x y destination=.ok (query,effects)) :
+    (success : s.tma2DElements geometry thread memory oracle spec map x y destination firstDataQuery=.ok (query,effects)) :
     ∀ event∈effects,event.origin.asyncIdentity?=some ⟨geometry.threadId thread,s.instruction,0⟩:=by
   intro event member
   obtain ⟨element,q,reversed,n,piece,bound,step,here⟩:=
@@ -100,7 +100,7 @@ theorem async_identity_after_tma (s next : MachineState) (geometry : LaunchGeome
     (property : AsyncIdentityProvenance s.events)
     (success : s.evalTma2D geometry thread memory O spec=.ok next) :
     AsyncIdentityProvenance next.events:=by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_inputs_and_data_provenance s next geometry thread memory O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=tensorMapRead_event_provenance s geometry thread memory

@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.MoECombine.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace MoECombine
 open PTX.Model
 namespace ModuleAdmission

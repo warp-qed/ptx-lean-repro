@@ -40,12 +40,12 @@ theorem evalBulkCopy_events_extend (s next : MachineState) (geometry : LaunchGeo
     (spec : BulkCopyInstruction) (h : s.evalBulkCopy geometry thread environment oracle spec=.ok next) :
     ∃ tail,next.events=s.events++tail := by
   by_cases route : spec.route=.ctaToGlobal
-  · obtain ⟨size,source,destination,effects,sizeRead,transfers,events,query⟩:=
+  · obtain ⟨size,source,destination,effects,nextQuery,sizeRead,transfers,events,query⟩:=
       evalBulkCopy_outgoing_event_provenance s next geometry thread environment oracle spec route h
     rw [events]
     simp only [List.append_assoc]
     exact ⟨_,rfl⟩
-  · obtain ⟨size,source,destination,effects,barrier,sizeRead,transfers,events,query⟩:=
+  · obtain ⟨size,source,destination,effects,barrier,nextQuery,sizeRead,transfers,events,query⟩:=
       evalBulkCopy_incoming_event_provenance s next geometry thread environment oracle spec route h
     rw [events]
     simp only [List.append_assoc]

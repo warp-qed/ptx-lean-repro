@@ -29,21 +29,24 @@ theorem evalTma2D_bulk_issue_projection (s next : MachineState) (geometry : Laun
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (O : Oracle) (spec : Tma2DInstruction)
     (success : s.evalTma2D geometry thread memory O spec=.ok next) :
     ∃ (map : TensorMap2D) (barrier : ByteAddress),
-      readTensorMap2D O s.query=.ok map ∧
+      (∃ address firstDataQuery,
+        s.memoryPointer geometry thread spec.tensorMap=.ok address ∧
+        readTensorMapInput memory (geometry.threadId thread) O s.query .generic address=
+          .ok (map,firstDataQuery)) ∧
       s.mbarrierAddress geometry thread memory
         ⟨spec.barrierSpace,spec.barrier,.release,.cluster,
           .completeTx (.immediate (.bits 32 (BitVec.ofNat 32 map.transferBytes)))⟩=.ok barrier ∧
       bulkIssueEvents next.events=bulkIssueEvents s.events++
         [⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
           .asyncIssue ⟨⟨geometry.threadId thread,s.instruction,0⟩,.mbarrier barrier map.transferBytes⟩⟩]:=by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_inputs_and_data_provenance s next geometry thread memory O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=tensorMapRead_event_provenance s geometry thread memory
     spec map descriptor descriptorRead
   have empty:=bulkIssueEvents_empty_of_memory effects
     (tma2DElements_effect_memory s geometry thread memory O spec map x.toInt y.toInt destination query effects data)
-  refine ⟨map,barrier,mapRead,barrierRead,?_⟩
+  refine ⟨map,barrier,by obtain ⟨address,pointer,input⟩:=mapRead;exact ⟨address,firstDataQuery,pointer,input⟩,barrierRead,?_⟩
   rw [events]
   simp only [tma2DEvents,bulkIssueEvents_append,empty,List.append_nil]
   simp [bulkIssueEvents,Event.bulkIssueOnly?,descriptorEq]

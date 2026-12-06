@@ -1,3 +1,4 @@
+import Common.PTX.CpAsyncOrdinaryDataRules
 import Kernels.AmpereTiledMatmul.WitnessOriginProjectionProof
 import Kernels.AmpereTiledMatmul.WitnessMatrixIdentityProof
 
@@ -123,13 +124,13 @@ theorem actual_slice_native_origins (p : Params) (profile : MachineProfile)
   have orderA : dA.order=EventOrder.identity 8:=by rw [dataAEq];rfl
   have orderB : dB.order=EventOrder.identity 4:=by rw [dataBEq];rfl
   obtain ⟨payloadA,accessA,_,_,_,_,readAEq,_,_⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source guarded (geometry p) thread (memory p) O
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source guarded (geometry p) thread (memory p) O
       copyAInstruction a ((sharedACopy p thread).setWidth 64) 16 (by decide)
-      readA writeA queryA dataA
+      readA writeA queryA dataA (by rfl)
   obtain ⟨payloadB,accessB,_,_,_,_,readBEq,_,_⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source copyA (geometry p) thread (memory p) O
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source copyA (geometry p) thread (memory p) O
       copyBInstruction b ((sharedBCopy p thread).setWidth 64) 8 (by decide)
-      readB writeB queryB dataB
+      readB writeB queryB dataB (by rfl)
   rw [readAEq,readBEq] at copyEvents
   have guardClock : guarded.instruction=78+15*slice:=by
     rw [guardFrame.2.2.1,startClock]

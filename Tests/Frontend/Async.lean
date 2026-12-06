@@ -138,6 +138,7 @@ theorem decoded_copy_actual_data_events (s : MachineState) (g : LaunchGeometry)
     (read write : MemoryAccess SymbolicByte)
     (hsource : s.memoryPointer g t spec.source = .ok source)
     (hdestination : s.memoryPointer g t spec.destination = .ok destination)
+    (ordinary : memory.addressing.entryParameterAddress (g.threadId t) .global source=.ok none)
     (horacle : MachineState.readOracleBytes oracle s.query 16 (by decide) = .ok payload)
     (hread : MachineState.makeMemoryAccess memory (g.threadId t)
       .global source payload 16 = .ok read)
@@ -150,7 +151,7 @@ theorem decoded_copy_actual_data_events (s : MachineState) (g : LaunchGeometry)
   refine ⟨source_to_common_copy,?_⟩
   exact MachineState.evalCpAsync_nonempty s g t memory oracle spec source destination
     16 (by decide) payload read write rfl hsource hdestination rfl (by decide)
-    horacle hread hwrite
+    ordinary horacle hread hwrite
 
 def plain : OperandEnvironment :=
   ⟨[⟨"dst".toList,0,32⟩,⟨"src".toList,0,64⟩,⟨"p".toList,0,1⟩],[]⟩

@@ -19,10 +19,13 @@ theorem evalTma2D_event_provenance
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction)
     (h : s.evalTma2D geometry thread environment oracle spec = .ok next) :
-    ∃ map barrier descriptor effects query x y destination,
-      readTensorMap2D oracle s.query = .ok map ∧
+    ∃ map barrier descriptor effects query x y destination firstDataQuery,
+      (∃ descriptorAddress,
+        s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+        readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+          .ok (map,firstDataQuery)) ∧
       s.tensorMapRead geometry thread environment spec map = .ok descriptor ∧
-      s.tma2DElements geometry thread environment oracle spec map x y destination =
+      s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery =
         .ok (query,effects) ∧
       next.events = s.events ++ tma2DEvents (geometry.threadId thread)
         s.instruction barrier map descriptor effects ∧ next.query = query := by
@@ -35,9 +38,12 @@ theorem evalTma2D_event_provenance
     | split at h
   all_goals
     cases h
-    refine ⟨?map,?barrier,?descriptor,?effects,?query,?x,?y,?destination,
+    refine ⟨?map,?barrier,?descriptor,?effects,?query,?x,?y,?destination,?firstDataQuery,
       ?mapRead,?descriptorRead,?elementEffects,?events,?queries⟩
-    case mapRead => assumption
+    case mapRead =>
+      refine ⟨?descriptorAddress,?pointer,?input⟩
+      case pointer => assumption
+      case input => assumption
     case descriptorRead => assumption
     case elementEffects => assumption
     case events => rfl
@@ -75,13 +81,17 @@ theorem evalTma2D_last_event_is_own_complete_tx
     (oracle : Oracle) (spec : Tma2DInstruction)
     (h : s.evalTma2D geometry thread environment oracle spec = .ok next) :
     ∃ map barrier,
-      readTensorMap2D oracle s.query = .ok map ∧
+      (∃ descriptorAddress firstDataQuery,
+        s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+        readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+          .ok (map,firstDataQuery)) ∧
       next.events.getLast? = some
         ⟨.asynchronous (geometry.threadId thread) s.instruction 0 (2*map.elements+1),
           .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩ := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,hm,_,_,he,_⟩ :=
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,hm,_,_,he,_⟩ :=
     evalTma2D_event_provenance s next geometry thread environment oracle spec h
-  refine ⟨map,barrier,hm,?_⟩
+  obtain ⟨descriptorAddress,pointer,input⟩:=hm
+  refine ⟨map,barrier,⟨descriptorAddress,firstDataQuery,pointer,input⟩,?_⟩
   rw [he]
   simp only [tma2DEvents,← List.append_assoc]
   exact List.getLast?_concat
@@ -112,8 +122,11 @@ theorem evalTma2D_checked_inputs
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction)
     (h : s.evalTma2D geometry thread environment oracle spec = .ok next) :
-    ∃ map x y,
-      readTensorMap2D oracle s.query = .ok map ∧
+    ∃ map x y firstDataQuery,
+      (∃ descriptorAddress,
+        s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+        readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+          .ok (map,firstDataQuery)) ∧
       map.element.transportSupported = true ∧ map.valid ∧
       (s.operand geometry thread spec.x >>= bits 32) = .ok x ∧
       (s.operand geometry thread spec.y >>= bits 32) = .ok y ∧
@@ -127,8 +140,11 @@ theorem evalTma2D_checked_inputs
     | split at h
   all_goals
     cases h
-    refine ⟨?map,?x,?y,?mapRead,?transport,?valid,?xRead,?yRead,?align⟩
-    case mapRead => assumption
+    refine ⟨?map,?x,?y,?firstDataQuery,?mapRead,?transport,?valid,?xRead,?yRead,?align⟩
+    case mapRead =>
+      refine ⟨?descriptorAddress,?pointer,?input⟩
+      case pointer => assumption
+      case input => assumption
     case transport =>
       apply Bool.eq_true_of_not_eq_false
       intro hf
@@ -200,8 +216,11 @@ theorem evalTma2D_inputs_and_data_provenance
     (h : s.evalTma2D geometry thread environment oracle spec=.ok next) :
     ∃ (map : TensorMap2D) (x y : BitVec 32) (destination : BitVec 64)
       (barrier : ByteAddress) (descriptor : Event SymbolicByte)
-      (effects : List (Event SymbolicByte)) (query : Nat),
-      readTensorMap2D oracle s.query=.ok map ∧
+      (effects : List (Event SymbolicByte)) (query firstDataQuery : Nat),
+      (∃ descriptorAddress,
+        s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+        readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+          .ok (map,firstDataQuery)) ∧
       (s.operand geometry thread spec.x >>= bits 32)=.ok x ∧
       (s.operand geometry thread spec.y >>= bits 32)=.ok y ∧
       s.memoryPointer geometry thread spec.destination=.ok destination ∧
@@ -209,7 +228,7 @@ theorem evalTma2D_inputs_and_data_provenance
         ⟨spec.barrierSpace,spec.barrier,.release,.cluster,
           .completeTx (.immediate (.bits 32 (BitVec.ofNat 32 map.transferBytes)))⟩=.ok barrier ∧
       s.tensorMapRead geometry thread environment spec map=.ok descriptor ∧
-      s.tma2DElements geometry thread environment oracle spec map x.toInt y.toInt destination=
+      s.tma2DElements geometry thread environment oracle spec map x.toInt y.toInt destination firstDataQuery=
         .ok (query,effects) ∧
       next.events=s.events++tma2DEvents (geometry.threadId thread) s.instruction barrier map descriptor effects ∧
       next.query=query := by
@@ -222,10 +241,13 @@ theorem evalTma2D_inputs_and_data_provenance
     | split at h
   all_goals
     cases h
-    refine ⟨?map,?x,?y,?destination,?barrier,?descriptor,?effects,?query,
+    refine ⟨?map,?x,?y,?destination,?barrier,?descriptor,?effects,?query,?firstDataQuery,
       ?mapRead,?xRead,?yRead,?destinationRead,?barrierRead,?descriptorRead,
       ?elementEffects,?events,?queries⟩
-    case mapRead => assumption
+    case mapRead =>
+      refine ⟨?descriptorAddress,?pointer,?input⟩
+      case pointer => assumption
+      case input => assumption
     case xRead =>
       apply dataProvenance_bind_ok
       · assumption

@@ -116,7 +116,7 @@ theorem successful_atomic_add (p : Params) (s next : MachineState) (t : Tid) (O 
         ⟨4,by decide,integerBytes 4 (ticket+1)⟩ 4=.ok write ∧
       next=atomicResult s t ticket read write := by
   obtain ⟨⟨raw,old,argument,replacement,newValue,oldBytes,newBytes,read,write⟩,
-    hraw,ho,htold,harg,htarg,hreplacement,hnew,hold,hnewBytes,hread,hwrite,_,_,_,hn⟩:=
+    hraw,ho,htold,harg,htarg,hreplacement,hnew,hold,hnewBytes,hread,hwrite,_,_,_,_,hn⟩:=
     MachineState.evalAtomic_data_provenance s next geometry (coord t) (memory p) O atomicAdd h
   dsimp only at hraw ho htold harg htarg hreplacement hnew hold hnewBytes hread hwrite hn
   obtain ⟨ticket,rfl⟩:=unsigned32_shape old htold
@@ -156,7 +156,10 @@ theorem actual_atomic_add (p : Params) (s : MachineState) (t : Tid) (O : Oracle)
   let d : MachineState.AtomicData:=⟨raw,.bits 32 ticket,.bits 32 (1 : Word),none,.bits 32 (ticket+1),
     ⟨4,by decide,integerBytes 4 ticket⟩,⟨4,by decide,integerBytes 4 (ticket+1)⟩,read,write⟩
   apply MachineState.evalAtomic_of_data s (atomicResult s t ticket read write) geometry (coord t) (memory p) O atomicAdd d
-  exact ⟨hraw,ho,rfl,rfl,rfl,rfl,rfl,rfl,rfl,hread,hwrite,Or.inl ⟨0,hspace⟩,rfl,hwf,rfl⟩
+  have writeSpace : write.footprint.space=.global 0:=hoverlap.1.symm.trans hspace
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory p) (geometry.threadId (coord t)) write.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,writeSpace]
+  exact ⟨hraw,ho,rfl,rfl,rfl,rfl,rfl,rfl,rfl,hread,hwrite,Or.inl ⟨0,hspace⟩,parametersWritable,rfl,hwf,rfl⟩
 
 
 theorem atomic_pointer (t : Tid) (a b c : BitVec 64) :
@@ -328,7 +331,9 @@ theorem actual_store (p : Params) (s : MachineState) (t : Tid) (src ptr : Regist
   rw [hraw]
   simp only [bind,Except.bind]
   rw [hv]
-  simp [MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory p) (geometry.threadId (coord t)) access.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
+  simp [parametersWritable,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,
     ha,ordinaryStoreWritable,hspace,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     storeResult,thread,MachineState.emitMemory,MachineState.advance,pure,bind,Except.bind,Except.pure]
 
@@ -878,7 +883,7 @@ theorem cell_access_valid (p : Params) (initial : InitialMemory) (pre : Pre p in
     (cell : Cell) (t : Tid) (value : Word) :
     MachineState.makeMemoryAccess (memory p) (thread t) .global (BitVec.ofNat 64 (p.base cell))
       ⟨4,by decide,integerBytes 4 value⟩ 4=.ok (cellAccess p cell value (pre.noWrap cell)) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) (thread t) .global (cellAddress p cell) _ 4
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) (thread t) .global (cellAddress p cell) _ 4
     ⟨.global 0,cellAddress p cell⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       thread,geometry,coord,LaunchGeometry.threadId]

@@ -1,3 +1,4 @@
+import Kernels.HopperMatmulParam.Kernel
 import Kernels.AmpereTiledMatmul.WitnessCopyWaitRankProof
 import Kernels.AmpereTiledMatmul.WitnessCopyPhaseProof
 import Kernels.AmpereTiledMatmul.WitnessCopyDataRankProof

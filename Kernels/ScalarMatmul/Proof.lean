@@ -1,3 +1,5 @@
+import Common.PTX.RealMemoryForwardRules
+import Common.PTX.OrdinaryLoadCursorRules
 import Kernels.ScalarMatmul.DirectParameterProof
 import Common.PTX.LoadSourceRules
 
@@ -533,12 +535,9 @@ theorem actual_input_load (p : Params) (thread : ThreadCoord (geometry p))
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
     s.evalLoad (geometry p) thread (memory p) O (inputLoad input)=
       .ok (inputReadResult p thread s input x access) := by
-  simp only [MachineState.evalLoad]
-  rw [hp]
-  cases input <;>
-    simp [inputLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
-      encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-      MemoryAttributes.wellFormed,inputReadResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  have result:=RealMemory.actual_load (geometry p) thread (memory p) O s
+    (inputLoad input).dst (inputLoad input).address raw x access hp (by rfl) ho ha
+  cases input <;> exact result
 
 theorem successful_input_load (p : Params) (thread : ThreadCoord (geometry p))
     (s next : MachineState) (O : Oracle) (input : MatrixInput)
@@ -556,10 +555,13 @@ theorem successful_input_load (p : Params) (thread : ThreadCoord (geometry p))
   obtain ⟨x,rfl⟩ := real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory p) (inputLoad input)
+    raw (by cases input <;> decide) hr (by cases input <;> rfl)
+  rw [cursor] at hn
   cases input <;>
     have oracleSource:=MachineState.readLoadValue_oracle_of_nonparam (memory p)
       ((geometry p).threadId thread) O s.query .global raw (.float .f32) (.real .f32 x)
-      (by decide) ho
+      (by decide) (by first | rfl | cases input <;> rfl) ho
   all_goals exact ⟨raw,x,access,hr,oracleSource,haccess,hn⟩
 
 theorem input_read_frame (p : Params) (thread : ThreadCoord (geometry p))

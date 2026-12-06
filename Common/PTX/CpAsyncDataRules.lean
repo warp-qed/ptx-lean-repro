@@ -1,6 +1,7 @@
 import Common.PTX.AsyncCopy
 import Common.PTX.CopyOrdering
 import Common.PTX.MemoryAccessRules
+import Common.PTX.FixedInputRules
 
 namespace PTX.Model.MachineState
 private theorem copyData_error_bind {α β : Type} (fault : MachineFault)
@@ -31,9 +32,9 @@ def CpAsyncDataEvidence (s : MachineState) (geometry : LaunchGeometry)
     makeMemoryAccess environment (geometry.threadId thread) .sharedCTA destination
       ⟨spec.size.bytes,spec.size.positive,fun _ => .bits 0⟩ spec.size.bytes=.ok write) ∨
   ∃ (positive : 0 < count) (payload : EncodedScalar) (access : MemoryAccess SymbolicByte),
-    readOracleBytes oracle s.query count positive=.ok payload ∧
+    readMemoryBytes environment (geometry.threadId thread) oracle s.query .global source count positive=.ok (payload,query) ∧
     makeMemoryAccess environment (geometry.threadId thread) .global source payload spec.size.bytes=.ok access ∧
-    read=some access ∧ query=s.query+1 ∧
+    read=some access ∧ query=inputNextQuery environment (geometry.threadId thread) .global source s.query ∧
     makeMemoryAccess environment (geometry.threadId thread) .sharedCTA destination
       ⟨spec.size.bytes,spec.size.positive,paddedBytes payload.bytes spec.size.bytes⟩ spec.size.bytes=.ok write
 
@@ -80,7 +81,8 @@ theorem evalCpAsync_inputs_and_data_provenance
         · assumption
         · assumption
         · rfl
-        · rfl
+        · apply readMemoryBytes_query
+          assumption
         · assumption
       | apply Or.inl
         refine ⟨?_,?_,?_,?_⟩
@@ -190,16 +192,17 @@ theorem CpAsyncDataEvidence.positive_source
     (read : Option (MemoryAccess SymbolicByte)) (write : MemoryAccess SymbolicByte) (query : Nat)
     (h : s.CpAsyncDataEvidence geometry thread environment oracle spec source destination count read write query) :
     ∃ (payload : EncodedScalar) (access : MemoryAccess SymbolicByte),
-      payload.size=count ∧ oracle s.query=.bytes payload.size payload.bytes ∧
-      readOracleBytes oracle s.query count positive=.ok payload ∧
+      payload.size=count ∧
+      readMemoryBytes environment (geometry.threadId thread) oracle s.query .global source count positive=.ok (payload,query) ∧
       makeMemoryAccess environment (geometry.threadId thread) .global source payload spec.size.bytes=.ok access ∧
-      read=some access ∧ query=s.query+1 ∧
+      read=some access ∧ query=inputNextQuery environment (geometry.threadId thread) .global source s.query ∧
       makeMemoryAccess environment (geometry.threadId thread) .sharedCTA destination
         ⟨spec.size.bytes,spec.size.positive,paddedBytes payload.bytes spec.size.bytes⟩ spec.size.bytes=.ok write := by
   rcases h with ⟨hz,_⟩ | ⟨_,payload,access,hp,ha,hr,hq,hw⟩
   · omega
-  · obtain ⟨hsize,horacle⟩ := readOracleBytes_sound oracle s.query count positive payload hp
-    exact ⟨payload,access,hsize,horacle,hp,ha,hr,hq,hw⟩
+  · have hsize:=readMemoryBytes_size environment (geometry.threadId thread) oracle s.query .global
+      source count positive payload query hp
+    exact ⟨payload,access,hsize,hp,ha,hr,hq,hw⟩
 
 end PTX.Model.MachineState
 
@@ -258,7 +261,7 @@ theorem CpAsyncDataEvidence.positive_payloads
       access.footprint.size=count ∧ write.footprint.size=spec.size.bytes ∧
       HEq access.payload payload.bytes ∧
       HEq write.payload (paddedBytes payload.bytes spec.size.bytes) := by
-  obtain ⟨payload,access,hsize,_,hp,ha,hr,_,hw⟩ :=
+  obtain ⟨payload,access,hsize,hp,ha,hr,_,hw⟩ :=
     CpAsyncDataEvidence.positive_source s geometry thread environment oracle spec
       source destination count positive read write query h
   obtain ⟨_,_,_,_,hrs,hrb,_⟩ :=
@@ -334,7 +337,7 @@ theorem evalCpAsync_byte_transport
       next.query=query ∧ write.footprint.size=spec.size.bytes ∧
       ((count=0 ∧ read=none ∧ query=s.query ∧
           ∀ i : Fin write.footprint.size,write.payload i=.bits 0) ∨
-       (∃ access,read=some access ∧ access.footprint.size=count ∧ query=s.query+1 ∧
+       (∃ access,read=some access ∧ access.footprint.size=count ∧ query=inputNextQuery environment (geometry.threadId thread) .global source s.query ∧
           (∀ i : Fin write.footprint.size,i.val < count →
             ∃ j : Fin access.footprint.size,j.val=i.val ∧ write.payload i=access.payload j) ∧
           (∀ i : Fin write.footprint.size,count ≤ i.val → write.payload i=.bits 0))) := by
@@ -344,7 +347,7 @@ theorem evalCpAsync_byte_transport
   · obtain ⟨access,hr,hrs,hws,hprefix,htail⟩ :=
       CpAsyncDataEvidence.positive_byte_transport s geometry thread environment oracle spec
         source destination count positive read write query hdata
-    obtain ⟨_,_,_,_,_,_,_,hqueries,_⟩ :=
+    obtain ⟨_,_,_,_,_,_,hqueries,_⟩ :=
       CpAsyncDataEvidence.positive_source s geometry thread environment oracle spec
         source destination count positive read write query hdata
     exact ⟨source,destination,count,read,write,query,hsource,hdest,hcount,he,hq,hws,

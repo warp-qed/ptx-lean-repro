@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryLoadCursorRules
 import Common.PTX.LoadSourceRules
 import Kernels.MoERouting.FirstScoreProof
 namespace MoERouting
@@ -37,10 +38,13 @@ theorem successful_second_load (p : Params) (thread : ThreadCoord (geometry p))
   obtain ⟨raw,value,encoded,access,hr,ho,ht,he,hwide,hproxy,haccess,hsem,hwf,hn⟩:=
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O secondLoad h
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
-    (memory p) ((geometry p).threadId thread) O s.query secondLoad.space raw secondLoad.type value (by decide) ho
+    (memory p) ((geometry p).threadId thread) O s.query secondLoad.space raw secondLoad.type value (by decide) (by first | rfl | cases input <;> rfl) ho
   obtain ⟨x,rfl⟩:=real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory p)
+    secondLoad raw (by decide) hr (by rfl)
+  rw [cursor] at hn
   exact ⟨raw,x,access,hr,oracleRead,haccess,hn⟩
 
 theorem complete_second_score (p : Params) (profile : MachineProfile)

@@ -21,14 +21,14 @@ theorem evalBulkCopy_outgoing_event_provenance
     (oracle : Oracle) (spec : BulkCopyInstruction)
     (hroute : spec.route = .ctaToGlobal)
     (h : s.evalBulkCopy geometry thread environment oracle spec = .ok next) :
-    ∃ size source destination effects,
+    ∃ size source destination effects query,
       s.uint32Operand geometry thread spec.size = .ok size ∧
       s.bulkCopyChunks geometry thread environment oracle spec source destination
-        (size / 16) = .ok effects ∧
+        (size / 16) = .ok (query,effects) ∧
       next.events = s.events ++
         [⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
           .asyncIssue ⟨⟨geometry.threadId thread,s.instruction,0⟩,.group .bulkCopy⟩⟩] ++
-        effects ∧ next.query = s.query + size / 16 := by
+        effects ∧ next.query = query := by
   classical
   unfold evalBulkCopy at h
   simp only [hroute] at h
@@ -42,8 +42,8 @@ theorem evalBulkCopy_outgoing_event_provenance
     simp only [pure,Except.pure,Except.ok.injEq] at hvalue
     cases hvalue
     cases h
-    refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
-    rotate_left 4
+    refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+    rotate_left 5
     · assumption
     · assumption
     · simp only [MachineState.advance,List.append_nil]
@@ -57,15 +57,15 @@ theorem evalBulkCopy_incoming_event_provenance
     (oracle : Oracle) (spec : BulkCopyInstruction)
     (hroute : spec.route ≠ .ctaToGlobal)
     (h : s.evalBulkCopy geometry thread environment oracle spec = .ok next) :
-    ∃ size source destination effects barrier,
+    ∃ size source destination effects barrier query,
       s.uint32Operand geometry thread spec.size = .ok size ∧
       s.bulkCopyChunks geometry thread environment oracle spec source destination
-        (size / 16) = .ok effects ∧
+        (size / 16) = .ok (query,effects) ∧
       next.events = s.events ++
         [⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
           .asyncIssue ⟨⟨geometry.threadId thread,s.instruction,0⟩,.mbarrier barrier size⟩⟩] ++ effects ++
         [⟨.asynchronous (geometry.threadId thread) s.instruction 0 (2*(size/16)),
-          .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx size) none⟩⟩] ∧ next.query = s.query + size / 16 := by
+          .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx size) none⟩⟩] ∧ next.query = query := by
   classical
   have hr : (spec.route == .ctaToGlobal) = false := by
     cases hb : (spec.route == .ctaToGlobal) with
@@ -84,8 +84,8 @@ theorem evalBulkCopy_incoming_event_provenance
       simp only [pure,Except.pure,Except.ok.injEq] at hcompletion
       cases hcompletion
       cases h
-      refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
-      rotate_left 5
+      refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+      rotate_left 6
       · assumption
       · assumption
       · rfl

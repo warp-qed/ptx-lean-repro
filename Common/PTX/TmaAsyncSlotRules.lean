@@ -72,11 +72,11 @@ theorem tmaElementStep_slot_frame (s : MachineState) (geometry : LaunchGeometry)
 theorem tma_fold_range_slot_frame (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : Tma2DInstruction) (map : TensorMap2D)
-    (x y : Int) (destination : BitVec 64) (count query : Nat)
+    (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat} (count query : Nat)
     (reversed : List (List (Event SymbolicByte)))
     (success : (List.range count).foldlM
       (s.tmaElementStep geometry thread environment oracle spec map x y destination)
-      (s.query+1,[])=.ok (query,reversed)) :
+      (firstDataQuery,[])=.ok (query,reversed)) :
     TmaSlotFrame (geometry.threadId thread) s.instruction count reversed.flatten:=by
   induction count generalizing query reversed with
   | zero=>
@@ -86,7 +86,7 @@ theorem tma_fold_range_slot_frame (s : MachineState) (geometry : LaunchGeometry)
   | succ count ih=>
     rw [List.range_succ,List.foldlM_append] at success
     cases prior : (List.range count).foldlM
-        (s.tmaElementStep geometry thread environment oracle spec map x y destination) (s.query+1,[]) with
+        (s.tmaElementStep geometry thread environment oracle spec map x y destination) (firstDataQuery,[]) with
     | error fault=>simp [prior,bind,Except.bind] at success
     | ok mid=>
       have step : s.tmaElementStep geometry thread environment oracle spec map x y destination

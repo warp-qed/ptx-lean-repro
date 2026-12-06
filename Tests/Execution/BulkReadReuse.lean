@@ -32,7 +32,7 @@ def program : List Instruction :=
 theorem overwrite_access_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0
       ⟨8,by decide,integerBytes 8 zeroValue⟩ 8=.ok overwriteAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches;decide)
 
 theorem actual_overwrite (bytes : Fin 16 → SymbolicByte) :

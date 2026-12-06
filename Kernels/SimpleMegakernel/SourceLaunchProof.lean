@@ -1,6 +1,7 @@
 import Frontend.Launch
 import Kernels.SimpleMegakernel.ModuleAdmissionProof
 import Kernels.SimpleMegakernel.Proof
+set_option maxRecDepth 32768
 namespace SimpleMegakernel.Unified
 open PTX.Model
 namespace ModuleAdmission

@@ -1,22 +1,8 @@
 # Source frontend
 
-## Source-to-launch construction
-
-[Launch.lean](Launch.lean) connects the checked module to an actual common `KernelLaunch`. It checks structural geometry, `.reqntid` dimensions, `.maxntid` total threads and the connected generic/global/parameter address-width profile. Runtime `.ptr` attributes are explicitly rejected until their pointer-space/alignment validation is implemented. State-specific shared/local widths are retained. No Oracle or expected output is supplied to this constructor.
-
-All ten current entries have exact launch-identity proofs in their own `SourceLaunchProof.lean`. TwoThreadAdd and SimpleMegakernel additionally combine successful source construction with their original-Pre universal correctness, joint non-vacuity and Pre satisfiability. This reuses their existing mathematical proofs; it adds no kernel migration and does not repair the Hopper Post obstruction. Physical hardware limits and full runtime storage/ABI correspondence remain separate. See [the checked evidence](../References/source-launch-construction-check.json).
-
-## Current checked module boundary
-
-`decodeSingleEntryModule` in [Module.lean](Module.lean) is the checked boundary for the connected single flat-entry scope. It retains the parsed header and ABI metadata, verifies declared version/target features, resolves actual parameter address placement, preserves `.reqntid`/`.maxntid`, decodes the body and carries the actual `checkFoundationProgram` proof. Unsupported forms return errors. `.maxntid` bounds the total block thread count; `.reqntid` fixes the dimensions exactly.
-
-All ten current source entries have per-kernel `ModuleAdmissionProof.lean` proofs of the same decoded program and source launch compatibility; Hopper remains a source-admitted entry with a proved current-model Post counterexample. Nine correctness certificates and the actual MoE sequence certificate are unchanged. See [the checked scope and evidence](../References/source-module-admission-check.json).
-
-This is not full PTX source/ABI certification: the connected pass starts at PTX6.0/sm70, accepts one flat entry with the represented storage forms and launch attributes, and rejects other source constructs explicitly. Runtime pointer attributes, allocation/geometry/hardware limits, external Python-parser fidelity and author-code correspondence remain separate obligations. Existing `decodeFlatEntryBody` is the internal body decoder, not an alternative module-validation API. The earlier component notes below describe their original partial scope.
-
 The vendored parser and `vendor/tx_verify/Syntax.lean` preserve the PTX source syntax tree. Syntax.lean is unchanged from [mlc-ai/tx-verify](https://github.com/mlc-ai/tx-verify/blob/399dad554150824bb6e3784d8479808ff0c10e7b/Core/Source/Syntax.lean), under Apache-2.0; `UPSTREAM.json` records hashes. `Lexical.lean` adapts that revision's literal and register utilities from Core/Source/Operand.lean into this project namespace and a separate literal datatype. All adaptations remain ordinary reducible Lean definitions.
 
-`Tests/Frontend/Lexical.lean` checks literals and register declaration/width lookup by kernel reduction (`rfl`). Source preservation by the Python parser is an external translation obligation. The current flat-entry decoder connects the admitted instruction forms to the unified machine; complete module/target/ABI and launch-directive validation outside the checked scope above remains unfinished. The upstream ISA 9.5 grammar and assumption-based execution model are not imported. PTX ISA 9.4 remains this project's semantic reference; unsupported decoding will require explicit errors rather than a no-op or unmodeled fallback.
+`Tests/Frontend/Lexical.lean` checks literals and register declaration/width lookup by kernel reduction (`rfl`). Source preservation by the Python parser is an external translation obligation. The current flat-entry decoder connects the admitted instruction forms to the unified machine; complete module/target/ABI and launch-directive validation remains unfinished. The upstream ISA 9.5 grammar and assumption-based execution model are not imported. PTX ISA 9.4 remains this project's semantic reference; unsupported decoding will require explicit errors rather than a no-op or unmodeled fallback.
 
 The full check audits Frontend theorem dependencies and validates unchanged vendored file hashes. Each concrete kernel continues to own its PTX, model and proofs.
 

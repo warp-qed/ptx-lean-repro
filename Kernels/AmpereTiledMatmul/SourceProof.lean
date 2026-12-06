@@ -191,7 +191,7 @@ theorem parameter_access_valid (p : Params) (thread : ThreadCoord (geometry p))
     MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .param
       (BitVec.ofNat 64 (slotOffset slot)) encoded encoded.size=
       .ok (parameterAccess p slot encoded hsize) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread) .param
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) ((geometry p).threadId thread) .param
     (BitVec.ofNat 64 (slotOffset slot)) encoded encoded.size
     ⟨.kernelParam p.launch.device p.launch.grid,BitVec.ofNat 64 (slotOffset slot)⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,

@@ -32,15 +32,15 @@ def oracle : Oracle := fun q =>
 
 theorem source_valid :
     MachineState.makeMemoryAccess memory thread .global 16 ⟨8,by decide,inputBytes⟩ 8=.ok sourceAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 16 _ 8 ⟨.global 0,16⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 16 _ 8 ⟨.global 0,16⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 theorem destination_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0 ⟨8,by decide,inputBytes⟩ 8=.ok copyAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 theorem barrier_valid :
     MachineState.makeMemoryAccess memory thread .sharedCTA 8 ⟨8,by decide,fun _ => .bits 0⟩=.ok barrierAccess := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 8 _ 8 barrierAddress
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 8 _ 8 barrierAddress
   all_goals first | decide | (unfold AddressModel.footprintMatches; decide)
 
 def controlEvent (instruction : Nat) (sem : MemorySemantics) (op : MBarrierOperation) : Event SymbolicByte :=
@@ -75,7 +75,7 @@ theorem actual_initialize :
 
 theorem actual_copy : afterInit.evalCpAsync geometry coord memory oracle copySpec=.ok afterCopy := by
   have hp : paddedBytes inputBytes 8=inputBytes := by funext i; simp [paddedBytes]
-  apply MachineState.evalCpAsync_nonempty afterInit geometry coord memory oracle copySpec 16 0 8 (by decide)
+  apply MachineState.evalCpAsync_nonempty (ordinary := by rfl) afterInit geometry coord memory oracle copySpec 16 0 8 (by decide)
     ⟨8,by decide,inputBytes⟩ sourceAccess copyAccess
   · rfl
   · rfl
@@ -151,7 +151,7 @@ theorem actual_load (sem : MemorySemantics) :
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 freshValue)=some ⟨8,by decide,inputBytes⟩ := rfl
   have ha := destination_valid
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterWait,afterTracking,afterCopy,afterInit,state,

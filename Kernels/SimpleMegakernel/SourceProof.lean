@@ -84,7 +84,7 @@ theorem parameter_byte_resolves (p : Params) (slot : Fin 3) (value : BitVec 64) 
 theorem parameter_access_valid (p : Params) (t : Tid) (slot : Fin 3) (value : BitVec 64) :
     MachineState.makeMemoryAccess (memory p) (thread t) .param (parameterOffset slot)
       ⟨8,by decide,integerBytes 8 value⟩ 8=.ok (parameterAccess slot value) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) (thread t) .param
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) (thread t) .param
     (parameterOffset slot) _ 8 ⟨.kernelParam 0 0,parameterOffset slot⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,truncate64,
       thread,geometry,coord,LaunchGeometry.threadId]

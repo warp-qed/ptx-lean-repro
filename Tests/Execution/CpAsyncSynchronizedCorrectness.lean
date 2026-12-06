@@ -1,3 +1,4 @@
+import Common.PTX.CpAsyncOrdinaryDataRules
 import Common.PTX.LoadSourceRules
 import Common.PTX
 import Tests.Execution.CpAsyncSynchronized
@@ -26,18 +27,18 @@ def waited (bytes : Fin 8 → SymbolicByte) : MachineState :=
 
 theorem source_valid (bytes : Fin 8 → SymbolicByte) :
     MachineState.makeMemoryAccess memory thread .global 16 ⟨8,by decide,bytes⟩ 8=.ok (sourceAccess bytes) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 16 _ 8 ⟨.global 0,16⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 16 _ 8 ⟨.global 0,16⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt];clear bytes;decide)
 theorem copy_valid (bytes : Fin 8 → SymbolicByte) :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0 ⟨8,by decide,bytes⟩ 8=.ok (copyAccess bytes) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt];clear bytes;decide)
 
 theorem actual_copy_of_oracle (O : Oracle) (bytes : Fin 8 → SymbolicByte)
     (ho : O 0=.bytes 8 bytes) :
     state.evalCpAsync geometry coord memory O copySpec=.ok (seed bytes) := by
   have hp : paddedBytes bytes 8=bytes := by funext i;simp [paddedBytes]
-  apply MachineState.evalCpAsync_nonempty state geometry coord memory O copySpec 16 0 8 (by decide)
+  apply MachineState.evalCpAsync_nonempty (ordinary := by rfl) state geometry coord memory O copySpec 16 0 8 (by decide)
     ⟨8,by decide,bytes⟩ (sourceAccess bytes) (copyAccess bytes)
   · rfl
   · rfl
@@ -60,8 +61,8 @@ theorem successful_copy_has_actual_oracle_bytes (O : Oracle) (next : MachineStat
   change Except.ok 8=Except.ok count at hc
   cases hc
   obtain ⟨payload,access,hsize,horacle,_⟩ :=
-    MachineState.CpAsyncDataEvidence.positive_source state geometry coord memory O copySpec
-      source destination 8 (by decide) read write query hdata
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source state geometry coord memory O copySpec
+      source destination 8 (by decide) read write query hdata (by rfl)
   rcases payload with ⟨size,positive,bytes⟩
   change size=8 at hsize
   subst size
@@ -131,12 +132,12 @@ def exited (bytes : Fin 8 → SymbolicByte) (value : BitVec 64) : MachineState :
 theorem load_valid (value : BitVec 64) :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0
       ⟨8,by decide,integerBytes 8 value⟩ 8=.ok (loadedAccess value) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 8 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt];clear value;decide)
 theorem store_valid (value : BitVec 64) :
     MachineState.makeMemoryAccess memory thread .global 0
       ⟨8,by decide,integerBytes 8 value⟩ 8=.ok (storedAccess value) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ 8 ⟨.global 0,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 0 _ 8 ⟨.global 0,0⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt];clear value;decide)
 
 theorem actual_load_of_oracle (O : Oracle) (bytes : Fin 8 → SymbolicByte) (value : BitVec 64)
@@ -145,7 +146,7 @@ theorem actual_load_of_oracle (O : Oracle) (bytes : Fin 8 → SymbolicByte) (val
   have he : encodeMemoryValue (.unsigned .w64) (.bits 64 value)=some ⟨8,by decide,integerBytes 8 value⟩ := rfl
   have ha := load_valid value
   dsimp [thread] at ha
-  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
+  simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
     MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     waited,committed,seed,state,MachineState.initial,MachineState.advance,MachineState.emitKinds,
@@ -173,7 +174,7 @@ theorem successful_load_has_actual_oracle_value (O : Oracle) (bytes : Fin 8 → 
   have ht : (ScalarType.unsigned .w64).accepts value := htype
   obtain ⟨bits,rfl⟩ := unsigned64_value_shape value ht
   have source:=MachineState.readLoadValue_oracle_of_nonparam memory (geometry.threadId coord)
-    O (waited bytes).query loadSpec.space raw loadSpec.type (.bits 64 bits) (by decide) ho
+    O (waited bytes).query loadSpec.space raw loadSpec.type (.bits 64 bits) (by decide) (by rfl) ho
   change O 1=.scalar (.bits 64 bits) at source
   exact ⟨bits,source,Except.ok.inj (h.symm.trans (actual_load_of_oracle O bytes bits source))⟩
 

@@ -4,6 +4,7 @@ import Common.PTX.Event
 import Common.PTX.MemoryAccessRules
 
 namespace PTX.Model.MachineState
+attribute [local irreducible] checkEntryParameterWrite
 private theorem memoryData_error_bind {α β : Type} (fault : MachineFault)
     (f : α → Except MachineFault β) : (Except.error fault >>= f)=.error fault := rfl
 private theorem memoryData_throw {α : Type} (fault : MachineFault) :
@@ -63,9 +64,24 @@ theorem readLoadValue_typed (environment : MemoryEnvironment) (thread : ThreadId
           subst result
           exact (EntryParameters.readValue_sound _ _ _ _ _ actual).1
       | _=>simp [readLoadValue,resolved,kind] at read
-  · have ordinary : (readOracle oracle query >>= requireType type).mapError
-        (fun _=>MachineFault.oracleType)=.ok value := by simpa [readLoadValue,param] using read
-    exact (typed_oracle_value_sound oracle query type value ordinary).2
+  · cases resolved : environment.addressing.entryParameterAddress thread space raw with
+    | error reason=>simp [readLoadValue,param,resolved,Except.mapError,bind,Except.bind] at read
+    | ok source=>
+      cases source with
+      | none=>
+        have ordinary : (readOracle oracle query >>= requireType type).mapError
+            (fun _=>MachineFault.oracleType)=.ok value := by
+          simpa [readLoadValue,param,resolved,Except.mapError,bind,Except.bind] using read
+        exact (typed_oracle_value_sound oracle query type value ordinary).2
+      | some address=>
+        cases actual : EntryParameters.readValue environment.entryParameters address type with
+        | none=>simp [readLoadValue,param,resolved,actual,Except.mapError,bind,Except.bind] at read
+        | some pair=>
+          rcases pair with ⟨result,payload⟩
+          have same : result=value:=by
+            simpa [readLoadValue,param,resolved,actual,Except.mapError,bind,Except.bind,pure,Except.pure] using read
+          subst result
+          exact (EntryParameters.readValue_sound _ _ _ _ _ actual).1
 
 theorem evalLoad_data_provenance
     (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
@@ -81,7 +97,7 @@ theorem evalLoad_data_provenance
       (MemoryOperation.mk (.gpuThread (geometry.threadId thread)) .load load.attributes (some access) none).wellFormed ∧
       next=({(s.emitMemory geometry thread
         ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩).advance with
-          query := loadNextQuery load.space s.query}).write load.dst value := by
+          query := loadNextQuery s geometry thread environment load}).write load.dst value := by
   classical
   unfold evalLoad at h
   obtain ⟨raw,hraw,h⟩ := memoryData_bind_success _ _ _ h
@@ -141,31 +157,40 @@ theorem evalStore_data_provenance
   | none => simp [hencode,memoryData_throw,bind,Except.bind] at h
   | some encoded =>
     simp only [hencode,pure,Except.pure,bind,Except.bind] at h
-    split at h
-    · cases h
-    · rename_i hwide
-      split at h
-      · cases h
-      · rename_i hproxy
-        split at h
-        · cases h
-        · rename_i hspace
+    by_cases hwide : encoded.size>8
+    · rw [ite_eq_left hwide] at h
+      cases h
+    · rw [ite_eq_right hwide] at h
+      by_cases hproxy : (store.attributes.proxy != .generic)=true
+      · rw [ite_eq_left hproxy] at h
+        cases h
+      · rw [ite_eq_right hproxy] at h
+        by_cases hspace : store.space=.constant ∨ store.space=.param
+        · rw [ite_eq_left hspace] at h
+          cases h
+        · rw [ite_eq_right hspace] at h
           obtain ⟨access,haccess,h⟩ := memoryData_bind_success _ _ _ h
-          split at h
-          · cases h
-          · rename_i hwritable
-            split at h
-            · cases h
-            · rename_i hsem
-              split at h
-              · rename_i hwellformed
+          by_cases hwritable : (!ordinaryStoreWritable access.footprint.space)=true
+          · rw [ite_eq_left hwritable] at h
+            cases h
+          · rw [ite_eq_right hwritable] at h
+            obtain ⟨checked,hparameters,h⟩:=memoryData_bind_success _ _ _ h
+            cases checked
+            by_cases hsem : (!ordinaryMemorySemanticsIn store.attributes.semantics access.footprint.space)=true
+            · rw [ite_eq_left hsem] at h
+              cases h
+            · rw [ite_eq_right hsem] at h
+              by_cases hwellformed : (MemoryOperation.mk (.gpuThread (geometry.threadId thread))
+                  .store store.attributes none (some access)).wellFormed
+              · rw [ite_eq_left hwellformed] at h
                 cases h
                 refine ⟨raw,value,encoded,access,hraw,hactual,htype,hencode,by omega,?_,
                   (not_or.mp hspace).1,(not_or.mp hspace).2,haccess,?_,?_,hwellformed,rfl⟩
                 · simpa using hproxy
                 · simpa using hwritable
                 · simpa using hsem
-              · cases h
+              · rw [ite_eq_right hwellformed] at h
+                cases h
 
 theorem evalLoad_state_frame
     (s next : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
@@ -173,7 +198,7 @@ theorem evalLoad_state_frame
     (h : s.evalLoad geometry thread environment oracle load=.ok next) :
     ∃ value,(∃ raw,s.memoryPointer geometry thread load.address=.ok raw ∧
       readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type=.ok value) ∧ next.pc=s.pc+1 ∧
-      next.instruction=s.instruction+1 ∧ next.query=loadNextQuery load.space s.query ∧ next.status=s.status ∧
+      next.instruction=s.instruction+1 ∧ next.query=loadNextQuery s geometry thread environment load ∧ next.status=s.status ∧
       next.registers load.dst=some value ∧
       ∀ reg,reg ≠ load.dst → next.registers reg=s.registers reg := by
   obtain ⟨raw,value,_,_,hraw,ho,_,_,_,_,_,_,_,hn⟩ :=

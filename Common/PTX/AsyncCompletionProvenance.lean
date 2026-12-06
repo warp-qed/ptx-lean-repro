@@ -46,11 +46,11 @@ theorem evalBulkCopy_incoming_completeTxOf_in_context
     ∃ size, s.uint32Operand geometry thread spec.size = .ok size ∧
       g.bulkCompleteTxOf (before.length+s.events.length)
         (before.length+s.events.length+1+2*(size/16)) := by
-  obtain ⟨size,source,destination,effects,barrier,hs,hchunks,he,_⟩ :=
+  obtain ⟨size,source,destination,effects,barrier,query,hs,hchunks,he,_⟩ :=
     MachineState.evalBulkCopy_incoming_event_provenance s next geometry thread
       environment oracle spec hroute heval
   have hlen := MachineState.bulkCopyChunks_effect_count s geometry thread
-    environment oracle spec source destination (size/16) effects hchunks
+    environment oracle spec source destination (size/16) query effects hchunks
   have hcontext : g.events = (before++s.events) ++
       [⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
         .asyncIssue ⟨⟨geometry.threadId thread,s.instruction,0⟩,.mbarrier barrier size⟩⟩] ++ effects ++
@@ -70,10 +70,13 @@ theorem evalTma2D_completeTxOf_in_context
     (heval : s.evalTma2D geometry thread environment oracle spec = .ok next)
     (hevents : g.events = before ++ next.events ++ after) :
     ∃ (map : TensorMap2D) (effects : List (Event SymbolicByte)),
-      MachineState.readTensorMap2D oracle s.query = .ok map ∧
+      (∃ descriptorAddress firstDataQuery,
+        s.memoryPointer geometry thread spec.tensorMap=.ok descriptorAddress ∧
+        MachineState.readTensorMapInput environment (geometry.threadId thread) oracle s.query .generic descriptorAddress=
+          .ok (map,firstDataQuery)) ∧
       g.bulkCompleteTxOf (before.length+s.events.length)
         (before.length+s.events.length+3+effects.length) := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,hm,_,_,he,_⟩ :=
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,hm,_,_,he,_⟩ :=
     MachineState.evalTma2D_event_provenance s next geometry thread environment oracle spec heval
   let descriptorIssue : Event SymbolicByte :=
     ⟨.program ⟨geometry.threadId thread,s.instruction,1,0⟩,
@@ -88,7 +91,8 @@ theorem evalTma2D_completeTxOf_in_context
       after := by
     simpa only [he,tma2DEvents,descriptorIssue,List.append_assoc,List.cons_append,
       List.nil_append] using hevents
-  refine ⟨map,effects,hm,?_⟩
+  obtain ⟨descriptorAddress,pointer,input⟩:=hm
+  refine ⟨map,effects,⟨descriptorAddress,firstDataQuery,pointer,input⟩,?_⟩
   have hc := incomingCopy_completeTxOf_in_context g (geometry.threadId thread) s.instruction
     barrier map.transferBytes (2*map.elements+1) (before++s.events)
       (descriptorIssue::descriptor::effects) after hcontext

@@ -44,7 +44,7 @@ theorem barrier_access_valid (p : Params) (thread : ThreadCoord (geometry p))
     (stage : Fin 2) :
     MachineState.makeMemoryAccess (memory p) ((geometry p).threadId thread) .sharedCTA
       (barrierPointer stage) barrierCheck 8=.ok (barrierAccess p thread stage) := by
-  apply MachineState.makeMemoryAccess_of_valid (memory p) ((geometry p).threadId thread)
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p) ((geometry p).threadId thread)
     .sharedCTA (barrierPointer stage) barrierCheck 8
     ⟨.shared ((geometry p).threadId thread).cta,barrierPointer stage⟩
   · simp [memory,AddressModel.resolve,AddressModel.directTarget,AddressWidths.forSpace,

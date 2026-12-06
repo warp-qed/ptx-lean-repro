@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.AmpereTiledMatmul.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace AmpereTiledMatmul
 open PTX.Model
 namespace ModuleAdmission

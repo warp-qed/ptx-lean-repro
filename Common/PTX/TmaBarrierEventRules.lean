@@ -36,9 +36,9 @@ theorem tmaElementStep_effect_memory (s : MachineState) (geometry : LaunchGeomet
 
 theorem tma2DElements_effect_memory (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (oracle : Oracle)
-    (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64)
+    (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat}
     (query : Nat) (effects : List (Event SymbolicByte))
-    (success : s.tma2DElements geometry thread memory oracle spec map x y destination=.ok (query,effects)) :
+    (success : s.tma2DElements geometry thread memory oracle spec map x y destination firstDataQuery=.ok (query,effects)) :
     ∀ event∈effects,∃ operation,event.kind=.memory operation := by
   intro event member
   obtain ⟨element,q,reversed,n,piece,bound,step,here⟩:=
@@ -49,7 +49,7 @@ theorem tma2DElements_effect_memory (s : MachineState) (geometry : LaunchGeometr
 
 /-- A new barrier event from a successful TMA is precisely that issue's
 asynchronous complete-tx. Its object comes from the real barrier operand,
-its count from the real Oracle map, and its origin from the real dynamic
+its count from the actual fixed/ordinary descriptor, and its origin from the real dynamic
 instruction. No phase matching or desired input value is assumed. -/
 theorem evalTma2D_mbarrier_event_provenance (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (oracle : Oracle)
@@ -58,13 +58,16 @@ theorem evalTma2D_mbarrier_event_provenance (s next : MachineState) (geometry : 
     (event : Event SymbolicByte) (member : event∈next.events)
     (record : MBarrierRecord) (kind : event.kind=.mbarrier record) :
     event∈s.events ∨ ∃ (map : TensorMap2D) (barrier : ByteAddress),
-      readTensorMap2D oracle s.query=.ok map ∧
+      (∃ address firstDataQuery,
+        s.memoryPointer geometry thread spec.tensorMap=.ok address ∧
+        readTensorMapInput memory (geometry.threadId thread) oracle s.query .generic address=
+          .ok (map,firstDataQuery)) ∧
       s.mbarrierAddress geometry thread memory
         ⟨spec.barrierSpace,spec.barrier,.release,.cluster,
           .completeTx (.immediate (.bits 32 (BitVec.ofNat 32 map.transferBytes)))⟩=.ok barrier ∧
       event=⟨.asynchronous (geometry.threadId thread) s.instruction 0 (2*map.elements+1),
         .mbarrier ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩⟩ := by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_inputs_and_data_provenance s next geometry thread memory oracle spec success
   rw [events] at member
@@ -85,7 +88,7 @@ theorem evalTma2D_mbarrier_event_provenance (s next : MachineState) (geometry : 
         x.toInt y.toInt destination query effects data event effect
       rw [form] at kind
       cases kind
-    · exact Or.inr ⟨map,barrier,mapRead,barrierRead,completion⟩
+    · exact Or.inr ⟨map,barrier,by obtain ⟨address,pointer,input⟩:=mapRead;exact ⟨address,firstDataQuery,pointer,input⟩,barrierRead,completion⟩
 
 #print axioms tmaElementStep_effect_memory
 #print axioms tma2DElements_effect_memory

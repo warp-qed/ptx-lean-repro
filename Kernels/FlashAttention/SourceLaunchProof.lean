@@ -1,5 +1,6 @@
 import Frontend.Launch
 import Kernels.FlashAttention.ModuleAdmissionProof
+set_option maxRecDepth 32768
 namespace FlashAttention
 open PTX.Model
 namespace ModuleAdmission

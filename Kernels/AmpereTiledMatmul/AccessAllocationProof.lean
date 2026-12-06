@@ -1,3 +1,4 @@
+import Common.PTX.CpAsyncOrdinaryDataRules
 import Kernels.AmpereTiledMatmul.CopySourceLayoutProof
 import Common.PTX.MemoryAccessRules
 
@@ -56,8 +57,8 @@ theorem a_copy_read_allocation (p : Params) (initial : InitialMemory)
         (pointerAt (aCopySource p thread p.n p.k p.a) slice) payload 16=.ok access ∧
       ∀ physical value,access.atPhysical (memory p).layout physical value → physical.allocation=0 := by
   obtain ⟨payload,access,size,_,_,made,readEq,queryEq,_⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source s (geometry p) thread (memory p) O
-      copyAInstruction _ _ 16 (by decide) read write query data
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source s (geometry p) thread (memory p) O
+      copyAInstruction _ _ 16 (by decide) read write query data (by rfl)
   refine ⟨payload,access,size,readEq,queryEq,made,?_⟩
   intro physical value actual
   obtain ⟨i,physicalEq,_⟩:=global_access_physical_bytes p thread
@@ -84,8 +85,8 @@ theorem b_copy_read_allocation (p : Params) (initial : InitialMemory)
         (pointerAt (bCopySource p thread p.n p.k p.b) slice) payload 8=.ok access ∧
       ∀ physical value,access.atPhysical (memory p).layout physical value → physical.allocation=1 := by
   obtain ⟨payload,access,size,_,_,made,readEq,queryEq,_⟩:=
-    MachineState.CpAsyncDataEvidence.positive_source s (geometry p) thread (memory p) O
-      copyBInstruction _ _ 8 (by decide) read write query data
+    MachineState.CpAsyncDataEvidence.positive_ordinary_source s (geometry p) thread (memory p) O
+      copyBInstruction _ _ 8 (by decide) read write query data (by rfl)
   refine ⟨payload,access,size,readEq,queryEq,made,?_⟩
   intro physical value actual
   obtain ⟨i,physicalEq,_⟩:=global_access_physical_bytes p thread

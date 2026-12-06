@@ -34,8 +34,8 @@ theorem tmaElementStep_no_program (s : MachineState) (geometry : LaunchGeometry)
 theorem tma2DElements_no_program (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (memory : MemoryEnvironment) (oracle : Oracle)
     (spec : Tma2DInstruction) (map : TensorMap2D) (x y : Int) (destination : BitVec 64)
-    (query : Nat) (effects : List (Event SymbolicByte))
-    (success : s.tma2DElements geometry thread memory oracle spec map x y destination=.ok (query,effects)) :
+    {firstDataQuery : Nat} (query : Nat) (effects : List (Event SymbolicByte))
+    (success : s.tma2DElements geometry thread memory oracle spec map x y destination firstDataQuery=.ok (query,effects)) :
     ∀ event∈effects,event.programPoint=none := by
   intro event member
   obtain ⟨element,q,reversed,n,piece,bound,step,here⟩:=
@@ -53,7 +53,7 @@ theorem evalTma2D_program_events (s next : MachineState) (geometry : LaunchGeome
     (event : Event SymbolicByte) (member : event∈next.events)
     (point : ProgramPoint) (origin : event.origin=.program point) :
     event∈s.events ∨ ∃ record,event.kind=.asyncIssue record := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,mapRead,descriptorRead,data,events,queries⟩:=
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,mapRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_event_provenance s next geometry thread memory oracle spec success
   rw [events] at member
   rcases List.mem_append.mp member with old | fresh

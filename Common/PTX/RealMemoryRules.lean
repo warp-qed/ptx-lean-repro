@@ -30,6 +30,7 @@ theorem real32_shape (value : Scalar) (typed : (ScalarType.float .f32).accepts v
 theorem successful_load (G : LaunchGeometry) (t : ThreadCoord G)
     (memory : MemoryEnvironment) (O : Oracle) (s next : MachineState)
     (dst : Register) (address : MemoryOperand)
+    (ordinary : ∀ raw,memory.addressing.entryParameterAddress (G.threadId t) .global raw=.ok none)
     (success : s.evalLoad G t memory O (load dst address)=.ok next) :
     ∃ (raw : BitVec 64) (value : ℝ) (access : MemoryAccess SymbolicByte),
       s.memoryPointer G t address=.ok raw ∧ O s.query=.scalar (.real .f32 value) ∧
@@ -40,11 +41,19 @@ theorem successful_load (G : LaunchGeometry) (t : ThreadCoord G)
     MachineState.evalLoad_data_provenance s next G t memory O (load dst address) success
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
     memory (G.threadId t) O s.query (load dst address).space raw
-    (load dst address).type value (by simp [load]) ho
+    (load dst address).type value (by simp [load]) (ordinary raw) ho
   obtain ⟨value,rfl⟩:=real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 value⟩ : EncodedScalar)=some encoded at he
   cases he
-  exact ⟨raw,value,access,hr,oracleRead,haccess,hn⟩
+  change s.memoryPointer G t address=.ok raw at hr
+  refine ⟨raw,value,access,hr,oracleRead,haccess,?_⟩
+  have cursor : s.loadNextQuery G t memory (load dst address)=s.query+1:=by
+    unfold MachineState.loadNextQuery
+    simp only [load,show AddressSpace.global≠.param by decide,ite_eq_right]
+    rw [hr]
+    simp [MachineState.inputNextQuery,ordinary]
+  rw [cursor] at hn
+  exact hn
 
 theorem complete_load (P : List Instruction) (G : LaunchGeometry) (t : ThreadCoord G)
     (profile : MachineProfile) (memory : MemoryEnvironment) (O : Oracle)
@@ -54,7 +63,8 @@ theorem complete_load (P : List Instruction) (G : LaunchGeometry) (t : ThreadCoo
     (reached : MachineState.run P G t profile memory O index=s)
     (running : s.status=.running)
     (fetch : P[s.pc]?=some ⟨none,.load (load dst address)⟩)
-    (pointer : s.memoryPointer G t address=.ok raw) :
+    (pointer : s.memoryPointer G t address=.ok raw)
+    (ordinary : ∀ raw,memory.addressing.entryParameterAddress (G.threadId t) .global raw=.ok none) :
     ∃ (value : ℝ) (access : MemoryAccess SymbolicByte),
       O s.query=.scalar (.real .f32 value) ∧
       MachineState.makeMemoryAccess memory (G.threadId t) .global raw
@@ -66,7 +76,7 @@ theorem complete_load (P : List Instruction) (G : LaunchGeometry) (t : ThreadCoo
   obtain ⟨next,success,runNext⟩:=MachineState.run_unconditional_load_success_of_exit
     P G t profile memory O steps index (load dst address) complete before active (by rw [reached];exact fetch)
   rw [reached] at success
-  obtain ⟨actual,value,access,hr,ho,ha,hn⟩:=successful_load G t memory O s next dst address success
+  obtain ⟨actual,value,access,hr,ho,ha,hn⟩:=successful_load G t memory O s next dst address ordinary success
   have equal : actual=raw:=Except.ok.inj (hr.symm.trans pointer)
   subst actual
   exact ⟨value,access,ho,ha,runNext.trans hn⟩

@@ -1,3 +1,4 @@
+import Common.PTX.OrdinaryLoadCursorRules
 import Common.PTX.LoadSourceRules
 import Kernels.MoEExperts.InitializationProof
 namespace MoEExperts
@@ -50,12 +51,15 @@ theorem successful_input_load (p : Params) (thread : ThreadCoord (geometry p))
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O (inputLoad input) h
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
     (memory p) ((geometry p).threadId thread) O s.query (inputLoad input).space raw
-    (inputLoad input).type value (by cases input <;> decide) ho
+    (inputLoad input).type value (by cases input <;> decide) (by first | rfl | cases input <;> rfl) ho
   have typeEq : (inputLoad input).type=.float .f32 := by cases input <;> rfl
   rw [typeEq] at ht he
   obtain ⟨x,rfl⟩ := real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory p)
+    (inputLoad input) raw (by cases input <;> decide) hr (by cases input <;> rfl)
+  rw [cursor] at hn
   cases input <;> exact ⟨raw,x,access,hr,oracleRead,haccess,hn⟩
 
 theorem input_read_frame (p : Params) (thread : ThreadCoord (geometry p))

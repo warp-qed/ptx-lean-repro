@@ -1,4 +1,5 @@
 import Common.PTX.Atomic
+import Common.PTX.CvtaParam
 import Common.PTX.ProxyFenceMachine
 import Common.PTX.Shuffle
 import Common.PTX.MBarrierMachine
@@ -29,6 +30,7 @@ This vocabulary is extended with the collective and async forms in their
 respective modules; it is not a claim of full instruction coverage. -/
 inductive Opcode where
   | scalar (opcode : ScalarOpcode)
+  | cvtaParam (spec : CvtaParamInstruction)
   | load (spec : ScalarLoad)
   | store (spec : ScalarStore)
   | atomic (spec : ScalarAtomic)
@@ -87,6 +89,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
     (environment : MemoryEnvironment) (oracle : Oracle) :
     Opcode → Except MachineFault MachineState
   | .scalar opcode => s.evalScalar geometry thread profile oracle opcode
+  | .cvtaParam spec => s.evalCvtaParam geometry thread environment spec
   | .load spec => s.evalLoad geometry thread environment oracle spec
   | .store spec => s.evalStore geometry thread environment spec
   | .atomic spec => s.evalAtomic geometry thread environment oracle spec

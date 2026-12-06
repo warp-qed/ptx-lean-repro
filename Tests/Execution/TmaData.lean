@@ -45,12 +45,25 @@ theorem partial_oob_actual_element_accounting
     (s : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
     (environment : MemoryEnvironment) (oracle : Oracle) (spec : Tma2DInstruction)
     (destination : BitVec 64) (query : Nat) (events : List (Event SymbolicByte))
+    (ordinary : ∀ element∈List.range tile.elements,∀ address,
+      tile.sourceByte 0 0 (element%tile.boxWidth) (element/tile.boxWidth)=some address →
+      environment.addressing.entryParameterAddress (geometry.threadId thread) .global
+        (BitVec.ofNat 64 address)=.ok none)
     (h : s.tma2DElements geometry thread environment oracle spec tile 0 0 destination =
       .ok (query,events)) :
     query = s.query+17 ∧ events.length = 48 := by
   have ha := MachineState.tma2DElements_accounting s geometry thread environment oracle
     spec tile 0 0 destination query events h
-  rw [tile_source_reads,tile_target_elements] at ha
+  have countEqual : MachineState.tmaQueryCount environment (geometry.threadId thread) tile 0 0
+      (List.range tile.elements)=MachineState.tmaReadCount tile 0 0 (List.range tile.elements):=by
+    unfold MachineState.tmaQueryCount MachineState.tmaReadCount
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro element member
+    cases source : tile.sourceByte 0 0 (element%tile.boxWidth) (element/tile.boxWidth) with
+    | none=>rfl
+    | some address=>simp [MachineState.inputQueryIncrement,ordinary element member address source]
+  rw [countEqual,tile_source_reads,tile_target_elements] at ha
   constructor <;> omega
 
 theorem all_oob_actual_element_accounting
@@ -62,7 +75,15 @@ theorem all_oob_actual_element_accounting
     query = s.query+1 ∧ events.length = 32 := by
   have ha := MachineState.tma2DElements_accounting s geometry thread environment oracle
     spec tile (-16) 0 destination query events h
-  rw [negative_origin_reads_no_source,tile_target_elements] at ha
+  have countEqual : MachineState.tmaQueryCount environment (geometry.threadId thread) tile (-16) 0
+      (List.range tile.elements)=MachineState.tmaReadCount tile (-16) 0 (List.range tile.elements):=by
+    unfold MachineState.tmaQueryCount MachineState.tmaReadCount
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro element member
+    rw [negative_origin_each_element_is_oob element (List.mem_range.mp member)]
+    rfl
+  rw [countEqual,negative_origin_reads_no_source,tile_target_elements] at ha
   simpa using ha
 
 end PTX.Tests.TmaData

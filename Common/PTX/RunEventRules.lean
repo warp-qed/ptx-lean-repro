@@ -383,7 +383,7 @@ theorem evalTma2D_events_extend (s next : MachineState) (geometry : LaunchGeomet
     (spec : Tma2DInstruction)
     (h : s.evalTma2D geometry thread environment oracle spec=.ok next) :
     EventsExtend s next := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,hm,hd,he,events,hq⟩:=
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,hm,hd,he,events,hq⟩:=
     evalTma2D_event_provenance s next geometry thread environment oracle spec h
   exact ⟨tma2DEvents (geometry.threadId thread) s.instruction barrier map descriptor effects,events⟩
 
@@ -405,6 +405,25 @@ theorem evalBulkWait_events_extend (s next : MachineState) (geometry : LaunchGeo
     EventsExtend s next := by
   cases completion <;> simp [evalOpcode] at h <;> subst next <;> exact ⟨_,rfl⟩
 
+private theorem cvtaEvents_bind_success {α β : Type} (x : Except MachineFault α)
+    (f : α → Except MachineFault β) (b : β) (h : (x >>= f)=.ok b) :
+    ∃ a,x=.ok a ∧ f a=.ok b:=by
+  cases x with
+  | error fault=>cases h
+  | ok a=>exact ⟨a,rfl,h⟩
+
+theorem evalCvtaParam_events_extend (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (spec : CvtaParamInstruction)
+    (success : s.evalCvtaParam geometry thread environment spec=.ok next) : EventsExtend s next:=by
+  classical
+  unfold evalCvtaParam at success
+  repeat' first
+    | contradiction
+    | simp only [bind,Except.bind,Except.mapError] at success
+    | obtain ⟨value,hvalue,success⟩:=cvtaEvents_bind_success _ _ _ success
+    | split at success
+  all_goals cases success;exact ⟨[],by simp [write,advance]⟩
+
 theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (profile : MachineProfile) (environment : MemoryEnvironment)
     (O : Oracle) (opcode : Opcode) (length : Nat)
@@ -412,6 +431,7 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
     (h : s.evalOpcode geometry thread profile environment O opcode=.ok next) : EventsExtend s next := by
   cases opcode with
   | scalar opcode => exact evalScalar_events_extend s next geometry thread profile O opcode h
+  | cvtaParam spec => exact evalCvtaParam_events_extend s next geometry thread environment spec h
   | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h

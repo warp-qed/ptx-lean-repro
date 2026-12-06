@@ -53,10 +53,20 @@ theorem tma_transfer_of_eval (p : Params) (thread : ThreadCoord (geometry p))
     (evaluation : s.evalTma2D (geometry p) thread (memory p) O spec=.ok next) :
     TmaTransfer p thread O spec s next := by
   have frame:=MachineState.evalTma2D_control_frame s next (geometry p) thread (memory p) O spec evaluation
-  exact ⟨evaluation,
-    MachineState.evalTma2D_checked_inputs s next (geometry p) thread (memory p) O spec evaluation,
-    MachineState.evalTma2D_inputs_and_data_provenance s next (geometry p) thread (memory p) O spec evaluation,
-    frame.1,frame.2.1,frame.2.2.1,frame.2.2.2⟩
+  refine ⟨evaluation,?_,?_,frame.1,frame.2.1,frame.2.2.1,frame.2.2.2⟩
+  · obtain ⟨map,x,y,firstQuery,⟨address,pointer,input⟩,transport,valid,hx,hy,aligned⟩:=
+      MachineState.evalTma2D_checked_inputs s next (geometry p) thread (memory p) O spec evaluation
+    have ordinary:=MachineState.readTensorMapInput_ordinary_success (memory p)
+      ((geometry p).threadId thread) O s.query .generic address map firstQuery (by rfl) input
+    exact ⟨map,x,y,ordinary.1,transport,valid,hx,hy,aligned⟩
+  · obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstQuery,
+        ⟨address,pointer,input⟩,hx,hy,hd,hb,descriptorRead,elements,events,queries⟩:=
+      MachineState.evalTma2D_inputs_and_data_provenance s next (geometry p) thread (memory p) O spec evaluation
+    obtain ⟨ordinary,seed⟩:=MachineState.readTensorMapInput_ordinary_success (memory p)
+      ((geometry p).threadId thread) O s.query .generic address map firstQuery (by rfl) input
+    rw [seed] at elements
+    exact ⟨map,x,y,destination,barrier,descriptor,effects,query,
+      ordinary,hx,hy,hd,hb,descriptorRead,elements,events,queries⟩
 
 /-- Every completed actual execution reaching one of the four initial TMA
 sites has the full data/descriptor/completion events of that actual evaluator.

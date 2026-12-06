@@ -122,12 +122,13 @@ noncomputable def evalCpAsync (s : MachineState) (geometry : LaunchGeometry)
     throw (.memory "cp.async source extent exceeds copy size")
   let (sourceAccess, destinationPayload, query) ←
     if hcount : 0 < count then
-      let encoded ← readOracleBytes oracle s.query count hcount
+      let (encoded,nextQuery) ← readMemoryBytes environment (geometry.threadId thread) oracle s.query
+        .global source count hcount
       let access ← makeMemoryAccess environment (geometry.threadId thread)
         .global source encoded spec.size.bytes
       let padded : EncodedScalar :=
         ⟨spec.size.bytes, spec.size.positive, paddedBytes encoded.bytes spec.size.bytes⟩
-      pure (some access, padded, s.query + 1)
+      pure (some access, padded, nextQuery)
     else
       let zeros : EncodedScalar :=
         ⟨spec.size.bytes, spec.size.positive, fun _ => .bits 0⟩
@@ -139,6 +140,34 @@ noncomputable def evalCpAsync (s : MachineState) (geometry : LaunchGeometry)
         cpAsyncEvents (geometry.threadId thread) s.instruction sourceAccess destinationAccess }
   return next.advance
 
+
+/-- A successful nonempty source copy transports its actual fixed-input or
+Oracle bytes and uses the returned query cursor, retaining the actual
+issue/data identities. Premises discharge operand/address validation only;
+no memory consistency, result specification or heap schedule is assumed. -/
+theorem evalCpAsync_nonempty_input (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (oracle : Oracle) (spec : CpAsyncInstruction)
+    (source destination : BitVec 64) (count : Nat) (positive : 0 < count)
+    (payload : EncodedScalar) (read write : MemoryAccess SymbolicByte) (nextQuery : Nat)
+    (hcache : (spec.cache == .global && spec.size != .b16) = false)
+    (hsource : s.memoryPointer geometry thread spec.source = .ok source)
+    (hdestination : s.memoryPointer geometry thread spec.destination = .ok destination)
+    (hcount : s.cpAsyncSourceCount geometry thread spec = .ok count)
+    (hbound : count ≤ spec.size.bytes)
+    (hinput : readMemoryBytes environment (geometry.threadId thread) oracle s.query
+      .global source count positive = .ok (payload,nextQuery))
+    (hread : makeMemoryAccess environment (geometry.threadId thread)
+      .global source payload spec.size.bytes = .ok read)
+    (hwrite : makeMemoryAccess environment (geometry.threadId thread)
+      .sharedCTA destination
+      ⟨spec.size.bytes,spec.size.positive,paddedBytes payload.bytes spec.size.bytes⟩
+      spec.size.bytes = .ok write) :
+    s.evalCpAsync geometry thread environment oracle spec =
+      .ok ({s with query := nextQuery,events := s.events ++
+        cpAsyncEvents (geometry.threadId thread) s.instruction (some read) write}.advance) := by
+  simp [evalCpAsync,hcache,hsource,hdestination,hcount,Nat.not_lt.mpr hbound,
+    positive,hinput,hread,hwrite,bind,pure,Except.bind,Except.pure]
 
 /-- A successful nonempty source copy transports the exact oracle bytes,
 zero-pads the remaining destination, consumes one query and emits the actual
@@ -154,6 +183,7 @@ theorem evalCpAsync_nonempty (s : MachineState) (geometry : LaunchGeometry)
     (hdestination : s.memoryPointer geometry thread spec.destination = .ok destination)
     (hcount : s.cpAsyncSourceCount geometry thread spec = .ok count)
     (hbound : count ≤ spec.size.bytes)
+    (ordinary : environment.addressing.entryParameterAddress (geometry.threadId thread) .global source=.ok none)
     (horacle : readOracleBytes oracle s.query count positive = .ok payload)
     (hread : makeMemoryAccess environment (geometry.threadId thread)
       .global source payload spec.size.bytes = .ok read)
@@ -164,8 +194,10 @@ theorem evalCpAsync_nonempty (s : MachineState) (geometry : LaunchGeometry)
     s.evalCpAsync geometry thread environment oracle spec =
       .ok ({s with query := s.query + 1,events := s.events ++
         cpAsyncEvents (geometry.threadId thread) s.instruction (some read) write}.advance) := by
-  simp [evalCpAsync,hcache,hsource,hdestination,hcount,Nat.not_lt.mpr hbound,
-    positive,horacle,hread,hwrite,bind,pure,Except.bind,Except.pure]
+  apply evalCpAsync_nonempty_input s geometry thread environment oracle spec source destination count
+    positive payload read write (s.query+1) hcache hsource hdestination hcount hbound ?_ hread hwrite
+  rw [readMemoryBytes_ordinary environment (geometry.threadId thread) oracle s.query .global source count positive ordinary,horacle]
+  rfl
 
 /-- Zero-byte/ignored source accesses require no oracle answer and emit no
 source read. In particular they cannot fabricate a read or consume a query

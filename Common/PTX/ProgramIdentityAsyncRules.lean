@@ -18,7 +18,7 @@ theorem program_identity_after_tma (s next : MachineState) (geometry : LaunchGeo
     (property : StateProgramIdentity (geometry.threadId thread) s)
     (success : s.evalTma2D geometry thread memory O spec=.ok next) :
     StateProgramIdentity (geometry.threadId thread) next:=by
-  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
     mapRead,xRead,yRead,destinationRead,barrierRead,descriptorRead,data,events,queries⟩:=
     evalTma2D_inputs_and_data_provenance s next geometry thread memory O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=tensorMapRead_event_provenance s geometry thread memory

@@ -1,0 +1,105 @@
+.version 9.4
+.target sm_90a
+.address_size 64
+.extern .shared .align 128 .b8 smem[];
+
+// Independent by-value-parameter variant of the two-stage, one-warpgroup GEMM.
+// This is our ABI choice, not the unavailable author source.
+// A[64,K] is row-major; B[K,8] is stored column-major, K=16*T, T>=2.
+// Tensor maps use half elements, box (16,64)/(16,8), 32B swizzle.
+.visible .entry hopper_matmul_param(
+  .param .align 64 .b8 MapA[128],
+  .param .align 64 .b8 MapB[128],
+  .param .u64 C,
+  .param .u32 T
+) {
+  .reg .pred %p<4>;
+  .reg .u32 %r<16>;
+  .reg .u64 %rd<10>;
+  .reg .f32 %f<4>;
+
+  cvta.param.u64 %rd0, MapA;
+  cvta.param.u64 %rd1, MapB;
+  ld.param.u64 %rd2, [C];
+  ld.param.u32 %r0, [T];
+  mov.u32 %r1, %tid.x;
+  setp.eq.u32 %p0, %r1, 0;
+  @!%p0 bra INIT_DONE;
+  mbarrier.init.shared::cta.b64 [4608], 1;
+  mbarrier.init.shared::cta.b64 [4616], 1;
+  fence.proxy.async.shared::cta;
+INIT_DONE:
+  bar.sync 0;
+
+  @!%p0 bra PREFILL_DONE;
+  mbarrier.arrive.expect_tx.shared::cta.b64 _, [4608], 2304;
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [0], [%rd0, {0, 0}], [4608];
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [4096], [%rd1, {0, 0}], [4608];
+  mbarrier.arrive.expect_tx.shared::cta.b64 _, [4616], 2304;
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [2048], [%rd0, {16, 0}], [4616];
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [4352], [%rd1, {16, 0}], [4616];
+PREFILL_DONE:
+  mov.u32 %r2, 0;
+  mov.f32 %f0, 0f00000000;
+  mov.f32 %f1, 0f00000000;
+  mov.f32 %f2, 0f00000000;
+  mov.f32 %f3, 0f00000000;
+  wgmma.fence.sync.aligned;
+
+LOOP:
+  and.b32 %r4, %r2, 1;
+  shr.u32 %r3, %r2, 1;
+  and.b32 %r3, %r3, 1;
+  shl.b32 %r7, %r4, 11;
+  shl.b32 %r8, %r4, 8;
+  add.u32 %r8, %r8, 4096;
+  shl.b32 %r9, %r4, 3;
+  add.u32 %r9, %r9, 4608;
+WAIT:
+  mbarrier.try_wait.parity.shared::cta.b64 %p1, [%r9], %r3;
+  @!%p1 bra WAIT;
+  cvt.u64.u32 %rd5, %r4;
+  mul.lo.u64 %rd3, %rd5, 128;
+  add.u64 %rd3, %rd3, 0xC000001000010000;
+  mul.lo.u64 %rd4, %rd5, 16;
+  add.u64 %rd4, %rd4, 0xC000001000010100;
+  wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16
+    {%f0,%f1,%f2,%f3}, %rd3, %rd4, 1, 1, 1, 0, 0;
+  wgmma.commit_group.sync.aligned;
+  wgmma.wait_group.sync.aligned 0;
+  bar.sync 0;
+
+  add.u32 %r5, %r2, 2;
+  setp.lt.u32 %p2, %r5, %r0;
+  @!%p2 bra REFILL_DONE;
+  @!%p0 bra REFILL_DONE;
+  shl.b32 %r6, %r5, 4;
+  mbarrier.arrive.expect_tx.shared::cta.b64 _, [%r9], 2304;
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [%r7], [%rd0, {%r6, 0}], [%r9];
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [%r8], [%rd1, {%r6, 0}], [%r9];
+REFILL_DONE:
+  add.u32 %r2, %r2, 1;
+  setp.lt.u32 %p3, %r2, %r0;
+  @%p3 bra LOOP;
+
+  shr.u32 %r10, %r1, 5;
+  and.b32 %r11, %r1, 31;
+  shr.u32 %r12, %r11, 2;
+  mad.lo.u32 %r12, %r10, 16, %r12;
+  and.b32 %r13, %r11, 3;
+  shl.b32 %r13, %r13, 1;
+  mad.lo.u32 %r14, %r12, 8, %r13;
+  mul.wide.u32 %rd6, %r14, 4;
+  add.u64 %rd6, %rd2, %rd6;
+  st.global.f32 [%rd6], %f0;
+  st.global.f32 [%rd6+4], %f1;
+  st.global.f32 [%rd6+256], %f2;
+  st.global.f32 [%rd6+260], %f3;
+  ret;
+}

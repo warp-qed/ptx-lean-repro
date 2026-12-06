@@ -37,7 +37,3 @@ A、B、C 均按行存储，使用 f32 符号字节；公共模型采用实数�
 \]
 
 原 PTX、Pre/Post、任意完整 K 和 K=0 路径均保留；没有增加正确 Oracle 或 noMixed 等 Pre 条件。上述正确性、逐 Pre 联合非空洞性及独立 Pre 可满足性已通过当前模型的 Lean 检查，依赖仅为 propext、Classical.choice、Quot.sound。源码哈希与检查范围见 [验证记录](../../References/scalarmatmul-direct-parameter-check.json)。全项目检查及完整论文语义审查由项目总状态分别记录。
-
-完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。
-
-[SourceLaunchProof.lean](SourceLaunchProof.lean) 将完整源模块实际构造成公共 `KernelLaunch`，并证明与本目录既有 `kernel` 相同。构造时检查启动维度、结构有效性、接通的地址宽度，并拒绝未接通的运行时 `.ptr` 属性；固定参数映像、初始字节、profile 和内存环境保持不变。 `ModuleAdmission.source_launch_of_admitted` 使用公共 `KernelAdmitted` 已有的几何条件；该相等证明不额外提供本 Kernel 的正确性结论。 检查记录见 [source-launch-construction-check.json](../../References/source-launch-construction-check.json)。

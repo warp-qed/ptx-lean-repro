@@ -29,17 +29,17 @@ def spec : CpAsyncInstruction :=
 
 theorem read16_valid (bytes : Fin 16 → SymbolicByte) :
     MachineState.makeMemoryAccess memory thread .global 0 ⟨16,by decide,bytes⟩ 16=.ok (read16 bytes) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ 16 ⟨.global 0,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 0 _ 16 ⟨.global 0,0⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt]; clear bytes; decide)
 
 theorem read7_valid (bytes : Fin 7 → SymbolicByte) :
     MachineState.makeMemoryAccess memory thread .global 0 ⟨7,by decide,bytes⟩ 16=.ok (read7 bytes) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ 16 ⟨.global 0,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 0 _ 16 ⟨.global 0,0⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt]; clear bytes; decide)
 
 theorem write16_valid (bytes : Fin 16 → SymbolicByte) :
     MachineState.makeMemoryAccess memory thread .sharedCTA 0 ⟨16,by decide,bytes⟩ 16=.ok (write16 bytes) := by
-  apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ 16 ⟨.shared thread.cta,0⟩
+  apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ 16 ⟨.shared thread.cta,0⟩
   all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt]; clear bytes; decide)
 
 def oracle16 (bytes : Fin 16 → SymbolicByte) : Oracle := fun _ => .bytes 16 bytes
@@ -53,7 +53,7 @@ theorem full_copy_actual (bytes : Fin 16 → SymbolicByte) :
   have hp : paddedBytes bytes 16=bytes := by
     funext i
     simp [paddedBytes]
-  apply MachineState.evalCpAsync_nonempty state geometry coord memory (oracle16 bytes) spec 0 0 16 (by decide)
+  apply MachineState.evalCpAsync_nonempty (ordinary := by rfl) state geometry coord memory (oracle16 bytes) spec 0 0 16 (by decide)
     ⟨16,by decide,bytes⟩ (read16 bytes) (write16 bytes)
   · rfl
   · rfl
@@ -71,7 +71,7 @@ theorem partial_source_actual (bytes : Fin 7 → SymbolicByte) :
     state.evalCpAsync geometry coord memory (oracle7 bytes)
       {spec with extent := .bytes (.immediate (.bits 32 7))} =
       .ok ({state with query := 1,events := state.events++cpAsyncEvents thread 1 (some (read7 bytes)) (write16 (paddedBytes bytes 16))}.advance) := by
-  apply MachineState.evalCpAsync_nonempty state geometry coord memory (oracle7 bytes) _ 0 0 7 (by decide)
+  apply MachineState.evalCpAsync_nonempty (ordinary := by rfl) state geometry coord memory (oracle7 bytes) _ 0 0 7 (by decide)
     ⟨7,by decide,bytes⟩ (read7 bytes) (write16 (paddedBytes bytes 16))
   all_goals first | rfl | decide | exact read7_valid bytes | exact write16_valid (paddedBytes bytes 16)
 
@@ -328,7 +328,7 @@ theorem sized_read_valid (size : CopySize) (bytes : Fin size.bytes → SymbolicB
       ⟨size.bytes,size.positive,bytes⟩ size.bytes=.ok (sizedRead size bytes) := by
   cases size
   all_goals
-    apply MachineState.makeMemoryAccess_of_valid memory thread .global 0 _ _ ⟨.global 0,0⟩
+    apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .global 0 _ _ ⟨.global 0,0⟩
     all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt]; clear bytes; decide)
 
 theorem sized_write_valid (size : CopySize) (bytes : Fin size.bytes → SymbolicByte) :
@@ -336,7 +336,7 @@ theorem sized_write_valid (size : CopySize) (bytes : Fin size.bytes → Symbolic
       ⟨size.bytes,size.positive,bytes⟩ size.bytes=.ok (sizedWrite size bytes) := by
   cases size
   all_goals
-    apply MachineState.makeMemoryAccess_of_valid memory thread .sharedCTA 0 _ _ ⟨.shared thread.cta,0⟩
+    apply MachineState.makeMemoryAccess_of_valid (hinput := by rfl) memory thread .sharedCTA 0 _ _ ⟨.shared thread.cta,0⟩
     all_goals first | decide | (simp only [AddressModel.footprintMatches,Footprint.byteAt]; clear bytes; decide)
 
 theorem ca_all_sizes_actual (size : CopySize) (bytes : Fin size.bytes → SymbolicByte) :
@@ -345,7 +345,7 @@ theorem ca_all_sizes_actual (size : CopySize) (bytes : Fin size.bytes → Symbol
   have hp : paddedBytes bytes size.bytes=bytes := by
     funext i
     simp [paddedBytes]
-  apply MachineState.evalCpAsync_nonempty state geometry coord memory (sizedOracle size bytes)
+  apply MachineState.evalCpAsync_nonempty (ordinary := by rfl) state geometry coord memory (sizedOracle size bytes)
     (allSpec size) 0 0 size.bytes size.positive
     ⟨size.bytes,size.positive,bytes⟩ (sizedRead size bytes) (sizedWrite size bytes)
   · cases size <;> rfl

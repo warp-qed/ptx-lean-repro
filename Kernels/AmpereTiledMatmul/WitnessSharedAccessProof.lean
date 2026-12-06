@@ -45,7 +45,7 @@ theorem shared_access_exists (p : Params) (thread : ThreadCoord (geometry p))
     have ib:=i.isLt
     omega
   refine ⟨access,?_,rfl,rfl,rfl,HEq.rfl⟩
-  refine MachineState.makeMemoryAccess_of_valid (memory p)
+  refine MachineState.makeMemoryAccess_of_valid (hinput := by rfl) (memory p)
     ((geometry p).threadId thread) .sharedCTA raw payload payload.size
     ⟨.shared ((geometry p).threadId thread).cta,raw⟩ ?_
     positive aligned aligned bounded ?_ ?_

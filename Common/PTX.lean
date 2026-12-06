@@ -83,3 +83,5 @@ import Common.PTX.ScalarRegisterRules
 import Common.PTX.MatrixRegisterFrameRules
 
 import Common.PTX.UniformEventLookupRules
+
+import Common.PTX.OrdinaryInputRules

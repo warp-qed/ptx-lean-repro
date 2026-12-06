@@ -70,23 +70,23 @@ This complements event-to-element provenance without changing the model. -/
 theorem tma2DElements_has_actual_element
     (s : MachineState) (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
     (environment : MemoryEnvironment) (oracle : Oracle) (spec : Tma2DInstruction)
-    (map : TensorMap2D) (x y : Int) (destination : BitVec 64)
+    (map : TensorMap2D) (x y : Int) (destination : BitVec 64) {firstDataQuery : Nat}
     (query : Nat) (events : List (Event SymbolicByte))
-    (h : s.tma2DElements geometry thread environment oracle spec map x y destination=.ok (query,events))
+    (h : s.tma2DElements geometry thread environment oracle spec map x y destination firstDataQuery=.ok (query,events))
     (element : Nat) (bound : element<map.elements) :
     ∃ q reversed n piece,
       s.tmaElementStep geometry thread environment oracle spec map x y destination
         (q,reversed) element=.ok (n,piece::reversed) ∧ piece⊆events := by
   rw [tma2DElements_decomposition] at h
   cases hf : (List.range map.elements).foldlM
-      (s.tmaElementStep geometry thread environment oracle spec map x y destination) (s.query+1,[]) with
+      (s.tmaElementStep geometry thread environment oracle spec map x y destination) (firstDataQuery,[]) with
   | error fault=>simp [hf,bind,Except.bind] at h
   | ok result=>
     simp only [hf,bind,Except.bind,pure,Except.pure,Except.ok.injEq,Prod.mk.injEq] at h
     obtain ⟨queryEq,eventsEq⟩:=h
     obtain ⟨q,reversed,n,piece,step,retained⟩:=
       tma_fold_selected_element s geometry thread environment oracle spec map x y destination
-        (List.range map.elements) (s.query+1,[]) result hf element (List.mem_range.mpr bound)
+        (List.range map.elements) (firstDataQuery,[]) result hf element (List.mem_range.mpr bound)
     refine ⟨q,reversed,n,piece,step,?_⟩
     intro event member
     rw [←eventsEq]

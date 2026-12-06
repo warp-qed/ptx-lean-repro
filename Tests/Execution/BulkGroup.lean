@@ -20,20 +20,31 @@ def afterCopy (bytes : Fin 16 → SymbolicByte) : MachineState :=
   {state with query := 1,events := events}.advance
 
 theorem actual_chunk (bytes : Fin 16 → SymbolicByte) :
-    state.bulkCopyChunk geometry coord memory (oracle16 bytes) spec zeroAddress zeroAddress 0=.ok (effects bytes) := by
+    state.bulkCopyChunk geometry coord memory (oracle16 bytes) spec zeroAddress zeroAddress 0 0=.ok (effects bytes) := by
   have hr : MachineState.makeMemoryAccess memory (geometry.threadId coord) .sharedCTA zeroAddress
       ⟨16,by decide,bytes⟩ 16=.ok (write16 bytes) := write16_valid bytes
   have hw : MachineState.makeMemoryAccess memory (geometry.threadId coord) .global zeroAddress
       ⟨16,by decide,bytes⟩ 16=.ok (read16 bytes) := read16_valid bytes
   have hp : MachineState.readOracleBytes (oracle16 bytes) 0 16 (by decide)=
       .ok ⟨16,by decide,bytes⟩ := rfl
+  have inputBytes : MachineState.readMemoryBytes memory (geometry.threadId coord) (oracle16 bytes)
+      0 .sharedCTA zeroAddress 16 (by decide)=.ok (⟨16,by decide,bytes⟩,1):=by
+    rw [MachineState.readMemoryBytes_ordinary _ _ _ _ _ _ _ _ (by rfl),hp]
+    rfl
+  have writable : MachineState.checkEntryParameterWrite memory (geometry.threadId coord)
+      (read16 bytes).footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl]
+    rfl
+  dsimp only [read16] at writable
   simp [MachineState.bulkCopyChunk,spec,BulkCopyRoute.source,BulkCopyRoute.destination,
-    BulkCopySemantics.attributes,state,MachineState.initial,hp,hr,hw,
+    BulkCopySemantics.attributes,state,MachineState.initial,inputBytes,hr,hw,writable,
     effects,write16,read16,thread,pure,bind,Except.bind,Except.pure]
+  all_goals rfl
 
 theorem actual_chunks (bytes : Fin 16 → SymbolicByte) :
-    state.bulkCopyChunks geometry coord memory (oracle16 bytes) spec zeroAddress zeroAddress 1=.ok (effects bytes) := by
-  simp [MachineState.bulkCopyChunks,List.range_succ,List.mapM_cons,List.mapM_nil,
+    state.bulkCopyChunks geometry coord memory (oracle16 bytes) spec zeroAddress zeroAddress 1=.ok (1,effects bytes) := by
+  have plan : state.bulkCopyQueryPlan geometry coord memory spec zeroAddress 1=(1,[(0,0)]):=rfl
+  simp [MachineState.bulkCopyChunks,plan,List.mapM_cons,List.mapM_nil,
     actual_chunk,pure,bind,Except.bind,Except.pure]
 
 theorem actual_copy (bytes : Fin 16 → SymbolicByte) :
@@ -48,7 +59,7 @@ theorem actual_copy (bytes : Fin 16 → SymbolicByte) :
   have hcache : spec.cachePolicy=none := rfl
   simp [MachineState.evalBulkCopy,hs,hsource,hdestination,hz,hroute,hsem,hbarrier,hcache,
     actual_chunks,afterCopy,pure,bind,Except.bind,Except.pure]
-  rfl
+  all_goals rfl
 
 def program (completion : AsyncCompletionKind) : List Instruction :=
   [⟨none,.bulkCopy spec⟩,⟨none,.asyncCommit .bulkCopy⟩,

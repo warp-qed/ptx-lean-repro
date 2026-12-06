@@ -137,11 +137,13 @@ theorem actual_output_store (p : Params) (thread : ThreadCoord (geometry p))
   have hop : s.operand (geometry p) thread outputStore.value=.ok (.real .f32 value) := by
     simp [outputStore,MachineState.operand,hv]
   have hspace:=(actual_global4_shape p thread raw value access ha).1
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory p) ((geometry p).threadId thread) access.footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
   simp only [MachineState.evalStore]
   rw [hp]
   simp only [bind,Except.bind]
   rw [hop]
-  simp [inputLoad,outputStore,MachineState.requireType,hop,ScalarType.accepts,
+  simp [parametersWritable,inputLoad,outputStore,MachineState.requireType,hop,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,ha,hspace,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,outputResult,
     pure,bind,Except.bind,Except.pure,Except.mapError]

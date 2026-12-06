@@ -19,7 +19,7 @@ theorem run_input_of_access (p : Params) (profile : MachineProfile)
     s (inputReadResult p thread s input value access) (.load (inputLoad input)) reached running
   · rw [pc];exact input_source_fetch input
   · have pointer:=input_pointer_of_register p thread s input ptr reg
-    cases input <;> exact RealMemory.actual_load (geometry p) thread (memory p) O s _ _ ptr value access pointer answer actual
+    cases input <;> exact RealMemory.actual_load (geometry p) thread (memory p) O s _ _ ptr value access pointer (by rfl) answer actual
 
 theorem run_iteration_of_data (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) (current : Nat)

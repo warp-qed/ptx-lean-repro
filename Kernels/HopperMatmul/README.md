@@ -1,6 +1,6 @@
 # HopperMatmul：双缓冲 TMA / WGMMA 矩阵乘
 
-本目录是论文 Hopper 应用的独立源码重建。当前已证明：任何给定的实际 Complete 执行，都能分解为完整入口、初始预取、任意有限次轮询与迭代、条件填充、输出写回和 ret 的真实执行轨迹；已有 T=2 诊断执行的全部22项约束和统一 Consistent/Complete 现已接合。尚未完成整个 GEMM 的全称 Post、逐 Pre 同图非空洞性和最终 Observer。
+本目录是论文 Hopper 应用的独立源码重建。当前已证明：任何给定的实际 Complete 执行，都能分解为完整入口、初始预取、任意有限次轮询与迭代、条件填充、输出写回和 ret 的真实执行轨迹；并已开始连接统一一致性见证。尚未完成整个 GEMM 的全称 Post、逐 Pre 同图非空洞性和最终 Observer。
 
 ## 计算与线程映射
 
@@ -181,7 +181,7 @@ ReadLoopProof / ReadClockProof / ReadCompletionProof 保留消费者两轮真实
 
 EndOrderProof / ForwardBaseProof 进一步证明：若同一图满足原 CandidateConstraints，这条实际 TMA 写到第一轮 B 读取之间不存在正向 base 路径。具体原因是该写的 base 路径必须先经过同一 launch 的 kernelEnd；若 kernelEnd 再返回该读取，就会经过后续真实 mbarrier wait 构成 base 环，违反原 mbarrier 历史约束。这里没有增加全局无环公理，也没有删除边界后的路径。
 
-**当前边界：** 正向字节因果关系已由下文 NoForwardCauseProof 排除；反向 base 路径现已由后续 NoReverseCauseProof 排除（条件为原协议字段）。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。
+**当前边界：** 正向字节因果关系已由下文 NoForwardCauseProof 排除；反向 base 路径仍未排除。上述证明以原22项约束为前提，没有构造满足全部约束的共同见证。因此仍不能宣称数据竞争、Consistent 反例或矩阵 Post 失败；Hopper 的迁移状态保持未完成。
 
 ### 排除完整正向字节因果关系
 
@@ -191,7 +191,7 @@ PrefixWaitProof / WaitListRules / ThreadWaitProof / GraphWaitProof 覆盖整个�
 
 CtaTraceProof / CtaOrderProof 复用实际 CTA 投影和原同源码序号的 barrierSW，证明第一轮读取及任何拥有该读取的 WGMMA 操作先于每个 stage1 wait。NoForwardCauseProof 据此排除原 bulkToWgmmaCause 的两条路径：直接等待到操作的路径，以及通过 proxy fence 到读取的路径，都会在同一个真实 wait 上形成 base 环，违反原 mbarrier 历史约束。结合已完成的正向 base 排除，实际访问对的**完整正向字节因果关系**现已排除。
 
-**边界仍然明确：** 反向路径必须返回 A1 的真实 issue，其不可能性现已由后续 NoReverseCauseProof 证明（原协议字段下）。也尚未构造同时满足全部22项约束的共同见证，没有 Observer Post 失败或模型反例定理。以上结果均为原约束下的条件推导；Hopper 全称矩阵 Post 和联合非空洞性仍未完成。
+**边界仍然明确：** 反向路径必须返回 A1 的真实 issue，但尚未证明这条返回路径不可能。也尚未构造同时满足全部22项约束的共同见证，没有 Observer Post 失败或模型反例定理。以上结果均为原约束下的条件推导；Hopper 全称矩阵 Post 和联合非空洞性仍未完成。
 
 
 ### 反向路径：实际写语义与早期前缀
@@ -204,122 +204,4 @@ InitialCtaIncomingProof 与 EarlyCtaProof 处理 CTA 分支：当前真实 T=2 �
 
 EarlyControlBase/Entry/Loop/GraphProof 核对同一执行的早期边界19：初始 TMA issue 的时钟不超过18，首次冲突读取为31；所有 group wait 和实际 mbarrier phase SW 的目的事件均不在该早期部分。19只是证明中的分类界线，不限制执行调度，不新增模型约束。这些证明保留每个实际线程的两轮计算、所有既有 TMA 效果和输出。
 
-**当前边界：** 完整反向排除已有原协议字段下的条件证明；仍需构造全部22项约束的共同见证，才能判断可接受执行上的竞争。Consistent 反例和 Hopper 矩阵 Post 定理仍未完成。九个已迁移 Kernel 的证明与依赖保持不变。
-
-
-### 两方向排除与无循环的内存约束推导
-
-EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGMMA proxy fence 的全部原分支，证明每条边反向保持实际时钟19分类。NoOrdinaryFenceBase/Entry/Loop/Output/GraphProof 对任意完整源运行的所有事件来源证明普通内存 fence 缺席；由原 SCStructure 排除 SC 边，未假设 sc 为空，proxy fence 和 WGMMA fence 控制保留。EarlyClosureProof 将所有 primitive 分支合成为原嵌套 BC 的分类保持性。读取31不能经完整 BC 返回实际 issue17，NoReverseCauseProof 因而在原协议字段下将同一实际访问对的两个字节因果方向均排除。
-
-为避免先假设内存公理、再用其构造自身字段，相关引理现只消费 [CausalityProtocolEvidence](../../Common/PTX/CausalityProtocolEvidence.lean) 中8项原协议：programPoints、asyncIdentities、scStructure、barriers、mbarriers、mbarrierSerialization、bulkCompletion 和 wgmma。该记录是证明中间证据，不含 memory 字段，不替代 Consistent 的22项检查；完整22项约束定义未改。原完整约束可以投影为它，因此既有组件证明继续复用。
-
-`investigation_noMixed_failure_without_memory` 从实际候选和这8项协议推出全局 noMixed 不成立；所需读取及 group-wait 证据由实际执行快照构造，不作为额外假设。`investigation_memory_axioms_from_protocols` 据此构造原条件内存公理字段。这是无循环的条件推导，尚未构造该候选的共同8项协议见证或完整22项见证，因此没有 Consistent、Observer Post 失败、作者实现/论文/硬件反例或 Hopper 完整矩阵证明的声明。
-
-## 同一见证的程序点、异步标识与 CTA 规则
-
-本阶段先构造共同一致性见证的必要字段，再判断描述符诊断是否为可接受执行。所有 PTX、原 Pre/Post、执行语义和原 22 项接受约束均保持不变。
-
-证明先沿真实执行轨迹维护两项源码不变量：程序点没有重复且属于发射线程；异步效果能找到实际 issue，同一异步标识不能对应不同 issue。[SourceProgramIdentityEntryProof](SourceProgramIdentityEntryProof.lean)、[SourceProgramIdentityLoopProof](SourceProgramIdentityLoopProof.lean) 和 [SourceProgramIdentityOutputProof](SourceProgramIdentityOutputProof.lean) 建立程序点不变量；[SourceIdentityEntryProof](SourceIdentityEntryProof.lean)、[SourceIdentityLoopProof](SourceIdentityLoopProof.lean) 和 [SourceIdentityOutputProof](SourceIdentityOutputProof.lean) 将它与异步来源不变量一起沿实际执行保持。这些结论适用于任意已完成的本 Kernel 执行，包括普通 Oracle 的任意合法回答、任意有限等待重试和实际 refill，无需假设 Pre 或 Consistent。全线程聚合利用逻辑线程标识的单射性，不把事件列表顺序加入内存因果关系。
-
-[DescriptorBootstrapWitness](DescriptorBootstrapWitness.lean) 为已有 T=2 诊断候选显式选择同一组 rf/co/sc 与匹配；定义本身不宣称满足协议。TMA 数据和 complete-tx 保留 agent0，描述符读取保留独立 agent1；WGMMA 输入仍不自动获得 issue 到输入的因果边。
-
-[DescriptorBootstrapWitnessCtaBaseProof](DescriptorBootstrapWitnessCtaBaseProof.lean) 将三次真实 CTA 调用映射到所选代次。[DescriptorBootstrapWitnessCtaProof](DescriptorBootstrapWitnessCtaProof.lean) 验证全部六项原规则：资源范围、自身 arrival、唯一 arrival、代次顺序、全 CTA 就绪，以及同次 arrival/return 配对。返回点的 slot=1、phase=1 来自真实解释器，不由归一化投影假定。
-
-[DescriptorBootstrapWitnessIdentityProof](DescriptorBootstrapWitnessIdentityProof.lean) 的 diagnosticWitness_four_protocol_fields 在**同一个见证**上组合程序点唯一性、AsyncIdentityRules、SCStructure 和 FullCTABarrierRules；还证明所有实际 CTA arrival/return 都使用完整 CTA 形式。
-
-**该阶段的边界：** 上述四项本身不能替代完整八项协议或 Consistent。随后已按下节构造实际 mbarrier 历史并验证完整对象协议；其中完整 base causality 兼容随后已验证；bulk completion、WGMMA 和原 22 项中的其他剩余字段仍未完成。Hopper 全称矩阵 Post、逐原 Pre 的联合非空洞性和模型/论文/硬件反例均未得到证明。检查范围与源码哈希见 [共同见证检查记录](../../References/hopper-core-witness-check.json)。
-
-## 实际 mbarrier 历史与完整对象协议
-
-[DescriptorBootstrapMBarrierProtocolProof](DescriptorBootstrapMBarrierProtocolProof.lean) 的 investigation_mbarrier_protocol 已在已有原 Pre 的 T=2 诊断候选上验证完整 MBarrierProtocol。diagnosticHistoryWitness 将该具体历史放入此前同一组关系与 CTA 匹配；investigation_five_protocol_fields 联合验证程序点、异步标识、SC、CTA 和 mbarrier 五项原协议。
-
-这里先证明整个执行实际发出了什么，再构造对象历史：
-
-1. [PrefillTraceProof](DescriptorBootstrapPrefillTraceProof.lean) 和 [OwnedCompletionsProof](DescriptorBootstrapOwnedCompletionsProof.lean) 保留同一源程序的四次真实传输及各自 issue/complete-tx；实际 issue 时钟为 14、15、17、18，描述符查询为 0、561、578、579。
-2. [MBarrierTraceProof](DescriptorBootstrapMBarrierTraceProof.lean) 与 [MBarrierGraphProof](DescriptorBootstrapMBarrierGraphProof.lean) 给出全部线程到最终 observed graph 的完整记录清单，并证明无重复。初始化、arrive、全部异步 complete-tx、两轮真实等待、输出与 ret 均被覆盖，没有挑选部分完成事件。
-3. [MBarrierSiteProof](DescriptorBootstrapMBarrierSiteProof.lean) 把全部记录双向对应到两个对象各自的 132 个源程序位置。[Matching](DescriptorBootstrapMBarrierMatching.lean) 选择实际事件编号及生命周期状态；这个定义本身不宣称协议成立。
-4. [HistoryProof](DescriptorBootstrapMBarrierHistoryProof.lean) 证明历史覆盖、合法记录和真实状态转移；[ProgramOrderProof](DescriptorBootstrapMBarrierProgramOrderProof.lean) 证明原程序顺序得到保留；最后组装八项原对象协议字段，包括 token 来源与复用条件。
-
-每个对象的历史如下。两个物理对象仍为 allocation6 的 offset4608 和 offset4616。
-
-| 历史位置 | 原始操作 | 操作后状态 |
-| --- | --- | --- |
-| 0 | initialize.v0，count=1 | primary=0，pending=1，tx=0 |
-| 1 | arrive1 与 expect-tx2304 的同一次更新 | primary=0，pending=0，tx=2304 |
-| 2 | 该对象 A 传输的真实 complete-tx2240 | primary=0，pending=0，tx=64 |
-| 3 | 该对象 B 传输的真实 complete-tx64 | primary=1，pending=1，tx=0 |
-| 4–131 | 全部 128 个线程的成功 primary parity0 等待 | 状态不变，实际观察已完成的 phase0 |
-
-这只是两个不透明原子 mbarrier 对象的序列化。普通内存没有改为顺序执行；等待线程的编号枚举没有加入内存因果边。完整 base causality 与历史的兼容性是独立字段，现已按下述流程证明。
-
-**仍未闭环：** bulk completion、完整 WGMMA 协议以及其他原接受字段，故仍没有共同八项协议、全部 22 项约束或 Consistent 的结论。Hopper 全称矩阵 Post、逐原 Pre 联合非空洞性和模型/论文/硬件反例均未证明；已迁移的九个 Kernel 及实际三阶段 MoE 组合保持不变。详见 [mbarrier 见证检查记录](../../References/hopper-mbarrier-witness-check.json)。
-
-## 同一历史与完整原始因果闭包兼容
-
-[DescriptorBootstrapMBarrierSerializationProof](DescriptorBootstrapMBarrierSerializationProof.lean) 的 investigation_mbarrier_serialization 证明同一具体历史满足原 mbarrierCausalityCompatible，传入的关系是完整 wgmmaAwareBaseCausality。investigation_six_protocol_fields 将其与此前五项组合；仍不是 Consistent。
-
-证明分三步：
-
-1. [CausalityRank](DescriptorBootstrapCausalityRank.lean) 定义仅用于这个执行证明的三元组度量：归一化源码计数、事件来源类别、程序阶段。归一化把同次 CTA 的生产者和消费者调用对齐；异步效果仍取其真实 issue 来源。该度量没有进入解释器、接受条件或因果关系定义。
-2. [RankProgramProof](DescriptorBootstrapRankProgramProof.lean)、[RankMBarrierProof](DescriptorBootstrapRankMBarrierProof.lean)、[RankCtaProof](DescriptorBootstrapRankCtaProof.lean)、[RankGroupProof](DescriptorBootstrapRankGroupProof.lean) 与 [RankCompletionProof](DescriptorBootstrapRankCompletionProof.lean) 检查每类原始边。普通 release/acquire 的不可能性来自真实弱写源码性质，普通 copy-family 的不可能性来自 [SourceAsyncMetadataGraphProof](SourceAsyncMetadataGraphProof.lean)。API 边的计数边界来自这个实际执行的步数与通用有限前缀计数引理，不是对模型增设总步数限制，也没有新增 Observer 值或存在性证明。
-3. [RankCausalityProof](DescriptorBootstrapRankCausalityProof.lean) 将每条原始边的严格增大传递到完整闭包。两个事件在同一对象历史中时，严格度量必然意味着历史位置严格递增，因此满足原兼容性字段。
-
-bulk completion、完整 WGMMA、其他接受字段和 Hopper 端到端证明仍待完成。详见 [完整因果兼容检查记录](../../References/hopper-mbarrier-serialization-check.json)。
-
-## 同一见证的完整 bulk completion 协议
-
-[DescriptorBootstrapBulkCompletionProtocolProof](DescriptorBootstrapBulkCompletionProtocolProof.lean) 已验证原 BulkCompletionProtocol 的全部三项字段，并由 investigation_seven_protocol_fields 与此前六项共同组合。这里没有新建异步测试程序、结果 Oracle 或执行见证。
-
-1. present：[BulkIssueTraceProof](DescriptorBootstrapBulkIssueTraceProof.lean) 与 [BulkIssueGraphProof](DescriptorBootstrapBulkIssueGraphProof.lean) 覆盖整个实际执行的所有 mbarrier-owned issue。生产者恰好发出已有四次传输，消费者没有此类 issue；WGMMA 使用自己的 group completion 域，两轮实际 refill 均未启用。此前每次传输的实际完成事件据此覆盖每一个 issue。
-2. unique：[BulkCompletionSiteProof](DescriptorBootstrapBulkCompletionSiteProof.lean) 将整个图的异步 mbarrier 记录对应到四次真实完成。相同 issue 的实际标识确定同一传输，再由完整记录清单的事件唯一性确定同一事件编号。
-3. provenance：任何实际异步 complete-tx 都是这四个真实事件之一，能够追溯到其自己的实际 issue；未加入 issue 到隐式控制的因果边。
-
-八项原始因果证据仍缺完整 WGMMA 协议；其他原接受字段也未全部构造。因此七项本身不推出 Consistent、有效反例或矩阵 Post。详见 [共同七项证据检查记录](../../References/hopper-bulk-completion-witness-check.json)。
-
-## 同一见证的实际 WGMMA 参与者与输入绑定
-
-[DescriptorBootstrapWgmmaGroupRulesProof](DescriptorBootstrapWgmmaGroupRulesProof.lean) 的 investigation_same_witness_wgmma_groups 验证原 WgmmaGroupRules 的全部字段。该结论使用此前同一 diagnosticHistoryWitness 的图和 WGMMA 匹配，没有重新选择执行、关系或数值结果。
-
-1. [WgmmaTraceProof](DescriptorBootstrapWgmmaTraceProof.lean) 给出每个实际线程的两次完整调用清单；[PointProof](DescriptorBootstrapWgmmaPointProof.lean) 将实际程序点与原代次函数连接，并证明代次唯一性和顺序。生产者计数为40/65，消费者为31/56，原匹配的50分界不变。
-2. [LayoutProof](DescriptorBootstrapWgmmaLayoutProof.lean) 从真实执行记录推导源码要求的PC、格式、描述符和控制标志；[GroupProof](DescriptorBootstrapWgmmaGroupProof.lean) 为每次操作选取全部128个真实参与者。这里不要求不同线程的输入值、累加器或结果相等。
-3. [SourceDataProof](DescriptorBootstrapWgmmaSourceDataProof.lean) 把任一图中操作追溯到成功解释器步骤及其真实完整事件前缀；[IssueBindingProof](DescriptorBootstrapWgmmaIssueBindingProof.lean) 连接实际 async issue；[InputBindingProof](DescriptorBootstrapWgmmaInputBindingProof.lean) 连接每个A/B输入的真实地址、字节大小和载荷。
-4. 通用实际读取引理放在 Common/PTX；源码布局和计数留在本Kernel内。[WgmmaActualReadAddressProof](WgmmaActualReadAddressProof.lean) 保留源码的32位shared地址规则，仅用实际布局边界证明其操作数地址不被截断。没有假定读取正确矩阵、也没有改成直接读取描述符。
-
-WGMMA 完整协议还要求 collectiveControls 和受实际同步条件保护的 result 两项。本阶段没有证明这两项，因此仍只有此前七项完整因果证据，不能据此宣称八项齐备、Consistent、有效反例或 Hopper 矩阵 Post。详见 [WGMMA组与输入检查记录](../../References/hopper-wgmma-group-witness-check.json)。
-
-## 原始八项协议与当前 guard 问题
-
-[DescriptorBootstrapOriginalProtocolsProof](DescriptorBootstrapOriginalProtocolsProof.lean) 的 investigation_original_causality_protocols 已构造**原始 CausalityProtocolEvidence 的八项字段**，使用此前同一 diagnosticHistoryWitness。程序、参数读取、Pre/Post、原内存公理与最终22项 CandidateConstraints 的定义均未修改。
-
-[WgmmaControlTraceProof](DescriptorBootstrapWgmmaControlTraceProof.lean) 覆盖每个线程的五次实际 collective control：初始化 fence、第一轮 commit/wait、第二轮 commit/wait。[ControlPointProof](DescriptorBootstrapWgmmaControlPointProof.lean) 连接原代次函数并证明唯一性与程序顺序；[ControlProtocolProof](DescriptorBootstrapWgmmaControlProtocolProof.lean) 为每次调用构造128个实际参与者，验证完整原控制协议。这些 phase0/slot0 控制记录与 phase1/slot1 的 asyncCommit/asyncWait 通知区分清楚。
-
-结果规则的证明必须避免循环：旧因果路径辅助引理要求整个 WgmmaProtocol，实际只使用 GroupRules。新增 [CausalityOrderingEvidence](../../Common/PTX/CausalityOrderingEvidence.lean) 只包含七项原始因果协议与原 WgmmaGroupRules，不包含内存公理、数值结果规则或新的执行接受条件。17处排序证明接口相应推广，原协议与完整约束可通过已验证投影继续复用；原八项记录及最终22项接受条件保持不变。相关依赖和整库公理检查已重新通过。
-
-现在可以先独立建立排序证据，再证明实际 noMixed guard 不成立，最后验证原本受该 guard 保护的 WGMMA 结果命题及 MemoryAxioms。**这不是矩阵正确性：** guard 为 false 时，条件命题不能提供所需结果等式或启用内存规律。静态 launch admission 由 [AdmissionProof](AdmissionProof.lean) 从实际源码、固定几何与地址窗口推导，不向 Pre 增加条件。
-
-仍需同一图上的 hardwarePlacement、ownership、asyncSlots、proxyFenceForms、copyMBarrierCompletion、shuffles、mma、ldMatrix 八项接受字段。因此当前没有完整 Consistent 或有效模型反例，更没有证明该重构等同作者原实现、PTX硬件行为，或完成 Hopper 矩阵 Post。下一步先完成这些实际源码义务，再据完整接受结果审查建模与论文的对应关系。详见 [原始协议与 guard 检查记录](../../References/hopper-original-protocol-witness-check.json)。
-
-## 当前结论：同一诊断执行的完整接受已验证
-
-上述阶段说明记录了证明逐步接入的范围；本节给出当前结论。此前同一原 Pre 的 T=2 执行、同一 `diagnosticHistoryWitness` 现已通过**原始22项 CandidateConstraints、静态准入及统一 Consistent ∧ Complete**。原解释器、PTX、Pre/Post 和所有接受条件定义均未修改；没有新增预期读值、正确 Oracle、noMixed 或 UBFree 假设。
-
-1. [SourceEventFrameBaseProof](SourceEventFrameBaseProof.lean) 及 Entry/Loop/Output/Graph 证明覆盖完整实际事件图的内存 issuer、proxy fence 形式及实际未使用指令。原硬件位置读取、shuffle、MMA、ldmatrix 协议在证明事件缺席后解除；WGMMA 并未排除。此处只检查已有观察事件的元数据，没有新增观察值或存在性证明。
-2. [DescriptorBootstrapCopyMBarrierProtocolProof](DescriptorBootstrapCopyMBarrierProtocolProof.lean) 验证原七项 copy-mbarrier 协议。实际 source issue 不属于 copyMBarrier；整个 mbarrier 事件清单排除异步 arrive 和内部 expectArrival，没有遗漏 provenance 字段。
-3. [SourceSlotIdentityEntryProof](SourceSlotIdentityEntryProof.lean) 及 Loop/Output/Graph 维护所有真实异步事件标识唯一。通用 TMA 证明保留数据读 slot=2i+1、写 slot=2i+2、完成 slot=2N+1；描述符读取为独立 agent1/slot0。WGMMA 共享 A 读取使用0–7，B使用8+i；不同实际动态指令和不同逻辑线程分离其标识。投影列表仅用于证明没有重复，不生成内存因果边。
-4. [DescriptorBootstrapAcceptanceProof](DescriptorBootstrapAcceptanceProof.lean) 的 `investigation_original_candidate_constraints` 组装同一见证的原22项；`investigation_actual_consistent_complete` 给出统一接受及完成结论。此前独立证明的实际全局 noMixed guard 失败仍成立，因此原条件内存公理和结果命题虽然满足，却不能启用内存规律或推出矩阵等式。
-
-这解决了“是否只是漏查了其他协议”这一义务，尚未解决 Hopper 数值证明。当前不能宣称作者实现、论文或硬件有错，也未构造矩阵 Post 失败的完整结论。接下来优先审查重建源码（68条）与论文应用（98条）的差异、普通描述符读取和全局混合尺寸 guard，以及论文 UB 条件的适用位置；不通过加强 Pre、固定描述符读值或增加模型约束绕过问题。九个已迁移 Kernel 和实际三阶段 MoE 组合保持不变。详见 [完整接受检查记录](../../References/hopper-full-acceptance-witness-check.json)。
-
-## 当前阻碍：原 Pre 下已构造当前模型的 Post 反例
-
-[DescriptorBootstrapPostObstructionProof](DescriptorBootstrapPostObstructionProof.lean) 的 `original_pre_current_model_counterexample` 现在同时给出原 Pre、同一候选的完整 Consistent、Complete 和原 Post 失败。输入 A/B 全为1，T=2、K=32，故原矩阵积 C[0,0]=32；`diagnosticZeroObserved` 使用此前同一真实操作执行和全零观察载荷，其第一个 C 字节已经违反原 Post。没有更改执行 Oracle、源码或规约。
-
-[ObservationDomainProof](ObservationDomainProof.lean) 为这次核心语义核查补足完整合法观察域：覆盖 A/B/C 与两个 map 对象的所有已分配 global 字节，逐项验证 global、resolved、unique、covers。该域的构造不假设观察值正确，也不留下观察域存在性前提；这是为了使已保留诊断成为完整模型反例，没有新增异步执行类型或无关 Observer 测试。
-
-`original_pre_universal_post_is_false` 进一步否定当前模型与当前原规约对应的全称定理。因此后续不能继续将其当成单纯缺少辅助引理的目标。需要有原始资料依据的语义或源码对应修正；不能通过正确 Oracle、noMixed/UBFree Pre、直接读取普通描述符或虚构 WGMMA issue→数据边排除它。
-
-范围仍明确限于**本仓库当前重建模型**。作者原始 Lean/完整 Hopper PTX 尚未取得；论文98条与本例68条的对应未确认，论文§3.3模型定理与§5.3外部ISA-UB假设也须区分。该证明不能直接称为论文、作者实现或硬件错误。详见 [原 Post 障碍检查记录](../../References/hopper-current-model-post-obstruction-check.json)。
-
-完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。
-
-[SourceLaunchProof.lean](SourceLaunchProof.lean) 将完整源模块实际构造成公共 `KernelLaunch`，并证明与本目录既有 `kernel` 相同。构造时检查启动维度、结构有效性、接通的地址宽度，并拒绝未接通的运行时 `.ptr` 属性；固定参数映像、初始字节、profile 和内存环境保持不变。 `ModuleAdmission.source_launch_of_admitted` 使用公共 `KernelAdmitted` 已有的几何条件；该相等证明不额外提供本 Kernel 的正确性结论。 检查记录见 [source-launch-construction-check.json](../../References/source-launch-construction-check.json)。
+**尚未完成：** 仍需证明其余 primitive 入边保持该早期分类，并将这些分支合成完整反向路径排除；还需构造全部22项约束的共同见证。当前没有反向路径不可能、实际竞争、Consistent 反例或 Hopper 矩阵 Post 定理。九个已迁移 Kernel 的证明与依赖保持不变。

@@ -1,0 +1,26 @@
+import Kernels.HopperMatmulParam.InputByteLayoutProof
+import Kernels.HopperMatmulParam.InputMatrixByteProof
+import Kernels.HopperMatmulParam.TmaSourceCoordinateProof
+import Kernels.HopperMatmulParam.LoopArithmeticProof
+import Kernels.HopperMatmulParam.EntrySnapshotProof
+import Kernels.HopperMatmulParam.DescriptorRegisterProof
+import Kernels.HopperMatmulParam.LoopTraceProof
+import Kernels.HopperMatmulParam.MultiplyControlProof
+import Kernels.HopperMatmulParam.FixedTransferInputProof
+import Kernels.HopperMatmulParam.LoopInitializationProof
+import Kernels.HopperMatmulParam.ProducerInitProof
+import Kernels.HopperMatmulParam.ThreadHeaderProof
+import Kernels.HopperMatmulParam.EntryProof
+import Kernels.HopperMatmulParam.ScalarInputProof
+import Kernels.HopperMatmulParam.ParameterWindowProof
+import Kernels.HopperMatmulParam.SourceLaunchProof
+import Kernels.HopperMatmulParam.ParameterInputProof
+import Kernels.HopperMatmulParam.SourcePrefixProof
+
+-- Actual source/ABI input and execution-provenance chain. Complete-run
+-- decomposition is distinct from numerical correctness and from existence.
+-- Universal matrix Post and joint non-vacuity are not asserted here.
+#print axioms HopperMatmulParam.source_module
+#print axioms HopperMatmulParam.kernel_admitted
+#print axioms HopperMatmulParam.pre_satisfiable
+#print axioms HopperMatmulParam.source_launch_decoded

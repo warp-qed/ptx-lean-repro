@@ -1,3 +1,5 @@
+import Common.PTX.RealMemoryForwardRules
+import Common.PTX.OrdinaryLoadCursorRules
 import Common.PTX.LoadSourceRules
 import Kernels.FlashAttention.OuterLoopProof
 namespace FlashAttention.Online
@@ -44,11 +46,9 @@ theorem actual_value_load {initial : InitialMemory} (p : Params) (thread : Threa
     (ha : MachineState.makeMemoryAccess (memory (initial:=initial) p) ((geometry p).threadId thread) .global raw
       ⟨4,by decide,realBytes .f32 x⟩ 4=.ok access) :
     s.evalLoad (geometry p) thread (memory (initial:=initial) p) O valueLoad=.ok (valueReadResult p thread s x access) := by
-  simp only [MachineState.evalLoad]
-  rw [hp]
-  simp [valueLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
-    encodeMemoryValue,FloatFormat.bytes,ha,ho,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
-    MemoryAttributes.wellFormed,valueReadResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  have result:=RealMemory.actual_load (geometry p) thread (memory (initial:=initial) p) O s
+    valueLoad.dst valueLoad.address raw x access hp (by rfl) ho ha
+  exact result
 
 theorem successful_value_load {initial : InitialMemory} (p : Params) (thread : ThreadCoord (geometry p))
     (s next : MachineState) (O : Oracle)
@@ -62,10 +62,13 @@ theorem successful_value_load {initial : InitialMemory} (p : Params) (thread : T
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) O valueLoad h
   have oracleRead:=MachineState.readLoadValue_oracle_of_nonparam
     (memory (initial:=initial) p) ((geometry p).threadId thread) O s.query
-    valueLoad.space raw valueLoad.type value (by decide) ho
+    valueLoad.space raw valueLoad.type value (by decide) (by first | rfl | cases input <;> rfl) ho
   obtain ⟨x,rfl⟩:=real32_shape value ht
   change some (⟨4,by decide,realBytes .f32 x⟩ : EncodedScalar)=some encoded at he
   cases he
+  have cursor:=MachineState.loadNextQuery_of_ordinary s (geometry p) thread (memory (initial:=initial) p)
+    valueLoad raw (by decide) hr (by rfl)
+  rw [cursor] at hn
   exact ⟨raw,x,access,hr,oracleRead,haccess,hn⟩
 
 theorem complete_score_value {initial : InitialMemory} (p : Params) (profile : MachineProfile)

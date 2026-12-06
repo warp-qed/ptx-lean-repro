@@ -100,6 +100,7 @@ noncomputable def evalAtomic (s : MachineState) (geometry : LaunchGeometry)
       | none => throw .operandType
     let read ← makeMemoryAccess environment (geometry.threadId thread) spec.space raw oldBytes
     let write ← makeMemoryAccess environment (geometry.threadId thread) spec.space raw newBytes
+    checkEntryParameterWrite environment (geometry.threadId thread) write.footprint
     match read.footprint.space with
     | .global _ | .shared _ => pure ()
     | _ => throw (.memory "atom requires global or shared state space")

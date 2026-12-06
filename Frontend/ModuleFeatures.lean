@@ -26,6 +26,9 @@ def validateSourceInstructionFeatures (header : PTXModuleHeader) (opcode : Strin
     requireSourceFeature header 78 90 "cluster qualifier"
   if tokens.contains "f64" then requireSourceFeature header 12 13 "f64 instructions"
   match tokens with
+  | "cvta"::rest=>
+      requireSourceFeature header 77 70 "cvta.param"
+      if rest.contains "param::entry" then requireSourceFeature header 83 70 "explicit cvta.param::entry"
   | "wgmma"::_=>
       requireSourceFeature header 80 90 "WGMMA"
       unless header.target.sm=90 ∧ header.target.kind=.architecture do

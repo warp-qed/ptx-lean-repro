@@ -40,7 +40,7 @@ theorem source_wgmma_points_after_tma (p : Params) (thread : ThreadCoord (geomet
     (O : Oracle) (spec : Tma2DInstruction) (state next : MachineState)
     (success : state.evalTma2D (geometry p) thread (memory p) O spec=.ok next) :
     sourceWgmmaPoints next.events=sourceWgmmaPoints state.events := by
-  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,
+  obtain ⟨map,barrier,descriptor,effects,query,x,y,destination,firstDataQuery,
     mapRead,descriptorRead,data,events,queries⟩:=
     MachineState.evalTma2D_event_provenance state next (geometry p) thread (memory p) O spec success
   obtain ⟨raw,access,pointer,read,descriptorEq⟩:=

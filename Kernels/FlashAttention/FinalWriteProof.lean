@@ -42,11 +42,16 @@ theorem actual_output_store (p : Params) (_profile : MachineProfile) (initial : 
   have operand : s.operand (geometry p) thread finalStore.value=.ok (.real .f32 value) := by
     simp [finalStore,MachineState.operand,hv]
   have valid:=buffer_access_valid p initial q k v alpha pre thread .o cell value
+  have parametersWritable : MachineState.checkEntryParameterWrite (memory (initial:=initial) p)
+      ((geometry p).threadId thread) (bufferAccess p .o cell value (pre.noWrap .o)).footprint=.ok ():=by
+    rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl]
+    rfl
+  dsimp only [bufferAccess] at parametersWritable
   simp only [MachineState.evalStore]
   rw [pointer]
   simp only [bind,Except.bind]
   rw [operand]
-  simp [finalStore,MachineState.requireType,ScalarType.accepts,
+  simp [parametersWritable,finalStore,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,valid,bufferAccess,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,outputResult,
     pure,Except.pure]

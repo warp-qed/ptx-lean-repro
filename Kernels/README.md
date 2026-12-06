@@ -2,7 +2,9 @@
 
 每个 Kernel 独立保存其 PTX、Lean 模型、规约和全部专用证明。目录中的说明面向已理解论文的读者，解释实际计算、线程与地址映射、证明过程和当前限制。
 
-当前直接参数模型已检查 9 个 Kernel：AmpereTiledMatmul、TwoThreadAdd、SimpleMegakernel、ScalarMatmul、Elementwise、FlashAttention、MoERouting、MoECombine、MoEExperts。均具有原始规约下的全称正确性、逐 Pre 的合法完成执行及 Pre 实例。MoEPipeline 已通过实际三阶段组合检查（不额外计入 Kernel 数量）；HopperMatmul 尚未形成端到端闭环。这9个包含额外入门例子 TwoThreadAdd；对应论文8/9个 entry、6/7类应用。完整论文模型仍未完成。
+已发布基线检查了9个Kernel：AmpereTiledMatmul、TwoThreadAdd、SimpleMegakernel、ScalarMatmul、Elementwise、FlashAttention、MoERouting、MoECombine、MoEExperts，包含原始规约下的全称正确性、逐Pre合法完成执行和Pre实例，以及MoEPipeline实际三阶段组合。这9个包含额外入门例子TwoThreadAdd，对应论文8/9个entry、6/7类应用；完整论文模型仍未完成。
+
+统一固定参数、按值描述符及其实际 generic/global 别名的读取规则，已通过本轮完整依赖闭包和公理审计。九个既有 Kernel 及实际 MoE 组合已重新验证。HopperMatmulParam 已证明实际入口、固定描述符来源和完整完成执行轨迹；矩阵 Post 与联合非空洞性尚未完成，因此不计入已迁移数量。旧 HopperMatmul 的全局描述符反例只用于诊断当前重建模型，不能代替新 ABI 的正确性证明。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -10,9 +12,7 @@
 | Ptx.lean | 通用 parser/exporter 生成的完整语法树，保留原始拼写和源码哈希。 |
 | Kernel.lean | 本 Kernel 的公共 PTX 模型实例、启动配置、内存布局和原始 Pre/Post。 |
 | SourceProof.lean 或相关来源证明 | 在 Lean 中检查源指令到模型指令的对应、准入与 ABI。 |
-| ModuleAdmissionProof.lean | 完整单入口模块的版本/target/声明/ABI 地址检查、与既有 program 的相等证明及源码启动要求。 |
-| SourceLaunchProof.lean | 从完整源模块构造公共 KernelLaunch，证明与既有 kernel 相同；基础两例同时组合原 Pre 下的正确性、联合非空洞性及 Pre 实例。 |
-| DirectParameterProof.lean 或相关参数证明 | 证明入口参数从固定 host 字节读取，不依赖 Oracle。 |
+| DirectParameterProof.lean 或相关参数证明 | 证明入口参数从固定 host 字节读取，不依赖 Oracle；按值描述符还核对完整对象和实际地址转换。 |
 | Proof.lean 及其他专用证明文件 | 实际执行、循环不变式、内存值、同步、Observer、正确性和存在性。 |
 | Certificate.lean（如有） | 导入全部依赖并输出核心定理的公理依赖。 |
 | README.md | 说明 Kernel 的计算与规约，以及各证明模块如何连接。 |
@@ -30,4 +30,4 @@
 
 TwoThreadAdd 与 SimpleMegakernel 的 Kernel.lean、Proof.lean 已直接使用公共模型；不保留旧局部解释器或并行的 UnifiedKernel/UnifiedProof 文件。源码历史由 Git 保存。
 
-[迁移状态](../model-status.json)记录当前结果；各 References/*-direct-parameter-check.json 记录核心结论及传递依赖哈希。历史版本的通过记录不能替代本轮验证。
+[当前迁移状态](../model-status.json)及 References 中的记录绑定本轮通过检查的源码与传递依赖。完整项目检查通过，不等于完整论文模型或硬件语义对应已经认证。

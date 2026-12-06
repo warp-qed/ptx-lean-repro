@@ -66,7 +66,7 @@ theorem eval_a_copy (p : Params) (c : ActiveInput p) (tail : Oracle)
     exact hwrite
   exact MachineState.evalCpAsync_nonempty s (geometry p) c.thread (memory p) (chosenOracle p c tail)
     copyAInstruction _ _ 16 (by decide) (aPayload p c slice) read write rfl
-    source destination rfl (by decide) oracleRead hread writePadded
+    source destination rfl (by decide) (by rfl) oracleRead hread writePadded
 
 theorem eval_b_copy (p : Params) (c : ActiveInput p) (tail : Oracle)
     (slice : Fin (p.k.toNat/16)) (s : MachineState) (counter : Word) (accumulator : Fin 4 → ℝ)
@@ -110,7 +110,7 @@ theorem eval_b_copy (p : Params) (c : ActiveInput p) (tail : Oracle)
     exact hwrite
   exact MachineState.evalCpAsync_nonempty s (geometry p) c.thread (memory p) (chosenOracle p c tail)
     copyBInstruction _ _ 8 (by decide) (bPayload p c slice) read write rfl
-    source destination rfl (by decide) oracleRead hread writePadded
+    source destination rfl (by decide) (by rfl) oracleRead hread writePadded
 
 #print axioms chosen_a_bytes
 #print axioms chosen_b_bytes
