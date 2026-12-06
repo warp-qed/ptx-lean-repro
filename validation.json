@@ -305,13 +305,13 @@
       ]
     },
     "latest_checked_extension": {
-      "stage": 1485,
-      "record": "References/hopper-mbarrier-serialization-check.json",
+      "stage": 1492,
+      "record": "References/hopper-bulk-completion-witness-check.json",
       "canonical_rc": 0,
       "exact_source_dependency_reuse": true,
-      "new_Lean_modules": 15,
+      "new_Lean_modules": 10,
       "only_changed_existing_Lean": "Audit.lean",
-      "theorem_declarations_audited": 20695
+      "theorem_declarations_audited": 20766
     }
   },
   "hopper_operational_execution_record": "References/hopper-operational-execution-check.json",
@@ -339,22 +339,24 @@
     "original_memory_axioms_field_derived_without_memory_premise": true
   },
   "hopper_core_witness": {
-    "record": "References/hopper-mbarrier-serialization-check.json",
-    "previous_record": "References/hopper-mbarrier-witness-check.json",
-    "checked_at_utc": "2026-12-06T01:21:31.517586+00:00",
+    "record": "References/hopper-bulk-completion-witness-check.json",
+    "previous_record": "References/hopper-mbarrier-serialization-check.json",
+    "checked_at_utc": "2026-12-06T01:33:35.293250+00:00",
     "same_graph_fields": [
       "programPoints",
       "asyncIdentities",
       "scStructure",
       "barriers",
       "mbarriers",
-      "mbarrierSerialization"
+      "mbarrierSerialization",
+      "bulkCompletion"
     ],
     "concrete_mbarrier_history": true,
     "complete_MBarrierProtocol": true,
     "mbarrierSerialization": true,
     "all_eight_protocols": false,
     "all_22_constraints": false,
-    "Hopper_migration_complete": false
+    "Hopper_migration_complete": false,
+    "bulkCompletion": true
   }
 }

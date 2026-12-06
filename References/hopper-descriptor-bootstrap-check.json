@@ -2114,7 +2114,7 @@
     "receipt_sha256": "abc7c5f0e7b180435488da191ba83966ad9595c8ba3897fdd30ff7087542a9a9",
     "unapproved_axioms": []
   },
-  "same_graph_partial_witness_record": "References/hopper-mbarrier-serialization-check.json",
+  "same_graph_partial_witness_record": "References/hopper-bulk-completion-witness-check.json",
   "same_graph_eight_protocol_fields_constructed": [
     "programPoints",
     "asyncIdentities",
@@ -2129,7 +2129,9 @@
     "scStructure",
     "barriers",
     "mbarriers",
-    "mbarrierSerialization"
+    "mbarrierSerialization",
+    "bulkCompletion"
   ],
-  "full_original_base_causality_compatibility_proved": true
+  "full_original_base_causality_compatibility_proved": true,
+  "complete_original_BulkCompletionProtocol_proved": true
 }

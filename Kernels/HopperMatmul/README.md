@@ -265,3 +265,13 @@ EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGM
 3. [RankCausalityProof](DescriptorBootstrapRankCausalityProof.lean) 将每条原始边的严格增大传递到完整闭包。两个事件在同一对象历史中时，严格度量必然意味着历史位置严格递增，因此满足原兼容性字段。
 
 bulk completion、完整 WGMMA、其他接受字段和 Hopper 端到端证明仍待完成。详见 [完整因果兼容检查记录](../../References/hopper-mbarrier-serialization-check.json)。
+
+## 同一见证的完整 bulk completion 协议
+
+[DescriptorBootstrapBulkCompletionProtocolProof](DescriptorBootstrapBulkCompletionProtocolProof.lean) 已验证原 BulkCompletionProtocol 的全部三项字段，并由 investigation_seven_protocol_fields 与此前六项共同组合。这里没有新建异步测试程序、结果 Oracle 或执行见证。
+
+1. present：[BulkIssueTraceProof](DescriptorBootstrapBulkIssueTraceProof.lean) 与 [BulkIssueGraphProof](DescriptorBootstrapBulkIssueGraphProof.lean) 覆盖整个实际执行的所有 mbarrier-owned issue。生产者恰好发出已有四次传输，消费者没有此类 issue；WGMMA 使用自己的 group completion 域，两轮实际 refill 均未启用。此前每次传输的实际完成事件据此覆盖每一个 issue。
+2. unique：[BulkCompletionSiteProof](DescriptorBootstrapBulkCompletionSiteProof.lean) 将整个图的异步 mbarrier 记录对应到四次真实完成。相同 issue 的实际标识确定同一传输，再由完整记录清单的事件唯一性确定同一事件编号。
+3. provenance：任何实际异步 complete-tx 都是这四个真实事件之一，能够追溯到其自己的实际 issue；未加入 issue 到隐式控制的因果边。
+
+八项原始因果证据仍缺完整 WGMMA 协议；其他原接受字段也未全部构造。因此七项本身不推出 Consistent、有效反例或矩阵 Post。详见 [共同七项证据检查记录](../../References/hopper-bulk-completion-witness-check.json)。
