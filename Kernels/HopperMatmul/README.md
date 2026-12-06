@@ -227,7 +227,7 @@ EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGM
 
 [DescriptorBootstrapWitnessIdentityProof](DescriptorBootstrapWitnessIdentityProof.lean) 的 diagnosticWitness_four_protocol_fields 在**同一个见证**上组合程序点唯一性、AsyncIdentityRules、SCStructure 和 FullCTABarrierRules；还证明所有实际 CTA arrival/return 都使用完整 CTA 形式。
 
-**该阶段的边界：** 上述四项本身不能替代完整八项协议或 Consistent。随后已按下节构造实际 mbarrier 历史并验证完整对象协议；其完整 base causality 兼容、bulk completion、WGMMA 和原 22 项中的其他剩余字段仍未完成。Hopper 全称矩阵 Post、逐原 Pre 的联合非空洞性和模型/论文/硬件反例均未得到证明。检查范围与源码哈希见 [共同见证检查记录](../../References/hopper-core-witness-check.json)。
+**该阶段的边界：** 上述四项本身不能替代完整八项协议或 Consistent。随后已按下节构造实际 mbarrier 历史并验证完整对象协议；其中完整 base causality 兼容随后已验证；bulk completion、WGMMA 和原 22 项中的其他剩余字段仍未完成。Hopper 全称矩阵 Post、逐原 Pre 的联合非空洞性和模型/论文/硬件反例均未得到证明。检查范围与源码哈希见 [共同见证检查记录](../../References/hopper-core-witness-check.json)。
 
 ## 实际 mbarrier 历史与完整对象协议
 
@@ -250,6 +250,18 @@ EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGM
 | 3 | 该对象 B 传输的真实 complete-tx64 | primary=1，pending=1，tx=0 |
 | 4–131 | 全部 128 个线程的成功 primary parity0 等待 | 状态不变，实际观察已完成的 phase0 |
 
-这只是两个不透明原子 mbarrier 对象的序列化。普通内存没有改为顺序执行；等待线程的编号枚举没有加入内存因果边。完整 base causality 与历史的兼容性仍是独立、尚未证明的字段。
+这只是两个不透明原子 mbarrier 对象的序列化。普通内存没有改为顺序执行；等待线程的编号枚举没有加入内存因果边。完整 base causality 与历史的兼容性是独立字段，现已按下述流程证明。
 
-**仍未闭环：** mbarrierSerialization、bulk completion、完整 WGMMA 协议以及其他原接受字段，故仍没有共同八项协议、全部 22 项约束或 Consistent 的结论。Hopper 全称矩阵 Post、逐原 Pre 联合非空洞性和模型/论文/硬件反例均未证明；已迁移的九个 Kernel 及实际三阶段 MoE 组合保持不变。详见 [mbarrier 见证检查记录](../../References/hopper-mbarrier-witness-check.json)。
+**仍未闭环：** bulk completion、完整 WGMMA 协议以及其他原接受字段，故仍没有共同八项协议、全部 22 项约束或 Consistent 的结论。Hopper 全称矩阵 Post、逐原 Pre 联合非空洞性和模型/论文/硬件反例均未证明；已迁移的九个 Kernel 及实际三阶段 MoE 组合保持不变。详见 [mbarrier 见证检查记录](../../References/hopper-mbarrier-witness-check.json)。
+
+## 同一历史与完整原始因果闭包兼容
+
+[DescriptorBootstrapMBarrierSerializationProof](DescriptorBootstrapMBarrierSerializationProof.lean) 的 investigation_mbarrier_serialization 证明同一具体历史满足原 mbarrierCausalityCompatible，传入的关系是完整 wgmmaAwareBaseCausality。investigation_six_protocol_fields 将其与此前五项组合；仍不是 Consistent。
+
+证明分三步：
+
+1. [CausalityRank](DescriptorBootstrapCausalityRank.lean) 定义仅用于这个执行证明的三元组度量：归一化源码计数、事件来源类别、程序阶段。归一化把同次 CTA 的生产者和消费者调用对齐；异步效果仍取其真实 issue 来源。该度量没有进入解释器、接受条件或因果关系定义。
+2. [RankProgramProof](DescriptorBootstrapRankProgramProof.lean)、[RankMBarrierProof](DescriptorBootstrapRankMBarrierProof.lean)、[RankCtaProof](DescriptorBootstrapRankCtaProof.lean)、[RankGroupProof](DescriptorBootstrapRankGroupProof.lean) 与 [RankCompletionProof](DescriptorBootstrapRankCompletionProof.lean) 检查每类原始边。普通 release/acquire 的不可能性来自真实弱写源码性质，普通 copy-family 的不可能性来自 [SourceAsyncMetadataGraphProof](SourceAsyncMetadataGraphProof.lean)。API 边的计数边界来自这个实际执行的步数与通用有限前缀计数引理，不是对模型增设总步数限制，也没有新增 Observer 值或存在性证明。
+3. [RankCausalityProof](DescriptorBootstrapRankCausalityProof.lean) 将每条原始边的严格增大传递到完整闭包。两个事件在同一对象历史中时，严格度量必然意味着历史位置严格递增，因此满足原兼容性字段。
+
+bulk completion、完整 WGMMA、其他接受字段和 Hopper 端到端证明仍待完成。详见 [完整因果兼容检查记录](../../References/hopper-mbarrier-serialization-check.json)。

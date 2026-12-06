@@ -1,0 +1,181 @@
+{
+  "status": "checked_same_concrete_mbarrier_witness_compatible_with_full_original_base_causality",
+  "checked_at_utc": "2026-12-06T01:21:31.517586+00:00",
+  "host": "hina",
+  "lean_version": "4.35.0",
+  "previous_published_commit": "e96830ab6cd1c6016a6202ebfff8d8745d0100db",
+  "scope": "Existing original-Pre T=2 diagnostic candidate only. SAME two-object histories now respect FULL original BC. BulkCompletion,Wgmma,remaining22,all-T joint consistency and Post remain open.",
+  "same_graph_original_protocol_fields_constructed": [
+    "programPoints",
+    "asyncIdentities",
+    "scStructure",
+    "barriers",
+    "mbarriers",
+    "mbarrierSerialization"
+  ],
+  "remaining_eight_protocol_fields": [
+    "bulkCompletion",
+    "wgmma"
+  ],
+  "all_eight_causality_protocol_fields_proved": false,
+  "all_original_22_constraints_proved": false,
+  "concrete_witness": "HopperMatmul.DescriptorBootstrap.diagnosticHistoryWitness",
+  "joint_theorem": "HopperMatmul.DescriptorBootstrap.investigation_six_protocol_fields",
+  "mbarrier_protocol": "HopperMatmul.DescriptorBootstrap.investigation_mbarrier_protocol",
+  "mbarrier_history": "HopperMatmul.DescriptorBootstrap.diagnosticMBarrierMatching",
+  "physical_objects": [
+    {
+      "allocation": 6,
+      "offset": 4608
+    },
+    {
+      "allocation": 6,
+      "offset": 4616
+    }
+  ],
+  "sites_per_object": 132,
+  "whole_observed_graph_mbarrier_records": 264,
+  "history_operations": [
+    "init.v0 count1",
+    "arrive1 + expect_tx2304 (atomic combined update)",
+    "actual own A complete_tx2240",
+    "actual own B complete_tx64",
+    "128 actual successful primary parity0 waits"
+  ],
+  "actual_source_clocks": {
+    "initialize": [
+      8,
+      9
+    ],
+    "arrive": [
+      13,
+      16
+    ],
+    "stage0_copy_issues": [
+      14,
+      15
+    ],
+    "stage1_copy_issues": [
+      17,
+      18
+    ],
+    "stage0_waits": {
+      "producer": 33,
+      "consumer": 24
+    },
+    "stage1_waits": {
+      "producer": 58,
+      "consumer": 49
+    }
+  },
+  "actual_descriptor_query_indices": [
+    0,
+    561,
+    578,
+    579
+  ],
+  "loop_Oracle_suffix_begins": 580,
+  "protocol_fields_checked": [
+    "uniqueHistory",
+    "covers",
+    "entries",
+    "initial",
+    "transition",
+    "programOrder",
+    "tokenOrigin",
+    "primaryReuseWait"
+  ],
+  "source_inventory": "All actual origins retained; no unlisted/duplicate completions or waits. Exact producer prefill and both real inactive-refill iterations through output/ret,all128threads,observer/boundary absence.",
+  "ordering_scope": "Full original wgmmaAwareBaseCausality compatibility is now proved by a proof-only strict lexicographic source rank for all primitive edges and the entire transitive closure;no new edge,scheduler,acceptance premise or event enumeration order.",
+  "ordinary_descriptor_Oracle_unchanged": true,
+  "direct_immutable_host_ld_param_unchanged": true,
+  "original_Pre_Post_PTX_and_all_semantic_acceptance_definitions_unchanged": true,
+  "old_9_kernel_certificates_and_actual_MoE_source_closures_unchanged": true,
+  "portable_closures_checked": 10,
+  "new_async_tests": 0,
+  "new_Observer_proofs": 0,
+  "new_execution_Oracle_or_program_branches": 0,
+  "migrated_kernels": 9,
+  "Hopper_original_matrix_Post_proved": false,
+  "Hopper_per_original_Pre_joint_nonvacuity_proved": false,
+  "diagnostic_Consistent_proved": false,
+  "actual_model_paper_or_hardware_counterexample_proved": false,
+  "whole_model_complete": false,
+  "semantic_faithfulness_certified": false,
+  "terminal_private_stage": 1485,
+  "positive_delta_stages": [
+    1465,
+    1468,
+    1470,
+    1471,
+    1472,
+    1474,
+    1476,
+    1477,
+    1479,
+    1480,
+    1482,
+    1485
+  ],
+  "validation_method": "Serial remote Lean with exact-source AND transitive-dependency cache reuse; changed/new modules plus whole imported theorem axiom audit;canonical active-cache revalidation.Not an empty-cache rebuild.",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unapproved_axioms": [],
+  "timeout_seconds_per_module": 1800,
+  "lean_threads": 1,
+  "virtual_memory_MiB": 16384,
+  "canonical_revalidation": {
+    "rc": 0,
+    "seconds": 39.248976717703044,
+    "commit": "pending_full_original_BC_mbarrier_serialization_commit",
+    "source_and_active_project_cache": "exact stage1485 checked sources",
+    "unapproved_axioms": [],
+    "finished_at_utc": "2026-12-06T01:21:23.851207+00:00",
+    "receipt_sha256": "bc764b86276435063cafa944ce02f5da8ce77646e58b60dec6dba508b277fe67"
+  },
+  "source_sha256": {
+    "Kernels/HopperMatmul/DescriptorBootstrapRankMBarrierProof.lean": "fddf70de6bf7035d5e0b9323a6035a72abd5b81d23f92d96d58a1cbe42ef1052",
+    "Kernels/HopperMatmul/DescriptorBootstrapCausalityRank.lean": "97446ab7eb84e02a1b3cb246ff5bc6087ed30e6e17f4b4cad6237e57415fd88a",
+    "Kernels/HopperMatmul/SourceAsyncMetadataBaseProof.lean": "05572eb2cc1fa4a14576ec8dd739ec71c0a999e71e9bb0a6287d08376e319f3b",
+    "Kernels/HopperMatmul/DescriptorBootstrapRankCausalityProof.lean": "852e0af4f6ba66e1dcf9d3f75c967672aa8ec87056a8113f3fa5362e6d43e2bf",
+    "Kernels/HopperMatmul/SourceAsyncMetadataEntryProof.lean": "4af9421603d2140d7d851c3ba58f4427dd7002805a2fc9a43d4afec2be9a07e0",
+    "Kernels/HopperMatmul/DescriptorBootstrapRankGroupProof.lean": "cbf1ba2b0da54af36d1123f8e566038314b2808ed4e766ad54e422bd6c3c4bf2",
+    "Kernels/HopperMatmul/SourceAsyncMetadataGraphProof.lean": "6e5fbf1b8b13a9b7980f475294b5ce2b01536efbc9dad31cd3fff88d33cedaa5",
+    "Kernels/HopperMatmul/DescriptorBootstrapRankProgramProof.lean": "fe20eb70511111055153b99d4e1b83df49b76a24d8a3d34275085f3ea8356456",
+    "Kernels/HopperMatmul/SourceAsyncMetadataLoopProof.lean": "e236eebb37c0ec80c81206b58e522f61f85ff7d181620ad8f4ad9913c00e0663",
+    "Kernels/HopperMatmul/DescriptorBootstrapRankCompletionProof.lean": "d0c3290343a98ea13864252e6049d81e0ad0c696b6feb294ada888f20da40134",
+    "Kernels/HopperMatmul/SourceAsyncMetadataOutputProof.lean": "a211433add78a9e1dbe96c06c998dc8eec49811c91bfb2101101f04d7f7e80f1",
+    "Kernels/HopperMatmul/DescriptorBootstrapRankBoundaryBaseProof.lean": "ad528c68e76e73e4e31a684f9af379bfb0daf83a8cd4ca7a81504cf6d5c41218",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierSerializationProof.lean": "861bf6e55ab807ded3c2ac6033d86d1f5e094ef933697cc8a7031a4010defc37",
+    "Kernels/HopperMatmul/DescriptorBootstrapRankCtaProof.lean": "a97dc85a561026b920536c4a4c5c65616ac132e0cb744cd6b3481388faf97be2",
+    "Common/PTX/RunClockBoundRules.lean": "f9eb2831a7b742417244e580d973da0401a903f1b57d46f86251e4a789a8b519",
+    "Audit.lean": "f2d93386f2ed71518fca424a574a10df6c3ff1a9ce2dfc63b239171548b45e29"
+  },
+  "previous_record": "References/hopper-mbarrier-witness-check.json",
+  "mbarrier_serialization": "HopperMatmul.DescriptorBootstrap.investigation_mbarrier_serialization",
+  "full_original_base_causality_compatibility_proved": true,
+  "API_edge_proof_scope": "Existing completionSW boundary/observer edge ranking only. No observed-value,result,existence or Observer-domain theorem added.",
+  "ranked_original_primitives": [
+    "po",
+    "SC (actual empty sc)",
+    "CTA barrierSW",
+    "ordinary acquireReleaseSW (source weak-write exclusion)",
+    "completionSW all four cases",
+    "copyAwareAcquireReleaseSW (source weak-write exclusion)",
+    "mbarrierPhaseSW",
+    "asyncIssueOrder",
+    "copyReadWriteOrder (actual source exclusion)",
+    "groupCompletionOrder",
+    "wgmmaProxyFenceOrder"
+  ],
+  "proof_only_clock": "Producer n; consumer n for n<8,n+3 for 8<=n<10,n+9 thereafter. Lexicographic (normalized instruction,origin role,program phase);all arithmetic is kernel-specific.",
+  "generic_helper": "Common.PTX.MachineState.run_instruction_le_steps: any admitted finite run retires at most steps+1;no termination,value or imposed step-limit premise.",
+  "theorem_declarations_audited": 20695,
+  "source_audit": {
+    "rc": 0,
+    "output": "Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.\nCurrent portable certificate source closures match: 10 (includes composition).\nFull paper-model coverage: INCOMPLETE; kernels migrated: 9"
+  }
+}
