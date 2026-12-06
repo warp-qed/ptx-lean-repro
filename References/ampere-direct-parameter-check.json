@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-06T12:13:56.684161+00:00",
+  "verified_at_utc": "2026-12-06T13:16:42.375088+00:00",
   "kernel": "AmpereTiledMatmul",
   "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
   "entry": "Kernels/AmpereTiledMatmul/Proof.lean",
@@ -460,8 +460,8 @@
     "Kernels/AmpereTiledMatmul/WriteSpacesProof.lean": "8b72c48e3264796167a686ca64ded1d1e57ab5a34baf194693cddd967fdd7c5c",
     "Kernels/AmpereTiledMatmul/kernel.ptx": "e7b4b67e6e6f13102ec546fdbdddc75ac84af9061c36447f45baf79ea4564524"
   },
-  "terminal_check_stage": 1646,
-  "terminal_receipt_sha256": "6d8f418477438abf3a4bd7f06eb1113a569abf0b5af33fed7c7e84cb4da4aea4",
+  "terminal_check_stage": 1670,
+  "terminal_receipt_sha256": "d7b21f8b0f4aca4ab14759aac938d7592b7f8e4dae46817e3fadb31bd7858a8f",
   "whole_model_complete": false,
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,

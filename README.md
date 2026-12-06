@@ -22,3 +22,5 @@ TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自�
 完整检查入口为 bash scripts/check.sh。完整证明检查从空项目缓存重编译项目内全部传递依赖，只复用固定的外部Lean库；项目旧编译产物不会作为导入回退，并对全部当前模块执行公理审计；源码哈希和范围见 validation.json 及 References 中的检查记录。
 
 已通过的9个 entry 包含额外的 TwoThreadAdd；对应论文8/9个 entry、6/7类应用，Hopper 仍未闭环。
+
+Hopper描述符版本新增已检查闭环：从实际完整源程序和原数值Pre推出全局noMixedSizeRace，并启用同一候选的内存公理；预取及具有源程序不变量的回填已连接到矩阵数据。WGMMA共享读取未污染性、最终矩阵Post和逐Pre联合非空洞性仍未完成，已迁移Kernel数量仍为9。详见 Kernels/HopperMatmulParam/README.md。

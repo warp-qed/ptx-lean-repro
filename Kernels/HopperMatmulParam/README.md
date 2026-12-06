@@ -20,15 +20,21 @@ Kernel.lean定义实际公共模型启动、参数窗口、global/param物理别
 
 1. **入口值从哪里来。** `ParameterWindowProof`、`ScalarInputProof`、`EntryProof`把实际前4条指令连接到host的MapA、MapB、C、T。描述符地址来自真实ABI转换；描述符内容来自实际初始参数字节。普通矩阵数据的Oracle保持任意。
 2. **实际程序如何运行。** `ThreadHeaderProof`、`ProducerInitProof`、`FirstBarrierProof`沿真实线程分支到达初始化后的第一道屏障。入口和第一道屏障无需先假设Complete；`RawExecutionProof.complete_raw_execution`进一步从原Pre和任意实际Complete运行分解出预取、所有轮询、每轮WGMMA/回填、输出与ret。完整控制流及其事件证据已通过检查，仍未推出矩阵Post。
-3. **每次TMA究竟搬了什么。** `InitialTmaProof`保留实际描述符输入分类、数据查询起点、读写事件与complete-tx事件；`FixedTransferInputProof`、`DescriptorRegisterProof`把这些事件绑定到host描述符及沿控制流保持的地址。这些接口与预取后的地址保持已通过检查；各轮读写到正确矩阵分块的全局一致性论证仍需完成。
-4. **怎样推出矩阵结果。** 还需由真实事件的字节位置证明内存公理启用条件，再用原有同步/proxy/异步协议证明每轮WGMMA读到对应分块，并归纳累加器的部分和，最后连接输出和Observer。不能把正确输入值、noMixed或结果正确性作为额外假设。
+3. **每次TMA究竟搬了什么。** `InitialTmaProof`保留实际描述符输入分类、数据查询起点、读写事件与complete-tx事件；`FixedTransferInputProof`、`DescriptorRegisterProof`把这些事件绑定到host描述符及沿控制流保持的地址。输入区未被写入、预取的实际矩阵写入以及满足源程序寄存器/计数器不变量的回填矩阵写入已通过检查；仍需把每次实际循环回填与相应不变量统一连接。
+4. **怎样推出矩阵结果。** `NoMixedProof.complete_pre_no_mixed`已从原Pre和实际Complete运行推出全局混合宽度约束；`candidate_memory_laws_of_pre`因此启用同一候选的内存公理。接下来还需用原有同步/proxy/异步协议证明每轮WGMMA读到对应分块，并归纳累加器的部分和，最后连接输出和Observer。不能把正确输入值、noMixed或结果正确性作为额外假设。
 5. **怎样排除空洞证明。** 还需在同一候选上证明实际指令执行、Complete及全部Consistent约束。只有操作轨迹，不能算完成联合非空洞性。
+
+## 当前已完成的关键闭环
+
+`PrefixMemoryBaseProof`到`MemoryRegimeProof`沿实际入口、预取、任意有限轮询、WGMMA、回填和ret分类全部内存访问。固定入口和描述符读只命中输入分配；shared数据访问为对齐的2字节f16；输出为对齐的4字节存储。`GlobalStoreObserverOrderingProof`仅为混合宽度检查补齐真实输出存储到API单字节观察的顺序，不证明数值Post。
+
+`NoMixedProof`据此对同一实际候选推出全局`noMixedSizeRace`，随后直接使用公共`CandidateConstraints.enabled_memory_laws`。这里没有增加Pre字段、Oracle值限制、SC执行计划或一致性约束。`PrefillMatrixDataProof`在现有候选约束下推出四次真实预取写入的矩阵值；`RefillMatrixDataProof`在已列出的源程序描述符寄存器、tripCount及counter不变量下推出对应回填值。
 
 ## 剩余证明依赖
 
-1. 从原Pre正向构造两条实际cvta和C/T的ld.param，随后沿实际控制流保持描述符地址，覆盖每次prefill/refill的固定map读取。仅证明“若转换成功则读对map”不足以完成这一步。
-2. 从实际全路径事件恢复每次访问的大小和物理位置：描述符128字节、矩阵元素2字节、屏障8字节、输出4字节，以及C/T入口参数。用原Pre的不交叠和布局推导公共内存公理的启用条件，不能将noMixed加进Pre。
-3. 连接真实producer arrive、consumer wait和每个copy的complete-tx所在phase，再证明WGMMA共享读取来自对应slice且阶段复用安全。只能使用原22项约束已有的顺序关系，不能增添issue到控制完成的自动因果边。随后用实际累加循环推出矩阵Post和Observer字节。
-4. 在同一个候选上构造真实指令执行、Observer与全部一致性见证，证明逐Pre的ConsistentComplete。Complete/FaultFree的操作轨迹本身不足以证明非空洞性。
+1. 把回填矩阵证据连接到每个实际循环实例，而不是要求调用者单独提供每个实例的不变量。
+2. 从真实producer arrive、consumer wait与copy complete-tx的phase匹配推出共享读取的来源与未污染性，证明缓冲复用安全。只使用公共22项约束已有的顺序关系。
+3. 将实际WGMMA读取值、同步后的矩阵规则和累加器部分和归纳连接起来，推出矩阵Post和Observer字节。
+4. 对每个合法Pre构造同一个实际候选的Complete及全部Consistent见证。操作分解和guard证明都不等于联合非空洞性。
 
-ParameterWindowProof现已从原Pre证明两条实际cvta必然成功，并核对两份描述符的完整128字节跨度。它适用于任意合法参数窗口及线程，不限于demo启动；公共整段访问检查和相关入口引理的专项检查已通过，本轮完整模块回归及公理审计已通过。这些结论尚不是矩阵Post或联合非空洞性。
+所有本轮证明模块及其传递依赖已由hina上的Lean串行检查，完整项目公理审计通过。全模型完整性、作者源码一致性、原生CUDA描述符位编码对应关系仍未认证；Hopper矩阵Post与联合非空洞性仍未完成。

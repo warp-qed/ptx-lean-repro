@@ -67,6 +67,17 @@ theorem TmaTransfer.fixed_descriptor_data (p : Params) (initial : InitialMemory)
   exact ⟨x,y,destination,barrier,descriptor,effects,query,hx,hy,hd,hb,descriptorRead,
     elements,events,queries⟩
 
+/-- Prefix events remain in the actual result of a transfer. -/
+theorem TmaTransfer.events_subset {p : Params} {initial : InitialMemory}
+    {thread : ThreadCoord (geometry p)} {oracle : Oracle} {spec : Tma2DInstruction}
+    {state next : MachineState} (transfer : TmaTransfer p initial thread oracle spec state next) :
+    state.events⊆next.events:=by
+  obtain ⟨map,x,y,destination,barrier,descriptor,effects,query,firstDataQuery,
+    input,hx,hy,hd,hb,descriptorRead,elements,events,queries⟩:=transfer.data
+  rw [events]
+  exact List.subset_append_left _ _
+
+#print axioms TmaTransfer.events_subset
 #print axioms fixed_descriptor_input
 #print axioms TmaTransfer.fixed_descriptor_data
 end HopperMatmulParam

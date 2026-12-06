@@ -2,8 +2,8 @@
   "schema_version": 5,
   "host": "hina",
   "status": "passed_whole_source_and_axiom_audit",
-  "updated_at_utc": "2026-12-06T12:13:56.684161+00:00",
-  "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+  "updated_at_utc": "2026-12-06T13:16:42.375088+00:00",
+  "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -31,11 +31,11 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/twothreadadd-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "SimpleMegakernel": {
@@ -48,11 +48,11 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/simplemegakernel-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "Elementwise": {
@@ -65,11 +65,11 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/elementwise-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "ScalarMatmul": {
@@ -89,11 +89,11 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/scalarmatmul-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "FlashAttention": {
@@ -109,11 +109,11 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/flashattention-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "MoERouting": {
@@ -129,12 +129,12 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moerouting-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00"
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00"
     },
     "MoEExperts": {
       "model": "Kernels/MoEExperts/Kernel.lean",
@@ -149,12 +149,12 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moeexperts-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00"
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00"
     },
     "MoECombine": {
       "model": "Kernels/MoECombine/Kernel.lean",
@@ -169,12 +169,12 @@
       "checked": true,
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moecombine-direct-parameter-check.json",
-      "whole_source_regression_stage": 1646,
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00"
+      "whole_source_regression_stage": 1670,
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00"
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -187,9 +187,9 @@
       "record": "References/ampere-direct-parameter-check.json",
       "scope": "Shared fixed entry input and checked ABI aliases; all22 constraints; ordinary data Oracle retained. Whole source/axiom regression passed; full paper semantic correspondence remains uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "whole_source_regression_stage": 1646,
-      "last_revalidated_at_utc": "2026-12-06T12:13:56.684161+00:00",
-      "checked_at_utc": "2026-12-06T12:13:56.684161+00:00",
+      "whole_source_regression_stage": 1670,
+      "last_revalidated_at_utc": "2026-12-06T13:16:42.375088+00:00",
+      "checked_at_utc": "2026-12-06T13:16:42.375088+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     }
   },
@@ -243,10 +243,10 @@
     "validation_record": "References/fixed-input-cold-audit.json"
   },
   "source_audit": {
-    "stage": 1646,
+    "stage": 1670,
     "rc": 0,
-    "scope": "No placeholders/custom axioms; pinned parser/syntax tooling; all generated source ASTs and ten portable certificate closures match.",
-    "checked_at_utc": "2026-12-06T12:20:12.181028+00:00"
+    "checked_at_utc": "2026-12-06T13:18:48.399183+00:00",
+    "scope": "No placeholders/custom axioms; pinned parser/syntax tooling; generated ASTs and ten portable certificate closures match. No Python frontend changes or redundant fixture replay."
   },
   "axioms_allowed": [
     "propext",
@@ -265,13 +265,13 @@
     "IEEE_rounding": "outside paper real-number abstraction"
   },
   "whole_source_regression": {
-    "stage": 1646,
+    "stage": 1670,
     "rc": 0,
-    "finished_at_utc": "2026-12-06T12:13:56.684161+00:00",
+    "finished_at_utc": "2026-12-06T13:16:42.375088+00:00",
     "cold_project_base_stage": 1616,
     "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
     "own_project_cache_fallback": false,
-    "current_project_Lean_modules": 1258,
+    "current_project_Lean_modules": 1293,
     "preserved_test_modules": 70,
     "exhaustive_all_module_axiom_audit": {
       "rc": 0,
@@ -287,5 +287,21 @@
   "project_record": "References/direct-parameter-project-check.json",
   "new_HopperParam_record": "References/hopper-param-operational-check.json",
   "Hopper_numerical_Post": false,
-  "Hopper_joint_nonvacuity": false
+  "Hopper_joint_nonvacuity": false,
+  "HopperParam_memory_guard_and_data_progress": {
+    "global_no_mixed_guard_from_Pre_and_actual_Complete": true,
+    "no_mixed_theorem": "HopperMatmulParam.complete_pre_no_mixed",
+    "guard_assumed_in_Pre": false,
+    "enabled_memory_laws_from_same_candidate": true,
+    "memory_laws_theorem": "HopperMatmulParam.candidate_memory_laws_of_pre",
+    "input_storage_unwritten_from_actual_source": true,
+    "actual_prefill_matrix_writes_from_candidate_constraints": true,
+    "prefill_theorem": "HopperMatmulParam.EntrySnapshot.prefill_matrix_writes_of_candidate",
+    "refill_matrix_writes_under_source_register_and_counter_invariants": true,
+    "refill_theorem": "HopperMatmulParam.IterationSnapshot.refill_matrix_writes_of_candidate",
+    "all_source_refill_matrix_data_closed": false,
+    "WGMMA_shared_input_untaintedness": false,
+    "matrix_numerical_Post": false,
+    "per_Pre_joint_nonvacuity": false
+  }
 }

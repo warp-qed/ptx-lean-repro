@@ -1,3 +1,6 @@
+import Kernels.HopperMatmulParam.NoMixedProof
+import Kernels.HopperMatmulParam.PrefillMatrixDataProof
+import Kernels.HopperMatmulParam.RefillMatrixDataProof
 import Kernels.HopperMatmulParam.InputByteLayoutProof
 import Kernels.HopperMatmulParam.InputMatrixByteProof
 import Kernels.HopperMatmulParam.TmaSourceCoordinateProof
@@ -24,3 +27,8 @@ import Kernels.HopperMatmulParam.SourcePrefixProof
 #print axioms HopperMatmulParam.kernel_admitted
 #print axioms HopperMatmulParam.pre_satisfiable
 #print axioms HopperMatmulParam.source_launch_decoded
+
+#print axioms HopperMatmulParam.complete_pre_no_mixed
+#print axioms HopperMatmulParam.candidate_memory_laws_of_pre
+#print axioms HopperMatmulParam.EntrySnapshot.prefill_matrix_writes_of_candidate
+#print axioms HopperMatmulParam.IterationSnapshot.refill_matrix_writes_of_candidate
