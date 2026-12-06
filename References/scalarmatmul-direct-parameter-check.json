@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-06T13:16:42.375088+00:00",
+  "verified_at_utc": "2026-12-06T14:17:01.047666+00:00",
   "kernel": "ScalarMatmul",
   "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
   "entries": [
@@ -181,9 +181,9 @@
     "Kernels/ScalarMatmul/SourceProof.lean": "667bac963df5c0e5f8fb6197e819018a5320a49c2133961d8f0e77832da5c160",
     "Kernels/ScalarMatmul/kernel.ptx": "d702891cb0a49b2c583f49c9d5cc337bb9e3a0f0b3e4a9a9376d10ba1da9f19d"
   },
-  "terminal_check_stage": 1670,
+  "terminal_check_stage": 1692,
   "whole_model_complete": false,
-  "terminal_receipt_sha256": "d7b21f8b0f4aca4ab14759aac938d7592b7f8e4dae46817e3fadb31bd7858a8f",
+  "terminal_receipt_sha256": "1e6a0462c9eebaff2bd29f183dc04db979a1f07ebcdbfe566891812002ff01ca",
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,
   "full_project_axiom_audit_passed": true

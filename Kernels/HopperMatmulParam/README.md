@@ -20,7 +20,7 @@ Kernel.lean定义实际公共模型启动、参数窗口、global/param物理别
 
 1. **入口值从哪里来。** `ParameterWindowProof`、`ScalarInputProof`、`EntryProof`把实际前4条指令连接到host的MapA、MapB、C、T。描述符地址来自真实ABI转换；描述符内容来自实际初始参数字节。普通矩阵数据的Oracle保持任意。
 2. **实际程序如何运行。** `ThreadHeaderProof`、`ProducerInitProof`、`FirstBarrierProof`沿真实线程分支到达初始化后的第一道屏障。入口和第一道屏障无需先假设Complete；`RawExecutionProof.complete_raw_execution`进一步从原Pre和任意实际Complete运行分解出预取、所有轮询、每轮WGMMA/回填、输出与ret。完整控制流及其事件证据已通过检查，仍未推出矩阵Post。
-3. **每次TMA究竟搬了什么。** `InitialTmaProof`保留实际描述符输入分类、数据查询起点、读写事件与complete-tx事件；`FixedTransferInputProof`、`DescriptorRegisterProof`把这些事件绑定到host描述符及沿控制流保持的地址。输入区未被写入、预取的实际矩阵写入以及满足源程序寄存器/计数器不变量的回填矩阵写入已通过检查；仍需把每次实际循环回填与相应不变量统一连接。
+3. **每次TMA究竟搬了什么。** `InitialTmaProof`保留实际描述符输入分类、数据查询起点、读写事件与complete-tx事件；`FixedTransferInputProof`、`DescriptorRegisterProof`把这些事件绑定到host描述符及沿控制流保持的地址。输入区未被写入、预取的实际矩阵写入以及满足源程序寄存器/计数器不变量的回填矩阵写入已通过检查；OriginalPreMapControlProof 和 AllSourceMatrixDataProof 已沿同一实际循环日志恢复描述符寄存器、tripCount 与 counter 不变量，因此每次启用的真实回填都已连接到矩阵写入证据，不再要求调用者另供每次循环的不变量。
 4. **怎样推出矩阵结果。** `NoMixedProof.complete_pre_no_mixed`已从原Pre和实际Complete运行推出全局混合宽度约束；`candidate_memory_laws_of_pre`因此启用同一候选的内存公理。接下来还需用原有同步/proxy/异步协议证明每轮WGMMA读到对应分块，并归纳累加器的部分和，最后连接输出和Observer。不能把正确输入值、noMixed或结果正确性作为额外假设。
 5. **怎样排除空洞证明。** 还需在同一候选上证明实际指令执行、Complete及全部Consistent约束。只有操作轨迹，不能算完成联合非空洞性。
 
@@ -30,10 +30,14 @@ Kernel.lean定义实际公共模型启动、参数窗口、global/param物理别
 
 `NoMixedProof`据此对同一实际候选推出全局`noMixedSizeRace`，随后直接使用公共`CandidateConstraints.enabled_memory_laws`。这里没有增加Pre字段、Oracle值限制、SC执行计划或一致性约束。`PrefillMatrixDataProof`在现有候选约束下推出四次真实预取写入的矩阵值；`RefillMatrixDataProof`在已列出的源程序描述符寄存器、tripCount及counter不变量下推出对应回填值。
 
+WgmmaGraphRegisterSafetyProof 已从实际入口 fence、每轮 commit/wait_group 0 和寄存器访问分类推出所有真实匹配组的寄存器安全。group_synchronized_iff_memory_obligations 因而只剩 shared 输入的未污染性；这个条件仍是待证明结论，没有加进 Pre 或 Consistent。
+
+SourceGenerationBindingProof 到 SourceWaitPhaseUniquenessProof 连接同一次执行中的 CTA、WGMMA、回填日志及 producer arrival 序号，推出任意真实成功等待的 phase。AllSourceTmaCompletionProof 将每次真实矩阵搬运与其自身 complete-tx 绑定到同一候选图；TmaCompletionHistoryProof 恢复该 complete-tx 的实际历史位置、active 状态与 epoch。TmaAcquiringCompletionProof 进一步证明：**若已证明该完成事件属于等待实际观察的 phase**，则原有公共规则可推出 acquiring completion。这里的“若”没有被隐藏；该连接定理本身不证明每次 copy 的阶段归属，也不证明矩阵 Post。
+
 ## 剩余证明依赖
 
-1. 把回填矩阵证据连接到每个实际循环实例，而不是要求调用者单独提供每个实例的不变量。
-2. 从真实producer arrive、consumer wait与copy complete-tx的phase匹配推出共享读取的来源与未污染性，证明缓冲复用安全。只使用公共22项约束已有的顺序关系。
+1. 已完成每次实际回填与源程序不变量的连接；后续数值证明可直接调用 graph_all_source_refill_matrix_data_of_candidate。
+2. 从真实producer arrive、consumer wait与copy complete-tx的phase匹配推出共享读取的来源与未污染性，证明缓冲复用安全。成功等待已在原有生命周期/同步约束下绑定到 floor(counter/2)；每次copy自身complete-tx的对应阶段仍是待证明的关键依赖，不能仅凭相同对象地址或字节数认定匹配。
 3. 将实际WGMMA读取值、同步后的矩阵规则和累加器部分和归纳连接起来，推出矩阵Post和Observer字节。
 4. 对每个合法Pre构造同一个实际候选的Complete及全部Consistent见证。操作分解和guard证明都不等于联合非空洞性。
 

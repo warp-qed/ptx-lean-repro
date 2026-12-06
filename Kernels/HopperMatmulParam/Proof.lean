@@ -1,3 +1,4 @@
+import Kernels.HopperMatmulParam.TmaAcquiringCompletionProof
 import Kernels.HopperMatmulParam.NoMixedProof
 import Kernels.HopperMatmulParam.PrefillMatrixDataProof
 import Kernels.HopperMatmulParam.RefillMatrixDataProof
@@ -32,3 +33,9 @@ import Kernels.HopperMatmulParam.SourcePrefixProof
 #print axioms HopperMatmulParam.candidate_memory_laws_of_pre
 #print axioms HopperMatmulParam.EntrySnapshot.prefill_matrix_writes_of_candidate
 #print axioms HopperMatmulParam.IterationSnapshot.refill_matrix_writes_of_candidate
+
+#print axioms HopperMatmulParam.graph_all_source_refill_matrix_data_of_candidate
+#print axioms HopperMatmulParam.graph_wgmma_group_register_safe
+#print axioms HopperMatmulParam.graph_complete_source_wait_phases_universal
+#print axioms HopperMatmulParam.SourceCopyCompletion.history
+#print axioms HopperMatmulParam.source_completion_observed_by_matching_wait

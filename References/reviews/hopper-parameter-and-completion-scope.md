@@ -12,7 +12,7 @@ ParameterFoundationProof 构造唯一的固定参数镜像与 ParameterArgument�
 
 ## 尚未闭合的义务
 
-当前没有从原Pre与Consistent推出全局noMixed，也没有无条件启用原本受guard限制的内存规律。固定参数读取已经消除了入口值恢复对该 guard 的依赖，但不能计作完整矩阵证明。逐copy的implicit complete-tx所属phase、数据可见性/reuse、WGMMA共享输入值、矩阵Post及逐Pre同图一致完整见证仍未完成。
+NoMixedProof 已从原Pre和实际Complete推出全局noMixed；candidate_memory_laws_of_pre 因而启用同一候选的内存公理。该guard不是新增Pre条件。固定参数读取与这一guard证明仍不等于完整矩阵证明。逐copy的implicit complete-tx所属phase、数据可见性/reuse、WGMMA共享输入值、矩阵Post及逐Pre同图一致完整见证仍未完成。
 
 ArrivalWaitPhaseOrderProof与SourceBarrierSynchronizationProof证明真实匹配phase下的源release/acquire同步及CTA scope。TmaCompletionScopeProof用实际issue身份归属证明自身complete-tx的release.cluster覆盖wait的acquire.cta；它不证明该copy已经处于消费者观察的phase，也不向BC添加issue→implicit complete-tx边。
 
@@ -25,3 +25,12 @@ ArrivalWaitPhaseOrderProof与SourceBarrierSynchronizationProof证明真实匹配
 上述范围核对没有构成PTX语义充分性认证，完整论文复现仍未完成。
 
 参数迁移的编译结果按当前检查记录判断；直接参数前缀已通过，当前 Hopper 部分证明入口及全部相关模块已重检通过。原 Post 与逐 Pre 联合见证尚未闭合。
+
+
+## 实际源程序与阶段连接的当前界限
+
+AllSourceMatrixDataProof 已把每次启用回填的矩阵字节连接到同一实际循环日志的 DescriptorRegisters 与 counter 不变量。WgmmaGraphRegisterSafetyProof 已证明实际匹配组的寄存器安全；shared 输入未污染性仍未完成。
+
+SourceWaitPhaseUniquenessProof 已证明全部实际成功等待选定 floor(counter/2)。TmaCompletionHistoryProof 恢复每个自身 complete-tx 的历史位置和 active.primary，但尚未把该 primary 绑定到 copy 所属 slice。TmaAcquiringCompletionProof 仅证明在此对应关系得到证明后，原有协议可以给出 acquiring completion；没有加入新的约束或把阶段匹配升为前置条件。
+
+现阶段需要区分两个问题：一是能否从现有通用构造约束推出逐 copy 阶段归属，二是对复用缓冲的 async-proxy 读写是否已经包含全部必要可见性路径。正在核查这两项实际端到端依赖；尚未构造新 ABI 的完整 Consistent 反例，也尚未据此修改公共语义。不得把旧全局描述符版本的已证反例转述为本变体的反例。

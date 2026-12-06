@@ -23,4 +23,4 @@ TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自�
 
 已通过的9个 entry 包含额外的 TwoThreadAdd；对应论文8/9个 entry、6/7类应用，Hopper 仍未闭环。
 
-Hopper描述符版本新增已检查闭环：从实际完整源程序和原数值Pre推出全局noMixedSizeRace，并启用同一候选的内存公理；预取及具有源程序不变量的回填已连接到矩阵数据。WGMMA共享读取未污染性、最终矩阵Post和逐Pre联合非空洞性仍未完成，已迁移Kernel数量仍为9。详见 Kernels/HopperMatmulParam/README.md。
+Hopper描述符版本新增已检查闭环：从实际完整源程序和原数值Pre推出全局noMixedSizeRace，并启用同一候选的内存公理；预取及每次实际回填均已连接到矩阵数据，所需不变量由同一次实际源程序运行恢复；WGMMA寄存器安全与全部实际成功等待的phase编号也已证明。每次copy自身complete-tx的phase归属仍是关键未完成依赖。WGMMA共享读取未污染性、最终矩阵Post和逐Pre联合非空洞性仍未完成，已迁移Kernel数量仍为9。详见 Kernels/HopperMatmulParam/README.md。
