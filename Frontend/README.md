@@ -1,5 +1,11 @@
 # Source frontend
 
+## Source-to-launch construction
+
+[Launch.lean](Launch.lean) connects the checked module to an actual common `KernelLaunch`. It checks structural geometry, `.reqntid` dimensions, `.maxntid` total threads and the connected generic/global/parameter address-width profile. Runtime `.ptr` attributes are explicitly rejected until their pointer-space/alignment validation is implemented. State-specific shared/local widths are retained. No Oracle or expected output is supplied to this constructor.
+
+All ten current entries have exact launch-identity proofs in their own `SourceLaunchProof.lean`. TwoThreadAdd and SimpleMegakernel additionally combine successful source construction with their original-Pre universal correctness, joint non-vacuity and Pre satisfiability. This reuses their existing mathematical proofs; it adds no kernel migration and does not repair the Hopper Post obstruction. Physical hardware limits and full runtime storage/ABI correspondence remain separate. See [the checked evidence](../References/source-launch-construction-check.json).
+
 ## Current checked module boundary
 
 `decodeSingleEntryModule` in [Module.lean](Module.lean) is the checked boundary for the connected single flat-entry scope. It retains the parsed header and ABI metadata, verifies declared version/target features, resolves actual parameter address placement, preserves `.reqntid`/`.maxntid`, decodes the body and carries the actual `checkFoundationProgram` proof. Unsupported forms return errors. `.maxntid` bounds the total block thread count; `.reqntid` fixes the dimensions exactly.

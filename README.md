@@ -27,3 +27,5 @@ WGMMA 的实际参与者、输入/issue 绑定与 collective control 均已验�
 已通过的9个 entry 包含额外的 TwoThreadAdd；对应论文8/9个 entry、6/7类应用，Hopper 仍未闭环。
 
 现有10份 PTX 已有 [单入口模块检查](References/source-module-admission-check.json)，各自的 `ModuleAdmissionProof.lean` 将版本、target、声明、参数地址与启动要求接到同一既有程序。该检查不增加已完成 Kernel 数量，不改变 Hopper 原 Post 障碍，也不宣称完整 ABI 或 ISA 认证。
+
+[源码到启动连接](References/source-launch-construction-check.json)已检查10个入口与既有 `KernelLaunch` 相同；TwoThreadAdd、SimpleMegakernel 已组合源构造成功、原 Pre 下的全称正确性、联合非空洞性及 Pre 可满足性。未更换 Hopper ABI，未改动公共执行或一致性定义，已完成 Kernel 数量仍为9。

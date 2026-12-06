@@ -1,0 +1,165 @@
+{
+  "checked_at_utc": "2026-12-06T04:42:00.180366+00:00",
+  "stage": 1555,
+  "scope": "Construct actual common KernelLaunch from checked source; exact existing kernel identity for10 entries, source-level closure of2 existing basic kernels",
+  "full_model_complete": false,
+  "semantic_faithfulness_certified": false,
+  "decoder": "Frontend/Launch.lean:decodeSourceLaunch",
+  "source_launch_identity": [
+    "TwoThreadAdd",
+    "SimpleMegakernel",
+    "ScalarMatmul",
+    "Elementwise",
+    "FlashAttention",
+    "AmpereTiledMatmul",
+    "HopperMatmul",
+    "MoERouting",
+    "MoEExperts",
+    "MoECombine"
+  ],
+  "source_level_original_pre_correctness_joint_nonvacuity_pre_satisfiable": [
+    "TwoThreadAdd",
+    "SimpleMegakernel"
+  ],
+  "other_eight_launch_identity_scope": "Existing structurally valid geometry or KernelAdmitted; no added correctness result",
+  "unchanged_kernel_certificate_count": 9,
+  "unchanged_actual_moe_sequence_certificate": true,
+  "no_changes_to_existing_kernel_sources_Pre_Post_Oracle_step_or_Consistent": true,
+  "no_Hopper_ABI_change": true,
+  "hopper_current_model_original_post_counterexample_retained": true,
+  "runtime_boundary_checks": [
+    "structural geometry",
+    "actual reqntid dimensions and maxntid total",
+    "connected generic/global/parameter address widths match declared source width",
+    "unconnected runtime pointer attributes explicitly rejected"
+  ],
+  "remaining_correspondence": [
+    "physical hardware launch limits",
+    "complete runtime allocation/storage/pointer ABI",
+    "external parser/source correspondence certification",
+    "author source and full paper semantics"
+  ],
+  "source_and_transitive_dependency_cache_reuse": true,
+  "empty_cache_rebuild": false,
+  "project_theorem_declarations_audited": 21358,
+  "verification": {
+    "stage1555-canonical-check.json": {
+      "rc": 0,
+      "seconds": 40.77496064081788,
+      "commit": "pending_source_launch_commit",
+      "source_and_active_project_cache": "exact stage1555 checked sources",
+      "unapproved_axioms": [],
+      "finished_at_utc": "2026-12-06T04:36:13.107967+00:00"
+    },
+    "stage1555-forward-check.json": {
+      "rc": 0,
+      "seconds": 81.77556762844324,
+      "source_snapshot_sha256": {
+        "Frontend/Launch.lean": "3de818208bbfad6319013ca11b9e9614f501b48056edf303e94710aa51c924f8",
+        "Tests/Frontend/SourceLaunch.lean": "61b97dfe2bdff7175e47f4939765529336aa5b899af379d442113e526c53f073",
+        "Kernels/ScalarMatmul/SourceLaunchProof.lean": "d4c137da97e455495723bb71f91a6b277a31b2ee40e022b58fd5629378300dde",
+        "Kernels/Elementwise/SourceLaunchProof.lean": "ef43ae60b92f79901dae7a55a00b52e23571977e1946b5407ffe16d31cc2845b",
+        "Kernels/FlashAttention/SourceLaunchProof.lean": "6c20c5e2a0e552441a3d7e271091accb2cdbd92bc7f55d06ddb470c2f9e0ab4b",
+        "Kernels/AmpereTiledMatmul/SourceLaunchProof.lean": "ca04481270b54dd38340bcedfbbc87a53b4b553877aefbdfa8507af9894737fb",
+        "Kernels/HopperMatmul/SourceLaunchProof.lean": "71ca32a9de3195a480da8a95fdf43768f74f28bfd5b041666c8f64a33f348115",
+        "Kernels/MoERouting/SourceLaunchProof.lean": "f9084ca202390b1b7140d8fec0d1dae79e345cb04f0d83e734daf4d4878e4377",
+        "Kernels/MoEExperts/SourceLaunchProof.lean": "a1834e1f4b275caa2de2f7ecf6cb1b5e7a1b271e4e6d119a56518bf46ec4488f",
+        "Kernels/MoECombine/SourceLaunchProof.lean": "12157571b73972dc452df46df543b7dc0c7526782fdf6b55988adc433685f8ce",
+        "Kernels/TwoThreadAdd/SourceLaunchProof.lean": "c83fbe76df272b582c2515a491c4dc62044c0040cc979e0cce9977ef175c9107",
+        "Kernels/SimpleMegakernel/SourceLaunchProof.lean": "10d8f50ce42e545dd37a4fb0652c390c4fc3c8732752e1d66569d3abfb0d2add",
+        "Audit.lean": "dc8e639c3d137361aa521822d3cda65e12c7710795fc37d9258370a18017eb28"
+      },
+      "phases": [
+        {
+          "source": "Frontend/Launch.lean",
+          "rc": 0,
+          "seconds": 4.274963054805994
+        },
+        {
+          "source": "Tests/Frontend/SourceLaunch.lean",
+          "rc": 0,
+          "seconds": 2.0693093119189143
+        },
+        {
+          "source": "Kernels/ScalarMatmul/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 2.7709907051175833
+        },
+        {
+          "source": "Kernels/Elementwise/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 2.670852690935135
+        },
+        {
+          "source": "Kernels/FlashAttention/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 3.071671108715236
+        },
+        {
+          "source": "Kernels/AmpereTiledMatmul/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 2.921079902909696
+        },
+        {
+          "source": "Kernels/HopperMatmul/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 7.533257124945521
+        },
+        {
+          "source": "Kernels/MoERouting/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 2.520042123273015
+        },
+        {
+          "source": "Kernels/MoEExperts/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 8.23533661197871
+        },
+        {
+          "source": "Kernels/MoECombine/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 5.177337467670441
+        },
+        {
+          "source": "Kernels/TwoThreadAdd/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 2.670276236720383
+        },
+        {
+          "source": "Kernels/SimpleMegakernel/SourceLaunchProof.lean",
+          "rc": 0,
+          "seconds": 2.6204472547397017
+        },
+        {
+          "source": "Audit.lean",
+          "rc": 0,
+          "seconds": 35.19658600259572
+        }
+      ],
+      "finished_at_utc": "2026-12-06T04:33:56.815033+00:00"
+    },
+    "stage1555-source-audit.json": {
+      "rc": 0,
+      "checked_at_utc": "2026-12-06T04:41:04.661856+00:00",
+      "command": "bash scripts/run.sh python3 Frontend/audit_sources.py",
+      "stdout": "Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.\nCurrent portable certificate source closures match: 10 (includes composition).\nFull paper-model coverage: INCOMPLETE; kernels migrated: 9\n",
+      "stderr": "",
+      "source_snapshot": "stage1555-frozen-manifest.json",
+      "audit_script_sha256": "5719a4e8c2c695a9f79ec708873b39e2d580792ef7127dfea39bfca730c8a34b"
+    }
+  },
+  "new_source_sha256": {
+    "Frontend/Launch.lean": "3de818208bbfad6319013ca11b9e9614f501b48056edf303e94710aa51c924f8",
+    "Kernels/MoEExperts/SourceLaunchProof.lean": "a1834e1f4b275caa2de2f7ecf6cb1b5e7a1b271e4e6d119a56518bf46ec4488f",
+    "Kernels/Elementwise/SourceLaunchProof.lean": "ef43ae60b92f79901dae7a55a00b52e23571977e1946b5407ffe16d31cc2845b",
+    "Kernels/FlashAttention/SourceLaunchProof.lean": "6c20c5e2a0e552441a3d7e271091accb2cdbd92bc7f55d06ddb470c2f9e0ab4b",
+    "Kernels/AmpereTiledMatmul/SourceLaunchProof.lean": "ca04481270b54dd38340bcedfbbc87a53b4b553877aefbdfa8507af9894737fb",
+    "Kernels/SimpleMegakernel/SourceLaunchProof.lean": "10d8f50ce42e545dd37a4fb0652c390c4fc3c8732752e1d66569d3abfb0d2add",
+    "Kernels/MoERouting/SourceLaunchProof.lean": "f9084ca202390b1b7140d8fec0d1dae79e345cb04f0d83e734daf4d4878e4377",
+    "Kernels/MoECombine/SourceLaunchProof.lean": "12157571b73972dc452df46df543b7dc0c7526782fdf6b55988adc433685f8ce",
+    "Kernels/HopperMatmul/SourceLaunchProof.lean": "71ca32a9de3195a480da8a95fdf43768f74f28bfd5b041666c8f64a33f348115",
+    "Kernels/ScalarMatmul/SourceLaunchProof.lean": "d4c137da97e455495723bb71f91a6b277a31b2ee40e022b58fd5629378300dde",
+    "Kernels/TwoThreadAdd/SourceLaunchProof.lean": "c83fbe76df272b582c2515a491c4dc62044c0040cc979e0cce9977ef175c9107",
+    "Tests/Frontend/SourceLaunch.lean": "61b97dfe2bdff7175e47f4939765529336aa5b899af379d442113e526c53f073"
+  }
+}

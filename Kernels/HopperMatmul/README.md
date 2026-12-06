@@ -321,3 +321,5 @@ WGMMA 完整协议还要求 collectiveControls 和受实际同步条件保护的
 范围仍明确限于**本仓库当前重建模型**。作者原始 Lean/完整 Hopper PTX 尚未取得；论文98条与本例68条的对应未确认，论文§3.3模型定理与§5.3外部ISA-UB假设也须区分。该证明不能直接称为论文、作者实现或硬件错误。详见 [原 Post 障碍检查记录](../../References/hopper-current-model-post-obstruction-check.json)。
 
 完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。
+
+[SourceLaunchProof.lean](SourceLaunchProof.lean) 将完整源模块实际构造成公共 `KernelLaunch`，并证明与本目录既有 `kernel` 相同。构造时检查启动维度、结构有效性、接通的地址宽度，并拒绝未接通的运行时 `.ptr` 属性；固定参数映像、初始字节、profile 和内存环境保持不变。 `ModuleAdmission.source_launch_of_admitted` 使用公共 `KernelAdmitted` 已有的几何条件；该相等证明不额外提供本 Kernel 的正确性结论。 检查记录见 [source-launch-construction-check.json](../../References/source-launch-construction-check.json)。

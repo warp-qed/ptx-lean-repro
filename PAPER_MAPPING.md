@@ -44,3 +44,5 @@ MMA 与 ldmatrix 是论文 Ampere 应用的必要依赖，见 [ISA_MAPPING.md](I
 当前额外未完成的准入、前端/ABI/目标检查、固定参数与规范的完整对应、访问粒度复核、受限 proxy 和 Hopper 应用闭环，均不是论文授权的省略。它们继续记录为未完成，不能因为构建通过而消除。
 
 完整单入口源码边界现由 [Frontend/Module.lean](Frontend/Module.lean) 及各 Kernel 的 `ModuleAdmissionProof.lean` 检查，证明检查后的程序等于原有程序。论文作者的81个形式清单及原始应用源码仍不可用，因此这不等于逐项作者实现对齐；Hopper 的当前模型 Post 障碍保留。
+
+[Frontend/Launch.lean](Frontend/Launch.lean) 将完整源模块构造到论文 §3.3 的公共启动对象；各目录的 `SourceLaunchProof.lean` 验证与既有 kernel 相同。TwoThreadAdd 与 SimpleMegakernel 的源级结论组合既有原 Pre 正确性和联合非空洞性，并单独验证 Pre 可满足；没有增加外部内存假设。

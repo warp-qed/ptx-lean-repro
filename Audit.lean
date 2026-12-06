@@ -1,3 +1,14 @@
+import Tests.Frontend.SourceLaunch
+import Kernels.ScalarMatmul.SourceLaunchProof
+import Kernels.Elementwise.SourceLaunchProof
+import Kernels.FlashAttention.SourceLaunchProof
+import Kernels.AmpereTiledMatmul.SourceLaunchProof
+import Kernels.HopperMatmul.SourceLaunchProof
+import Kernels.MoERouting.SourceLaunchProof
+import Kernels.MoEExperts.SourceLaunchProof
+import Kernels.MoECombine.SourceLaunchProof
+import Kernels.TwoThreadAdd.SourceLaunchProof
+import Kernels.SimpleMegakernel.SourceLaunchProof
 import Tests.Frontend.ModuleAdmission
 import Kernels.SimpleMegakernel.ModuleAdmissionProof
 import Kernels.ScalarMatmul.ModuleAdmissionProof
