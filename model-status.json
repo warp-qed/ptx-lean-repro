@@ -2388,13 +2388,13 @@
     "References/reviews/public-model-module-audit.json"
   ],
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "checked_both_byte_cause_directions_and_memory_free_noMixed_implication_without_Consistent_or_counterexample",
+    "status": "checked_original8_same_witness_and_actual_guard_failure_without_full22_or_Consistent",
     "record": "References/hopper-descriptor-bootstrap-check.json",
     "actual_same_candidate_physical_conflict": true,
     "race_proved": false,
     "all22_consistency_proved": false,
     "counterexample_proved": false,
-    "remaining": "construct SAME common8 causality protocols and remaining original22 fields;valid Consistent diagnostic,Observer Post and full Hopper matrix proof remain unproved",
+    "remaining": "Construct remaining8 ORIGINALacceptance fields on SAME witness;then determine full Consistent admission and audit reconstruction/PTX/paper correspondence. No validcounterexample/HopperPost claim yet.",
     "kernel_migration_count_unchanged": true,
     "forward_base_excluded_under_original_constraints": true,
     "forward_bulk_publication_excluded": true,
@@ -2408,12 +2408,13 @@
     "clock19_group_mbarrier_and_cta_branches_checked": true,
     "all_primitive_cut_branches_closed": true,
     "memory_free_noMixed_implication_proved": true,
-    "original_memory_axioms_field_derived_without_memory_premise": true
+    "original_memory_axioms_field_derived_without_memory_premise": true,
+    "computed_guard_failure_on_actual8_protocol_candidate_proved": true
   },
   "hopper_core_witness": {
-    "record": "References/hopper-wgmma-group-witness-check.json",
-    "previous_record": "References/hopper-bulk-completion-witness-check.json",
-    "checked_at_utc": "2026-12-06T01:57:24.926362+00:00",
+    "record": "References/hopper-original-protocol-witness-check.json",
+    "previous_record": "References/hopper-wgmma-group-witness-check.json",
+    "checked_at_utc": "2026-12-06T02:35:04.613848+00:00",
     "same_graph_fields": [
       "programPoints",
       "asyncIdentities",
@@ -2421,17 +2422,21 @@
       "barriers",
       "mbarriers",
       "mbarrierSerialization",
-      "bulkCompletion"
+      "bulkCompletion",
+      "wgmma"
     ],
     "concrete_mbarrier_history": true,
     "complete_MBarrierProtocol": true,
     "mbarrierSerialization": true,
-    "all_eight_protocols": false,
+    "all_eight_protocols": true,
     "all_22_constraints": false,
     "Hopper_migration_complete": false,
     "bulkCompletion": true,
     "WgmmaGroupRules": true,
-    "Wgmma_collectiveControls": false,
-    "Wgmma_result": false
+    "Wgmma_collectiveControls": true,
+    "Wgmma_result": true,
+    "original_MemoryAxioms_predicate": true,
+    "actual_global_guard_failure": true,
+    "EnabledMemoryLaws": false
   }
 }

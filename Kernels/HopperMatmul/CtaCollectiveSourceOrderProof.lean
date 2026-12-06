@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.CtaSourceGenerationProof
 namespace HopperMatmul
 open PTX.Model
@@ -11,7 +11,7 @@ requirement; it is not treated as unconditional participation. -/
 theorem thread_cta_generation_ready_alternatives
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
+    (constraints : CausalityOrderingEvidence e w) (complete : e.execution.Complete)
     (first second : ThreadCoord (geometry p)) (generation : Nat)
     (member : generation∈threadCtaGenerations p profile initial e w first) :
     generation∈threadCtaGenerations p profile initial e w second ∨
@@ -44,7 +44,7 @@ equal lengths of the CTA source lists. No desired loaded T is assumed. -/
 theorem graph_thread_cta_generation_lengths_equal
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
+    (constraints : CausalityOrderingEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p)) :
     (threadCtaGenerations p profile initial e w first).length=
@@ -68,7 +68,7 @@ actual loop counts, and strict source generation order. Labels may have gaps. -/
 theorem graph_thread_cta_generation_lists_equal
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (complete : e.execution.Complete)
+    (constraints : CausalityOrderingEvidence e w) (complete : e.execution.Complete)
     (admission : checkFoundationProgram program=.ok ())
     (first second : ThreadCoord (geometry p)) :
     threadCtaGenerations p profile initial e w first=

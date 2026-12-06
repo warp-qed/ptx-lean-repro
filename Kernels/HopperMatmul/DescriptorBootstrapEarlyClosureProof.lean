@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapEarlyOrderProof
 import Kernels.HopperMatmul.NoOrdinaryFenceGraphProof
 import Kernels.HopperMatmul.NoStrongWriteProof
@@ -18,7 +18,7 @@ theorem investigation_primitive_preserves_early
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (first last : Nat) (early : Early (w.graph e) last)
+    (constraints : CausalityOrderingEvidence e w) (first last : Nat) (early : Early (w.graph e) last)
     (edge : (w.graph e).po first last ∨ (w.graph e).copyAwareOrder w.barriers w.mbarriers first last ∨
       (w.graph e).wgmmaProxyFenceOrder first last) : Early (w.graph e) first:=by
   have complete : e.execution.Complete:=by
@@ -50,7 +50,7 @@ theorem investigation_base_preserves_early
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (first last : Nat)
+    (constraints : CausalityOrderingEvidence e w) (first last : Nat)
     (path : (w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers first last)
     (early : Early (w.graph e) last) : Early (w.graph e) first:=by
   have primitive:=(w.graph e).wgmma_base_primitive_path w.barriers w.mbarriers first last path

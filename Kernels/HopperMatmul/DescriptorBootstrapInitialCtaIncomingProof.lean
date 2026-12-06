@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapCtaTraceProof
 namespace HopperMatmul.DescriptorBootstrap
 open PTX.Model
@@ -16,7 +16,7 @@ theorem investigation_initial_return_incoming_arrival
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w)
+    (constraints : CausalityOrderingEvidence e w)
     (thread : ThreadCoord (geometry params)) (arrival ret : Nat)
     (point actual : ProgramPoint) (use returnUse : BarrierUse)
     (arrivalHere : (w.graph e).barrierArrival? arrival=some (point,use))

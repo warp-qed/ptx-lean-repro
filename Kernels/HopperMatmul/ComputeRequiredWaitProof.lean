@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.ComputeCompletionEventsProof
 import Common.PTX.AsyncProgramPointRules
 namespace HopperMatmul
@@ -10,7 +10,7 @@ set_option maxRecDepth 32768
 on the one fixed graph/witness. No scheduling or expected-value input is used. -/
 theorem compute_required_group_wait (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel p profile initial))
+    (constraints : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel p profile initial))
     (complete : e.execution.Complete) (thread : ThreadCoord (geometry p)) (start : Nat)
     (counter : BitVec 32) (entry : MachineState)
     (snapshot : ComputeSnapshot p thread (e.execution.oracle thread) counter entry)
@@ -28,7 +28,7 @@ theorem compute_required_group_wait (p : Params) (profile : MachineProfile) (ini
   let g:=w.graph e
   obtain ⟨commit,wait,commitHere,waitHere⟩:=
     compute_completion_events p profile initial e w admitted complete thread start counter entry snapshot run pc running
-  obtain ⟨issue,async⟩:=constraints.wgmma.groups.issued operation
+  obtain ⟨issue,async⟩:=constraints.wgmmaGroups.issued operation
     ⟨(geometry p).threadId thread,(descriptorPrefix counter snapshot.waited 5).instruction,0,0⟩
     multiplySpec.n (snapshot.data.record (descriptorPrefix counter snapshot.waited 5)) operationHere
   have asyncData:=async

@@ -286,3 +286,15 @@ bulk completion、完整 WGMMA、其他接受字段和 Hopper 端到端证明仍
 4. 通用实际读取引理放在 Common/PTX；源码布局和计数留在本Kernel内。[WgmmaActualReadAddressProof](WgmmaActualReadAddressProof.lean) 保留源码的32位shared地址规则，仅用实际布局边界证明其操作数地址不被截断。没有假定读取正确矩阵、也没有改成直接读取描述符。
 
 WGMMA 完整协议还要求 collectiveControls 和受实际同步条件保护的 result 两项。本阶段没有证明这两项，因此仍只有此前七项完整因果证据，不能据此宣称八项齐备、Consistent、有效反例或 Hopper 矩阵 Post。详见 [WGMMA组与输入检查记录](../../References/hopper-wgmma-group-witness-check.json)。
+
+## 原始八项协议与当前 guard 问题
+
+[DescriptorBootstrapOriginalProtocolsProof](DescriptorBootstrapOriginalProtocolsProof.lean) 的 investigation_original_causality_protocols 已构造**原始 CausalityProtocolEvidence 的八项字段**，使用此前同一 diagnosticHistoryWitness。程序、参数读取、Pre/Post、原内存公理与最终22项 CandidateConstraints 的定义均未修改。
+
+[WgmmaControlTraceProof](DescriptorBootstrapWgmmaControlTraceProof.lean) 覆盖每个线程的五次实际 collective control：初始化 fence、第一轮 commit/wait、第二轮 commit/wait。[ControlPointProof](DescriptorBootstrapWgmmaControlPointProof.lean) 连接原代次函数并证明唯一性与程序顺序；[ControlProtocolProof](DescriptorBootstrapWgmmaControlProtocolProof.lean) 为每次调用构造128个实际参与者，验证完整原控制协议。这些 phase0/slot0 控制记录与 phase1/slot1 的 asyncCommit/asyncWait 通知区分清楚。
+
+结果规则的证明必须避免循环：旧因果路径辅助引理要求整个 WgmmaProtocol，实际只使用 GroupRules。新增 [CausalityOrderingEvidence](../../Common/PTX/CausalityOrderingEvidence.lean) 只包含七项原始因果协议与原 WgmmaGroupRules，不包含内存公理、数值结果规则或新的执行接受条件。17处排序证明接口相应推广，原协议与完整约束可通过已验证投影继续复用；原八项记录及最终22项接受条件保持不变。相关依赖和整库公理检查已重新通过。
+
+现在可以先独立建立排序证据，再证明实际 noMixed guard 不成立，最后验证原本受该 guard 保护的 WGMMA 结果命题及 MemoryAxioms。**这不是矩阵正确性：** guard 为 false 时，条件命题不能提供所需结果等式或启用内存规律。静态 launch admission 由 [AdmissionProof](AdmissionProof.lean) 从实际源码、固定几何与地址窗口推导，不向 Pre 增加条件。
+
+仍需同一图上的 hardwarePlacement、ownership、asyncSlots、proxyFenceForms、copyMBarrierCompletion、shuffles、mma、ldMatrix 八项接受字段。因此当前没有完整 Consistent 或有效模型反例，更没有证明该重构等同作者原实现、PTX硬件行为，或完成 Hopper 矩阵 Post。下一步先完成这些实际源码义务，再据完整接受结果审查建模与论文的对应关系。详见 [原始协议与 guard 检查记录](../../References/hopper-original-protocol-witness-check.json)。

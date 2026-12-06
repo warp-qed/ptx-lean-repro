@@ -2114,7 +2114,7 @@
     "receipt_sha256": "abc7c5f0e7b180435488da191ba83966ad9595c8ba3897fdd30ff7087542a9a9",
     "unapproved_axioms": []
   },
-  "same_graph_partial_witness_record": "References/hopper-wgmma-group-witness-check.json",
+  "same_graph_partial_witness_record": "References/hopper-original-protocol-witness-check.json",
   "same_graph_eight_protocol_fields_constructed": [
     "programPoints",
     "asyncIdentities",
@@ -2130,9 +2130,15 @@
     "barriers",
     "mbarriers",
     "mbarrierSerialization",
-    "bulkCompletion"
+    "bulkCompletion",
+    "wgmma"
   ],
   "full_original_base_causality_compatibility_proved": true,
   "complete_original_BulkCompletionProtocol_proved": true,
-  "actual_same_witness_WgmmaGroupRules_proved": true
+  "actual_same_witness_WgmmaGroupRules_proved": true,
+  "all8_original_protocol_fields_constructed": true,
+  "computed_guard_failure_on_actual8_protocol_candidate_proved": true,
+  "original_memory_predicate_on_actual8_candidate_proved": true,
+  "all22_consistency_proved": false,
+  "counterexample_proved": false
 }

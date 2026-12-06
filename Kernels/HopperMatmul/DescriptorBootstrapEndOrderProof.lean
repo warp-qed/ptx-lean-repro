@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapReadCompletionProof
 namespace HopperMatmul.DescriptorBootstrap
 open PTX.Model
@@ -90,7 +90,7 @@ No global acyclicity axiom or terminal-observer assumption is introduced. -/
 theorem FirstReadCompletion.no_base_from_end {profile : MachineProfile} {initial : InitialMemory}
     {e : ObservedExecution (kernel params profile initial)} {w : ConsistencyWitness}
     {loop : ReadLoopEvidence e.execution} (read : FirstReadCompletion e w loop)
-    (constraints : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel params profile initial))
+    (constraints : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel params profile initial))
     (finish : Nat) (boundary : Event SymbolicByte) (launch : LaunchId)
     (endHere : (w.graph e).event? finish=some boundary) (endOrigin : boundary.origin=.boundary launch)
     (endKind : boundary.kind=.boundary .kernelEnd)

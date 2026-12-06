@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapGraphWaitProof
 import Kernels.HopperMatmul.DescriptorBootstrapReverseIssueProof
 namespace HopperMatmul.DescriptorBootstrap
@@ -34,7 +34,7 @@ theorem A1CompletionEvidence.acquiring_wait_source
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (copy : A1CompletionEvidence e w) (constraints : CausalityProtocolEvidence e w)
+    (copy : A1CompletionEvidence e w) (constraints : CausalityOrderingEvidence e w)
     (effect waitId : Nat) (owned : (w.graph e).asyncEffectOf copy.issue effect)
     (acquiring : (w.graph e).bulkAcquiringCompletion w.mbarriers effect waitId) :
     ∃ thread : ThreadCoord (geometry params),

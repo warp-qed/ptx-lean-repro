@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapReadClockProof
 import Kernels.HopperMatmul.ComputeRequiredWaitProof
 namespace HopperMatmul.DescriptorBootstrap
@@ -29,7 +29,7 @@ structure FirstReadCompletion {profile : MachineProfile} {initial : InitialMemor
 
 theorem ReadLoopEvidence.first_read_completion {profile : MachineProfile} {initial : InitialMemory}
     {e : ObservedExecution (kernel params profile initial)} (w : ConsistencyWitness)
-    (loop : ReadLoopEvidence e.execution) (constraints : CausalityProtocolEvidence e w)
+    (loop : ReadLoopEvidence e.execution) (constraints : CausalityOrderingEvidence e w)
     (admitted : KernelAdmitted (kernel params profile initial)) :
     Nonempty (FirstReadCompletion e w loop):=by
   let thread:=coord params 8

@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapEarlyControlGraphProof
 import Kernels.HopperMatmul.DescriptorBootstrapInitialCtaIncomingProof
 namespace HopperMatmul.DescriptorBootstrap
@@ -49,7 +49,7 @@ theorem investigation_cta_edge_preserves_early
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (constraints : CausalityProtocolEvidence e w) (first last : Nat) (early : Early (w.graph e) last)
+    (constraints : CausalityOrderingEvidence e w) (first last : Nat) (early : Early (w.graph e) last)
     (edge : (w.graph e).barrierSW w.barriers first last) : Early (w.graph e) first:=by
   obtain ⟨arrivalEvent,returnEvent,point,actual,use,returnUse,ha,hb,oa,ob,ka,kb,cta,resource,generation⟩:=edge
   have arrivalHere : (w.graph e).barrierArrival? first=some (point,use):=by

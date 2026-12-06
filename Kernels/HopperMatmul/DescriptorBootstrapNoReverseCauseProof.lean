@@ -1,4 +1,4 @@
-import Common.PTX.CausalityProtocolEvidence
+import Common.PTX.CausalityOrderingEvidence
 import Kernels.HopperMatmul.DescriptorBootstrapEarlyClosureProof
 import Kernels.HopperMatmul.DescriptorBootstrapNoForwardCauseProof
 namespace HopperMatmul.DescriptorBootstrap
@@ -19,7 +19,7 @@ theorem A1CompletionEvidence.no_reverse_base_from_first_read
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
     (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
     (copy : A1CompletionEvidence e w) (clock : copy.state.instruction=17)
-    (constraints : CausalityProtocolEvidence e w) :
+    (constraints : CausalityOrderingEvidence e w) :
     ¬(w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers read.id copy.issue:=by
   intro path
   have pointHere:=(w.graph e).async_issue_program_point copy.issue _ _ copy.issueHere
@@ -47,7 +47,7 @@ theorem A1CompletionEvidence.pair_without_either_byte_cause
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
     (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
     (copy : A1CompletionEvidence e w) (clock : copy.state.instruction=17)
-    (constraints : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
+    (constraints : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
     ∃ pair : AccessPair (w.graph e),pair.readId=read.id ∧
       (w.graph e).asyncEffectOf copy.issue pair.writeId ∧
       ¬(w.graph e).wgmmaAwareCause w.barriers w.mbarriers ⟨6,4098⟩ pair.writeId pair.readId ∧
@@ -71,7 +71,7 @@ theorem investigation_pair_without_either_byte_cause
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
     (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
-    (constraints : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
+    (constraints : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
     ∃ pair : AccessPair (w.graph e),
       ¬(w.graph e).wgmmaAwareCause w.barriers w.mbarriers ⟨6,4098⟩ pair.writeId pair.readId ∧
       ¬(w.graph e).wgmmaAwareCause w.barriers w.mbarriers ⟨6,4098⟩ pair.readId pair.writeId:=by
@@ -80,7 +80,7 @@ theorem investigation_pair_without_either_byte_cause
     e same w loop read clock constraints admitted
   exact ⟨pair,forward,reverse⟩
 
-/-- The guard fails using only the8 original causality/construct fields.
+/-- The guard fails using only theseven original causal protocols and original WgmmaGroupRules.
 No memory-axiom field is assumed. This is still conditional evidence:the
 actual common protocol witness and remaining acceptance fields must be built.
 It can now be used to construct the memory field without circularity. -/
@@ -93,7 +93,7 @@ theorem investigation_conditional_noMixed_failure
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
     (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
-    (constraints : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
+    (constraints : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
     ¬(w.graph e).toByteGraph.noMixedSizeRace (w.graph e).po (w.cause e):=by
   obtain ⟨pair,forward,reverse⟩:=investigation_pair_without_either_byte_cause profile initial a b pre answers two tail
     e same w loop read constraints admitted
@@ -103,7 +103,7 @@ theorem investigation_conditional_noMixed_failure
   · exact reverse last
 
 /-- No caller-supplied read/completion snapshot and no memory law are
-needed:both are derived from the actual candidate plus8 original protocols.
+needed:both are derived from the actual candidate plus seven original causal protocols and original WgmmaGroupRules.
 This remains an implication,not existence of a joint protocol witness. -/
 theorem investigation_noMixed_failure_without_memory
     (profile : MachineProfile) (initial : InitialMemory)
@@ -113,14 +113,14 @@ theorem investigation_noMixed_failure_without_memory
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (protocols : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
+    (protocols : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
     ¬(w.graph e).toByteGraph.noMixedSizeRace (w.graph e).po (w.cause e):=by
   obtain ⟨loop⟩:=observed_read_loop_exists profile initial a b pre answers two tail e same
   obtain ⟨read⟩:=loop.first_read_completion w protocols admitted
   exact investigation_conditional_noMixed_failure profile initial a b pre answers two tail e same w loop read protocols admitted
 
 /-- Construct the ORIGINAL memory field after proving its actual global
-guard false. The eight premises contain no memory-axiom field;final full
+guard false. These ordering premises contain no memory-axiom field;final full
 acceptance still requires all remaining original fields on this SAME graph. -/
 theorem investigation_memory_axioms_from_protocols
     (profile : MachineProfile) (initial : InitialMemory)
@@ -130,7 +130,7 @@ theorem investigation_memory_axioms_from_protocols
     (tail : ThreadCoord (geometry params) → Oracle)
     (e : ObservedExecution (kernel params profile initial))
     (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
-    (protocols : CausalityProtocolEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
+    (protocols : CausalityOrderingEvidence e w) (admitted : KernelAdmitted (kernel params profile initial)) :
     (w.graph e).toByteGraph.MemoryAxioms (w.graph e).po (w.cause e):=by
   intro noMixed
   exact False.elim (investigation_noMixed_failure_without_memory profile initial a b pre answers two tail e same w protocols admitted noMixed)
