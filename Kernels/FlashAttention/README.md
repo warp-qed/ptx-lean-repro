@@ -15,3 +15,5 @@
 Certificate.lean 导出 universal_correctness、joint_nonvacuity、correctness_and_nonvacuity、pre_satisfiable 和 empty_output_pre_satisfiable。全称正确性与逐 Pre 的联合非空洞性均保留原始 Pre/Post；不增加 correctOracle 等输入条件。入口参数没有 Oracle 模式或兼容回退。
 
 检查记录：[固定参数模型检查](../../References/flashattention-direct-parameter-check.json)。这些定理证明当前公共模型下的结果；完整论文模型的语义复核及其余 Kernel 迁移仍未完成。
+
+完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。

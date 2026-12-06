@@ -2454,5 +2454,15 @@
     "current_model_original_Post_counterexample_proved": true,
     "author_paper_or_hardware_counterexample_proved": false
   },
-  "updated_at_utc": "2026-12-06T03:37:08.757835+00:00"
+  "updated_at_utc": "2026-12-06T04:21:03.015863+00:00",
+  "source_module_admission": {
+    "record": "References/source-module-admission-check.json",
+    "stage": 1549,
+    "source_entries_checked": 10,
+    "exact_existing_program_identity": true,
+    "source_launch_constraints_checked": true,
+    "full_source_ABI_certified": false,
+    "changes_to_execution_or_Consistent": false,
+    "kernel_migrations_added": 0
+  }
 }

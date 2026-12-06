@@ -14,7 +14,7 @@ TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自�
 
 Hopper 已有 T=2 候选现已证明满足原 Pre、全部22项原始约束与统一 `Consistent ∧ Complete`，但违反原 Post：A/B全为1时应得到C[0,0]=32，该执行允许观察到0；合法完整观察域也已验证。**这是当前重建模型的已证明障碍，必须审查语义或源码对应，不能靠补引理解决。** 尚无作者实现、论文或硬件反例结论。见 [原 Post 障碍检查记录](References/hopper-current-model-post-obstruction-check.json)。
 
-WGMMA 的实际参与者、输入/issue 绑定与 collective control 均已验证。结果规则按原同步 guard 检查；当前候选的 guard 已证明不成立，不能把该条件命题当成矩阵数值正确性。完整 Consistent 仍待其余接受字段。
+WGMMA 的实际参与者、输入/issue 绑定与 collective control 均已验证。结果规则按原同步 guard 检查；当前候选的 guard 已证明不成立，不能把该条件命题当成矩阵数值正确性。已有 T=2 候选的全部接受字段已证明；这并不能恢复缺失的数值结论。
 
 
 - [各 Kernel 与目录结构](Kernels/README.md)
@@ -25,3 +25,5 @@ WGMMA 的实际参与者、输入/issue 绑定与 collective control 均已验�
 完整检查入口为 bash scripts/check.sh。检查采用精确源码及依赖复用，并对全部当前模块执行公理审计；源码哈希和范围见 validation.json 及 References 中的检查记录。
 
 已通过的9个 entry 包含额外的 TwoThreadAdd；对应论文8/9个 entry、6/7类应用，Hopper 仍未闭环。
+
+现有10份 PTX 已有 [单入口模块检查](References/source-module-admission-check.json)，各自的 `ModuleAdmissionProof.lean` 将版本、target、声明、参数地址与启动要求接到同一既有程序。该检查不增加已完成 Kernel 数量，不改变 Hopper 原 Post 障碍，也不宣称完整 ABI 或 ISA 认证。

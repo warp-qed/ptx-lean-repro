@@ -36,3 +36,5 @@ Pre 要求 counter 初值为 0、三个单元对齐、互不重叠且地址不�
 全称证明不预先固定任意候选执行的 ticket 顺序；0、1 是一致性规则推出的结果。构造见证选择一个具体顺序，用于证明模型并非空洞。
 
 以上结论及独立 Pre 可满足性已在当前直接参数模型下通过 Lean 检查，依赖仅为 propext、Classical.choice、Quot.sound。原 Pre/Post 与 PTX 保留。检查入口是 Proof.lean，源码哈希及检查范围见 [验证记录](../../References/simplemegakernel-direct-parameter-check.json)。论文来源与独立重建差异继续保存在本目录的 source.json、PAPER_AUDIT.md 等材料中。
+
+完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。

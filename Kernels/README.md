@@ -10,6 +10,7 @@
 | Ptx.lean | 通用 parser/exporter 生成的完整语法树，保留原始拼写和源码哈希。 |
 | Kernel.lean | 本 Kernel 的公共 PTX 模型实例、启动配置、内存布局和原始 Pre/Post。 |
 | SourceProof.lean 或相关来源证明 | 在 Lean 中检查源指令到模型指令的对应、准入与 ABI。 |
+| ModuleAdmissionProof.lean | 完整单入口模块的版本/target/声明/ABI 地址检查、与既有 program 的相等证明及源码启动要求。 |
 | DirectParameterProof.lean 或相关参数证明 | 证明入口参数从固定 host 字节读取，不依赖 Oracle。 |
 | Proof.lean 及其他专用证明文件 | 实际执行、循环不变式、内存值、同步、Observer、正确性和存在性。 |
 | Certificate.lean（如有） | 导入全部依赖并输出核心定理的公理依赖。 |

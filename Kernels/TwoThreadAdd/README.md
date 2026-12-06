@@ -34,3 +34,5 @@ Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定�
 \]
 
 上述结果已在统一直接参数模型下通过 Lean 检查，依赖仅为 propext、Classical.choice、Quot.sound；原 Pre/Post 和 PTX 保留。入口为 Proof.lean，源码哈希与范围见 [验证记录](../../References/twothreadadd-direct-parameter-check.json)。完整论文模型的覆盖与语义对应仍由项目总状态单独记录。
+
+完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。

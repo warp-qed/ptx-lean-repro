@@ -16,3 +16,5 @@
 Certificate.lean 导出全称正确性、逐 Pre 联合非空洞性、联合定理及 Pre 可满足性。旧参数 Oracle 恢复模块和见证 Oracle 参数头部已删除；没有增加 Pre 条件、缩小循环长度或改变 PTX。
 
 检查记录：[直接参数模型证书](../../References/moeexperts-direct-parameter-check.json)。完整论文模型及实际三阶段 MoE 组合的本轮验证仍未完成。
+
+完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。

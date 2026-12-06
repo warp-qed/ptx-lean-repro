@@ -1,0 +1,196 @@
+{
+  "checked_at_utc": "2026-12-06T04:21:03.015863+00:00",
+  "stage": 1549,
+  "full_model_complete": false,
+  "semantic_faithfulness_certified": false,
+  "scope": "Checked single flat-entry source module boundary; not full ISA/module ABI/runtime-layout certification",
+  "decoder": "Frontend/Module.lean:decodeSingleEntryModule",
+  "checks": [
+    "published pinned PTX language versions, declared target capabilities and address_size",
+    "explicit module globals and entry launch directives",
+    "parameter relocation names/widths/alignment/nonoverlap; supplied external shared symbol alignment",
+    "source instruction version/target features and actual backend admission",
+    "exact equality to each existing kernel program; source launch constraints match its geometry"
+  ],
+  "source_modules_checked": [
+    "TwoThreadAdd",
+    "SimpleMegakernel",
+    "ScalarMatmul",
+    "Elementwise",
+    "FlashAttention",
+    "AmpereTiledMatmul",
+    "HopperMatmul",
+    "MoERouting",
+    "MoEExperts",
+    "MoECombine"
+  ],
+  "kernel_certificates_unchanged": 9,
+  "actual_moe_sequence_certificate_unchanged": true,
+  "ordinary_oracle_and_all_22_constraints_unchanged": true,
+  "hopper_current_model_post_counterexample_retained": true,
+  "runtime_geometry_and_layout_correspondence_not_certified": true,
+  "source_metadata_not_added_to_Consistent": true,
+  "unsupported_source_forms": "Explicit rejection of multi-entry/device modules, nested scopes, unsupported storage/initializers, changing targets, unconnected entry attributes and unsupported instructions/qualifiers",
+  "source_scope_floor": {
+    "PTX": "6.0",
+    "SM": 70
+  },
+  "canonical_check": {
+    "rc": 0,
+    "seconds": 34.464565099217,
+    "commit": "pending_source_module_admission_commit",
+    "source_and_active_project_cache": "exact stage1549 checked sources",
+    "unapproved_axioms": [],
+    "finished_at_utc": "2026-12-06T04:20:27.359194+00:00"
+  },
+  "private_forward_check": {
+    "rc": 0,
+    "seconds": 203.07127175666392,
+    "source_snapshot_sha256": {
+      "Frontend/ModuleHeader.lean": "1da5820b71deb388fa6ffc2bfc78b92e1af3d3f17097afb68be808e635f7e1db",
+      "Frontend/LaunchDirectives.lean": "f993d9eedf710b81a866f35fba918eb1118c95f8f06b4a31cf10955923dbc6b3",
+      "Frontend/ModuleABI.lean": "ae29ba3abb7740695736f3d9792c921769501de463809cc23f9eb9c69c2657ea",
+      "Frontend/ModuleFeatures.lean": "3b5a856c713fd15f0f5bc5a81209c9c0faab9668f87ee5a41e410c10f18d5d14",
+      "Frontend/Module.lean": "510f233c19e9cd19035c10b8943805b0457c3fff87d3214fed845325bf1c0490",
+      "Tests/Frontend/ModuleAdmission.lean": "b22f55902747df7c3eff62f2128761e3e1cb9bb309d0dda188254988fb718466",
+      "Kernels/SimpleMegakernel/ModuleAdmissionProof.lean": "c91cb9283c360b391d4389171bdd098c1c98e6c78e6f62eee6733c02869bc4b8",
+      "Kernels/ScalarMatmul/ModuleAdmissionProof.lean": "c80e8d96c7cf14e4cc53d20c545ff2a12a64349decca5aa916f5e4c9aa073297",
+      "Kernels/Elementwise/ModuleAdmissionProof.lean": "ad4c5731e5302755142514c446c0ff41261200d10cb2a4ea4da3c3bd3c266849",
+      "Kernels/FlashAttention/ModuleAdmissionProof.lean": "b18facbe059647468419eea4691219fd4da6a755001e744571ccfafb2aea0806",
+      "Kernels/AmpereTiledMatmul/ModuleAdmissionProof.lean": "b9b77b1e12fed13441871f399b497751772fde0eb0a7fac38f209cb03f726d5e",
+      "Kernels/HopperMatmul/ModuleAdmissionProof.lean": "a9060b7075337b767474ef43fd572870e95b2fa75c2f8d711680a4490cf8fbae",
+      "Kernels/MoERouting/ModuleAdmissionProof.lean": "b411c00578f9df7d9006d4a12caffa42607b089344f9a7c674ed04a73593255b",
+      "Kernels/MoEExperts/ModuleAdmissionProof.lean": "23e32db35e99c4cc4186de09fcc20a4df319eb63031e6a179f090fb0d5d1dcff",
+      "Kernels/MoECombine/ModuleAdmissionProof.lean": "d4e867923197ca3e080987b23d3743c6966f9d43987f3f78f9cd3096bba48b14",
+      "Kernels/TwoThreadAdd/ModuleAdmissionProof.lean": "544422329b0c97d853eeb5bcafe686d4b4a6141907c441eaf6d103593aceb60a",
+      "Audit.lean": "6781a5a9b0381f626dc9b5881c145d8242b5074f92760a99eaf78e0dddf05602"
+    },
+    "phases": [
+      {
+        "source": "Frontend/ModuleHeader.lean",
+        "rc": 0,
+        "seconds": 3.2215248569846153
+      },
+      {
+        "source": "Frontend/LaunchDirectives.lean",
+        "rc": 0,
+        "seconds": 2.120250287465751
+      },
+      {
+        "source": "Frontend/ModuleABI.lean",
+        "rc": 0,
+        "seconds": 2.469740841537714
+      },
+      {
+        "source": "Frontend/ModuleFeatures.lean",
+        "rc": 0,
+        "seconds": 2.319847382605076
+      },
+      {
+        "source": "Frontend/Module.lean",
+        "rc": 0,
+        "seconds": 2.2698894692584872
+      },
+      {
+        "source": "Tests/Frontend/ModuleAdmission.lean",
+        "rc": 0,
+        "seconds": 11.394846173934639
+      },
+      {
+        "source": "Kernels/SimpleMegakernel/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 5.930677831172943
+      },
+      {
+        "source": "Kernels/ScalarMatmul/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 7.784665242768824
+      },
+      {
+        "source": "Kernels/Elementwise/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 6.7833173694089055
+      },
+      {
+        "source": "Kernels/FlashAttention/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 9.842480302788317
+      },
+      {
+        "source": "Kernels/AmpereTiledMatmul/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 7.2845546416938305
+      },
+      {
+        "source": "Kernels/HopperMatmul/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 38.9222325431183
+      },
+      {
+        "source": "Kernels/MoERouting/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 6.68338670860976
+      },
+      {
+        "source": "Kernels/MoEExperts/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 34.76614753808826
+      },
+      {
+        "source": "Kernels/MoECombine/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 21.075373173691332
+      },
+      {
+        "source": "Kernels/TwoThreadAdd/ModuleAdmissionProof.lean",
+        "rc": 0,
+        "seconds": 4.928916376084089
+      },
+      {
+        "source": "Audit.lean",
+        "rc": 0,
+        "seconds": 35.15872043464333
+      }
+    ],
+    "finished_at_utc": "2026-12-06T04:19:12.259897+00:00"
+  },
+  "proof_files": {
+    "Kernels/TwoThreadAdd/ModuleAdmissionProof.lean": "544422329b0c97d853eeb5bcafe686d4b4a6141907c441eaf6d103593aceb60a",
+    "Kernels/SimpleMegakernel/ModuleAdmissionProof.lean": "c91cb9283c360b391d4389171bdd098c1c98e6c78e6f62eee6733c02869bc4b8",
+    "Kernels/ScalarMatmul/ModuleAdmissionProof.lean": "c80e8d96c7cf14e4cc53d20c545ff2a12a64349decca5aa916f5e4c9aa073297",
+    "Kernels/Elementwise/ModuleAdmissionProof.lean": "ad4c5731e5302755142514c446c0ff41261200d10cb2a4ea4da3c3bd3c266849",
+    "Kernels/FlashAttention/ModuleAdmissionProof.lean": "b18facbe059647468419eea4691219fd4da6a755001e744571ccfafb2aea0806",
+    "Kernels/AmpereTiledMatmul/ModuleAdmissionProof.lean": "b9b77b1e12fed13441871f399b497751772fde0eb0a7fac38f209cb03f726d5e",
+    "Kernels/HopperMatmul/ModuleAdmissionProof.lean": "a9060b7075337b767474ef43fd572870e95b2fa75c2f8d711680a4490cf8fbae",
+    "Kernels/MoERouting/ModuleAdmissionProof.lean": "b411c00578f9df7d9006d4a12caffa42607b089344f9a7c674ed04a73593255b",
+    "Kernels/MoEExperts/ModuleAdmissionProof.lean": "23e32db35e99c4cc4186de09fcc20a4df319eb63031e6a179f090fb0d5d1dcff",
+    "Kernels/MoECombine/ModuleAdmissionProof.lean": "d4e867923197ca3e080987b23d3743c6966f9d43987f3f78f9cd3096bba48b14"
+  },
+  "primary_reference": {
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+    "sections": [
+      "11.1.1",
+      "11.1.2",
+      "11.4.2",
+      "11.4.3",
+      "13 Release History; instruction-specific PTX/target notes"
+    ],
+    "cached_document_sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed"
+  },
+  "source_audit": {
+    "rc": 0,
+    "checked_at_utc": "2026-12-06T04:20:42.090841+00:00",
+    "command": "bash scripts/run.sh python3 Frontend/audit_sources.py",
+    "observed_stdout": [
+      "Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.",
+      "Current portable certificate source closures match: 10 (includes composition).",
+      "Full paper-model coverage: INCOMPLETE; kernels migrated: 9"
+    ],
+    "tool_exit_code": 0,
+    "audit_script_sha256": "5719a4e8c2c695a9f79ec708873b39e2d580792ef7127dfea39bfca730c8a34b",
+    "source_snapshot": "stage1549-frozen-manifest.json"
+  },
+  "project_theorem_declarations_audited": 21323,
+  "exact_source_and_transitive_dependency_cache_reuse": true,
+  "empty_cache_rebuild": false
+}

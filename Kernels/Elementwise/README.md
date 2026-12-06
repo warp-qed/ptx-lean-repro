@@ -20,3 +20,5 @@ Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，
 6. [NonvacuityProof.lean](NonvacuityProof.lean) 对每个原 Pre 构造真实执行。Oracle 只提供普通 X 读取；参数由固定字节读取。再证明同一图上的全部 22 项组件和完成性，得到 joint_nonvacuity。
 
 [Certificate.lean](Certificate.lean) 同时检查上述全称正确性、逐 Pre 联合非空洞性及独立 Pre 可满足性。公理依赖仅为 propext、Classical.choice、Quot.sound。源码哈希及检查范围见 [验证记录](../../References/elementwise-direct-parameter-check.json)；完整论文模型与 ISA 语义对应仍由项目总状态另行记录。
+
+完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。

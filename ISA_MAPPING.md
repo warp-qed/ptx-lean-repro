@@ -40,3 +40,7 @@
 §8.9.4 的 API 同步对应 Completion、Observation 与 Sequential；实际 MoE 三阶段以 observe 交接 global 字节。tensormap 的跨 launch 例外不能当作普通 API acquire 消除。
 
 论文明确省略 NTA / Fence-SC 公理，不因此省略 sc 同步关系。ISA 中而当前未实现的指令/协议、完整 target/module/ABI 校验及参数解释缺口另外记录；编译通过不认证这些差异。作者源码身份、UB-freedom 与硬件/编译器假设见 [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md)。
+
+## 已连接的单入口模块检查
+
+[ModuleHeader](Frontend/ModuleHeader.lean)、[LaunchDirectives](Frontend/LaunchDirectives.lean)、[ModuleABI](Frontend/ModuleABI.lean)、[ModuleFeatures](Frontend/ModuleFeatures.lean) 与 [Module](Frontend/Module.lean) 对应固定规范 §11.1.1–11.1.3、§11.4.2–11.4.3、发布历史表71及各指令 PTX/Target ISA Notes。所有现有10个源入口已证明解码成既有 program，并核对源码线程要求。未知/未发布版本、错误架构专用能力、歧义或无效参数地址及未接通模块形式显式拒绝。运行时布局与硬件限制仍需另行对应；这不是整个 ISA 的准入认证。见 [实际检查记录](References/source-module-admission-check.json)。

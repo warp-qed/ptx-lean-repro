@@ -16,3 +16,5 @@ Kernel.lean 使用公共 PTX 指令和内存模型。三个指针及 N 由固定
 Certificate.lean 汇集全称正确性、逐 Pre 联合非空洞性、Pre 可满足性及 frame。入口参数的旧 Oracle 实现已删除；原始 PTX、Pre/Post 和公共内存约束未削弱。
 
 检查记录：[直接参数模型证书](../../References/moerouting-direct-parameter-check.json)。完整论文模型及 MoE 顺序组合的新一轮端到端检查仍未完成。
+
+完整模块入口检查见 [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean)：`ModuleAdmission.module_decoded` 证明版本、target、地址宽度、声明、参数地址及源指令检查后仍得到既有 `program`；`exact_program` 保留同一程序，`source_launch_compatible` 核对实际启动满足源码线程要求。它不增加 Kernel 正确性结论，也不替代运行时布局、硬件限制或作者源码对应审核。检查记录见 [source-module-admission-check.json](../../References/source-module-admission-check.json)。

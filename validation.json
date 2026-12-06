@@ -2,7 +2,7 @@
   "schema_version": 4,
   "host": "hina",
   "status": "checked_direct_parameters_and_Hopper_operational_execution_without_Consistent",
-  "updated_at_utc": "2026-12-06T03:37:08.757835+00:00",
+  "updated_at_utc": "2026-12-06T04:21:03.015863+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -214,7 +214,7 @@
     "missing_or_malformed": "fault"
   },
   "source_audit": {
-    "stage": 1540,
+    "stage": 1549,
     "rc": 0,
     "scope": "fresh no-placeholder/pin/AST check;10 unchanged portable closures (9 kernels+actual MoE)"
   },
@@ -305,13 +305,13 @@
       ]
     },
     "latest_checked_extension": {
-      "stage": 1540,
-      "record": "References/hopper-current-model-post-obstruction-check.json",
+      "stage": 1549,
+      "record": "References/source-module-admission-check.json",
       "canonical_rc": 0,
       "exact_source_dependency_reuse": true,
-      "new_Lean_modules": 2,
-      "changed_existing_Lean": "Audit.lean only; all prior source/proof/semantic definitions unchanged",
-      "theorem_declarations_audited": 21158
+      "new_Lean_modules": 16,
+      "changed_existing_Lean": "Audit.lean only; prior source/proof/semantic definitions unchanged",
+      "theorem_declarations_audited": 21323
     }
   },
   "hopper_operational_execution_record": "References/hopper-operational-execution-check.json",
@@ -379,5 +379,15 @@
     "arbitrary_original_Pre_joint_nonvacuity": false,
     "current_model_original_Post_counterexample_proved": true,
     "author_paper_or_hardware_counterexample_proved": false
+  },
+  "source_module_admission": {
+    "record": "References/source-module-admission-check.json",
+    "stage": 1549,
+    "source_entries_checked": 10,
+    "exact_existing_program_identity": true,
+    "source_launch_constraints_checked": true,
+    "full_source_ABI_certified": false,
+    "changes_to_execution_or_Consistent": false,
+    "kernel_migrations_added": 0
   }
 }

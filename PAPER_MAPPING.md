@@ -42,3 +42,5 @@ MMA 与 ldmatrix 是论文 Ampere 应用的必要依赖，见 [ISA_MAPPING.md](I
 论文 §3.3、§5.4 明确省略 NTA 与 Fence-SC 公理；当前也未添加它们，sc 产生的同步仍存在。§3.5 的 Cluster Launch Control 描述明确未形式化，不计为原论文 Lean 已完成机制。§3.2 的实数抽象及 §5.3 的外部 UB-freedom/编译器/硬件假设亦保留。
 
 当前额外未完成的准入、前端/ABI/目标检查、固定参数与规范的完整对应、访问粒度复核、受限 proxy 和 Hopper 应用闭环，均不是论文授权的省略。它们继续记录为未完成，不能因为构建通过而消除。
+
+完整单入口源码边界现由 [Frontend/Module.lean](Frontend/Module.lean) 及各 Kernel 的 `ModuleAdmissionProof.lean` 检查，证明检查后的程序等于原有程序。论文作者的81个形式清单及原始应用源码仍不可用，因此这不等于逐项作者实现对齐；Hopper 的当前模型 Post 障碍保留。

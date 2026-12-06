@@ -1,3 +1,17 @@
+import Tests.Frontend.ModuleAdmission
+import Kernels.SimpleMegakernel.ModuleAdmissionProof
+import Kernels.ScalarMatmul.ModuleAdmissionProof
+import Kernels.Elementwise.ModuleAdmissionProof
+import Kernels.FlashAttention.ModuleAdmissionProof
+import Kernels.AmpereTiledMatmul.ModuleAdmissionProof
+import Kernels.HopperMatmul.ModuleAdmissionProof
+import Kernels.MoERouting.ModuleAdmissionProof
+import Kernels.MoEExperts.ModuleAdmissionProof
+import Kernels.MoECombine.ModuleAdmissionProof
+import Kernels.TwoThreadAdd.ModuleAdmissionProof
+import Frontend.Module
+import Frontend.ModuleABI
+import Frontend.ModuleHeader
 import Kernels.HopperMatmul.ObservationDomainProof
 import Kernels.HopperMatmul.DescriptorBootstrapPostObstructionProof
 import Kernels.HopperMatmul.DescriptorBootstrapAcceptanceProof
