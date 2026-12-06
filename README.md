@@ -10,9 +10,9 @@
 
 TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自的 Kernel.lean 和 Proof.lean。旧局部解释器与对应的片段导出器已移除。
 
-实际 MoE 三阶段顺序组合已通过本轮检查，见 References/moepipeline-direct-parameter-check.json。Hopper 已构造原始 Pre 下任意 T 的完整实际执行，包括输出和 ret；已证明候选 Complete 且 FaultFree，尚未证明同一候选的 Consistent、矩阵 Post 或联合非空洞性。已验证异步组件保留；完整回归通过前，不将专项检查描述为整个项目已完成。
+实际 MoE 三阶段顺序组合已通过本轮检查，见 References/moepipeline-direct-parameter-check.json。Hopper 已构造原始 Pre 下任意 T 的完整实际执行，包括输出和 ret；已证明任意 T 候选 Complete 且 FaultFree；已有 T=2 诊断候选进一步通过完整 Consistent，矩阵 Post 和逐原 Pre 的联合非空洞性仍未完成。已验证异步组件保留；完整回归通过前，不将专项检查描述为整个项目已完成。
 
-Hopper 的已有 T=2 诊断候选已在同一具体见证上检查全部八项原始因果协议，并独立证明全局 noMixed 条件不成立。原内存约束与 WGMMA 结果规则是受该条件保护的命题；此处验证这些命题并不能提供矩阵乘法的数值等式。最终22项接受条件仍缺其他8项，尚无完整 Consistent、有效反例或 Hopper 矩阵 Post。见 [原始协议与 guard 检查记录](References/hopper-original-protocol-witness-check.json)。
+Hopper 的已有 T=2 诊断候选已在同一具体见证上验证全部原始22项接受条件及统一 `Consistent ∧ Complete`，并独立证明实际全局 noMixed guard 不成立。受该条件保护的原内存约束和 WGMMA 结果命题不能据此提供数值等式。下一步审查重建源码、描述符读取、全局 guard 与论文 UB 条件的对应；尚无矩阵 Post 失败、作者/硬件反例或 Hopper 端到端正确性结论。见 [完整候选接受检查记录](References/hopper-full-acceptance-witness-check.json)。
 
 WGMMA 的实际参与者、输入/issue 绑定与 collective control 均已验证。结果规则按原同步 guard 检查；当前候选的 guard 已证明不成立，不能把该条件命题当成矩阵数值正确性。完整 Consistent 仍待其余接受字段。
 

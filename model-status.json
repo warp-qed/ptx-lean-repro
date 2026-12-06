@@ -314,7 +314,7 @@
     "entry": "Kernels/MoEPipeline/Certificate.lean"
   },
   "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
-  "note": "Direct immutable host entry parameters only; no Oracle fallback. Nine kernel certificates and actual MoE composition remain checked with unchanged source closures. Hopper now has actual arbitraryT Complete/FaultFree operational candidates under original Pre; same-candidate Consistent and matrix Post remain unproved. Entire current source tree audited with exact-source dependency reuse.",
+  "note": "Direct immutable host entry parameters only; no Oracle fallback. Nine kernel certificates and actual MoE composition retain unchanged checked source closures. Hopper arbitraryT originalPre operational Complete/FaultFree candidates are preserved; the SAME existing T2 diagnostic now satisfies ALL22 ORIGINAL constraints and unified ConsistentComplete with independently derived global noMixed guard failure. Matrix Post and arbitrary-originalPre joint nonvacuity remain unproved; full paper/ISA fidelity remains uncertified. Exact-source dependency reuse, not empty-cache rebuild.",
   "components": [
     {
       "name": "unbounded relational paths",
@@ -2360,11 +2360,11 @@
     "basis_stage": 1278,
     "nine_ported_witness_helpers_revalidation_pending": false,
     "remaining": [
-      "global noMixed bootstrap without circular descriptor-value assumptions",
-      "actual own completion phase and consumer wait correspondence",
+      "Resolve accepted originalPreT2 diagnostic with failed global noMixed guard by paper/source/ISA semantic review; do not assume correct Oracle or strengthen Pre",
+      "actual own completion phase and consumer wait correspondence for arbitrary T",
       "shared read RF/value/untaint and safe stage reuse",
       "all-slice numerical accumulation and Observer Post",
-      "per-originalPre all22 joint consistency witness for the constructed Complete candidate"
+      "per-originalPre full22 joint witness for arbitrary T"
     ],
     "partial_proof_basis_revalidated_stage": 1323,
     "actual_original_pre_first_compute_prefix_checked": true,
@@ -2374,7 +2374,8 @@
     "actual_output_and_ret_checked": true,
     "full_Consistent_Complete_joint_witness": false,
     "operational_execution_record": "References/hopper-operational-execution-check.json",
-    "actual_T2_mbarrier_protocol_checked": true
+    "actual_T2_mbarrier_protocol_checked": true,
+    "T2_diagnostic_Consistent_Complete": true
   },
   "current_remaining_priorities": [
     "Close Hopper original Post and per-originalPre joint witness using preserved TMA/WGMMA mechanisms; investigate and repair any demonstrated core semantic error.",
@@ -2388,13 +2389,13 @@
     "References/reviews/public-model-module-audit.json"
   ],
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "checked_original8_same_witness_and_actual_guard_failure_without_full22_or_Consistent",
-    "record": "References/hopper-descriptor-bootstrap-check.json",
+    "status": "checked_all_original22_and_unified_Consistent_Complete_same_T2_candidate_guard_false",
+    "record": "References/hopper-full-acceptance-witness-check.json",
     "actual_same_candidate_physical_conflict": true,
-    "race_proved": false,
-    "all22_consistency_proved": false,
+    "race_proved": true,
+    "all22_consistency_proved": true,
     "counterexample_proved": false,
-    "remaining": "Construct remaining8 ORIGINALacceptance fields on SAME witness;then determine full Consistent admission and audit reconstruction/PTX/paper correspondence. No validcounterexample/HopperPost claim yet.",
+    "remaining": "Candidate acceptance is closed. Audit reconstructed source/descriptor semantics/global guard and paper UB assumptions; mathematical Post failure and fidelity are not certified.",
     "kernel_migration_count_unchanged": true,
     "forward_base_excluded_under_original_constraints": true,
     "forward_bulk_publication_excluded": true,
@@ -2412,31 +2413,41 @@
     "computed_guard_failure_on_actual8_protocol_candidate_proved": true
   },
   "hopper_core_witness": {
-    "record": "References/hopper-original-protocol-witness-check.json",
-    "previous_record": "References/hopper-wgmma-group-witness-check.json",
-    "checked_at_utc": "2026-12-06T02:35:04.613848+00:00",
+    "record": "References/hopper-full-acceptance-witness-check.json",
+    "previous_record": "References/hopper-original-protocol-witness-check.json",
+    "checked_at_utc": "2026-12-06T03:11:52.962938+00:00",
     "same_graph_fields": [
+      "hardwarePlacement",
+      "faultFree",
+      "ownership",
       "programPoints",
       "asyncIdentities",
+      "asyncSlots",
+      "readsFromEndpoints",
+      "coherenceEndpoints",
       "scStructure",
+      "proxyFenceForms",
+      "fullBarrierArrivals",
+      "fullBarrierReturns",
       "barriers",
       "mbarriers",
       "mbarrierSerialization",
       "bulkCompletion",
-      "wgmma"
+      "copyMBarrierCompletion",
+      "shuffles",
+      "mma",
+      "ldMatrix",
+      "wgmma",
+      "memory"
     ],
-    "concrete_mbarrier_history": true,
-    "complete_MBarrierProtocol": true,
-    "mbarrierSerialization": true,
     "all_eight_protocols": true,
-    "all_22_constraints": false,
+    "all_22_constraints": true,
+    "diagnostic_Consistent_Complete": true,
     "Hopper_migration_complete": false,
-    "bulkCompletion": true,
-    "WgmmaGroupRules": true,
-    "Wgmma_collectiveControls": true,
-    "Wgmma_result": true,
-    "original_MemoryAxioms_predicate": true,
     "actual_global_guard_failure": true,
-    "EnabledMemoryLaws": false
-  }
+    "EnabledMemoryLaws": false,
+    "original_matrix_Post": false,
+    "arbitrary_original_Pre_joint_nonvacuity": false
+  },
+  "updated_at_utc": "2026-12-06T03:11:52.962938+00:00"
 }

@@ -1,6 +1,6 @@
 # HopperMatmul：双缓冲 TMA / WGMMA 矩阵乘
 
-本目录是论文 Hopper 应用的独立源码重建。当前已证明：任何给定的实际 Complete 执行，都能分解为完整入口、初始预取、任意有限次轮询与迭代、条件填充、输出写回和 ret 的真实执行轨迹；并已开始连接统一一致性见证。尚未完成整个 GEMM 的全称 Post、逐 Pre 同图非空洞性和最终 Observer。
+本目录是论文 Hopper 应用的独立源码重建。当前已证明：任何给定的实际 Complete 执行，都能分解为完整入口、初始预取、任意有限次轮询与迭代、条件填充、输出写回和 ret 的真实执行轨迹；已有 T=2 诊断执行的全部22项约束和统一 Consistent/Complete 现已接合。尚未完成整个 GEMM 的全称 Post、逐 Pre 同图非空洞性和最终 Observer。
 
 ## 计算与线程映射
 
@@ -298,3 +298,14 @@ WGMMA 完整协议还要求 collectiveControls 和受实际同步条件保护的
 现在可以先独立建立排序证据，再证明实际 noMixed guard 不成立，最后验证原本受该 guard 保护的 WGMMA 结果命题及 MemoryAxioms。**这不是矩阵正确性：** guard 为 false 时，条件命题不能提供所需结果等式或启用内存规律。静态 launch admission 由 [AdmissionProof](AdmissionProof.lean) 从实际源码、固定几何与地址窗口推导，不向 Pre 增加条件。
 
 仍需同一图上的 hardwarePlacement、ownership、asyncSlots、proxyFenceForms、copyMBarrierCompletion、shuffles、mma、ldMatrix 八项接受字段。因此当前没有完整 Consistent 或有效模型反例，更没有证明该重构等同作者原实现、PTX硬件行为，或完成 Hopper 矩阵 Post。下一步先完成这些实际源码义务，再据完整接受结果审查建模与论文的对应关系。详见 [原始协议与 guard 检查记录](../../References/hopper-original-protocol-witness-check.json)。
+
+## 当前结论：同一诊断执行的完整接受已验证
+
+上述阶段说明记录了证明逐步接入的范围；本节给出当前结论。此前同一原 Pre 的 T=2 执行、同一 `diagnosticHistoryWitness` 现已通过**原始22项 CandidateConstraints、静态准入及统一 Consistent ∧ Complete**。原解释器、PTX、Pre/Post 和所有接受条件定义均未修改；没有新增预期读值、正确 Oracle、noMixed 或 UBFree 假设。
+
+1. [SourceEventFrameBaseProof](SourceEventFrameBaseProof.lean) 及 Entry/Loop/Output/Graph 证明覆盖完整实际事件图的内存 issuer、proxy fence 形式及实际未使用指令。原硬件位置读取、shuffle、MMA、ldmatrix 协议在证明事件缺席后解除；WGMMA 并未排除。此处只检查已有观察事件的元数据，没有新增观察值或存在性证明。
+2. [DescriptorBootstrapCopyMBarrierProtocolProof](DescriptorBootstrapCopyMBarrierProtocolProof.lean) 验证原七项 copy-mbarrier 协议。实际 source issue 不属于 copyMBarrier；整个 mbarrier 事件清单排除异步 arrive 和内部 expectArrival，没有遗漏 provenance 字段。
+3. [SourceSlotIdentityEntryProof](SourceSlotIdentityEntryProof.lean) 及 Loop/Output/Graph 维护所有真实异步事件标识唯一。通用 TMA 证明保留数据读 slot=2i+1、写 slot=2i+2、完成 slot=2N+1；描述符读取为独立 agent1/slot0。WGMMA 共享 A 读取使用0–7，B使用8+i；不同实际动态指令和不同逻辑线程分离其标识。投影列表仅用于证明没有重复，不生成内存因果边。
+4. [DescriptorBootstrapAcceptanceProof](DescriptorBootstrapAcceptanceProof.lean) 的 `investigation_original_candidate_constraints` 组装同一见证的原22项；`investigation_actual_consistent_complete` 给出统一接受及完成结论。此前独立证明的实际全局 noMixed guard 失败仍成立，因此原条件内存公理和结果命题虽然满足，却不能启用内存规律或推出矩阵等式。
+
+这解决了“是否只是漏查了其他协议”这一义务，尚未解决 Hopper 数值证明。当前不能宣称作者实现、论文或硬件有错，也未构造矩阵 Post 失败的完整结论。接下来优先审查重建源码（68条）与论文应用（98条）的差异、普通描述符读取和全局混合尺寸 guard，以及论文 UB 条件的适用位置；不通过加强 Pre、固定描述符读值或增加模型约束绕过问题。九个已迁移 Kernel 和实际三阶段 MoE 组合保持不变。详见 [完整接受检查记录](../../References/hopper-full-acceptance-witness-check.json)。
