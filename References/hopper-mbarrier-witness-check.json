@@ -1,0 +1,173 @@
+{
+  "status": "checked_actual_two_object_mbarrier_history_and_complete_original_object_protocol_on_same_partial_witness",
+  "checked_at_utc": "2026-12-06T00:40:08.964835+00:00",
+  "host": "hina",
+  "lean_version": "4.35.0",
+  "previous_published_commit": "9a8d9ec00891174e039595974af433501a81c6c6",
+  "scope": "Existing original-Pre T=2 diagnostic candidate only; exact whole-source/observed-graph inventory,concrete two-object histories and full MBarrierProtocol. Not all-T joint consistency,base compatibility,bulk/WGMMA or Post.",
+  "same_graph_original_protocol_fields_constructed": [
+    "programPoints",
+    "asyncIdentities",
+    "scStructure",
+    "barriers",
+    "mbarriers"
+  ],
+  "remaining_eight_protocol_fields": [
+    "mbarrierSerialization",
+    "bulkCompletion",
+    "wgmma"
+  ],
+  "all_eight_causality_protocol_fields_proved": false,
+  "all_original_22_constraints_proved": false,
+  "concrete_witness": "HopperMatmul.DescriptorBootstrap.diagnosticHistoryWitness",
+  "joint_theorem": "HopperMatmul.DescriptorBootstrap.investigation_five_protocol_fields",
+  "mbarrier_protocol": "HopperMatmul.DescriptorBootstrap.investigation_mbarrier_protocol",
+  "mbarrier_history": "HopperMatmul.DescriptorBootstrap.diagnosticMBarrierMatching",
+  "physical_objects": [
+    {
+      "allocation": 6,
+      "offset": 4608
+    },
+    {
+      "allocation": 6,
+      "offset": 4616
+    }
+  ],
+  "sites_per_object": 132,
+  "whole_observed_graph_mbarrier_records": 264,
+  "history_operations": [
+    "init.v0 count1",
+    "arrive1 + expect_tx2304 (atomic combined update)",
+    "actual own A complete_tx2240",
+    "actual own B complete_tx64",
+    "128 actual successful primary parity0 waits"
+  ],
+  "actual_source_clocks": {
+    "initialize": [
+      8,
+      9
+    ],
+    "arrive": [
+      13,
+      16
+    ],
+    "stage0_copy_issues": [
+      14,
+      15
+    ],
+    "stage1_copy_issues": [
+      17,
+      18
+    ],
+    "stage0_waits": {
+      "producer": 33,
+      "consumer": 24
+    },
+    "stage1_waits": {
+      "producer": 58,
+      "consumer": 49
+    }
+  },
+  "actual_descriptor_query_indices": [
+    0,
+    561,
+    578,
+    579
+  ],
+  "loop_Oracle_suffix_begins": 580,
+  "protocol_fields_checked": [
+    "uniqueHistory",
+    "covers",
+    "entries",
+    "initial",
+    "transition",
+    "programOrder",
+    "tokenOrigin",
+    "primaryReuseWait"
+  ],
+  "source_inventory": "All actual origins retained; no unlisted/duplicate completions or waits. Exact producer prefill and both real inactive-refill iterations through output/ret,all128threads,observer/boundary absence.",
+  "ordering_scope": "Only opaque atomic-object serialization. Lane enumeration does not order ordinary memory;PO preservation is proved from source program points. Full BC compatibility remains an explicit unproved field.",
+  "ordinary_descriptor_Oracle_unchanged": true,
+  "direct_immutable_host_ld_param_unchanged": true,
+  "original_Pre_Post_PTX_and_all_semantic_acceptance_definitions_unchanged": true,
+  "old_9_kernel_certificates_and_actual_MoE_source_closures_unchanged": true,
+  "portable_closures_checked": 10,
+  "new_async_tests": 0,
+  "new_Observer_proofs": 0,
+  "new_execution_Oracle_or_program_branches": 0,
+  "migrated_kernels": 9,
+  "Hopper_original_matrix_Post_proved": false,
+  "Hopper_per_original_Pre_joint_nonvacuity_proved": false,
+  "diagnostic_Consistent_proved": false,
+  "actual_model_paper_or_hardware_counterexample_proved": false,
+  "whole_model_complete": false,
+  "semantic_faithfulness_certified": false,
+  "terminal_private_stage": 1463,
+  "positive_delta_stages": [
+    1437,
+    1438,
+    1439,
+    1440,
+    1441,
+    1442,
+    1443,
+    1445,
+    1446,
+    1448,
+    1450,
+    1453,
+    1455,
+    1456,
+    1458,
+    1460,
+    1461,
+    1463
+  ],
+  "validation_method": "Serial remote Lean with exact-source AND transitive-dependency cache reuse; changed/new modules plus whole imported theorem axiom audit;canonical active-cache revalidation.Not an empty-cache rebuild.",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unapproved_axioms": [],
+  "theorem_declarations_audited": 20523,
+  "timeout_seconds_per_module": 1800,
+  "lean_threads": 1,
+  "virtual_memory_MiB": 16384,
+  "canonical_revalidation": {
+    "rc": 0,
+    "seconds": 34.471853878349066,
+    "commit": "pending_actual_mbarrier_history_protocol_commit",
+    "source_and_active_project_cache": "exact stage1463 checked sources",
+    "unapproved_axioms": [],
+    "finished_at_utc": "2026-12-06T00:37:15.963545+00:00",
+    "receipt_sha256": "3c390c7190ea7c2c04d7a2bf16ba07e6f471adf66523c43fdbcf2829563e5dae"
+  },
+  "source_audit": {
+    "rc": 0,
+    "output": "Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.\nCurrent portable certificate source closures match: 10 (includes composition).\nFull paper-model coverage: INCOMPLETE; kernels migrated: 9"
+  },
+  "source_sha256": {
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierProtocolProof.lean": "d312f62139ba4fab0bf6717e869548f2d1cdb6618cd1c61d85292a1452033d4c",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierMatching.lean": "2fc13f18f1347cc43e534632f28741eea10bf85ca4f54772fefb404d98380754",
+    "Kernels/HopperMatmul/DescriptorBootstrapPrefillTraceProof.lean": "f0acb9f375af1b58546188030ad358adb7b0371ed82afb96ddb57c8b31f81cde",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierLifeProof.lean": "72411f2c010cad9a5209b6b3d9a18f0f21253f59f88ca8e70a97a940a4fa8a4f",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierTraceProof.lean": "4bb13336875784fc72c74b68e27416db5d6a3038533298a487cc2515d5bf3f15",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierRecordProof.lean": "b504a56287c2871796bfc7371769898cce0c4211d2a468b38eddedf4c03fd9db",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierPrefixProof.lean": "b2e96b8ce8476b5c721fba3bab5321dfd78c51c17319dc345390433866512a93",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierSiteProof.lean": "3b8f1f2191c1e525fe22c3e0b88d76a91b282bf8604992ce5f1605a3e5d2681d",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierArrivalProof.lean": "2f9b44ca7ebf768157cf67ad84ac05c32aa549a7b193debbb3d52c1ca5a548dd",
+    "Kernels/HopperMatmul/MBarrierProjectionLoopProof.lean": "71d5b66b8e7d146c22675e401d30ad55e6fe0a3fa91cfeca8666ba9281850107",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierProgramOrderProof.lean": "2e215955a82a81e4ffa4fe77a47fb951125f96159f36b42e119c921067dbf080",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierEntryProof.lean": "36368a7785162f9cbe9cef2e4e65ffe86b7c767a0a243d45afe0c9fc5bb442fb",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierGraphProof.lean": "a12fd6df5313694268a638ea3d8d7acb08cdf4384168ebbf17cddeb58623b034",
+    "Kernels/HopperMatmul/DescriptorBootstrapOwnedCompletionsProof.lean": "bcf687c7e36847e8e16cee04a8151e57e8800b76aac1b2ac09c8df6a0d951d6e",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierHistoryProof.lean": "f358041fe7cef28dfde19cc7d991e8269683b163550e9d117b8f30e429f9f54c",
+    "Kernels/HopperMatmul/DescriptorBootstrapMBarrierSiteIdentityProof.lean": "96f58d77432f24906a57cd1ab1fd6bedff0d1d56e7b6fbbe0cfba46aa77a868b",
+    "Kernels/HopperMatmul/MBarrierProjectionEntryProof.lean": "abf5993c198a4d24d8476c77fc939064ab6b35fa829f6b4c3e5699d74cee17dd",
+    "Common/PTX/EventIndexRules.lean": "3f308ae46038c8beb8c822e17d5bec9576c767607f5c645a00dd373fdc90a99d",
+    "Common/PTX/MBarrierProjectionRules.lean": "9fb783c2eb27455f1ee7e212e46caa524fce3490811f50f4585536e8231ba02d",
+    "Common/PTX/MBarrierProjectionIdentityRules.lean": "45f8e956ef56f1633de75c25a77f9c4b4a4a7fb17555c58a98f7c3b77b4a302b",
+    "Audit.lean": "611a5be848abd58aaa4b0352582cc28d038c92f8785f5bc46cebe80ac4692f12"
+  }
+}

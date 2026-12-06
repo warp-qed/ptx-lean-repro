@@ -12,7 +12,7 @@ TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自�
 
 实际 MoE 三阶段顺序组合已通过本轮检查，见 References/moepipeline-direct-parameter-check.json。Hopper 已构造原始 Pre 下任意 T 的完整实际执行，包括输出和 ret；已证明候选 Complete 且 FaultFree，尚未证明同一候选的 Consistent、矩阵 Post 或联合非空洞性。已验证异步组件保留；完整回归通过前，不将专项检查描述为整个项目已完成。
 
-Hopper 的已有 T=2 诊断候选现已在同一显式见证上检查程序点唯一性、异步标识、SC 结构和完整 CTA barrier 四项原协议。mbarrier、bulk completion、WGMMA 及其他接受字段仍需构造，尚无完整 Consistent 或矩阵 Post；见 [共同见证记录](References/hopper-core-witness-check.json)。
+Hopper 的已有 T=2 诊断候选现已在同一具体见证上检查程序点唯一性、异步标识、SC 结构、完整 CTA barrier 和 MBarrierProtocol，并构造两个真实 mbarrier 对象的完整历史。完整 base causality 兼容、bulk completion、WGMMA 及其他接受字段仍待验证，尚无完整 Consistent 或矩阵 Post；见 [mbarrier 见证记录](References/hopper-mbarrier-witness-check.json)。
 
 - [各 Kernel 与目录结构](Kernels/README.md)
 - [公共模型](Common/PTX.lean)

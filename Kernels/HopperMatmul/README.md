@@ -227,4 +227,29 @@ EarlyOrderProof 保留 PO、API kernelStart、复制身份、复制读写及 WGM
 
 [DescriptorBootstrapWitnessIdentityProof](DescriptorBootstrapWitnessIdentityProof.lean) 的 diagnosticWitness_four_protocol_fields 在**同一个见证**上组合程序点唯一性、AsyncIdentityRules、SCStructure 和 FullCTABarrierRules；还证明所有实际 CTA arrival/return 都使用完整 CTA 形式。
 
-**尚未完成：** mbarrier 历史及其因果兼容、bulk completion、完整 WGMMA 协议，以及原 22 项接受条件的其他剩余字段。mbarrier matching 仍是未解决的输入，故这四项不能替代完整八项协议或 Consistent。Hopper 全称矩阵 Post、逐原 Pre 的联合非空洞性和模型/论文/硬件反例均未得到证明。检查范围与源码哈希见 [共同见证检查记录](../../References/hopper-core-witness-check.json)。
+**该阶段的边界：** 上述四项本身不能替代完整八项协议或 Consistent。随后已按下节构造实际 mbarrier 历史并验证完整对象协议；其完整 base causality 兼容、bulk completion、WGMMA 和原 22 项中的其他剩余字段仍未完成。Hopper 全称矩阵 Post、逐原 Pre 的联合非空洞性和模型/论文/硬件反例均未得到证明。检查范围与源码哈希见 [共同见证检查记录](../../References/hopper-core-witness-check.json)。
+
+## 实际 mbarrier 历史与完整对象协议
+
+[DescriptorBootstrapMBarrierProtocolProof](DescriptorBootstrapMBarrierProtocolProof.lean) 的 investigation_mbarrier_protocol 已在已有原 Pre 的 T=2 诊断候选上验证完整 MBarrierProtocol。diagnosticHistoryWitness 将该具体历史放入此前同一组关系与 CTA 匹配；investigation_five_protocol_fields 联合验证程序点、异步标识、SC、CTA 和 mbarrier 五项原协议。
+
+这里先证明整个执行实际发出了什么，再构造对象历史：
+
+1. [PrefillTraceProof](DescriptorBootstrapPrefillTraceProof.lean) 和 [OwnedCompletionsProof](DescriptorBootstrapOwnedCompletionsProof.lean) 保留同一源程序的四次真实传输及各自 issue/complete-tx；实际 issue 时钟为 14、15、17、18，描述符查询为 0、561、578、579。
+2. [MBarrierTraceProof](DescriptorBootstrapMBarrierTraceProof.lean) 与 [MBarrierGraphProof](DescriptorBootstrapMBarrierGraphProof.lean) 给出全部线程到最终 observed graph 的完整记录清单，并证明无重复。初始化、arrive、全部异步 complete-tx、两轮真实等待、输出与 ret 均被覆盖，没有挑选部分完成事件。
+3. [MBarrierSiteProof](DescriptorBootstrapMBarrierSiteProof.lean) 把全部记录双向对应到两个对象各自的 132 个源程序位置。[Matching](DescriptorBootstrapMBarrierMatching.lean) 选择实际事件编号及生命周期状态；这个定义本身不宣称协议成立。
+4. [HistoryProof](DescriptorBootstrapMBarrierHistoryProof.lean) 证明历史覆盖、合法记录和真实状态转移；[ProgramOrderProof](DescriptorBootstrapMBarrierProgramOrderProof.lean) 证明原程序顺序得到保留；最后组装八项原对象协议字段，包括 token 来源与复用条件。
+
+每个对象的历史如下。两个物理对象仍为 allocation6 的 offset4608 和 offset4616。
+
+| 历史位置 | 原始操作 | 操作后状态 |
+| --- | --- | --- |
+| 0 | initialize.v0，count=1 | primary=0，pending=1，tx=0 |
+| 1 | arrive1 与 expect-tx2304 的同一次更新 | primary=0，pending=0，tx=2304 |
+| 2 | 该对象 A 传输的真实 complete-tx2240 | primary=0，pending=0，tx=64 |
+| 3 | 该对象 B 传输的真实 complete-tx64 | primary=1，pending=1，tx=0 |
+| 4–131 | 全部 128 个线程的成功 primary parity0 等待 | 状态不变，实际观察已完成的 phase0 |
+
+这只是两个不透明原子 mbarrier 对象的序列化。普通内存没有改为顺序执行；等待线程的编号枚举没有加入内存因果边。完整 base causality 与历史的兼容性仍是独立、尚未证明的字段。
+
+**仍未闭环：** mbarrierSerialization、bulk completion、完整 WGMMA 协议以及其他原接受字段，故仍没有共同八项协议、全部 22 项约束或 Consistent 的结论。Hopper 全称矩阵 Post、逐原 Pre 联合非空洞性和模型/论文/硬件反例均未证明；已迁移的九个 Kernel 及实际三阶段 MoE 组合保持不变。详见 [mbarrier 见证检查记录](../../References/hopper-mbarrier-witness-check.json)。

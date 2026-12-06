@@ -2114,12 +2114,13 @@
     "receipt_sha256": "abc7c5f0e7b180435488da191ba83966ad9595c8ba3897fdd30ff7087542a9a9",
     "unapproved_axioms": []
   },
-  "same_graph_partial_witness_record": "References/hopper-core-witness-check.json",
+  "same_graph_partial_witness_record": "References/hopper-mbarrier-witness-check.json",
   "same_graph_eight_protocol_fields_constructed": [
     "programPoints",
     "asyncIdentities",
     "scStructure",
-    "barriers"
+    "barriers",
+    "mbarriers"
   ],
   "same_graph_eight_protocol_witness_complete": false
 }

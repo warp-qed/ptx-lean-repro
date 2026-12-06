@@ -2,7 +2,7 @@
   "schema_version": 4,
   "host": "hina",
   "status": "checked_direct_parameters_and_Hopper_operational_execution_without_Consistent",
-  "updated_at_utc": "2026-12-05T23:53:33.245888+00:00",
+  "updated_at_utc": "2026-12-06T00:40:08.964835+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -214,9 +214,9 @@
     "missing_or_malformed": "fault"
   },
   "source_audit": {
-    "stage": 1435,
+    "stage": 1463,
     "rc": 0,
-    "scope": "fresh no-placeholder/pin/AST check and10 unchanged portable source closures (9 kernels+actual MoE composition)"
+    "scope": "fresh no-placeholder/pin/AST check;10 unchanged portable closures (9 kernels+actual MoE)"
   },
   "axioms_allowed": [
     "propext",
@@ -244,7 +244,7 @@
     "checked_at_utc": "2026-12-05T14:46:14.825444+00:00",
     "current_Python_and_existing_fixture_Lean_dependencies_unchanged": true
   },
-  "checked_at_utc": "2026-12-05T23:53:33.245888+00:00",
+  "checked_at_utc": "2026-12-06T00:40:08.964835+00:00",
   "whole_source_regression_baseline": {
     "stage": 1282,
     "rc": 0,
@@ -305,12 +305,12 @@
       ]
     },
     "latest_checked_extension": {
-      "stage": 1435,
-      "record": "References/hopper-core-witness-check.json",
+      "stage": 1463,
+      "record": "References/hopper-mbarrier-witness-check.json",
       "canonical_rc": 0,
       "exact_source_dependency_reuse": true,
-      "theorem_declarations_audited": 20318,
-      "new_Lean_modules": 21,
+      "theorem_declarations_audited": 20523,
+      "new_Lean_modules": 20,
       "only_changed_existing_Lean": "Audit.lean"
     }
   },
@@ -339,14 +339,19 @@
     "original_memory_axioms_field_derived_without_memory_premise": true
   },
   "hopper_core_witness": {
-    "record": "References/hopper-core-witness-check.json",
-    "checked_at_utc": "2026-12-05T23:53:33.245888+00:00",
+    "record": "References/hopper-mbarrier-witness-check.json",
+    "previous_record": "References/hopper-core-witness-check.json",
+    "checked_at_utc": "2026-12-06T00:40:08.964835+00:00",
     "same_graph_fields": [
       "programPoints",
       "asyncIdentities",
       "scStructure",
-      "barriers"
+      "barriers",
+      "mbarriers"
     ],
+    "concrete_mbarrier_history": true,
+    "complete_MBarrierProtocol": true,
+    "mbarrierSerialization": false,
     "all_eight_protocols": false,
     "all_22_constraints": false,
     "Hopper_migration_complete": false
