@@ -1,0 +1,202 @@
+{
+  "status": "checked_all_original_WgmmaGroupRules_on_same_partial_actual_Hopper_witness",
+  "checked_at_utc": "2026-12-06T01:57:24.926362+00:00",
+  "host": "hina",
+  "lean_version": "4.35.0",
+  "previous_published_commit": "a6a232e87284dc3b2921a4f11b442610165c46bc",
+  "scope": "Existing original-Pre T2 source candidate only. All ORIGINAL WgmmaGroupRules proven on SAME diagnosticHistoryWitness plus prior7/8 evidence. Wgmma.collectiveControls and guarded result remain open;not fullWgmma,all8,remaining22,Consistent,HopperPost/perPrejoint or counterexample.",
+  "same_graph_original_protocol_fields_constructed": [
+    "programPoints",
+    "asyncIdentities",
+    "scStructure",
+    "barriers",
+    "mbarriers",
+    "mbarrierSerialization",
+    "bulkCompletion"
+  ],
+  "remaining_eight_protocol_fields": [
+    "wgmma"
+  ],
+  "all_eight_causality_protocol_fields_proved": false,
+  "all_original_22_constraints_proved": false,
+  "concrete_witness": "HopperMatmul.DescriptorBootstrap.diagnosticHistoryWitness",
+  "joint_theorem": "HopperMatmul.DescriptorBootstrap.investigation_seven_protocol_fields",
+  "mbarrier_protocol": "HopperMatmul.DescriptorBootstrap.investigation_mbarrier_protocol",
+  "mbarrier_history": "HopperMatmul.DescriptorBootstrap.diagnosticMBarrierMatching",
+  "physical_objects": [
+    {
+      "allocation": 6,
+      "offset": 4608
+    },
+    {
+      "allocation": 6,
+      "offset": 4616
+    }
+  ],
+  "sites_per_object": 132,
+  "whole_observed_graph_mbarrier_records": 264,
+  "history_operations": [
+    "init.v0 count1",
+    "arrive1 + expect_tx2304 (atomic combined update)",
+    "actual own A complete_tx2240",
+    "actual own B complete_tx64",
+    "128 actual successful primary parity0 waits"
+  ],
+  "actual_source_clocks": {
+    "initialize": [
+      8,
+      9
+    ],
+    "arrive": [
+      13,
+      16
+    ],
+    "stage0_copy_issues": [
+      14,
+      15
+    ],
+    "stage1_copy_issues": [
+      17,
+      18
+    ],
+    "stage0_waits": {
+      "producer": 33,
+      "consumer": 24
+    },
+    "stage1_waits": {
+      "producer": 58,
+      "consumer": 49
+    }
+  },
+  "actual_descriptor_query_indices": [
+    0,
+    561,
+    578,
+    579
+  ],
+  "loop_Oracle_suffix_begins": 580,
+  "protocol_fields_checked": [
+    "uniqueHistory",
+    "covers",
+    "entries",
+    "initial",
+    "transition",
+    "programOrder",
+    "tokenOrigin",
+    "primaryReuseWait"
+  ],
+  "source_inventory": "All actual origins retained; no unlisted/duplicate completions or waits. Exact producer prefill and both real inactive-refill iterations through output/ret,all128threads,observer/boundary absence.",
+  "ordering_scope": "Full original wgmmaAwareBaseCausality compatibility is now proved by a proof-only strict lexicographic source rank for all primitive edges and the entire transitive closure;no new edge,scheduler,acceptance premise or event enumeration order.",
+  "ordinary_descriptor_Oracle_unchanged": true,
+  "direct_immutable_host_ld_param_unchanged": true,
+  "original_Pre_Post_PTX_and_all_semantic_acceptance_definitions_unchanged": true,
+  "old_9_kernel_certificates_and_actual_MoE_source_closures_unchanged": true,
+  "portable_closures_checked": 10,
+  "new_async_tests": 0,
+  "new_Observer_proofs": 0,
+  "new_execution_Oracle_or_program_branches": 0,
+  "migrated_kernels": 9,
+  "Hopper_original_matrix_Post_proved": false,
+  "Hopper_per_original_Pre_joint_nonvacuity_proved": false,
+  "diagnostic_Consistent_proved": false,
+  "actual_model_paper_or_hardware_counterexample_proved": false,
+  "whole_model_complete": false,
+  "semantic_faithfulness_certified": false,
+  "terminal_private_stage": 1508,
+  "positive_delta_stages": [
+    1494,
+    1495,
+    1496,
+    1497,
+    1500,
+    1502,
+    1504,
+    1505,
+    1507,
+    1508
+  ],
+  "validation_method": "Serial remote Lean with exact-source AND transitive-dependency cache reuse; changed/new modules plus whole imported theorem axiom audit;canonical active-cache revalidation.Not an empty-cache rebuild.",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unapproved_axioms": [],
+  "timeout_seconds_per_module": 1800,
+  "lean_threads": 1,
+  "virtual_memory_MiB": 16384,
+  "canonical_revalidation": {
+    "rc": 0,
+    "seconds": 37.69264195393771,
+    "commit": "pending_actual_WGMMA_groups_and_source_input_binding_commit",
+    "source_and_active_project_cache": "exact stage1508 checked sources",
+    "unapproved_axioms": [],
+    "finished_at_utc": "2026-12-06T01:57:19.027601+00:00",
+    "receipt_sha256": "153388e6b40033864473bcffb4f552fc2e79d703af9c827738b8584870cecafa"
+  },
+  "source_sha256": {
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaSourceDataProof.lean": "3ef7eec2bdbfcf0e8ae1b1eda85d071730182abc80549eba31613c191c7f3f01",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaInputBindingProof.lean": "76d9b6dac1610ec15abf4b7e0f096fd4cd1ac998688ee6f790de341c3a0d533a",
+    "Kernels/HopperMatmul/WgmmaActualReadAddressProof.lean": "9dc6de9859cde061adbf27ef409979d5cc652e26540236964c45a4b820da19df",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaPointProof.lean": "085d3741ae4ff3ec7880875fae36f7bddae7d750b4e0d569d9306367cff6d525",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaTraceProof.lean": "485cdf0faf17292cc38bf9c492c75ee3ca7833f7b63241ad6861c11ce7a278f5",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaGroupProof.lean": "c891dc19399701b5f728b6af328908589b83136a612e52d2cdef479c8440d3c7",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaIssueBindingProof.lean": "6716b34aa515ebe6a83a68d21fe1be19ddae9fc0fa9ae1f9d086357299947b8b",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaGroupRulesProof.lean": "e711a9a3d52b792eb186eddaf4d93a2a72d76538f78f8b4aa8bc397c7e954fe1",
+    "Kernels/HopperMatmul/DescriptorBootstrapWgmmaLayoutProof.lean": "db2add363b1674c3d778784be672bea32f66e8f1def37dd60fbb2b81fce1740d",
+    "Common/PTX/WgmmaInputBindingRules.lean": "ff62f546a6ac43b5bd8e2559637b2b3e3d13cc86af4f19cc50c618aca00d6294",
+    "Common/PTX/WgmmaActualOperandRules.lean": "5e5c3655d93ddfca66b10bcc64d68e70323508407eed9b3e7fb872f1ebb34e2e",
+    "Audit.lean": "726d9009b873d5b91966a6f3543316a0a6e42b7e0b39f6262c9ccb783e3d2135"
+  },
+  "previous_record": "References/hopper-bulk-completion-witness-check.json",
+  "mbarrier_serialization": "HopperMatmul.DescriptorBootstrap.investigation_mbarrier_serialization",
+  "full_original_base_causality_compatibility_proved": true,
+  "API_edge_proof_scope": "Existing completionSW boundary/observer edge ranking only. No observed-value,result,existence or Observer-domain theorem added.",
+  "ranked_original_primitives": [
+    "po",
+    "SC (actual empty sc)",
+    "CTA barrierSW",
+    "ordinary acquireReleaseSW (source weak-write exclusion)",
+    "completionSW all four cases",
+    "copyAwareAcquireReleaseSW (source weak-write exclusion)",
+    "mbarrierPhaseSW",
+    "asyncIssueOrder",
+    "copyReadWriteOrder (actual source exclusion)",
+    "groupCompletionOrder",
+    "wgmmaProxyFenceOrder"
+  ],
+  "proof_only_clock": "Producer n; consumer n for n<8,n+3 for 8<=n<10,n+9 thereafter. Lexicographic (normalized instruction,origin role,program phase);all arithmetic is kernel-specific.",
+  "generic_helper": "Common.PTX.MachineState.run_instruction_le_steps: any admitted finite run retires at most steps+1;no termination,value or imposed step-limit premise.",
+  "bulk_completion_protocol": "HopperMatmul.DescriptorBootstrap.investigation_bulk_completion_protocol",
+  "complete_original_BulkCompletionProtocol_proved": true,
+  "bulk_completion_fields_checked": [
+    "present",
+    "unique",
+    "provenance"
+  ],
+  "bulk_issue_source_inventory": "Exact through actual initial parameter/prefill,all whole source iterations with actual inactive refills,output and ret,all threads:one producer with exactly four mbarrier-owned issues,all other threads none. Arbitrary WGMMA operand/result answers and legal observed payloads remain arbitrary.",
+  "completion_identity_proof": "Async issue identity fixes one of the four real source calls;whole observed-graph mbarrier record uniqueness fixes its completion event ID. No new completion/history/Oracle was chosen.",
+  "WgmmaGroupRules_proved": true,
+  "same_witness_wgmma_group_theorem": "HopperMatmul.DescriptorBootstrap.investigation_same_witness_wgmma_groups",
+  "WgmmaGroupRules_fields_checked": [
+    "form",
+    "complete",
+    "unique",
+    "generationOrder",
+    "issued",
+    "sharedA",
+    "sharedB"
+  ],
+  "WgmmaProtocol_remaining_fields": [
+    "collectiveControls",
+    "result"
+  ],
+  "wgmma_numerical_result_rule_proved": false,
+  "actual_Wgmma_collective_controls_proved": false,
+  "source_and_input_binding": "All actual complete source threads have exactly2 WGMMA operations;actual counters producer40/65 and consumer31/56. Original matching threshold50 preserved. 128 actual members share only source-required PC/format/descriptors/flags;actual operand/accumulator/result values remain arbitrary. Every graph operation traces to its successful existing evaluator;actual A8/B1 input events and async issue remain in same observed graph. Source shared addressing stays32bit;actual operand bounds prove truncation doesnotchangeaddress.",
+  "theorem_declarations_audited": 20819,
+  "source_audit": {
+    "rc": 0,
+    "output": "Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.\nCurrent portable certificate source closures match: 10 (includes composition).\nFull paper-model coverage: INCOMPLETE; kernels migrated: 9"
+  }
+}

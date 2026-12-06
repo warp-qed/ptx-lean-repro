@@ -14,6 +14,9 @@ TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自�
 
 Hopper 的已有 T=2 诊断候选现已在同一具体见证上检查程序点唯一性、异步标识、SC 结构、完整 CTA barrier 和 MBarrierProtocol，并构造两个真实 mbarrier 对象的完整历史。同一历史与完整原始 base causality 的兼容性也已验证，完整 BulkCompletionProtocol 也已验证，形成同一见证的七项原始因果证据。完整 WGMMA 及其他接受字段仍待验证，尚无完整 Consistent 或矩阵 Post；见 [共同七项证据检查记录](References/hopper-bulk-completion-witness-check.json)。
 
+同一见证的原 WgmmaGroupRules 也已完整验证，包括128个实际参与者、真实输入读与异步 issue 的绑定；collective control 和受同步条件保护的结果规则仍待完成，故完整 WGMMA 协议与 Consistent 尚未得到证明。见 [WGMMA 组与输入检查记录](References/hopper-wgmma-group-witness-check.json)。
+
+
 - [各 Kernel 与目录结构](Kernels/README.md)
 - [公共模型](Common/PTX.lean)
 - [覆盖与迁移状态](model-status.json)

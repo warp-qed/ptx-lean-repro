@@ -275,3 +275,14 @@ bulk completion、完整 WGMMA、其他接受字段和 Hopper 端到端证明仍
 3. provenance：任何实际异步 complete-tx 都是这四个真实事件之一，能够追溯到其自己的实际 issue；未加入 issue 到隐式控制的因果边。
 
 八项原始因果证据仍缺完整 WGMMA 协议；其他原接受字段也未全部构造。因此七项本身不推出 Consistent、有效反例或矩阵 Post。详见 [共同七项证据检查记录](../../References/hopper-bulk-completion-witness-check.json)。
+
+## 同一见证的实际 WGMMA 参与者与输入绑定
+
+[DescriptorBootstrapWgmmaGroupRulesProof](DescriptorBootstrapWgmmaGroupRulesProof.lean) 的 investigation_same_witness_wgmma_groups 验证原 WgmmaGroupRules 的全部字段。该结论使用此前同一 diagnosticHistoryWitness 的图和 WGMMA 匹配，没有重新选择执行、关系或数值结果。
+
+1. [WgmmaTraceProof](DescriptorBootstrapWgmmaTraceProof.lean) 给出每个实际线程的两次完整调用清单；[PointProof](DescriptorBootstrapWgmmaPointProof.lean) 将实际程序点与原代次函数连接，并证明代次唯一性和顺序。生产者计数为40/65，消费者为31/56，原匹配的50分界不变。
+2. [LayoutProof](DescriptorBootstrapWgmmaLayoutProof.lean) 从真实执行记录推导源码要求的PC、格式、描述符和控制标志；[GroupProof](DescriptorBootstrapWgmmaGroupProof.lean) 为每次操作选取全部128个真实参与者。这里不要求不同线程的输入值、累加器或结果相等。
+3. [SourceDataProof](DescriptorBootstrapWgmmaSourceDataProof.lean) 把任一图中操作追溯到成功解释器步骤及其真实完整事件前缀；[IssueBindingProof](DescriptorBootstrapWgmmaIssueBindingProof.lean) 连接实际 async issue；[InputBindingProof](DescriptorBootstrapWgmmaInputBindingProof.lean) 连接每个A/B输入的真实地址、字节大小和载荷。
+4. 通用实际读取引理放在 Common/PTX；源码布局和计数留在本Kernel内。[WgmmaActualReadAddressProof](WgmmaActualReadAddressProof.lean) 保留源码的32位shared地址规则，仅用实际布局边界证明其操作数地址不被截断。没有假定读取正确矩阵、也没有改成直接读取描述符。
+
+WGMMA 完整协议还要求 collectiveControls 和受实际同步条件保护的 result 两项。本阶段没有证明这两项，因此仍只有此前七项完整因果证据，不能据此宣称八项齐备、Consistent、有效反例或 Hopper 矩阵 Post。详见 [WGMMA组与输入检查记录](../../References/hopper-wgmma-group-witness-check.json)。

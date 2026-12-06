@@ -2411,9 +2411,9 @@
     "original_memory_axioms_field_derived_without_memory_premise": true
   },
   "hopper_core_witness": {
-    "record": "References/hopper-bulk-completion-witness-check.json",
-    "previous_record": "References/hopper-mbarrier-serialization-check.json",
-    "checked_at_utc": "2026-12-06T01:33:35.293250+00:00",
+    "record": "References/hopper-wgmma-group-witness-check.json",
+    "previous_record": "References/hopper-bulk-completion-witness-check.json",
+    "checked_at_utc": "2026-12-06T01:57:24.926362+00:00",
     "same_graph_fields": [
       "programPoints",
       "asyncIdentities",
@@ -2429,6 +2429,9 @@
     "all_eight_protocols": false,
     "all_22_constraints": false,
     "Hopper_migration_complete": false,
-    "bulkCompletion": true
+    "bulkCompletion": true,
+    "WgmmaGroupRules": true,
+    "Wgmma_collectiveControls": false,
+    "Wgmma_result": false
   }
 }
