@@ -1,0 +1,83 @@
+{
+  "status": "proved_concrete_originalPre_Consistent_Complete_NOT_originalPost_in_CURRENT_reconstructed_model",
+  "checked_at_utc": "2026-12-06T03:37:08.757835+00:00",
+  "host": "hina",
+  "lean_version": "4.35.0",
+  "previous_published_commit": "2a55c57c4bf2d705538fdcd75305ce7be1763bbb",
+  "scope": "Existing SAME T2 operational candidate. Explicit fully proved global observation domain. Original Pre, all22 ORIGINAL constraints, unified Consistent, Complete, and original Post failure simultaneously. No author-model, paper, PTX ISA or hardware counterexample claim. Full reproduction remains incomplete.",
+  "counterexample": {
+    "T": 2,
+    "K": 32,
+    "A": "all real ones, original f16 symbolic initialization",
+    "B": "all real ones, original f16 symbolic initialization",
+    "expected_C00": 32,
+    "observed_C00": 0,
+    "observation": "all allocated global bytes have zero-bit payloads; the first C byte already contradicts original Post",
+    "execution": "HopperMatmul.DescriptorBootstrap.exampleExecution",
+    "observed_execution": "HopperMatmul.DescriptorBootstrap.diagnosticZeroObserved",
+    "relations_and_matching": "HopperMatmul.DescriptorBootstrap.diagnosticHistoryWitness",
+    "domain": "HopperMatmul.observationDomain",
+    "domain_obligations_proved": [
+      "global",
+      "resolved",
+      "unique",
+      "covers"
+    ],
+    "original_Pre": "HopperMatmul.DescriptorBootstrap.example_pre"
+  },
+  "counterexample_theorem": "HopperMatmul.DescriptorBootstrap.original_pre_current_model_counterexample",
+  "negated_universal_theorem": "HopperMatmul.DescriptorBootstrap.original_pre_universal_post_is_false",
+  "all_original_22_constraints_proved": true,
+  "current_model_Post_counterexample_proved": true,
+  "author_model_counterexample_proved": false,
+  "paper_theorem_counterexample_proved": false,
+  "ISA_or_hardware_counterexample_proved": false,
+  "Hopper_original_universal_Post_proved": false,
+  "Hopper_arbitrary_original_Pre_joint_nonvacuity_proved": false,
+  "all_prior_source_semantics_Pre_Post_and_acceptance_definitions_unchanged": true,
+  "direct_immutable_ld_param_unchanged": true,
+  "ordinary_descriptor_Oracle_and_original_guards_unchanged": true,
+  "old_9_kernel_certificates_and_actual_MoE_source_closures_unchanged": true,
+  "portable_closures_checked": 10,
+  "migrated_kernels": 9,
+  "new_async_execution_families_or_tests": 0,
+  "Observer_proof_exception_reason": "Necessary core-semantic obstruction check: a legal fully covering observation domain was constructed solely to eliminate a hidden domain/existence premise from the SAME retained candidate counterexample. No additional async scenarios, boundary exhaustion, synchronized-value or perPre execution witness expansion.",
+  "terminal_private_stage": 1540,
+  "positive_delta_stages": [
+    1539,
+    1540
+  ],
+  "whole_model_complete": false,
+  "semantic_faithfulness_certified": false,
+  "theorem_declarations_audited": 21158,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unapproved_axioms": [],
+  "canonical_revalidation": {
+    "rc": 0,
+    "seconds": 44.64523692429066,
+    "commit": "pending_current_model_post_obstruction_commit",
+    "source_and_active_project_cache": "exact stage1540 checked sources",
+    "unapproved_axioms": [],
+    "finished_at_utc": "2026-12-06T03:35:42.068321+00:00"
+  },
+  "source_audit": {
+    "rc": 0,
+    "output": "Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.\nCurrent portable certificate source closures match: 10 (includes composition).\nFull paper-model coverage: INCOMPLETE; kernels migrated: 9\n",
+    "checked_at_utc": "2026-12-06T03:34:56.805455+00:00"
+  },
+  "source_sha256": {
+    "Kernels/HopperMatmul/DescriptorBootstrapPostObstructionProof.lean": "263a5b002c00cd076d661e66f241affa719dcaac85253578af5991a566c6cd89",
+    "Kernels/HopperMatmul/ObservationDomainProof.lean": "712442115919216316f8d799ca02e46d1c59cbfe4b6694b7833c68fc761a3cb6",
+    "Audit.lean": "75476d0c8f4cfc0d3a12a02c11e9381a1988b6ff9fb5f143f1e192418e29980b"
+  },
+  "validation_method": "Remote serial Lean, exact-source AND dependency checked cache reuse, whole theorem axiom audit and canonical revalidation; not empty-cache rebuild.",
+  "timeout_seconds_per_module": 1800,
+  "lean_threads": 1,
+  "virtual_memory_MiB": 16384,
+  "previous_record": "References/hopper-full-acceptance-witness-check.json",
+  "next_priority": "Resolve demonstrated original-contract obstruction by primary-source semantic/source-correspondence review. Extra proof lemmas cannot establish the disproved universal theorem. Do not strengthen Pre, force ordinary descriptor answers, insert prohibited WGMMA issue-data BC or call this an author/hardware bug."
+}

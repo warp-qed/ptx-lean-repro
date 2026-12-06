@@ -309,3 +309,13 @@ WGMMA 完整协议还要求 collectiveControls 和受实际同步条件保护的
 4. [DescriptorBootstrapAcceptanceProof](DescriptorBootstrapAcceptanceProof.lean) 的 `investigation_original_candidate_constraints` 组装同一见证的原22项；`investigation_actual_consistent_complete` 给出统一接受及完成结论。此前独立证明的实际全局 noMixed guard 失败仍成立，因此原条件内存公理和结果命题虽然满足，却不能启用内存规律或推出矩阵等式。
 
 这解决了“是否只是漏查了其他协议”这一义务，尚未解决 Hopper 数值证明。当前不能宣称作者实现、论文或硬件有错，也未构造矩阵 Post 失败的完整结论。接下来优先审查重建源码（68条）与论文应用（98条）的差异、普通描述符读取和全局混合尺寸 guard，以及论文 UB 条件的适用位置；不通过加强 Pre、固定描述符读值或增加模型约束绕过问题。九个已迁移 Kernel 和实际三阶段 MoE 组合保持不变。详见 [完整接受检查记录](../../References/hopper-full-acceptance-witness-check.json)。
+
+## 当前阻碍：原 Pre 下已构造当前模型的 Post 反例
+
+[DescriptorBootstrapPostObstructionProof](DescriptorBootstrapPostObstructionProof.lean) 的 `original_pre_current_model_counterexample` 现在同时给出原 Pre、同一候选的完整 Consistent、Complete 和原 Post 失败。输入 A/B 全为1，T=2、K=32，故原矩阵积 C[0,0]=32；`diagnosticZeroObserved` 使用此前同一真实操作执行和全零观察载荷，其第一个 C 字节已经违反原 Post。没有更改执行 Oracle、源码或规约。
+
+[ObservationDomainProof](ObservationDomainProof.lean) 为这次核心语义核查补足完整合法观察域：覆盖 A/B/C 与两个 map 对象的所有已分配 global 字节，逐项验证 global、resolved、unique、covers。该域的构造不假设观察值正确，也不留下观察域存在性前提；这是为了使已保留诊断成为完整模型反例，没有新增异步执行类型或无关 Observer 测试。
+
+`original_pre_universal_post_is_false` 进一步否定当前模型与当前原规约对应的全称定理。因此后续不能继续将其当成单纯缺少辅助引理的目标。需要有原始资料依据的语义或源码对应修正；不能通过正确 Oracle、noMixed/UBFree Pre、直接读取普通描述符或虚构 WGMMA issue→数据边排除它。
+
+范围仍明确限于**本仓库当前重建模型**。作者原始 Lean/完整 Hopper PTX 尚未取得；论文98条与本例68条的对应未确认，论文§3.3模型定理与§5.3外部ISA-UB假设也须区分。该证明不能直接称为论文、作者实现或硬件错误。详见 [原 Post 障碍检查记录](../../References/hopper-current-model-post-obstruction-check.json)。

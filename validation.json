@@ -2,7 +2,7 @@
   "schema_version": 4,
   "host": "hina",
   "status": "checked_direct_parameters_and_Hopper_operational_execution_without_Consistent",
-  "updated_at_utc": "2026-12-06T03:11:52.962938+00:00",
+  "updated_at_utc": "2026-12-06T03:37:08.757835+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -214,7 +214,7 @@
     "missing_or_malformed": "fault"
   },
   "source_audit": {
-    "stage": 1537,
+    "stage": 1540,
     "rc": 0,
     "scope": "fresh no-placeholder/pin/AST check;10 unchanged portable closures (9 kernels+actual MoE)"
   },
@@ -305,24 +305,24 @@
       ]
     },
     "latest_checked_extension": {
-      "stage": 1537,
-      "record": "References/hopper-full-acceptance-witness-check.json",
+      "stage": 1540,
+      "record": "References/hopper-current-model-post-obstruction-check.json",
       "canonical_rc": 0,
       "exact_source_dependency_reuse": true,
-      "new_Lean_modules": 17,
+      "new_Lean_modules": 2,
       "changed_existing_Lean": "Audit.lean only; all prior source/proof/semantic definitions unchanged",
-      "theorem_declarations_audited": 21129
+      "theorem_declarations_audited": 21158
     }
   },
   "hopper_operational_execution_record": "References/hopper-operational-execution-check.json",
   "hopper_descriptor_bootstrap_diagnostic": {
-    "status": "checked_all_original22_and_unified_Consistent_Complete_same_T2_candidate_guard_false",
-    "record": "References/hopper-full-acceptance-witness-check.json",
+    "status": "proved_concrete_originalPre_Consistent_Complete_NOT_originalPost_in_CURRENT_reconstructed_model",
+    "record": "References/hopper-current-model-post-obstruction-check.json",
     "actual_same_candidate_physical_conflict": true,
     "race_proved": true,
     "all22_consistency_proved": true,
-    "counterexample_proved": false,
-    "remaining": "Candidate acceptance is closed. Audit reconstructed source/descriptor semantics/global guard and paper UB assumptions; mathematical Post failure and fidelity are not certified.",
+    "counterexample_proved": true,
+    "remaining": "Resolve demonstrated original-contract obstruction by primary-source semantic/source-correspondence review. Extra proof lemmas cannot establish the disproved universal theorem. Do not strengthen Pre, force ordinary descriptor answers, insert prohibited WGMMA issue-data BC or call this an author/hardware bug.",
     "kernel_migration_count_unchanged": true,
     "forward_base_excluded_under_original_constraints": true,
     "forward_bulk_publication_excluded": true,
@@ -337,12 +337,14 @@
     "all_primitive_cut_branches_closed": true,
     "memory_free_noMixed_implication_proved": true,
     "original_memory_axioms_field_derived_without_memory_premise": true,
-    "computed_guard_failure_on_actual8_protocol_candidate_proved": true
+    "computed_guard_failure_on_actual8_protocol_candidate_proved": true,
+    "current_model_original_Post_counterexample_proved": true,
+    "author_paper_or_hardware_counterexample_proved": false
   },
   "hopper_core_witness": {
-    "record": "References/hopper-full-acceptance-witness-check.json",
-    "previous_record": "References/hopper-original-protocol-witness-check.json",
-    "checked_at_utc": "2026-12-06T03:11:52.962938+00:00",
+    "record": "References/hopper-current-model-post-obstruction-check.json",
+    "previous_record": "References/hopper-full-acceptance-witness-check.json",
+    "checked_at_utc": "2026-12-06T03:37:08.757835+00:00",
     "same_graph_fields": [
       "hardwarePlacement",
       "faultFree",
@@ -374,6 +376,8 @@
     "actual_global_guard_failure": true,
     "EnabledMemoryLaws": false,
     "original_matrix_Post": false,
-    "arbitrary_original_Pre_joint_nonvacuity": false
+    "arbitrary_original_Pre_joint_nonvacuity": false,
+    "current_model_original_Post_counterexample_proved": true,
+    "author_paper_or_hardware_counterexample_proved": false
   }
 }

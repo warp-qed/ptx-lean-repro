@@ -1,3 +1,5 @@
+import Kernels.HopperMatmul.ObservationDomainProof
+import Kernels.HopperMatmul.DescriptorBootstrapPostObstructionProof
 import Kernels.HopperMatmul.DescriptorBootstrapAcceptanceProof
 import Kernels.HopperMatmul.SourceSlotIdentityGraphProof
 import Kernels.HopperMatmul.SourceSlotIdentityOutputProof
