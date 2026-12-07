@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_proxy_guards_vector_components_and_current_project_audit",
+  "status": "passed_read_value_applicability_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T15:36:29.027057+00:00",
-  "scope": "Actual bidirectional async-fence direction/CTA/state-space/byte guards are equivalent to independent specifications and bound to successful interpreter steps in arbitrary event contexts. Successful ordinary vector load/store evaluation has exact scalar-event provenance with actual per-component raw-address translation, declared width at most8bytes, and selected EventOrder permutation. These are proof-only semantic correspondence additions: no evaluator, admission, Kernel PTX/Pre/Post or async issue/completion behavior changed. Final all-current theorem Audit reuses only successful exact-transitive-source artifacts and retains all10original-Pre correctness/joint-nonvacuity/Pre-satisfiability certificates plus actual MoE composition. This is not a fresh cold compile, a rerun of22case Python frontend suite, or complete PTX/hardware-faithfulness certification.",
+  "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+  "scope": "Paper §3 unique-source-and-value clause is proved equivalent in both directions to ReadSourceLaw and ValueAgreement for the same graph/rf; actual CandidateConstraints and unified Consistent supply the same witness and computed integrated cause with global noMixedSizeRace and byte-local taint guards retained. Independent ByteGraph applicability fixture distinguishes unordered mixed-size racing writes from causally ordered partial overlap and checks the global effect on a disjoint untainted read. Fixture cause is explicit; no full source/step/Complete witness claimed. Proof/test/documentation additions only, no runtime, Kernel Pre/Post, async or consistency constraint changes. Final current all-project theorem Audit reuses successful exact-transitive-source artifacts and retains all10original-Pre certificates plus actual MoE. No fresh cold compile or22case Python frontend suite replay, and no full PTX/hardware-faithfulness certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 23329,
+    "project_theorems_axiom_audited": 23365,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,9 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Common/PTX/VectorComponentProvenance.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1430,
+    "verified_exact_source_modules_reused": 1433,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -139,6 +138,7 @@
     "Common/PTX/LdMatrixMachine.lean": "60613981dc3ef4c234bc353e386646f5c91c4fa47c30d3a2655476051526c38a",
     "Common/PTX/MBarrierEffectIncomingRules.lean": "2006c94a2854d0a68d6899cfa12d9cf0a4a44937c3c17134330771cf15f4fdd0",
     "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
+    "Common/PTX/ReadValueSpecification.lean": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
     "Common/PTX/SCOrderRules.lean": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
     "Common/PTX/VectorComponentProvenance.lean": "6a8a3ab62d1db10110ef61808a62532bf59a0cde84dd3f5b6a1542e2244060e1",
     "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
@@ -147,7 +147,9 @@
     "Tests/Execution/LdMatrixUnusedRow.lean": "01b2e5bc265a9d61ebca384e18f7b853d942d750642a017d3b76e8eec8f7eeb5",
     "Tests/Frontend/LdMatrixTarget.lean": "927020dd611abc32607658fe3f2c26c4e4cf2a004ec635da306018d2874e1001",
     "Tests/Frontend/ModuleAdmission.lean": "fbcb90e7f43423eec8b9ddfb2c91d7c5164107b1154facb267110742068471d8",
-    "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007"
+    "Tests/MemoryModel/Applicability.lean": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
+    "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
+    "Tests/manifest.json": "7d4b1b6f1c105bcb4a64e8efb67cce7193be7e3b80462d9aef6562b7ddaa093b"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -249,5 +251,22 @@
     "events": "Exactly one actual scalar event per component, actual selected EventOrder phase, no whole-vector memory event",
     "scope": "Represented ordinary vectors only; no b128, other packed, bulk/TMA or complete memory-model faithfulness claim",
     "runtime_semantics_changed": false
+  },
+  "read_value_specification_correspondence": {
+    "source": "Common/PTX/ReadValueSpecification.lean",
+    "paper_reference": "2611.04447v1 §3 Value agreement",
+    "same_rf_two_way": "PTX.Model.ByteGraph.read_source_value_iff_specification",
+    "actual_candidate": "PTX.Model.CandidateConstraints.paper_read_value",
+    "unified_consistency": "PTX.Model.Consistent.paper_read_value",
+    "guards": "global noMixedSizeRace and byte-local untainted read retained",
+    "scope": "Read-value expression and same-witness integration only; not independent certification of taint/cause or complete ISA semantics",
+    "runtime_constraints_changed": false
+  },
+  "memory_applicability_boundaries": {
+    "source": "Tests/MemoryModel/Applicability.lean",
+    "global_guard": "PTX.Model.Tests.MemoryApplicability.mixed_global_guard_disables_unrelated_read_law",
+    "ordered_partial_overlap": "PTX.Model.Tests.MemoryApplicability.ordered_partial_overlap_retains_guard",
+    "scope": "ByteGraph/MemoryAxioms only; explicit cause, no complete candidate/step/hardware witness",
+    "paper_isa_boundary": "Pinned PTX9.4 §8.7.2 unconditional mixed-size atomic serialization not separately established by this globally guarded paper clause; no stronger constraint silently added"
   }
 }

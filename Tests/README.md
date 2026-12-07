@@ -16,3 +16,6 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [测试分类清单](manifest.json)逐条引用现有定理并区分 Allowed、Forbidden、Boundary、Regression；注明组件或完整候选范围。完整 litmus 覆盖矩阵尚待审核。
 
 [StoreBuffering](MemoryModel/StoreBuffering.lean)同时验证基础公理允许两个旧值读取、以及跨位置的 po/communication 环；其范围是 ByteGraph/MemoryAxioms，不是完整程序执行。
+
+
+[Applicability](MemoryModel/Applicability.lean)区分全执行 mixed-size 保护与逐读取 taint，检查部分重叠操作有无因果顺序时的保护边界；这是显式给定 cause 的关系级测试。

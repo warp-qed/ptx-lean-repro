@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.MemoryModel.Applicability",
+        "Common.PTX.ReadValueSpecification",
         "Common.PTX.VectorComponentProvenance",
         "Common.PTX.AsyncFenceGuardSpecification",
         "Common.PTX.BidirectionalProxySpecification",
@@ -1454,7 +1456,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "b673983c44147b0731cb92483af2f668b0de4eb1ba41ed392dbd980b7b332182",
+      "source_sha256": "f9e2595740da7a03625f8663ce3ab392e65f44cf6290ced6040ba805777150b6",
       "runtime_root_reachable": false
     },
     {
@@ -2999,6 +3001,15 @@
         "Common.PTX.MemoryAxioms"
       ],
       "source_sha256": "ebd42bab31d0714b2c99cf49766c5ca4ac58893cf0bab73cb706608ab51f10e6",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ReadValueSpecification",
+      "path": "Common/PTX/ReadValueSpecification.lean",
+      "imports": [
+        "Common.PTX.Consistency"
+      ],
+      "source_sha256": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
       "runtime_root_reachable": false
     },
     {
@@ -15119,6 +15130,16 @@
         "Frontend.Wgmma"
       ],
       "source_sha256": "3cb4f18ff33bccf632f67995a403b8fbd888a5fa1f0c92251b64b28fb3a3ce12",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.Applicability",
+      "path": "Tests/MemoryModel/Applicability.lean",
+      "imports": [
+        "Common.PTX.ReadValueSpecification",
+        "Common.PTX.MemoryAccessRules"
+      ],
+      "source_sha256": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
       "runtime_root_reachable": false
     },
     {

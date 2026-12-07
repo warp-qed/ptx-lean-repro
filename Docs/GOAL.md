@@ -24,3 +24,6 @@
 
 
 双向 proxy/alias 的九类路径表示已与当前 genericProxyLeg 分解建立双向数学等价，并使用真实集成 base；这完成路径分解这一项审核。实际 async fence 的双向方向、CTA 与状态空间 guard 已有成功解释器执行对应；已支持普通向量 load/store 的实际分量地址、声明宽度及排列也有通用来源证明。方向性 tensormap fence、隐式完成及其余访问分解与完整硬件对应仍待完成。
+
+
+论文读值条款与当前来源/值两个约束的双向表达对应已接到同一统一候选及实际 cause；全局 mixed-size guard 与局部 taint 保护保留，关系级适用边界已有独立检查。该结论不认证完整 race/cause 语义；方向性 proxy、其余访问分解、必要指令/ABI/描述符与缓存历史仍未完成。固定 ISA 的额外混合大小原子保证与论文保护策略的差异见 ISA_MAPPING。

@@ -1,3 +1,5 @@
+import Tests.MemoryModel.Applicability
+import Common.PTX.ReadValueSpecification
 import Common.PTX.VectorComponentProvenance
 import Common.PTX.AsyncFenceGuardSpecification
 import Common.PTX.BidirectionalProxySpecification

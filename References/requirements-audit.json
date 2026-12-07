@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T15:36:29.027057+00:00",
+  "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Actual bidirectional async-fence direction/CTA/state-space/byte guards are equivalent to independent specifications and bound to successful interpreter steps in arbitrary event contexts. Successful ordinary vector load/store evaluation has exact scalar-event provenance with actual per-component raw-address translation, declared width at most8bytes, and selected EventOrder permutation. These are proof-only semantic correspondence additions: no evaluator, admission, Kernel PTX/Pre/Post or async issue/completion behavior changed. Final all-current theorem Audit reuses only successful exact-transitive-source artifacts and retains all10original-Pre correctness/joint-nonvacuity/Pre-satisfiability certificates plus actual MoE composition. This is not a fresh cold compile, a rerun of22case Python frontend suite, or complete PTX/hardware-faithfulness certification."
+  "current_verification_scope": "Paper §3 unique-source-and-value clause is proved equivalent in both directions to ReadSourceLaw and ValueAgreement for the same graph/rf; actual CandidateConstraints and unified Consistent supply the same witness and computed integrated cause with global noMixedSizeRace and byte-local taint guards retained. Independent ByteGraph applicability fixture distinguishes unordered mixed-size racing writes from causally ordered partial overlap and checks the global effect on a disjoint untainted read. Fixture cause is explicit; no full source/step/Complete witness claimed. Proof/test/documentation additions only, no runtime, Kernel Pre/Post, async or consistency constraint changes. Final current all-project theorem Audit reuses successful exact-transitive-source artifacts and retains all10original-Pre certificates plus actual MoE. No fresh cold compile or22case Python frontend suite replay, and no full PTX/hardware-faithfulness certification."
 }

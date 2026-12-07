@@ -38,3 +38,10 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [AsyncFenceGuardSpecification](../Common/PTX/AsyncFenceGuardSpecification.lean)从实际 asyncProxyFence 构造推导源端/目的端 bridge 的双向对应：端点 proxy 必须为 async，真实 GPU participant 与 fence 同 CTA，端点实际虚拟地址须覆盖该物理字节并属于限定状态空间，同时保留相应 base 前后顺序。状态空间条件直接按 all/global/shared::cta/shared::cluster 给出，不把 coversAddress 本身当作规范。eval_async_fence_context_guards 将这些对应绑定到任意成功 evalProxyFence 在任意事件上下文中实际追加的 fence；异步事件保留 issuer，不被改成程序顺序事件。状态空间与双向方向对应固定 PTX9.4 §9.7.15.4，CTA guard 的结构参考固定 mixedproxy；该结论不认证方向性 tensormap fence、隐式完成、完整硬件行为包含关系。没有修改运行语义或增加同步。
 
 [VectorComponentProvenance](../Common/PTX/VectorComponentProvenance.lean)从任意成功 evalVectorLoad/evalVectorStore 推导实际追加事件：每个分量恰有一个 scalar 事件，phase 来自实际读取的 EventOrder 排列，每个地址由 raw + bytes × i 单独解析，足迹宽度等于声明分量字节数且至多 8 字节。该证明不以 Consistent、Kernel Pre 或预期输出为假设；整条向量对齐/范围验证不生成额外的整向量内存事件。它核对固定 PTX9.4 §8.2.4 的已支持普通向量分解，不宣称补齐 b128、其他 packed、bulk/TMA 或全部访存形式。
+
+
+[ReadValueSpecification](../Common/PTX/ReadValueSpecification.lean)把论文 §3 的“未 taint 读取逐字节具有唯一 rf 来源且得到其值”写成联立规范。read_source_value_iff_specification 证明它与当前 ReadSourceLaw ∧ ValueAgreement 对同一图、同一 rf 的双向等价；CandidateConstraints.paper_read_value 和 Consistent.paper_read_value 保留同一候选见证和实际计算的集成 cause，并保留全执行 noMixedSizeRace 前提。该结论核对读值条款的表达及接入，不单独认证 taint、cause 或整套内存模型与硬件的对应。
+
+[Applicability](../Tests/MemoryModel/Applicability.lean)使用两个部分重叠写入和一个不相交读取，检查同一关系级图的两个边界：无因果顺序时存在混合大小竞争，整组 MemoryAxioms 的保护条件关闭，即使不相交读取未 taint 也不再保证有 rf；给部分重叠操作因果顺序后，部分重叠本身不构成竞争，缺失读取来源仍被拒绝。测试显式提供 cause，只认证 ByteGraph/MemoryAxioms 适用条件，不是完整 Consistent/Complete 或硬件见证。
+
+固定 PTX9.4 §8.7.2 还单独规定：对作用域相互覆盖的重叠原子 RMW，即使存在混合大小竞争，也保证两次 RMW 整体先后执行。当前默认内存层按论文 §3 将所列内存保证统一置于 noMixedSizeRace 之下，没有单独建立这一无条件混合大小原子串行化约束。因此此处只声称复现论文的全局保护策略，不声称覆盖 PTX9.4 在混合大小原子竞争下的全部额外保证；不能通过把该更强约束静默加入默认模型来宣称模型与论文完全相同。

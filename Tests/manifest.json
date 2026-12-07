@@ -97,6 +97,18 @@
       "source": "Tests/Execution/LdMatrixUnusedRow.lean",
       "theorem": "sm75_unused_unallocated_shared_operand_rejected",
       "scope": "all-lane operand validity checks allocation; emits no read and does not consume Oracle"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/Applicability.lean",
+      "theorem": "mixed_global_guard_disables_unrelated_read_law",
+      "scope": "ByteGraph-only global mixed-size-race guard; unrelated untainted read can lack rf. Supplied cause, no source/step/Complete witness."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/Applicability.lean",
+      "theorem": "ordered_partial_overlap_retains_guard",
+      "scope": "Same partial virtual overlap with supplied causal ordering is not a race; guard remains enabled and missing unrelated read source is rejected. ByteGraph-only, not a full candidate."
     }
   ],
   "complete_litmus_coverage_certified": false,

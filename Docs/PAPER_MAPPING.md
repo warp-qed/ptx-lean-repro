@@ -24,3 +24,6 @@
 论文 §3.2 使用实数浮点抽象；§3.3/§5.4 省略 NTA 和 Fence-SC；§3.5 的 Cluster Launch Control 未被作者形式化。终止性、UB-freedom、SASS、多 GPU、非一致性读取及 TorchLean 集成属于论文说明的边界或未来工作。
 
 论文 §5.1 报告 81 个固定限定符形式，但未给出完整逐项清单。完整覆盖与语义可靠性仍待逐定义复核；不能根据本项目构造器或测试数量推断完成。具体剩余项见 [状态清单](STATUS.md)。
+
+
+论文 §3 的唯一来源与读值联立表达由 [ReadValueSpecification](../Common/PTX/ReadValueSpecification.lean) 双向对应到当前两个公共约束，并接到统一候选的实际 cause；[Applicability](../Tests/MemoryModel/Applicability.lean)单独检查混合大小保护边界。两项均不作为完整内存模型可靠性证明。
