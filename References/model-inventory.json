@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ActualRaceCoherenceCorrespondence",
         "Common.PTX.OrdinaryFenceEventRules",
         "Tests.Frontend.OrdinaryDirectionalFence",
         "Kernels.TwoThreadAdd.CoherenceCorrespondence",
@@ -1482,7 +1483,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "ff1e7a7f67319c73c2ec489290fc2fd90146b1dc2f5b743ad3712b92c7fca3cd",
+      "source_sha256": "c96c91d7be3022e2749810ce26f6350eb786afd93a66385250f4fc0c04791d53",
       "runtime_root_reachable": false
     },
     {
@@ -1590,6 +1591,15 @@
         "Common.PTX.OrdinaryInputRules"
       ],
       "source_sha256": "926992f381028b273661602f06265a109636582a09617d49dec5c00e6396a79b",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ActualRaceCoherenceCorrespondence",
+      "path": "Common/PTX/ActualRaceCoherenceCorrespondence.lean",
+      "imports": [
+        "Common.PTX.GraphMemoryWidthRules"
+      ],
+      "source_sha256": "7dbd65fb32faca9284ccbd9cf583c05605d4802e40a381c986c99e19ffef601e",
       "runtime_root_reachable": false
     },
     {
@@ -1808,6 +1818,16 @@
       ],
       "source_sha256": "e22a245e710d9ad4fb60e70e3efdf6a62055af6e2e667b1788ba66877a31f4b4",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.AtomicCopyMemoryWidthRules",
+      "path": "Common/PTX/AtomicCopyMemoryWidthRules.lean",
+      "imports": [
+        "Common.PTX.VectorMemoryWidthRules",
+        "Common.PTX.CollectiveMemoryEventInvariantRules"
+      ],
+      "source_sha256": "598bfd7b8f355fb6811615eaa9da4f47671da06d1af5636abbe8d369aba6613d",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.AtomicDataRules",
@@ -2103,6 +2123,15 @@
         "Common.PTX.CpAsyncDataRules"
       ],
       "source_sha256": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.CollectiveMemoryWidthRules",
+      "path": "Common/PTX/CollectiveMemoryWidthRules.lean",
+      "imports": [
+        "Common.PTX.AtomicCopyMemoryWidthRules"
+      ],
+      "source_sha256": "8757b36ea265d3f7a5c0c5d2827ae4f87885786090244ac712121eabcc697f80",
       "runtime_root_reachable": false
     },
     {
@@ -2444,6 +2473,16 @@
         "Common.PTX.Observation"
       ],
       "source_sha256": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.GraphMemoryWidthRules",
+      "path": "Common/PTX/GraphMemoryWidthRules.lean",
+      "imports": [
+        "Common.PTX.UnifiedMemoryWidthRules",
+        "Common.PTX.Observation"
+      ],
+      "source_sha256": "1a8321bb5a16f1e358a24df1765d88bba67f3f1174d9b4c6ee34388b1aa085ef",
       "runtime_root_reachable": false
     },
     {
@@ -3478,6 +3517,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.ScalarMemoryWidthRules",
+      "path": "Common/PTX/ScalarMemoryWidthRules.lean",
+      "imports": [
+        "Common.PTX.TensorMapConflictShape",
+        "Common.PTX.MemoryEventInvariantRules"
+      ],
+      "source_sha256": "3a349e76ae5c61265b982aa64db2c2ba5a27b969caf9e391909edba0ed92bf9a",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.ScalarProxyEventRules",
       "path": "Common/PTX/ScalarProxyEventRules.lean",
       "imports": [
@@ -3620,6 +3669,15 @@
       ],
       "source_sha256": "3768f4ff86f2030503e9bc8743ff19f756bfa18b5c00ecde52c63b76b4504c0a",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.TensorMapConflictShape",
+      "path": "Common/PTX/TensorMapConflictShape.lean",
+      "imports": [
+        "Common.PTX.UniformRaceCoherenceCorrespondence"
+      ],
+      "source_sha256": "7cfcc246cc2e2fce071f83f709fdb5d94f35419a4ef96878ea6866d77b973e78",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.TensorMapProxyRules",
@@ -3824,6 +3882,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.UnifiedMemoryWidthRules",
+      "path": "Common/PTX/UnifiedMemoryWidthRules.lean",
+      "imports": [
+        "Common.PTX.CollectiveMemoryWidthRules",
+        "Common.PTX.ControlMemoryEventInvariantRules"
+      ],
+      "source_sha256": "7927250f2c5c991e2160b327590b6f1b1e3a01bb8309aaf77bb8518f95ee3ade",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.UnifiedProxyEventRules",
       "path": "Common/PTX/UnifiedProxyEventRules.lean",
       "imports": [
@@ -3915,6 +3983,16 @@
         "Common.PTX.VectorMemory"
       ],
       "source_sha256": "b4b6788fb64ff68168e149b58320d90007e211c60c4ab02d36940cb4b8c04117",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.VectorMemoryWidthRules",
+      "path": "Common/PTX/VectorMemoryWidthRules.lean",
+      "imports": [
+        "Common.PTX.ScalarMemoryWidthRules",
+        "Common.PTX.CodecSizeRules"
+      ],
+      "source_sha256": "d6e9099c80e4d336ccb3f035eaf7ab6fa73291a8eaaff63dbf4f713af744d689",
       "runtime_root_reachable": false
     },
     {

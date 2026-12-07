@@ -1,3 +1,4 @@
+import Common.PTX.ActualRaceCoherenceCorrespondence
 import Common.PTX.OrdinaryFenceEventRules
 import Tests.Frontend.OrdinaryDirectionalFence
 import Kernels.TwoThreadAdd.CoherenceCorrespondence

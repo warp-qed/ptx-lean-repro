@@ -218,7 +218,7 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "Actual full-current-model non-tensormap uniform cause/race transfer retains every proxy/completion protocol and Observation prefix,no absence or injective-layout assumption. Read-source,value and coherence-race laws jointly compared under original mixed-size applicability and explicit UniformConflictsAvoidTensorMap proof obligation; actual TwoThreadAdd/SimpleMegakernel complete original traces discharge shape/applicability with same accepted witness and no Pre strengthening. General admitted-program shape,projected nonuniform guard and independent full-memory/ISA correspondence remain open.",
+      "semantic_review": "All actual Opcode/step/run/graph event widths derive UniformConflictsAvoidTensorMap with no Pre,Oracle,Complete,Consistent or subset assumptions. Actual uniform race and both taint cases equivalent to explicit ByteUnionCause comparison;source,value,coherence-race jointly compared under SAME original noMixedSizeRace guard and SAME accepted CandidateConstraints/Consistent witness. Independent ISA cause,nonuniform projected guard and whole memory correspondence remain open.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -243,7 +243,15 @@
         "Common/PTX/UniformCauseTransferRules.lean",
         "Common/PTX/UniformRaceCoherenceCorrespondence.lean",
         "Kernels/TwoThreadAdd/CoherenceCorrespondence.lean",
-        "Kernels/SimpleMegakernel/CoherenceCorrespondence.lean"
+        "Kernels/SimpleMegakernel/CoherenceCorrespondence.lean",
+        "Common/PTX/TensorMapConflictShape.lean",
+        "Common/PTX/ScalarMemoryWidthRules.lean",
+        "Common/PTX/VectorMemoryWidthRules.lean",
+        "Common/PTX/AtomicCopyMemoryWidthRules.lean",
+        "Common/PTX/CollectiveMemoryWidthRules.lean",
+        "Common/PTX/UnifiedMemoryWidthRules.lean",
+        "Common/PTX/GraphMemoryWidthRules.lean",
+        "Common/PTX/ActualRaceCoherenceCorrespondence.lean"
       ]
     },
     {
@@ -2558,7 +2566,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+  "checked_at_utc": "2026-12-07T23:28:17.919506+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
