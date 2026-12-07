@@ -10,6 +10,7 @@ import Common.PTX.Tma2D
 import Common.PTX.WgmmaMachine
 import Common.PTX.MmaMachine
 import Common.PTX.LdMatrixMachine
+import Common.PTX.VectorMemory
 
 namespace PTX.Model
 
@@ -33,6 +34,8 @@ inductive Opcode where
   | cvtaParam (spec : CvtaParamInstruction)
   | load (spec : ScalarLoad)
   | store (spec : ScalarStore)
+  | vectorLoad (spec : VectorLoad)
+  | vectorStore (spec : VectorStore)
   | atomic (spec : ScalarAtomic)
   | shuffle (spec : ShuffleInstruction)
   | mbarrier (spec : MBarrierInstruction)
@@ -92,6 +95,8 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .cvtaParam spec => s.evalCvtaParam geometry thread environment spec
   | .load spec => s.evalLoad geometry thread environment oracle spec
   | .store spec => s.evalStore geometry thread environment spec
+  | .vectorLoad spec => s.evalVectorLoad geometry thread environment oracle spec
+  | .vectorStore spec => s.evalVectorStore geometry thread environment oracle spec
   | .atomic spec => s.evalAtomic geometry thread environment oracle spec
   | .shuffle spec => s.evalShuffle geometry thread oracle spec
   | .mbarrier spec => s.evalMBarrier geometry thread environment oracle spec

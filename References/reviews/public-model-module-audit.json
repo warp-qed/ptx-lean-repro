@@ -1,6 +1,6 @@
 {
   "scope": "Current Common source/import inventory under Consistency and Sequential; structural reachability is not semantic certification.",
-  "generated_at_utc": "2026-12-07T02:46:02.170314+00:00",
+  "generated_at_utc": "2026-12-07T05:15:47.049900+00:00",
   "modules": [
     {
       "module": "Common",
@@ -140,7 +140,7 @@
     {
       "module": "Common.PTX.Admission",
       "path": "Common/PTX/Admission.lean",
-      "source_sha256": "5a7e99840d74fd239ffc8ed959206d7484c56ce0b49e1fc7316da3fff4002d56",
+      "source_sha256": "36d6b990da5a659de1d6d3d0120ee99c28bbc5f919d2f319e2d8f275a44d8216",
       "imports": [
         "Common.PTX.Execution"
       ],
@@ -151,7 +151,7 @@
     {
       "module": "Common.PTX.AdmissionCompatibility",
       "path": "Common/PTX/AdmissionCompatibility.lean",
-      "source_sha256": "6345127b8ee0bb3000d8108b085c027803e49b82f2e310e15e0a54324e95224f",
+      "source_sha256": "059ab608ba722914a694ed45133e529006c3eef5812d1cc99b3e9391f4bc01ac",
       "imports": [
         "Common.PTX.Consistency"
       ],
@@ -1483,7 +1483,7 @@
     {
       "module": "Common.PTX.OpcodeClockRules",
       "path": "Common/PTX/OpcodeClockRules.lean",
-      "source_sha256": "0e986a6e75c804943b6438ff6e9e494cec75076d9eac82bde564621c5d3e9224",
+      "source_sha256": "58e972a92c728c2661dc18750641435a803fef22f4a0083f51db83353fead48f",
       "imports": [
         "Common.PTX.BulkUnifiedFrameRules",
         "Common.PTX.InstructionClockRules",
@@ -1500,7 +1500,7 @@
     {
       "module": "Common.PTX.OpcodePCRules",
       "path": "Common/PTX/OpcodePCRules.lean",
-      "source_sha256": "a6cbe6b3bc3c2529b9deaecae17b4dc9392744cdf3f6e225789d1c043b329152",
+      "source_sha256": "c994b8d9f771f86e96349e77abcd32f17ebd70c28d5ded28c3278cc5f3fe9dc0",
       "imports": [
         "Common.PTX.CvtaParamRules",
         "Common.PTX.BulkUnifiedFrameRules",
@@ -1827,7 +1827,7 @@
     {
       "module": "Common.PTX.RegisterAccess",
       "path": "Common/PTX/RegisterAccess.lean",
-      "source_sha256": "759121b14c1189b92de1e36446cd88dd6058124cfc7cc0c584b22d05886cb202",
+      "source_sha256": "e690751d89acbdfbe03842dfbbb0b63ea207920d0660ba6387d9a51be29b67f9",
       "imports": [
         "Common.PTX.Execution"
       ],
@@ -1904,8 +1904,9 @@
     {
       "module": "Common.PTX.RunEventRules",
       "path": "Common/PTX/RunEventRules.lean",
-      "source_sha256": "6c295b11e7c23c3c70184ad2347729ea02591b185795a40c8587e12fd23f20ee",
+      "source_sha256": "80e5774e0b55744523f5e1f5f8a98b7a03c8eeb99a998f009836dddf8fa15f79",
       "imports": [
+        "Common.PTX.VectorMemoryRules",
         "Common.PTX.ProxyFenceUnifiedFrameRules",
         "Common.PTX.BulkUnifiedFrameRules",
         "Common.PTX.Admission",
@@ -2295,7 +2296,7 @@
     {
       "module": "Common.PTX.Unified",
       "path": "Common/PTX/Unified.lean",
-      "source_sha256": "6e482da85fa01a015e2843ea385988c54b4402aa3f0916d63a542668a14c517f",
+      "source_sha256": "92ff336c5d1b730bf6087ee6f7ac2d98a0ab93e515d0b9ca0a67945afaa8023b",
       "imports": [
         "Common.PTX.Atomic",
         "Common.PTX.CvtaParam",
@@ -2308,7 +2309,8 @@
         "Common.PTX.Tma2D",
         "Common.PTX.WgmmaMachine",
         "Common.PTX.MmaMachine",
-        "Common.PTX.LdMatrixMachine"
+        "Common.PTX.LdMatrixMachine",
+        "Common.PTX.VectorMemory"
       ],
       "public_root_reachable": true,
       "assessment": "runtime dependency of Consistency/Sequential",
@@ -2337,6 +2339,30 @@
       ],
       "public_root_reachable": true,
       "assessment": "runtime dependency of Consistency/Sequential",
+      "semantic_correspondence_certified": false
+    },
+    {
+      "module": "Common.PTX.VectorMemory",
+      "path": "Common/PTX/VectorMemory.lean",
+      "source_sha256": "0dbc6189c9cd258867a98a17f850062429ed4b8d4d9c60598957b2b5480645ad",
+      "imports": [
+        "Common.PTX.Memory",
+        "Common.PTX.MmaMachine"
+      ],
+      "public_root_reachable": true,
+      "assessment": "runtime dependency of Consistency/Sequential",
+      "semantic_correspondence_certified": false
+    },
+    {
+      "module": "Common.PTX.VectorMemoryRules",
+      "path": "Common/PTX/VectorMemoryRules.lean",
+      "source_sha256": "e9ba92d39ff6260e16ef58961b795f86814ef472d12015568704043921ca1a4b",
+      "imports": [
+        "Mathlib.Tactic.FailIfNoProgress",
+        "Common.PTX.VectorMemory"
+      ],
+      "public_root_reachable": false,
+      "assessment": "proof/interface module outside runtime closure",
       "semantic_correspondence_certified": false
     },
     {
@@ -2840,12 +2866,12 @@
     "wgmma",
     "memory"
   ],
-  "runtime_reachable_common_modules": 84,
-  "optional_common_proof_or_interface_modules": 146,
+  "runtime_reachable_common_modules": 85,
+  "optional_common_proof_or_interface_modules": 147,
   "current_tree_revalidation_pending": false,
   "semantic_faithfulness_certified": false,
-  "current_whole_source_check_stage": 2078,
-  "current_source_fixture_check_stage": 2078,
+  "current_whole_source_check_stage": 2094,
+  "current_source_fixture_check_stage": 2094,
   "runtime_roots": [
     "Common.PTX.Consistency",
     "Common.PTX.Sequential"

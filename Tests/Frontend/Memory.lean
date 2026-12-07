@@ -39,10 +39,12 @@ theorem entry_parameter_store_rejected :
     (decodeEntryOpcode env [] "st.param.u32" [address,.register "%r1"]).toOption = none := rfl
 theorem unknown_cache_operator_not_discarded :
     (decodeEntryOpcode env [] "ld.global.nc.u32" [.register "%r1",address]).toOption = none := rfl
-theorem unsupported_vector_access_not_scalarized :
-    (decodeEntryOpcode env [] "ld.global.v4.u32"
-      [.vector [.register "%r0",.register "%r1",.register "%r2",.register "%r3"],address]).toOption =
-      none := rfl
+theorem vector_access_decoded_without_scalar_fallback :
+    (do
+      let operation←decodeEntryOpcode env [] "ld.global.v4.u32"
+        [.vector [.register "%r0",.register "%r1",.register "%r2",.register "%r3"],address]
+      pure (match operation with | .vectorLoad _=>true | _=>false) : M Bool) =
+      .ok true := rfl
 theorem unsupported_wide_access_rejected :
     (decodeEntryOpcode env [] "ld.global.b128" [.register "%rd1",address]).toOption = none := rfl
 theorem scalar_atomic_old_value_destination_preserved :

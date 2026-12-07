@@ -11,11 +11,15 @@
 | 固定规范位置 | 当前形式与实现 | 代表检查 | 已知差异或未完成项 |
 | --- | --- | --- | --- |
 | §8.2、§8.3，字节与状态空间 | [Address](Common/PTX/Address.lean)、[Addressing](Common/PTX/Addressing.lean)、[Memory](Common/PTX/Memory.lean)：虚实地址、generic 窗口、空间所有者、对齐/范围/分配检查 | [OrdinarySpaces](Tests/MemoryModel/OrdinarySpaces.lean) | 全架构地址转换/窗口及完整 module/ABI 验证未完成；这些定义不等于接入全部 cvta 等源码指令。 |
-| §9.7.10.8、§9.7.10.11，普通 ld/st | 标量整数/raw 1/2/4/8B 与 f32/f64；[Memory](Common/PTX/Memory.lean)、[Frontend/Memory](Frontend/Memory.lean) | [Memory frontend](Tests/Frontend/Memory.lean)、[MemoryDataRules](Common/PTX/MemoryDataRules.lean) | 普通 wide/vector、packed 分量与 subword load 的较宽物理寄存器扩展尚未完整接入；volatile、acquire/release、只读空间等由实际形式检查限制。 |
+| §9.7.10.8、§9.7.10.11，普通 ld/st | 标量整数/raw 1/2/4/8B 与 f32/f64；[Memory](Common/PTX/Memory.lean)、[Frontend/Memory](Frontend/Memory.lean) | [Memory frontend](Tests/Frontend/Memory.lean)、[MemoryDataRules](Common/PTX/MemoryDataRules.lean) | 普通 v2/v4 与受限 v8 已接入；较宽PTX 寄存器扩展/截断、sink、b128 及其他 packed 分解仍未完成；volatile、acquire/release、只读空间等由实际形式检查限制。 |
 | §9.7 标量、谓词与控制流 | [Arithmetic](Common/PTX/Arithmetic.lean)、[Instruction](Common/PTX/Instruction.lean)、[Machine](Common/PTX/Machine.lean)、[Frontend/Scalar](Frontend/Scalar.lean)、[Frontend/Predicate](Frontend/Predicate.lean) | [Scalar](Tests/Frontend/Scalar.lean)、[RealPredicate](Tests/Execution/RealPredicate.lean) | 当前准入主要为16/32/64位整数及列明的精确实数形式；未知格式/FTZ/饱和等不会静默剥离。不是全部算术指令支持声明。 |
 | §9.7.10.24，cvt | [IntegerConversion](Common/PTX/IntegerConversion.lean)、[Frontend/IntegerConversion](Frontend/IntegerConversion.lean)：16/32/64位整型扩展/截断 | [IntegerConversion](Tests/Execution/IntegerConversion.lean) | 浮点转换、饱和与其他未表示形式仍拒绝；真实数值舍入未建立。 |
 | §9.7.15.5，atom | [Atomic](Common/PTX/Atomic.lean)、[AtomicDataRules](Common/PTX/AtomicDataRules.lean)：标量整型操作、实际 RMW 读写 | [RMWCommunication](Tests/MemoryModel/RMWCommunication.lean)、[SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 浮点/packed/vector 原子与完整 red 不在当前准入范围；合法类型/操作组合仍须通过形式检查。 |
-| §8.2.4–§8.2.5，vector/packed 访问 | [Finite](Common/PTX/Finite.lean)、[Packing](Common/PTX/Packing.lean) 及 ldmatrix/WGMMA 等具体分解 | [LdMatrixUnusedRow](Tests/Execution/LdMatrixUnusedRow.lean) | 普通向量/packed 指令尚未完整接入；异步 copy 的粗粒度访问与规范包含关系待复核。不得把一般向量访问固定成唯一分量顺序。 |
+| §8.2.4–§8.2.5，vector/packed 访问 | [VectorMemory](Common/PTX/VectorMemory.lean)、[VectorMemoryRules](Common/PTX/VectorMemoryRules.lean)：整条向量对齐/范围检查、逐标量事件、显式分量排列；统一源码/准入/step/寄存器足迹/clock 接入 | [Vector frontend](Tests/Frontend/VectorMemory.lean)、[Vector execution](Tests/Execution/VectorMemory.lean) | 当前接入非 sink、互异目的寄存器、分量与PTX 寄存器等宽的 v2/v4、32位 v8；32B 形式限定 global 和 PTX8.8/sm100。较宽寄存器、sink、b128 及其他 packed 操作仍缺失。 |
+
+| §9.7.3，实数一元运算 | [RealFunctions](Common/PTX/RealFunctions.lean)、[Frontend/Real](Frontend/Real.lean)、[Admission](Common/PTX/Admission.lean)：neg/abs、合法 rcp/sqrt/rsqrt/ex2/lg2 形式 | [RealUnary](Tests/Frontend/RealUnary.lean) | 复用既有精确实数求值并保留舍入/approx；FTZ、饱和和其他组合拒绝。IEEE 特殊值与数值误差不在本证据范围。 |
+
+详见[本轮连接及证据边界](References/reviews/ordinary-vector-and-real-unary.md)。
 
 ## 同步、异步与矩阵
 

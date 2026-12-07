@@ -35,6 +35,8 @@ theorem evalOpcode_instruction (s next : MachineState) (geometry : LaunchGeometr
     obtain ⟨_,_,_,instruction,_⟩:=evalLoad_state_frame s next geometry thread environment oracle spec h
     exact instruction
   | store spec=>exact (evalStore_state_frame s next geometry thread environment spec h).2.1
+  | vectorLoad spec=>exact (evalVectorLoad_frame s next geometry thread environment oracle spec h).2.1
+  | vectorStore spec=>exact (evalVectorStore_frame s next geometry thread environment oracle spec h).2.1
   | shuffle spec=>exact evalShuffle_instruction s next geometry thread oracle spec h
   | mbarrier spec=>exact evalMBarrier_instruction s next geometry thread environment oracle spec h
   | tma2D spec=>exact evalTma2D_instruction s next geometry thread environment oracle spec h

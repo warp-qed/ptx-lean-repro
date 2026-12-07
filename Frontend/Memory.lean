@@ -66,21 +66,69 @@ def ordinaryQualifiers (isLoad : Bool) (tokens : List String) :
           space = .sharedCluster do throw "strong ordinary access requires global/shared space"
   pure (⟨semantics,scope,.generic⟩,space,type)
 
+/-- Vector syntax must precede the component type. No qualifier is dropped:
+all remaining tokens are validated by ordinaryQualifiers. -/
+def ordinaryVectorSuffix (tokens : List String) :
+    Option OrdinaryVectorCount × List String :=
+  match tokens.reverse with
+  | type::"v2"::rest=>(some .v2,(type::rest).reverse)
+  | type::"v4"::rest=>(some .v4,(type::rest).reverse)
+  | type::"v8"::rest=>(some .v8,(type::rest).reverse)
+  | _=>(none,tokens)
+
+def ordinaryVectorRegisters (env : OperandEnvironment) (width count : Nat) :
+    PTX.Syntax.Operand → M (Fin count → Register)
+  | .vector operands=>do
+      let registers←operands.mapM (destinationRegister env width)
+      if h : registers.length=count then
+        pure (fun i=>registers[i.val]'(by rw [h];exact i.isLt))
+      else throw s!"ordinary vector requires exactly {count} registers"
+  | _=>throw "ordinary vector requires an explicit register tuple"
+
+/-- Whole-instruction shape restrictions. Runtime address resolution also
+checks the storage for a generic address; it cannot be guessed here. -/
+def ordinaryVectorSourceShape (count : OrdinaryVectorCount) (type : ScalarType)
+    (space : AddressSpace) : M Unit:=do
+  let bytes←match type.memoryBytes with
+    | some bytes=>pure bytes
+    | none=>throw "vector component has no memory encoding"
+  if count==.v8 && bytes != 4 then throw "v8 requires a 32-bit component"
+  if count.lanes*bytes>16 then
+    unless space=.global ∨ space=.generic do
+      throw "32-byte vector form requires global or generic global storage"
+
 def decodeEntryOrdinaryMemory (env : OperandEnvironment) (opcode : String)
     (operands : List PTX.Syntax.Operand) : M Opcode := do
   match opcodeTokens opcode,operands with
   | "ld" :: tokens,[dst,address] =>
+      let (vector,tokens):=ordinaryVectorSuffix tokens
       let (attributes,space,type) ← ordinaryQualifiers true tokens
-      return .load ⟨type,space,attributes,← destinationRegister env (sourceTypeBits type) dst,
-        ← memoryOperand env address⟩
+      match vector with
+      | none=>
+        return .load ⟨type,space,attributes,← destinationRegister env (sourceTypeBits type) dst,
+          ← memoryOperand env address⟩
+      | some count=>
+        ordinaryVectorSourceShape count type space
+        let destination←ordinaryVectorRegisters env (sourceTypeBits type) count.lanes dst
+        unless ((List.finRange count.lanes).map destination).Nodup do
+          throw "vector loads with repeated destination registers are not supported"
+        return .vectorLoad ⟨count,type,space,attributes,destination,←memoryOperand env address⟩
   | "st" :: tokens,[address,value] =>
+      let (vector,tokens):=ordinaryVectorSuffix tokens
       let (attributes,space,type) ← ordinaryQualifiers false tokens
-      let source ← typedSourceOperand env type value
-      match source with
-      | .register _ =>
-          return .store ⟨type,space,attributes,source,← memoryOperand env address⟩
-      | _ => throw "ordinary store source must be a declared register"
-  | _,_ => throw "unsupported entry scalar memory form"
+      match vector with
+      | none=>
+        let source ← typedSourceOperand env type value
+        match source with
+        | .register _ =>
+            return .store ⟨type,space,attributes,source,← memoryOperand env address⟩
+        | _ => throw "ordinary store source must be a declared register"
+      | some count=>
+        ordinaryVectorSourceShape count type space
+        let registers←ordinaryVectorRegisters env (sourceTypeBits type) count.lanes value
+        return .vectorStore ⟨count,type,space,attributes,fun i=>.register (registers i),
+          ←memoryOperand env address⟩
+  | _,_ => throw "unsupported ordinary memory form"
 
 def sourceAtomicOperator : String → M AtomicOperator
   | "add" => pure .add | "inc" => pure .inc | "dec" => pure .dec
@@ -151,6 +199,7 @@ noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (S
   | "fence" :: _ | "membar" :: _ => decodeFenceOpcode opcode operands env
   | "mma" :: _ => decodeMma16816Opcode env opcode operands
   | "wgmma" :: _ => decodeWgmmaOpcode env opcode operands
+  | "rcp" :: _ | "sqrt" :: _ | "rsqrt" :: _ | "lg2" :: _
   | "fma" :: _ | "ex2" :: _ => decodeEntryRealOpcode env opcode operands
   | ["mov","f32"] | ["mov","f64"] => decodeEntryRealOpcode env opcode operands
   | [_,"f32"] | [_,"f64"]=>decodeEntryRealOpcode env opcode operands

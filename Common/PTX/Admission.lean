@@ -40,9 +40,18 @@ def foundationRealBinaryForm (op : RealBinary) (format : FloatFormat) (mode : Fl
       | .div=>mode.rounding.isSome
       | .min | .max=>mode.rounding.isNone)
 
+/-- PTX9.4 scalar unary forms under the paper's existing exact-real
+abstraction. Qualifiers remain represented; unsupported FTZ/packed forms
+are rejected rather than silently treated as unqualified operations. -/
 def foundationRealUnaryForm (op : RealUnary) (format : FloatFormat) (mode : FloatMode) : Bool :=
-  op==.exp2 && format==.f32 && mode.rounding.isNone &&
-    mode.approximation==.approx && !mode.flushToZero && !mode.saturate
+  (format==.f32 || format==.f64) && !mode.flushToZero && !mode.saturate &&
+    match op with
+    | .neg | .abs => mode.rounding.isNone && mode.approximation==.precise
+    | .reciprocal | .sqrt =>
+        (mode.rounding.isSome && mode.approximation==.precise) ||
+          (format==.f32 && mode.rounding.isNone && mode.approximation==.approx)
+    | .reciprocalSqrt => mode.rounding.isNone && mode.approximation==.approx
+    | .exp2 | .log2 => format==.f32 && mode.rounding.isNone && mode.approximation==.approx
 
 def foundationScalarReason (length : Nat) : ScalarOpcode → Option String
   | .move type _ _ =>
@@ -187,6 +196,18 @@ def foundationCvtaParamForm (spec : CvtaParamInstruction) : Bool:=
   | .immediate (.bits width _)=>width==spec.width.bits
   | _=>false
 
+/-- Same ordinary memory semantics and scalar component forms. Distinct
+load destinations are a declared capability boundary, not an ISA claim about
+all repeated-register source programs. -/
+def foundationVectorShape (count : OrdinaryVectorCount) (type : ScalarType)
+    (space : AddressSpace) : Bool :=
+  ordinaryVectorComponentType type &&
+    match type.memoryBytes with
+    | none=>false
+    | some bytes=>
+      (count != .v8 || bytes==4) &&
+      (count.lanes*bytes≤16 || space==.global || space==.generic)
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .scalar opcode => foundationScalarReason length opcode
   | .cvtaParam spec =>
@@ -199,6 +220,17 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationOrdinaryForm false spec.type spec.space spec.attributes &&
           (match spec.value with | .register _ => true | _ => false)
       then none else some "ordinary store requires a supported form and register source"
+  | .vectorLoad spec =>
+      if foundationOrdinaryForm true spec.type spec.space spec.attributes &&
+          foundationVectorShape spec.count spec.type spec.space &&
+          decide (((List.finRange spec.count.lanes).map spec.destination).Nodup)
+      then none else some "unsupported ordinary vector load form"
+  | .vectorStore spec =>
+      if foundationOrdinaryForm false spec.type spec.space spec.attributes &&
+          foundationVectorShape spec.count spec.type spec.space &&
+          (List.finRange spec.count.lanes).all (fun i=>match spec.source i with
+            | .register _=>true | _=>false)
+      then none else some "unsupported ordinary vector store form or non-register component"
   | .atomic spec =>
       if foundationAtomicForm spec then none else some "scalar atomic form is outside foundational admission"
   | .shuffle spec =>

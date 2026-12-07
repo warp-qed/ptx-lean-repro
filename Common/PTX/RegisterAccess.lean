@@ -74,6 +74,8 @@ def Opcode.registerFootprint : Opcode → RegisterFootprint
   | .cvtaParam spec => ⟨spec.source.registers,[spec.dst]⟩
   | .load spec => ⟨spec.address.registers, [spec.dst]⟩
   | .store spec => ⟨spec.address.registers ++ spec.value.registers, []⟩
+  | .vectorLoad spec => ⟨spec.address.registers,(List.finRange spec.count.lanes).map spec.destination⟩
+  | .vectorStore spec => ⟨spec.address.registers ++ operandTupleRegisters spec.source,[]⟩
   | .atomic spec => ⟨spec.address.registers ++ spec.argument.registers ++
       optionalOperandRegisters spec.replacement, spec.dst.toList⟩
   | .shuffle spec => ⟨spec.input.registers ++ spec.offset.registers ++

@@ -26,6 +26,16 @@ def validateSourceInstructionFeatures (header : PTXModuleHeader) (opcode : Strin
     requireSourceFeature header 78 90 "cluster qualifier"
   if tokens.contains "f64" then requireSourceFeature header 12 13 "f64 instructions"
   match tokens with
+  | "ld"::rest | "st"::rest=>
+      if rest.contains "param::entry" || rest.contains "param::func" then
+        requireSourceFeature header 83 70 "explicit parameter space sub-qualifier"
+      if rest.contains "volatile" && rest.contains "local" then
+        requireSourceFeature header 91 70 "volatile local memory"
+      if rest.contains "v8" ||
+          (rest.contains "v4" && (rest.getLast?==some "b64" ||
+            rest.getLast?==some "u64" || rest.getLast?==some "s64" ||
+            rest.getLast?==some "f64")) then
+        requireSourceFeature header 88 100 "32-byte ordinary vector memory"
   | "cvta"::rest=>
       requireSourceFeature header 77 70 "cvta.param"
       if rest.contains "param::entry" then requireSourceFeature header 83 70 "explicit cvta.param::entry"

@@ -1,3 +1,8 @@
+import Tests.Frontend.RealUnary
+import Tests.Frontend.VectorMemory
+import Tests.Execution.VectorMemory
+import Common.PTX.VectorMemoryRules
+import Common.PTX.VectorMemory
 import Lean
 import Common
 import Common.Functions

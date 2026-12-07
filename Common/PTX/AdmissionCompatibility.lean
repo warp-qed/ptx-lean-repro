@@ -1,6 +1,7 @@
 import Common.PTX.Consistency
 namespace PTX.Model
 def legacyOpcodeReason (length : Nat) : Opcode → Option String
+  | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
   | .cvtaParam _ => some "cvta.param is not part of this historical admission boundary"
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -53,6 +54,7 @@ theorem legacy_supported_still_supported (length : Nat) (opcode : Opcode)
     (old : legacyOpcodeReason length opcode=none) :
     foundationOpcodeReason length opcode=none := by
   cases opcode with
+  | vectorLoad spec | vectorStore spec=>simp_all [legacyOpcodeReason]
   | cvtaParam spec=>simp [legacyOpcodeReason] at old
   | bulkCopy spec=>simp [legacyOpcodeReason] at old
   | copyMBarrier spec=>simp [legacyOpcodeReason] at old
@@ -87,6 +89,7 @@ theorem legacy_component_certificate_preserved {kernel : KernelLaunch}
 /-- Literal capability boundary at published9a9578b, before directional
 tensor-map fences were connected. Existing helper definitions are unchanged. -/
 def bulkIntegratedOpcodeReason (length : Nat) : Opcode → Option String
+  | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
   | .cvtaParam _ => some "cvta.param is not part of this historical admission boundary"
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -138,6 +141,7 @@ theorem bulk_integrated_supported_still_supported (length : Nat) (opcode : Opcod
     (old : bulkIntegratedOpcodeReason length opcode=none) :
     foundationOpcodeReason length opcode=none := by
   cases opcode with
+  | vectorLoad spec | vectorStore spec=>simp_all [bulkIntegratedOpcodeReason]
   | cvtaParam spec=>simp [bulkIntegratedOpcodeReason] at old
   | proxyFence spec=>cases spec <;> simp_all [bulkIntegratedOpcodeReason,foundationOpcodeReason]
   | _=>exact old
