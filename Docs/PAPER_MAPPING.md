@@ -30,3 +30,5 @@
 论文 §3 的唯一来源与读值联立表达由 [ReadValueSpecification](../Common/PTX/ReadValueSpecification.lean) 双向对应到当前两个公共约束，并接到统一候选的实际 cause；[Applicability](../Tests/MemoryModel/Applicability.lean)单独检查混合大小保护边界。两项均不作为完整内存模型可靠性证明。
 
 [Native 参数入口](NATIVE_PARAMETERS.md)将实际 host 字节 buffer 经过既有源码 ABI 检查，转换为原不可变参数映像，并复用同一个 decodeSourceLaunch/step。TwoThreadAdd 的新 native 入口与原启动相同，保留原 Pre 下三项证书；其 kernel.ptx 在已有 CUDA13.2 ptxas/sm_80 下的独立 ELF 参数记录与0/8/16、每项8字节布局一致。该证据不认证所有驱动/编译器、完整原生内存映像或任意浮点/tensor-map 位编码；浮点运行算术仍遵循论文实数抽象。
+
+[普通 acquire/release fence](ORDINARY_FENCES.md) 已连接源码 module 的PTX8.6/sm_90检查、统一准入、真实公共执行事件和原release/acquire通信模式。单独两条fence不产生SW或SC；proxy tensormap保留自身PTX8.3条件。当前重验范围以validation.json为准，完整模型与硬件包含关系仍未认证。

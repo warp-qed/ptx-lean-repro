@@ -4,7 +4,7 @@
 
 ## 当前阶段：公共语义对应与实际整合
 
-当前已完成所表示的 16 位精度策略接入及原应用重验，继续内存/proxy 逐定义审核，见 [INTEGER16](INTEGER16.md) 与 [NEXT_PHASE](NEXT_PHASE.md)。保留 10 个独立 Kernel 的原 Pre 下全称正确性、同候选逐 Pre 联合非空洞性、Pre 可满足性及实际 MoE 三阶段组合；当前源码是否已通过以 [validation.json](../validation.json) 判定。
+当前已接入所表示的 16 位精度策略，以及带PTX8.6/sm_90条件的普通acquire/release fence；继续内存/proxy逐定义审核，见 [INTEGER16](INTEGER16.md)、[ORDINARY_FENCES](ORDINARY_FENCES.md) 与 [NEXT_PHASE](NEXT_PHASE.md)。保留 10 个独立 Kernel 的原 Pre 下全称正确性、同候选逐 Pre 联合非空洞性、Pre 可满足性及实际 MoE 三阶段组合；当前源码是否已通过以 [validation.json](../validation.json) 判定。
 
 已有局部对应包括 SC 生成闭包与严格偏序范围、九类双向 proxy 路径、实际 async fence guard、普通向量分量来源，以及论文读源/读值条款的同见证双向表达。实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；这些独立语义检查不增加应用 Kernel 数量。
 

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T17:50:03.383178+00:00",
+  "verified_at_utc": "2026-12-07T23:14:36.388932+00:00",
   "kernel": "ScalarMatmul",
   "entries": [
     "Kernels/ScalarMatmul/Proof.lean",
@@ -22,7 +22,7 @@
     "Common/PTX/AddressConversion.lean": "9ec8ec81997fd9fa63a78ca37a78306298d80cc5e50e3c7bd32fde34a0236dab",
     "Common/PTX/AddressConversionRules.lean": "8e1d64c92e1e0fef225a836e1728120781166974c277f3afc817a90bccb5cea2",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
-    "Common/PTX/Admission.lean": "331f40dec438a2354a1b790871ed507ee8498fe3c24f6ca04e2e11803379c354",
+    "Common/PTX/Admission.lean": "0ec9879f4c37b745dfff1afcc84cf03825cc188c3589f1aeff078f7e1ae3e9c6",
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
     "Common/PTX/AsyncCompletionProvenance.lean": "c8fd5b03976e9b5d4c5e6cb2bb526d8b11b1b02afc215ecff851c5bb16dc54fa",
     "Common/PTX/AsyncCopy.lean": "437afd900419c329e3afd8184a4731167354bbeb36e47014892226465c1f1f29",
@@ -158,7 +158,7 @@
     "Frontend/CTABarrier.lean": "d6eb9d460d2527fa837508a64a8d816d6bfacb74cd4842eaaad5090568197b17",
     "Frontend/CvtaParam.lean": "043280799898886f82b55dff5ba499b1b7e67af8c80ecbdcc009090df5489310",
     "Frontend/Entry.lean": "50c96e47b96ea7e2c6a33f2c99ce42aaed14c81e0a75909c1501af09e46e2f05",
-    "Frontend/Fence.lean": "5f54bb004c3ba1f087c8d0d82c71fa1e1a813c24c9bb603f9a3fe4f5f93b586a",
+    "Frontend/Fence.lean": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
     "Frontend/IntegerConversion.lean": "1c45081cf42f4664cf6838c9153c624332bdb8753a4e04b7709f6a505e5e5e33",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
     "Frontend/MBarrier.lean": "9732f8a8d392bc5d681a5863e010b4100b673370a9fab7afcc7320f9ba58115d",
@@ -193,6 +193,6 @@
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",
-  "check_result": "passed current affected-dependency proof checks and final all-project theorem audit",
+  "check_result": "passed current common-admission affected-dependency proof checks and all-project theorem Audit; unchanged original Kernel PTX/Pre/Post",
   "kernel_source_closure_axioms_checked": true
 }

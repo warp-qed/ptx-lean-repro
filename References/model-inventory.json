@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.OrdinaryFenceEventRules",
+        "Tests.Frontend.OrdinaryDirectionalFence",
         "Kernels.TwoThreadAdd.CoherenceCorrespondence",
         "Kernels.SimpleMegakernel.CoherenceCorrespondence",
         "Common.PTX.TensormapCauseRules",
@@ -1480,7 +1482,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "617e5ee7f8dadeea89f3a84ee252c36d43d6bac86256958e9eb1e0ae59c98d39",
+      "source_sha256": "ff1e7a7f67319c73c2ec489290fc2fd90146b1dc2f5b743ad3712b92c7fca3cd",
       "runtime_root_reachable": false
     },
     {
@@ -1632,7 +1634,7 @@
       "imports": [
         "Common.PTX.Execution"
       ],
-      "source_sha256": "331f40dec438a2354a1b790871ed507ee8498fe3c24f6ca04e2e11803379c354",
+      "source_sha256": "0ec9879f4c37b745dfff1afcc84cf03825cc188c3589f1aeff078f7e1ae3e9c6",
       "runtime_root_reachable": true
     },
     {
@@ -2990,6 +2992,15 @@
         "Common.PTX.Memory"
       ],
       "source_sha256": "b3ea9a8efe0667781664f3b33c9c26faf0923459525d6987a6f50827076cd78d",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.OrdinaryFenceEventRules",
+      "path": "Common/PTX/OrdinaryFenceEventRules.lean",
+      "imports": [
+        "Common.PTX.TensormapFenceGuardSpecification"
+      ],
+      "source_sha256": "1ae2d730ec183ded073ccad75530c96df91039025fdbb2095a3cb4b974544fa9",
       "runtime_root_reachable": false
     },
     {
@@ -4411,7 +4422,7 @@
         "Frontend.Bulk",
         "Common.PTX.Unified"
       ],
-      "source_sha256": "5f54bb004c3ba1f087c8d0d82c71fa1e1a813c24c9bb603f9a3fe4f5f93b586a",
+      "source_sha256": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
       "runtime_root_reachable": false
     },
     {
@@ -4536,7 +4547,7 @@
       "imports": [
         "Frontend.ModuleABI"
       ],
-      "source_sha256": "d2b6cd17d4290f0dcf45687d6bfd518b70f79f6953d913858cac9479cfb4d1f1",
+      "source_sha256": "b46ef9b88875ccf634c19a011c81e0c2f69f8f867bc09300df34f46b144ee5fe",
       "runtime_root_reachable": false
     },
     {
@@ -14831,7 +14842,7 @@
       "imports": [
         "Common.PTX"
       ],
-      "source_sha256": "8e550156e735c906325646698b9da647d1e13d5ef28f875b85dbfedc8b80b89b",
+      "source_sha256": "82bf021aee4c6f7c8398692e62500ff31f8944ffd852db2f2b65c57805aeabe9",
       "runtime_root_reachable": false
     },
     {
@@ -15297,7 +15308,7 @@
         "Frontend.Fence",
         "Common.PTX.Admission"
       ],
-      "source_sha256": "596e5f2d96cf3216bc4de734c7fd237fc72d0904c9dae6074907ac9d8bd3c8b1",
+      "source_sha256": "40e2183149ff413a0f3fb6cf24d22fc93a77da28b722a579cb8723fbe8874b3c",
       "runtime_root_reachable": false
     },
     {
@@ -15427,6 +15438,26 @@
         "Frontend.Module"
       ],
       "source_sha256": "a900574e2079505d382ed157316782a1ae266238d3084ec9a8d03ad7a1047b7b",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.OrdinaryDirectionalFence",
+      "path": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "imports": [
+        "Frontend.Module",
+        "Tests.Frontend.OrdinaryDirectionalFenceSource",
+        "Common.PTX.Ordering"
+      ],
+      "source_sha256": "a347edc37170808c28cb9949a4f7c6043517a56e14f083e735c0f13bcbab82db",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.OrdinaryDirectionalFenceSource",
+      "path": "Tests/Frontend/OrdinaryDirectionalFenceSource.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "89fb1781791aff95d3ff559d9088c71a4f11b8ddb7cf21c9fc9b236d9b71aa38",
       "runtime_root_reachable": false
     },
     {

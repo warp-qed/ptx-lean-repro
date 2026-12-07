@@ -92,7 +92,10 @@ def validateSourceInstructionFeatures (header : PTXModuleHeader) (opcode : Strin
       if rest.contains "async" then requireSourceFeature header 80 90 "fence.proxy.async"
       if rest.contains "tensormap::generic" || rest.contains "generic::tensormap" then
         requireSourceFeature header 83 90 "directional tensormap proxy fence"
-  | "fence"::_=>requireSourceFeature header 60 70 "fence"
+  | "fence"::rest=>
+      requireSourceFeature header 60 70 "fence"
+      if rest.contains "acquire" || rest.contains "release" then
+        requireSourceFeature header 86 90 "ordinary single-direction fence"
   | _=>pure ()
 
 def validateSourceBodyFeatures (header : PTXModuleHeader) (body : List PTX.Syntax.Statement) : M Unit:=do

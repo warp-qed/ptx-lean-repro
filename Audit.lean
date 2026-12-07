@@ -1,3 +1,5 @@
+import Common.PTX.OrdinaryFenceEventRules
+import Tests.Frontend.OrdinaryDirectionalFence
 import Kernels.TwoThreadAdd.CoherenceCorrespondence
 import Kernels.SimpleMegakernel.CoherenceCorrespondence
 import Common.PTX.TensormapCauseRules

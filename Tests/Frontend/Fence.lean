@@ -34,8 +34,9 @@ theorem restriction_not_erased :
     (decodeFenceOpcode "fence.mbarrier_init.release.cluster" []).toOption=none := rfl
 theorem legacy_target_semantics_not_assumed :
     (decodeFenceOpcode "membar.gl" []).toOption=none := rfl
-theorem restricted_fence_not_admitted :
-    foundationOpcodeReason 1 (.fence .release .cluster)≠none := by decide
+theorem ordinary_single_direction_admitted (scope : Scope) :
+    foundationOpcodeReason 1 (.fence .release scope)=none ∧
+      foundationOpcodeReason 1 (.fence .acquire scope)=none := ⟨rfl,rfl⟩
 theorem directional_tensormap_release_admitted :
     foundationOpcodeReason 1 (.proxyFence (.tensormapRelease .gpu))=none := rfl
 

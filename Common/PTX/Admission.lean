@@ -309,9 +309,7 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
   | .asyncWait wait =>
       if foundationWgmmaWaitForm wait || foundationOrdinaryCopyWaitForm wait || foundationBulkWaitForm wait then none
       else some "unsupported async-wait family, completion mode or pending count"
-  | .fence semantics _ =>
-      if semantics==.acqRel || semantics==.sc then none
-      else some "restricted or single-direction fence admission has not been connected"
+  | .fence _ _ => none
   | .proxyFence (.async _) | .proxyFence (.tensormapRelease _)
   | .proxyFence (.tensormapAcquire _ _) | .aliasFence => none
   | .barrier spec =>

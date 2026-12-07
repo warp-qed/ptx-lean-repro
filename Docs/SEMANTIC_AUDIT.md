@@ -71,3 +71,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [完整 generic→tensormap cause 分类](PROXY_FENCE_CORRESPONDENCE.md)已从全部当前 Opcode/任意有限 run 的真实 fence 元数据来源，证明最终因果边必须使用原方向性发布路径及实际覆盖目的字节的128字节 acquire；API/普通同步或其他完成分支不能绕过该范围。独立发布通信/别名对应、其他 proxy 形式及整组 memory/coherence 对应仍未认证。
 
 [统一大小因果与联合约束比较](CONFLICT_CORRESPONDENCE.md)现保留全部当前 proxy/异步完成协议，证明非 tensormap 完全重叠端点的逐字节转移，并在显式形状义务与原 noMixedSizeRace guard 下联合比较读源、读值、coherence-race。TwoThreadAdd/SimpleMegakernel 已由任意完成的原轨迹消解这些条件。一般形状、非统一大小 guard 及完整 ISA/整组内存对应仍未认证；没有新增 Pre 或运行约束。
+
+[普通 acquire/release fence](ORDINARY_FENCES.md) 已连接源码 module 的PTX8.6/sm_90检查、统一准入、真实公共执行事件和原release/acquire通信模式。单独两条fence不产生SW或SC；proxy tensormap保留自身PTX8.3条件。当前重验范围以validation.json为准，完整模型与硬件包含关系仍未认证。

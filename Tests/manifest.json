@@ -259,6 +259,54 @@
       "source": "Tests/Frontend/NativeMemory.lean",
       "theorem": "native_address_width_checked",
       "scope": "Input region overflowing the selected global state-space width is rejected."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "hopper_source_decodes_same_program",
+      "scope": "Registered actual PTX AST through whole-module PTX8.6/sm90 validation and same common Program."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "old_ptx_version_rejected",
+      "scope": "Actual source module with PTX8.5 header cannot use ordinary acquire/release fence."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "ampere_source_rejected",
+      "scope": "sm80(A100) source module rejects ordinary single-direction fence even at PTX9.4."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "actual_common_run",
+      "scope": "Same parser-derived Program runs to exit with exact fence events and no Oracle query;no full Consistent/Observer certificate."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "original_fences_keep_ampere_capability",
+      "scope": "Existing acq_rel/sc source features retain original PTX6.0/sm70 capability."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "operands_and_restrictions_not_erased",
+      "scope": "Extra operands,restricted/mbarrier_init forms and unsupported scopes remain explicit errors."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "standalone_fences_do_not_synchronize",
+      "scope": "Exact actual common-run control event list has no communication-induced SW by itself."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
+      "theorem": "standalone_fences_not_sc",
+      "scope": "Actual single-direction fences retain directional metadata and are not SC fences."
     }
   ],
   "complete_litmus_coverage_certified": false,
@@ -267,6 +315,11 @@
       "ptx": "Tests/Execution/StoreBuffering/kernel.ptx",
       "syntax": "Tests/Execution/StoreBuffering/Source.lean",
       "namespace": "PTX.Tests.StoreBufferingSource"
+    },
+    {
+      "ptx": "Tests/Frontend/fixtures/OrdinaryDirectionalFence.ptx",
+      "syntax": "Tests/Frontend/OrdinaryDirectionalFenceSource.lean",
+      "namespace": "PTX.Model.Tests.OrdinaryDirectionalFenceSource"
     }
   ]
 }

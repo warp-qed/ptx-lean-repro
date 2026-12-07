@@ -144,6 +144,25 @@ theorem ExportFixture.Test.source_shuffle_program_admitted :
 """
         self.check_lean(source,assertions,imports="import Frontend.Entry\nimport Common.PTX.Admission")
 
+    def test_single_direction_fence_source_module_and_common_run(self):
+        source=(ROOT/"Tests/Frontend/fixtures/OrdinaryDirectionalFence.ptx").read_text(encoding="utf-8")
+        assertions='''open PTX.Model
+theorem ExportFixture.Test.ordinary_directional_module_program :
+  (Source.decodeSingleEntryModule ExportFixture.Test.module []).map (fun checked=>checked.program)=
+    .ok PTX.Model.Tests.OrdinaryDirectionalFence.program := by rfl
+theorem ExportFixture.Test.ordinary_directional_source_body :
+  ExportFixture.Test.sourceFunction0=PTX.Model.Tests.OrdinaryDirectionalFence.sourceEntry := rfl
+theorem ExportFixture.Test.ordinary_directional_source_run (oracle : Oracle) :
+  (PTX.Model.Tests.OrdinaryDirectionalFence.executed oracle).status=.exited ∧
+    (PTX.Model.Tests.OrdinaryDirectionalFence.executed oracle).query=0 ∧
+    (PTX.Model.Tests.OrdinaryDirectionalFence.executed oracle).events=
+      PTX.Model.Tests.OrdinaryDirectionalFence.events :=
+  PTX.Model.Tests.OrdinaryDirectionalFence.actual_common_run oracle
+#print axioms ExportFixture.Test.ordinary_directional_module_program
+#print axioms ExportFixture.Test.ordinary_directional_source_run
+'''
+        self.check_lean(source,assertions,imports="import Tests.Frontend.OrdinaryDirectionalFence")
+
     def test_fence_source_to_unified_admission(self):
         # Preserve existing controls and the actual directional range operand.
         source=(ROOT/"Tests/Frontend/fixtures/Fence.ptx").read_text(encoding="utf-8")
@@ -187,11 +206,9 @@ theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
     def test_tma_source_body_to_actual_execution_and_object_protocols(self):
         # Source parsing/export remains an external trust boundary. Lean checks
         # the resulting body against the same program whose real execution and
-        # object protocol proofs are checked below; module/ABI admission is open.
+        # object protocol proofs are imported with their checked dependencies; module/ABI admission is open.
         source=(ROOT/"Tests/Execution/TmaZeroFill.ptx").read_text(encoding="utf-8")
-        proof=(ROOT/"Tests/Execution/TmaZeroFill.lean").read_text(encoding="utf-8")
-        proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
-        assertions=proof+"\n"+(
+        assertions=(
             "theorem ExportFixture.Test.source_program_is_execution_program : PTX.Model.Source.decodeFlatEntryBody "
             "ExportFixture.Test.sourceFunction0 [] = "
             ".ok PTX.Tests.TmaDataExecution.program := rfl\n"
@@ -201,16 +218,14 @@ theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
             "#print axioms ExportFixture.Test.source_program_is_execution_program\n"
             "#print axioms PTX.Tests.TmaDataExecution.actual_execution_complete\n"
             "#print axioms PTX.Tests.TmaDataExecution.actual_graph_data_and_descriptor_complete\n")
-        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+        self.check_lean(source,assertions,imports="import Tests.Execution.TmaZeroFill\nimport Frontend.Entry")
 
     def test_tma_polling_consumer_source_to_actual_execution(self):
         # A separate real body decodes to the polling consumer, including the
-        # backedge, register numbering and guarded branch. The proved run is
-        # universal component correctness is also checked; final Consistent is open.
+        # backedge, register numbering and guarded branch. Import the actual
+        # component proof with its dependencies; final Consistent is open.
         source=(ROOT/"Tests/Execution/TmaZeroFillConsumer.ptx").read_text(encoding="utf-8")
-        proof=(ROOT/"Tests/Execution/TmaZeroFill.lean").read_text(encoding="utf-8")
-        proof="\n".join(line for line in proof.splitlines() if not line.startswith("import "))
-        assertions=proof+"\n"+(
+        assertions=(
             "theorem ExportFixture.Test.source_program_is_consumer_program : PTX.Model.Source.decodeFlatEntryBody "
             "ExportFixture.Test.sourceFunction0 [] = .ok PTX.Tests.TmaConsumer.program := rfl\n"
             "#print axioms ExportFixture.Test.source_program_is_consumer_program\n"
@@ -218,7 +233,7 @@ theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
             "#print axioms PTX.Tests.TmaConsumer.actual_zero0_to_load\n"
             "#print axioms PTX.Tests.TmaConsumer.ObservedValues.complete_component_observed_output_zero\n"
             "#print axioms PTX.Tests.TmaConsumer.ObservedValues.complete_component_descriptor_frame\n")
-        self.check_lean(source,assertions,imports="import Common.PTX\nimport Frontend.Entry")
+        self.check_lean(source,assertions,imports="import Tests.Execution.TmaZeroFill\nimport Frontend.Entry")
 
 
     def test_cp_async_source_to_actual_data_and_completion(self):

@@ -19,6 +19,8 @@ def decodeFenceOpcode (opcode : String) (operands : List PTX.Syntax.Operand)
       match opcodeTokens opcode with
       | ["fence",scope]=>return .fence .acqRel (← sourceScope scope)
       | ["fence","acq_rel",scope]=>return .fence .acqRel (← sourceScope scope)
+      | ["fence","acquire",scope]=>return .fence .acquire (← sourceScope scope)
+      | ["fence","release",scope]=>return .fence .release (← sourceScope scope)
       | ["fence","sc",scope]=>return .fence .sc (← sourceScope scope)
       | ["fence","proxy","alias"]=>pure .aliasFence
       | ["fence","proxy","async"]=>pure (.proxyFence (.async .all))

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T17:50:03.383178+00:00",
+  "verified_at_utc": "2026-12-07T23:14:36.388932+00:00",
   "kernel": "HopperMatmulParam",
   "entry": "Kernels/HopperMatmulParam/Proof.lean",
   "conclusions": {
@@ -16,7 +16,7 @@
     "Common/PTX/AddressConversion.lean": "9ec8ec81997fd9fa63a78ca37a78306298d80cc5e50e3c7bd32fde34a0236dab",
     "Common/PTX/AddressConversionRules.lean": "8e1d64c92e1e0fef225a836e1728120781166974c277f3afc817a90bccb5cea2",
     "Common/PTX/Addressing.lean": "678938f2e29801ca9f7ae879c6226707e6abe1d5350a9e0940837b13754a6de5",
-    "Common/PTX/Admission.lean": "331f40dec438a2354a1b790871ed507ee8498fe3c24f6ca04e2e11803379c354",
+    "Common/PTX/Admission.lean": "0ec9879f4c37b745dfff1afcc84cf03825cc188c3589f1aeff078f7e1ae3e9c6",
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
     "Common/PTX/AsyncCompletionProvenance.lean": "c8fd5b03976e9b5d4c5e6cb2bb526d8b11b1b02afc215ecff851c5bb16dc54fa",
     "Common/PTX/AsyncCopy.lean": "437afd900419c329e3afd8184a4731167354bbeb36e47014892226465c1f1f29",
@@ -235,7 +235,7 @@
     "Frontend/ConstantPointers.lean": "fb598892fcbd46bcfb00fd0b299f59646bf069844f4ff46673b33b72fa9f00cd",
     "Frontend/CvtaParam.lean": "043280799898886f82b55dff5ba499b1b7e67af8c80ecbdcc009090df5489310",
     "Frontend/Entry.lean": "50c96e47b96ea7e2c6a33f2c99ce42aaed14c81e0a75909c1501af09e46e2f05",
-    "Frontend/Fence.lean": "5f54bb004c3ba1f087c8d0d82c71fa1e1a813c24c9bb603f9a3fe4f5f93b586a",
+    "Frontend/Fence.lean": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
     "Frontend/IntegerConversion.lean": "1c45081cf42f4664cf6838c9153c624332bdb8753a4e04b7709f6a505e5e5e33",
     "Frontend/Launch.lean": "90e2d0ed5650f46915cf36e90a1ea5dd978b0e2973de9644f1a3f718b443cae7",
     "Frontend/LaunchDirectives.lean": "f993d9eedf710b81a866f35fba918eb1118c95f8f06b4a31cf10955923dbc6b3",
@@ -247,7 +247,7 @@
     "Frontend/MemoryRegisterTypes.lean": "451cd8af9501393036f5549335990615bad98a3025333ba1558c80ef20e34054",
     "Frontend/Module.lean": "bece36d21d2eddb8ce3e697b81757db4346b108da789d1fd1e8f60b869d2d2e1",
     "Frontend/ModuleABI.lean": "b4be5dfe140e5130c8e40d0a7fb27ab6de70291ed53bf828351329b2e3158b95",
-    "Frontend/ModuleFeatures.lean": "d2b6cd17d4290f0dcf45687d6bfd518b70f79f6953d913858cac9479cfb4d1f1",
+    "Frontend/ModuleFeatures.lean": "b46ef9b88875ccf634c19a011c81e0c2f69f8f867bc09300df34f46b144ee5fe",
     "Frontend/ModuleHeader.lean": "b61386b7c3a9122d119633107cb6d5d1d73ae07d95c7dec3a3836f4f4146d21f",
     "Frontend/OperandRegisterTypes.lean": "85d044c80aaa7da3cf7502141e7073e10fb22fc04823d8c0373a94cbf09fca36",
     "Frontend/Operands.lean": "af84b36af5e12a0c8ffea6d10e7bcc16bab11400bb3d3ab861c43508db6eadae",
@@ -784,6 +784,6 @@
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",
-  "check_result": "passed current affected-dependency proof checks and final all-project theorem audit",
+  "check_result": "passed current common-admission affected-dependency proof checks and all-project theorem Audit; unchanged original Kernel PTX/Pre/Post",
   "kernel_source_closure_axioms_checked": true
 }

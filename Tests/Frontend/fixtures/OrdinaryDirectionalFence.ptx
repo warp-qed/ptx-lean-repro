@@ -1,0 +1,10 @@
+.version 8.6
+.target sm_90
+.address_size 64
+
+.entry ordinary_fences()
+{
+    fence.release.gpu;
+    fence.acquire.gpu;
+    exit;
+}

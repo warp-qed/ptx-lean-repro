@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_full_completion_uniform_cause_and_joint_read_value_coherence_comparison",
+  "status": "passed_ordinary_directional_fence_source_and_common_model_integration",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -153,7 +153,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T17:50:03.383178+00:00"
+    "checked_at_utc": "2026-12-07T23:14:36.388932+00:00"
   },
   "axioms_allowed": [
     "propext",
@@ -167,12 +167,12 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-07T22:37:00.987202+00:00",
-  "checked_scope": "Actual supported bidirectional proxy/alias paths and EVERY existing integrated completion branch now transfer to another common virtual byte while preserving actual identities,waits,scope,CTA,matching and base guards. Final Observation prefixes transfer too. For a non-tensormap destination this yields full-current-model uniform conflict-byte cause transfer without absence-of-async/fence assumptions or injective layout. Non-tensormap uniform endpoints therefore have actual-byte versus ByteUnionCause operation-race equivalence. Read-source,value-agreement and coherence-race laws are jointly compared on SAME rf/co/cause under original noMixedSizeRace guard and an explicit proof-side UniformConflictsAvoidTensorMap shape obligation. The obligation is NOT added to Pre/CandidateConstraints and is not yet discharged for all admitted programs. TwoThreadAdd and SimpleMegakernel derive shape and applicability from arbitrary completed ORIGINAL common executions; the same accepted CandidateConstraints witness supplies the three compared laws without added Pre/correctOracle/untainted/external noMixed. All10 original portable Kernel+actualMoE/native input closures unchanged; no fresh original proof recompilation. Current all-project theorem Audit passed with successful exact-transitive-source artifacts. Ranged tensormap publication remains separately constrained by actual128-byte acquire; independent operation causality,projected mixed-size guard,full memory bundle/ISA faithfulness,native ABI/descriptor history and necessary missing forms remain open. No runtime,22constraints,Kernel Pre/Post or async semantics changes. No new async program,Observer or existence witness,GPU/compiler run,coldcheck_all or22case Python frontend replay.",
+  "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+  "checked_scope": "Ordinary fence.acquire/release source forms now decode into the same common fence evaluator/events and shared admission. Module feature checks require PTX8.6/sm90, preserve older acq_rel/sc and separate proxy-tensormap8.3 gates, and reject unsupported restricted forms. Actual evalOpcode event provenance connects to existing ordinary release/acquire patterns and SW only with real strong write/read,Observation and original scopes; a bare fence pair yields no SW or SC. Actual raw PTX was parser-exported and registered;All23 current executable frontend cases have source-bound positive checks,with successful unchanged cases reused and affected cases executed. Changed common admission dependencies,all10 original-Pre portable Kernel certificates,actual MoE composition,native TwoThreadAdd input closure and current all-project theorem Audit passed. Positive exact-transitive-source artifacts only; Kernel PTX/Pre/Post,22constraints,Oracle data semantics and async protocols unchanged. Full coldcheck_all not executed; full paper/ISA semantics,ABI/descriptor history and general memory correspondence remain incomplete.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
-  "whole_project_revalidation_pending_reason": "All current Lean source closures and Audit checked/reused against successful exact-source records; a complete cold scripts/check_all.sh run and22case Python frontend execution suite were not rerun.",
+  "whole_project_revalidation_pending_reason": "All current affected Lean dependencies,all current Kernel/native/composition closures,current all-project theorem Audit and all23 current frontend cases verified with successful source-bound case reuse. Complete cold scripts/check_all.sh and a clean single-run current23case replay were not executed.",
   "unified_store_buffering": {
     "source": "Tests/Execution/StoreBuffering/kernel.ptx",
     "entry": "Tests/Execution/StoreBuffering/Proof.lean",

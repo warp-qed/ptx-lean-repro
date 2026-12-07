@@ -19,9 +19,10 @@ theorem out_of_bounds_branch_rejected :
 theorem in_bounds_branch_admitted :
     checkFoundationProgram [⟨none,.scalar (.branch 1)⟩,exitInstruction]=.ok () := rfl
 
-theorem unreachable_unconnected_protocol_rejected :
-    checkFoundationProgram [exitInstruction,⟨none,.fence .release .cluster⟩]=
-      .error ⟨1,"restricted or single-direction fence admission has not been connected"⟩ := rfl
+theorem unreachable_unsupported_instruction_rejected :
+    checkFoundationProgram [exitInstruction,⟨none,.load
+      ⟨.pred,.global,⟨.weak,none,.generic⟩,0,⟨.register 1,0⟩⟩⟩]=
+      .error ⟨1,"ordinary load form is outside foundational admission"⟩ := rfl
 
 theorem wide_product_rejected :
     foundationScalarReason 1 (.product .wide false .w64 0 (.register 1) (.register 2))≠none := by decide
