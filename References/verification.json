@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_atomic_bulk_memory_guards_and_current_project_audit",
+  "status": "passed_all_opcode_run_and_graph_memory_event_invariant_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T20:20:31.922881+00:00",
-  "scope": "Proof-only actual memory-event correspondence for successful scalar atomic RMW and all represented incoming/outgoing linear bulk-copy routes. Actual interpreter guards supply well-formed operations and allocated facets; atomic read/write virtual intervals overlap completely, bulk data facets retain16-byte size/natural alignment with issue/completion controls separate. Pinned PTX9.4 explicitly specifies relaxed.b128 element-wise atomic size16bytes, so it must not be blindly decomposed by the ordinary64-bit scalar rule. Weak bulk grouping/whole-ISA decomposition and actual cause/race/coherence joint correspondence remain uncertified; existing async_weak_not_strong is reused rather than introducing atomicity or extra programs. Existing interpreter,22constraints,async protocols and all original Kernel PTX/Pre/Post unchanged. All10 original application+actualMoE source closures retained by exact identity, native TwoThreadAdd closure retained; new proof modules and current whole-project theorem Audit checked with successful exact-transitive-source artifact reuse. No new async tests,Observer or existence witness; no full cold or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T20:47:30.950910+00:00",
+  "scope": "Proof-only whole-event correspondence: actual ordinary scalar/vector/register-width transfers, atomic, bulk, cp.async, TMA descriptor/data, ldmatrix and WGMMA memory guards plus every control opcode preserve one wellFormed/allocated event property. Same common evalOpcode/step/tick/run covers all Opcode constructors, arbitrary program/Oracle/finite prefix including faults and false guards, with no subset/Pre/Consistent/Complete hypothesis. Existing candidate thread concatenation and observation-domain resolution derive whole observed-graph mapping and unconditional physical-byte versus virtual conflict equivalence. Existing interpreter,22constraints,async protocols and original10 Kernel PTX/Pre/Post/actualMoE source closures unchanged. Current project Audit checked with successful exact-transitive-source artifact reuse; failed stages contribute only explicitly successful exact-source phases. No new async test, observation semantics/output theorem or existence witness; weak bulk full ISA decomposition, actual cause/race/coherence joint correspondence, native ABI and mutable descriptors remain open. No full cold or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24624,
+    "project_theorems_axiom_audited": 24707,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,9 +20,10 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
+      "Common/PTX/GraphMemoryEventInvariantRules.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1449,
+    "verified_exact_source_modules_reused": 1453,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -34,10 +35,14 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/AtomicMemoryCorrespondence.lean",
-      "Common/PTX/BulkMemoryCorrespondence.lean"
+      "Common/PTX/VectorComponentProvenance.lean",
+      "Common/PTX/MemoryEventInvariantRules.lean",
+      "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
+      "Common/PTX/ControlMemoryEventInvariantRules.lean",
+      "Common/PTX/UnifiedMemoryEventInvariantRules.lean",
+      "Common/PTX/GraphMemoryEventInvariantRules.lean"
     ],
-    "affected_dependency_check": "New actual atomic/bulk proof modules checked before Audit. Original10 application+actualMoE and native TwoThreadAdd proof sources unchanged; successful exact-transitive-source artifacts reused, no fresh application recompilation claimed."
+    "affected_dependency_check": "All new/changed proof sources have positive source-bound compilation phases; current Graph/Audit checked. Original10 application+actualMoE and native TwoThreadAdd proof source closures unchanged; successful exact-transitive-source artifacts reused, no fresh application recompilation claimed."
   },
   "frontend": {
     "status": "passed",
@@ -140,15 +145,19 @@
     "Common/PTX/AtomicMemoryCorrespondence.lean": "8c3ff0d1eb389694224b0ecc3963e4ad32e52aa2a43d1a4127e286154a92523b",
     "Common/PTX/BidirectionalProxySpecification.lean": "770bbb2a8dc7e5bbddde622016f6eabea95afab86449a50974873b9ac29faf93",
     "Common/PTX/BulkMemoryCorrespondence.lean": "fddc5d079d6f7e5889d07aeef401d407c5daa52d2ff89557560c52c731b40d02",
+    "Common/PTX/CollectiveMemoryEventInvariantRules.lean": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
     "Common/PTX/ConflictEventRules.lean": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
     "Common/PTX/ConflictSpecification.lean": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
+    "Common/PTX/ControlMemoryEventInvariantRules.lean": "6b62ecf3e33d131bb1c2d08fe0d55d4c2d4634c111dfbb235f5e571c12ccd4cc",
     "Common/PTX/FenceSCSpecification.lean": "d4f6cd3df0adf163d0a365c38bf857f6945de363c9620a86472b28fac257be39",
+    "Common/PTX/GraphMemoryEventInvariantRules.lean": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
     "Common/PTX/Integer16FrameRules.lean": "49808dad4f23f6602748e54b05b29639dfac1236aef1dda09b3ed3ae56d8105a",
     "Common/PTX/LdMatrixDataRules.lean": "ababd72e08777b29faa68e0df3e146c9439138f333f43ae744595b283ef2429e",
     "Common/PTX/LdMatrixMachine.lean": "60613981dc3ef4c234bc353e386646f5c91c4fa47c30d3a2655476051526c38a",
     "Common/PTX/MBarrierEffectIncomingRules.lean": "2006c94a2854d0a68d6899cfa12d9cf0a4a44937c3c17134330771cf15f4fdd0",
     "Common/PTX/Machine.lean": "37415e6195d6484585696c191d5217fe399d68dc009882bcd251f0ad8b5fb28a",
     "Common/PTX/Memory.lean": "d91dee8414051576bb0d0d81033ac2a245d98c3601fd0eb06a956db90a182836",
+    "Common/PTX/MemoryEventInvariantRules.lean": "4ce8bab6674592b2d01fc1788cb41aa6f89685a709878449774021787789fff1",
     "Common/PTX/MmaMachine.lean": "076c9af380ad2eca9bc443eecf7b81d6298b5fd72b521c42a3e8f548f2ad7b98",
     "Common/PTX/NativeFloatInput.lean": "4ff132870aba280174c4d938120dc8ba3e77f8c36b7234723c0f484916aaa058",
     "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
@@ -159,7 +168,8 @@
     "Common/PTX/SCOrderRules.lean": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
     "Common/PTX/TensormapFenceGuardSpecification.lean": "a89a14a58e3b8649bcd72118f7ff916433eee9e535d0e5116f8c2bc74c6dfae7",
     "Common/PTX/TmaRegisterBackingRules.lean": "a6c4cbb4554112828ea5d3d61aabe1b4c137fd0e3b039ecc0bf483680749efe0",
-    "Common/PTX/VectorComponentProvenance.lean": "5005bbde0ef88bac7f994444a8a4e63835412af3c33d5480efdd059138fa05d3",
+    "Common/PTX/UnifiedMemoryEventInvariantRules.lean": "7658fb8b69ed70425ae3e626d3c3b0490035431c5e7fc3d219510660d58e5982",
+    "Common/PTX/VectorComponentProvenance.lean": "93a1f24d078548058dfb34244feb128b190f78356f1c33ef1551c9e8d97f543d",
     "Common/PTX/VectorMemory.lean": "4bc798d5507aa5d737bdad78bb7f3157f383ec8adbf332c22ed96544c9f6392e",
     "Docs/INTEGER16.md": "82159e4d340d4743ad6a1401caa8b5f8a9c0a33e8f38effa2bd626e2187a8ec0",
     "Frontend.lean": "67e7bb4bf8c334044944ccdcecdbd495c1d7a4af5ef6d60a5d44230183f0a719",
@@ -339,11 +349,14 @@
     "independent_specification": "PTX.Model.ByteGraph.VirtualConflictSpecification",
     "two_way": "PTX.Model.ByteGraph.conflict_iff_virtual_specification",
     "obligations": "Only compared operation endpoints must be well formed with every access byte mapped; injectivity not required.",
-    "actual_successful_operations": "Common/PTX/ConflictEventRules.lean",
+    "actual_successful_operations": [
+      "Common/PTX/ConflictEventRules.lean",
+      "Common/PTX/GraphMemoryEventInvariantRules.lean"
+    ],
     "same_graph_store_load": "PTX.Model.ExecutionGraph.evalStore_load_conflict_iff_virtual",
     "allocation_guard": "PTX.Model.MachineState.makeMemoryAccess_allocated",
     "boundary": "Tests/MemoryModel/ConflictMapping.lean",
-    "scope": "Conflict existence and actual ordinary scalar event integration only; complete byte cause/race/taint and all event-source prerequisites remain open.",
+    "scope": "General representation theorem retains explicit prerequisites; actual all-opcode run and observed-graph invariant now derives them without extra input/subset/consistency assumptions. Whole byte cause/race/taint/coherence correspondence remains open.",
     "runtime_constraints_or_Kernel_Pre_Post_changed": false,
     "full_model_correspondence_complete": false
   },
@@ -410,8 +423,28 @@
     "atomic_read_write_interval": "Complete virtual interval agreement derived from actual operation wellFormed guard",
     "bulk_width": "Actual16-byte naturally aligned facets; PTX9.4 §9.7.10.28.4.1 relaxed.b128 explicit atomic element size",
     "weak_boundary": "Current weak grouping only, not full decomposition or race/coherence certification; existing async_weak_not_strong retained",
-    "remaining": "Other represented vector/matrix/descriptor/observer sources and actual whole-graph/cause/coherence correspondence",
+    "remaining": "Whole-event legal/mapped obligations now connected by whole_graph_memory_event_correspondence; actual cause/coherence and full weak-access decomposition remain open.",
     "runtime_or_async_protocol_or_Kernel_Pre_Post_changed": false,
     "new_async_test_or_Observer_or_existence_witness": false
+  },
+  "whole_graph_memory_event_correspondence": {
+    "sources": [
+      "Common/PTX/VectorComponentProvenance.lean",
+      "Common/PTX/MemoryEventInvariantRules.lean",
+      "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
+      "Common/PTX/ControlMemoryEventInvariantRules.lean",
+      "Common/PTX/UnifiedMemoryEventInvariantRules.lean",
+      "Common/PTX/GraphMemoryEventInvariantRules.lean"
+    ],
+    "all_opcode_preservation": "PTX.Model.MachineState.evalOpcode_preserves_memory_ready",
+    "arbitrary_finite_run": "PTX.Model.MachineState.run_memory_ready",
+    "candidate_concatenation": "PTX.Model.ExecutionCandidate.events_memory_ready",
+    "actual_observed_graph": "PTX.Model.ObservedExecution.graph_memory_ready",
+    "unconditional_conflict": "PTX.Model.ObservedExecution.graph_conflict_iff_virtual",
+    "hypotheses": "Arbitrary actual program,Oracle,finite prefixes and rf/co/sc; no opcode subset,Pre,Consistent or Complete premise",
+    "observer_mapping": "Existing domain.resolved only; no observed-value equation or new existence program",
+    "remaining": "Actual cause/race/taint/coherence joint correspondence, full weak-access decomposition, ABI/descriptors and full paper faithfulness",
+    "runtime_or_async_protocol_or_Kernel_Pre_Post_changed": false,
+    "new_async_test_or_observation_semantics_or_existence_witness": false
   }
 }

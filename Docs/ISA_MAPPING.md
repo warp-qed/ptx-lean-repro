@@ -75,7 +75,7 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 
 固定 PTX9.4 §8.7.2 还单独规定：对作用域相互覆盖的重叠原子 RMW，即使存在混合大小竞争，也保证两次 RMW 整体先后执行。当前默认内存层按论文 §3 将所列内存保证统一置于 noMixedSizeRace 之下，没有单独建立这一无条件混合大小原子串行化约束。因此此处只声称复现论文的全局保护策略，不声称覆盖 PTX9.4 在混合大小原子竞争下的全部额外保证；不能通过把该更强约束静默加入默认模型来宣称模型与论文完全相同。
 
-[冲突表示对应](CONFLICT_CORRESPONDENCE.md)证明实际物理字节 conflict 与虚拟重叠加写入条件的双向等价，显式要求被比较操作形状合法及字节已映射；成功普通标量 store/load 的实际事件已提供这些前提。无映射关系级边界说明不能省略该条件。该结论不认证字节 cause、race、taint、全部事件来源或完整语义，不修改公共运行定义及原 Kernel 规约。
+[冲突表示对应](CONFLICT_CORRESPONDENCE.md)证明实际物理字节 conflict 与虚拟重叠加写入条件的双向等价，一般关系图的证明显式要求被比较操作合法且字节已映射；[GraphMemoryEventInvariantRules](../Common/PTX/GraphMemoryEventInvariantRules.lean)已从全部当前 Opcode 的真实执行检查推导这些前提，并贯穿任意 run、线程拼接和既有观察事件，因此实际完整图的冲突等价无须外加这些假设。无映射关系级边界仍说明一般图不能省略该条件。该结论不认证字节 cause、race、taint 或完整语义，不修改公共运行定义及原 Kernel 规约。
 
 [Proxy fence 局部对应](PROXY_FENCE_CORRESPONDENCE.md)区分双向路径、实际 async guard 和实际方向性 tensormap fence guard。TensormapFenceGuardSpecification 从两条成功公共 evalProxyFence 推出真实范围及事件位置，并证明双方作用域、generic→tensormap 方向与128字节 global 范围的双向对应。通信链、alias 路径、隐式完成及完整 ISA 对应仍未认证，运行语义保持不变。
 
@@ -83,4 +83,4 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 
 [Native 参数入口](NATIVE_PARAMETERS.md)将实际 host 字节 buffer 经过既有源码 ABI 检查，转换为原不可变参数映像，并复用同一个 decodeSourceLaunch/step。TwoThreadAdd 的新 native 入口与原启动相同，保留原 Pre 下三项证书；其 kernel.ptx 在已有 CUDA13.2 ptxas/sm_80 下的独立 ELF 参数记录与0/8/16、每项8字节布局一致。该证据不认证所有驱动/编译器、完整原生内存映像或任意浮点/tensor-map 位编码；浮点运行算术仍遵循论文实数抽象。
 
-[实际 atomic/bulk 事件对应](CONFLICT_CORRESPONDENCE.md)从真实成功解释器调用推出操作合法与所有访问字节已映射；atomic 读写完整区间一致，bulk 分量还保留自然对齐16字节及真实 issue/completion 控制分离。固定 PTX9.4 对 relaxed.b128 明确规定16字节元素原子宽度，不能盲目按普通64位标量拆分。weak bulk 的当前分组不因此获得原子性或完整分解认证；全图来源及 race/coherence 联合对应仍未完成。没有更改解释器、22项约束、原 Kernel 规约或异步协议，也没有新增异步测试程序/Observer/存在性见证。
+[实际 atomic/bulk 事件对应](CONFLICT_CORRESPONDENCE.md)从真实成功解释器调用推出操作合法与所有访问字节已映射；atomic 读写完整区间一致，bulk 分量还保留自然对齐16字节及真实 issue/completion 控制分离。固定 PTX9.4 对 relaxed.b128 明确规定16字节元素原子宽度，不能盲目按普通64位标量拆分。weak bulk 的当前分组不因此获得原子性或完整分解认证；全部当前事件来源的合法性/映射已由公共运行不变量连接完整实际图；race/coherence 联合对应仍未完成。没有更改解释器、22项约束、原 Kernel 规约或异步协议，也没有新增异步测试程序、观察语义或存在性见证。

@@ -2,6 +2,7 @@ import Mathlib.Tactic.FailIfNoProgress
 import Common.PTX.VectorMemoryRules
 import Common.PTX.FiniteRules
 import Common.PTX.MemoryAccessRules
+import Common.PTX.ConflictSpecification
 
 namespace PTX.Model.MachineState
 set_option maxRecDepth 32768
@@ -59,7 +60,10 @@ theorem evalVectorLoad_component_provenance (s next : MachineState) (geometry : 
           .memory ⟨.gpuThread (geometry.threadId thread),.load,spec.attributes,
             some (accesses i),none⟩⟩) ∧
       ∀ i,VectorComponentAccess environment (geometry.threadId thread) spec.space
-        (raw+BitVec.ofNat 64 (bytes*i.val)) bytes (accesses i) := by
+        (raw+BitVec.ofNat 64 (bytes*i.val)) bytes (accesses i) ∧
+        (accesses i).footprint.allocated environment.layout ∧
+        (⟨.gpuThread (geometry.threadId thread),.load,spec.attributes,some (accesses i),none⟩ :
+          MemoryOperation SymbolicByte).wellFormed := by
   classical
   unfold evalVectorLoad at h
   simp only [component_error_bind,component_throw] at h
@@ -108,7 +112,11 @@ theorem evalVectorLoad_component_provenance (s next : MachineState) (geometry : 
                   obtain ⟨address,resolved,storage,base,size,rest⟩:=
                     makeMemoryAccess_sound environment (geometry.threadId thread) spec.space
                       (raw+BitVec.ofNat 64 (bytes*i.val)) (payload i) _ (accesses i) made
-                  exact ⟨address,resolved,storage,base,size.trans (sizes i)⟩
+                  refine ⟨⟨address,resolved,storage,base,size.trans (sizes i)⟩,?_,?_⟩
+                  · exact makeMemoryAccess_allocated environment (geometry.threadId thread)
+                      spec.space (raw+BitVec.ofNat 64 (bytes*i.val)) (payload i)
+                      (payload i).size (accesses i) made
+                  · by_contra missing; contradiction
             · cases h
           · cases h
 /-- Actual successful stores retain the same scalar decomposition as loads;
@@ -127,7 +135,10 @@ theorem evalVectorStore_component_provenance (s next : MachineState) (geometry :
           .memory ⟨.gpuThread (geometry.threadId thread),.store,spec.attributes,
             none,some (accesses i)⟩⟩) ∧
       ∀ i,VectorComponentAccess environment (geometry.threadId thread) spec.space
-        (raw+BitVec.ofNat 64 (bytes*i.val)) bytes (accesses i) := by
+        (raw+BitVec.ofNat 64 (bytes*i.val)) bytes (accesses i) ∧
+        (accesses i).footprint.allocated environment.layout ∧
+        (⟨.gpuThread (geometry.threadId thread),.store,spec.attributes,none,some (accesses i)⟩ :
+          MemoryOperation SymbolicByte).wellFormed := by
   classical
   unfold evalVectorStore at h
   cases supported : ordinaryVectorComponentType spec.type with
@@ -181,7 +192,11 @@ theorem evalVectorStore_component_provenance (s next : MachineState) (geometry :
                   obtain ⟨address,resolved,storage,base,size,rest⟩:=
                     makeMemoryAccess_sound environment (geometry.threadId thread) spec.space
                       (raw+BitVec.ofNat 64 (bytes*i.val)) (payload i) _ (accesses i) made
-                  exact ⟨address,resolved,storage,base,size.trans (sizes i)⟩
+                  refine ⟨⟨address,resolved,storage,base,size.trans (sizes i)⟩,?_,?_⟩
+                  · exact makeMemoryAccess_allocated environment (geometry.threadId thread)
+                      spec.space (raw+BitVec.ofNat 64 (bytes*i.val)) (payload i)
+                      (payload i).size (accesses i) made
+                  · by_contra missing; contradiction
             · rw [dite_eq_right sizes] at h
               cases h
           · rw [dite_eq_right positive] at h

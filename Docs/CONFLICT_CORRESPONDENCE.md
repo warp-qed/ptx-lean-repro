@@ -23,7 +23,7 @@ g.conflict x y ↔ VirtualConflictSpecification g x y
 
 [ConflictEventRules](../Common/PTX/ConflictEventRules.lean) 从公共解释器成功执行的普通标量 load/store 推出：实际事件位置存在对应操作，该操作形状合法，且其全部访存字节已经映射。映射来源是实际 makeMemoryAccess 的检查，不是用户需要另行假设的正确 Oracle 或输入条件。图与执行环境采用相同 layout 的等式仅对齐两种表示。
 
-evalStore_load_conflict_iff_virtual 将上述等价直接用于同一个实际执行图中的成功 store/load 两条指令。其前提保留实际 eval 成功结果及事件在图中的位置，不另设解释器。该结论尚未推广至每一种原子、向量分量及异步事件来源。
+evalStore_load_conflict_iff_virtual 将上述等价直接用于同一个实际执行图中的成功 store/load 两条指令。其前提保留实际 eval 成功结果及事件在图中的位置，不另设解释器。下面的公共运行不变量将所需前提贯穿所有当前 Opcode，不再局限于普通标量事件。
 
 [ConflictMapping](../Tests/MemoryModel/ConflictMapping.lean) 检查映射前提的必要性：一个刻意没有任何物理映射的关系级图仍有虚拟冲突，却没有物理字节冲突。另一个结论证明成功 makeMemoryAccess 必有映射字节，因此不会产生这种完全未映射访问。这个反例是非法关系组件边界，不是可执行 PTX、完整 Consistent/Complete 候选或 GPU 行为。
 
@@ -37,7 +37,28 @@ evalStore_load_conflict_iff_virtual 将上述等价直接用于同一个实际�
 
 对于 weak bulk，定理只描述目前实现的16字节事件分组及其实际检查，不宣称它与所有 ISA 分解方式等价。[现有 async_weak_not_strong](../Common/PTX/AsyncWeakMemoryRules.lean)表明实际无 po 点且无 effective scope 的弱异步事件不会获得 morally-strong 关系，因此不能仅凭分组大小推断16字节 single-copy atomicity；完整弱分解及 race/coherence 联合对应仍待审核。
 
-这些结论消除了两类实际指令事件在冲突表示证明中需要另行假设的形状/映射前提。其余向量、矩阵、描述符及合成 observer 事件仍需完成统一来源证明，不能把局部事件结果当作整个实际执行图的无条件对应。
+上述两类事件的结论由以下统一来源证明复用。
+
+## 所有当前 Opcode 到完整执行图
+
+[MemoryEventInvariantRules](../Common/PTX/MemoryEventInvariantRules.lean)定义证明侧性质 MemoryEventsWellFormedAndMapped：列表中每个实际访存操作形状合法，且每个读写分量的所有虚拟字节都有物理映射。它不是新的 Consistent 约束、支持范围筛选或 Kernel Pre。
+
+普通标量、向量、寄存器宽度转换、atomic 和 bulk 均从实际成功调用及 makeMemoryAccess 检查保持该性质。[VectorComponentProvenance](../Common/PTX/VectorComponentProvenance.lean)同时保留分量地址/宽度/排列及实际合法性/映射信息。[CollectiveMemoryEventInvariantRules](../Common/PTX/CollectiveMemoryEventInvariantRules.lean)复用 ldmatrix、WGMMA、TMA 描述符/数据及 cp.async 的真实读取与事件来源；[ControlMemoryEventInvariantRules](../Common/PTX/ControlMemoryEventInvariantRules.lean)证明 mbarrier、shuffle、寄存器 MMA、proxy fence、copy-mbarrier 和普通 barrier 不新增访存事件。控制记录没有被伪装成访存，WGMMA 数据也没有因 issue 而额外获得可见性。
+
+[UnifiedMemoryEventInvariantRules](../Common/PTX/UnifiedMemoryEventInvariantRules.lean)覆盖 Opcode 的每个构造，再经真实 step/tick/run 归纳。定理 run_memory_ready 对任意程序、Oracle、线程及任意有限步数成立，包含谓词为假、已退出和故障前缀；不要求 dataProfile、额外指令子集、Consistent、Complete 或输入规约。
+
+[GraphMemoryEventInvariantRules](../Common/PTX/GraphMemoryEventInvariantRules.lean)把同一性质贯穿所有线程的实际事件拼接，再连接原有同步观察事件。观察访问的映射仅来自既有 domain.resolved；该证明不设定观察结果，也不新增非空洞性见证。对任意实际 ObservedExecution 和任意 rf/co/sc，得到：
+
+~~~text
+graph_memory_ready:
+  每个图中访存操作均合法，且全部访问字节已映射
+
+graph_conflict_iff_virtual:
+  (e.toGraph rf co sc).toByteGraph.conflict x y
+    ↔ VirtualConflictSpecification (e.toGraph rf co sc).toByteGraph x y
+~~~
+
+因此，完整实际图中的冲突表示等价不再需要额外提供操作形状或映射假设。结论覆盖当前模型已表示的每种事件来源；它不扩大已支持的 PTX 形式，也不认证 weak bulk 的全部 ISA 分解、实际 cause/race/taint 或整组 coherence 约束。
 
 ## 字节 race 与操作投影的比较
 
@@ -51,6 +72,6 @@ evalStore_load_conflict_iff_virtual 将上述等价直接用于同一个实际�
 
 ## 未完成边界
 
-本批认证的是 conflict 的表示及普通标量事件接入，不是完整 race、taint 或 cause 对应。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。
+当前认证的是 conflict 的表示及全部当前 Opcode/实际运行图的形状与映射接入，不是完整 race、taint 或 cause 对应。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。
 
 当前 10 个原规约 Kernel 与实际 MoE 组合的来源闭包未改变；新证明模块通过当前源码检查后由项目 Audit 审计。验证范围以 [validation.json](../validation.json) 和 [verification.json](../References/verification.json) 为准。

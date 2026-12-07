@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.GraphMemoryEventInvariantRules",
         "Common.PTX.AtomicMemoryCorrespondence",
         "Common.PTX.BulkMemoryCorrespondence",
         "Kernels.TwoThreadAdd.NativeInputProof",
@@ -1470,7 +1471,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4c38e319f0f704606dc21eda3435b9a554e138af4350b65c4531bc0b301e50bd",
+      "source_sha256": "9ccc398f2c498534d9077aa56008ff8c2dbdfe0ccfb2b698bb9880344bd8659e",
       "runtime_root_reachable": false
     },
     {
@@ -2070,6 +2071,20 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.CollectiveMemoryEventInvariantRules",
+      "path": "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
+      "imports": [
+        "Common.PTX.MemoryEventInvariantRules",
+        "Common.PTX.LdMatrixDataRules",
+        "Common.PTX.WgmmaAccessShapeRules",
+        "Common.PTX.TmaDataRules",
+        "Common.PTX.TmaExecutionRules",
+        "Common.PTX.CpAsyncDataRules"
+      ],
+      "source_sha256": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.Communication",
       "path": "Common/PTX/Communication.lean",
       "imports": [
@@ -2132,6 +2147,22 @@
       ],
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.ControlMemoryEventInvariantRules",
+      "path": "Common/PTX/ControlMemoryEventInvariantRules.lean",
+      "imports": [
+        "Common.PTX.MemoryEventInvariantRules",
+        "Common.PTX.ScalarStateRules",
+        "Common.PTX.CvtaParamRules",
+        "Common.PTX.AddressConversionRules",
+        "Common.PTX.RealConversionRules",
+        "Common.PTX.CopyMBarrierDataRules",
+        "Common.PTX.MmaDataRules",
+        "Common.PTX.ProxyFenceUnifiedFrameRules"
+      ],
+      "source_sha256": "6b62ecf3e33d131bb1c2d08fe0d55d4c2d4634c111dfbb235f5e571c12ccd4cc",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.CopyAwareCausality",
@@ -2352,6 +2383,16 @@
       ],
       "source_sha256": "078a05915c0fe8cccbde7500b15daea0d4fcc2ec071d3b9bdca0d24dc6e2ddcf",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.GraphMemoryEventInvariantRules",
+      "path": "Common/PTX/GraphMemoryEventInvariantRules.lean",
+      "imports": [
+        "Common.PTX.UnifiedMemoryEventInvariantRules",
+        "Common.PTX.Observation"
+      ],
+      "source_sha256": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.IndependentWriterWitnessRules",
@@ -2702,6 +2743,18 @@
         "Common.PTX.MemoryAccessRules"
       ],
       "source_sha256": "bec4713e05fa452fc6c95c91f44a1332b581eff9650f47c4e8d03dc9eaba046b",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.MemoryEventInvariantRules",
+      "path": "Common/PTX/MemoryEventInvariantRules.lean",
+      "imports": [
+        "Common.PTX.VectorComponentProvenance",
+        "Common.PTX.RegisterMemoryRules",
+        "Common.PTX.AtomicMemoryCorrespondence",
+        "Common.PTX.BulkMemoryCorrespondence"
+      ],
+      "source_sha256": "4ce8bab6674592b2d01fc1788cb41aa6f89685a709878449774021787789fff1",
       "runtime_root_reachable": false
     },
     {
@@ -3650,6 +3703,16 @@
       "runtime_root_reachable": true
     },
     {
+      "module": "Common.PTX.UnifiedMemoryEventInvariantRules",
+      "path": "Common/PTX/UnifiedMemoryEventInvariantRules.lean",
+      "imports": [
+        "Common.PTX.CollectiveMemoryEventInvariantRules",
+        "Common.PTX.ControlMemoryEventInvariantRules"
+      ],
+      "source_sha256": "7658fb8b69ed70425ae3e626d3c3b0490035431c5e7fc3d219510660d58e5982",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.UniformEventLookupRules",
       "path": "Common/PTX/UniformEventLookupRules.lean",
       "imports": [
@@ -3677,9 +3740,10 @@
         "Mathlib.Tactic.FailIfNoProgress",
         "Common.PTX.VectorMemoryRules",
         "Common.PTX.FiniteRules",
-        "Common.PTX.MemoryAccessRules"
+        "Common.PTX.MemoryAccessRules",
+        "Common.PTX.ConflictSpecification"
       ],
-      "source_sha256": "5005bbde0ef88bac7f994444a8a4e63835412af3c33d5480efdd059138fa05d3",
+      "source_sha256": "93a1f24d078548058dfb34244feb128b190f78356f1c33ef1551c9e8d97f543d",
       "runtime_root_reachable": false
     },
     {

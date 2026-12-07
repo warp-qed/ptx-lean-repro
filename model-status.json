@@ -218,7 +218,7 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "Conflict existence correspondence connected to ordinary scalar events; actual atomic and bulk opcodes now supply legal/mapped facets, atomic complete read/write intervals and bulk16byte alignment. Projected race/taint comparisons remain one-way without extra actual-cause evidence; all-event and whole coherence/memory inclusion remain pending.",
+      "semantic_review": "All current Opcode handlers preserve legal/mapped memory events through arbitrary common step/run, candidate concatenation and observed graphs. Actual graph conflict equivalence requires no extra shape/mapping/Pre/subset assumptions. Projected race/taint comparison and actual cause/coherence/full-memory correspondence remain separate open obligations.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -228,7 +228,13 @@
         "Common/PTX/RaceSpecification.lean",
         "Tests/MemoryModel/RaceProjection.lean",
         "Common/PTX/AtomicMemoryCorrespondence.lean",
-        "Common/PTX/BulkMemoryCorrespondence.lean"
+        "Common/PTX/BulkMemoryCorrespondence.lean",
+        "Common/PTX/VectorComponentProvenance.lean",
+        "Common/PTX/MemoryEventInvariantRules.lean",
+        "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
+        "Common/PTX/ControlMemoryEventInvariantRules.lean",
+        "Common/PTX/UnifiedMemoryEventInvariantRules.lean",
+        "Common/PTX/GraphMemoryEventInvariantRules.lean"
       ]
     },
     {
@@ -2522,7 +2528,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T20:20:31.922881+00:00",
+  "checked_at_utc": "2026-12-07T20:47:30.950910+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
