@@ -1,6 +1,6 @@
 # Proxy fence 的局部语义对应
 
-本页记录已经接入公共解释器及执行图的对应结论。固定依据为 [PTX ISA9.4 §9.7.15.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#parallel-synchronization-and-communication-instructions-membar-fence)。定理检查不等于整套 proxy/硬件行为包含关系已经认证。
+本页记录已经接入公共解释器及执行图的对应结论。固定依据为 [PTX ISA9.4 §9.7.15.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#parallel-synchronization-and-communication-instructions-membar)。定理检查不等于整套 proxy/硬件行为包含关系已经认证。
 
 | 范围 | 当前结论 | 尚未认证 |
 | --- | --- | --- |
@@ -35,9 +35,28 @@ tensormap_fence_guard_iff 对实际解析出的 release/acquire 记录证明：�
 
 别名路径当前允许：源端 base 前缀上的 alias fence、release/acquire 的 base 路径内的 alias fence，或同一有效 flag relay 的 producer 后缀/consumer 前缀上的 alias fence。alias fence 不能靠放在 acquire 后面取得这里的 generic→tensormap 发布效果。现有 [DirectionalProxy](../Tests/MemoryModel/DirectionalProxy.lean) 检查正确 flag、作用域、CTA、范围及别名位置；这些是关系级图，不能作为完整源程序执行或发布协议完备性证书。
 
+## 全部实际执行中的记录来源
+
+[ScalarProxyEventRules](../Common/PTX/ScalarProxyEventRules.lean)、[DataProxyEventRules](../Common/PTX/DataProxyEventRules.lean)、[ControlProxyEventRules](../Common/PTX/ControlProxyEventRules.lean)与[CollectiveProxyEventRules](../Common/PTX/CollectiveProxyEventRules.lean)从既有解释器的真实事件来源证明：其他指令不会生成 proxyFence 记录。TMA、bulk、cp.async、ldmatrix 和 WGMMA 的数据/控制事件沿用原实现，没有新添异步程序、Observer 或存在性见证。
+
+[UnifiedProxyEventRules](../Common/PTX/UnifiedProxyEventRules.lean)覆盖全部当前 Opcode，并贯穿同一 step/tick/run：任意 Oracle 和任意有限前缀中的 proxyFence 都来自程序指令，记录满足 supportedFor。谓词为假、退出与故障前缀同样覆盖；无需 Pre、Consistent、Complete 或额外指令子集。[GraphProxyEventRules](../Common/PTX/GraphProxyEventRules.lean)再将它连接到任意实际线程拼接及既有观察事件。ProxyFenceEventsValid 是从运行推出的证明侧不变量，没有添加到 CandidateConstraints。
+
+## generic 到 tensormap 的完整 cause 路径
+
+[TensormapCauseRules](../Common/PTX/TensormapCauseRules.lean)检查最终 wgmmaAwareProxyPreserved 的每个现有分支。对于源 generic、目的 tensormap 的操作对：
+
+- 已支持的双向 fence 只能连接 generic/async，不能伪装成双向 tensormap 刷新；
+- API 同步保留原目的 proxy 例外；
+- bulk、group wait、copy-mbarrier、WGMMA 和 descriptor-read 完成的源/目的 proxy 条件排除这些操作对；
+- 因而唯一保留的发布路线为原 directionalProxyPreservedBase。
+
+generic_tensormap_cause_iff 进一步覆盖最终 cause 的 Observation 前缀：前缀保留 source 的 generic proxy，后半段仍必须走同一方向性发布路线。generic_tensormap_cause_requires_acquire_range 从中提取实际 acquire 事件、其精确128字节范围、目的真实地址/物理字节及 acquire 与目的事件的同 CTA 条件。普通同步或隐式完成不能绕过该范围。ConsistencyWitness 包装定理从实际运行取得全部 fence 记录合法性，不要求调用者新增 Pre 或一致性条件。
+
+这证明了当前完整 cause 的路径分类与必要范围，而不是方向性发布/别名协议和全部 ISA 行为的独立等价证明。原通信、scope、base 前后次序及 alias-path 条件均保留在同一个 directionalProxyPreservedBase 内，未将代理专属 relay 加入全局 base 闭包。
+
 ## 结论边界
 
-这里的 fence-pair guard 只核对方向、作用域、空间及范围，不能单独推导描述符已经发布。当前 directionalProxyPreservedBase 还要求源 generic 与目的 tensormap 操作访问同一物理字节、目的事件与 acquire 同 CTA、实际 base 前后次序、release/acquire 之间的通信，以及必要的 alias fence 路径。这些条件和隐式完成分支仍需独立逐项审核。
+这里的 fence-pair guard 只核对方向、作用域、空间及范围，不能单独推导描述符已经发布。当前 directionalProxyPreservedBase 还要求源 generic 与目的 tensormap 操作访问同一物理字节、目的事件与 acquire 同 CTA、实际 base 前后次序、release/acquire 之间的通信，以及必要的 alias fence 路径。上述完整 cause 分类已排除不适用的隐式完成分支绕过此路线；通信/别名协议与全部 ISA 行为的独立对应仍需继续审核。
 
 固定 NVlabs/mixedproxy 的九路径参考不包含 tensormap release/acquire，不能把该参考对双向路径的覆盖移用于方向性规则。本批对应依据固定 PTX9.4 的指令语义及公共解释器实际记录；未声称作者原始实现同一。
 

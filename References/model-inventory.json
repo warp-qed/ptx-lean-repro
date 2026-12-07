@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.TensormapCauseRules",
         "Kernels.TwoThreadAdd.RaceCorrespondence",
         "Frontend.NativeMemoryRules",
         "Tests.Frontend.NativeMemory",
@@ -1477,7 +1478,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "c4790ed2dfc89c68abb0d60a0ce74b5ddbbcb4bc9e8690d42be25da228e59beb",
+      "source_sha256": "c7f377caaa64210bb687e32ca8c8fd0c381baab1945f29f9f9e95b4b0a761485",
       "runtime_root_reachable": false
     },
     {
@@ -2101,6 +2102,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.CollectiveProxyEventRules",
+      "path": "Common/PTX/CollectiveProxyEventRules.lean",
+      "imports": [
+        "Common.PTX.DataProxyEventRules",
+        "Common.PTX.CollectiveMemoryEventInvariantRules",
+        "Common.PTX.BulkUnifiedFrameRules"
+      ],
+      "source_sha256": "d01ae3a38fe6f0f0892f94c82686a04bebd06075a8cd04efdb2d535a2592f435",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.Communication",
       "path": "Common/PTX/Communication.lean",
       "imports": [
@@ -2178,6 +2190,16 @@
         "Common.PTX.ProxyFenceUnifiedFrameRules"
       ],
       "source_sha256": "6b62ecf3e33d131bb1c2d08fe0d55d4c2d4634c111dfbb235f5e571c12ccd4cc",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ControlProxyEventRules",
+      "path": "Common/PTX/ControlProxyEventRules.lean",
+      "imports": [
+        "Common.PTX.ControlMemoryEventInvariantRules",
+        "Common.PTX.ScalarProxyEventRules"
+      ],
+      "source_sha256": "98e685fb6a61662fe3d12594824685f2de4be8fc401cfada15b4cd3f16d43994",
       "runtime_root_reachable": false
     },
     {
@@ -2288,6 +2310,16 @@
         "Common.PTX.CvtaParam"
       ],
       "source_sha256": "1a21c0c29536be20bb25b045cdd35e05187234e646015d70c23cdb265a5706e0",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.DataProxyEventRules",
+      "path": "Common/PTX/DataProxyEventRules.lean",
+      "imports": [
+        "Common.PTX.ScalarProxyEventRules",
+        "Common.PTX.MemoryEventInvariantRules"
+      ],
+      "source_sha256": "f46bb6d51be37b6fb152f1828ed18b76a2e2516984653c2bdb7e7dd2207f3b25",
       "runtime_root_reachable": false
     },
     {
@@ -2408,6 +2440,15 @@
         "Common.PTX.Observation"
       ],
       "source_sha256": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.GraphProxyEventRules",
+      "path": "Common/PTX/GraphProxyEventRules.lean",
+      "imports": [
+        "Common.PTX.UnifiedProxyEventRules"
+      ],
+      "source_sha256": "26d980bfe78995d04f75b20c226c1d3d6c3d103ae10a6bff744e1d3c55a65179",
       "runtime_root_reachable": false
     },
     {
@@ -3424,6 +3465,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.ScalarProxyEventRules",
+      "path": "Common/PTX/ScalarProxyEventRules.lean",
+      "imports": [
+        "Common.PTX.ScalarStateRules"
+      ],
+      "source_sha256": "0b0ebed9ec743712049ee24614a3cace98d0299bd7488433e01d312bd2533a10",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.ScalarRegisterRules",
       "path": "Common/PTX/ScalarRegisterRules.lean",
       "imports": [
@@ -3567,6 +3617,16 @@
         "Common.PTX.WgmmaReadOnlyRules"
       ],
       "source_sha256": "b48947a99bf8a4716a12a589b3d79495e9e45e5468c5317d04b65ce5ab029ebe",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.TensormapCauseRules",
+      "path": "Common/PTX/TensormapCauseRules.lean",
+      "imports": [
+        "Common.PTX.GraphProxyEventRules",
+        "Common.PTX.CauseEndpointRules"
+      ],
+      "source_sha256": "6c4b9ae0eaec96a01b5c13d9c9993065f52e9652f6ca0e42332b2a74a759e8d9",
       "runtime_root_reachable": false
     },
     {
@@ -3748,6 +3808,17 @@
         "Common.PTX.ControlMemoryEventInvariantRules"
       ],
       "source_sha256": "7658fb8b69ed70425ae3e626d3c3b0490035431c5e7fc3d219510660d58e5982",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.UnifiedProxyEventRules",
+      "path": "Common/PTX/UnifiedProxyEventRules.lean",
+      "imports": [
+        "Common.PTX.CollectiveProxyEventRules",
+        "Common.PTX.ControlProxyEventRules",
+        "Common.PTX.GraphMemoryEventInvariantRules"
+      ],
+      "source_sha256": "f904693219771dad5409aa8ea6899b22cef44127eaf40a7275d4fc37a46098a2",
       "runtime_root_reachable": false
     },
     {

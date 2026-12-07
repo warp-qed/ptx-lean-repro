@@ -68,6 +68,8 @@ graph_conflict_iff_virtual:
 
 这些是实际完整 cause 的来源与局部性结论，不是逐字节 cause 相同、cause 可传递或完整 ISA 行为包含证明。尤其，固定 PTX9.4 §9.7.15.4 的方向性 acquire 只保证指定128字节范围；Observation 保留完整区间不能替代后续范围受限 bridge 的逐项核对。不能以额外 uniform-cause 假设加强 Kernel Pre。
 
+[TensormapCauseRules](../Common/PTX/TensormapCauseRules.lean)已将范围义务连接到完整实际 cause：任意 generic→tensormap 因果边只能由原方向性发布路径及可选 Observation 前缀产生，实际 acquire 必须覆盖目的真实字节。依据为全部当前 Opcode/任意有限运行的 fence 元数据来源，而非新增 Consistent 字段。这个分类仍不表示不同字节的 cause 相同，也不补齐全部发布通信/别名与 memory/coherence 的独立对应，详见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。
+
 ## 字节 race 与操作投影的比较
 
 [RaceSpecification](../Common/PTX/RaceSpecification.lean)显式定义 ByteUnionCause(x,y) := ∃byte, cause(byte,x,y)，再以虚拟冲突、该投影中双向均无因果边及非 morally strong 定义 OperationRaceSpecification。它是比较谓词，未替换实际字节 cause，也不声称该投影已经等于 ISA 的完整操作因果关系。

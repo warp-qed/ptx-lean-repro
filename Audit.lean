@@ -1,3 +1,4 @@
+import Common.PTX.TensormapCauseRules
 import Kernels.TwoThreadAdd.RaceCorrespondence
 import Frontend.NativeMemoryRules
 import Tests.Frontend.NativeMemory

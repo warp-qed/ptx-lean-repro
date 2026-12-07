@@ -329,7 +329,7 @@
     {
       "name": "proxy and alias fences",
       "implementation": "partial",
-      "semantic_review": "Bidirectional nine-path factorization checked over actual integrated base. Actual directional tensormap fence metadata has an independently presented mutual-scope and128-byte global interval guard with same-event evaluator integration. Complete publication communication, alias-path and implicit-completion correspondence remain pending.",
+      "semantic_review": "Actual supported proxy-fence record provenance derives through ALL current Opcode/step/run/thread concatenation/observation graphs without extra Pre/constraints. Complete integrated generic-to-tensormap preservation/final Observation-prefixed cause classify only to existing directional publication; a real128-byte acquire must cover destination actual virtual byte and retain sameCTA. Bidirectional/API/bulk/copy/WGMMA/descriptor completion cannot bypass this route. Independent full publication/alias protocol,other ISA proxy forms and full memory/coherence correspondence remain open.",
       "module": "Common/PTX/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
@@ -339,7 +339,14 @@
         "Common/PTX/BidirectionalProxySpecification.lean",
         "Common/PTX/AsyncFenceGuardSpecification.lean",
         "Common/PTX/TensormapFenceGuardSpecification.lean",
-        "Common/PTX/ProxyFenceSeparationRules.lean"
+        "Common/PTX/ProxyFenceSeparationRules.lean",
+        "Common/PTX/ScalarProxyEventRules.lean",
+        "Common/PTX/DataProxyEventRules.lean",
+        "Common/PTX/ControlProxyEventRules.lean",
+        "Common/PTX/CollectiveProxyEventRules.lean",
+        "Common/PTX/UnifiedProxyEventRules.lean",
+        "Common/PTX/GraphProxyEventRules.lean",
+        "Common/PTX/TensormapCauseRules.lean"
       ]
     },
     {
@@ -2539,7 +2546,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T22:02:21.613665+00:00",
+  "checked_at_utc": "2026-12-07T22:20:58.614591+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

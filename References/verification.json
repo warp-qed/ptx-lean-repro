@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_ordinary_uniform_race_taint_correspondence_and_current_project_audit",
+  "status": "passed_all_opcode_proxy_fence_provenance_and_integrated_tensormap_acquire_range",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T22:02:21.613665+00:00",
-  "scope": "Actual integrated wgmmaAwareCause now has a byte-independent base-or-Observation-prefix normal form when actual proxyFence,mbarrier and asyncWait events are absent. For completely overlapping generic endpoints,uniform-byte transfer is DERIVED from actual cause,shared virtual addresses and Observation interval/proxy preservation; no injective layout or uniform-cause input assumption. This yields uniform-size actual dataRace versus ByteUnionCause-projected operation-race equivalence and both whole taint cases equivalence for all-generic graphs. Actual ConsistencyWitness wrapper derives shape/mapping from run/Observer. TwoThreadAdd discharges event inventory and generic tags from EVERY completed common execution,for arbitrary relations/matching without Pre or Consistent. This remains comparison against the explicit ByteUnionCause projection,not whole ISA operation-causality certification. Nonuniform race guard,ranged/cross-proxy paths and full coherence/memory bundle inclusion remain open. Common interpreter,22constraints,async protocols and original Pre/Post unchanged. Original10 portable Kernel+actualMoE closures and native input certificate closure unchanged; reused successful exact-transitive-source artifacts,no fresh original proof recompilation. Current all-project theorem Audit passed. No new test program,GPU/compiler run,coldcheck_all or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T22:20:58.614591+00:00",
+  "scope": "Every current actual Opcode handler now derives proxy-fence metadata provenance: only actual program proxy-fence evaluation can emit the record,and it satisfies existing supportedFor. Arbitrary common step/tick/run prefixes,all threads and existing observation events preserve this property without Pre,Consistent,Complete or opcode subset. Using this actual graph invariant,the COMPLETE integrated wgmmaAwareProxyPreserved and final Observation-prefixed cause classify generic-to-tensormap endpoints to the existing directionalProxyPreservedBase route only. Bidirectional async,API,bulk,copy-mbarrier,WGMMA and descriptor-read completion paths cannot bypass it. Any such final actual witness cause requires a real acquire event,actual128-byte range covering the destination virtual address/physical byte,and original sameCTA condition. All existing publication communication,alias,scope and base guards remain; this is a full current-cause path classification and necessary-range result,not independent certification of all publication/alias protocol or ISA behavior inclusion. No runtime,22constraints,Kernel Pre/Post or async protocol changes; no new async testprogram,Observer or existence witness. Original10 portable+actualMoE and native input certificate closures unchanged; exact-source successful artifacts reused. Current whole-project theorem Audit passed. Remaining nonuniform race guard,ranged publication/alias faithfulness,full coherence/memory bundle,native driver/tensor-map bits/history and full paper coverage remain open. No fresh GPU/compiler run,coldcheck_all or22case Python frontend execution replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24941,
+    "project_theorems_axiom_audited": 25066,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,9 +20,10 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
+      "Common/PTX/TensormapCauseRules.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1464,
+    "verified_exact_source_modules_reused": 1470,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -34,10 +35,15 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/OrdinaryRaceCorrespondence.lean",
-      "Kernels/TwoThreadAdd/RaceCorrespondence.lean"
+      "Common/PTX/ScalarProxyEventRules.lean",
+      "Common/PTX/DataProxyEventRules.lean",
+      "Common/PTX/ControlProxyEventRules.lean",
+      "Common/PTX/CollectiveProxyEventRules.lean",
+      "Common/PTX/UnifiedProxyEventRules.lean",
+      "Common/PTX/GraphProxyEventRules.lean",
+      "Common/PTX/TensormapCauseRules.lean"
     ],
-    "affected_dependency_check": "Actual integrated ordinary cause transfer/race/taint and arbitrary-complete TwoThreadAdd inventory bridge checked; all-project Audit checked. Original10 portable applications+actualMoE and native device input certificate closures unchanged; successful exact-source artifacts reused,no original runtime/Kernel recompilation claimed."
+    "affected_dependency_check": "Actual scalar/data/control/collective proxy event provenance,all-opcode run/graph invariant,and complete integrated generic-to-tensormap cause/range checked; current all-project Audit checked. Original10 portable+actualMoE and native input certificate source closures unchanged; exact-source artifacts reused,no fresh original application recompilation claimed."
   },
   "frontend": {
     "status": "passed",
@@ -134,7 +140,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "c4790ed2dfc89c68abb0d60a0ce74b5ddbbcb4bc9e8690d42be25da228e59beb",
+    "Audit.lean": "c7f377caaa64210bb687e32ca8c8fd0c381baab1945f29f9f9e95b4b0a761485",
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
     "Common/PTX/AsyncFenceGuardSpecification.lean": "4f1453005a098ef1cdc76d0b42ab268f19a45c22e16992b652f55b78dbbc08e6",
     "Common/PTX/AsyncIssueIncomingRules.lean": "ef611be12864fdebc472216c97714da846adea6a88793d41072612e27fb1d361",
@@ -143,11 +149,15 @@
     "Common/PTX/BulkMemoryCorrespondence.lean": "fddc5d079d6f7e5889d07aeef401d407c5daa52d2ff89557560c52c731b40d02",
     "Common/PTX/CauseEndpointRules.lean": "9ca7c74897d994d6a1834d507e070f4557fc427b938ec5a0ade4a4e9771469db",
     "Common/PTX/CollectiveMemoryEventInvariantRules.lean": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
+    "Common/PTX/CollectiveProxyEventRules.lean": "d01ae3a38fe6f0f0892f94c82686a04bebd06075a8cd04efdb2d535a2592f435",
     "Common/PTX/ConflictEventRules.lean": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
     "Common/PTX/ConflictSpecification.lean": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
     "Common/PTX/ControlMemoryEventInvariantRules.lean": "6b62ecf3e33d131bb1c2d08fe0d55d4c2d4634c111dfbb235f5e571c12ccd4cc",
+    "Common/PTX/ControlProxyEventRules.lean": "98e685fb6a61662fe3d12594824685f2de4be8fc401cfada15b4cd3f16d43994",
+    "Common/PTX/DataProxyEventRules.lean": "f46bb6d51be37b6fb152f1828ed18b76a2e2516984653c2bdb7e7dd2207f3b25",
     "Common/PTX/FenceSCSpecification.lean": "d4f6cd3df0adf163d0a365c38bf857f6945de363c9620a86472b28fac257be39",
     "Common/PTX/GraphMemoryEventInvariantRules.lean": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
+    "Common/PTX/GraphProxyEventRules.lean": "26d980bfe78995d04f75b20c226c1d3d6c3d103ae10a6bff744e1d3c55a65179",
     "Common/PTX/Integer16FrameRules.lean": "49808dad4f23f6602748e54b05b29639dfac1236aef1dda09b3ed3ae56d8105a",
     "Common/PTX/LdMatrixDataRules.lean": "ababd72e08777b29faa68e0df3e146c9439138f333f43ae744595b283ef2429e",
     "Common/PTX/LdMatrixMachine.lean": "60613981dc3ef4c234bc353e386646f5c91c4fa47c30d3a2655476051526c38a",
@@ -165,9 +175,12 @@
     "Common/PTX/ReadValueSpecification.lean": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
     "Common/PTX/RegisterMemory.lean": "7f48d083702916cc8ecc0f6a331c4b47026c46e229552d96ac992eeab2f4ecc6",
     "Common/PTX/SCOrderRules.lean": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
+    "Common/PTX/ScalarProxyEventRules.lean": "0b0ebed9ec743712049ee24614a3cace98d0299bd7488433e01d312bd2533a10",
+    "Common/PTX/TensormapCauseRules.lean": "6c4b9ae0eaec96a01b5c13d9c9993065f52e9652f6ca0e42332b2a74a759e8d9",
     "Common/PTX/TensormapFenceGuardSpecification.lean": "a89a14a58e3b8649bcd72118f7ff916433eee9e535d0e5116f8c2bc74c6dfae7",
     "Common/PTX/TmaRegisterBackingRules.lean": "a6c4cbb4554112828ea5d3d61aabe1b4c137fd0e3b039ecc0bf483680749efe0",
     "Common/PTX/UnifiedMemoryEventInvariantRules.lean": "7658fb8b69ed70425ae3e626d3c3b0490035431c5e7fc3d219510660d58e5982",
+    "Common/PTX/UnifiedProxyEventRules.lean": "f904693219771dad5409aa8ea6899b22cef44127eaf40a7275d4fc37a46098a2",
     "Common/PTX/VectorComponentProvenance.lean": "93a1f24d078548058dfb34244feb128b190f78356f1c33ef1551c9e8d97f543d",
     "Common/PTX/VectorMemory.lean": "4bc798d5507aa5d737bdad78bb7f3157f383ec8adbf332c22ed96544c9f6392e",
     "Docs/INTEGER16.md": "82159e4d340d4743ad6a1401caa8b5f8a9c0a33e8f38effa2bd626e2187a8ec0",
@@ -518,6 +531,30 @@
     "not_certified": "ByteUnionCause is still explicit comparison projection; nonuniform guard,ranged/cross-proxy and full memory/coherence inclusion remain open.",
     "Kernel_Pre_or_constraints_changed": false,
     "new_async_program_Observer_or_existence_witness": false,
+    "full_model_correspondence_complete": false
+  },
+  "actual_proxy_fence_provenance_and_tensormap_cause": {
+    "sources": [
+      "Common/PTX/ScalarProxyEventRules.lean",
+      "Common/PTX/DataProxyEventRules.lean",
+      "Common/PTX/ControlProxyEventRules.lean",
+      "Common/PTX/CollectiveProxyEventRules.lean",
+      "Common/PTX/UnifiedProxyEventRules.lean",
+      "Common/PTX/GraphProxyEventRules.lean",
+      "Common/PTX/TensormapCauseRules.lean"
+    ],
+    "reference": "PTX ISA9.4 §9.7.15.4 and paper v1§3.5",
+    "proof_only_invariant": "PTX.Model.MachineState.ProxyFenceEventsValid",
+    "all_current_opcodes": "PTX.Model.MachineState.evalOpcode_preserves_proxy_fence_validity",
+    "arbitrary_run": "PTX.Model.MachineState.run_proxy_fence_validity",
+    "whole_graph": "PTX.Model.ObservedExecution.graph_proxy_fence_metadata",
+    "whole_proxy_classification": "PTX.Model.ExecutionGraph.generic_tensormap_preserved_iff",
+    "final_cause_classification": "PTX.Model.ExecutionGraph.generic_tensormap_cause_iff",
+    "actual_final_cause_range": "PTX.Model.ConsistencyWitness.generic_tensormap_cause_requires_acquire_range",
+    "quantification": "All actual common candidates,Oracle finite prefixes,and arbitrary relation/protocol witnesses; no added Pre,Consistent,Complete or instruction subset.",
+    "remaining": "Existing directional publication/alias/base/scope guards retained; independent complete protocol/ISA and full memory/coherence correspondence not certified.",
+    "runtime_constraints_Kernel_Pre_Post_changed": false,
+    "new_async_test_Observer_or_existence_witness": false,
     "full_model_correspondence_complete": false
   }
 }
