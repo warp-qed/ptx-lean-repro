@@ -2490,6 +2490,24 @@
         "The fixed-PC profile is a mathematical execution parameter, not a callback returning expected values or a certified compiler mapping.",
         "Current original-Pre application proof revalidation is determined by current source-bound validation records; no full ISA coverage claim."
       ]
+    },
+    {
+      "name": "native host parameter bytes and finite input abstraction",
+      "module": [
+        "Common/PTX/NativeFloatInput.lean",
+        "Frontend/NativeParameters.lean"
+      ],
+      "implementation": "computed_native_buffer_to_immutable_entry_image_and_same_checked_source_launch",
+      "connected_to_source_launch": true,
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "Only typed finite floating inputs are embedded as exact reals; no IEEE arithmetic or arbitrary bit reinterpretation.",
+        "Source relocations and initial memory correspondence remain explicit; not a unique native driver/constant-bank ABI theorem.",
+        "Raw structure floating fields, native device-memory/tensor-map decoding and mutable cross-launch tensor-map history remain open."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2502,6 +2520,18 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T18:45:06.894533+00:00",
-  "repository_closeout_verified": true
+  "checked_at_utc": "2026-12-07T19:27:20.171496+00:00",
+  "repository_closeout_verified": true,
+  "native_input_application_certificates": {
+    "TwoThreadAdd": {
+      "source": "Kernels/TwoThreadAdd/NativeInputProof.lean",
+      "checked": true,
+      "checked_at_utc": "2026-12-07T19:27:20.171496+00:00",
+      "same_original_launch": true,
+      "original_Pre_universal_correctness": true,
+      "original_Pre_joint_nonvacuity": true,
+      "original_Pre_satisfiable": true,
+      "compiler_layout_reference_only": "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json"
+    }
+  }
 }

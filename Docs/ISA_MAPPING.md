@@ -80,3 +80,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 [Proxy fence 局部对应](PROXY_FENCE_CORRESPONDENCE.md)区分双向路径、实际 async guard 和实际方向性 tensormap fence guard。TensormapFenceGuardSpecification 从两条成功公共 evalProxyFence 推出真实范围及事件位置，并证明双方作用域、generic→tensormap 方向与128字节 global 范围的双向对应。通信链、alias 路径、隐式完成及完整 ISA 对应仍未认证，运行语义保持不变。
 
 [RaceSpecification](../Common/PTX/RaceSpecification.lean)仅比较实际字节 race/taint 与显式 ByteUnionCause 操作投影，证明形状/映射前提下的单向包含及需要额外 transfer 条件的 race 等价；[RaceProjection](../Tests/MemoryModel/RaceProjection.lean)说明无条件等价失败。该关系级边界显式提供 cause，不是硬件或完整候选反例，单向包含也不认证整组 coherence/memory 约束。[ProxyFenceSeparationRules](../Common/PTX/ProxyFenceSeparationRules.lean)另从真实成功 fence step 排除普通 release/acquire SW 锚点，保留代理专属通信及其他同步。
+
+[Native 参数入口](NATIVE_PARAMETERS.md)将实际 host 字节 buffer 经过既有源码 ABI 检查，转换为原不可变参数映像，并复用同一个 decodeSourceLaunch/step。TwoThreadAdd 的新 native 入口与原启动相同，保留原 Pre 下三项证书；其 kernel.ptx 在已有 CUDA13.2 ptxas/sm_80 下的独立 ELF 参数记录与0/8/16、每项8字节布局一致。该证据不认证所有驱动/编译器、完整原生内存映像或任意浮点/tensor-map 位编码；浮点运行算术仍遵循论文实数抽象。

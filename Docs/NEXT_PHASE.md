@@ -13,7 +13,7 @@
 1. 继续逐定义审核内存的 cause、mixed-size race/taint 与适用条件；已有读值双向表达、SC 范围、Store Buffering 完整候选及普通标量实际事件的[冲突表示对应](CONFLICT_CORRESPONDENCE.md)为证据基础；race/taint 与显式操作投影的单向比较及非等价关系级边界已检查；其余事件来源、实际字节 cause 与整组 memory/coherence 约束的联合对应仍未完成。
 2. 核对方向性 tensormap fence 的通信/别名路径、隐式完成和其余访问分解。实际 release/acquire 的方向、双方作用域及128字节 global 范围 guard 已[双向对应](PROXY_FENCE_CORRESPONDENCE.md)。实际 proxy fence 与普通 acquire/release SW 的锚点分离已证明；完整发布通信及别名协议仍待对应。双向路径、实际 async fence guard 与普通向量分量已有局部对应；只在发现必要协议或实际依赖时扩充异步代码。
 3. 补齐论文实际需要的形式、限定符、目标条件；逐操作核对 16 位输入扩展/掩码、输出截断及 mul.hi/mad/比较的策略范围，需要时扩展表示，再证明行为包含关系。
-4. 推进原生 ABI/描述符与可变 global tensor-map 跨启动缓存历史；固定 host 入口仍直接读，普通数据仍使用 Oracle 与公共约束。
+4. native 参数字节入口及 TwoThreadAdd 原规约闭环已有[实际证据](NATIVE_PARAMETERS.md)；继续驱动 relocation/窗口、raw 浮点字段及原生 ABI/描述符与可变 global tensor-map 跨启动缓存历史；固定 host 入口仍直接读，普通数据仍使用 Oracle 与公共约束。
 5. 按实际 Kernel 需要补共享引理，模型可靠后再扩展自动化及证明成本基准。
 
 每批记录当前源码、实际验证范围、定理量化范围和剩余义务。批量修改后默认检查受影响依赖；公共语义或重要整合时扩大检查。只有成功记录和完全相同传递来源闭包才可复用 artifact，不把复用记作重新编译。

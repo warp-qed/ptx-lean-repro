@@ -30,6 +30,9 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.NativeInputProof",
+        "Frontend.NativeParameters",
+        "Tests.Frontend.NativeParameters",
         "Common.PTX.ProxyFenceSeparationRules",
         "Common.PTX.RaceSpecification",
         "Tests.MemoryModel.RaceProjection",
@@ -1465,7 +1468,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "ad9fcc9e66ea52ccf1745971beb094e8faf69adc36ffb7060073fb99cbb23ce9",
+      "source_sha256": "10d27c2744ba004c81d638df4a6ee31fd632054bcda47295d579f6c06e7480b0",
       "runtime_root_reachable": false
     },
     {
@@ -2756,6 +2759,15 @@
       ],
       "source_sha256": "8a3dea99327b26a0fb9fce182e2befe3c0c1da05c95425798d12c520566c4df8",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.NativeFloatInput",
+      "path": "Common/PTX/NativeFloatInput.lean",
+      "imports": [
+        "Common.PTX.ParameterInput"
+      ],
+      "source_sha256": "4ff132870aba280174c4d938120dc8ba3e77f8c36b7234723c0f484916aaa058",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.Observation",
@@ -4067,6 +4079,7 @@
       "module": "Frontend",
       "path": "Frontend.lean",
       "imports": [
+        "Frontend.NativeParameters",
         "Frontend.Lexical",
         "Frontend.Async",
         "Frontend.Bulk",
@@ -4084,7 +4097,7 @@
         "Frontend.Shuffle",
         "Frontend.Predicate"
       ],
-      "source_sha256": "11c3327c786fc5904a7e431a771c7fa2dc6efb05b03409102404fd0ed17e9ba7",
+      "source_sha256": "67e7bb4bf8c334044944ccdcecdbd495c1d7a4af5ef6d60a5d44230183f0a719",
       "runtime_root_reachable": false
     },
     {
@@ -4314,6 +4327,16 @@
         "Frontend.Launch"
       ],
       "source_sha256": "5a39eecb4a9609e8618ed9c9f3e274fa60d2a57d0d7bf9049ab9d2398189a56c",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Frontend.NativeParameters",
+      "path": "Frontend/NativeParameters.lean",
+      "imports": [
+        "Frontend.Launch",
+        "Common.PTX.NativeFloatInput"
+      ],
+      "source_sha256": "bdc6e9877295381ffcd0128eb48a726528199d8ec2ac398a2c00bead9373c671",
       "runtime_root_reachable": false
     },
     {
@@ -14438,6 +14461,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.TwoThreadAdd.NativeInputProof",
+      "path": "Kernels/TwoThreadAdd/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Kernels.TwoThreadAdd.SourceLaunchProof"
+      ],
+      "source_sha256": "41a4d03ed53eba4f37df7f72c9e4ceedeebfbb72c477cc3ea78e98f9179df300",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.TwoThreadAdd.Proof",
       "path": "Kernels/TwoThreadAdd/Proof.lean",
       "imports": [
@@ -15058,6 +15091,16 @@
         "Frontend.ModuleInitialization"
       ],
       "source_sha256": "d998bcd76835ea63839fb4765ab50a6d4d9e892c786eaa929821775d312270cc",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.NativeParameters",
+      "path": "Tests/Frontend/NativeParameters.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Common.PTX.ParameterImageRules"
+      ],
+      "source_sha256": "f28a0c4f570c09944589b515ccd4a9c7a551ed07d03d4145e8a2128a31ed7b34",
       "runtime_root_reachable": false
     },
     {

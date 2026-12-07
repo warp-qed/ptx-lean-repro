@@ -1,3 +1,4 @@
+import Frontend.NativeParameters
 import Frontend.Lexical
 
 import Frontend.Async

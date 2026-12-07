@@ -157,6 +157,30 @@
       "source": "Tests/MemoryModel/RaceProjection.lean",
       "theorem": "byte_race_without_projected_operation_race",
       "scope": "Mapped well-formed relation-level pair has byte-local race while union-projected operation is ordered. Explicit byte cause; not actual integrated-cause, full-candidate or hardware counterexample."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/NativeParameters.lean",
+      "theorem": "finite_f32_becomes_actual_real_fragments",
+      "scope": "Actual host bit bytes become existing exact-real input fragments via finite decoder; not IEEE arithmetic or a complete floating Kernel execution."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Frontend/NativeParameters.lean",
+      "theorem": "native_integer_bytes_retained",
+      "scope": "Checked native parameter layout preserves supplied integer byte order."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeParameters.lean",
+      "theorem": "truncated_buffer_rejected",
+      "scope": "Missing native argument bytes cause an explicit error, no zero fill or Oracle fallback."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/NativeParameters.lean",
+      "theorem": "f32_nan_rejected",
+      "scope": "Nonfinite host input cannot silently become an arbitrary real."
     }
   ],
   "complete_litmus_coverage_certified": false,

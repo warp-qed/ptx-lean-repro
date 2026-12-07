@@ -27,6 +27,12 @@
 
 Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定参数区和两个输入数组的字节。输出及无关字节的初值任意。Post 要求 C 的每个字节对应上述 32 位加法结果。
 
+### 原生参数字节入口
+
+[NativeInputProof.lean](NativeInputProof.lean)通过通用 [NativeParameters](../../Frontend/NativeParameters.lean) 将三个指针的24个 little-endian host 字节连接到同一启动，并保持原 Pre 下的正确性、联合非空洞性及 Pre 可满足性。它没有替换原逻辑输入映像或运行语义。当前是否已检查通过以 [validation.json](../../validation.json) 为准。
+
+[NativeABI](NativeABI/README.md)保存当前 PTX 在已有 CUDA13.2 ptxas/sm_80 下的参数元数据：每项8字节，偏移0/8/16，总长24。只做编译与 ELF 检查，无 GPU 执行；不宣称所有驱动/编译器布局相同。
+
 ## 5. Preconditions
 
 采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。

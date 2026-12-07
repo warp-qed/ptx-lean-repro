@@ -1,3 +1,6 @@
+import Kernels.TwoThreadAdd.NativeInputProof
+import Frontend.NativeParameters
+import Tests.Frontend.NativeParameters
 import Common.PTX.ProxyFenceSeparationRules
 import Common.PTX.RaceSpecification
 import Tests.MemoryModel.RaceProjection

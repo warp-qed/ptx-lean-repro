@@ -22,3 +22,5 @@ ConstantPointers.lean 在实际 decodeSourceLaunch 中拒绝显式 .ptr.const �
 
 
 Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指令。ldmatrix 在 sm_75 上携带全 lane shared 地址检查，在 sm_80+ 上保留行供应者地址规则；调用者提供的 half 格式解释不改变该目标条件。Entry/MatrixContext 的 body-only 解码没有模块目标，单独使用时仍需明确目标对应。
+
+原生 host 参数字节入口见 [NativeParameters](NativeParameters.lean) 与 [NATIVE_PARAMETERS](../Docs/NATIVE_PARAMETERS.md)。它沿用源码 relocation、固定参数映像和 decodeSourceLaunch，并保留所有原检查。有限浮点只在输入边界转为既有实数抽象；NaN/无穷大、结构体 raw 浮点字段、任意位重解释及 tensor-map 原生编码不是该接口已认证的范围。

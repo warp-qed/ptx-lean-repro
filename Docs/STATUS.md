@@ -9,7 +9,7 @@
 | 统一执行主线 | Program/Oracle/State/step/run、字节事件、统一 Consistent/Complete/observe 已用于全部当前 Kernel。Consistent 保留共同的 22 项约束与适用保护。 |
 | 基础与应用证明 | 当前已验集合含 10 个独立 Kernel：原 Pre 下全称正确性、同一候选的逐 Pre 联合非空洞性、独立 Pre 实例；实际 MoE 三阶段另有证书。公共语义修改后须按当前源码重验。 |
 | GPU 机制 | 当前已表示的 barrier/shuffle/proxy/cp.async/bulk/mbarrier/TMA/ldmatrix/MMA/WGMMA 接入统一执行图和协议；不代表所有指令形式及语义已认证。 |
-| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。 |
+| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节并转换 typed 有限浮点，TwoThreadAdd 已与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
 | 内存对应 | SC 闭包表示与严格偏序见证范围、九类双向 proxy 路径、实际 async fence 的方向/CTA/空间 guard、普通向量分量来源、论文读源/读值条款的双向表达对应均已有局部证明。虚拟/物理冲突表示已在明确形状和映射条件下双向对应，并连接实际普通标量 store/load，见 [CONFLICT_CORRESPONDENCE](CONFLICT_CORRESPONDENCE.md)。race/taint 与操作投影已有单向比较；完整等价仍需额外实际因果证据。实际方向性 tensormap fence 的作用域/128字节范围 guard 已双向对应，并已证明实际 proxy fence 不直接充当普通 acquire/release SW 锚点，见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。 |
 | 独立回归 | 实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；模型允许两次读取 0，同时不强加全局 SC。mixed-size 全局保护与局部 taint 边界另有关系级检查。 |
 | 目标与精度 | ldmatrix 已区分 sm_75 全 lane 与 sm_80+ 地址供应者义务。16 位静态精度策略、物理 backing 与类型化写回已接入；真实 run 回归通过，完整机器对应仍未认证，见 [INTEGER16](INTEGER16.md)。 |
@@ -23,7 +23,7 @@
 | --- | --- |
 | P1 | 继续逐定义核对 cause、race/taint、方向性 proxy 通信/别名路径、隐式完成与其余访问分解；当前精度接入的依赖与全部应用证书已通过，保持原 PTX、Pre/Post、逐 Pre 联合见证和实际组合。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16 位各操作的物理扩展/掩码与编译器行为包含关系尚未建立。 |
-| P3 | 完善实际前端/声明及原生 ABI 对应，包括 generic 输入指针、constant-bank 和原生参数编码。 |
+| P3 | native buffer 到固定参数映像及 TwoThreadAdd 原启动已接入；继续驱动 relocation、generic 输入窗口、constant-bank、raw 结构体浮点字段及任意位重解释的对应。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
 | P5 | 可靠接口稳定后再推进证明自动化、独立基准和真实证明成本测量；共享引理按具体依赖开发。 |
 

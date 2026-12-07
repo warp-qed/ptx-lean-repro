@@ -1,0 +1,52 @@
+{
+  "purpose": "Auxiliary compiled-source native parameter-layout reference; no GPU execution or general ABI/ISA certificate.",
+  "normative_ISA": "PTX9.4/CUDA13.4.2",
+  "compiler_version": "CUDA13.2 V13.2.78",
+  "target": "sm_80",
+  "source": "../kernel.ptx",
+  "source_sha256": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
+  "tool_sha256": {
+    "ptxas": "a0212ca1a74ca4877e8d063baa1dd0b075fcd255fb6ab9e8a6bf98a276a2d6e8",
+    "cuobjdump": "6e42c259d17b63f4f829248e1bcdde40572fe845453672f429d98bd8982dab20"
+  },
+  "parameter_info": [
+    {
+      "ordinal": 0,
+      "offset": 0,
+      "size": 8
+    },
+    {
+      "ordinal": 1,
+      "offset": 8,
+      "size": 8
+    },
+    {
+      "ordinal": 2,
+      "offset": 16,
+      "size": 8
+    }
+  ],
+  "parameter_bytes": 24,
+  "constant_bank_base_in_this_binary": 352,
+  "elf_dump": "parameter-info.elf.txt",
+  "elf_dump_sha256": "5095d54bd027f647776bbc634827d8da6d60bfe8357d3ef2b00eb21d051dc556",
+  "cubin_sha256": "6376d1358be5145424032d998931d1952f9952550fc2971d8a8b0a0f18a1622a",
+  "portable_replay_argv": [
+    [
+      "ptxas",
+      "--gpu-name",
+      "sm_80",
+      "Kernels/TwoThreadAdd/kernel.ptx",
+      "-o",
+      "<temporary-directory>/two-thread-add.cubin"
+    ],
+    [
+      "cuobjdump",
+      "--dump-elf",
+      "<temporary-directory>/two-thread-add.cubin"
+    ]
+  ],
+  "gpu_executed": false,
+  "all_ABIs_or_compilers_certified": false,
+  "observation": "For this exact source/compiler/target, KPARAM_INFO reports three8-byte inputs at offsets0,8,16 and24parameter bytes; matches the proved source relocation layout. The constant-bank base is separate from logical parameter offsets."
+}

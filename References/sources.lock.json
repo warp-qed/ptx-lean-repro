@@ -187,6 +187,13 @@
           "sha256": "2570d11b78ec3e94e967e450da7516eb72482610be4bc68ca08c2b37eb5e6430"
         }
       ]
+    },
+    {
+      "name": "CUDA Floating Point input formats",
+      "version": "13.4.2",
+      "url": "https://docs.nvidia.com/cuda/archive/13.4.2/floating-point/index.html",
+      "sha256": "258c7ffd9874e2e21504efa5fa41eef358c0c20eb8ed6e697846bdd7a043c0a2",
+      "role": "Auxiliary binary32/64 finite host input format reference; not IEEE arithmetic or whole-model correctness certification"
     }
   ]
 }
