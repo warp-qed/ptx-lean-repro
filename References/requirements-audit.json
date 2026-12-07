@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T12:28:36.271659+00:00",
+  "checked_at_utc": "2026-12-07T13:07:10.176100+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Targeted SC-order integrated-base normalization and ordinary StoreBuffering relational conformance, with all project theorem axioms in the two checked roots and transitive dependencies audited. Common runtime definitions, all22constraints and all current kernel PTX/Pre/Post/proof-source closures unchanged. Whole-project Audit and frontend suite not replayed."
+  "current_verification_scope": "Current project Audit checked with every current Lean module imported and all project theorem axioms collected. The actual StoreBuffering PTX source-to-launch certificate proves one SAME Consistent/Complete/noMixedSizeRace candidate with two zero read results, plus an all-location po/communication cycle. Only exact verified transitive-source-closure artifacts reused; no fresh whole-project cold recompile. Common runtime semantics, all22constraints and all10application Kernel source closures unchanged. Existing22case frontend execution suite not replayed; current source/structure gates and registered fixture source binding checked."
 }

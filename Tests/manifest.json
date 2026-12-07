@@ -61,7 +61,26 @@
       "source": "Tests/MemoryModel/StoreBuffering.lean",
       "theorem": "all_location_communication_and_po_has_cycle",
       "scope": "Cross-location po/communication cycle exists while SC-per-location holds; guards against accidental global SC"
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Execution/StoreBuffering/Proof.lean",
+      "theorem": "source_complete_consistent_store_buffering_allowed",
+      "scope": "actual checked PTX source launch; SAME candidate satisfying unified Consistent, Complete and both u32 read results zero; independent conformance test, not an additional application Kernel"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/StoreBuffering/ConsistencyProof.lean",
+      "theorem": "all_location_order_has_cycle",
+      "scope": "the same actual allowed graph has an all-location po/communication cycle, while satisfying SC-per-location; forbids accidentally strengthening the common memory model to global SC"
     }
   ],
-  "complete_litmus_coverage_certified": false
+  "complete_litmus_coverage_certified": false,
+  "source_fixtures": [
+    {
+      "ptx": "Tests/Execution/StoreBuffering/kernel.ptx",
+      "syntax": "Tests/Execution/StoreBuffering/Source.lean",
+      "namespace": "PTX.Tests.StoreBufferingSource"
+    }
+  ]
 }

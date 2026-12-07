@@ -21,3 +21,5 @@ SC 生成关系的闭包与普通与实际集成 base-causality 表示性质由 
 SCOrderRules 的 integrated_base_unchanged_by_explicit_sc_closure 将生成边表示的闭包等价性接到实际 copy/mbarrier/WGMMA 共用的 base-causality，而不是仅在普通子模型成立。它不增加 Fence-SC 公理，也不把字节 cause 改成传递关系；任意外部 SC 见证的反向包含和完整模型可靠性仍未证明。
 
 StoreBuffering 的两个线程关系为 W(x,1);R(y,0) 与 W(y,1);R(x,0)。[符合性检查](../Tests/MemoryModel/StoreBuffering.lean)对同一 ByteGraph 构造 rf/co，证明完整 EnabledMemoryLaws 与 noMixedSizeRace，同时证明跨位置的 po∪communication 存在环。这检查 SC-per-location 没有被误写成全局 SC。该测试显式提供无同步 cause=False，是内存公理层的 Allowed/Regression 证据；没有声称已从统一 step 推出该 cause 或构造完整 Consistent/Complete 执行。
+
+[实际源码 Store Buffering](../Tests/Execution/StoreBuffering/README.md) 在同一公共模型中证明完整源码启动、Consistent、Complete、noMixedSizeRace、两次读到 0，以及跨位置 po/communication 环。它使用公共解释器和实际计算的因果关系；plain 事件顺序边界由 [PlainCausalityRules](../Common/PTX/PlainCausalityRules.lean) 的缺席证明导出。关系级测试仍单独保留，其手工 cause 不用作完整候选证据。该测试不认证其他指令/协议的语义对应。

@@ -35,7 +35,20 @@ for kernel in sorted((root/"Kernels").glob("*/kernel.ptx")):
         expected=export(kernel.read_bytes().decode("utf-8"),f"Kernels.{kernel.parent.name}.Source").encode("utf-8")
         if tree.read_bytes()!=expected:
             raise SystemExit(f"stale source AST: {tree}")
-print("Source audit: no placeholders/custom axioms; pinned utilities and generated source ASTs match.")
+# Registered conformance fixtures use the same pinned source serializer.
+# They remain tests, rather than application Kernel certificates.
+for fixture in json.loads((root/"Tests/manifest.json").read_text()).get("source_fixtures", []):
+    source = (root/fixture["ptx"]).resolve()
+    syntax = (root/fixture["syntax"]).resolve()
+    test_root = (root/"Tests").resolve()
+    if (not source.is_relative_to(test_root) or not syntax.is_relative_to(test_root) or
+            source.suffix != ".ptx" or syntax.suffix != ".lean" or
+            not source.is_file() or not syntax.is_file()):
+        raise SystemExit(f"invalid registered source fixture: {fixture}")
+    expected = export(source.read_bytes().decode("utf-8"), fixture["namespace"]).encode("utf-8")
+    if syntax.read_bytes() != expected:
+        raise SystemExit(f"stale registered source fixture AST: {syntax}")
+print("Source audit: no placeholders/custom axioms; pinned utilities, kernel ASTs and registered test ASTs match.")
 
 # Coverage is an explicit claim inventory, not an automatic semantic proof.
 coverage = json.loads((root/"model-status.json").read_text())

@@ -2425,16 +2425,37 @@
       "connected_to_event_graph": false,
       "connected_to_byte_graph": true,
       "connected_to_consistent": false,
-      "semantic_review": "targeted checked relation-level Allowed/Regression; full generated execution not yet connected",
+      "semantic_review": "Allowed/Regression at the ByteGraph layer; actual generated execution is separately certified by Tests/Execution/StoreBuffering/Proof.lean.",
       "known_limitations": [
-        "cause=False is explicitly supplied to this component test; not derived from a complete unified execution.",
-        "No new kernel, Observer or per-Pre existence certificate."
+        "This relation-level fixture supplies cause=False explicitly; use the separate actual-source unified certificate for computed causality.",
+        "Independent conformance test, not a migrated application Kernel."
+      ]
+    },
+    {
+      "name": "Ordinary store-buffering actual-source unified conformance",
+      "module": [
+        "Common/PTX/PlainCausalityRules.lean",
+        "Tests/Execution/StoreBuffering/Kernel.lean",
+        "Tests/Execution/StoreBuffering/GraphProof.lean",
+        "Tests/Execution/StoreBuffering/MemoryProof.lean",
+        "Tests/Execution/StoreBuffering/OrderingProof.lean",
+        "Tests/Execution/StoreBuffering/ConsistencyProof.lean",
+        "Tests/Execution/StoreBuffering/Proof.lean"
+      ],
+      "implementation": "actual_checked_source_launch_same_candidate_unified_consistent_complete_no_mixed_size_race_two_zero_reads_and_cross_location_cycle",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "semantic_review": "Representative complete weak-memory execution checked; no global SC strengthening, no runtime semantics changed.",
+      "known_limitations": [
+        "Independent conformance fixture; not an additional application Kernel or full semantic-faithfulness certificate.",
+        "Existence of the allowed model execution is not a hardware occurrence guarantee."
       ]
     }
   ],
   "current_kernel_certificates_pending": false,
   "whole_project_revalidation_pending": true,
-  "current_tree_revalidation_pending": true,
+  "current_tree_revalidation_pending": false,
   "documentation": "Docs/STATUS.md",
   "requirements_audit": "References/requirements-audit.json",
   "next_phase_plan": "Docs/NEXT_PHASE.md",
@@ -2442,6 +2463,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T12:28:36.271659+00:00",
+  "checked_at_utc": "2026-12-07T13:07:10.176100+00:00",
   "repository_closeout_verified": true
 }

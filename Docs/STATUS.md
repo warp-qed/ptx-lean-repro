@@ -45,4 +45,4 @@ GitHub 当前树只保留有效源码、当前说明、固定来源和必要证�
 语义测试已保留并建立四类代表性清单，但全部规范行为的覆盖矩阵尚未审核完成；不得把组件测试当作完整合法执行或硬件覆盖证明。
 
 
-当前公共内存审核已验证 SC 生成边闭包在实际集成 base 层的表示等价性，以及 StoreBuffering 的字节图层允许结果。相应变更和依赖中的定理已做针对性检查；完整 Audit/前端集合未在本批重跑，当前范围以 validation.json 为准。StoreBuffering 的统一解释器完整见证仍待接入，不计为新 Kernel。
+当前公共内存审核已验证 SC 生成边闭包在实际集成 base 层的表示等价性。[Store Buffering](../Tests/Execution/StoreBuffering/README.md) 已从实际 PTX 源码启动，证明同一候选满足统一 Consistent、Complete、noMixedSizeRace 和两次读取为 0；同一图的跨位置 po/communication 环与 SC-per-location 同时成立。该符合性测试不计为新 Kernel。当前检查范围以 validation.json 为准，完整模型及逐定义语义对应仍未认证。
