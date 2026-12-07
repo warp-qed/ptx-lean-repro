@@ -1,10 +1,10 @@
 # Kernel 目录
 
-每个 Kernel 独立保存其 PTX、Lean 模型、规约和全部专用证明。目录中的说明面向已理解论文的读者，解释实际计算、线程与地址映射、证明过程和当前限制。
+每个 Kernel 独立保存 PTX、Lean 模型、规约及全部专用证明。说明面向已理解论文的读者，解释计算、线程/地址映射和实际证明过程。
 
-已发布基线检查了9个Kernel：AmpereTiledMatmul、TwoThreadAdd、SimpleMegakernel、ScalarMatmul、Elementwise、FlashAttention、MoERouting、MoECombine、MoEExperts，包含原始规约下的全称正确性、逐Pre合法完成执行和Pre实例，以及MoEPipeline实际三阶段组合。这9个包含额外入门例子TwoThreadAdd，对应论文8/9个entry、6/7类应用；完整论文模型仍未完成。
+本轮 10 个 Kernel 完成统一模型下的全称正确性、逐 Pre 联合非空洞性及 Pre 可满足性；包含新增的按值描述符 HopperMatmulParam 和额外基础例子 TwoThreadAdd。实际 MoE 顺序组合另有证书。独立变体覆盖论文所述 7 类应用的计算职责，完整模型语义覆盖和作者源码身份仍未认证。
 
-统一固定参数、按值描述符及其实际 generic/global 别名的读取规则，已通过本轮完整依赖闭包和公理审计。九个既有 Kernel 及实际 MoE 组合已重新验证。HopperMatmulParam 已证明实际入口、固定描述符来源和完整完成执行轨迹；矩阵 Post 与联合非空洞性尚未完成，因此不计入已迁移数量。旧 HopperMatmul 的全局描述符反例只用于诊断当前重建模型，不能代替新 ABI 的正确性证明。
+HopperMatmulParam 使用 68 条独立 PTX；旧 HopperMatmul 全局描述符版本仅保留已验证反例诊断，不计为另一项迁移。所有入口固定字节读取及普通数据 Oracle 共用公共模型。
 
 | 文件 | 用途 |
 | --- | --- |

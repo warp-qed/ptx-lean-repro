@@ -140,7 +140,7 @@ theorem copy_write_visible_to_later_generic_read (value : BitVec 8) (rf : RF) :
   · exact ⟨rfl, writeOperation, destination 7, rfl, Or.inr rfl, rfl, by decide, by decide⟩
   · exact ⟨rfl, readOperation value, destination value, rfl, Or.inl rfl, rfl, (by change 32 ≤ 32; decide), (by change 32 < 48; decide)⟩
   · exact ⟨writeOperation, rfl, rfl⟩
-  · exact ⟨readOperation value, rfl, rfl⟩
+  · exact Or.inl ⟨readOperation value, rfl, rfl⟩
   · exact Or.inl ⟨rfl, point 3, point 4, rfl, rfl, rfl, by decide⟩
 
 theorem implicit_control_has_no_issue_order_shortcut (value : BitVec 8) (rf : RF) :

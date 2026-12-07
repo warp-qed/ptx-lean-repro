@@ -1,3 +1,4 @@
+import Common.PTX.BulkCompletionReuseRules
 import Kernels.HopperMatmulParam.TmaCompletionHistoryProof
 import Kernels.HopperMatmulParam.TmaCompletionScopeProof
 namespace HopperMatmulParam

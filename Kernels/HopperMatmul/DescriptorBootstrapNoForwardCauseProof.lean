@@ -43,6 +43,38 @@ theorem A1CompletionEvidence.no_bulk_to_first_read
   have impossible:=constraints.mbarrierSerialization object index index wait wait position position cycle
   exact (Nat.lt_irrefl index) impossible
 
+theorem A1CompletionEvidence.no_bulk_completion_to_first_read
+    (profile : MachineProfile) (initial : InitialMemory)
+    (a : Matrix 64 (inner params)) (b : Matrix (inner params) 8) (pre : Pre params initial a b)
+    (answers : ThreadCoord (geometry params) → Witness.LoopAnswers)
+    (two : ∀ thread slice role element,((answers thread).payload slice role element).size=2)
+    (tail : ThreadCoord (geometry params) → Oracle)
+    (e : ObservedExecution (kernel params profile initial))
+    (same : e.execution=execution profile initial answers tail) (w : ConsistencyWitness)
+    (loop : ReadLoopEvidence e.execution) (read : FirstReadCompletion e w loop)
+    (copy : A1CompletionEvidence e w) (constraints : CausalityOrderingEvidence e w)
+    (effect : Nat) (owned : (w.graph e).asyncEffectOf copy.issue effect) (byte : PhysicalByte) :
+    ¬(w.graph e).bulkCompletionCause w.mbarriers
+      ((w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers) byte effect read.id:=by
+
+  intro publication
+  obtain ⟨wait,ax,ay,acquiring,_,_,_,_,suffix⟩:=publication
+  obtain ⟨thread,waitHere⟩:=copy.acquiring_wait_source profile initial a b pre answers two tail e same w
+    constraints effect wait owned acquiring
+  have before:=read.before_stage1 profile initial a b pre answers two tail e same w loop constraints thread wait waitHere
+  have waitRecord : (w.graph e).mbarrier? wait=some (successfulAcquireRecord params thread 1):=by
+    simp only [ExecutionGraph.mbarrier?,waitHere,successfulAcquireEvent]
+  obtain ⟨object,index,layout,position⟩:=constraints.mbarriers.covers wait (successfulAcquireRecord params thread 1) waitRecord
+  have trans : Rel.Transitive ((w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers):=by
+    intro x y z first last
+    exact Rel.tc_trans first last
+  have back:=(w.graph e).genericProxyLeg_base _ trans wait read.id ax ay suffix
+  have cycle:=Rel.tc_trans back before.1
+  have impossible:=constraints.mbarrierSerialization object index index wait wait position position cycle
+  exact (Nat.lt_irrefl index) impossible
+
+#print axioms A1CompletionEvidence.no_bulk_completion_to_first_read
+
 /-- For one actual conflicting pair,forward BYTE causality is now excluded,
 not just forward base causality. Reverse byte causality still requires an
 actual path back to the copy issue and is not assumed impossible here. -/
@@ -65,10 +97,13 @@ theorem A1CompletionEvidence.pair_without_forward_cause
   obtain ⟨pair,readId,owned,noBase,forward,reverse⟩:=copy.pair_remaining_causes read constraints admitted
   refine ⟨pair,readId,owned,?_,reverse⟩
   intro cause
-  have bulk:=forward cause
-  rw [readId] at bulk
-  exact copy.no_bulk_to_first_read profile initial a b pre answers two tail e same w loop read constraints
-    pair.writeId owned ⟨6,4098⟩ bulk
+  rcases forward cause with bulk | bulk
+  · rw [readId] at bulk
+    exact copy.no_bulk_completion_to_first_read profile initial a b pre answers two tail e same w loop read constraints
+      pair.writeId owned ⟨6,4098⟩ bulk
+  · rw [readId] at bulk
+    exact copy.no_bulk_to_first_read profile initial a b pre answers two tail e same w loop read constraints
+      pair.writeId owned ⟨6,4098⟩ bulk
 
 #print axioms A1CompletionEvidence.no_bulk_to_first_read
 #print axioms A1CompletionEvidence.pair_without_forward_cause

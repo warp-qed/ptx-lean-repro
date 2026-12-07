@@ -24,6 +24,7 @@ theorem AccessPair.forward_cause_requires_base_or_bulk {g : ExecutionGraph Symbo
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching) (byte : PhysicalByte)
     (cause : g.wgmmaAwareCause barriers mbarriers byte pair.writeId pair.readId) :
     g.wgmmaAwareBaseCausality barriers mbarriers pair.writeId pair.readId ∨
+      g.bulkCompletionCause mbarriers (g.wgmmaAwareBaseCausality barriers mbarriers) byte pair.writeId pair.readId ∨
       g.bulkToWgmmaCause mbarriers (g.wgmmaAwareBaseCausality barriers mbarriers) byte pair.writeId pair.readId:=by
   rcases (pair.forward_cause_cases barriers mbarriers byte).mp cause with path | bulk
   · exact Or.inl (g.proxyPreservedBaseFor_base_of_not_generic _ (base_transitive g barriers mbarriers)
@@ -32,11 +33,12 @@ theorem AccessPair.forward_cause_requires_base_or_bulk {g : ExecutionGraph Symbo
 
 theorem AccessPair.reverse_cause_requires_base {g : ExecutionGraph SymbolicByte} (pair : AccessPair g)
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching) (byte : PhysicalByte)
+    (identities : g.AsyncIdentityRules) (operation : Nat) (readOf : g.wgmmaReadOf operation pair.readId)
     (cause : g.wgmmaAwareCause barriers mbarriers byte pair.readId pair.writeId) :
     g.wgmmaAwareBaseCausality barriers mbarriers pair.readId pair.writeId:=by
   exact g.proxyPreservedBaseFor_base_of_not_generic _ (base_transitive g barriers mbarriers)
     (completion_base g barriers mbarriers) byte _ _ pair.read_not_generic
-    ((pair.reverse_cause_cases barriers mbarriers byte).mp cause)
+    ((pair.reverse_cause_cases barriers mbarriers byte identities operation readOf).mp cause)
 #print axioms AccessPair.forward_cause_requires_base_or_bulk
 #print axioms AccessPair.reverse_cause_requires_base
 end HopperMatmul.DescriptorBootstrap

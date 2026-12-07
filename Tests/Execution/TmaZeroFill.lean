@@ -1557,9 +1557,31 @@ theorem async_has_no_self_cause (profile : MachineProfile) (barriers : BarrierMa
   rintro (hproxy | ⟨last,hobs,_⟩)
   · rcases hproxy with hbase | hbulk | hgroup | hcopy | hbulkWg | hcopyWg | hwg | hdesc
     · exact async_has_no_self_proxy_base profile barriers byte write ha hbase
-    · obtain ⟨waitId,ax,ay,_,_,_,_,hg,_⟩ := hbulk
-      have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hg ha
-      cases h
+    · obtain ⟨waitId,ax,ay,hcompleted,_,_,_,_,hsuffix⟩ := hbulk
+      obtain ⟨issue,record,heffect,_,_,_,hwait,hacquire⟩ := hcompleted
+      have wait_eq : waitId=10 := by
+        rw [mbarrier_projection_unchanged] at hwait
+        rcases actual_control_records waitId record hwait with
+          ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+        · cases hacquire
+        · cases hacquire
+        · cases hacquire
+        · rfl
+      have effect_before_wait : write<10 := by
+        obtain ⟨point,issueRecord,event,hi,he,hidentity⟩ := heffect
+        rw [async_issue_projection_unchanged] at hi
+        have hkind := actual_event_ordinals profile write event he
+        rcases actual_async_issues issue point issueRecord hi with
+          ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+        all_goals
+          cases ho : event.origin <;>
+            simp [ho,EventOrigin.asyncIdentity?,dataIssue,descriptorIssue] at hidentity
+          simp [ordinalShape,ho] at hkind
+          omega
+      rcases hsuffix with ⟨_,hbase⟩ | ⟨fence,event,he,hkind,_,_⟩
+      · have forward := actual_base_forward profile barriers waitId write hbase
+        omega
+      · exact no_alias_fence_event profile fence event he hkind
     · obtain ⟨waitId,point,wait,ax,ay,_,_,_,_,_,_,hg,_⟩ := hgroup
       have h := (memoryWitnessGraph profile).memoryProxy_unique write .generic .async hg ha
       cases h
@@ -2625,7 +2647,7 @@ theorem actual_zero0_to_load (barriers : BarrierMatching) (i : Fin 8) :
     ⟨hlayout,_,readAccess value,hread,Or.inl rfl,zero0.footprint.at_mem i⟩
   have hb : (g).bulkCompletionCause matching ((g).wgmmaAwareBaseCausality barriers matching) ⟨1,i.val⟩ 7 11 :=
     ⟨10,address,address,actual_zero0_acquired profile value values rf co sc,hx,hy,
-      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,
+      ⟨_,hwrite,rfl⟩,Or.inl ⟨_,hread,rfl⟩,
       Or.inl ⟨rfl,(g).po_into_wgmma_base barriers matching
         (wait_before_load profile value values rf co sc)⟩⟩
   exact Or.inl (Or.inr (Or.inl hb))
@@ -5721,7 +5743,7 @@ theorem polling_zero0_to_load (barriers : BarrierMatching) (i : Fin 8) :
   have hb : (pg).bulkCompletionCause (delayedMatching n)
       ((pg).wgmmaAwareBaseCausality barriers (delayedMatching n)) ⟨1,i.val⟩ 7 (11+n) :=
     ⟨10+n,address,address,polling_zero0_acquired profile n value values rf co sc,hx,hy,
-      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,
+      ⟨_,hwrite,rfl⟩,Or.inl ⟨_,hread,rfl⟩,
       Or.inl ⟨rfl,(pg).po_into_wgmma_base barriers (delayedMatching n)
         (polling_wait_before_load profile n value values rf co sc)⟩⟩
   exact Or.inl (Or.inr (Or.inl hb))
@@ -7853,7 +7875,7 @@ theorem zero0_to_load_for_any_matching (barriers : BarrierMatching) (i : Fin 8) 
   have hb : (pg).bulkCompletionCause m
       ((pg).wgmmaAwareBaseCausality barriers m) ⟨1,i.val⟩ 7 (11+n) :=
     ⟨10+n,address,address,zero0_acquired_for_any_matching profile n value values rf co sc m rules,hx,hy,
-      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,
+      ⟨_,hwrite,rfl⟩,Or.inl ⟨_,hread,rfl⟩,
       Or.inl ⟨rfl,(pg).po_into_wgmma_base barriers m
         (polling_wait_before_load profile n value values rf co sc)⟩⟩
   exact Or.inl (Or.inr (Or.inl hb))
@@ -8083,7 +8105,7 @@ theorem actual_zero0_to_load (barriers : BarrierMatching) (m : MBarrierMatching)
     exact polling_wait_before_load profile n value e.observed rf co sc
   have hb : (a).bulkCompletionCause m ((a).wgmmaAwareBaseCausality barriers m) ⟨1,i.val⟩ 7 (11+n) :=
     ⟨10+n,address,address,actual_zero0_acquired profile e n value hshape rf co sc m rules,hx,hy,
-      ⟨_,hwrite,rfl⟩,⟨_,hread,rfl⟩,Or.inl ⟨rfl,(a).po_into_wgmma_base barriers m hp⟩⟩
+      ⟨_,hwrite,rfl⟩,Or.inl ⟨_,hread,rfl⟩,Or.inl ⟨rfl,(a).po_into_wgmma_base barriers m hp⟩⟩
   exact Or.inl (Or.inr (Or.inl hb))
 
 end Visibility

@@ -1,3 +1,5 @@
+import Kernels.HopperMatmulParam.CombinedProof
+import Kernels.HopperMatmulParam.UniversalCorrectnessProof
 import Kernels.HopperMatmulParam.TmaAcquiringCompletionProof
 import Kernels.HopperMatmulParam.NoMixedProof
 import Kernels.HopperMatmulParam.PrefillMatrixDataProof
@@ -23,7 +25,8 @@ import Kernels.HopperMatmulParam.SourcePrefixProof
 
 -- Actual source/ABI input and execution-provenance chain. Complete-run
 -- decomposition is distinct from numerical correctness and from existence.
--- Universal matrix Post and joint non-vacuity are not asserted here.
+-- Original matrix Post is proved under the same unified Consistent+Complete candidate.
+-- Per-Pre joint non-vacuity uses one actual execution and all public constraints.
 #print axioms HopperMatmulParam.source_module
 #print axioms HopperMatmulParam.kernel_admitted
 #print axioms HopperMatmulParam.pre_satisfiable
@@ -39,3 +42,8 @@ import Kernels.HopperMatmulParam.SourcePrefixProof
 #print axioms HopperMatmulParam.graph_complete_source_wait_phases_universal
 #print axioms HopperMatmulParam.SourceCopyCompletion.history
 #print axioms HopperMatmulParam.source_completion_observed_by_matching_wait
+
+#print axioms HopperMatmulParam.universal_correctness
+
+#print axioms HopperMatmulParam.joint_nonvacuity
+#print axioms HopperMatmulParam.correctness_and_nonvacuity

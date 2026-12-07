@@ -17,7 +17,7 @@ def CompletionBarrierRecord (record : MBarrierRecord) : Prop :=
 def NonprogramBarrierEvent (event : Event SymbolicByte) : Prop :=
   ∀ (origin : EventOrigin) (record : MBarrierRecord),
     event=⟨origin,.mbarrier record⟩ → origin.programPoint=none →
-      CompletionBarrierRecord record
+      CompletionBarrierRecord record ∧ origin.asyncIdentity?.isSome
 
 def NonprogramBarrierState (state : MachineState) : Prop :=
   ∀ event∈state.events,NonprogramBarrierEvent event
@@ -55,7 +55,11 @@ theorem nonprogram_barrier_after_tma (p : Params) (initial : InitialMemory) (thr
         ⟨barrier,.release,.cluster,.update (.completeTx map.transferBytes) none⟩ :=
       EventKind.mbarrier.inj (congrArg Event.kind (equal.symm.trans completion))
     rw [recordEq]
-    exact ⟨map.transferBytes,rfl,rfl,rfl⟩
+    refine ⟨⟨map.transferBytes,rfl,rfl,rfl⟩,?_⟩
+    have originEq:=congrArg Event.origin (equal.symm.trans completion)
+    dsimp only at originEq
+    rw [originEq]
+    rfl
 
 theorem nonprogram_barrier_after_multiply (p : Params) (initial : InitialMemory) (thread : ThreadCoord (geometry p))
     (O : Oracle) (state next : MachineState) (data : MachineState.WgmmaData multiplySpec)

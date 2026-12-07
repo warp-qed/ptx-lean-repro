@@ -1,26 +1,22 @@
 # PTXLean 复现
 
-独立复现 Formalizing PTX in Lean to Prove GPU Kernel Correctness v1。目标是完整通用 PTX 模型及论文应用的证明；当前尚未完成完整模型及其语义复核。
+独立复现《Formalizing PTX in Lean to Prove GPU Kernel Correctness》v1。所有 Kernel 使用同一公共 PTX 执行、内存及一致性模型。完整论文模型的覆盖与语义审核仍未完成。
 
-所有 Lean 检查仅在 SSH hina 的本项目隔离环境运行，不在本机安装 Lean。固定工具链、依赖与参考版本见 toolchain.lock.json 和 References/sources.lock.json。
+所有 Lean 构建、证明检查和公理审计仅在 SSH hina 的本项目隔离环境运行。工具链、依赖和参考版本分别固定在 toolchain.lock.json 与 References/sources.lock.json。
 
-所有 Kernel 共用同一入口输入规则：ld.param、按值描述符及实际 generic/global 参数别名直接读取本次启动的固定字节，不消费 Oracle 查询。保留实际事件、地址与字节载荷；缺失、编码不合法或不支持的跨来源访问明确失败。普通 global/shared 数据读取仍使用 Oracle，并受公共内存公理约束。方法及边界见 [统一固定输入读取](References/reviews/fixed-entry-input.md)。
+本轮共有 10 个 Kernel 具备全称正确性、逐原始 Pre 的联合非空洞性及 Pre 可满足性证书：TwoThreadAdd、SimpleMegakernel、ScalarMatmul、Elementwise、AmpereTiledMatmul、HopperMatmulParam、FlashAttention、MoERouting、MoEExperts、MoECombine。实际 MoE 三阶段顺序组合另有证书，不重复计数。这些独立变体覆盖论文所述 7 类应用、9 个 entry 的计算职责，另加 TwoThreadAdd；作者源码身份和完整验证范围的一致性尚未认证。
 
-本轮统一读取规则已通过完整模块回归和公理审计。验证从空项目缓存开始，后续只复用源码及全部传递依赖一致、且编译成功的结果；旧项目缓存不会作为导入回退。记录见 [本轮审计](References/fixed-input-cold-audit.json)。
+HopperMatmulParam 保留双缓冲 TMA/mbarrier/WGMMA 流水线，使用两个按值入口描述符，共 68 条 PTX。其完整公共 Consistent、Complete 和矩阵 Post 已连接到同一实际执行；它不是作者尚未公开的 98 条源码。旧 HopperMatmul 的全局描述符反例保留为独立诊断，不计入已迁移 Kernel。
 
-当前直接参数模型下，AmpereTiledMatmul、TwoThreadAdd、SimpleMegakernel、ScalarMatmul、Elementwise、FlashAttention、MoERouting、MoECombine、MoEExperts 共 9 个 Kernel 的全称正确性、逐原始 Pre 的联合非空洞性及 Pre 可满足性已检查。证明仅依赖 Lean 标准逻辑公理。具体源码哈希与结论记录在 References/*-direct-parameter-check.json。
+所有 Kernel 共用固定入口输入规则：ld.param、按值描述符及实际 generic/global 参数别名直接读取本次启动的固定字节；缺失、编码不合法或不支持的跨来源访问明确失败。普通 global/shared 数据读取仍使用 Oracle，并受原公共内存公理约束。见 [固定输入规则](References/reviews/fixed-entry-input.md)。
 
-TwoThreadAdd 和 SimpleMegakernel 仅保留公共模型实现，入口为各自的 Kernel.lean 和 Proof.lean。旧局部解释器与对应的片段导出器已移除。
-
-实际 MoE 三阶段顺序组合已通过本轮检查，见 References/moepipeline-direct-parameter-check.json。新的 HopperMatmulParam 已证明原 Pre 下任意完成执行的完整轨迹分解，以及实际入口与固定描述符输入绑定；矩阵 Post 和联合非空洞性仍未完成。旧 HopperMatmul 的全局描述符版本保留为已验证反例诊断；其执行存在性证明不能移用于新 ABI 版本。已验证异步组件和测试均保留。
-
-- [各 Kernel 与目录结构](Kernels/README.md)
+- [Kernel 目录及一般结构](Kernels/README.md)
+- [Hopper 计算与完整证明过程](Kernels/HopperMatmulParam/README.md)
 - [公共模型](Common/PTX.lean)
-- [覆盖与迁移状态](model-status.json)
-- [检查记录](validation.json)
+- [实际覆盖与迁移状态](model-status.json)
+- [论文对应](PAPER_MAPPING.md)与[固定 ISA 对应](ISA_MAPPING.md)
+- [检查结果](validation.json)
 
-完整检查入口为 bash scripts/check.sh。完整证明检查从空项目缓存重编译项目内全部传递依赖，只复用固定的外部Lean库；项目旧编译产物不会作为导入回退，并对全部当前模块执行公理审计；源码哈希和范围见 validation.json 及 References 中的检查记录。
+本轮检查保留所有已验证异步组件和测试，只重编译源码或传递依赖变化的模块；复用结果须有成功编译收据及完整传递源码哈希。全项目公理审计检查所有当前项目定理。构建成功不等于模型已经忠实覆盖全部论文或真实硬件行为。
 
-已通过的9个 entry 包含额外的 TwoThreadAdd；对应论文8/9个 entry、6/7类应用，Hopper 仍未闭环。
-
-Hopper描述符版本新增已检查闭环：从实际完整源程序和原数值Pre推出全局noMixedSizeRace，并启用同一候选的内存公理；预取及每次实际回填均已连接到矩阵数据，所需不变量由同一次实际源程序运行恢复；WGMMA寄存器安全与全部实际成功等待的phase编号也已证明。每次copy自身complete-tx的phase归属仍是关键未完成依赖。WGMMA共享读取未污染性、最终矩阵Post和逐Pre联合非空洞性仍未完成，已迁移Kernel数量仍为9。详见 Kernels/HopperMatmulParam/README.md。
+统一复现入口为 `bash scripts/check_all.sh`；其完整证明检查使用空项目缓存与固定外部依赖，并检查所有当前模块和定理的公理依赖。

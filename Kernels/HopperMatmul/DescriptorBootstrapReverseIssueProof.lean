@@ -41,6 +41,8 @@ theorem A1CompletionEvidence.pair_remaining_causes
       (w.graph e).asyncEffectOf copy.issue pair.writeId ∧
       ¬(w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers pair.writeId pair.readId ∧
       ((w.graph e).wgmmaAwareCause w.barriers w.mbarriers ⟨6,4098⟩ pair.writeId pair.readId →
+        (w.graph e).bulkCompletionCause w.mbarriers
+          ((w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers) ⟨6,4098⟩ pair.writeId pair.readId ∨
         (w.graph e).bulkToWgmmaCause w.mbarriers ((w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers)
           ⟨6,4098⟩ pair.writeId pair.readId) ∧
       ((w.graph e).wgmmaAwareCause w.barriers w.mbarriers ⟨6,4098⟩ pair.readId pair.writeId →
@@ -53,7 +55,8 @@ theorem A1CompletionEvidence.pair_remaining_causes
     · exact bulk
   · intro cause
     exact pair.reverse_base_requires_own_issue copy owned constraints
-      (pair.reverse_cause_requires_base w.barriers w.mbarriers ⟨6,4098⟩ cause)
+      (pair.reverse_cause_requires_base w.barriers w.mbarriers ⟨6,4098⟩ constraints.asyncIdentities read.operation
+        (by rw [same];exact read.readOf) cause)
 
 #print axioms AccessPair.reverse_base_requires_own_issue
 #print axioms A1CompletionEvidence.pair_remaining_causes

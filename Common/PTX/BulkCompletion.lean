@@ -89,16 +89,20 @@ def bulkAcquiringCompletion (g : ExecutionGraph Byte) (matching : MBarrierMatchi
     g.bulkReleaseCompletionInScope issue waitId ∧
     g.mbarrier? waitId = some record ∧ record.hasAcquire = true
 
-/-- Instruction-specific async -> generic visibility for the accessed byte.
-The generic suffix still checks virtual aliases and byte coverage. This
-component is combined with ordinary proxy preservation in the full assembly;
-it is not an independent consistency predicate. -/
+/-- Instruction-specific completion visibility for the accessed byte.
+PTX9.4 §9.7.10.28.2 supplies the implicit async-generic fence. The same-CTA,
+same-async-proxy continuation is retained as required by §8.9.5, including
+a subsequent copy's data effect. Cross-CTA async destinations are NOT
+admitted by this branch. The alias-aware suffix uses actual base causality;
+the completion prefix is never added to its transitive closure. -/
 def bulkCompletionCause (g : ExecutionGraph Byte) (matching : MBarrierMatching)
     (base : Rel Nat) (b : PhysicalByte) (effect destination : Nat) : Prop :=
   ∃ waitId ax ay,
     g.bulkAcquiringCompletion matching effect waitId ∧
     g.accessesAddress effect ax b ∧ g.accessesAddress destination ay b ∧
-    g.memoryProxy effect .async ∧ g.memoryProxy destination .generic ∧
+    g.memoryProxy effect .async ∧
+    (g.memoryProxy destination .generic ∨
+      (g.memoryProxy destination .async ∧ g.sameCTA effect destination)) ∧
     g.genericProxyLeg base waitId destination ax ay
 
 theorem bulk_complete_tx_count (g : ExecutionGraph Byte) (issue complete : Nat)

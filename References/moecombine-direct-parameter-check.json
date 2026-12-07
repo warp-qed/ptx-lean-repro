@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-06T14:17:01.047666+00:00",
+  "verified_at_utc": "2026-12-07T02:42:19.351935+00:00",
   "kernel": "MoECombine",
   "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
   "entry": "Kernels/MoECombine/Certificate.lean",
@@ -41,7 +41,7 @@
     "Common/PTX/Barrier.lean": "8a04432592e7375f331e1bfb68e390f06b5c711f5ea52849d42e93b1bda9d137",
     "Common/PTX/BarrierDataRules.lean": "7b44aab91bc5140c4c2dbae3f5a5aaf3fee61dc258e4259f625253f6759a2f06",
     "Common/PTX/BulkByteTransport.lean": "74cd63ee560720d0b86b66fdb069fc8591575bacaac9c8610f85e7be7ae4fcbc",
-    "Common/PTX/BulkCompletion.lean": "dc5250b3a07b82c27eff2055fdcd35f1b627d773764c717ef3f494675da4a6a8",
+    "Common/PTX/BulkCompletion.lean": "768cfe7e9671c0617bd42847e1fd67223bb96bd4bfdbe8db472465857f367548",
     "Common/PTX/BulkCopy.lean": "151100930e989a29318951eb29db97b10429450691d3f7647d7569bac6f1bf9e",
     "Common/PTX/BulkDataRules.lean": "7f745f14c92f9bde314487bdf86b7bdc10bbb538c47823aaeab9eeee9fc3e40d",
     "Common/PTX/BulkExecutionRules.lean": "b9395534dc1f97eadd455f3f1483d833012a73515b5a78c8cc217340a7eaea04",
@@ -222,8 +222,8 @@
     "Kernels/MoEPipeline/ArenaObservationProof.lean": "6439f96765bdf7d37cfd1d6730d120c379b018b9fbb996de543151467027b080",
     "Kernels/MoECombine/kernel.ptx": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20"
   },
-  "terminal_check_stage": 1692,
-  "terminal_receipt_sha256": "1e6a0462c9eebaff2bd29f183dc04db979a1f07ebcdbfe566891812002ff01ca",
+  "terminal_check_stage": 2078,
+  "terminal_receipt_sha256": "51261bf7e67b26b63390fec908e969e29001cb12ba291c48c12272ce3fa722b8",
   "whole_model_complete": false,
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,

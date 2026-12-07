@@ -48,6 +48,8 @@ theorem A1CompletionEvidence.pair_forward_cause_requires_bulk
     ∃ pair : AccessPair (w.graph e),pair.readId=read.id ∧
       (w.graph e).asyncEffectOf copy.issue pair.writeId ∧
       ((w.graph e).wgmmaAwareCause w.barriers w.mbarriers ⟨6,4098⟩ pair.writeId pair.readId →
+        (w.graph e).bulkCompletionCause w.mbarriers
+          ((w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers) ⟨6,4098⟩ pair.writeId pair.readId ∨
         (w.graph e).bulkToWgmmaCause w.mbarriers
           ((w.graph e).wgmmaAwareBaseCausality w.barriers w.mbarriers) ⟨6,4098⟩ pair.writeId pair.readId):=by
   obtain ⟨pair,same,owned,noBase⟩:=copy.pair_without_forward_base read constraints admitted

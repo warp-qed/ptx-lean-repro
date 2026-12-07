@@ -431,5 +431,8 @@
   "completion_history_theorem": "HopperMatmulParam.SourceCopyCompletion.history",
   "phase_matched_completion_implies_acquiring_completion": true,
   "phase_matched_completion_theorem": "HopperMatmulParam.source_completion_observed_by_matching_wait",
-  "copy_completion_phase_binding": false
+  "copy_completion_phase_binding": false,
+  "historical_record": true,
+  "current_certificate": "References/hopperparam-direct-parameter-check.json",
+  "note": "Historical partial operational checkpoint. Its false proof-completion fields are not current project status."
 }
