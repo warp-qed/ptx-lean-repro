@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "AmpereTiledMatmul",
   "entry": "Kernels/AmpereTiledMatmul/Proof.lean",
   "conclusions": {
@@ -458,15 +458,14 @@
     "Kernels/AmpereTiledMatmul/WitnessWriteGraphProof.lean": "65a96242bdc3d58a339c3bdafaa69bdce469f2a1cc8216b1ad35832fe750108f",
     "Kernels/AmpereTiledMatmul/WitnessWritePhysicalProof.lean": "d9faf18cfe02050b7fe183f6eedc5abcc81fd31efbbd9667fde9f2c2b14f11b5",
     "Kernels/AmpereTiledMatmul/WitnessWriteRaceProof.lean": "93a6f41d8db9f3296a886fb5b096e78db4d71da4510d3eef506e4a4b5ef5dc36",
-    "Kernels/AmpereTiledMatmul/WriteSpacesProof.lean": "8b72c48e3264796167a686ca64ded1d1e57ab5a34baf194693cddd967fdd7c5c",
-    "Kernels/AmpereTiledMatmul/kernel.ptx": "e7b4b67e6e6f13102ec546fdbdddc75ac84af9061c36447f45baf79ea4564524"
+    "Kernels/AmpereTiledMatmul/WriteSpacesProof.lean": "8b72c48e3264796167a686ca64ded1d1e57ab5a34baf194693cddd967fdd7c5c"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

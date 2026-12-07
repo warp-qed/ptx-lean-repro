@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -153,7 +153,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T11:51:11.426264+00:00"
+    "checked_at_utc": "2026-12-07T12:01:34.001047+00:00"
   },
   "axioms_allowed": [
     "propext",
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
-  "checked_scope": "Current complete source-module integration and all-current-project-theorem axiom audit; unchanged proof artifacts reused only with successful receipts and exact transitive source identity. Frontend coverage consists of21unchanged methods from the full run plus the corrected single method checked separately; no claim that the whole frontend suite was replayed after the import-only fix.",
+  "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+  "checked_scope": "Current source-launch compatibility integration, all10existing source-launch proofs, all current project modules and theorem axiom audit. Existing frontend22-case evidence is reused only after verifying unchanged test source, shared helper, Common/Frontend.Entry dependencies and inlined execution fixture sources. No whole frontend-suite replay for this independent source-launch change.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false
 }

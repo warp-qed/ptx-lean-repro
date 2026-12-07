@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "SimpleMegakernel",
   "entry": "Kernels/SimpleMegakernel/Proof.lean",
   "conclusions": {
@@ -169,15 +169,14 @@
     "Kernels/SimpleMegakernel/Kernel.lean": "f87c2304b392de8210110ae0b4ddb51e9e9d0247e1985cfc58056a5933c01d4f",
     "Kernels/SimpleMegakernel/Proof.lean": "eee9a14d13e591a8339ff53dcf86cbdb3e00aa3220e725321f9789d04b581d71",
     "Kernels/SimpleMegakernel/Ptx.lean": "f5136722e7bc2aff4b8410d390af01e0db0b5a2a3dffbb0aa7944515460f211c",
-    "Kernels/SimpleMegakernel/SourceProof.lean": "a28bb73bed9d0ca5883e407dc20a46d28df9aa548f85232f2b71f5f13a2f805e",
-    "Kernels/SimpleMegakernel/kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be"
+    "Kernels/SimpleMegakernel/SourceProof.lean": "a28bb73bed9d0ca5883e407dc20a46d28df9aa548f85232f2b71f5f13a2f805e"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

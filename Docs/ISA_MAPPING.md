@@ -43,3 +43,7 @@
 §8.9.4 的 API 同步对应 Completion、Observation 与 Sequential；实际 MoE 三阶段以 observe 交接 global 字节。tensormap 的跨 launch 例外不能当作普通 API acquire 消除。
 
 论文明确省略 NTA / Fence-SC 公理，不因此省略 sc 同步关系。ISA 中而当前未实现的指令/协议、完整 target/module/ABI 校验及参数解释缺口另外记录；编译通过不认证这些差异。作者源码身份、UB-freedom 与硬件/编译器假设见 [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md)。
+
+源码启动入口调用 [ConstantPointers](../Frontend/ConstantPointers.lean)，依据固定 PTX9.4 §5.1.6.1：显式 .ptr.const 参数与创建 generic 常量指针的 cvta.const 组合被拒绝。检查整条程序，包括带谓词的指令；常量参数本身、其他指针空间和反向 cvta.to.const 不因此一概拒绝。该检查只覆盖显式源码组合，未认证任意 generic 输入指针、constant bank 编码或原生 ABI。
+
+[实际 PTX fixture](../Tests/Frontend/fixtures/ConstantPointers.ptx)与[启动拒绝证明](../Tests/Frontend/ConstantPointers.lean)连接真实源码及任意启动输入；检查结果见 validation.json。

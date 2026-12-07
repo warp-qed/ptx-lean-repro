@@ -1,6 +1,7 @@
 import Frontend.Launch
 import Kernels.MoEExperts.ModuleAdmissionProof
 set_option maxRecDepth 32768
+set_option maxHeartbeats 2000000
 namespace MoEExperts
 open PTX.Model
 namespace ModuleAdmission
@@ -16,6 +17,7 @@ theorem source_launch_decoded (p : Params) (profile : MachineProfile) (initial :
   · exact module_decoded
   · exact valid
   · exact source_launch_compatible p
+  · rfl
   · rfl
   · rfl
   · rfl

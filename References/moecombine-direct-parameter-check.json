@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "MoECombine",
   "entry": "Kernels/MoECombine/Certificate.lean",
   "conclusions": {
@@ -217,15 +217,14 @@
     "Kernels/MoECombine/WitnessStoreProof.lean": "18d8619df6140b288e381be0144f648fb6eb1e2ba042bf72e0a7b7680e3e8d54",
     "Kernels/MoECombine/WitnessStructureProof.lean": "66ef5a5521dc7685cbb9515de159e1304546d2d1c6f2a41865f948390b2cb7f1",
     "Kernels/MoEPipeline/Arena.lean": "9fe7319870ec183a9aaebc1565f14064f2103e620ac7e9a7c4a16a261c4df9f7",
-    "Kernels/MoEPipeline/ArenaObservationProof.lean": "6439f96765bdf7d37cfd1d6730d120c379b018b9fbb996de543151467027b080",
-    "Kernels/MoECombine/kernel.ptx": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20"
+    "Kernels/MoEPipeline/ArenaObservationProof.lean": "6439f96765bdf7d37cfd1d6730d120c379b018b9fbb996de543151467027b080"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

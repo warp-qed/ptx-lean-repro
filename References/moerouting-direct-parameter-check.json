@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "MoERouting",
   "entry": "Kernels/MoERouting/Certificate.lean",
   "conclusions": {
@@ -204,15 +204,14 @@
     "Kernels/MoERouting/WitnessObservationProof.lean": "9e285dcc0447d25e44a4fa56f2646ddd13b60b8e16f696af4bf59cf34b9f3d42",
     "Kernels/MoERouting/WitnessPositionsProof.lean": "6822423c040892ddf3c007239ba4c874c9f5fec760746f47014000f890727b98",
     "Kernels/MoERouting/WitnessReadPayloadProof.lean": "2baa14da1ae5be54ffcd18d6fb3aaca4b6b564c0ca965bc970f2281bbb16146a",
-    "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181",
-    "Kernels/MoERouting/kernel.ptx": "6731d5ce39550609c1ef1e56894540b28455bfe1d86ab4e81001635596147443"
+    "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

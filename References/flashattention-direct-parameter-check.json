@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "FlashAttention",
   "entry": "Kernels/FlashAttention/Certificate.lean",
   "conclusions": {
@@ -212,15 +212,14 @@
     "Kernels/FlashAttention/WitnessReadProof.lean": "e2b96c5b4881766f8d4e4752f9f763d4fc3a9748a1c6c5ffacb4d12a7af5ee24",
     "Kernels/FlashAttention/WitnessSourceProof.lean": "b8a4b54d334b6c260e5c236337494c99cfcc4ee8a9e5fc780d07354be88f5a98",
     "Kernels/FlashAttention/WitnessTraceProof.lean": "3c8c004ce15a18789a213efa839b1eaf3d4830f4c27c61f6075ce80134d8eb7d",
-    "Kernels/FlashAttention/WitnessWriteProof.lean": "c8960c7099d54766b79fb05447861752a63f668b2f83610e161f2edfdfdd12ae",
-    "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18"
+    "Kernels/FlashAttention/WitnessWriteProof.lean": "c8960c7099d54766b79fb05447861752a63f668b2f83610e161f2edfdfdd12ae"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

@@ -1,0 +1,12 @@
+.version 9.4
+.target sm_80
+.address_size 64
+
+.visible .entry constant_buffer_pointer(
+  .param .u64 .ptr.const pointer
+) {
+  .reg .u64 %rd<2>;
+  ld.param.u64 %rd0, [pointer];
+  cvta.const.u64 %rd1, %rd0;
+  ret;
+}

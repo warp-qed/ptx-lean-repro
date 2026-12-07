@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "ScalarMatmul",
   "entries": [
     "Kernels/ScalarMatmul/Proof.lean",
@@ -181,15 +181,14 @@
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "c1dca94a815c64e2a0a166762726ac600d225fa3529f7664c9a79ec0433117e5",
     "Kernels/ScalarMatmul/Proof.lean": "de9c4416e776e1e09d1793ebf8ea0e5b7cb4abd3af946250315fd512ff114b8c",
     "Kernels/ScalarMatmul/Ptx.lean": "79bb80859d7b4d47271fe145e5acdccd4335e98f62e5a93e71b88bda897a2162",
-    "Kernels/ScalarMatmul/SourceProof.lean": "667bac963df5c0e5f8fb6197e819018a5320a49c2133961d8f0e77832da5c160",
-    "Kernels/ScalarMatmul/kernel.ptx": "d702891cb0a49b2c583f49c9d5cc337bb9e3a0f0b3e4a9a9376d10ba1da9f19d"
+    "Kernels/ScalarMatmul/SourceProof.lean": "667bac963df5c0e5f8fb6197e819018a5320a49c2133961d8f0e77832da5c160"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

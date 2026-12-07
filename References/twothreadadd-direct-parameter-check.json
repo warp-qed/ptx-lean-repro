@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "TwoThreadAdd",
   "entry": "Kernels/TwoThreadAdd/Proof.lean",
   "conclusions": {
@@ -169,15 +169,14 @@
     "Kernels/TwoThreadAdd/Kernel.lean": "97cd12726c5ba2e542a69c5f962b520b490bdb6e2442f48d0d8ded783a3e16a5",
     "Kernels/TwoThreadAdd/Proof.lean": "8bfa7e655f77e626d5099b3ea5bbfa79ca8a8f4a7dba0f95724f1db59c4a0dcb",
     "Kernels/TwoThreadAdd/Ptx.lean": "c6ec1f8a0d6b5f44c07aaf01e4e0ec287b66a5155bab2df22cb0eb71c2c761b7",
-    "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
-    "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e"
+    "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

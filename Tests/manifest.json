@@ -43,6 +43,12 @@
       "source": "Tests/MemoryModel/GenericAlias.lean",
       "theorem": "integrated_alias_cause",
       "scope": "actual WGMMA-aware causality retains the ordinary generic alias-fence path"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/ConstantPointers.lean",
+      "theorem": "actual_source_launch_rejects_unsupported_combination",
+      "scope": "Actual PTX source module and universal source-launch rejection of the explicit constant-buffer/cvta.const combination; no native-ABI completeness claim"
     }
   ],
   "complete_litmus_coverage_certified": false

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "HopperMatmulParam",
   "entry": "Kernels/HopperMatmulParam/Proof.lean",
   "conclusions": {
@@ -231,11 +231,12 @@
     "Frontend/Bulk.lean": "a9277b5efe8380ba173e950ab80d251db1c60d8205d789476cebf57cbbdce830",
     "Frontend/CTABarrier.lean": "d6eb9d460d2527fa837508a64a8d816d6bfacb74cd4842eaaad5090568197b17",
     "Frontend/CollectiveRegisterTypes.lean": "ebfda5eea4b210cd0f532f663d0fe1e954fbb358de2e04ccc865bb5755d71dd6",
+    "Frontend/ConstantPointers.lean": "fb598892fcbd46bcfb00fd0b299f59646bf069844f4ff46673b33b72fa9f00cd",
     "Frontend/CvtaParam.lean": "043280799898886f82b55dff5ba499b1b7e67af8c80ecbdcc009090df5489310",
     "Frontend/Entry.lean": "50c96e47b96ea7e2c6a33f2c99ce42aaed14c81e0a75909c1501af09e46e2f05",
     "Frontend/Fence.lean": "5f54bb004c3ba1f087c8d0d82c71fa1e1a813c24c9bb603f9a3fe4f5f93b586a",
     "Frontend/IntegerConversion.lean": "1c45081cf42f4664cf6838c9153c624332bdb8753a4e04b7709f6a505e5e5e33",
-    "Frontend/Launch.lean": "ad37cb757280d1165d4d6359b0a8afacd880fbb51830e4434143cc300c1cb4c8",
+    "Frontend/Launch.lean": "90e2d0ed5650f46915cf36e90a1ea5dd978b0e2973de9644f1a3f718b443cae7",
     "Frontend/LaunchDirectives.lean": "f993d9eedf710b81a866f35fba918eb1118c95f8f06b4a31cf10955923dbc6b3",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
     "Frontend/MBarrier.lean": "9732f8a8d392bc5d681a5863e010b4100b673370a9fab7afcc7320f9ba58115d",
@@ -508,7 +509,7 @@
     "Kernels/HopperMatmulParam/SourceGenerationProof.lean": "e734d34af91e68d3ee425ff8b9dd4a2ad3943b3b367c90bf103d0cc00532d655",
     "Kernels/HopperMatmulParam/SourceGenerationStageRankProof.lean": "687e2e90672e7df0d64ecb5f3da789ef7f1e93ff22163e8e3f322c3e5aa2d33d",
     "Kernels/HopperMatmulParam/SourceHistoryOrderProof.lean": "a9fe03d09cc2f5c93e1ab4fdc6f3f7b0e3c1e7a6a50c0cdf859cdb707ae3a4e4",
-    "Kernels/HopperMatmulParam/SourceLaunchProof.lean": "01f10cf3e182f2bd8bebc52a83d1edb8e0d0249d5da4ab918ae5f713999a7fa5",
+    "Kernels/HopperMatmulParam/SourceLaunchProof.lean": "4aba0f92eba45b8aa9d497ff27cc732f5f8c20f4a34fc68886cb9c0eb9ccc607",
     "Kernels/HopperMatmulParam/SourceMatrixAccumulationProof.lean": "71363c476fcbb1c04de284f7bf4a7661ec0e069528b3c94525d57783997e5342",
     "Kernels/HopperMatmulParam/SourceMatrixDotProof.lean": "06824763bba194bc6680623021f06fd8076cc9d7cc4fce599a1c760c9af608ac",
     "Kernels/HopperMatmulParam/SourcePastWriteReadOrderProof.lean": "ce58e64cb59c2c85526f23025533b5d7a01bfc23339588d1aa5f0d586cce62a4",
@@ -771,15 +772,14 @@
     "Kernels/HopperMatmulParam/WitnessWgmmaRecordProof.lean": "4456e957ab9b2f40e7d80bab1b4ae3595007ce761f5c1703541f8879699b8d98",
     "Kernels/HopperMatmulParam/WitnessWgmmaRecordPropertyProof.lean": "473018daca146f8dd114e9790d8533c7c38a0d55d68809a8c7c957074fb073af",
     "Kernels/HopperMatmulParam/WitnessWgmmaSequenceProof.lean": "14f1fc7f38b3b2937c57a640076cd71f9e9e2c40964e65140f90b1f36c5c3e75",
-    "Kernels/HopperMatmulParam/WriteSpaceProof.lean": "c3116cacd37a8cc3f2b1d9923dabb594e39c13f6e084812ad940bab2ef5108e8",
-    "Kernels/HopperMatmulParam/kernel.ptx": "3b435c337f44d0c80a6ff9c21d1ceca75aedb78e16ca079b20b363ff28993cea"
+    "Kernels/HopperMatmulParam/WriteSpaceProof.lean": "c3116cacd37a8cc3f2b1d9923dabb594e39c13f6e084812ad940bab2ef5108e8"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

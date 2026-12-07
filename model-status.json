@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -164,7 +164,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T11:51:11.426264+00:00"
+    "checked_at_utc": "2026-12-07T12:01:34.001047+00:00"
   },
   "paper_application_progress": {
     "independent_computation_families": 7,
@@ -2403,6 +2403,19 @@
         "Proof/interface module; does not change runtime constraints or add the omitted Fence-SC axiom.",
         "Ordinary-base equivalence is not a full PTX/async/hardware correspondence or arbitrary external SC-witness equivalence proof."
       ]
+    },
+    {
+      "name": "explicit constant-buffer pointer and generic-constant creation source compatibility",
+      "module": "Frontend/ConstantPointers.lean",
+      "implementation": "source_launch_rejects_explicit_ptr_const_and_forward_cvta_const_combination",
+      "connected_to_step": false,
+      "connected_to_source_launch": true,
+      "connected_to_consistent": null,
+      "semantic_review": "Explicit source-combination restriction reviewed against pinned PTX9.4 §5.1.6.1; actual source-launch rejection and all10existing source-launch proofs passed.",
+      "known_limitations": [
+        "Does not classify arbitrary generic pointer input values or native constant-bank/ABI encodings.",
+        "Reverse conversion is not rejected by this creation-specific check; no general ABI support theorem is implied."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2413,8 +2426,8 @@
   "next_phase_plan": "Docs/NEXT_PHASE.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "verified_repository_closeout",
+  "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "repository_closeout_verified": true
 }

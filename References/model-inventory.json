@@ -2565,6 +2565,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Frontend.ConstantPointers",
+      "path": "Frontend/ConstantPointers.lean",
+      "imports": [
+        "Frontend.Module"
+      ],
+      "source_sha256": "fb598892fcbd46bcfb00fd0b299f59646bf069844f4ff46673b33b72fa9f00cd",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Frontend.CvtaParam",
       "path": "Frontend/CvtaParam.lean",
       "imports": [
@@ -2607,9 +2616,10 @@
       "path": "Frontend/Launch.lean",
       "imports": [
         "Frontend.RuntimePointers",
-        "Frontend.RuntimeStorage"
+        "Frontend.RuntimeStorage",
+        "Frontend.ConstantPointers"
       ],
-      "source_sha256": "ad37cb757280d1165d4d6359b0a8afacd880fbb51830e4434143cc300c1cb4c8",
+      "source_sha256": "90e2d0ed5650f46915cf36e90a1ea5dd978b0e2973de9644f1a3f718b443cae7",
       "runtime_root_reachable": false
     },
     {
@@ -4387,7 +4397,7 @@
         "Frontend.Launch",
         "Kernels.AmpereTiledMatmul.ModuleAdmissionProof"
       ],
-      "source_sha256": "71bd67cccb42b9c14509d2d4357e5fa2b87e51bb542f9580d3946da77119d3b4",
+      "source_sha256": "a05d71f9d22e894a6dd3f103c31a4bfea6e0a744561ab5d27fa2d5c502b6c67b",
       "runtime_root_reachable": false
     },
     {
@@ -5625,7 +5635,7 @@
         "Frontend.Launch",
         "Kernels.Elementwise.ModuleAdmissionProof"
       ],
-      "source_sha256": "6341e1223aabcf4f28b6dba2006d5df26f68805acfe17c879aeeb5c237f92027",
+      "source_sha256": "76ef108e61492247f683cdae5c26e1f4411a1839dfbbbc226d6530a756d2a462",
       "runtime_root_reachable": false
     },
     {
@@ -5901,7 +5911,7 @@
         "Frontend.Launch",
         "Kernels.FlashAttention.ModuleAdmissionProof"
       ],
-      "source_sha256": "c8596310a1774061b5715af04173ca91e21cea32ac26c80b0f0bae28561648c3",
+      "source_sha256": "76cbb28cf7753e996f4904ad18d9fbb237331f140f287201876f0f39770ccfd1",
       "runtime_root_reachable": false
     },
     {
@@ -8500,7 +8510,7 @@
         "Frontend.Launch",
         "Kernels.HopperMatmulParam.PreProof"
       ],
-      "source_sha256": "01f10cf3e182f2bd8bebc52a83d1edb8e0d0249d5da4ab918ae5f713999a7fa5",
+      "source_sha256": "4aba0f92eba45b8aa9d497ff27cc732f5f8c20f4a34fc68886cb9c0eb9ccc607",
       "runtime_root_reachable": false
     },
     {
@@ -11398,7 +11408,7 @@
         "Frontend.Launch",
         "Kernels.MoECombine.ModuleAdmissionProof"
       ],
-      "source_sha256": "fda177118d7880aa40978a8d638c8ddbcbb80fcb388e8ae8d04aac529f927039",
+      "source_sha256": "ce757246256e6448b3470b82b6d920fc4872f1d9568946c7bf9962ff1bb15cc2",
       "runtime_root_reachable": false
     },
     {
@@ -12059,7 +12069,7 @@
         "Frontend.Launch",
         "Kernels.MoEExperts.ModuleAdmissionProof"
       ],
-      "source_sha256": "9a065fdffa76544286807448c1d8e20449a87d071c7710cdb18437a630aa2d35",
+      "source_sha256": "12e6bac590fc0031db1c99f45576cf7de6142a88f2dadbde588238eab6ace2fd",
       "runtime_root_reachable": false
     },
     {
@@ -12578,7 +12588,7 @@
         "Frontend.Launch",
         "Kernels.MoERouting.ModuleAdmissionProof"
       ],
-      "source_sha256": "13059ebf94779b11a95a56be5613e68f31532c964cb47ca7b4786be910767e91",
+      "source_sha256": "dd89e8d691faba82f66c3ccaef7fecb5204e5441a14506ee7b9bbc78da7901c6",
       "runtime_root_reachable": false
     },
     {
@@ -12730,7 +12740,7 @@
         "Frontend.Launch",
         "Kernels.ScalarMatmul.ModuleAdmissionProof"
       ],
-      "source_sha256": "86023d0df1c089191410756f24f7367a62c8dd0b0ca20dab7c7374f807fb5bc6",
+      "source_sha256": "dce1c2c2d6f07bbdf9599a1884a58336d4ea0f04560229d16674cdc8ddc7b5c5",
       "runtime_root_reachable": false
     },
     {
@@ -12800,7 +12810,7 @@
         "Kernels.SimpleMegakernel.ModuleAdmissionProof",
         "Kernels.SimpleMegakernel.Proof"
       ],
-      "source_sha256": "09f85598dbed4235a4654dcbc951968631d1d70b3bae9238e3bd469994b9be99",
+      "source_sha256": "204bf7168b7192725596b60d16e4190ce6d9427f8647447cf0c2dc09beaa6cee",
       "runtime_root_reachable": false
     },
     {
@@ -12869,7 +12879,7 @@
         "Kernels.TwoThreadAdd.ModuleAdmissionProof",
         "Kernels.TwoThreadAdd.Proof"
       ],
-      "source_sha256": "6f32e25814a7d1d385284bde7c8af560b575ac9807d7a3389f31e14cc4395318",
+      "source_sha256": "8cbdb0dbbebc6d129018bf05631096081ceddb7770ce48a19650fa7221fbaf29",
       "runtime_root_reachable": false
     },
     {
@@ -13251,6 +13261,25 @@
         "Frontend.Module"
       ],
       "source_sha256": "3e013632ec6686686d37d01f4caf874a9fd9e3175ee3202f98facc8b3f74e197",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.ConstantPointerSource",
+      "path": "Tests/Frontend/ConstantPointerSource.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "90395785a33fe878298321f20b948bafe23f317367a76d27cd4b54ac53090f03",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.ConstantPointers",
+      "path": "Tests/Frontend/ConstantPointers.lean",
+      "imports": [
+        "Frontend.Launch",
+        "Tests.Frontend.ConstantPointerSource"
+      ],
+      "source_sha256": "41d711ec0b3591b7d0197c34e9fa66c0087169478995b5e4b07c07e60f5a71cc",
       "runtime_root_reachable": false
     },
     {

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
   "kernel": "Elementwise",
   "entry": "Kernels/Elementwise/Certificate.lean",
   "conclusions": {
@@ -177,15 +177,14 @@
     "Kernels/Elementwise/NonvacuityProof.lean": "33d1b2104abe3ccad4977d2bc8d1cb5531505d686107ec4b4aea7a8310035dff",
     "Kernels/Elementwise/Proof.lean": "846c01f9142e513d7d82efc672c85ba2429150fbdd85f1462fd1e4f4c839e7c1",
     "Kernels/Elementwise/Ptx.lean": "f45d04429243dee9f5fc767c5888e91223f19fd3681825221b45726596d574fb",
-    "Kernels/Elementwise/SourceProof.lean": "d604f27f39f330d081c368b01a82e785f80c73ed6b4fcdf7975254ad2c710056",
-    "Kernels/Elementwise/kernel.ptx": "96de88851badc4db9a13c18fbbb7aeb0e94239c087f5aed291dd2ee7258321b3"
+    "Kernels/Elementwise/SourceProof.lean": "d604f27f39f330d081c368b01a82e785f80c73ed6b4fcdf7975254ad2c710056"
   },
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "scope": "Current independent program with original Pre/Post, actual common-model universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Current source launch compatibility checks included where imported; full paper/ISA/native ABI correspondence remains uncertified.",
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",

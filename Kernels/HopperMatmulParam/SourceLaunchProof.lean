@@ -15,4 +15,6 @@ theorem source_launch_decoded (p : Params) (profile : MachineProfile) (initial :
   · rfl
   · rfl
   · rfl
+  · rfl
+
 end HopperMatmulParam

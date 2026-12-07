@@ -1,3 +1,6 @@
+import Frontend.ConstantPointers
+import Tests.Frontend.ConstantPointerSource
+import Tests.Frontend.ConstantPointers
 import Common
 import Common.Functions
 import Common.PTX
