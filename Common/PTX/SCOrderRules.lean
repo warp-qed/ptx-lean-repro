@@ -20,9 +20,9 @@ theorem fenceSCOrder_endpoints (g : ExecutionGraph Byte) (structure_ok : g.SCStr
     {x y : Nat} (path : g.fenceSCOrder x y) : g.isSC x ∧ g.isSC y := by
   induction path with
   | edge step=>
-      exact ⟨(structure_ok.2.1 _ _ step).1,(structure_ok.2.1 _ _ step).2.1⟩
+      exact ⟨(structure_ok.2.1 _ _ step).1,(structure_ok.2.1 _ _ step).2⟩
   | tail pathPrefix step previous=>
-      exact ⟨previous.1,(structure_ok.2.1 _ _ step).2.1⟩
+      exact ⟨previous.1,(structure_ok.2.1 _ _ step).2⟩
 
 theorem fenceSCOrder_compares_strong_fences (g : ExecutionGraph Byte)
     (structure_ok : g.SCStructure) {x y : Nat} (distinct : x≠y)

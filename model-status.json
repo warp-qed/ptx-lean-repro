@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -164,7 +164,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T12:01:34.001047+00:00"
+    "checked_at_utc": "2026-12-07T13:44:18.763055+00:00"
   },
   "paper_application_progress": {
     "independent_computation_families": 7,
@@ -2393,15 +2393,19 @@
     },
     {
       "name": "SC generator order and actual integrated-base normalization",
-      "module": "Common/PTX/SCOrderRules.lean",
-      "implementation": "strict_partial_order_closure_and_ordinary_plus_copy_mbarrier_wgmma_base_normalization_proved",
+      "module": [
+        "Common/PTX/SCOrderRules.lean",
+        "Common/PTX/FenceSCSpecification.lean",
+        "Tests/MemoryModel/SCWitnessRange.lean"
+      ],
+      "implementation": "strict_partial_SC_order_iff_admitted_generator_closure_with_exact_ordinary_copy_integrated_base_and_computed_byte_cause_normalization",
       "connected_to_step": false,
       "connected_to_event_graph": true,
       "connected_to_consistent": null,
-      "semantic_review": "representation normalization checked; arbitrary external witness equivalence and full ISA correspondence remain open",
+      "semantic_review": "PTX9.4§8.9.3 witness range checked in both directions; replacing SC generators by closure preserves actual ordinary/copy/integrated base and computed byte cause. Full ISA correspondence remains open.",
       "known_limitations": [
-        "No runtime constraint changes; final byte cause is not made transitive.",
-        "No proof of arbitrary external SC-witness equivalence or full model soundness."
+        "No Fence-SC/NTA axiom added; final byte cause is not made transitive.",
+        "The representation theorem does not certify the entire memory model or hardware behavior."
       ]
     },
     {
@@ -2463,6 +2467,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T13:07:10.176100+00:00",
+  "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
   "repository_closeout_verified": true
 }

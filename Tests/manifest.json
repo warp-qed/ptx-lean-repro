@@ -73,6 +73,12 @@
       "source": "Tests/Execution/StoreBuffering/ConsistencyProof.lean",
       "theorem": "all_location_order_has_cycle",
       "scope": "the same actual allowed graph has an all-location po/communication cycle, while satisfying SC-per-location; forbids accidentally strengthening the common memory model to global SC"
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/MemoryModel/SCWitnessRange.lean",
+      "theorem": "nonstrong_sc_edge_allowed",
+      "scope": "SC witness typing/order range only: two CTA-scoped SC fences in different CTAs may be ordered although not morally strong; actual SC endpoint and acyclicity obligations remain, no complete Kernel candidate claimed"
     }
   ],
   "complete_litmus_coverage_certified": false,

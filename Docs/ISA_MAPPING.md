@@ -47,3 +47,5 @@
 源码启动入口调用 [ConstantPointers](../Frontend/ConstantPointers.lean)，依据固定 PTX9.4 §5.1.6.1：显式 .ptr.const 参数与创建 generic 常量指针的 cvta.const 组合被拒绝。检查整条程序，包括带谓词的指令；常量参数本身、其他指针空间和反向 cvta.to.const 不因此一概拒绝。该检查只覆盖显式源码组合，未认证任意 generic 输入指针、constant bank 编码或原生 ABI。
 
 [实际 PTX fixture](../Tests/Frontend/fixtures/ConstantPointers.ptx)与[启动拒绝证明](../Tests/Frontend/ConstantPointers.lean)连接真实源码及任意启动输入；检查结果见 validation.json。
+
+SC 顺序的严格偏序规范与生成见证闭包有[双向对应证明](../Common/PTX/FenceSCSpecification.lean)，其端点约束仅要求真实 SC fence；morally strong 条件用于必须比较的配对。不同 CTA 的非 morally strong 配对可以另有 SC 顺序，见 [SCWitnessRange](../Tests/MemoryModel/SCWitnessRange.lean)。这不增加论文明确省略的 Fence-SC 公理。

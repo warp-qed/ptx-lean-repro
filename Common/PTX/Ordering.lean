@@ -85,12 +85,13 @@ def strongRead (g : ExecutionGraph Byte) (r : Nat) : Prop :=
 def isSC (g : ExecutionGraph Byte) (f : Nat) : Prop :=
   ∃ e, g.event? f = some e ∧ e.scFence
 
-/-- SC generators are acyclic, connect SC fences, and compare every morally
-strong pair. Their transitive closure is the partial order. No Fence-SC axiom
-is added, following the paper's explicit omission. -/
+/-- SC generators are acyclic, connect actual SC fences, and compare every
+morally strong pair. The ISA does not require every ordered pair itself to
+be morally strong. Their transitive closure is the partial order. No
+Fence-SC axiom is added, following the paper's explicit omission. -/
 def SCStructure (g : ExecutionGraph Byte) : Prop :=
   Rel.Acyclic g.sc ∧
-  (∀ x y, g.sc x y → g.isSC x ∧ g.isSC y ∧ g.strong x y) ∧
+  (∀ x y, g.sc x y → g.isSC x ∧ g.isSC y) ∧
   (∀ x y, x ≠ y → g.isSC x → g.isSC y → g.strong x y →
     g.sc x y ∨ g.sc y x)
 

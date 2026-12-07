@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T12:01:34.001047+00:00",
+  "verified_at_utc": "2026-12-07T13:44:18.763055+00:00",
   "kernel": "MoEExperts",
   "entry": "Kernels/MoEExperts/Certificate.lean",
   "conclusions": {
@@ -87,7 +87,7 @@
     "Common/PTX/MmaTypes.lean": "8a3dea99327b26a0fb9fce182e2befe3c0c1da05c95425798d12c520566c4df8",
     "Common/PTX/Observation.lean": "8ac92ba804665803015b3b8d7ac27d68b921b7d7e21daf4d43d84fb24bcd218c",
     "Common/PTX/Observer.lean": "cea11e8dd46dbd07ce16cc5e983c247d58c895facf69630ce2f7d002b18c231a",
-    "Common/PTX/Ordering.lean": "837659a96db2da566761d3d9dd880caf474a048def21ade2dd8c4e064d867327",
+    "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
     "Common/PTX/OrdinaryInputRules.lean": "e311f8ef0cf84863d58dd5089cd945c0a02d1f80242956c951d8bdce2b66db78",
     "Common/PTX/OrdinaryLoadCursorRules.lean": "24f433f0e0a57690f5e051f5ae0a355dd1415f85d3b407060298a90bdaf956ef",
     "Common/PTX/Packing.lean": "7328957c0fe5be3a064bc3007fe2ebb12d4214f6e41a3cc4967d8096b6f77aad",
@@ -262,6 +262,6 @@
   "validation_record": "References/verification.json",
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",
-  "check_result": "passed current proof-source closure and all-project theorem audit",
+  "check_result": "passed current affected-dependency proof checks and final all-project theorem audit",
   "kernel_source_closure_axioms_checked": true
 }

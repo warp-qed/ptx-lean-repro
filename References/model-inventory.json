@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.MemoryModel.SCWitnessRange",
         "Tests.Execution.StoreBuffering.Proof",
         "Tests.MemoryModel.StoreBuffering",
         "Frontend.ConstantPointers",
@@ -1449,7 +1450,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "a4983cbfcf4806d7933ceb3f945731a08f586b18a83f90e7f20a10ebf1b4fe28",
+      "source_sha256": "1d2346925405a02f08d0263fe5aa1691ef90df38a83a0a3043cc386ca1d3433d",
       "runtime_root_reachable": false
     },
     {
@@ -1686,7 +1687,7 @@
       "imports": [
         "Common.PTX.BaseCausalityPathRules"
       ],
-      "source_sha256": "4c6ec00330b9e37f9a5e5b2b5d72ba4b3daf83c7c9e523b6afef7fb62778245b",
+      "source_sha256": "ef611be12864fdebc472216c97714da846adea6a88793d41072612e27fb1d361",
       "runtime_root_reachable": false
     },
     {
@@ -2216,6 +2217,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.FenceSCSpecification",
+      "path": "Common/PTX/FenceSCSpecification.lean",
+      "imports": [
+        "Common.PTX.SCOrderRules"
+      ],
+      "source_sha256": "d4f6cd3df0adf163d0a365c38bf857f6945de363c9620a86472b28fac257be39",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.Finite",
       "path": "Common/PTX/Finite.lean",
       "imports": [
@@ -2418,7 +2428,7 @@
       "imports": [
         "Common.PTX.BaseCausalityPathRules"
       ],
-      "source_sha256": "367d0c3bfdc8f8eb8f730b4a6e6caf902865f7f78634bf9dc75199346341d2d7",
+      "source_sha256": "2006c94a2854d0a68d6899cfa12d9cf0a4a44937c3c17134330771cf15f4fdd0",
       "runtime_root_reachable": false
     },
     {
@@ -2749,7 +2759,7 @@
         "Common.PTX.Event",
         "Common.PTX.Communication"
       ],
-      "source_sha256": "837659a96db2da566761d3d9dd880caf474a048def21ade2dd8c4e064d867327",
+      "source_sha256": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
       "runtime_root_reachable": true
     },
     {
@@ -3154,7 +3164,7 @@
       "imports": [
         "Common.PTX.WgmmaOrdering"
       ],
-      "source_sha256": "381ca544e6c01eb7d82df92bcba286f25361857aec0a0d242c3ca02afb178cc5",
+      "source_sha256": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
       "runtime_root_reachable": false
     },
     {
@@ -15186,6 +15196,15 @@
         "Common.PTX.ComponentConsistency"
       ],
       "source_sha256": "831c12a82c84b713a2052cdc1e70e08184e41617cdb25b823687d51e787936d5",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.SCWitnessRange",
+      "path": "Tests/MemoryModel/SCWitnessRange.lean",
+      "imports": [
+        "Common.PTX.FenceSCSpecification"
+      ],
+      "source_sha256": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
       "runtime_root_reachable": false
     },
     {

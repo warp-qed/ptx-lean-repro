@@ -18,8 +18,10 @@ SC 生成关系的闭包与普通与实际集成 base-causality 表示性质由 
 
 [实际 PTX fixture](../Tests/Frontend/fixtures/ConstantPointers.ptx)与[启动拒绝证明](../Tests/Frontend/ConstantPointers.lean)连接真实源码及任意启动输入；检查结果见 validation.json。
 
-SCOrderRules 的 integrated_base_unchanged_by_explicit_sc_closure 将生成边表示的闭包等价性接到实际 copy/mbarrier/WGMMA 共用的 base-causality，而不是仅在普通子模型成立。它不增加 Fence-SC 公理，也不把字节 cause 改成传递关系；任意外部 SC 见证的反向包含和完整模型可靠性仍未证明。
+SCOrderRules 的 integrated_base_unchanged_by_explicit_sc_closure 将生成边表示的闭包等价性接到实际 copy/mbarrier/WGMMA 共用的 base-causality，而不是仅在普通子模型成立。它不增加 Fence-SC 公理，也不把字节 cause 改成传递关系；任意外部严格偏序见证的表示范围由 FenceSCSpecification 的双向定理单独检查；完整模型可靠性仍未证明。
 
 StoreBuffering 的两个线程关系为 W(x,1);R(y,0) 与 W(y,1);R(x,0)。[符合性检查](../Tests/MemoryModel/StoreBuffering.lean)对同一 ByteGraph 构造 rf/co，证明完整 EnabledMemoryLaws 与 noMixedSizeRace，同时证明跨位置的 po∪communication 存在环。这检查 SC-per-location 没有被误写成全局 SC。该测试显式提供无同步 cause=False，是内存公理层的 Allowed/Regression 证据；没有声称已从统一 step 推出该 cause 或构造完整 Consistent/Complete 执行。
 
 [实际源码 Store Buffering](../Tests/Execution/StoreBuffering/README.md) 在同一公共模型中证明完整源码启动、Consistent、Complete、noMixedSizeRace、两次读到 0，以及跨位置 po/communication 环。它使用公共解释器和实际计算的因果关系；plain 事件顺序边界由 [PlainCausalityRules](../Common/PTX/PlainCausalityRules.lean) 的缺席证明导出。关系级测试仍单独保留，其手工 cause 不用作完整候选证据。该测试不认证其他指令/协议的语义对应。
+
+[SC 见证规范对应](../Common/PTX/FenceSCSpecification.lean)直接表示固定 PTX9.4 §8.9.3 的严格偏序、真实 SC fence 端点和 morally strong 配对比较义务。specification_iff_admitted_generator_closure 证明：一个关系满足该规范，当且仅当它是某个通过公共 SCStructure 的生成见证的闭包。SCStructure 不额外要求每条生成边的两端必须 morally strong；规范要求比较所有 morally strong 配对，并不排除其他 SC fence 之间的顺序。[SCWitnessRange](../Tests/MemoryModel/SCWitnessRange.lean)用不同 CTA 的两个 CTA-scope fence 检查该范围。ordinary_base_with_closed_sc、copy_base_with_closed_sc、integrated_base_with_closed_sc 和 integrated_cause_with_closed_sc 进一步证明：在实际普通/copy/mbarrier/WGMMA 基础关系以及最终计算的字节 cause 内，将 SC 生成关系替换为其闭包，关系完全相同。没有增加 Fence-SC/NTA 公理，也没有把最终字节 cause 假设为传递。该结论只认证所列 SC 关系的数学表示，不认证整套内存模型。

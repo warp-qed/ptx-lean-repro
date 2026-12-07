@@ -38,7 +38,7 @@ theorem program_issue_no_incoming_nonpo (g : ExecutionGraph Byte)
   rintro (order | fence)
   · rcases order with ordinary | release | phase | issueOrder | copy | group
     · rcases ordinary with scEdge | barrier | release | completion
-      · obtain ⟨event,here,scope,kind⟩:=(sc.2.1 first id scEdge).2.1
+      · obtain ⟨event,here,scope,kind⟩:=(sc.2.1 first id scEdge).2
         have equalEvent:=Option.some.inj (here.symm.trans found)
         subst event
         cases kind

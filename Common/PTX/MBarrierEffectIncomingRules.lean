@@ -53,7 +53,7 @@ theorem mbarrier_store_incoming_order_is_own_issue (g : ExecutionGraph Byte)
   have noWait : g.asyncWait? id=none:=by simp [asyncWait?,found]
   rcases edge with ordinary | release | phase | issueOrder | copy | group
   · rcases ordinary with scEdge | barrier | release | complete
-    · obtain ⟨event,here,scope,kind⟩:=(sc.2.1 first id scEdge).2.1
+    · obtain ⟨event,here,scope,kind⟩:=(sc.2.1 first id scEdge).2
       have equalEvent:=Option.some.inj (here.symm.trans found)
       subst event
       cases kind

@@ -6,7 +6,7 @@
 
 文件整理、当前实现说明及源码同步已完成，继续推进公共内存/proxy 和必要指令/ABI 对应。当前10个 Kernel 的原 Pre 下全称正确性、逐 Pre 联合非空洞性及 Pre 可满足性，以及实际 MoE 组合，必须保持。
 
-当前已验证 SC 生成边在实际集成 base-causality 中的闭包表示等价性。实际源码 Store Buffering 已接入统一解释器和完整 Consistent/Complete：同一候选无混合大小竞态、两次读取为 0，并有跨位置 po/communication 环。它是独立语义符合性测试，不增加论文应用 Kernel 数量。
+当前已验证 SC 生成边在实际集成 base-causality 中的闭包表示等价性，以及任意外部严格 SC 偏序与准入生成见证闭包的双向范围对应。实际源码 Store Buffering 已接入统一解释器和完整 Consistent/Complete：同一候选无混合大小竞态、两次读取为 0，并有跨位置 po/communication 环。它是独立语义符合性测试，不增加论文应用 Kernel 数量。
 
 ## 接下来的工作
 

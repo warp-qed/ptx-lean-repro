@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_project_axiom_audit_and_store_buffering_conformance",
+  "status": "passed_sc_witness_correspondence_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T13:07:10.176100+00:00",
-  "scope": "Current project Audit checked with every current Lean module imported and all project theorem axioms collected. The actual StoreBuffering PTX source-to-launch certificate proves one SAME Consistent/Complete/noMixedSizeRace candidate with two zero read results, plus an all-location po/communication cycle. Only exact verified transitive-source-closure artifacts reused; no fresh whole-project cold recompile. Common runtime semantics, all22constraints and all10application Kernel source closures unchanged. Existing22case frontend execution suite not replayed; current source/structure gates and registered fixture source binding checked.",
+  "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+  "scope": "SC witness typing now matches PTX9.4§8.9.3 strict partial-order range in both directions: actual SC-fence endpoints and comparison of morally strong pairs, without forbidding other ordered pairs. Closing SC generators preserves actual ordinary/copy/integrated base and computed byte cause. All affected common/protocol/application Lean dependencies checked, final Audit imports every current module and checks every project theorem. All10original-Pre universal correctness/joint nonvacuity/Pre satisfiability certificates and actual MoE composition retained. Exact verified unchanged dependency artifacts reused; not a fresh whole-project cold compile or rerun of the22case Python frontend suite.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 23204,
+    "project_theorems_axiom_audited": 23239,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -22,7 +22,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1425,
+    "verified_exact_source_modules_reused": 1427,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -32,7 +32,8 @@
       "slice": "ptx-lean.slice",
       "user_authorized_at_utc": "2026-12-07T04:57:43.015688+00:00",
       "scope": "shared project-only transient user slice, all proof stages combined"
-    }
+    },
+    "affected_dependency_check": "all affected modules checked before final Audit; successful phases reused only with exact transitive source identity"
   },
   "frontend": {
     "status": "passed",
@@ -94,7 +95,8 @@
     "new_constant_pointer_fixture_text_AST_matches": true,
     "existing_suite_replayed_for_memory_relation_review": false,
     "existing_suite_replayed_for_unified_store_buffering": false,
-    "registered_source_fixture_ASTs_match": true
+    "registered_source_fixture_ASTs_match": true,
+    "existing_suite_replayed_for_sc_witness_correction": false
   },
   "proof_checker_unit_tests": {
     "status": "passed",
@@ -127,15 +129,12 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Common/PTX/PlainCausalityRules.lean": "7b3019eea7290f544d6c81f692c9ba216ac4ce903ec6fbe122913193b6783d75",
-    "Tests/Execution/StoreBuffering/ConsistencyProof.lean": "44804e4779739cecffd17cb74598ac2de51a7cc4b35b7917d73be7c040e0bc77",
-    "Tests/Execution/StoreBuffering/GraphProof.lean": "170619be375500294217a67dd545d5279c2e65cdd4822a736823a29c78d7ad0f",
-    "Tests/Execution/StoreBuffering/Kernel.lean": "02a4d877583c16f90dac515f36006a5e3a47c7db86152f40a359e8b6dec28e05",
-    "Tests/Execution/StoreBuffering/MemoryProof.lean": "488b2992e703c40232e17b5070c196570d4789518526e3846c7246905ddfd3ae",
-    "Tests/Execution/StoreBuffering/OrderingProof.lean": "1d60b1d95adf8ad9ec7a1ec5e5ef004acb9c0abe9f955591ff9d5ef0ab97be59",
-    "Tests/Execution/StoreBuffering/Proof.lean": "ff921e17e1f0caeb6ed9617a32b02d0a6465cb16ea42649b13f8501fa3283fb7",
-    "Tests/Execution/StoreBuffering/Source.lean": "e5468c8bb994fcaec968163203c0cc3641dff205dc1d36217e2033242039a1b7",
-    "Tests/Execution/StoreBuffering/kernel.ptx": "83925c6c43a6ca1462c19a2391026468dddc6f53ab5f5f4f5fccb98304a4a988"
+    "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
+    "Common/PTX/SCOrderRules.lean": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
+    "Common/PTX/AsyncIssueIncomingRules.lean": "ef611be12864fdebc472216c97714da846adea6a88793d41072612e27fb1d361",
+    "Common/PTX/MBarrierEffectIncomingRules.lean": "2006c94a2854d0a68d6899cfa12d9cf0a4a44937c3c17134330771cf15f4fdd0",
+    "Common/PTX/FenceSCSpecification.lean": "d4f6cd3df0adf163d0a365c38bf857f6945de363c9620a86472b28fac257be39",
+    "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -170,5 +169,20 @@
         "status": "passed"
       }
     ]
+  },
+  "sc_order_correspondence": {
+    "specification": "Common/PTX/FenceSCSpecification.lean",
+    "two_way_witness_range": "specification_iff_admitted_generator_closure",
+    "ordinary_base": "ordinary_base_with_closed_sc",
+    "copy_base": "copy_base_with_closed_sc",
+    "integrated_base": "integrated_base_with_closed_sc",
+    "computed_byte_cause": "integrated_cause_with_closed_sc",
+    "scope_regression": "PTX.Model.Tests.SCWitnessRange.nonstrong_sc_edge_allowed",
+    "runtime_change": "SC edge typing permits all actual SC-fence pairs; comparability obligation remains morally strong pairs",
+    "fence_sc_axiom_added": false,
+    "nta_axiom_added": false,
+    "byte_cause_transitivity_added": false,
+    "async_issue_completion_semantics_changed": false,
+    "kernel_Pre_or_Post_changed": false
   }
 }
