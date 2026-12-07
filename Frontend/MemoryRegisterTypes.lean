@@ -15,6 +15,8 @@ def declaredRegisterClasses (declarations : List (List String)) :
     let type←match tokens with
       | ".reg"::name::_=>sourceScalarType (String.ofList (name.toList.drop 1))
       | _=>throw "register declaration required"
+    unless (match type with | .float .bf16 | .float .tf32=>false | _=>true) do
+      throw "alternate float formats require fundamental bit register declarations"
     banks.forM fun bank=>
       unless bank.width=sourceTypeBits type do throw "register declaration type/width mismatch"
     pure (result++banks.map (fun bank=>⟨bank,type⟩))) []

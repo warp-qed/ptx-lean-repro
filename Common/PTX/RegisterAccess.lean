@@ -83,6 +83,7 @@ def Opcode.registerFootprint : Opcode → RegisterFootprint
   | .wgmma spec => ⟨spec.parameterRegisters ++ spec.fragmentRegisters, spec.destinationRegisters⟩
   | .cvtaParam spec => ⟨spec.source.registers,[spec.dst]⟩
   | .addressConversion spec => ⟨spec.source.registers,[spec.dst]⟩
+  | .realConversion spec => ⟨spec.source.registers,[spec.dst]⟩
   | .load spec => ⟨spec.address.registers, [spec.dst]⟩
   | .store spec => ⟨spec.address.registers ++ spec.value.registers, []⟩
   | .vectorLoad spec => ⟨spec.address.registers,(List.finRange spec.count.lanes).map spec.destination⟩

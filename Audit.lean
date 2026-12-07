@@ -1,3 +1,6 @@
+import Tests.Execution.RealConversion
+import Tests.Frontend.RealConversion
+import Tests.Frontend.CollectiveRegisterTypes
 import Tests.Execution.SequentialParameters
 import Tests.Execution.AddressConversion
 import Tests.Frontend.AddressConversion

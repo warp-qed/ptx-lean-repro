@@ -32,6 +32,7 @@ theorem evalOpcode_instruction (s next : MachineState) (geometry : LaunchGeometr
   | scalar op=>exact (evalScalar_control_frame s next geometry thread profile oracle op h).2.1
   | cvtaParam spec=>exact (evalCvtaParam_control_frame s next geometry thread environment spec h).2.1
   | addressConversion spec=>exact (evalAddressConversion_control_frame s next geometry thread environment spec h).2.1
+  | realConversion spec=>exact (evalRealConversion_control_frame s next geometry thread spec h).2.1
   | load spec=>
     obtain ⟨_,_,_,instruction,_⟩:=evalLoad_state_frame s next geometry thread environment oracle spec h
     exact instruction

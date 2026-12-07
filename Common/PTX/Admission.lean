@@ -245,6 +245,14 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationRegisterMemoryForm spec then none
       else some "unsupported ordinary declared-register memory transfer"
   | .scalar opcode => foundationScalarReason length opcode
+  | .realConversion spec =>
+      if realConversionForm spec &&
+          (match spec.source with
+            | .register _=>true
+            | .immediate (.real format _)=>
+                (format==.f32 || format==.f64) && format==spec.sourceFormat
+            | _=>false) then none
+      else some "unsupported exact-real scalar float conversion"
   | .addressConversion spec =>
       if ordinaryCvtaSpace spec.space &&
           (match spec.direction,spec.source with

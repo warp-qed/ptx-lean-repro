@@ -88,7 +88,8 @@ def validateScalarInstructionRegisterTypes (classes : List DeclaredRegClass) :
           validateScalarDestinationRegister classes type destination
           [first,second].forM (validateScalarSourceRegister classes type)
           validatePredicateSourceRegister classes predicate
-      | ["cvt",destinationToken,sourceToken],[destination,source]=>do
+      | ["cvt",destinationToken,sourceToken],[destination,source]
+      | ["cvt",_,destinationToken,sourceToken],[destination,source]=>do
           let destinationType←sourceScalarType destinationToken
           let sourceType←sourceScalarType sourceToken
           -- The current decoder requires exact declared widths for cvt.

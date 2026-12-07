@@ -1,5 +1,5 @@
 import Frontend.LaunchDirectives
-import Frontend.OperandRegisterTypes
+import Frontend.CollectiveRegisterTypes
 namespace PTX.Model.Source
 
 structure ExternSharedDecl where
@@ -69,6 +69,7 @@ def decodeSourceEntryABI (header : PTXModuleHeader) (globals : List ExternShared
   body.instructions.forM (validateOrdinaryMemoryRegisterTypes declared)
   body.instructions.forM (validateScalarInstructionRegisterTypes declared)
   body.instructions.forM (validateMemoryOperandRegisterTypes declared)
+  body.instructions.forM (validateCollectiveRegisterTypes declared)
   body.instructions.forM fun statement=>do
     match statement with
     | .instruction _ opcode operands=>
