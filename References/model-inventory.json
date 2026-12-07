@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.CauseEndpointRules",
         "Common.PTX.GraphMemoryEventInvariantRules",
         "Common.PTX.AtomicMemoryCorrespondence",
         "Common.PTX.BulkMemoryCorrespondence",
@@ -1471,7 +1472,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "9ccc398f2c498534d9077aa56008ff8c2dbdfe0ccfb2b698bb9880344bd8659e",
+      "source_sha256": "fa018c16bc5bc2821e226e769e7cf1ee1c93b618a37bb685d397499cd4c6d033",
       "runtime_root_reachable": false
     },
     {
@@ -2049,6 +2050,16 @@
         "Common.PTX.ComponentConsistency"
       ],
       "source_sha256": "f8b7dad2d72067e7c8721b8f1d02db492a4f1726c09028af7564561fe709a638",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.CauseEndpointRules",
+      "path": "Common/PTX/CauseEndpointRules.lean",
+      "imports": [
+        "Common.PTX.ObservationIntervalRules",
+        "Common.PTX.Consistency"
+      ],
+      "source_sha256": "9ca7c74897d994d6a1834d507e070f4557fc427b938ec5a0ade4a4e9771469db",
       "runtime_root_reachable": false
     },
     {
@@ -2854,6 +2865,16 @@
       ],
       "source_sha256": "8ac92ba804665803015b3b8d7ac27d68b921b7d7e21daf4d43d84fb24bcd218c",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.ObservationIntervalRules",
+      "path": "Common/PTX/ObservationIntervalRules.lean",
+      "imports": [
+        "Common.PTX.Communication",
+        "Common.PTX.GraphMemoryEventInvariantRules"
+      ],
+      "source_sha256": "b1f0c193861c1a08edc14e8fc64b28699d528e573b1a7b70477043826d8a8454",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.ObservedPrefixEventRules",

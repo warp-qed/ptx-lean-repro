@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_all_opcode_run_and_graph_memory_event_invariant_and_current_project_audit",
+  "status": "passed_actual_observation_interval_and_integrated_cause_endpoint_correspondence_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T20:47:30.950910+00:00",
-  "scope": "Proof-only whole-event correspondence: actual ordinary scalar/vector/register-width transfers, atomic, bulk, cp.async, TMA descriptor/data, ldmatrix and WGMMA memory guards plus every control opcode preserve one wellFormed/allocated event property. Same common evalOpcode/step/tick/run covers all Opcode constructors, arbitrary program/Oracle/finite prefix including faults and false guards, with no subset/Pre/Consistent/Complete hypothesis. Existing candidate thread concatenation and observation-domain resolution derive whole observed-graph mapping and unconditional physical-byte versus virtual conflict equivalence. Existing interpreter,22constraints,async protocols and original10 Kernel PTX/Pre/Post/actualMoE source closures unchanged. Current project Audit checked with successful exact-transitive-source artifact reuse; failed stages contribute only explicitly successful exact-source phases. No new async test, observation semantics/output theorem or existence witness; weak bulk full ISA decomposition, actual cause/race/coherence joint correspondence, native ABI and mutable descriptors remain open. No full cold or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T21:01:51.994150+00:00",
+  "scope": "Proof-only actual Observation/cause endpoint correspondence. Direct morally-strong observation and RMW-only intermediate nodes preserve entire virtual intervals and proxies without assuming scope/moral-strength transitivity. The all-opcode actual graph invariant supplies endpoint legality, yielding identical virtual-address/physical-mapping access sets along observation chains. Every branch of actual wgmmaAwareProxyPreserved and the final Observation-prefixed ConsistencyWitness.cause has actual accesses/payloads at both ends of its indexed physical byte. No new Kernel Pre,Oracle,Consistent,Complete,opcode subset or uniform-cause hypothesis. Existing interpreter,22constraints,async protocols and original10 Kernel PTX/Pre/Post/actualMoE source closures unchanged. Current project theorem Audit checked with successful exact-transitive-source artifacts; no fresh original application recompilation claimed. No new async test,observation semantics/output theorem or existence witness. Ranged proxy,race/taint/coherence joint correspondence,full ABI/mutable descriptor history and whole paper/ISA faithfulness remain open; no cold or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24707,
+    "project_theorems_axiom_audited": 24718,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,9 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Common/PTX/GraphMemoryEventInvariantRules.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1453,
+    "verified_exact_source_modules_reused": 1456,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,12 +34,8 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/VectorComponentProvenance.lean",
-      "Common/PTX/MemoryEventInvariantRules.lean",
-      "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
-      "Common/PTX/ControlMemoryEventInvariantRules.lean",
-      "Common/PTX/UnifiedMemoryEventInvariantRules.lean",
-      "Common/PTX/GraphMemoryEventInvariantRules.lean"
+      "Common/PTX/ObservationIntervalRules.lean",
+      "Common/PTX/CauseEndpointRules.lean"
     ],
     "affected_dependency_check": "All new/changed proof sources have positive source-bound compilation phases; current Graph/Audit checked. Original10 application+actualMoE and native TwoThreadAdd proof source closures unchanged; successful exact-transitive-source artifacts reused, no fresh application recompilation claimed."
   },
@@ -145,6 +140,7 @@
     "Common/PTX/AtomicMemoryCorrespondence.lean": "8c3ff0d1eb389694224b0ecc3963e4ad32e52aa2a43d1a4127e286154a92523b",
     "Common/PTX/BidirectionalProxySpecification.lean": "770bbb2a8dc7e5bbddde622016f6eabea95afab86449a50974873b9ac29faf93",
     "Common/PTX/BulkMemoryCorrespondence.lean": "fddc5d079d6f7e5889d07aeef401d407c5daa52d2ff89557560c52c731b40d02",
+    "Common/PTX/CauseEndpointRules.lean": "9ca7c74897d994d6a1834d507e070f4557fc427b938ec5a0ade4a4e9771469db",
     "Common/PTX/CollectiveMemoryEventInvariantRules.lean": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
     "Common/PTX/ConflictEventRules.lean": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
     "Common/PTX/ConflictSpecification.lean": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
@@ -160,6 +156,7 @@
     "Common/PTX/MemoryEventInvariantRules.lean": "4ce8bab6674592b2d01fc1788cb41aa6f89685a709878449774021787789fff1",
     "Common/PTX/MmaMachine.lean": "076c9af380ad2eca9bc443eecf7b81d6298b5fd72b521c42a3e8f548f2ad7b98",
     "Common/PTX/NativeFloatInput.lean": "4ff132870aba280174c4d938120dc8ba3e77f8c36b7234723c0f484916aaa058",
+    "Common/PTX/ObservationIntervalRules.lean": "b1f0c193861c1a08edc14e8fc64b28699d528e573b1a7b70477043826d8a8454",
     "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
     "Common/PTX/ProxyFenceSeparationRules.lean": "642fb6ec98661ceef445af1b59d67ad4fdf52018e2363a99e6dabef5f003a7f1",
     "Common/PTX/RaceSpecification.lean": "79fc275144a9ba0598cb43e532229ebb8a2c257e04cce2acd4fbb947e99f903e",
@@ -444,6 +441,22 @@
     "hypotheses": "Arbitrary actual program,Oracle,finite prefixes and rf/co/sc; no opcode subset,Pre,Consistent or Complete premise",
     "observer_mapping": "Existing domain.resolved only; no observed-value equation or new existence program",
     "remaining": "Actual cause/race/taint/coherence joint correspondence, full weak-access decomposition, ABI/descriptors and full paper faithfulness",
+    "runtime_or_async_protocol_or_Kernel_Pre_Post_changed": false,
+    "new_async_test_or_observation_semantics_or_existence_witness": false
+  },
+  "observation_and_actual_cause_endpoints": {
+    "sources": [
+      "Common/PTX/ObservationIntervalRules.lean",
+      "Common/PTX/CauseEndpointRules.lean"
+    ],
+    "observation_entire_interval": "PTX.Model.ByteGraph.Observation.same_interval",
+    "observation_proxy": "PTX.Model.ByteGraph.Observation.same_proxy",
+    "actual_graph_address_transfer": "PTX.Model.ObservedExecution.graph_observation_accessesAddress_iff",
+    "all_integrated_branches": "PTX.Model.ExecutionGraph.wgmmaAwareProxyPreserved_accesses",
+    "actual_witness_cause": "PTX.Model.ConsistencyWitness.cause_accesses",
+    "actual_read_write_payload_endpoints": "PTX.Model.ConsistencyWitness.cause_has_actual_byte_endpoints",
+    "hypotheses": "Actual common-model graph only; no extra Pre,Oracle,Consistent,Complete,subset or uniform-cause assumption",
+    "remaining": "Range-limited proxy and byte race/taint/coherence joint correspondence,full ABI and mutable descriptor history",
     "runtime_or_async_protocol_or_Kernel_Pre_Post_changed": false,
     "new_async_test_or_observation_semantics_or_existence_witness": false
   }

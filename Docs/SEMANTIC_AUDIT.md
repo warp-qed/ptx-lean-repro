@@ -59,3 +59,6 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [Native 参数入口](NATIVE_PARAMETERS.md)将实际 host 字节 buffer 经过既有源码 ABI 检查，转换为原不可变参数映像，并复用同一个 decodeSourceLaunch/step。TwoThreadAdd 的新 native 入口与原启动相同，保留原 Pre 下三项证书；其 kernel.ptx 在已有 CUDA13.2 ptxas/sm_80 下的独立 ELF 参数记录与0/8/16、每项8字节布局一致。该证据不认证所有驱动/编译器、完整原生内存映像或任意浮点/tensor-map 位编码；浮点运行算术仍遵循论文实数抽象。
 
 [实际 atomic/bulk 事件对应](CONFLICT_CORRESPONDENCE.md)从真实成功解释器调用推出操作合法与所有访问字节已映射；atomic 读写完整区间一致，bulk 分量还保留自然对齐16字节及真实 issue/completion 控制分离。固定 PTX9.4 对 relaxed.b128 明确规定16字节元素原子宽度，不能盲目按普通64位标量拆分。weak bulk 的当前分组不因此获得原子性或完整分解认证；全部当前事件来源的合法性/映射已由公共运行不变量连接完整实际图；race/coherence 联合对应仍未完成。没有更改解释器、22项约束、原 Kernel 规约或异步协议，也没有新增异步测试程序、观察语义或存在性见证。
+
+
+[Observation 与实际 cause 端点](CONFLICT_CORRESPONDENCE.md)的公共证明保留 Observation 链的完整访问区间、proxy 和实际地址映射；最终 ConsistencyWitness.cause 的每条字节边两端均有实际访问与 payload，覆盖所有当前 proxy/完成分支及 Observation 前缀。不要求新增输入/Oracle/Consistent/Complete 假设，不改变解释器、22项约束或异步完成语义。该结论不把 causality 或 morally strong 当成传递关系，也不认证全局 uniform-cause、ranged proxy 的完整对应或整组 coherence/memory 行为包含。

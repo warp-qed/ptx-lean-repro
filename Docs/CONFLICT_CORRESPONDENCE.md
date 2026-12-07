@@ -60,6 +60,14 @@ graph_conflict_iff_virtual:
 
 因此，完整实际图中的冲突表示等价不再需要额外提供操作形状或映射假设。结论覆盖当前模型已表示的每种事件来源；它不扩大已支持的 PTX 形式，也不认证 weak bulk 的全部 ISA 分解、实际 cause/race/taint 或整组 coherence 约束。
 
+## Observation 链与实际 cause 的端点
+
+[ObservationIntervalRules](../Common/PTX/ObservationIntervalRules.lean)证明：Observation 的直接 morally-strong 边与仅允许 RMW 的中间节点，使整条链保留完整虚拟访问区间和 proxy。证明没有把 scope 包含关系或 morally strong 当作传递关系。对于完整公共模型实际生成的图，graph_observation_accessesAddress_iff 进一步证明链的两端访问同一组虚拟地址及其物理映射；端点合法性由真实 run 推出，不增加 Pre、Consistent、Complete 或指令子集前提。
+
+[CauseEndpointRules](../Common/PTX/CauseEndpointRules.lean)将这个结果用于最终实际 wgmmaAwareCause：其显式双向/方向性 proxy、API、bulk、group wait、copy-mbarrier、WGMMA 和 descriptor 完成分支均保留两端真实地址；Observation 前缀将桥接源地址传回原始源操作。因此，同一个 ConsistencyWitness.cause e byte x y 的两个端点均实际访问 byte，并各自具有真实读/写分量与该字节 payload。该性质对任意实际候选、Oracle、有限前缀和关系见证成立，检查 CandidateConstraints 之前就可推出。
+
+这些是实际完整 cause 的来源与局部性结论，不是逐字节 cause 相同、cause 可传递或完整 ISA 行为包含证明。尤其，固定 PTX9.4 §9.7.15.4 的方向性 acquire 只保证指定128字节范围；Observation 保留完整区间不能替代后续范围受限 bridge 的逐项核对。不能以额外 uniform-cause 假设加强 Kernel Pre。
+
 ## 字节 race 与操作投影的比较
 
 [RaceSpecification](../Common/PTX/RaceSpecification.lean)显式定义 ByteUnionCause(x,y) := ∃byte, cause(byte,x,y)，再以虚拟冲突、该投影中双向均无因果边及非 morally strong 定义 OperationRaceSpecification。它是比较谓词，未替换实际字节 cause，也不声称该投影已经等于 ISA 的完整操作因果关系。

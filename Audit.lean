@@ -1,3 +1,4 @@
+import Common.PTX.CauseEndpointRules
 import Common.PTX.GraphMemoryEventInvariantRules
 import Common.PTX.AtomicMemoryCorrespondence
 import Common.PTX.BulkMemoryCorrespondence
