@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_observation_interval_and_integrated_cause_endpoint_correspondence_and_current_project_audit",
+  "status": "passed_native_structure_float_fields_fixed_reader_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T21:01:51.994150+00:00",
-  "scope": "Proof-only actual Observation/cause endpoint correspondence. Direct morally-strong observation and RMW-only intermediate nodes preserve entire virtual intervals and proxies without assuming scope/moral-strength transitivity. The all-opcode actual graph invariant supplies endpoint legality, yielding identical virtual-address/physical-mapping access sets along observation chains. Every branch of actual wgmmaAwareProxyPreserved and the final Observation-prefixed ConsistencyWitness.cause has actual accesses/payloads at both ends of its indexed physical byte. No new Kernel Pre,Oracle,Consistent,Complete,opcode subset or uniform-cause hypothesis. Existing interpreter,22constraints,async protocols and original10 Kernel PTX/Pre/Post/actualMoE source closures unchanged. Current project theorem Audit checked with successful exact-transitive-source artifacts; no fresh original application recompilation claimed. No new async test,observation semantics/output theorem or existence witness. Ranged proxy,race/taint/coherence joint correspondence,full ABI/mutable descriptor history and whole paper/ISA faithfulness remain open; no cold or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T21:22:51.519093+00:00",
+  "scope": "Native finite floating fields in source .b8 ABI structures now use optional checked location/type/count metadata in the SAME nativeParameterBytes/nativeEntryParameterImage/decodeNativeParameterSourceLaunch API. Actual host bytes are decoded; unannotated header/integer/padding bytes retained. Unknown names,non-array/scalar/pointer replacement,zero/out-of-extent fields and overlapping patches reject; original finite decoder rejects nonfinite/TF32. Generalized sound/of_checks proofs quantify arbitrary field metadata and still call the same checked source launch. Representative actual binary32 struct buffer reaches the existing immutable parameter reader without Oracle or alternate load semantics. Existing integer/finite conversion tests and original TwoThreadAdd native entry certificate checked in positive exact-source phases; current whole-project theorem Audit uses successful exact-transitive-source artifacts. Original10 portable application+actualMoE closures unchanged; no fresh original portable application recompilation claimed. Common interpreter,22constraints,async protocols and original Pre/Post unchanged. Supplied field metadata still needs external host-ABI correspondence; arbitrary mixed bit views,whole native device-memory maps,tensor-map bits/mutable cross-launch history and full paper/ISA faithfulness remain open. No fresh compiler/GPU run,coldcheck_all or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24718,
+    "project_theorems_axiom_audited": 24773,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,9 +20,14 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
+      "Frontend.lean",
+      "Frontend/Verify.lean",
+      "Tests/Execution/CTABarrier.lean",
+      "Tests/Frontend/CTABarrier.lean",
+      "Tests/Frontend/Lexical.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1456,
+    "verified_exact_source_modules_reused": 1452,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -34,10 +39,12 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/ObservationIntervalRules.lean",
-      "Common/PTX/CauseEndpointRules.lean"
+      "Frontend/NativeParameters.lean",
+      "Tests/Frontend/NativeParameterFields.lean",
+      "Tests/Frontend/NativeParameters.lean",
+      "Kernels/TwoThreadAdd/NativeInputProof.lean"
     ],
-    "affected_dependency_check": "All new/changed proof sources have positive source-bound compilation phases; current Graph/Audit checked. Original10 application+actualMoE and native TwoThreadAdd proof source closures unchanged; successful exact-transitive-source artifacts reused, no fresh application recompilation claimed."
+    "affected_dependency_check": "Changed native adapter, existing conversion tests, new structure/fixed-reader boundaries and original TwoThreadAdd native certificate have positive current source-bound phases; current Audit checked. Original10 portable applications+actualMoE closures unchanged; successful exact-transitive-source artifacts reused, no fresh portable application recompilation claimed."
   },
   "frontend": {
     "status": "passed",
@@ -173,7 +180,7 @@
     "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
     "Frontend/Module.lean": "bece36d21d2eddb8ce3e697b81757db4346b108da789d1fd1e8f60b869d2d2e1",
     "Frontend/ModuleHeader.lean": "b61386b7c3a9122d119633107cb6d5d1d73ae07d95c7dec3a3836f4f4146d21f",
-    "Frontend/NativeParameters.lean": "bdc6e9877295381ffcd0128eb48a726528199d8ec2ac398a2c00bead9373c671",
+    "Frontend/NativeParameters.lean": "f7a95e41b60c1608df5bede205543b6077467f7f27c3afe2b8d83f1fb3ac6387",
     "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json": "eac19d264355b3b01f8eb2d756400d129bdc4485b0349c59c6475ad73cf7b1c4",
     "Kernels/TwoThreadAdd/NativeABI/parameter-info.elf.txt": "5095d54bd027f647776bbc634827d8da6d60bfe8357d3ef2b00eb21d051dc556",
     "Kernels/TwoThreadAdd/NativeInputProof.lean": "41a4d03ed53eba4f37df7f72c9e4ceedeebfbb72c477cc3ea78e98f9179df300",
@@ -186,12 +193,13 @@
     "Tests/Execution/LdMatrixUnusedRow.lean": "01b2e5bc265a9d61ebca384e18f7b853d942d750642a017d3b76e8eec8f7eeb5",
     "Tests/Frontend/LdMatrixTarget.lean": "927020dd611abc32607658fe3f2c26c4e4cf2a004ec635da306018d2874e1001",
     "Tests/Frontend/ModuleAdmission.lean": "fbcb90e7f43423eec8b9ddfb2c91d7c5164107b1154facb267110742068471d8",
+    "Tests/Frontend/NativeParameterFields.lean": "4cd99993f3e05ae5a056a4798b531fee30ba497a2124a78062750702c6f2d780",
     "Tests/Frontend/NativeParameters.lean": "f28a0c4f570c09944589b515ccd4a9c7a551ed07d03d4145e8a2128a31ed7b34",
     "Tests/MemoryModel/Applicability.lean": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
     "Tests/MemoryModel/ConflictMapping.lean": "c2af28326f07302b7c9ad99df0b61f0a88ecccf8f1c38911074e1f446d2e630e",
     "Tests/MemoryModel/RaceProjection.lean": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
     "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
-    "Tests/manifest.json": "6bad03be1f0c002a05dba4661f5e91dd24be6dbd0497b0d9eeaeb9c162dc7050"
+    "Tests/manifest.json": "44c1024e4c998d636209ade30a457763345ea67a64eed07382b649e6d31707c6"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -390,7 +398,8 @@
       "Common/PTX/NativeFloatInput.lean",
       "Frontend/NativeParameters.lean",
       "Tests/Frontend/NativeParameters.lean",
-      "Kernels/TwoThreadAdd/NativeInputProof.lean"
+      "Kernels/TwoThreadAdd/NativeInputProof.lean",
+      "Tests/Frontend/NativeParameterFields.lean"
     ],
     "entry": "PTX.Model.Source.decodeNativeParameterSourceLaunch",
     "success_binding": "PTX.Model.Source.decodeNativeParameterSourceLaunch_sound",
@@ -403,10 +412,22 @@
     "original_Pre_satisfiable": "TwoThreadAdd.Unified.NativeInput.native_source_pre_satisfiable",
     "compiler_reference": "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json",
     "compiler_scope": "Exact current source, existing CUDA13.2 V13.2.78 ptxas/sm_80 ELF parameter offsets; no GPU execution or general compiler/driver proof",
-    "input_scope": "Typed finite floats to paper real abstraction only; raw integer/pointer bytes preserved. Supplied initial map remains subject to original Pre, not automatically reinterpreted native device memory.",
-    "unsupported": "Nonfinite/TF32 host formats; raw structure floating fields, arbitrary bit reinterpretation and binary tensor-map conversion unimplemented.",
+    "input_scope": "Declared finite float slots plus explicit source-bounded raw .b8 struct float-field metadata, actual host bytes to exact-real fragments; integer/pointer/unannotated bytes preserved. Supplied initial map still subject to original Pre.",
+    "unsupported": "Nonfinite/TF32 host encodings,arbitrary integer/float mixed bit views,automatic C/C++ field-layout inference,whole native device-memory and binary tensor-map conversion remain unimplemented.",
     "existing_interpreter_or_constraints_or_Kernel_Pre_Post_changed": false,
-    "full_native_ABI_or_model_correspondence_complete": false
+    "full_native_ABI_or_model_correspondence_complete": false,
+    "structured_fields": {
+      "metadata": "PTX.Model.Source.NativeParameterFloatField",
+      "actual_bytes": "PTX.Model.Source.nativeParameterFieldWrites",
+      "checked_extent": "PTX.Model.Source.nativeParameterFieldWrites_sound",
+      "same_normalizer": "PTX.Model.Source.nativeParameterBytes",
+      "patch_provenance": "PTX.Model.Source.nativeParameterBytes_of_patch_groups",
+      "buffer_regression": "PTX.Model.Tests.NativeParameterFields.raw_struct_header_and_float",
+      "existing_fixed_reader": "PTX.Model.Tests.NativeParameterFields.structured_field_fixed_read",
+      "boundary": "Unknown name,source scalar/pointer replacement,out-of-extent and overlapping fields reject",
+      "metadata_trust": "Caller-supplied host ABI field locations/types; actual host compiler/ABI correspondence remains external"
+    },
+    "checked_at_utc": "2026-12-07T21:22:51.519093+00:00"
   },
   "actual_memory_event_correspondence": {
     "sources": [

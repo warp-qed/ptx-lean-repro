@@ -181,6 +181,42 @@
       "source": "Tests/Frontend/NativeParameters.lean",
       "theorem": "f32_nan_rejected",
       "scope": "Nonfinite host input cannot silently become an arbitrary real."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/NativeParameterFields.lean",
+      "theorem": "raw_struct_header_and_float",
+      "scope": "Actual native raw-array buffer retains integer header and decodes annotated finite binary32 field; ABI metadata checked against declared source extent"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Frontend/NativeParameterFields.lean",
+      "theorem": "structured_field_fixed_read",
+      "scope": "Normalized native structure enters the existing immutable parameter reader; no Oracle or alternate load semantics"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeParameterFields.lean",
+      "theorem": "overlapping_float_fields_rejected",
+      "scope": "Existing native entry normalizer rejects duplicate typed field patches"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeParameterFields.lean",
+      "theorem": "field_crossing_abi_extent_rejected",
+      "scope": "Native floating field cannot extend beyond its named raw ABI array"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeParameterFields.lean",
+      "theorem": "field_cannot_replace_integer_parameter",
+      "scope": "Floating field metadata cannot replace a source scalar or pointer parameter"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeParameterFields.lean",
+      "theorem": "unknown_field_parameter_rejected",
+      "scope": "Floating field metadata must name an actual source-declared ABI parameter"
     }
   ],
   "complete_litmus_coverage_certified": false,

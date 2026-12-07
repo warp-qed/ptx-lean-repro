@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Frontend.NativeParameterFields",
         "Common.PTX.CauseEndpointRules",
         "Common.PTX.GraphMemoryEventInvariantRules",
         "Common.PTX.AtomicMemoryCorrespondence",
@@ -1472,7 +1473,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "fa018c16bc5bc2821e226e769e7cf1ee1c93b618a37bb685d397499cd4c6d033",
+      "source_sha256": "ee9c8039530d3f0b56b245739e75e7f0f74df7235a99fa43f0b6983431736d56",
       "runtime_root_reachable": false
     },
     {
@@ -4444,7 +4445,7 @@
         "Frontend.Launch",
         "Common.PTX.NativeFloatInput"
       ],
-      "source_sha256": "bdc6e9877295381ffcd0128eb48a726528199d8ec2ac398a2c00bead9373c671",
+      "source_sha256": "f7a95e41b60c1608df5bede205543b6077467f7f27c3afe2b8d83f1fb3ac6387",
       "runtime_root_reachable": false
     },
     {
@@ -15199,6 +15200,15 @@
         "Frontend.ModuleInitialization"
       ],
       "source_sha256": "d998bcd76835ea63839fb4765ab50a6d4d9e892c786eaa929821775d312270cc",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.NativeParameterFields",
+      "path": "Tests/Frontend/NativeParameterFields.lean",
+      "imports": [
+        "Tests.Frontend.NativeParameters"
+      ],
+      "source_sha256": "4cd99993f3e05ae5a056a4798b531fee30ba497a2124a78062750702c6f2d780",
       "runtime_root_reachable": false
     },
     {

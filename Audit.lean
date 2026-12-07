@@ -1,3 +1,4 @@
+import Tests.Frontend.NativeParameterFields
 import Common.PTX.CauseEndpointRules
 import Common.PTX.GraphMemoryEventInvariantRules
 import Common.PTX.AtomicMemoryCorrespondence
