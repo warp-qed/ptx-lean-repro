@@ -19,3 +19,6 @@ bash scripts/run.sh python -I Frontend/export_source.py Kernels/TwoThreadAdd/ker
 `audit_sources.py` 校验固定工具哈希、当前所有 Kernel 的 AST 与可移植证书源码闭包。`test_source_export.py` 在 hina 中检查生成文本、escaping、分块和实际 Lean 解码。外部 parser/serializer 仍属于 [信任边界](../Docs/TRUSTED_COMPUTING_BASE.md)。
 
 ConstantPointers.lean 在实际 decodeSourceLaunch 中拒绝显式 .ptr.const 参数与前向 cvta.const 的不支持组合；它不是完整原生 ABI 或任意 generic 指针分类证明。
+
+
+Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指令。ldmatrix 在 sm_75 上携带全 lane shared 地址检查，在 sm_80+ 上保留行供应者地址规则；调用者提供的 half 格式解释不改变该目标条件。Entry/MatrixContext 的 body-only 解码没有模块目标，单独使用时仍需明确目标对应。

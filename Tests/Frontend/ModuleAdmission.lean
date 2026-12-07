@@ -19,6 +19,14 @@ theorem future_version_rejected : rejected (decodePTXVersion "9.5")=true:=rfl
 theorem unreleased_minor_version_rejected : rejected (decodePTXVersion "8.9")=true:=rfl
 theorem renamed_target_rejected : rejected (decodePTXTarget ⟨9,4⟩ "sm_101a")=true:=rfl
 theorem historical_target_spelling_accepted : (decodePTXTarget ⟨8,8⟩ "sm_101a").toOption.isSome=true:=by decide
+/-- The pinned .target grammar lists sm_* names. A compiler-option virtual
+architecture name is not silently treated as a PTX directive alias. -/
+theorem compiler_virtual_target_name_rejected :
+    rejected (decodePTXTarget ⟨9,4⟩ "compute_80")=true ∧
+      rejected (decodeModuleHeader
+        [[".version","9.4"],[".target","compute_90a"],[".address_size","64"]])=true := by
+  constructor <;> rfl
+
 theorem unknown_architecture_rejected : rejected (decodePTXTarget ⟨9,4⟩ "sm_95")=true:=rfl
 theorem target_before_introduction_rejected : rejected (decodePTXTarget ⟨7,8⟩ "sm_90a")=true:=rfl
 theorem semantic_target_option_rejected : rejected (decodeModuleHeader

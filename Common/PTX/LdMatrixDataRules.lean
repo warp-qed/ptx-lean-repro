@@ -14,6 +14,47 @@ private theorem ldData_bind_success {α β : Type} (value : Except MachineFault 
   | error fault=>cases h
   | ok input=>exact ⟨input,rfl,h⟩
 
+theorem evalLdMatrix_all_lane_address_check (s next : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
+    (spec : LdMatrixInstruction)
+    (h : s.evalLdMatrix geometry thread environment oracle spec=.ok next) :
+    checkLdMatrixAllLaneAddress s geometry thread environment spec=.ok () := by
+  unfold evalLdMatrix at h
+  obtain ⟨value,checked,_⟩:=ldData_bind_success _ _ _ h
+  cases value
+  exact checked
+
+/-- On the all-lane target, every successful instruction supplies a real,
+allocated shared address even when that lane contributes no matrix row.
+This is an evaluator consequence, not an extra Kernel Pre assumption. -/
+theorem evalLdMatrix_all_lane_address_provenance (s next : MachineState)
+    (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (environment : MemoryEnvironment) (oracle : Oracle) (spec : LdMatrixInstruction)
+    (allLanes : spec.checkAllLaneAddresses=true)
+    (success : s.evalLdMatrix geometry thread environment oracle spec=.ok next) :
+    ∃ raw address, s.memoryPointer geometry thread spec.address=.ok raw ∧
+      environment.addressing.resolve (geometry.threadId thread) spec.space raw=some address ∧
+      address.space=.shared (geometry.threadId thread).cta ∧
+      (environment.layout address).isSome=true := by
+  have checked:=evalLdMatrix_all_lane_address_check s next geometry thread environment oracle spec success
+  simp only [checkLdMatrixAllLaneAddress,allLanes,ite_true] at checked
+  obtain ⟨raw,hraw,checked⟩:=ldData_bind_success _ _ _ checked
+  cases resolved : environment.addressing.resolve (geometry.threadId thread) spec.space raw with
+  | none=>simp [resolved,bind,Except.bind,ldData_throw] at checked
+  | some address=>
+    simp only [resolved,pure,Except.pure,bind,Except.bind] at checked
+    by_cases owned : address.space=.shared (geometry.threadId thread).cta
+    · simp only [owned,bne_self_eq_false,Bool.false_eq_true,ite_false] at checked
+      cases allocated : environment.layout address with
+      | none=>simp [allocated,ldData_throw] at checked
+      | some physical=>exact ⟨raw,address,hraw,resolved,owned,by rw [allocated];rfl⟩
+    · have bad : (address.space != .shared (geometry.threadId thread).cta)=true := by
+        simpa only [bne_iff_ne] using owned
+      simp [bad,ldData_throw] at checked
+
+#print axioms evalLdMatrix_all_lane_address_check
+#print axioms evalLdMatrix_all_lane_address_provenance
+
 theorem evalLdMatrix_header_provenance (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
     (spec : LdMatrixInstruction)
@@ -27,6 +68,10 @@ theorem evalLdMatrix_header_provenance (s next : MachineState) (geometry : Launc
         ∃ row,address=some row ∧ row.space=.shared (geometry.threadId thread).cta ∧
           raw.toNat%16=0 ∧ row.offset.toNat%16=0) := by
   classical
+  have checked:=evalLdMatrix_all_lane_address_check s next geometry thread environment oracle spec h
+  unfold evalLdMatrix at h
+  rw [checked] at h
+  simp only [bind,Except.bind] at h
   cases hf : spec.format.isHalf with
   | false=>simp [evalLdMatrix,hf,bind,Except.bind] at h
   | true=>
@@ -127,13 +172,14 @@ theorem evalLdMatrix_eq_data_tail (s : MachineState) (geometry : LaunchGeometry)
     (hr : environment.addressing.resolve (geometry.threadId thread) spec.space raw=address)
     (provided : (geometry.threadId thread).lane.val<8*spec.count.registers →
       ∃ row,address=some row ∧ row.space=.shared (geometry.threadId thread).cta ∧
-        raw.toNat%16=0 ∧ row.offset.toNat%16=0) :
+        raw.toNat%16=0 ∧ row.offset.toNat%16=0)
+    (checked : checkLdMatrixAllLaneAddress s geometry thread environment spec=.ok ()) :
     s.evalLdMatrix geometry thread environment oracle spec=
       ldMatrixDataTail s geometry thread environment oracle spec raw address := by
   classical
   have hbadspace : (spec.space != .generic && spec.space != .sharedCTA)=false := by
     rcases hs with hs | hs <;> rw [hs] <;> rfl
-  simp only [evalLdMatrix,hf,Bool.not_true,Bool.false_eq_true,ite_false,hbadspace,hd,not_true_eq_false,
+  simp only [evalLdMatrix,checked,hf,Bool.not_true,Bool.false_eq_true,ite_false,hbadspace,hd,not_true_eq_false,
     hraw,hr,pure,Except.pure,bind,Except.bind]
   by_cases supplier : (geometry.threadId thread).lane.val<8*spec.count.registers
   · obtain ⟨row,hrow,owner,rawAlign,addressAlign⟩:=provided supplier
@@ -166,14 +212,16 @@ structure LdMatrixData.Valid {spec : LdMatrixInstruction} (d : LdMatrixData spec
   accesses : ∀ i : Fin (2*spec.count.registers),
     ldMatrixDataAccess s geometry thread environment oracle spec d.values i=.ok (d.accesses i)
   nextState : next=d.next s geometry thread
+  allLaneAddress : checkLdMatrixAllLaneAddress s geometry thread environment spec=.ok ()
 
 theorem evalLdMatrix_data_provenance (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
     (spec : LdMatrixInstruction) (h : s.evalLdMatrix geometry thread environment oracle spec=.ok next) :
     ∃ d : LdMatrixData spec,d.Valid s next geometry thread environment oracle := by
+  have checked:=evalLdMatrix_all_lane_address_check s next geometry thread environment oracle spec h
   obtain ⟨raw,address,hf,hs,hd,hraw,hr,provided⟩:=
     evalLdMatrix_header_provenance s next geometry thread environment oracle spec h
-  rw [evalLdMatrix_eq_data_tail s geometry thread environment oracle spec raw address hf hs hd hraw hr provided] at h
+  rw [evalLdMatrix_eq_data_tail s geometry thread environment oracle spec raw address hf hs hd hraw hr provided checked] at h
   unfold ldMatrixDataTail at h
   obtain ⟨order,ho,h⟩:=ldData_bind_success _ _ _ h
   obtain ⟨values,hv,h⟩:=ldData_bind_success _ _ _ h
@@ -181,7 +229,7 @@ theorem evalLdMatrix_data_provenance (s next : MachineState) (geometry : LaunchG
   simp only [pure,Except.pure,Except.ok.injEq] at h
   refine ⟨⟨raw,address,order,values,accesses⟩,?_⟩
   exact ⟨hf,hs,hd,hraw,hr,provided,ho,traverseFin_success spec.count.registers _ values hv,
-    traverseFin_success (2*spec.count.registers) _ accesses ha,h.symm⟩
+    traverseFin_success (2*spec.count.registers) _ accesses ha,h.symm,checked⟩
 
 theorem evalLdMatrix_of_data (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
@@ -189,7 +237,7 @@ theorem evalLdMatrix_of_data (s next : MachineState) (geometry : LaunchGeometry)
     (valid : d.Valid s next geometry thread environment oracle) :
     s.evalLdMatrix geometry thread environment oracle spec=.ok next := by
   rw [evalLdMatrix_eq_data_tail s geometry thread environment oracle spec d.raw d.address
-    valid.format valid.space valid.destinations valid.rawPointer valid.addressResolved valid.providedRow]
+    valid.format valid.space valid.destinations valid.rawPointer valid.addressResolved valid.providedRow valid.allLaneAddress]
   have hv:=traverseFin_of_success spec.count.registers _ d.values valid.values
   have ha:=traverseFin_of_success (2*spec.count.registers) _ d.accesses valid.accesses
   simp only [bind,Except.bind] at hv ha

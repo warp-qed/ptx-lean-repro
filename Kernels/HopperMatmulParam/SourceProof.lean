@@ -23,6 +23,7 @@ theorem source_module : Source.decodeSingleEntryModule Kernels.HopperMatmulParam
   · change Source.decodeFlatEntryBody Kernels.HopperMatmulParam.Source.sourceFunction0 parameterSymbols=.ok program
     exact source_program
   · rfl
+  · rfl
 
 theorem source_instruction_count : program.length=68:=rfl
 theorem parameter_image_bytes : sourceABI.layout.bytes=268:=by decide

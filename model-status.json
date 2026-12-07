@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -164,7 +164,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T13:44:18.763055+00:00"
+    "checked_at_utc": "2026-12-07T15:09:15.165280+00:00"
   },
   "paper_application_progress": {
     "independent_computation_families": 7,
@@ -310,7 +310,7 @@
     {
       "name": "proxy and alias fences",
       "implementation": "partial",
-      "semantic_review": "pending",
+      "semantic_review": "Bidirectional nine-path factorization matches reference path presentation over actual integrated base. Current endpoint/fence guards are parameters of the correspondence; their full ISA review and other directional/completion branches remain pending.",
       "module": "Common/PTX/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
@@ -525,8 +525,8 @@
         "Common/PTX/LdMatrixMachine.lean",
         "Common/PTX/LdMatrixProtocol.lean"
       ],
-      "implementation": "backend_scalar_reads_explicit_order_permutations_and_actual_row_supplier_matching",
-      "semantic_review": "pending",
+      "implementation": "actual_scalar_reads_order_permutations_supplier_matching_and_source_target_derived_sm75_all_lane_address_check",
+      "semantic_review": "PTX9.4§9.7.16.5.15 target operand validity connected; actual data decomposition and full ISA correspondence remain under review.",
       "connected_to_consistent": true,
       "known_limitations": []
     },
@@ -2467,6 +2467,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+  "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
   "repository_closeout_verified": true
 }

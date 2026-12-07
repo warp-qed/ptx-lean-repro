@@ -60,7 +60,7 @@ def PTXTargetKind.suffix : PTXTargetKind → String
 
 def decodePTXTarget (version : PTXVersion) (text : String) : M PTXTarget:=do
   let some spec:=ptxTargetSpecs.find? (fun (sm,kind,_)=>
-    text=="sm_"++toString sm++kind.suffix || text=="compute_"++toString sm++kind.suffix)
+    text=="sm_"++toString sm++kind.suffix)
     | throw "unknown target architecture in the pinned PTX ISA 9.4 reference"
   unless spec.2.2.rank≤version.rank do throw "target architecture requires a newer PTX version"
   if spec.1=101 ∧ 90≤version.rank then

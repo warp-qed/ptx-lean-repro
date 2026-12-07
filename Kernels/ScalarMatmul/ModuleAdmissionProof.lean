@@ -33,6 +33,7 @@ theorem module_decoded : Source.decodeSingleEntryModule Kernels.ScalarMatmul.Sou
   · rfl
   · exact body_decoded
   · rfl
+  · rfl
 
 theorem exact_program : checked.program=program:=rfl
 

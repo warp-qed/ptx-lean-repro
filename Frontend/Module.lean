@@ -14,6 +14,50 @@ structure CheckedSourceEntry where
   program : List Instruction
   admitted : checkFoundationProgram program=.ok ()
 
+/-- Target-dependent ldmatrix operand obligations are carried by the actual
+instruction. A caller's symbolic half interpretation cannot override sm_75's
+all-lane address requirement. No data values or ordering witnesses are inputs. -/
+def sourceTargetProgram (header : PTXModuleHeader) (program : List Instruction) : List Instruction :=
+  if header.target.sm ≤ 75 then
+    program.map fun instruction => match instruction.opcode with
+      | .ldMatrix spec => {instruction with opcode:=.ldMatrix {spec with checkAllLaneAddresses:=true}}
+      | _ => instruction
+  else program
+
+theorem sourceTargetProgram_sm75_checked (header : PTXModuleHeader) (program : List Instruction)
+    (target : header.target.sm≤75) (instruction : Instruction)
+    (member : instruction ∈ sourceTargetProgram header program)
+    (spec : LdMatrixInstruction) (kind : instruction.opcode=.ldMatrix spec) :
+    spec.checkAllLaneAddresses=true := by
+  simp only [sourceTargetProgram,ite_eq_left target,List.mem_map] at member
+  obtain ⟨before,_,rfl⟩:=member
+  cases opcode : before.opcode <;> simp_all
+  rw [←kind]
+
+/-- Whole-module decoding uses this target-aware body pass. Body-only decoding
+still requires the caller to provide an explicit target correspondence. -/
+noncomputable def decodeTargetedEntryBody (header : PTXModuleHeader) (entry : PTX.Syntax.Function)
+    (symbols : List AddressSymbol) (model : SourceModelConfig) : M (List Instruction) := do
+  let program←decodeFlatEntryBodyWithModel entry symbols model
+  pure (sourceTargetProgram header program)
+
+theorem decodeTargetedEntryBody_sm75_checked (header : PTXModuleHeader)
+    (entry : PTX.Syntax.Function) (symbols : List AddressSymbol) (model : SourceModelConfig)
+    (program : List Instruction) (decoded : decodeTargetedEntryBody header entry symbols model=.ok program)
+    (target : header.target.sm≤75) (instruction : Instruction) (member : instruction∈program)
+    (spec : LdMatrixInstruction) (kind : instruction.opcode=.ldMatrix spec) :
+    spec.checkAllLaneAddresses=true := by
+  unfold decodeTargetedEntryBody at decoded
+  cases body : decodeFlatEntryBodyWithModel entry symbols model with
+  | error error=>simp [body,bind,Except.bind] at decoded
+  | ok original=>
+    simp only [body,bind,Except.bind,pure,Except.pure,Except.ok.injEq] at decoded
+    subst program
+    exact sourceTargetProgram_sm75_checked header original target instruction member spec kind
+
+#print axioms sourceTargetProgram_sm75_checked
+#print axioms decodeTargetedEntryBody_sm75_checked
+
 /-- One explicit module-to-program entry for the connected flat-entry scope.
 Every directive, storage declaration, header, relocation and source instruction
 is checked. Multiple entries/device functions and unimplemented launch
@@ -26,7 +70,7 @@ noncomputable def decodeSingleEntryModule (sourceModule : PTX.Syntax.Module)
   let globals←decodeModuleGlobals sourceModule.globals
   let abi←decodeSourceEntryABI header globals entry symbols
   validateSourceBodyFeatures header entry.body
-  let program←decodeFlatEntryBodyWithModel entry symbols model
+  let program←decodeTargetedEntryBody header entry symbols model
   program.forM (validateDecodedSourceFeatures header)
   match admitted : checkFoundationProgram program with
   | .error failure=>throw s!"decoded instruction {failure.instruction} has no connected semantics: {failure.reason}"
@@ -46,12 +90,13 @@ theorem decodeSingleEntryModule_of_checks
     (abi_ok : decodeSourceEntryABI header globals entry symbols=.ok abi)
     (features_ok : validateSourceBodyFeatures header entry.body=.ok ())
     (body_ok : decodeFlatEntryBodyWithModel entry symbols model=.ok program)
+    (target_program_ok : sourceTargetProgram header program=program)
     (decoded_features_ok : program.forM (validateDecodedSourceFeatures header)=.ok ())
     (admitted : checkFoundationProgram program=.ok ()) :
     decodeSingleEntryModule sourceModule symbols model=
       .ok ⟨entry.name,header,abi,program,admitted⟩:=by
-  simp only [decodeSingleEntryModule,header_ok,entries_ok,globals_ok,abi_ok,
-    features_ok,body_ok,decoded_features_ok,bind,Except.bind,pure,Except.pure]
+  simp only [decodeSingleEntryModule,decodeTargetedEntryBody,header_ok,entries_ok,globals_ok,abi_ok,
+    features_ok,body_ok,target_program_ok,decoded_features_ok,bind,Except.bind,pure,Except.pure]
   split <;> simp_all
 
 end PTX.Model.Source

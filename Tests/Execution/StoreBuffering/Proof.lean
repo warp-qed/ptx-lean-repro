@@ -31,6 +31,7 @@ theorem module_decoded :
   · change Source.decodeFlatEntryBody PTX.Tests.StoreBufferingSource.sourceFunction0 []=.ok program
     exact source_decodes
   · rfl
+  · rfl
 
 theorem source_launch_decoded :
     Source.decodeSourceLaunch PTX.Tests.StoreBufferingSource.module [] {}

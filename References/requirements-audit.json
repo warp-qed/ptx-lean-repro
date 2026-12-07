@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+  "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "SC witness typing now matches PTX9.4§8.9.3 strict partial-order range in both directions: actual SC-fence endpoints and comparison of morally strong pairs, without forbidding other ordered pairs. Closing SC generators preserves actual ordinary/copy/integrated base and computed byte cause. All affected common/protocol/application Lean dependencies checked, final Audit imports every current module and checks every project theorem. All10original-Pre universal correctness/joint nonvacuity/Pre satisfiability certificates and actual MoE composition retained. Exact verified unchanged dependency artifacts reused; not a fresh whole-project cold compile or rerun of the22case Python frontend suite."
+  "current_verification_scope": "Bidirectional proxy/alias nine-path factorization checked in both directions on actual integrated base, relative to current endpoint/fence guards; directional/implicit completion and guard faithfulness remain pending. Target-aware whole-module decoding carries the pinned PTX9.4 sm_75 all-lane ldmatrix address obligation into the actual evaluator; sm_80+ keeps supplier-only operand checks. Successful target-aware decoding and successful actual execution have general provenance proofs; no new Oracle reads, memory events, synchronization edges, Kernel Pre/Post assumptions or async issue/completion rules. Whole affected dependency checking and final all-project theorem Audit retain all10original-Pre correctness/joint-nonvacuity/Pre-satisfiability certificates and actual MoE composition. Exact verified transitive-source artifacts reused; not a fresh cold compile or rerun of the22case Python frontend suite."
 }

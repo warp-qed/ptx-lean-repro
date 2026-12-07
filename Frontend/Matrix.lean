@@ -62,7 +62,7 @@ def decodeLdMatrixOpcode (env : OperandEnvironment) (interpretation : Option Flo
     let destination ← matrixRegisters env count.registers d
     unless ((List.finRange count.registers).map destination).Nodup do
       throw "ldmatrix destination tuple must have distinct registers"
-    return .ldMatrix ⟨count,transpose,format,space,← memoryOperand env address,destination⟩
+    return .ldMatrix ⟨count,transpose,format,space,← memoryOperand env address,destination,false⟩
   | _=>throw "ldmatrix requires a destination tuple and one memory operand"
 
 end PTX.Model.Source

@@ -34,6 +34,7 @@ theorem module_decoded : Source.decodeSingleEntryModule Kernels.MoERouting.Sourc
   · rfl
   · exact body_decoded
   · rfl
+  · rfl
 
 theorem exact_program : checked.program=program:=rfl
 

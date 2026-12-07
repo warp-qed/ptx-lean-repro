@@ -1,3 +1,5 @@
+import Common.PTX.BidirectionalProxySpecification
+import Tests.Frontend.LdMatrixTarget
 import Tests.MemoryModel.SCWitnessRange
 import Tests.Execution.StoreBuffering.Proof
 import Tests.MemoryModel.StoreBuffering

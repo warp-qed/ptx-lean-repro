@@ -11,7 +11,7 @@ def environment : MemoryEnvironment :=
     [⟨.cta owner,.generic,4096,128,by decide,by decide,.shared owner⟩]⟩,
     fun address=>if address.space=.shared owner ∧ address.offset.toNat<128
       then some ⟨0,address.offset.toNat⟩ else none,fun _ => none⟩
-def spec : LdMatrixInstruction:=⟨.one,false,.f16,.generic,⟨.immediate (.bits 64 0),0⟩,fun _=>0⟩
+def spec : LdMatrixInstruction:=⟨.one,false,.f16,.generic,⟨.immediate (.bits 64 0),0⟩,(fun _=>0),false⟩
 def oracle : Oracle:=fun query=>
   match query with
   | 0=>.permutation 2 (EventOrder.identity 2)
@@ -42,7 +42,7 @@ theorem data_access_valid (i : Fin 2) :
 theorem data_valid : data.Valid (MachineState.initial geometry (coord 31))
     (data.next (MachineState.initial geometry (coord 31)) geometry (coord 31))
     geometry (coord 31) environment oracle := by
-  refine ⟨rfl,Or.inl rfl,by decide,rfl,rfl,?_,rfl,?_,?_,rfl⟩
+  refine ⟨rfl,Or.inl rfl,by decide,rfl,rfl,?_,rfl,?_,?_,rfl,rfl⟩
   · intro impossible
     exact False.elim ((by decide :
       ¬(geometry.threadId (coord 31)).lane.val<8*spec.count.registers) impossible)
@@ -72,8 +72,8 @@ theorem data_valid : data.Valid (MachineState.initial geometry (coord 31))
           Except.error (.memory "ldmatrix data must belong to the executing CTA") else Except.ok a
       exact (congrArg finish (data_access_valid 1)).trans rfl
 
-/-- Lane 31 contributes a result fragment but does not supply a row for x1.
-Its generic operand points into global storage. The used data addresses still
+/-- With the sm_80+ address rule, lane 31 contributes a result fragment but
+does not supply a row for x1. Its generic operand points into global storage. The used data addresses still
 resolve to allocated shared bytes and are individually validated. -/
 theorem unused_nonshared_row_operand_does_not_fault :
     (MachineState.initial geometry (coord 31)).evalLdMatrix geometry (coord 31) environment oracle spec=
@@ -84,6 +84,28 @@ theorem supplying_lane_with_nonshared_row_still_rejected :
     (MachineState.initial geometry (coord 7)).evalLdMatrix geometry (coord 7) environment oracle spec=
       .error (.memory "ldmatrix row must belong to the executing CTA") := rfl
 
+/-- The same otherwise unused operand is rejected with the sm_75 rule.
+No Oracle answer can make a global address into a valid shared operand. -/
+theorem sm75_unused_nonshared_operand_rejected (anyOracle : Oracle) :
+    (MachineState.initial geometry (coord 31)).evalLdMatrix geometry (coord 31) environment
+      anyOracle {spec with checkAllLaneAddresses:=true}=
+      .error (.memory "ldmatrix all-lane address must belong to the executing CTA") := rfl
+
+theorem sm75_unused_shared_operand_checked :
+    MachineState.checkLdMatrixAllLaneAddress (MachineState.initial geometry (coord 31))
+      geometry (coord 31) environment
+      {spec with checkAllLaneAddresses:=true,address:=⟨.immediate (.bits 64 4096),0⟩}
+      =.ok () := rfl
+
+theorem sm75_unused_unallocated_shared_operand_rejected :
+    MachineState.checkLdMatrixAllLaneAddress (MachineState.initial geometry (coord 31))
+      geometry (coord 31) environment
+      {spec with checkAllLaneAddresses:=true,space:=.sharedCTA,address:=⟨.immediate (.bits 64 128),0⟩}
+      =.error (.memory "unallocated ldmatrix all-lane address") := rfl
+
+#print axioms sm75_unused_nonshared_operand_rejected
+#print axioms sm75_unused_shared_operand_checked
+#print axioms sm75_unused_unallocated_shared_operand_rejected
 #print axioms unused_nonshared_row_operand_does_not_fault
 #print axioms supplying_lane_with_nonshared_row_still_rejected
 end PTX.Model.Tests.LdMatrixUnusedRow

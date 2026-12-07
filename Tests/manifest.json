@@ -79,6 +79,24 @@
       "source": "Tests/MemoryModel/SCWitnessRange.lean",
       "theorem": "nonstrong_sc_edge_allowed",
       "scope": "SC witness typing/order range only: two CTA-scoped SC fences in different CTAs may be ordered although not morally strong; actual SC endpoint and acyclicity obligations remain, no complete Kernel candidate claimed"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/LdMatrixTarget.lean",
+      "theorem": "source_sm75_x2_checks_all_lanes",
+      "scope": "whole-module target-derived all-lane address flag; no actual complete execution claim"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Execution/LdMatrixUnusedRow.lean",
+      "theorem": "sm75_unused_nonshared_operand_rejected",
+      "scope": "actual evaluator rejects an unused nonshared row operand under sm_75 for every Oracle; modern-target data execution retained"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/LdMatrixUnusedRow.lean",
+      "theorem": "sm75_unused_unallocated_shared_operand_rejected",
+      "scope": "all-lane operand validity checks allocation; emits no read and does not consume Oracle"
     }
   ],
   "complete_litmus_coverage_certified": false,

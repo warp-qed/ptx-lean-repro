@@ -49,3 +49,12 @@
 [实际 PTX fixture](../Tests/Frontend/fixtures/ConstantPointers.ptx)与[启动拒绝证明](../Tests/Frontend/ConstantPointers.lean)连接真实源码及任意启动输入；检查结果见 validation.json。
 
 SC 顺序的严格偏序规范与生成见证闭包有[双向对应证明](../Common/PTX/FenceSCSpecification.lean)，其端点约束仅要求真实 SC fence；morally strong 条件用于必须比较的配对。不同 CTA 的非 morally strong 配对可以另有 SC 顺序，见 [SCWitnessRange](../Tests/MemoryModel/SCWitnessRange.lean)。这不增加论文明确省略的 Fence-SC 公理。
+
+
+ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module.sourceTargetProgram 绑定到真实解释器，而不是从 half 格式、结果或启动 Pre 猜测。sm_75 的非供应 lane 也须持有本 CTA 已分配 shared 地址；sm_80+ 的非供应 lane 不因此被额外限制。完整数据读取、供应者映射与 16-byte 行对齐仍保留；这不认证尚未支持的矩阵形状或全部目标机器细节。
+
+
+[双向 proxy 路径表示](../Common/PTX/BidirectionalProxySpecification.lean)与固定 NVlabs/mixedproxy 的九类路径组合建立结构对应，并接到当前集成 base。该数学等价性使用当前 fence/CTA/字节 guard，不能替代这些 guard 与 PTX9.4 的逐项核对，也不覆盖方向性及隐式完成分支。
+
+
+模块 .target 名称按固定 ISA9.4 §11.1.2 的 sm_* 列表检查；compute_* 编译选项名称不自动作为 PTX 指令别名接受。[ModuleAdmission](../Tests/Frontend/ModuleAdmission.lean)检查这类名称在目标解码及模块 header 中被明确拒绝。

@@ -14,7 +14,7 @@ theorem mma_literal_input_rejected :
     foundationMmaForm {validSpec with a:=fun _=>.immediate (.bits 32 0)}=false := rfl
 
 def ldValid : LdMatrixInstruction :=
-  ⟨.four,false,.f16,.sharedCTA,⟨.register 0,0⟩,fun i=>1+i.val⟩
+  ⟨.four,false,.f16,.sharedCTA,⟨.register 0,0⟩,(fun i=>1+i.val),false⟩
 theorem ld_supported_form_admitted : foundationLdMatrixForm ldValid=true := rfl
 theorem ld_wrong_format_rejected :
     foundationLdMatrixForm {ldValid with format:=.f32}=false := rfl

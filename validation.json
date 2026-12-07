@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_sc_witness_correspondence_and_current_project_audit",
+  "status": "passed_ldmatrix_target_addresses_proxy_paths_and_current_project_audit",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
+      "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -153,7 +153,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T13:44:18.763055+00:00"
+    "checked_at_utc": "2026-12-07T15:09:15.165280+00:00"
   },
   "axioms_allowed": [
     "propext",
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-07T13:44:18.763055+00:00",
-  "checked_scope": "SC witness typing now matches PTX9.4§8.9.3 strict partial-order range in both directions: actual SC-fence endpoints and comparison of morally strong pairs, without forbidding other ordered pairs. Closing SC generators preserves actual ordinary/copy/integrated base and computed byte cause. All affected common/protocol/application Lean dependencies checked, final Audit imports every current module and checks every project theorem. All10original-Pre universal correctness/joint nonvacuity/Pre satisfiability certificates and actual MoE composition retained. Exact verified unchanged dependency artifacts reused; not a fresh whole-project cold compile or rerun of the22case Python frontend suite.",
+  "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
+  "checked_scope": "Bidirectional proxy/alias nine-path factorization checked in both directions on actual integrated base, relative to current endpoint/fence guards; directional/implicit completion and guard faithfulness remain pending. Target-aware whole-module decoding carries the pinned PTX9.4 sm_75 all-lane ldmatrix address obligation into the actual evaluator; sm_80+ keeps supplier-only operand checks. Successful target-aware decoding and successful actual execution have general provenance proofs; no new Oracle reads, memory events, synchronization edges, Kernel Pre/Post assumptions or async issue/completion rules. Whole affected dependency checking and final all-project theorem Audit retain all10original-Pre correctness/joint-nonvacuity/Pre-satisfiability certificates and actual MoE composition. Exact verified transitive-source artifacts reused; not a fresh cold compile or rerun of the22case Python frontend suite.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,

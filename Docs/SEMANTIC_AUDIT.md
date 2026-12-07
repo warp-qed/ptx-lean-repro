@@ -25,3 +25,11 @@ StoreBuffering 的两个线程关系为 W(x,1);R(y,0) 与 W(y,1);R(x,0)。[符�
 [实际源码 Store Buffering](../Tests/Execution/StoreBuffering/README.md) 在同一公共模型中证明完整源码启动、Consistent、Complete、noMixedSizeRace、两次读到 0，以及跨位置 po/communication 环。它使用公共解释器和实际计算的因果关系；plain 事件顺序边界由 [PlainCausalityRules](../Common/PTX/PlainCausalityRules.lean) 的缺席证明导出。关系级测试仍单独保留，其手工 cause 不用作完整候选证据。该测试不认证其他指令/协议的语义对应。
 
 [SC 见证规范对应](../Common/PTX/FenceSCSpecification.lean)直接表示固定 PTX9.4 §8.9.3 的严格偏序、真实 SC fence 端点和 morally strong 配对比较义务。specification_iff_admitted_generator_closure 证明：一个关系满足该规范，当且仅当它是某个通过公共 SCStructure 的生成见证的闭包。SCStructure 不额外要求每条生成边的两端必须 morally strong；规范要求比较所有 morally strong 配对，并不排除其他 SC fence 之间的顺序。[SCWitnessRange](../Tests/MemoryModel/SCWitnessRange.lean)用不同 CTA 的两个 CTA-scope fence 检查该范围。ordinary_base_with_closed_sc、copy_base_with_closed_sc、integrated_base_with_closed_sc 和 integrated_cause_with_closed_sc 进一步证明：在实际普通/copy/mbarrier/WGMMA 基础关系以及最终计算的字节 cause 内，将 SC 生成关系替换为其闭包，关系完全相同。没有增加 Fence-SC/NTA 公理，也没有把最终字节 cause 假设为传递。该结论只认证所列 SC 关系的数学表示，不认证整套内存模型。
+
+
+ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接到实际指令：sm_75 为所有 lane 设置 checkAllLaneAddresses；sm_80 及以后目标沿用实际行地址供应者检查。实际解释器先检查全 lane 地址是否解析到本 CTA 的已分配 shared 字节，再执行原有供应者对齐、标量数据读取及集体协议。额外地址检查不产生内存事件、不读取数据、不消耗 Oracle，也不改变矩阵地址供应关系。decodeTargetedEntryBody_sm75_checked 证明任意成功的目标感知 body 解码保留该标记；evalLdMatrix_all_lane_address_provenance 证明任意成功指令在该目标规则下持有有效 shared 地址。该条件来自执行语义，不添加到 Kernel Pre。body-only 解码没有模块目标，调用方仍需证明其目标对应。
+
+[LdMatrixTarget](../Tests/Frontend/LdMatrixTarget.lean)检查完整模块解码的 sm_75/sm_80、x1/x2 组合；[LdMatrixUnusedRow](../Tests/Execution/LdMatrixUnusedRow.lean)检查同一未使用 global 操作数在 sm_80+ 规则下不阻碍实际片段读取、在 sm_75 规则下被拒绝，以及 sm_75 未分配 shared 地址的拒绝。这些是前端及实际解释器边界检查，不是新增应用 Kernel、完整合法候选或硬件执行证据。
+
+
+[BidirectionalProxySpecification](../Common/PTX/BidirectionalProxySpecification.lean)将双向 proxy/alias 关系显式列为九类路径，并证明 bidirectional_proxy_paths_iff：对任意传递 base，九类路径表示与当前 genericProxyLeg 分解在两个方向上相同。integrated_bidirectional_proxy_paths_iff 使用当前普通/copy/mbarrier/WGMMA 共用的真实 base，而非手工 cause。参考是固定 NVlabs/mixedproxy 的 alloy/ptx.als 路径组合；本证明复用当前实际端点字节及 fence guard，只认证路径分解与次序，没有独立认证这些 guard、方向性 tensormap fence、隐式完成规则或硬件包含关系。没有修改 proxy 或异步运行语义。

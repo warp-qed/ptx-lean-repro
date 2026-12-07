@@ -46,3 +46,9 @@ GitHub 当前树只保留有效源码、当前说明、固定来源和必要证�
 
 
 当前公共内存审核已验证 SC 生成边闭包在实际集成 base 层的表示等价性，以及完整严格 SC 偏序的见证范围对应。[Store Buffering](../Tests/Execution/StoreBuffering/README.md) 已从实际 PTX 源码启动，证明同一候选满足统一 Consistent、Complete、noMixedSizeRace 和两次读取为 0；同一图的跨位置 po/communication 环与 SC-per-location 同时成立。该符合性测试不计为新 Kernel。当前检查范围以 validation.json 为准，完整模型及逐定义语义对应仍未认证。
+
+
+当前 ldmatrix 目标规则已区分 sm_75 的全 lane 地址义务与 sm_80+ 的行供应者义务，并接入完整源码模块到实际解释器。已有 Ampere 源码目标及原 Pre/Post 不变；其证明复核及本批检查范围见 validation.json。其他公共语义、16 位机器计算、原生 ABI/描述符及可变 tensor-map 跨启动历史仍未全部完成。
+
+
+双向 proxy/alias 的九类路径表示已与当前 genericProxyLeg 分解建立双向数学等价，并使用真实集成 base；这完成路径分解这一项审核。各 fence guard、方向性与隐式完成分支及完整硬件对应仍待完成。

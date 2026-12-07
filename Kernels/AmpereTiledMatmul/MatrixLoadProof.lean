@@ -6,10 +6,10 @@ set_option maxHeartbeats 4000000
 
 def loadAInstruction : LdMatrixInstruction :=
   ⟨.four,false,.f16,.sharedCTA,⟨.register 15,0⟩,
-    fun i=>([43,44,45,46] : List Nat)[i.val]'(by exact i.isLt)⟩
+    (fun i=>([43,44,45,46] : List Nat)[i.val]'(by exact i.isLt)),false⟩
 def loadBInstruction : LdMatrixInstruction :=
   ⟨.two,false,.f16,.sharedCTA,⟨.register 16,0⟩,
-    fun i=>([47,48] : List Nat)[i.val]'(by exact i.isLt)⟩
+    (fun i=>([47,48] : List Nat)[i.val]'(by exact i.isLt)),false⟩
 
 theorem load_a_source_fetch : program[82]?=some ⟨none,.ldMatrix loadAInstruction⟩ := rfl
 theorem load_b_source_fetch : program[83]?=some ⟨none,.ldMatrix loadBInstruction⟩ := rfl

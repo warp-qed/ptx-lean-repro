@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.BidirectionalProxySpecification",
+        "Tests.Frontend.LdMatrixTarget",
         "Tests.MemoryModel.SCWitnessRange",
         "Tests.Execution.StoreBuffering.Proof",
         "Tests.MemoryModel.StoreBuffering",
@@ -1450,7 +1452,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "1d2346925405a02f08d0263fe5aa1691ef90df38a83a0a3043cc386ca1d3433d",
+      "source_sha256": "506006db0681c120f5f84ad61b99c70afdaba028c5b704caf302ca4123ecdd7b",
       "runtime_root_reachable": false
     },
     {
@@ -1832,6 +1834,15 @@
         "Common.PTX.MBarrierEffectOrderRules"
       ],
       "source_sha256": "dc9d35766697de7837ea405991fb90f6dd7506c7e9460c387e71613a83d66b84",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.BidirectionalProxySpecification",
+      "path": "Common/PTX/BidirectionalProxySpecification.lean",
+      "imports": [
+        "Common.PTX.WgmmaOrdering"
+      ],
+      "source_sha256": "770bbb2a8dc7e5bbddde622016f6eabea95afab86449a50974873b9ac29faf93",
       "runtime_root_reachable": false
     },
     {
@@ -2335,7 +2346,7 @@
         "Common.PTX.MatrixRegisterRules",
         "Common.PTX.MemoryAccessRules"
       ],
-      "source_sha256": "47ba2a0b3b64997a508af3733c9069ad66c66db7b186dc7f481072815a5fa7e2",
+      "source_sha256": "ababd72e08777b29faa68e0df3e146c9439138f333f43ae744595b283ef2429e",
       "runtime_root_reachable": false
     },
     {
@@ -2354,7 +2365,7 @@
         "Common.PTX.Memory",
         "Common.PTX.MmaMachine"
       ],
-      "source_sha256": "626fd946d789a18a3fdc039f5bef4eb4c6414d1a99e5e7b942fed84561c971bf",
+      "source_sha256": "60613981dc3ef4c234bc353e386646f5c91c4fa47c30d3a2655476051526c38a",
       "runtime_root_reachable": true
     },
     {
@@ -4101,7 +4112,7 @@
         "Frontend.Scalar",
         "Common.PTX.LdMatrixMachine"
       ],
-      "source_sha256": "3c6607057f3c41d731bfe9ab1eed3c81e797fc650f77ad5fd92d5bde93d4e890",
+      "source_sha256": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
       "runtime_root_reachable": false
     },
     {
@@ -4149,7 +4160,7 @@
         "Frontend.MatrixContext",
         "Common.PTX.Admission"
       ],
-      "source_sha256": "c47769f0f5d68697a16452da62dae2328b5ae88b0782c7faf1bdb1bcef8359e3",
+      "source_sha256": "bece36d21d2eddb8ce3e697b81757db4346b108da789d1fd1e8f60b869d2d2e1",
       "runtime_root_reachable": false
     },
     {
@@ -4178,7 +4189,7 @@
       "imports": [
         "Frontend.Parameters"
       ],
-      "source_sha256": "1da5820b71deb388fa6ffc2bfc78b92e1af3d3f17097afb68be808e635f7e1db",
+      "source_sha256": "b61386b7c3a9122d119633107cb6d5d1d73ae07d95c7dec3a3836f4f4146d21f",
       "runtime_root_reachable": false
     },
     {
@@ -5032,7 +5043,7 @@
         "Frontend.MatrixContext",
         "Kernels.AmpereTiledMatmul.Ptx"
       ],
-      "source_sha256": "11393215291d1f693186120f0bfbbc8b9f8ab48de6bec5870b97cb77dba0abe4",
+      "source_sha256": "5a75f73868ab95560fe935c51c62d36c0d696d64246e3a265ff3669f7c6a809a",
       "runtime_root_reachable": false
     },
     {
@@ -5134,7 +5145,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.CopyPublishProof"
       ],
-      "source_sha256": "752086108b6266dd6f5da4687ee036ebd963ae0b1aca1395050f403aace960c7",
+      "source_sha256": "815ec53c087b3678142fc27c23b9dca1c53a93a2d1c382d9b1d9655e45709f96",
       "runtime_root_reachable": false
     },
     {
@@ -5308,7 +5319,7 @@
         "Frontend.Module",
         "Kernels.AmpereTiledMatmul.SourceProof"
       ],
-      "source_sha256": "1aaf2a55dc36f12aaf5dc21f7cfd8358cfe2e2c5532ad05f211c70a5e3806efb",
+      "source_sha256": "90a246fc327ba2300852ba6d966b4ab6406d5e2afda64cb2f84cac25c6d88124",
       "runtime_root_reachable": false
     },
     {
@@ -6408,7 +6419,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.WitnessMatrixDataProof"
       ],
-      "source_sha256": "54cd21bbb3108b7abacf2df8728126af88dcd1808f819c09665ef0818006bffa",
+      "source_sha256": "f529a256159c0ebd12ac3f42d506761664c55a24c2e5a5a7b331aa49b6cd39e1",
       "runtime_root_reachable": false
     },
     {
@@ -6417,7 +6428,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.WitnessLoadAProof"
       ],
-      "source_sha256": "5621aafe7e0a454b19ba02be4910464978bcc738a468e73fe820e7e0ac4ac112",
+      "source_sha256": "56e9cc499f5d9205c23146627ca40c29a85c4874e4dcc8663fa200153991cf25",
       "runtime_root_reachable": false
     },
     {
@@ -7041,7 +7052,7 @@
         "Frontend.Module",
         "Kernels.Elementwise.SourceProof"
       ],
-      "source_sha256": "68766aab29a8626da3cd10d3b91ba94d30f178e461d499087899cb1b21b22fc5",
+      "source_sha256": "5ed63a6a26f6e4c49ecb9c173f90c1eadf07a50390f7d1f04b2e178dec56a71c",
       "runtime_root_reachable": false
     },
     {
@@ -7269,7 +7280,7 @@
         "Frontend.Module",
         "Kernels.FlashAttention.SourceProof"
       ],
-      "source_sha256": "1a918646b5d9d2d6e1493c9921b3b10ea743fb9ec0c078cdb21ed4423bbfc117",
+      "source_sha256": "3de68a70bdf5288230d89f31c3164fa438b3408f974dca38e071073e419a5347",
       "runtime_root_reachable": false
     },
     {
@@ -10022,7 +10033,7 @@
       "imports": [
         "Kernels.HopperMatmulParam.Kernel"
       ],
-      "source_sha256": "7061639f8a36ac809c886fce50e32ed91cb5df9c7d983ebb5022230807813ca7",
+      "source_sha256": "1a235fc0bbebbf07671e7234af73ea9a51dafa8768c911e2b7af35f5a83e83d2",
       "runtime_root_reachable": false
     },
     {
@@ -12751,7 +12762,7 @@
         "Kernels.MoECombine.Kernel",
         "Kernels.MoECombine.Ptx"
       ],
-      "source_sha256": "60fc6b3df1d012b94f42aee949e126bc98d41a15f44bdadc991f7ed579bbd6d1",
+      "source_sha256": "c481e57fafa440e3d85f7cae5ad5d73637293e0387c4ca70d86692729e216ebc",
       "runtime_root_reachable": false
     },
     {
@@ -13308,7 +13319,7 @@
         "Kernels.MoEExperts.Kernel",
         "Kernels.MoEExperts.Ptx"
       ],
-      "source_sha256": "52d2129c658ff1f01cf038e82a4d0fed15348afaa36e025e53f95e9aa97cced5",
+      "source_sha256": "4c0fea1d194645a03662fdb4ffb25aea6de28af02aac822201513e547d469cd1",
       "runtime_root_reachable": false
     },
     {
@@ -13939,7 +13950,7 @@
         "Kernels.MoERouting.Kernel",
         "Kernels.MoERouting.Ptx"
       ],
-      "source_sha256": "95e4ad738dc222f87232790860820f258e71f7affd15e1aead3584bf58606e8b",
+      "source_sha256": "fff4f3cc45dc33e9245125a64c02d830e63261189e3000d3a691980b878c97d5",
       "runtime_root_reachable": false
     },
     {
@@ -14145,7 +14156,7 @@
         "Frontend.Module",
         "Kernels.ScalarMatmul.SourceProof"
       ],
-      "source_sha256": "f7ef0d105625cf7cd8a004134e32e8678d115d0aa6e9657b87e15ec004abc92f",
+      "source_sha256": "812b1a0067a793ed4f537e583e6e9e6564c829c7807ec9bb478a2c604a308204",
       "runtime_root_reachable": false
     },
     {
@@ -14226,7 +14237,7 @@
         "Frontend.Module",
         "Kernels.SimpleMegakernel.SourceProof"
       ],
-      "source_sha256": "764729a7730c56398ea797df4461b3b77e3fe9285fd36d5490237bab4dc6172b",
+      "source_sha256": "d51140885aff8cde852b17c6901ac3b06860dcc312876eb069b0350f6c373ad4",
       "runtime_root_reachable": false
     },
     {
@@ -14295,7 +14306,7 @@
         "Frontend.Module",
         "Kernels.TwoThreadAdd.SourceProof"
       ],
-      "source_sha256": "dcec86731191eca95b04a754fd2cfc69b1fd2f57f82b1cc0b3dae9a314a41bed",
+      "source_sha256": "51cbd971be92f51984897d40e812133c2979e04ca0634ccadc915d7e1e3d99d8",
       "runtime_root_reachable": false
     },
     {
@@ -14381,7 +14392,7 @@
       "imports": [
         "Common.PTX"
       ],
-      "source_sha256": "6527eef87ce52839252858b37ea479760272a754c73f3bbf36a175a43450798a",
+      "source_sha256": "860716e396055b93cfe1f315081fbfbef00bf80e6de65c95d2cefbccb883f238",
       "runtime_root_reachable": false
     },
     {
@@ -14576,7 +14587,7 @@
       "imports": [
         "Common.PTX.LdMatrixDataRules"
       ],
-      "source_sha256": "417c6022c8a8714a6df7f947a2b74b2a5f130df46edd49e3cc78f9905f4fbd13",
+      "source_sha256": "01b2e5bc265a9d61ebca384e18f7b853d942d750642a017d3b76e8eec8f7eeb5",
       "runtime_root_reachable": false
     },
     {
@@ -14684,7 +14695,7 @@
         "Frontend.Launch",
         "Tests.Execution.StoreBuffering.ConsistencyProof"
       ],
-      "source_sha256": "ff921e17e1f0caeb6ed9617a32b02d0a6465cb16ea42649b13f8501fa3283fb7",
+      "source_sha256": "ad95a6cf27323b1b2e9bfbb2f42981c40d3a4ce66ca74e75c01e5e2eab021d48",
       "runtime_root_reachable": false
     },
     {
@@ -14827,6 +14838,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Frontend.LdMatrixTarget",
+      "path": "Tests/Frontend/LdMatrixTarget.lean",
+      "imports": [
+        "Frontend.Module"
+      ],
+      "source_sha256": "927020dd611abc32607658fe3f2c26c4e4cf2a004ec635da306018d2874e1001",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Frontend.Lexical",
       "path": "Tests/Frontend/Lexical.lean",
       "imports": [
@@ -14886,7 +14906,7 @@
       "imports": [
         "Frontend.Module"
       ],
-      "source_sha256": "ba840cd785f1b0638f9f8030c4cdfbe1a4f4ecfd4147a7bbfcce9877b4e2c05c",
+      "source_sha256": "fbcb90e7f43423eec8b9ddfb2c91d7c5164107b1154facb267110742068471d8",
       "runtime_root_reachable": false
     },
     {

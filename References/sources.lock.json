@@ -154,6 +154,39 @@
       "revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
       "sha256": "5e3bd5b0bd4575aee82ab514ab7a05b89ca8ff8de7aa16f5d281e077d5c6ab57",
       "role": "adapted stable lexical parameter helpers; no upstream machine, ISA 9.5 grammar or launch assumptions"
+    },
+    {
+      "name": "TensorLean/TensorLean",
+      "revision": "2f70cfcd6bdf9ef804e23318dd339e2d5136addd",
+      "url": "https://github.com/TensorLean/TensorLean",
+      "role": "Independent framework read-only comparison of element-granular operational memory, opaque tensor maps and matrix layouts. Not SFTensor v1 author artifacts. No implementation imported.",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        },
+        {
+          "path": "lean-toolchain",
+          "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+        },
+        {
+          "path": "lean/PtxSem/Semantics/Memory.lean",
+          "sha256": "03f41129f1c238ac1e03effe6cd878f8951fe4af8cd06f3fc37c19da3e9ac7ac"
+        },
+        {
+          "path": "lean/PtxSem/Semantics/Tma.lean",
+          "sha256": "a7adcc2ce83232456668eab53948667af034c55edff9bcc0d55f13c393fcde76"
+        },
+        {
+          "path": "lean/PtxSem/Semantics/ThreadStep.lean",
+          "sha256": "e249cfc699d59d9aa9b35af44cd49ac2106765845de5abac6113ff0f02a6ffef"
+        },
+        {
+          "path": "lean/PtxSem/Semantics/MmaLayout.lean",
+          "sha256": "2570d11b78ec3e94e967e450da7516eb72482610be4bc68ca08c2b37eb5e6430"
+        }
+      ]
     }
   ]
 }

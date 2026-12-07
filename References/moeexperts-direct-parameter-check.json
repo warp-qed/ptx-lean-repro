@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T13:44:18.763055+00:00",
+  "verified_at_utc": "2026-12-07T15:09:15.165280+00:00",
   "kernel": "MoEExperts",
   "entry": "Kernels/MoEExperts/Certificate.lean",
   "conclusions": {
@@ -60,8 +60,8 @@
     "Common/PTX/Instruction.lean": "da43f767233acdc36ce4bc1d76d8b297d624e0236da86c0ab10d4e1e5d751913",
     "Common/PTX/IntegerConversion.lean": "ca297edcd06605bd2e21955e23d3fe1c0be5670d478003cb39eccbf5d06a2a0e",
     "Common/PTX/Launch.lean": "594d181ddc743728a782695add860818aa9d43970efca6c82ffec113a9d45f9b",
-    "Common/PTX/LdMatrixDataRules.lean": "47ba2a0b3b64997a508af3733c9069ad66c66db7b186dc7f481072815a5fa7e2",
-    "Common/PTX/LdMatrixMachine.lean": "626fd946d789a18a3fdc039f5bef4eb4c6414d1a99e5e7b942fed84561c971bf",
+    "Common/PTX/LdMatrixDataRules.lean": "ababd72e08777b29faa68e0df3e146c9439138f333f43ae744595b283ef2429e",
+    "Common/PTX/LdMatrixMachine.lean": "60613981dc3ef4c234bc353e386646f5c91c4fa47c30d3a2655476051526c38a",
     "Common/PTX/LdMatrixProtocol.lean": "c43f11916ed6384702b043a85c7b34dd4df8bbc5f0fadba6c6f112abd1514633",
     "Common/PTX/LdMatrixTypes.lean": "df0b12a2d1c9376fdbd8710527cd4e16ab1f2afa55254987104a9879fa83397c",
     "Common/PTX/LoadSourceRules.lean": "f995c85e3e524a99962b1ec9b1f74c7a2dcad35fe0ed32fcfcb2d3db72d00756",
@@ -161,7 +161,7 @@
     "Frontend/IntegerConversion.lean": "1c45081cf42f4664cf6838c9153c624332bdb8753a4e04b7709f6a505e5e5e33",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
     "Frontend/MBarrier.lean": "9732f8a8d392bc5d681a5863e010b4100b673370a9fab7afcc7320f9ba58115d",
-    "Frontend/Matrix.lean": "3c6607057f3c41d731bfe9ab1eed3c81e797fc650f77ad5fd92d5bde93d4e890",
+    "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
     "Frontend/Memory.lean": "02fce894e39769145bf548b60c00b5535ce0736567c2424fc2775756a016c266",
     "Frontend/Operands.lean": "af84b36af5e12a0c8ffea6d10e7bcc16bab11400bb3d3ab861c43508db6eadae",
     "Frontend/Parameters.lean": "709f76f763a7d9fbdc7115059f5f08af5e3fd933563219a1083e56e76e9946a9",

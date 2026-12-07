@@ -12,12 +12,34 @@ structure LdMatrixInstruction where
   space : AddressSpace
   address : MemoryOperand
   destination : Fin count.registers → Register
+  /-- sm_75 requires a valid shared address in every lane, including lanes
+  that do not supply a row. Modern targets require only the actual suppliers.
+  Whole-module decoding derives this flag from the declared target. -/
+  checkAllLaneAddresses : Bool := false
 
 namespace MachineState
+
+/-- Validate the otherwise unused address operands required on sm_75.
+This emits no memory operation, reads no bytes and consumes no Oracle query.
+Supplier alignment and all actual scalar reads remain checked below. -/
+def checkLdMatrixAllLaneAddress (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
+    (spec : LdMatrixInstruction) : Except MachineFault Unit := do
+  if spec.checkAllLaneAddresses then
+    let raw ← s.memoryPointer geometry thread spec.address
+    let row ← match environment.addressing.resolve (geometry.threadId thread) spec.space raw with
+      | some row => pure row
+      | none => throw (.memory "unresolved ldmatrix all-lane address")
+    if row.space != .shared (geometry.threadId thread).cta then
+      throw (.memory "ldmatrix all-lane address must belong to the executing CTA")
+    if (environment.layout row).isNone then
+      throw (.memory "unallocated ldmatrix all-lane address")
+
 
 noncomputable def evalLdMatrix (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment)
     (oracle : Oracle) (spec : LdMatrixInstruction) : Except MachineFault MachineState := do
+  checkLdMatrixAllLaneAddress s geometry thread environment spec
   if !spec.format.isHalf then throw (.memory "m8n8 half-word interpretation requires f16/bf16")
   if spec.space != .generic && spec.space != .sharedCTA then
     throw (.memory "ldmatrix requires shared::cta or generic shared addressing")

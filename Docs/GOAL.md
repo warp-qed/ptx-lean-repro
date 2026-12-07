@@ -18,3 +18,9 @@
 完整模型、完整规范对应和作者源码范围对应仍未完成。检查范围与未完成项以 STATUS.md、NEXT_PHASE.md 和 validation.json 为准。
 
 每120分钟汇报实际进度；Lean仅在hina的隔离项目运行，合计最多20CPU、200GiB，每模块1800秒。相关修改合批，默认针对性检查，重要整合时再扩大范围。
+
+
+当前 ldmatrix 目标规则已区分 sm_75 的全 lane 地址义务与 sm_80+ 的行供应者义务，并接入完整源码模块到实际解释器。已有 Ampere 源码目标及原 Pre/Post 不变；其证明复核及本批检查范围见 validation.json。其他公共语义、16 位机器计算、原生 ABI/描述符及可变 tensor-map 跨启动历史仍未全部完成。
+
+
+双向 proxy/alias 的九类路径表示已与当前 genericProxyLeg 分解建立双向数学等价，并使用真实集成 base；这完成路径分解这一项审核。各 fence guard、方向性与隐式完成分支及完整硬件对应仍待完成。

@@ -85,6 +85,7 @@ theorem b_data_valid (p : Params) (c : ActiveInput p) (tail : Oracle)
     rfl
   · exact b_data_access p c tail slice s query
   · rfl
+  · rfl
 
 theorem eval_b_matrix (p : Params) (c : ActiveInput p) (tail : Oracle)
     (slice : Fin (p.k.toNat/16)) (s : MachineState) (query : s.query=15+26*slice.val)
