@@ -14,10 +14,18 @@ structure SequentialStage where
 def SequentialStage.globalByte (stage : SequentialStage) (byte : PhysicalByte) : Prop :=
   ∃ device offset, stage.memory.layout ⟨.global device,offset⟩=some byte
 
+/-- Parameter storage belongs to this launch even when generic/global
+addresses alias it. A new host argument image is not persistent global data. -/
+def SequentialStage.entryParameterByte (stage : SequentialStage) (byte : PhysicalByte) : Prop :=
+  ∃ offset, stage.memory.layout
+    ⟨.kernelParam stage.geometry.launch.device stage.geometry.launch.grid,offset⟩=some byte
+
 noncomputable def SequentialStage.input (stage : SequentialStage)
     (incoming : InitialMemory) : InitialMemory := by
   classical
-  exact fun byte=>if stage.globalByte byte then incoming byte else stage.privateInitial byte
+  exact fun byte=>
+    if stage.entryParameterByte byte then stage.privateInitial byte
+    else if stage.globalByte byte then incoming byte else stage.privateInitial byte
 
 noncomputable def SequentialStage.launch (stage : SequentialStage)
     (incoming : InitialMemory) : KernelLaunch :=
@@ -63,16 +71,25 @@ structure SequentialExecution (stages : List SequentialStage)
 
 theorem SequentialStage.input_global (stage : SequentialStage) (incoming : InitialMemory)
     (device : Nat) (offset : BitVec 64) (byte : PhysicalByte)
-    (resolved : stage.memory.layout ⟨.global device,offset⟩=some byte) :
+    (resolved : stage.memory.layout ⟨.global device,offset⟩=some byte)
+    (notParameter : ¬stage.entryParameterByte byte) :
     (stage.launch incoming).initial byte=incoming byte := by
   classical
-  simp only [launch,input,ite_eq_left (show stage.globalByte byte from ⟨device,offset,resolved⟩)]
+  simp only [launch,input,if_neg notParameter,
+    if_pos (show stage.globalByte byte from ⟨device,offset,resolved⟩)]
+
+theorem SequentialStage.input_parameter (stage : SequentialStage) (incoming : InitialMemory)
+    (byte : PhysicalByte) (parameter : stage.entryParameterByte byte) :
+    (stage.launch incoming).initial byte=stage.privateInitial byte := by
+  classical
+  simp only [launch,input,if_pos parameter]
 
 theorem SequentialStage.input_private (stage : SequentialStage) (incoming : InitialMemory)
     (byte : PhysicalByte) (privateByte : ¬stage.globalByte byte) :
     (stage.launch incoming).initial byte=stage.privateInitial byte := by
   classical
-  simp only [launch,input,ite_eq_right privateByte]
+  simp only [launch,input,if_neg privateByte]
+  split <;> rfl
 
 theorem SequentialPlan.tail {stage : SequentialStage} {rest : List SequentialStage}
     (plan : SequentialPlan (stage::rest)) : SequentialPlan rest := by
@@ -92,12 +109,13 @@ theorem SequentialPlan.global_handoff {first second : SequentialStage}
     {rest : List SequentialStage} (plan : SequentialPlan (first::second::rest))
     (initial : InitialMemory) (head : ObservedExecution (first.launch initial))
     (device : Nat) (offset : BitVec 64) (byte : PhysicalByte)
-    (resolved : first.memory.layout ⟨.global device,offset⟩=some byte) :
+    (resolved : first.memory.layout ⟨.global device,offset⟩=some byte)
+    (notParameter : ¬second.entryParameterByte byte) :
     (second.launch head.observe).initial byte=head.observed byte := by
   have layout:= (plan.2.2 first (by simp) second (by simp)).2 device offset
   have secondResolved : second.memory.layout ⟨.global device,offset⟩=some byte :=
     layout.symm.trans resolved
-  rw [second.input_global head.observe device offset byte secondResolved]
+  rw [second.input_global head.observe device offset byte secondResolved notParameter]
   exact head.observe_allocated device offset byte resolved
 
 /-- Specifications are proof obligations for the unchanged actual stage;
@@ -163,6 +181,7 @@ theorem SequentialDerivation.correctness_and_nonvacuity
     derivation.nonvacuity plan initial hpre⟩
 
 #print axioms SequentialStage.input_global
+#print axioms SequentialStage.input_parameter
 #print axioms SequentialStage.input_private
 #print axioms SequentialPlan.tail
 #print axioms SequentialPlan.tensormap_rejected

@@ -2,6 +2,7 @@ import Common.PTX.Consistency
 namespace PTX.Model
 def legacyOpcodeReason (length : Nat) : Opcode → Option String
   | .registerMemory _ | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
+  | .addressConversion _ => some "general cvta is outside this historical capability boundary"
   | .cvtaParam _ => some "cvta.param is not part of this historical admission boundary"
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -56,6 +57,7 @@ theorem legacy_supported_still_supported (length : Nat) (opcode : Opcode)
   cases opcode with
   | registerMemory spec=>simp_all [legacyOpcodeReason]
   | vectorLoad spec | vectorStore spec=>simp_all [legacyOpcodeReason]
+  | addressConversion spec=>simp [legacyOpcodeReason] at old
   | cvtaParam spec=>simp [legacyOpcodeReason] at old
   | bulkCopy spec=>simp [legacyOpcodeReason] at old
   | copyMBarrier spec=>simp [legacyOpcodeReason] at old
@@ -92,6 +94,7 @@ fences were connected. Shared scalar and ordinary-memory form validators
 follow the current profile; this is not a frozen copy of every old gate. -/
 def bulkIntegratedOpcodeReason (length : Nat) : Opcode → Option String
   | .registerMemory _ | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
+  | .addressConversion _ => some "general cvta is outside this historical capability boundary"
   | .cvtaParam _ => some "cvta.param is not part of this historical admission boundary"
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -145,6 +148,7 @@ theorem bulk_integrated_supported_still_supported (length : Nat) (opcode : Opcod
   cases opcode with
   | registerMemory spec=>simp_all [bulkIntegratedOpcodeReason]
   | vectorLoad spec | vectorStore spec=>simp_all [bulkIntegratedOpcodeReason]
+  | addressConversion spec=>simp [bulkIntegratedOpcodeReason] at old
   | cvtaParam spec=>simp [bulkIntegratedOpcodeReason] at old
   | proxyFence spec=>cases spec <;> simp_all [bulkIntegratedOpcodeReason,foundationOpcodeReason]
   | _=>exact old

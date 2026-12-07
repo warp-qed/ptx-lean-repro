@@ -1,5 +1,6 @@
 import Common.PTX.VectorMemoryRules
 import Common.PTX.RegisterMemoryRules
+import Common.PTX.AddressConversionRules
 import Common.PTX.ProxyFenceUnifiedFrameRules
 import Common.PTX.BulkUnifiedFrameRules
 import Common.PTX.Admission
@@ -434,6 +435,9 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
   cases opcode with
   | scalar opcode => exact evalScalar_events_extend s next geometry thread profile O opcode h
   | cvtaParam spec => exact evalCvtaParam_events_extend s next geometry thread environment spec h
+  | addressConversion spec =>
+      refine ⟨[],?_⟩
+      simpa only [List.append_nil] using (evalAddressConversion_control_frame s next geometry thread environment spec h).2.2.2.2
   | load spec => exact evalLoad_events_extend s next geometry thread environment O spec h
   | store spec => exact evalStore_events_extend s next geometry thread environment spec h
   | registerMemory spec =>

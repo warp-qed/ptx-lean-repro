@@ -9,7 +9,7 @@ import Frontend.CTABarrier
 import Frontend.Fence
 import Frontend.Shuffle
 import Frontend.Predicate
-import Frontend.CvtaParam
+import Frontend.AddressConversion
 
 namespace PTX.Model.Source
 
@@ -215,7 +215,7 @@ def decodeScalarAtomic (env : OperandEnvironment) (opcode : String)
 noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
     (opcode : String) (operands : List PTX.Syntax.Operand) : M Opcode :=
   match opcodeTokens opcode with
-  | "cvta" :: _ => decodeCvtaParamOpcode env opcode operands
+  | "cvta" :: _ => decodeAddressConversionOpcode env opcode operands
   | "setp" :: _ => decodeSetpOpcode env opcode operands
   | "selp" :: _ => decodeSelpOpcode env opcode operands
   | "ld" :: _ | "st" :: _ => decodeEntryOrdinaryMemory env opcode operands

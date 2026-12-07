@@ -10,9 +10,9 @@
 
 | 固定规范位置 | 当前形式与实现 | 代表检查 | 已知差异或未完成项 |
 | --- | --- | --- | --- |
-| §8.2、§8.3，字节与状态空间 | [Address](Common/PTX/Address.lean)、[Addressing](Common/PTX/Addressing.lean)、[Memory](Common/PTX/Memory.lean)：虚实地址、generic 窗口、空间所有者、对齐/范围/分配检查 | [OrdinarySpaces](Tests/MemoryModel/OrdinarySpaces.lean) | 普通访存/atom/cvta地址声明类型已检查；全架构地址转换/窗口及完整module/ABI验证未完成；这些定义不等于接入全部 cvta 等源码指令。 |
+| §8.2、§8.3，字节与状态空间 | [Address](Common/PTX/Address.lean)、[Addressing](Common/PTX/Addressing.lean)、[Memory](Common/PTX/Memory.lean)：虚实地址、generic 窗口、空间所有者、对齐/范围/分配检查 | [OrdinarySpaces](Tests/MemoryModel/OrdinarySpaces.lean) | 普通访存/atom/cvta地址声明类型已检查；全架构地址转换/窗口及完整module/ABI验证未完成；通用cvta的global/const/local/sharedCTA/generic双向形式及参数逆转换已连接；cluster转换与完整模块storage声明仍拒绝。 |
 | §9.7.10.8、§9.7.10.11，普通 ld/st | 标量整数/raw 1/2/4/8B 与 f32/f64；[Memory](Common/PTX/Memory.lean)、[Frontend/Memory](Frontend/Memory.lean) | [Memory frontend](Tests/Frontend/Memory.lean)、[MemoryDataRules](Common/PTX/MemoryDataRules.lean) | 普通 v2/v4 与受限 v8 已接入；较宽PTX 寄存器扩展/截断、sink、b128 及其他 packed 分解仍未完成；volatile、acquire/release、只读空间等由实际形式检查限制。 |
-| §9.7 标量、谓词与控制流 | [Arithmetic](Common/PTX/Arithmetic.lean)、[Instruction](Common/PTX/Instruction.lean)、[Machine](Common/PTX/Machine.lean)、[Frontend/Scalar](Frontend/Scalar.lean)、[Frontend/Predicate](Frontend/Predicate.lean) | [Scalar](Tests/Frontend/Scalar.lean)、[RealPredicate](Tests/Execution/RealPredicate.lean) | 当前准入主要为16/32/64位整数及列明的精确实数形式；声明类型按Table26检查，整数neg/abs/not入口已连接；未知格式/FTZ/饱和等不会静默剥离。不是全部算术指令支持声明。 |
+| §9.7 标量、谓词与控制流 | [Arithmetic](Common/PTX/Arithmetic.lean)、[Instruction](Common/PTX/Instruction.lean)、[Machine](Common/PTX/Machine.lean)、[Frontend/Scalar](Frontend/Scalar.lean)、[Frontend/Predicate](Frontend/Predicate.lean) | [Scalar](Tests/Frontend/Scalar.lean)、[RealPredicate](Tests/Execution/RealPredicate.lean) | 当前准入主要为16/32/64位整数及列明的精确实数形式；声明类型按Table26检查，整数neg/abs/not入口已连接；声明类型按Table26检查，整数neg/abs/not入口已连接；未知格式/FTZ/饱和等不会静默剥离。不是全部算术指令支持声明。 |
 | §9.7.10.24，cvt | [IntegerConversion](Common/PTX/IntegerConversion.lean)、[Frontend/IntegerConversion](Frontend/IntegerConversion.lean)：16/32/64位整型扩展/截断 | [IntegerConversion](Tests/Execution/IntegerConversion.lean) | 浮点转换、饱和与其他未表示形式仍拒绝；真实数值舍入未建立。 |
 | §9.7.15.5，atom | [Atomic](Common/PTX/Atomic.lean)、[AtomicDataRules](Common/PTX/AtomicDataRules.lean)：标量整型操作、实际 RMW 读写 | [RMWCommunication](Tests/MemoryModel/RMWCommunication.lean)、[SimpleMegakernel](Kernels/SimpleMegakernel/README.md) | 浮点/packed/vector 原子与完整 red 不在当前准入范围；合法类型/操作组合仍须通过形式检查。 |
 | §8.2.4–§8.2.5，vector/packed 访问 | [VectorMemory](Common/PTX/VectorMemory.lean)、[VectorMemoryRules](Common/PTX/VectorMemoryRules.lean)：整条向量对齐/范围检查、逐标量事件、显式分量排列；统一源码/准入/step/寄存器足迹/clock 接入 | [Vector frontend](Tests/Frontend/VectorMemory.lean)、[Vector execution](Tests/Execution/VectorMemory.lean) | 当前接入非sink、互异目的寄存器的v2/v4、32位v8；整数/raw分量支持16/32/64位较宽声明寄存器；32B 形式限定 global 和 PTX8.8/sm100。整数/raw较宽声明寄存器接入RegisterMemory；sink、b128及其他packed操作仍缺失。 |
@@ -46,3 +46,5 @@
 论文明确省略 NTA / Fence-SC 公理，不因此省略 sc 同步关系。ISA 中而当前未实现的指令/协议、完整 target/module/ABI 校验及参数解释缺口另外记录；编译通过不认证这些差异。作者源码身份、UB-freedom 与硬件/编译器假设见 [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md)。
 
 本轮较宽声明寄存器传输、整条entry的访存/标量/地址/atomic声明类型检查及整数一元入口见[实现复核](References/reviews/declared-register-memory-and-source-types.md)。
+
+通用cvta及顺序参数global别名优先级修复见[实现复核](References/reviews/address-conversion-and-sequential-parameters.md)和[逐源码检查记录](References/address-conversion-and-sequential-parameters-check.json)。TMA跨launch例外仍未补齐，顺序接口继续显式拒绝。

@@ -105,6 +105,7 @@ theorem evalOpcode_pc (s next : MachineState) (geometry : LaunchGeometry)
   cases opcode with
   | scalar op=>exact (evalScalar_control_frame s next geometry thread profile oracle op h).1
   | cvtaParam spec=>exact (evalCvtaParam_control_frame s next geometry thread environment spec h).1
+  | addressConversion spec=>exact (evalAddressConversion_control_frame s next geometry thread environment spec h).1
   | load spec=>
     obtain ⟨value,answer,pc,rest⟩:=evalLoad_state_frame s next geometry thread environment oracle spec h
     exact pc

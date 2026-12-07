@@ -1,3 +1,6 @@
+import Tests.Execution.SequentialParameters
+import Tests.Execution.AddressConversion
+import Tests.Frontend.AddressConversion
 import Tests.Frontend.ScalarRegisterTypes
 import Tests.Frontend.OperandRegisterTypes
 import Tests.Frontend.MemoryRegisterTypes

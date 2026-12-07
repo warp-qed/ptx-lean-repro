@@ -74,10 +74,23 @@ def decodeSourceEntryABI (header : PTXModuleHeader) (globals : List ExternShared
     | .instruction _ opcode operands=>
       if (opcodeTokens opcode).head?=some "cvta" then
         match operands with
-        | [_,.symbol name]=>
-          if (regMatches classes 0 name.toList).isEmpty then
-            unless parameters.any (fun parameter=>parameter.name==name) do
-              throw "cvta.param source symbol must name an actual entry parameter"
+        | [_,source]=>
+          let name:=match source with
+            | .symbol name | .offset _ (.symbol name) _=>some name
+            | _=>none
+          if let some name:=name then
+            if (regMatches classes 0 name.toList).isEmpty then
+              let space←match opcodeTokens opcode with
+                | ["cvta",space,_]=>pure space
+                | _=>throw "generic-to-space cvta requires a declared register source"
+              if space="param" ∨ space="param::entry" then
+                unless parameters.any (fun parameter=>parameter.name==name) do
+                  throw "cvta.param source symbol must name an actual entry parameter"
+              else if space="shared" ∨ space="shared::cta" then
+                unless globals.any (fun declaration=>declaration.name==name) do
+                  throw "cvta.shared source symbol must name declared shared storage"
+              else
+                throw "cvta storage symbol has no connected module declaration"
         | _=>pure ()
     | _=>pure ()
   let layout←parameterLayoutFromSymbols parameters symbols header.addressWidth

@@ -33,7 +33,7 @@ theorem routing_frame_buffer (cfg : Config) (profile : MachineProfile) (valid : 
     scores0 scores1 admittedPre e consistent complete cfg.arena.device
     (BitVec.ofNat 64 ((cfg.arena.pointer buffer).toNat+delta.val)) ⟨allocation buffer,delta.val⟩ resolved notRoute
   exact preserved.trans (stage_input_buffer_byte (routing cfg profile) cfg.arena valid.arenaValid
-    (routing_global_layout cfg profile) incoming buffer delta)
+    (routing_global_layout cfg profile) (routing_parameter_allocation cfg profile) incoming buffer delta)
 
 theorem routing_contract (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid)
     (scores0 scores1 : Fin cfg.arena.n.toNat → ℝ)

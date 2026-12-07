@@ -1,5 +1,6 @@
 import Common.PTX.Atomic
 import Common.PTX.CvtaParam
+import Common.PTX.AddressConversion
 import Common.PTX.ProxyFenceMachine
 import Common.PTX.Shuffle
 import Common.PTX.MBarrierMachine
@@ -33,6 +34,7 @@ respective modules; it is not a claim of full instruction coverage. -/
 inductive Opcode where
   | scalar (opcode : ScalarOpcode)
   | cvtaParam (spec : CvtaParamInstruction)
+  | addressConversion (spec : AddressConversionInstruction)
   | load (spec : ScalarLoad)
   | store (spec : ScalarStore)
   | vectorLoad (spec : VectorLoad)
@@ -95,6 +97,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
     Opcode → Except MachineFault MachineState
   | .scalar opcode => s.evalScalar geometry thread profile oracle opcode
   | .cvtaParam spec => s.evalCvtaParam geometry thread environment spec
+  | .addressConversion spec => s.evalAddressConversion geometry thread environment spec
   | .load spec => s.evalLoad geometry thread environment oracle spec
   | .store spec => s.evalStore geometry thread environment spec
   | .vectorLoad spec => s.evalVectorLoad geometry thread environment oracle spec

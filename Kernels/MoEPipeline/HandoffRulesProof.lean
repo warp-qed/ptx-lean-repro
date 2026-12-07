@@ -7,6 +7,40 @@ set_option maxRecDepth 32768
 def StageHasArena (stage : SequentialStage) (arena : Arena) : Prop :=
   ∀ device offset,stage.memory.layout ⟨.global device,offset⟩=arena.globalLayout ⟨.global device,offset⟩
 
+def StageParametersPrivate (stage : SequentialStage) : Prop :=
+  ∀ device grid offset byte,
+    stage.memory.layout ⟨.kernelParam device grid,offset⟩=some byte → byte.allocation=3
+
+theorem routing_parameter_allocation (cfg : Config) (profile : MachineProfile) :
+    StageParametersPrivate (routing cfg profile) := by
+  intro device grid offset byte resolved
+  simp only [routing,routingStage,MoERouting.memory] at resolved
+  split at resolved
+  · exact congrArg PhysicalByte.allocation (Option.some.inj resolved).symm
+  · cases resolved
+
+theorem experts_parameter_allocation (cfg : Config) (profile : MachineProfile) :
+    StageParametersPrivate (experts cfg profile) := by
+  intro device grid offset byte resolved
+  simp only [experts,expertStage,MoEExperts.memory] at resolved
+  split at resolved
+  · exact congrArg PhysicalByte.allocation (Option.some.inj resolved).symm
+  · cases resolved
+
+theorem combine_parameter_allocation (cfg : Config) (profile : MachineProfile) :
+    StageParametersPrivate (combine cfg profile) := by
+  intro device grid offset byte resolved
+  simp only [combine,combineStage,MoECombine.memory] at resolved
+  split at resolved
+  · exact congrArg PhysicalByte.allocation (Option.some.inj resolved).symm
+  · cases resolved
+
+theorem stage_buffer_not_parameter (stage : SequentialStage)
+    (privateParameters : StageParametersPrivate stage) (buffer : Buffer)
+    (offset : Nat) : ¬stage.entryParameterByte ⟨allocation buffer,offset⟩ := by
+  rintro ⟨parameterOffset,resolved⟩
+  exact allocation_not_parameter buffer (privateParameters _ _ _ _ resolved)
+
 theorem stage_buffer_resolved (stage : SequentialStage) (arena : Arena) (valid : arena.Valid)
     (same : StageHasArena stage arena) (buffer : Buffer) (delta : Fin (arena.byteLength buffer)) :
     stage.memory.layout ⟨.global arena.device,BitVec.ofNat 64 ((arena.pointer buffer).toNat+delta.val)⟩=
@@ -15,12 +49,13 @@ theorem stage_buffer_resolved (stage : SequentialStage) (arena : Arena) (valid :
   exact arena.layout_buffer_byte valid buffer delta.val delta.isLt
 
 theorem stage_input_buffer_byte (stage : SequentialStage) (arena : Arena) (valid : arena.Valid)
-    (same : StageHasArena stage arena) (incoming : InitialMemory)
+    (same : StageHasArena stage arena) (privateParameters : StageParametersPrivate stage) (incoming : InitialMemory)
     (buffer : Buffer) (delta : Fin (arena.byteLength buffer)) :
     (stage.launch incoming).initial ⟨allocation buffer,delta.val⟩=incoming ⟨allocation buffer,delta.val⟩:=
   stage.input_global incoming arena.device
     (BitVec.ofNat 64 ((arena.pointer buffer).toNat+delta.val)) ⟨allocation buffer,delta.val⟩
     (stage_buffer_resolved stage arena valid same buffer delta)
+    (stage_buffer_not_parameter stage privateParameters buffer delta.val)
 
 theorem stage_parameter_private (stage : SequentialStage) (arena : Arena)
     (same : StageHasArena stage arena) (offset : Nat) : ¬stage.globalByte ⟨3,offset⟩:=by
@@ -39,11 +74,11 @@ theorem stage_input_parameter (stage : SequentialStage) (arena : Arena)
 
 theorem actual_buffer_handoff (first second : SequentialStage) (arena : Arena) (valid : arena.Valid)
     (firstArena : StageHasArena first arena) (secondArena : StageHasArena second arena)
-    (initial : InitialMemory) (head : ObservedExecution (first.launch initial))
+    (secondParameters : StageParametersPrivate second) (initial : InitialMemory) (head : ObservedExecution (first.launch initial))
     (buffer : Buffer) (delta : Fin (arena.byteLength buffer)) :
     (second.launch head.observe).initial ⟨allocation buffer,delta.val⟩=
       head.observed ⟨allocation buffer,delta.val⟩:=by
-  rw [stage_input_buffer_byte second arena valid secondArena head.observe buffer delta]
+  rw [stage_input_buffer_byte second arena valid secondArena secondParameters head.observe buffer delta]
   exact head.observe_allocated arena.device
     (BitVec.ofNat 64 ((arena.pointer buffer).toNat+delta.val)) ⟨allocation buffer,delta.val⟩
     (stage_buffer_resolved first arena valid firstArena buffer delta)
@@ -61,6 +96,10 @@ theorem combine_input_parameter (cfg : Config) (profile : MachineProfile) (incom
   stage_input_parameter (combine cfg profile) cfg.arena (combine_global_layout cfg profile) incoming
     32 (MoECombine.parameterByte (combineParams cfg)) (fun b=>privateABI_byte _ _ b) byte
 
+#print axioms routing_parameter_allocation
+#print axioms experts_parameter_allocation
+#print axioms combine_parameter_allocation
+#print axioms stage_buffer_not_parameter
 #print axioms stage_buffer_resolved
 #print axioms stage_input_buffer_byte
 #print axioms stage_parameter_private

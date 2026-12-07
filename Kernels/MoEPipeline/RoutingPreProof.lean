@@ -64,7 +64,7 @@ theorem routing_pre (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid
       change 4*i.val+byte.val<4*cfg.arena.n.toNat
       have hi : i.val<cfg.arena.n.toNat:=i.isLt;have hb:=byte.isLt;omega
     have transfer : (routing cfg profile).input incoming ⟨0,4*i.val+byte.val⟩=incoming ⟨0,4*i.val+byte.val⟩:=
-      stage_input_buffer_byte (routing cfg profile) cfg.arena valid.arenaValid (routing_global_layout cfg profile)
+      stage_input_buffer_byte (routing cfg profile) cfg.arena valid.arenaValid (routing_global_layout cfg profile) (routing_parameter_allocation cfg profile)
         incoming 0 ⟨4*i.val+byte.val,bound⟩
     exact transfer.trans (pre.score0 i byte)
   · intro i byte
@@ -72,7 +72,7 @@ theorem routing_pre (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid
       change 4*i.val+byte.val<4*cfg.arena.n.toNat
       have hi : i.val<cfg.arena.n.toNat:=i.isLt;have hb:=byte.isLt;omega
     have transfer : (routing cfg profile).input incoming ⟨1,4*i.val+byte.val⟩=incoming ⟨1,4*i.val+byte.val⟩:=
-      stage_input_buffer_byte (routing cfg profile) cfg.arena valid.arenaValid (routing_global_layout cfg profile)
+      stage_input_buffer_byte (routing cfg profile) cfg.arena valid.arenaValid (routing_global_layout cfg profile) (routing_parameter_allocation cfg profile)
         incoming 1 ⟨4*i.val+byte.val,bound⟩
     exact transfer.trans (pre.score1 i byte)
   · rw [routing_arena]

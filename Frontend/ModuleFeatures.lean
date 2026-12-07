@@ -37,7 +37,9 @@ def validateSourceInstructionFeatures (header : PTXModuleHeader) (opcode : Strin
             rest.getLast?==some "f64")) then
         requireSourceFeature header 88 100 "32-byte ordinary vector memory"
   | "cvta"::rest=>
-      requireSourceFeature header 77 70 "cvta.param"
+      if rest.contains "param" || rest.contains "param::entry" then
+        requireSourceFeature header 77 70 "cvta.param"
+      if rest.contains "const" then requireSourceFeature header 31 20 "cvta.const"
       if rest.contains "param::entry" then requireSourceFeature header 83 70 "explicit cvta.param::entry"
   | "wgmma"::_=>
       requireSourceFeature header 80 90 "WGMMA"

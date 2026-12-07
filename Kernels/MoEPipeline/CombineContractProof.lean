@@ -29,7 +29,7 @@ theorem combine_pre (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid
       simpa [Arena.byteLength,combineParams,Nat.mul_assoc] using matrix_byte_bound i j byte
     have transfer : (combine cfg profile).input incoming ⟨7,4*(i.val*cfg.arena.h.toNat+j.val)+byte.val⟩=
         incoming ⟨7,4*(i.val*cfg.arena.h.toNat+j.val)+byte.val⟩:=
-      stage_input_buffer_byte (combine cfg profile) cfg.arena valid.arenaValid (combine_global_layout cfg profile)
+      stage_input_buffer_byte (combine cfg profile) cfg.arena valid.arenaValid (combine_global_layout cfg profile) (combine_parameter_allocation cfg profile)
         incoming 6 ⟨4*(i.val*cfg.arena.h.toNat+j.val)+byte.val,bound⟩
     exact transfer.trans (pre 0 i j byte)
   · intro i j byte
@@ -37,7 +37,7 @@ theorem combine_pre (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid
       simpa [Arena.byteLength,combineParams,Nat.mul_assoc] using matrix_byte_bound i j byte
     have transfer : (combine cfg profile).input incoming ⟨8,4*(i.val*cfg.arena.h.toNat+j.val)+byte.val⟩=
         incoming ⟨8,4*(i.val*cfg.arena.h.toNat+j.val)+byte.val⟩:=
-      stage_input_buffer_byte (combine cfg profile) cfg.arena valid.arenaValid (combine_global_layout cfg profile)
+      stage_input_buffer_byte (combine cfg profile) cfg.arena valid.arenaValid (combine_global_layout cfg profile) (combine_parameter_allocation cfg profile)
         incoming 7 ⟨4*(i.val*cfg.arena.h.toNat+j.val)+byte.val,bound⟩
     exact transfer.trans (pre 1 i j byte)
 

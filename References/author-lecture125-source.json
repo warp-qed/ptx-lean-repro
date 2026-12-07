@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/gpu-mode/lectures",
+  "commit": "09a09b68a691f979e1add2d5b0c6955b245bef42",
+  "path": "lecture_125/Formalizing_PTX_in_Lean.pdf",
+  "blob_sha1": "6c3130a96672c3485c9ecf6feb8720462547716d",
+  "sha256": "f7d21c1c259dc6b6164a94bbff3812339e41a850c826ff1308affb94ed21e415",
+  "bytes": 17979169,
+  "pages": 67,
+  "download_url": "https://raw.githubusercontent.com/gpu-mode/lectures/09a09b68a691f979e1add2d5b0c6955b245bef42/lecture_125/Formalizing_PTX_in_Lean.pdf",
+  "verification": "Downloaded from pinned commit; SHA256 checked locally; Poppler rendered67-page overview and selected detailed pages35,41,67. No extractable body text.",
+  "author_Lean_artifact_obtained": false,
+  "author_Hopper_source_obtained": false,
+  "used_as": "Supplementary explanation only; pinned paper_v1 and PTX9.4 remain normative.",
+  "pdf_redistributed": false
+}

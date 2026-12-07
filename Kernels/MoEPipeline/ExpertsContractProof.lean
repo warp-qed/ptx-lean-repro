@@ -30,7 +30,7 @@ theorem experts_pre (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid
       change 4*i.val+byte.val<4*cfg.arena.n.toNat
       have hi : i.val<cfg.arena.n.toNat:=i.isLt;have hb:=byte.isLt;omega
     have transfer : (experts cfg profile).input incoming ⟨2,4*i.val+byte.val⟩=incoming ⟨2,4*i.val+byte.val⟩:=
-      stage_input_buffer_byte (experts cfg profile) cfg.arena valid.arenaValid (experts_global_layout cfg profile)
+      stage_input_buffer_byte (experts cfg profile) cfg.arena valid.arenaValid (experts_global_layout cfg profile) (experts_parameter_allocation cfg profile)
         incoming 2 ⟨4*i.val+byte.val,bound⟩
     exact transfer.trans (pre.routes i byte)
   · intro i k byte
@@ -38,14 +38,14 @@ theorem experts_pre (cfg : Config) (profile : MachineProfile) (valid : cfg.Valid
       simpa [Arena.byteLength,expertParams,Nat.mul_assoc] using matrix_byte_bound i k byte
     have transfer : (experts cfg profile).input incoming ⟨4,4*(i.val*cfg.arena.d.toNat+k.val)+byte.val⟩=
         incoming ⟨4,4*(i.val*cfg.arena.d.toNat+k.val)+byte.val⟩:=
-      stage_input_buffer_byte (experts cfg profile) cfg.arena valid.arenaValid (experts_global_layout cfg profile)
+      stage_input_buffer_byte (experts cfg profile) cfg.arena valid.arenaValid (experts_global_layout cfg profile) (experts_parameter_allocation cfg profile)
         incoming 3 ⟨4*(i.val*cfg.arena.d.toNat+k.val)+byte.val,bound⟩
     exact transfer.trans (pre.inputs i k byte)
   · intro expert k j byte
     have bound : 4*(k.val*cfg.arena.h.toNat+j.val)+byte.val<cfg.arena.byteLength (weightBuffer expert):=by
       rw [weight_buffer_length]
       exact matrix_byte_bound k j byte
-    have transfer:=stage_input_buffer_byte (experts cfg profile) cfg.arena valid.arenaValid (experts_global_layout cfg profile)
+    have transfer:=stage_input_buffer_byte (experts cfg profile) cfg.arena valid.arenaValid (experts_global_layout cfg profile) (experts_parameter_allocation cfg profile)
       incoming (weightBuffer expert) ⟨4*(k.val*cfg.arena.h.toNat+j.val)+byte.val,bound⟩
     rw [weight_buffer_allocation] at transfer
     exact transfer.trans (pre.weights expert k j byte)

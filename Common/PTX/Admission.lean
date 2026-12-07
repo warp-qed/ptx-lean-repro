@@ -245,6 +245,13 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationRegisterMemoryForm spec then none
       else some "unsupported ordinary declared-register memory transfer"
   | .scalar opcode => foundationScalarReason length opcode
+  | .addressConversion spec =>
+      if ordinaryCvtaSpace spec.space &&
+          (match spec.direction,spec.source with
+            | _,.register _=>true
+            | .toGeneric,.immediate (.bits width _)=>width==spec.width.bits
+            | _,_=>false) then none
+      else some "unsupported cvta direction, space or address operand"
   | .cvtaParam spec =>
       if foundationCvtaParamForm spec then none
       else some "cvta.param requires a width-correct address immediate or register"
