@@ -53,3 +53,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [冲突表示对应](CONFLICT_CORRESPONDENCE.md)证明实际物理字节 conflict 与虚拟重叠加写入条件的双向等价，显式要求被比较操作形状合法及字节已映射；成功普通标量 store/load 的实际事件已提供这些前提。无映射关系级边界说明不能省略该条件。该结论不认证字节 cause、race、taint、全部事件来源或完整语义，不修改公共运行定义及原 Kernel 规约。
 
 [Proxy fence 局部对应](PROXY_FENCE_CORRESPONDENCE.md)区分双向路径、实际 async guard 和实际方向性 tensormap fence guard。TensormapFenceGuardSpecification 从两条成功公共 evalProxyFence 推出真实范围及事件位置，并证明双方作用域、generic→tensormap 方向与128字节 global 范围的双向对应。通信链、alias 路径、隐式完成及完整 ISA 对应仍未认证，运行语义保持不变。
+
+[RaceSpecification](../Common/PTX/RaceSpecification.lean)仅比较实际字节 race/taint 与显式 ByteUnionCause 操作投影，证明形状/映射前提下的单向包含及需要额外 transfer 条件的 race 等价；[RaceProjection](../Tests/MemoryModel/RaceProjection.lean)说明无条件等价失败。该关系级边界显式提供 cause，不是硬件或完整候选反例，单向包含也不认证整组 coherence/memory 约束。[ProxyFenceSeparationRules](../Common/PTX/ProxyFenceSeparationRules.lean)另从真实成功 fence step 排除普通 release/acquire SW 锚点，保留代理专属通信及其他同步。

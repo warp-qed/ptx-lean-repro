@@ -218,13 +218,15 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "Conflict existence has a two-way virtual/physical representation proof under local endpoint shape/mapping obligations, integrated with actual ordinary scalar store/load events. Full race/taint/cause and all-event correspondence remain pending.",
+      "semantic_review": "Conflict existence correspondence connected to actual ordinary scalar events. Byte-race/taint versus explicit union-projected cause has one-way comparisons and a mapped relation-level non-equivalence boundary; actual cause transfer, all-event prerequisites and complete coherence/memory behavior inclusion remain pending.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
         "Common/PTX/ConflictSpecification.lean",
         "Common/PTX/ConflictEventRules.lean",
-        "Tests/MemoryModel/ConflictMapping.lean"
+        "Tests/MemoryModel/ConflictMapping.lean",
+        "Common/PTX/RaceSpecification.lean",
+        "Tests/MemoryModel/RaceProjection.lean"
       ]
     },
     {
@@ -324,7 +326,8 @@
       "correspondence_evidence": [
         "Common/PTX/BidirectionalProxySpecification.lean",
         "Common/PTX/AsyncFenceGuardSpecification.lean",
-        "Common/PTX/TensormapFenceGuardSpecification.lean"
+        "Common/PTX/TensormapFenceGuardSpecification.lean",
+        "Common/PTX/ProxyFenceSeparationRules.lean"
       ]
     },
     {
@@ -2499,6 +2502,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T18:26:46.594671+00:00",
+  "checked_at_utc": "2026-12-07T18:45:06.894533+00:00",
   "repository_closeout_verified": true
 }

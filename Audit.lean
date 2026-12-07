@@ -1,3 +1,6 @@
+import Common.PTX.ProxyFenceSeparationRules
+import Common.PTX.RaceSpecification
+import Tests.MemoryModel.RaceProjection
 import Common.PTX.TensormapFenceGuardSpecification
 import Common.PTX.ConflictEventRules
 import Tests.MemoryModel.ConflictMapping

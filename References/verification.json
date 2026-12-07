@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_tensormap_fence_guard_actual_event_integration_and_current_project_audit",
+  "status": "passed_byte_race_projection_and_actual_proxy_pattern_separation_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T18:26:46.594671+00:00",
-  "scope": "Proof-only directional tensormap fence guard correspondence, connected to two actual successful common evalProxyFence results and real event positions. The acquire generic pointer resolves to its checked128-byte current-device global footprint; mutual scopes, generic-to-tensormap direction and exact destination range have an independent direct presentation equivalent to directionalProxyFences. Publication communication, alias paths, implicit completion and full model/ISA correspondence remain unverified. Runtime, same22 constraints, async protocols and all10 original-Pre Kernel plus actual MoE source closures are unchanged; existing successful certificates retained by exact source identity. New proof checked and current all-project theorem Audit replayed using verified exact-transitive-source artifacts. No new async test program, Observer or existence witness. No fresh complete cold run or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T18:45:06.894533+00:00",
+  "scope": "Proof-only comparison of actual byte-local races/taint and an explicitly defined union-of-byte-cause operation projection: projected races/taint imply model races/taint under mapped/well-formed endpoints; the model no-mixed guard implies the projected guard; converse race equivalence needs a transfer property not assumed by the model. A mapped well-formed relation-level fixture shows unconditional equivalence fails with explicit partially ordered byte cause, not actual integrated cause or a hardware/complete execution counterexample. Actual common proxy-fence steps cannot anchor ordinary acquire/release SW; proxy-specific communication stays separate. No claim of complete memory/coherence behavior containment. Runtime,22constraints,async protocols and all10 original-Pre Kernel plus actual MoE source closures unchanged; successful certificates retained. Targeted new proofs and all-current project theorem Audit passed by verified exact-source reuse; no full cold/Python frontend execution-suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24378,
+    "project_theorems_axiom_audited": 24406,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,9 +20,10 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
+      "Common/PTX/ProxyFenceSeparationRules.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1440,
+    "verified_exact_source_modules_reused": 1442,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -34,7 +35,9 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/TensormapFenceGuardSpecification.lean"
+      "Common/PTX/RaceSpecification.lean",
+      "Common/PTX/ProxyFenceSeparationRules.lean",
+      "Tests/MemoryModel/RaceProjection.lean"
     ],
     "affected_dependency_check": "New proof sources checked before final Audit; all10 original-Pre application certificate source closures are byte-identical to existing successful checked records; no fresh Kernel recompilation claimed."
   },
@@ -148,6 +151,8 @@
     "Common/PTX/Memory.lean": "d91dee8414051576bb0d0d81033ac2a245d98c3601fd0eb06a956db90a182836",
     "Common/PTX/MmaMachine.lean": "076c9af380ad2eca9bc443eecf7b81d6298b5fd72b521c42a3e8f548f2ad7b98",
     "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
+    "Common/PTX/ProxyFenceSeparationRules.lean": "642fb6ec98661ceef445af1b59d67ad4fdf52018e2363a99e6dabef5f003a7f1",
+    "Common/PTX/RaceSpecification.lean": "79fc275144a9ba0598cb43e532229ebb8a2c257e04cce2acd4fbb947e99f903e",
     "Common/PTX/ReadValueSpecification.lean": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
     "Common/PTX/RegisterMemory.lean": "7f48d083702916cc8ecc0f6a331c4b47026c46e229552d96ac992eeab2f4ecc6",
     "Common/PTX/SCOrderRules.lean": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
@@ -169,8 +174,9 @@
     "Tests/Frontend/ModuleAdmission.lean": "fbcb90e7f43423eec8b9ddfb2c91d7c5164107b1154facb267110742068471d8",
     "Tests/MemoryModel/Applicability.lean": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
     "Tests/MemoryModel/ConflictMapping.lean": "c2af28326f07302b7c9ad99df0b61f0a88ecccf8f1c38911074e1f446d2e630e",
+    "Tests/MemoryModel/RaceProjection.lean": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
     "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
-    "Tests/manifest.json": "046e2ef3366e6a8abad77b1ddaa4a771bb015f291797e66d4d2e527ec8bc8c0d"
+    "Tests/manifest.json": "51b3bf414b7d0b9dc199f14e5a717429c70442c7fe0e73f88b680b77e5934b49"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -343,5 +349,22 @@
     "runtime_or_async_constraints_or_Kernel_Pre_Post_changed": false,
     "new_async_test_or_Observer_or_existence_witness": false,
     "full_model_correspondence_complete": false
+  },
+  "byte_race_projection_comparison": {
+    "source": "Common/PTX/RaceSpecification.lean",
+    "operation_projection": "PTX.Model.ByteGraph.ByteUnionCause",
+    "race_forward": "PTX.Model.ByteGraph.operation_race_implies_dataRace",
+    "conditional_two_way": "PTX.Model.ByteGraph.dataRace_iff_operation_race_of_uniform_cause",
+    "global_guard": "PTX.Model.ByteGraph.noMixedSizeRace_implies_operation_guard",
+    "taint_forward": "PTX.Model.ByteGraph.operation_taint_implies_tainted",
+    "boundary": "PTX.Model.Tests.RaceProjection.byte_race_without_projected_operation_race",
+    "scope": "Same graph and explicitly union-projected cause only; endpoint shape/mapping explicit. No actual integrated-cause transfer property, whole-memory/coherence inclusion, actual complete execution counterexample or hardware discrepancy certified.",
+    "runtime_constraints_or_Kernel_Pre_Post_changed": false
+  },
+  "actual_proxy_fence_pattern_separation": {
+    "source": "Common/PTX/ProxyFenceSeparationRules.lean",
+    "actual_evaluator": "PTX.Model.ExecutionGraph.evalProxyFence_no_ordinary_sw_anchor",
+    "scope": "Actual successful common proxy-fence event cannot directly anchor ordinary acquire/release SW on either side. Does not forbid other real synchronization paths or remove proxy-specific relay.",
+    "runtime_or_protocol_changed": false
   }
 }

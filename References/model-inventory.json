@@ -30,6 +30,9 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ProxyFenceSeparationRules",
+        "Common.PTX.RaceSpecification",
+        "Tests.MemoryModel.RaceProjection",
         "Common.PTX.TensormapFenceGuardSpecification",
         "Common.PTX.ConflictEventRules",
         "Tests.MemoryModel.ConflictMapping",
@@ -1462,7 +1465,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "0b7cd7cbbee9231d452cb54cb74ed5d74eb621b4d47a7ad54c51416a7bf2c10d",
+      "source_sha256": "ad9fcc9e66ea52ccf1745971beb094e8faf69adc36ffb7060073fb99cbb23ce9",
       "runtime_root_reachable": false
     },
     {
@@ -3012,6 +3015,15 @@
       "runtime_root_reachable": true
     },
     {
+      "module": "Common.PTX.ProxyFenceSeparationRules",
+      "path": "Common/PTX/ProxyFenceSeparationRules.lean",
+      "imports": [
+        "Common.PTX.TensormapFenceGuardSpecification"
+      ],
+      "source_sha256": "642fb6ec98661ceef445af1b59d67ad4fdf52018e2363a99e6dabef5f003a7f1",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.ProxyFenceUnifiedFrameRules",
       "path": "Common/PTX/ProxyFenceUnifiedFrameRules.lean",
       "imports": [
@@ -3029,6 +3041,15 @@
       ],
       "source_sha256": "3afe23b54fdc3b5bb306784060fdccd4acc24009cb969d2dd14c52bf1fc6a117",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.RaceSpecification",
+      "path": "Common/PTX/RaceSpecification.lean",
+      "imports": [
+        "Common.PTX.ConflictSpecification"
+      ],
+      "source_sha256": "79fc275144a9ba0598cb43e532229ebb8a2c257e04cce2acd4fbb947e99f903e",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.ReadIntervalRules",
@@ -15348,6 +15369,15 @@
         "Common.PTX"
       ],
       "source_sha256": "ce9a3e48c80aac824c8d84e1082c0f90eb901f28b591797b72d8a0a3e2928697",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.RaceProjection",
+      "path": "Tests/MemoryModel/RaceProjection.lean",
+      "imports": [
+        "Common.PTX.RaceSpecification"
+      ],
+      "source_sha256": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
       "runtime_root_reachable": false
     },
     {
