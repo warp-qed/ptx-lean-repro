@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.VectorComponentProvenance",
+        "Common.PTX.AsyncFenceGuardSpecification",
         "Common.PTX.BidirectionalProxySpecification",
         "Tests.Frontend.LdMatrixTarget",
         "Tests.MemoryModel.SCWitnessRange",
@@ -1452,7 +1454,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "506006db0681c120f5f84ad61b99c70afdaba028c5b704caf302ca4123ecdd7b",
+      "source_sha256": "b673983c44147b0731cb92483af2f668b0de4eb1ba41ed392dbd980b7b332182",
       "runtime_root_reachable": false
     },
     {
@@ -1644,6 +1646,16 @@
         "Common.PTX.AsyncGroups"
       ],
       "source_sha256": "b6bb81a659a4c1b36dae98dfccbcc985906c6ce651a9e97e97a9b1f0d4ef0768",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.AsyncFenceGuardSpecification",
+      "path": "Common/PTX/AsyncFenceGuardSpecification.lean",
+      "imports": [
+        "Common.PTX.ProxyFenceUnifiedFrameRules",
+        "Common.PTX.ProxyOrdering"
+      ],
+      "source_sha256": "4f1453005a098ef1cdc76d0b42ab268f19a45c22e16992b652f55b78dbbc08e6",
       "runtime_root_reachable": false
     },
     {
@@ -3531,6 +3543,18 @@
       ],
       "source_sha256": "d1d9c862abc9aa8bb4950f76ad3eb40f3c0e76099e7885336683f8882a740331",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.VectorComponentProvenance",
+      "path": "Common/PTX/VectorComponentProvenance.lean",
+      "imports": [
+        "Mathlib.Tactic.FailIfNoProgress",
+        "Common.PTX.VectorMemoryRules",
+        "Common.PTX.FiniteRules",
+        "Common.PTX.MemoryAccessRules"
+      ],
+      "source_sha256": "6a8a3ab62d1db10110ef61808a62532bf59a0cde84dd3f5b6a1542e2244060e1",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.VectorMemory",

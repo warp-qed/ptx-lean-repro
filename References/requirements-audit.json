@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T15:09:15.165280+00:00",
+  "checked_at_utc": "2026-12-07T15:36:29.027057+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Bidirectional proxy/alias nine-path factorization checked in both directions on actual integrated base, relative to current endpoint/fence guards; directional/implicit completion and guard faithfulness remain pending. Target-aware whole-module decoding carries the pinned PTX9.4 sm_75 all-lane ldmatrix address obligation into the actual evaluator; sm_80+ keeps supplier-only operand checks. Successful target-aware decoding and successful actual execution have general provenance proofs; no new Oracle reads, memory events, synchronization edges, Kernel Pre/Post assumptions or async issue/completion rules. Whole affected dependency checking and final all-project theorem Audit retain all10original-Pre correctness/joint-nonvacuity/Pre-satisfiability certificates and actual MoE composition. Exact verified transitive-source artifacts reused; not a fresh cold compile or rerun of the22case Python frontend suite."
+  "current_verification_scope": "Actual bidirectional async-fence direction/CTA/state-space/byte guards are equivalent to independent specifications and bound to successful interpreter steps in arbitrary event contexts. Successful ordinary vector load/store evaluation has exact scalar-event provenance with actual per-component raw-address translation, declared width at most8bytes, and selected EventOrder permutation. These are proof-only semantic correspondence additions: no evaluator, admission, Kernel PTX/Pre/Post or async issue/completion behavior changed. Final all-current theorem Audit reuses only successful exact-transitive-source artifacts and retains all10original-Pre correctness/joint-nonvacuity/Pre-satisfiability certificates plus actual MoE composition. This is not a fresh cold compile, a rerun of22case Python frontend suite, or complete PTX/hardware-faithfulness certification."
 }

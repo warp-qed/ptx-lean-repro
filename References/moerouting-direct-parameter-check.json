@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T15:09:15.165280+00:00",
+  "verified_at_utc": "2026-12-07T15:36:29.027057+00:00",
   "kernel": "MoERouting",
   "entry": "Kernels/MoERouting/Certificate.lean",
   "conclusions": {

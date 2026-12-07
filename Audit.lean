@@ -1,3 +1,5 @@
+import Common.PTX.VectorComponentProvenance
+import Common.PTX.AsyncFenceGuardSpecification
 import Common.PTX.BidirectionalProxySpecification
 import Tests.Frontend.LdMatrixTarget
 import Tests.MemoryModel.SCWitnessRange

@@ -58,3 +58,8 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 
 
 模块 .target 名称按固定 ISA9.4 §11.1.2 的 sm_* 列表检查；compute_* 编译选项名称不自动作为 PTX 指令别名接受。[ModuleAdmission](../Tests/Frontend/ModuleAdmission.lean)检查这类名称在目标解码及模块 header 中被明确拒绝。
+
+
+[AsyncFenceGuardSpecification](../Common/PTX/AsyncFenceGuardSpecification.lean)从实际 asyncProxyFence 构造推导源端/目的端 bridge 的双向对应：端点 proxy 必须为 async，真实 GPU participant 与 fence 同 CTA，端点实际虚拟地址须覆盖该物理字节并属于限定状态空间，同时保留相应 base 前后顺序。状态空间条件直接按 all/global/shared::cta/shared::cluster 给出，不把 coversAddress 本身当作规范。eval_async_fence_context_guards 将这些对应绑定到任意成功 evalProxyFence 在任意事件上下文中实际追加的 fence；异步事件保留 issuer，不被改成程序顺序事件。状态空间与双向方向对应固定 PTX9.4 §9.7.15.4，CTA guard 的结构参考固定 mixedproxy；该结论不认证方向性 tensormap fence、隐式完成、完整硬件行为包含关系。没有修改运行语义或增加同步。
+
+[VectorComponentProvenance](../Common/PTX/VectorComponentProvenance.lean)从任意成功 evalVectorLoad/evalVectorStore 推导实际追加事件：每个分量恰有一个 scalar 事件，phase 来自实际读取的 EventOrder 排列，每个地址由 raw + bytes × i 单独解析，足迹宽度等于声明分量字节数且至多 8 字节。该证明不以 Consistent、Kernel Pre 或预期输出为假设；整条向量对齐/范围验证不生成额外的整向量内存事件。它核对固定 PTX9.4 §8.2.4 的已支持普通向量分解，不宣称补齐 b128、其他 packed、bulk/TMA 或全部访存形式。
