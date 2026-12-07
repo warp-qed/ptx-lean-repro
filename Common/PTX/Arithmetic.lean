@@ -6,10 +6,21 @@ inductive SignedDivisionRounding where
   | towardZero | towardNegativeInfinity
   deriving DecidableEq, Repr
 
-/-- §9.7.1.10 explicitly permits machine-dependent signed remainder rounding.
-The profile is fixed for a launch; it is not chosen independently per operation. -/
+/-- A fixed compilation/execution profile states whether a16bit instruction
+retains physical32bit precision or establishes a logical16bit boundary.
+The policy is indexed by static PC, never by Oracle answers or loop iteration. -/
+inductive Integer16Execution where
+  | narrow | retain32
+  deriving DecidableEq, Repr
+
+/-- Machine-specific choices are fixed for a launch, not selected per dynamic step.
+Signed remainder rounding follows PTX9.4 §9.7.1.10. -/
 structure MachineProfile where
   signedDivisionRounding : SignedDivisionRounding
+  integer16Execution : Nat → Integer16Execution := fun _=>.narrow
+
+def MachineProfile.retainInteger16 (profile : MachineProfile) (pc : Nat) : Bool :=
+  profile.integer16Execution pc == .retain32
 
 inductive IntegerBinary where
   | add | sub | mulLow | bitAnd | bitOr | bitXor | min | max | div | rem

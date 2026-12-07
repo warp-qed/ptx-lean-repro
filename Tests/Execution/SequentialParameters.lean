@@ -12,7 +12,7 @@ def predecessorOutput : InitialMemory:=fun _=>.bits 3
 def memory : MemoryEnvironment:=
   ⟨⟨⟨.b64,.b64,.b64,.b32,.b32,.b64⟩,[aliasWindow]⟩,layout,
     EntryParameters.imageOfBytes geometry.launch 1 (fun _=>.bits 7)⟩
-def stage : SequentialStage:=⟨[⟨none,.scalar .exit⟩],geometry,⟨.towardZero⟩,memory,privateInput⟩
+def stage : SequentialStage:=⟨[⟨none,.scalar .exit⟩],geometry,{ signedDivisionRounding:=.towardZero },memory,privateInput⟩
 
 theorem launch_parameter_with_global_alias_keeps_fresh_host_initialization :
     (stage.launch predecessorOutput).initial ⟨7,0⟩=.bits 7 ∧

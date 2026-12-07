@@ -1,6 +1,15 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.ScalarStateRules
 import Common.PTX.RegisterAccess
 namespace PTX.Model.MachineState
+set_option maxRecDepth 32768
+set_option maxHeartbeats 8000000
+private theorem scalar_error_bind {α β : Type} (fault : MachineFault)
+    (action : α → Except MachineFault β) :
+    (Except.error fault >>= action)=.error fault := rfl
+private theorem scalar_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α)=.error fault := rfl
+
 
 private theorem register_bind_success {α β : Type} (input : Except MachineFault α)
     (action : α → Except MachineFault β) (value : β)
@@ -61,53 +70,54 @@ theorem evalScalar_register_frame (s next : MachineState) (geometry : LaunchGeom
     (h : s.evalScalar geometry thread profile O opcode=.ok next) : next.registers r=s.registers r := by
   cases opcode <;> simp only [evalScalar] at h
   case move type dst source=>
-    have hd : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
+    have different : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
     obtain ⟨⟨v,state⟩,hsource,h⟩:=register_bind_success _ _ _ h
     obtain ⟨checked,_,h⟩:=register_bind_success _ _ _ h
-    simp only [pure,Except.pure,Except.ok.injEq] at h
-    subst next
-    have hr:=readMoveOperand_registers_eq s state geometry thread O source v hsource
-    simpa [MachineState.write,MachineState.advance,PTX.put,hd] using congrArg (fun regs=>regs r) hr
+    have frame:=writeInputValue_frame state.advance next source type dst checked _ h
+    have previous:=readMoveOperand_registers_eq s state geometry thread O source v hsource
+    exact (frame.2.2.2.2.2 r different).trans (congrArg (fun regs=>regs r) previous)
   case integerConvert conversion dst source=>
-    have hd : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
+    have different : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
     obtain ⟨⟨v,state⟩,hsource,h⟩:=register_bind_success _ _ _ h
     obtain ⟨checked,_,h⟩:=register_bind_success _ _ _ h
     simp only [pure,Except.pure,Except.ok.injEq] at h
     subst next
-    have hr:=readMoveOperand_registers_eq s state geometry thread O source v hsource
-    simpa [MachineState.write,MachineState.advance,PTX.put,hd] using congrArg (fun regs=>regs r) hr
+    have previous:=readMoveOperand_registers_eq s state geometry thread O source v hsource
+    simpa [writeMemoryValue_registers,advance,put,different] using congrArg (fun regs=>regs r) previous
   case integerBinary op signed width dst a b=>
-    have hd : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
+    have different : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
+    split at h
+    all_goals
+      obtain ⟨av,_,h⟩:=register_bind_success _ _ _ h
+      obtain ⟨ab,_,h⟩:=register_bind_success _ _ _ h
+      obtain ⟨bv,_,h⟩:=register_bind_success _ _ _ h
+      obtain ⟨bb,_,h⟩:=register_bind_success _ _ _ h
+      obtain ⟨⟨result,state⟩,hchoose,h⟩:=register_bind_success _ _ _ h
+      simp only [pure,Except.pure,Except.ok.injEq] at h
+      subst next
+      have previous:=chooseInteger_registers_eq s.advance state O _ result hchoose
+      simpa [writeInteger16,writeIntegerResult_pc,writeIntegerResult_instruction,writeIntegerResult_status,writeIntegerResult_events,writeIntegerResult_registers,writeMemoryValue_registers,write,advance,put,different]
+        using congrArg (fun regs=>regs r) previous
+  case select type dst a b predicate=>
+    have different : r≠dst:=by simpa [ScalarOpcode.registerFootprint] using outside
     obtain ⟨av,_,h⟩:=register_bind_success _ _ _ h
-    obtain ⟨ab,_,h⟩:=register_bind_success _ _ _ h
+    obtain ⟨checkedA,_,h⟩:=register_bind_success _ _ _ h
     obtain ⟨bv,_,h⟩:=register_bind_success _ _ _ h
-    obtain ⟨bb,_,h⟩:=register_bind_success _ _ _ h
-    obtain ⟨⟨result,state⟩,hchoose,h⟩:=register_bind_success _ _ _ h
-    simp only [pure,Except.pure,Except.ok.injEq] at h
-    subst next
-    have hr:=chooseInteger_registers_eq s.advance state O _ result hchoose
-    simpa [MachineState.write,MachineState.advance,PTX.put,hd] using congrArg (fun regs=>regs r) hr
-  case compare comparison type dst complement a b combine=>
-    have hn : r≠dst ∧ r∉complement.toList := by
-      simpa [ScalarOpcode.registerFootprint] using outside
-    obtain ⟨av,_,h⟩:=register_bind_success _ _ _ h
-    obtain ⟨bv,_,h⟩:=register_bind_success _ _ _ h
-    cases type <;> cases combine
-    all_goals repeat' obtain ⟨v,hv,h⟩:=register_bind_success _ _ _ h
-    all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
-    all_goals first
+    obtain ⟨checkedB,_,h⟩:=register_bind_success _ _ _ h
+    obtain ⟨choice,_,h⟩:=register_bind_success _ _ _ h
+    have frame:=writeInputValue_frame s.advance next _ type dst _ _ h
+    exact frame.2.2.2.2.2 r different
+  all_goals
+    repeat' first
       | contradiction
-      | solve |
-        subst next
-        cases complement with
-        | none=>simp [MachineState.write,MachineState.advance,PTX.put,hn.1]
-        | some other=>
-          have ho : r≠other:=by simpa using hn.2
-          simp [MachineState.write,MachineState.advance,PTX.put,hn.1,ho]
-  all_goals repeat' obtain ⟨v,hv,h⟩:=register_bind_success _ _ _ h
+      | fail_if_no_progress simp only [scalar_error_bind,scalar_throw] at h
+      | obtain ⟨value,hvalue,h⟩:=register_bind_success _ _ _ h
+      | split at h
   all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
   all_goals subst next
-  all_goals simp_all [ScalarOpcode.registerFootprint,MachineState.write,MachineState.advance,PTX.put]
+  all_goals simp_all [ScalarOpcode.registerFootprint,writeInteger16,writeIntegerResult_pc,writeIntegerResult_instruction,writeIntegerResult_status,writeIntegerResult_events,writeIntegerResult_registers,
+    writeMemoryValue_registers,write,advance,put]
+
 #print axioms chooseInteger_registers_eq
 #print axioms readMoveOperand_registers_eq
 #print axioms evalScalar_register_frame

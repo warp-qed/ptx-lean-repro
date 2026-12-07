@@ -144,6 +144,9 @@ theorem actual_first_step {initial : InitialMemory} (p : Params) (profile : Mach
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
       MachineState.requireType,ScalarType.accepts,MachineState.operand,
       MachineState.write,MachineState.advance,PTX.put,hscore,hvalue,pure,Except.pure,bind,Except.bind]
+  all_goals first
+    | rfl
+    | exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 theorem first_prefix_frame (s : MachineState) (score value : ℝ) (count : Nat) (hc : count≤3) :
     (firstPrefix s score value count).pc=s.pc+count ∧
@@ -225,6 +228,9 @@ theorem actual_general_step {initial : InitialMemory} (p : Params) (profile : Ma
       MachineState.requireType,ScalarType.accepts,MachineState.operand,MachineState.real,
       MachineState.saturateReal,realBinary,realFma,MachineState.write,MachineState.advance,
       PTX.put,hm,hl,ho,hs,hv,pure,Except.pure,bind,Except.bind]
+  all_goals first
+    | rfl
+    | exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 theorem general_prefix_frame (s : MachineState) (maximum normalizer numerator score value : ℝ)
     (count : Nat) (hc : count≤10) :

@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Kernels.Elementwise.SourceProof
 import Common.PTX.ParameterLoadSourceRules
 
@@ -77,6 +78,10 @@ theorem direct_parameter_source {initial : InitialMemory} (p : Params)
     | none=>Except.error (MachineFault.memory "missing or malformed kernel launch parameter"))=_
   rw [source]
 
+@[simp] theorem parameter_slot_integer16_type (slot : ParameterSlot) :
+    MachineState.integer16Type (slotType slot)=false := by
+  fin_cases slot <;> rfl
+
 theorem actual_parameter_load {initial : InitialMemory} (p : Params)
     (thread : ThreadCoord (geometry p)) (s : MachineState) (slot : ParameterSlot)
     (value : Scalar) (encoded : EncodedScalar) (hsize : encoded.size=slotSize slot)
@@ -99,6 +104,8 @@ theorem actual_parameter_load {initial : InitialMemory} (p : Params)
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,parameterResult,
     MachineState.loadNextQuery,MachineState.emitMemory,MachineState.advance,MachineState.write,
     pure,bind,Except.bind,Except.pure]
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ (parameter_slot_integer16_type slot)
+
 
 theorem parameter_encoding_size (slot : ParameterSlot) (value : Scalar) (encoded : EncodedScalar)
     (ht : (slotType slot).accepts value) (he : encodeMemoryValue (slotType slot) value=some encoded) :

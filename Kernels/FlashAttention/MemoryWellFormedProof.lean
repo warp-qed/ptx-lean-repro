@@ -23,6 +23,7 @@ theorem evalOpcode_preserves_memory_well_formed {initial : InitialMemory} (p : P
       MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) O spec h
     intro event operation he hm
     rw [hn] at he
+    rw [MachineState.writeMemoryValue_events] at he
     change event∈s.events++[_] at he
     rcases List.mem_append.mp he with prior | fresh
     · exact old event operation prior hm

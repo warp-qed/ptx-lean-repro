@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Kernels.AmpereTiledMatmul.TileLayoutProof
 namespace AmpereTiledMatmul
 open PTX.Model
@@ -71,8 +72,10 @@ theorem actual_tile_address_step (p : Params) (profile : MachineProfile)
     (tileAddressPrefix p thread m n k s i.val).evalOpcode (geometry p) thread profile (memory p) O
       (.scalar (tileAddressOpcode i))=
       .ok (tileAddressPrefix p thread m n k s (i.val+1)) := by
+  have write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+      (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
   have denom:=active_columns_nonzero p thread m n active
-  have nonzero : (colTilesWord n).setWidth 64≠0 := denom
+  have nonzero : (colTilesWord n).setWidth 64≠(0#64) := denom
   have regs:=coordinates_actual_tiles p thread m n s
   have colreg : (coordinatePrefix p thread m n s 12).registers 11=
       some (.bits 32 (colTilesWord n)) := by
@@ -82,17 +85,15 @@ theorem actual_tile_address_step (p : Params) (profile : MachineProfile)
   fin_cases i <;>
     simp [tileAddressPrefix,tileAddressOpcode,tileAddressDst,tileAddressValue,
       afterTileGuard,afterTileCompare,active,tileRowWord,tileColWord,
-      MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,
-      MachineState.readMoveOperand,bits32_exact,bits64_exact,MachineState.write,
+      MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,
+      MachineState.readMoveOperand,bits32_exact,bits64_exact,write_regs,
       MachineState.advance,PTX.put,regs.1,regs.2.1,colreg,kreg,IntegerWidth.bits,
       IntegerConversion.apply,integerBinary,denom,nonzero,BitVec.cast_eq,MachineState.chooseInteger,
       columns64,pure,Except.pure,bind,Except.bind]
   all_goals first
     | rfl
-    | solve
-      | split_ifs with zeroDenominator
-        · exact False.elim (nonzero zeroDenominator)
-        · rfl
+    | (rw [if_neg nonzero];rfl)
 
 theorem tile_address_prefix_frame (p : Params) (thread : ThreadCoord (geometry p))
     (m n k : Word) (s : MachineState) (count : Nat) (hc : count≤6) :

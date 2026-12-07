@@ -35,7 +35,7 @@ theorem module_decoded :
 
 theorem source_launch_decoded :
     Source.decodeSourceLaunch PTX.Tests.StoreBufferingSource.module [] {}
-      geometry ⟨.towardZero⟩ memory (fun _=>.bits 0)=.ok kernel := by
+      geometry { signedDivisionRounding:=.towardZero } memory (fun _=>.bits 0)=.ok kernel := by
   apply Source.decodeSourceLaunch_of_checks (source:=checkedSource)
   · exact module_decoded
   · simp [geometry,LaunchGeometry.structuralValidity]
@@ -50,7 +50,7 @@ theorem source_launch_decoded :
 theorem source_complete_consistent_store_buffering_allowed :
     ∃ launched : KernelLaunch,
       Source.decodeSourceLaunch PTX.Tests.StoreBufferingSource.module [] {}
-        geometry ⟨.towardZero⟩ memory (fun _=>.bits 0)=.ok launched ∧
+        geometry { signedDivisionRounding:=.towardZero } memory (fun _=>.bits 0)=.ok launched ∧
       ∃ e : ObservedExecution launched,
         Consistent e ∧ e.execution.Complete ∧
         ∀ t : ThreadCoord launched.geometry,(e.execution.finalState t).registers 3=some (.bits 32 0) := by

@@ -200,7 +200,7 @@ theorem consistent_actual_load_value (p : Params) (profile : MachineProfile) (in
     ⟨.gpuThread ((geometry p).threadId thread),.load,load.attributes,
       some (bufferAccess p buffer cell value (pre.noWrap buffer)),none⟩
   let event : Event SymbolicByte:=⟨.program ⟨(geometry p).threadId thread,s.instruction,0,0⟩,.memory operation⟩
-  have hnextEvents : next.events=s.events++[event] := by rw [hn];rfl
+  have hnextEvents : next.events=s.events++[event] := by rw [hn,MachineState.writeMemoryValue_events];rfl
   have hprefix : event∈(runState (initial:=initial) p profile thread (e.execution.oracle thread) (current+1)).events := by
     rw [hrun,hnextEvents]
     simp

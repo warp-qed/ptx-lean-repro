@@ -109,6 +109,30 @@
       "source": "Tests/MemoryModel/Applicability.lean",
       "theorem": "ordered_partial_overlap_retains_guard",
       "scope": "Same partial virtual overlap with supplied causal ordering is not a race; guard remains enabled and missing unrelated read source is rejected. ByteGraph-only, not a full candidate."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Execution/Integer16.lean",
+      "theorem": "retained_precision_is_visible",
+      "scope": "Actual unified run under fixed-PC retain32 profile; arbitrary geometry/thread/memory/Oracle; model profile behavior, not compiler/hardware correspondence or full consistent candidate."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/Integer16.lean",
+      "theorem": "explicit_conversion_removes_extra_precision",
+      "scope": "Actual explicit cvt.u16.u16 boundary truncates before the following right shift; no Oracle result assumption."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/Integer16.lean",
+      "theorem": "static_consumer_boundary_removes_extra_precision",
+      "scope": "A fixed static-PC narrow consumer uses nominal16 input rather than retained physical upper bits."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/Integer16.lean",
+      "theorem": "overwrite_does_not_reuse_stale_backing",
+      "scope": "Actual unified move overwrites a previous retained result and prevents stale physical backing reuse."
     }
   ],
   "complete_litmus_coverage_certified": false,

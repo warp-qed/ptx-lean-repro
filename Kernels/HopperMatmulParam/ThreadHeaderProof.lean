@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Kernels.HopperMatmulParam.EntryProof
 namespace HopperMatmulParam
 open PTX.Model
@@ -61,10 +62,12 @@ theorem actual_thread_index (p : Params) (profile : MachineProfile) (initial : I
     s.evalOpcode (geometry p) thread profile (memory p initial) O
       (.scalar (.move (.unsigned .w32) 5 (.special .tidX)))=
       .ok (afterThreadIndex p thread s) := by
-  simp [afterThreadIndex,threadWord,MachineState.evalOpcode,MachineState.evalScalar,
+  simp [afterThreadIndex,threadWord,MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,
     MachineState.readMoveOperand,MachineState.operand,MachineState.requireType,
     ScalarType.accepts,IntegerWidth.bits,specialRegisterValue,
     pure,Except.pure,bind,Except.bind]
+  all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 theorem actual_producer_compare (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (s : MachineState) :
@@ -73,7 +76,8 @@ theorem actual_producer_compare (p : Params) (profile : MachineProfile) (initial
         (.immediate (.bits 32 0)) none))=
       .ok (afterProducerCompare p thread s) := by
   simp [afterProducerCompare,afterThreadIndex,producerFlag,MachineState.evalOpcode,
-    MachineState.evalScalar,MachineState.operand,MachineState.bits,
+    MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,MachineState.bits,
     MachineState.write,MachineState.advance,PTX.put,IntegerWidth.bits,
     combinePredicates,pure,Except.pure,bind,Except.bind]
   rfl
@@ -86,7 +90,8 @@ theorem actual_producer_guard (p : Params) (profile : MachineProfile) (initial :
   cases h : producerFlag p thread <;>
     simp [afterProducerGuard,afterProducerCompare,afterThreadIndex,h,
       MachineState.step,MachineState.predicate,MachineState.evalOpcode,
-      MachineState.evalScalar,MachineState.write,MachineState.advance,
+      MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.write,MachineState.advance,
       PTX.put,running,pure,Except.pure]
 
 theorem header_of_parameter_prefix (p : Params) (profile : MachineProfile) (initial : InitialMemory)

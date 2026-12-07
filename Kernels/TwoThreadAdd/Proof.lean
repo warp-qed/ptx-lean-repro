@@ -224,7 +224,7 @@ theorem actual_data_load (p : Params) (s : MachineState) (t : Tid) (O : Oracle)
     he,ha,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     loadResult,MachineState.emitMemory,MachineState.advance,MachineState.write,thread,
     Except.mapError,pure,bind,Except.bind,Except.pure]
-
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ rfl
 
 theorem successful_data_load (p : Params) (s next : MachineState) (t : Tid) (O : Oracle)
     (dst ptr : Register)

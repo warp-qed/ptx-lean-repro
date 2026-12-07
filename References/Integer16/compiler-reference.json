@@ -1,0 +1,62 @@
+{
+  "purpose": "Auxiliary existing compiler reference; no GPU execution, no Lean certificate and no exact compiler/profile correspondence claim.",
+  "normative_ISA": "PTX9.4/CUDA13.4.2",
+  "compiler_version": "CUDA13.2 V13.2.78",
+  "target": "sm_80",
+  "source": "probe.ptx",
+  "source_sha256": "89ff16a14515bd5de9bc67ff012ca8a19f3887cd426443bd77e57c384dd1495e",
+  "tool_sha256": {
+    "ptxas": "a0212ca1a74ca4877e8d063baa1dd0b075fcd255fb6ab9e8a6bf98a276a2d6e8",
+    "cuobjdump": "6e42c259d17b63f4f829248e1bcdde40572fe845453672f429d98bd8982dab20"
+  },
+  "runs": [
+    {
+      "configuration": "default",
+      "ptxas_rc": 0,
+      "cuobjdump_rc": 0,
+      "sass": "default.sass",
+      "sass_sha256": "6c1a46538aa5995d4738032b2c142d499e3d7ff8f79e69d574c5ba3a28dae0ac",
+      "portable_replay_argv": [
+        [
+          "ptxas",
+          "--gpu-name",
+          "sm_80",
+          "probe.ptx",
+          "-o",
+          "<temporary-directory>/integer16-default.cubin"
+        ],
+        [
+          "cuobjdump",
+          "--dump-sass",
+          "<temporary-directory>/integer16-default.cubin"
+        ]
+      ]
+    },
+    {
+      "configuration": "O0",
+      "ptxas_rc": 0,
+      "cuobjdump_rc": 0,
+      "sass": "O0.sass",
+      "sass_sha256": "1e0465a43461e563b3afda47de74a62e09ae91ea4629e056d99782f03eb87ec6",
+      "portable_replay_argv": [
+        [
+          "ptxas",
+          "--gpu-name",
+          "sm_80",
+          "-O0",
+          "probe.ptx",
+          "-o",
+          "<temporary-directory>/integer16-O0.cubin"
+        ],
+        [
+          "cuobjdump",
+          "--dump-sass",
+          "<temporary-directory>/integer16-O0.cubin"
+        ]
+      ]
+    }
+  ],
+  "gpu_executed": false,
+  "compiler_profile_mapping_certified": false,
+  "observations": "Inference from the recorded SASS: these four probes show input/result masking or optimization; they do not establish an unmasked A100 extra-precision counterexample or certify any fixed profile."
+}

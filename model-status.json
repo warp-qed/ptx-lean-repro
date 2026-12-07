@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+      "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -164,7 +164,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T15:46:37.819156+00:00"
+    "checked_at_utc": "2026-12-07T17:50:03.383178+00:00"
   },
   "paper_application_progress": {
     "independent_computation_families": 7,
@@ -2215,13 +2215,13 @@
         "Common/PTX/Admission.lean",
         "Frontend/Memory.lean"
       ],
-      "implementation": "declared16_32_64_integer_raw_load_sign_zero_extension_and_store_low_bit_truncation_using_original_scalar_vector_evaluators",
+      "implementation": "declared16_32_64_integer_raw_load_extension_store_low_bit_truncation_using_shared_evaluators_and_typed_writeback",
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "semantic_review": "partial",
       "known_limitations": [
-        "Register width means declared PTX width, not physical hardware datapath or16bit promotion.",
+        "Register width denotes declared PTX width; separate static-PC precision/backing handles represented16bit physical computation policies, without full machine correspondence certification.",
         "Floating bit reinterpretation, b128, sink and remaining packed/conversion forms not connected.",
         "Wider raw transfers currently handle integer bit-pattern payloads; equal-width symbolic half payloads remain supported, but widening/truncating symbolic raw payloads has no connected storage representation."
       ]
@@ -2388,7 +2388,7 @@
         "Common step, ordinary data Oracle,22 CandidateConstraints and existing asynchronous semantics are unchanged.",
         "No full native linker, multiple module-instance lifecycle, concurrent host modification, complete lexical/function scope or physical layout correspondence certificate.",
         "Decimal floating rounding, symbol/function/generic()/mask() initializer expressions, full constant expressions and remaining declaration forms are explicit unsupported errors.",
-        "Constant-buffer/generic-const-cvta source combinations and machine-dependent16bit computation still require review."
+        "Explicit .ptr.const plus forward cvta.const combination rejection is connected. General generic input/constant-bank/native ABI and full16bit per-operation machine correspondence remain unreviewed."
       ]
     },
     {
@@ -2455,6 +2455,28 @@
         "Independent conformance fixture; not an additional application Kernel or full semantic-faithfulness certificate.",
         "Existence of the allowed model execution is not a hardware occurrence guarantee."
       ]
+    },
+    {
+      "name": "machine-specific integer16 execution precision",
+      "module": [
+        "Common/PTX/Arithmetic.lean",
+        "Common/PTX/Machine.lean",
+        "Common/PTX/Memory.lean",
+        "Common/PTX/VectorMemory.lean",
+        "Common/PTX/RegisterMemory.lean",
+        "Common/PTX/Integer16FrameRules.lean",
+        "Tests/Execution/Integer16.lean"
+      ],
+      "implementation": "represented_static_PC_narrow_or_retain32_policies_logical16_physical32_backing_typed_input_boundaries_and_explicit_conversion_truncation",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "Full per-operation machine/compiler policy correspondence and real-PTX behavior containment remain uncertified.",
+        "The fixed-PC profile is a mathematical execution parameter, not a callback returning expected values or a certified compiler mapping.",
+        "Current original-Pre application proof revalidation is determined by current source-bound validation records; no full ISA coverage claim."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2467,6 +2489,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
-  "repository_closeout_verified": true
+  "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+  "repository_closeout_verified": true,
+  "current_development_scope": "Static-PC narrow/retain32 integer16 precision profiles and logical/physical register backing are connected to the actual shared scalar evaluator and typed scalar/vector/register-memory writeback. Actual unified-run regressions check visible extra precision, explicit conversion, fixed consumer masking, overwrite invalidation and no Oracle queries. Existing control/register/event/provenance proofs and all10 original-Pre application certificates plus actual MoE composition are rechecked under the changed common runtime; no Kernel PTX/Pre/Post, async protocol or consistency constraint changed. Final all-current project theorem Audit reuses only successful exact-transitive-source artifacts. This is a represented precision-policy family, not full machine/compiler/PTX behavior containment. No fresh cold scripts/check_all.sh or22case Python frontend suite replay; full model and semantic faithfulness remain incomplete."
 }

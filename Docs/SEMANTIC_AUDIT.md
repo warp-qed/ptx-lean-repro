@@ -45,3 +45,7 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [Applicability](../Tests/MemoryModel/Applicability.lean)使用两个部分重叠写入和一个不相交读取，检查同一关系级图的两个边界：无因果顺序时存在混合大小竞争，整组 MemoryAxioms 的保护条件关闭，即使不相交读取未 taint 也不再保证有 rf；给部分重叠操作因果顺序后，部分重叠本身不构成竞争，缺失读取来源仍被拒绝。测试显式提供 cause，只认证 ByteGraph/MemoryAxioms 适用条件，不是完整 Consistent/Complete 或硬件见证。
 
 固定 PTX9.4 §8.7.2 还单独规定：对作用域相互覆盖的重叠原子 RMW，即使存在混合大小竞争，也保证两次 RMW 整体先后执行。当前默认内存层按论文 §3 将所列内存保证统一置于 noMixedSizeRace 之下，没有单独建立这一无条件混合大小原子串行化约束。因此此处只声称复现论文的全局保护策略，不声称覆盖 PTX9.4 在混合大小原子竞争下的全部额外保证；不能通过把该更强约束静默加入默认模型来宣称模型与论文完全相同。
+
+## 16 位整数执行精度
+
+当前模型以静态 PC 精度策略、逻辑值与额外物理 backing 区分窄计算和保留 32 位精度。类型化 load/cvt 写回与所有已表示的标量消费者已接入同一解释器；非 16 位写回恒等式供原 Kernel 证明复用。实际 run 回归检查精度可见、显式截断及覆盖失效，见 [INTEGER16](INTEGER16.md)。这不是完整逐操作机器对应或编译器行为包含证明；辅助 CUDA13.2 sm80 编译探针未进行 GPU 执行。全部当前 Kernel 的复核状态按 validation.json 判定。

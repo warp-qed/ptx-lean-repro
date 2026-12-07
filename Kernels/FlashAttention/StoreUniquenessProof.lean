@@ -39,7 +39,7 @@ theorem evalOpcode_before_write {initial : InitialMemory} (p : Params) (profile 
     apply Or.inl
     intro event operation he hm
     rw [result] at he
-    simp only [MachineState.write,MachineState.advance,MachineState.emitMemory] at he
+    simp only [MachineState.writeMemoryValue_events,MachineState.advance,MachineState.emitMemory] at he
     rcases List.mem_append.mp he with old|fresh
     · exact before event operation old hm
     · simp only [List.mem_singleton] at fresh

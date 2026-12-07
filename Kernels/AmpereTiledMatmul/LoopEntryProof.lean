@@ -1,6 +1,11 @@
 import Kernels.AmpereTiledMatmul.ActualPrefixProof
 namespace AmpereTiledMatmul
 open PTX.Model
+
+private theorem write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+    (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
+private theorem advance_regs (state : MachineState) :
+    state.advance.registers=state.registers := rfl
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 
@@ -24,16 +29,16 @@ theorem initialized_loop_registers (p : Params) (thread : ThreadCoord (geometry 
   have keepK:=(coordinates_keep_parameters p thread m n s 5).trans hk
   have copyK : (copyPointerPrefix p thread m n k a b s 20).registers 3=some (.bits 32 k) := by
     simpa [copyPointerPrefix,copyPointerDst,tileAddressPrefix,tileAddressDst,
-      afterTileGuard,afterTileCompare,active,slotDst,MachineState.write,MachineState.advance,PTX.put] using keepK
+      afterTileGuard,afterTileCompare,active,slotDst,write_regs,advance_regs,PTX.put] using keepK
   constructor
   all_goals first
     | solve
-      | simp [sharedInitPrefix,sharedInitDst,sharedInitValue,MachineState.write,
-          MachineState.advance,PTX.put,regs.1,regs.2.1,copyK]
+      | simp [sharedInitPrefix,sharedInitDst,sharedInitValue,write_regs,
+          advance_regs,PTX.put,regs.1,regs.2.1,copyK]
     | solve
       | intro i;fin_cases i <;>
-          simp [sharedInitPrefix,sharedInitDst,sharedInitValue,MachineState.write,
-            MachineState.advance,PTX.put]
+          simp [sharedInitPrefix,sharedInitDst,sharedInitValue,write_regs,
+            advance_regs,PTX.put]
 
 def firstLoopInactive (k : Word) : Bool := integerCompare .ge false (0 : Word) k
 def afterFirstLoopCompare (s : MachineState) (k : Word) : MachineState :=

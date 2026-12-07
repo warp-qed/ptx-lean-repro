@@ -24,6 +24,13 @@ def writeRegisters (s : MachineState) (n : Nat) (destination : Fin n → Registe
     (values : Fin n → Scalar) : MachineState :=
   (List.finRange n).foldl (fun state i => state.write (destination i) (values i)) s
 
+/-- Typed vector loads establish the same per-component integer boundary as
+scalar loads; matrix-register writes keep the ordinary writeRegisters path. -/
+def writeMemoryRegisters (s : MachineState) (type : ScalarType) (n : Nat)
+    (destination : Fin n → Register) (values : Fin n → Scalar) : MachineState :=
+  (List.finRange n).foldl
+    (fun state i=>state.writeMemoryValue type (destination i) (values i)) s
+
 noncomputable def evalMma16816 (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (oracle : Oracle) (spec : Mma16816Instruction) :
     Except MachineFault MachineState := do

@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.OrdinaryLoadCursorRules
 import Kernels.Elementwise.DirectParameterProof
 
@@ -305,7 +306,8 @@ theorem actual_index_mad {initial : InitialMemory} (p : Params) (profile : Machi
     (afterLocal p thread s).evalOpcode (geometry p) thread profile (memory (initial:=initial) p) O
       (.scalar (.integerMad .low false .w32 5 (.register 2) (.register 3) (.register 4)))=
       .ok (afterIndex p thread s) := by
-  simp [afterLocal,afterBlockSize,afterBlock,afterIndex,MachineState.evalOpcode,MachineState.evalScalar,
+  simp [afterLocal,afterBlockSize,afterBlock,afterIndex,MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,
     MachineState.operand,MachineState.bits,MachineState.write,MachineState.advance,PTX.put,
     MachineState.productBits,MachineState.productWidth,IntegerWidth.bits,pure,bind,Except.bind,Except.pure]
   rfl
@@ -351,7 +353,8 @@ theorem actual_index_compare {initial : InitialMemory} (p : Params) (profile : M
       (.scalar (.compare .ge (.unsigned .w32) 0 none (.register 5) (.register 1) none))=
       .ok (afterCompare p thread s n) := by
   simp [afterCompare,afterIndex,afterLocal,afterBlockSize,afterBlock,
-    MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+    MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,MachineState.bits,
     MachineState.write,MachineState.advance,PTX.put,hn,IntegerWidth.bits,
     combinePredicates,indexWord,inactive,pure,bind,Except.bind,Except.pure]
   rfl
@@ -363,7 +366,8 @@ theorem actual_index_branch {initial : InitialMemory} (p : Params) (profile : Ma
       ⟨some ⟨0,false⟩,.scalar (.branch 17)⟩=afterGuard p thread s n := by
   cases h : inactive p thread n <;>
     simp [afterCompare,afterGuard,afterIndex,afterLocal,afterBlockSize,afterBlock,
-      MachineState.step,MachineState.predicate,MachineState.evalOpcode,MachineState.evalScalar,
+      MachineState.step,MachineState.predicate,MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,
       MachineState.write,MachineState.advance,PTX.put,hs,h,pure,Except.pure]
 
 theorem complete_guard_prefix {initial : InitialMemory} (p : Params) (profile : MachineProfile)
@@ -441,7 +445,8 @@ theorem actual_affine_fma {initial : InitialMemory} (p : Params) (profile : Mach
       (.scalar (.realFma .f32 ⟨some .rn,.precise,false,false⟩ 14
         (.register 11) (.register 13) (.register 12)))=
       .ok (s.advance.write 14 (.real .f32 (alpha*x+beta))) := by
-  simp [MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,ha,hx,hb,
+  simp [MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,ha,hx,hb,
     MachineState.real,MachineState.saturateReal,realFma,pure,bind,Except.bind,Except.pure]
 
 theorem actual_wide_offset {initial : InitialMemory} (p : Params) (profile : MachineProfile)
@@ -451,7 +456,8 @@ theorem actual_wide_offset {initial : InitialMemory} (p : Params) (profile : Mac
       (.scalar (.product .wide false .w32 8 (.register 5) (.immediate (.bits 32 4))))=
       .ok (afterOffset p thread s n) := by
   simp [afterOffset,afterGuard,hinactive,afterCompare,afterIndex,afterLocal,afterBlockSize,afterBlock,
-    MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+    MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,MachineState.bits,
     MachineState.write,MachineState.advance,PTX.put,IntegerWidth.bits,
     MachineState.productBits,MachineState.productWidth,integerWideProduct,indexWord,
     pure,bind,Except.bind,Except.pure]
@@ -465,7 +471,8 @@ theorem actual_input_pointer {initial : InitialMemory} (p : Params) (profile : M
       .ok (afterInputPointer p thread s n xptr) := by
   cases h : inactive p thread n <;>
     simp [afterInputPointer,afterOffset,afterGuard,h,afterCompare,afterIndex,afterLocal,afterBlockSize,afterBlock,
-      MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+      MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,MachineState.bits,
       MachineState.write,MachineState.advance,PTX.put,IntegerWidth.bits,hx,
       MachineState.chooseInteger,integerBinary,
       pure,bind,Except.bind,Except.pure] <;> rfl
@@ -571,7 +578,8 @@ theorem actual_output_pointer {initial : InitialMemory} (p : Params) (profile : 
   cases h : inactive p thread n <;>
     simp [afterOutputPointer,afterFma,inputResult,afterInputPointer,afterOffset,afterGuard,h,
       afterCompare,afterIndex,afterLocal,afterBlockSize,afterBlock,
-      MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+      MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,
+      MachineState.writeInputValue_of_noninteger16,MachineState.writeMemoryValue_of_noninteger16,MachineState.integer16Type,MachineState.operand,MachineState.bits,
       MachineState.write,MachineState.advance,MachineState.emitMemory,PTX.put,IntegerWidth.bits,hy,
       MachineState.chooseInteger,integerBinary,pure,bind,Except.bind,Except.pure] <;> rfl
 

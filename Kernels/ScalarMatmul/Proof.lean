@@ -6,6 +6,9 @@ import Common.PTX.LoadSourceRules
 namespace ScalarMatmul
 open PTX.Model
 
+private theorem write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+    (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
+
 
 theorem scalar_bits_injective (width : Nat) : Function.Injective (Scalar.bits width) := by
   intro a b h
@@ -314,9 +317,9 @@ theorem actual_initial_step (p : Params) (profile : MachineProfile)
     simp [initialPrefix,initialOpcode,initialDst,initialValue,
       afterColGuard,afterColCompare,afterRowGuard,afterRowCompare,hrow,hcol,
       coordinatePrefix,coordinateDst,coordinateValue,
-      MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
+      MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,MachineState.readMoveOperand,
       MachineState.requireType,ScalarType.accepts,MachineState.operand,MachineState.bits,
-      MachineState.write,MachineState.advance,PTX.put,hn,hk,ha,hb,
+      write_regs,MachineState.advance,PTX.put,hn,hk,ha,hb,
       MachineState.productBits,MachineState.productWidth,IntegerConversion.apply,
       integerBinary,rowProduct,colBytes,strideBytes,IntegerWidth.bits,
       pure,Except.pure,bind,Except.bind]
@@ -378,7 +381,7 @@ theorem initial_keeps_parameter_registers (p : Params) (thread : ThreadCoord (ge
       s.registers (slotDst slot) := by
   fin_cases slot <;>
     simp [initialPrefix,initialDst,afterColGuard,afterColCompare,afterRowGuard,afterRowCompare,
-      hrow,hcol,coordinatePrefix,coordinateDst,slotDst,MachineState.write,MachineState.advance,PTX.put]
+      hrow,hcol,coordinatePrefix,coordinateDst,slotDst,write_regs,MachineState.advance,PTX.put]
 
 theorem initial_loop_registers (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (m n k : BitVec 32) (aPtr bPtr : BitVec 64)
@@ -395,7 +398,7 @@ theorem initial_loop_registers (p : Params) (thread : ThreadCoord (geometry p))
     (initialPrefix p thread s m n k aPtr bPtr 9).registers 8=some (.bits 32 (rowWord p thread)) := by
   simp [initialPrefix,initialDst,initialValue,afterColGuard,afterColCompare,afterRowGuard,
     afterRowCompare,hrow,hcol,coordinatePrefix,coordinateDst,coordinateValue,
-    MachineState.write,MachineState.advance,PTX.put]
+    write_regs,MachineState.advance,PTX.put]
 
 theorem initial_events_unchanged (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (m n k : BitVec 32) (aPtr bPtr : BitVec 64)

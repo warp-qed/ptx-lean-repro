@@ -222,7 +222,7 @@ noncomputable def evalLoad (s : MachineState) (geometry : LaunchGeometry)
         write := none }
     if operation.wellFormed then
       let state := (s.emitMemory geometry thread operation).advance
-      return ({ state with query := loadNextQuery s geometry thread environment load }).write load.dst result
+      return ({ state with query := loadNextQuery s geometry thread environment load }).writeMemoryValue load.type load.dst result
     else throw (.memory "illegal load semantics or scope")
 
 /-- Entire ld.param evaluation is independent of the oracle. Its real

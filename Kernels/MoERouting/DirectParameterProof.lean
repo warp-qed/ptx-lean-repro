@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Kernels.MoERouting.ParameterFoundationProof
 import Common.PTX.ParameterInputRules
 import Common.PTX.MemoryDataRules
@@ -59,6 +60,10 @@ theorem direct_parameter_source (p : Params) (thread : ThreadCoord (geometry p))
     | none=>Except.error (MachineFault.memory "missing or malformed kernel launch parameter"))=_
   rw [direct_parameter_value]
 
+@[simp] theorem parameter_slot_integer16_type (slot : ParameterSlot) :
+    MachineState.integer16Type (slotType slot)=false := by
+  fin_cases slot <;> rfl
+
 /-- Actual source ld.param, for ANY oracle. No Consistent, Complete,
 EnabledMemoryLaws, noMixed or correct-oracle assumption occurs. -/
 theorem actual_parameter_load (p : Params) (thread : ThreadCoord (geometry p))
@@ -82,6 +87,8 @@ theorem actual_parameter_load (p : Params) (thread : ThreadCoord (geometry p))
     ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     parameterResult,MachineState.loadNextQuery,MachineState.emitMemory,MachineState.advance,MachineState.write,
     pure,bind,Except.bind,Except.pure]
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ (parameter_slot_integer16_type slot)
+
 
 theorem source_parameter_fetch (slot : ParameterSlot) :
     program[slot.val]?=some ⟨none,.load (parameterLoad slot)⟩ := by

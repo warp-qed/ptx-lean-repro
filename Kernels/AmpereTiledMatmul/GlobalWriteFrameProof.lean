@@ -67,6 +67,7 @@ theorem evalOpcode_global_writes_inherited (p : Params) (profile : MachineProfil
       MachineState.evalLoad_data_provenance s next (geometry p) thread (memory p) O spec h
     intro event operation access he hm hw hglobal
     rw [hn] at he
+    simp only [MachineState.writeMemoryValue_events] at he
     change event∈s.events++[_] at he
     rcases List.mem_append.mp he with old | fresh
     · exact prior event operation access old hm hw

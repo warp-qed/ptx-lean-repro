@@ -1,29 +1,21 @@
 # 当前 Goal 与执行顺序
 
-应用 goal 状态为 active。完整目标是独立实现论文 Formalizing PTX in Lean to Prove GPU Kernel Correctness v1 的全部建模范围，并满足 REQUIREMENTS.md；不以当前 Kernel 证书集合代替完整模型完成。
+应用 goal 保持 active。目标是独立完整复现 Formalizing PTX in Lean to Prove GPU Kernel Correctness v1 的通用模型，并满足 [REQUIREMENTS](REQUIREMENTS.md)。当前 Kernel 证书不代替完整模型验收。
 
-## 当前阶段：公共语义对应
+## 当前阶段：公共语义对应与实际整合
 
-文件整理、当前实现说明及源码同步已完成，继续推进公共内存/proxy 和必要指令/ABI 对应。当前10个 Kernel 的原 Pre 下全称正确性、逐 Pre 联合非空洞性及 Pre 可满足性，以及实际 MoE 组合，必须保持。
+当前已完成所表示的 16 位精度策略接入及原应用重验，继续内存/proxy 逐定义审核，见 [INTEGER16](INTEGER16.md) 与 [NEXT_PHASE](NEXT_PHASE.md)。保留 10 个独立 Kernel 的原 Pre 下全称正确性、同候选逐 Pre 联合非空洞性、Pre 可满足性及实际 MoE 三阶段组合；当前源码是否已通过以 [validation.json](../validation.json) 判定。
 
-当前已验证 SC 生成边在实际集成 base-causality 中的闭包表示等价性，以及任意外部严格 SC 偏序与准入生成见证闭包的双向范围对应。实际源码 Store Buffering 已接入统一解释器和完整 Consistent/Complete：同一候选无混合大小竞态、两次读取为 0，并有跨位置 po/communication 环。它是独立语义符合性测试，不增加论文应用 Kernel 数量。
+已有局部对应包括 SC 生成闭包与严格偏序范围、九类双向 proxy 路径、实际 async fence guard、普通向量分量来源，以及论文读源/读值条款的同见证双向表达。实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；这些独立语义检查不增加应用 Kernel 数量。
 
 ## 接下来的工作
 
-1. 在已验证的实际弱内存完整候选基础上，继续逐定义核对内存公理适用条件、proxy 路径及访问分解。
-2. 补齐论文实际需要的指令形式、限定符和目标条件，明确其余支持边界。
-3. 推进原生 ABI/描述符及可变 tensor-map 跨启动缓存历史的实际缺口。
-4. 公共引理按具体证明需求补充；证明自动化与成本测量在公共模型可靠后推进。
+1. 保持当前受影响依赖、应用证书和全部项目定理审计的有效闭包；继续内存/proxy 语义审核，按来源闭包更新证据并同步发布。
+2. 继续核对 cause、race/taint、方向性 proxy、隐式完成及访问分解。
+3. 补齐论文必要指令形式、限定符和目标条件，继续核对 16 位物理策略与真实实现的对应。
+4. 推进原生 ABI/描述符与可变 tensor-map 跨启动缓存历史。
+5. 根据实际证明依赖补共享引理；模型可靠后扩展自动化与成本测量。
 
-完整模型、完整规范对应和作者源码范围对应仍未完成。检查范围与未完成项以 STATUS.md、NEXT_PHASE.md 和 validation.json 为准。
+全部异步成果保留，除核心错误、必要协议或真实依赖外不新增异步分支。完整模型、完整行为包含关系及作者源码身份仍未认证；已完成与未完成项见 [STATUS](STATUS.md)。
 
-每120分钟汇报实际进度；Lean仅在hina的隔离项目运行，合计最多20CPU、200GiB，每模块1800秒。相关修改合批，默认针对性检查，重要整合时再扩大范围。
-
-
-当前 ldmatrix 目标规则已区分 sm_75 的全 lane 地址义务与 sm_80+ 的行供应者义务，并接入完整源码模块到实际解释器。已有 Ampere 源码目标及原 Pre/Post 不变；其证明复核及本批检查范围见 validation.json。其他公共语义、16 位机器计算、原生 ABI/描述符及可变 tensor-map 跨启动历史仍未全部完成。
-
-
-双向 proxy/alias 的九类路径表示已与当前 genericProxyLeg 分解建立双向数学等价，并使用真实集成 base；这完成路径分解这一项审核。实际 async fence 的双向方向、CTA 与状态空间 guard 已有成功解释器执行对应；已支持普通向量 load/store 的实际分量地址、声明宽度及排列也有通用来源证明。方向性 tensormap fence、隐式完成及其余访问分解与完整硬件对应仍待完成。
-
-
-论文读值条款与当前来源/值两个约束的双向表达对应已接到同一统一候选及实际 cause；全局 mixed-size guard 与局部 taint 保护保留，关系级适用边界已有独立检查。该结论不认证完整 race/cause 语义；方向性 proxy、其余访问分解、必要指令/ABI/描述符与缓存历史仍未完成。固定 ISA 的额外混合大小原子保证与论文保护策略的差异见 ISA_MAPPING。
+每 120 分钟汇报实际进度；Lean 仅在 hina 隔离环境运行，合计最多 20 CPU、200 GiB，每模块 1800 秒。默认合批修改与受影响检查，重要公共语义整合再扩大范围。

@@ -52,6 +52,39 @@ private theorem vector_writeRegisters_events (s : MachineState) (n : Nat)
     (s.writeRegisters n destinations values).events=s.events :=
   (vector_writeRegisters_frame s n destinations values).2.2.2
 
+/-- Typed memory-register writeback preserves the same control/event frame. -/
+theorem vector_writeMemoryRegisters_frame (s : MachineState) (type : ScalarType) (n : Nat)
+    (destinations : Fin n → Register) (values : Fin n → Scalar) :
+    (s.writeMemoryRegisters type n destinations values).pc=s.pc ∧
+    (s.writeMemoryRegisters type n destinations values).instruction=s.instruction ∧
+    (s.writeMemoryRegisters type n destinations values).status=s.status ∧
+    (s.writeMemoryRegisters type n destinations values).events=s.events := by
+  unfold writeMemoryRegisters
+  generalize List.finRange n=indices
+  induction indices generalizing s with
+  | nil=>exact ⟨rfl,rfl,rfl,rfl⟩
+  | cons i rest ih=>
+    simpa only [List.foldl_cons,writeMemoryValue_pc,writeMemoryValue_instruction,
+      writeMemoryValue_status,writeMemoryValue_events] using
+      ih (s.writeMemoryValue type (destinations i) (values i))
+
+@[simp] theorem vector_writeMemoryRegisters_pc (s : MachineState) (type : ScalarType) (n : Nat)
+    (destinations : Fin n → Register) (values : Fin n → Scalar) :
+    (s.writeMemoryRegisters type n destinations values).pc=s.pc :=
+  (vector_writeMemoryRegisters_frame s type n destinations values).1
+@[simp] theorem vector_writeMemoryRegisters_instruction (s : MachineState) (type : ScalarType) (n : Nat)
+    (destinations : Fin n → Register) (values : Fin n → Scalar) :
+    (s.writeMemoryRegisters type n destinations values).instruction=s.instruction :=
+  (vector_writeMemoryRegisters_frame s type n destinations values).2.1
+@[simp] theorem vector_writeMemoryRegisters_status (s : MachineState) (type : ScalarType) (n : Nat)
+    (destinations : Fin n → Register) (values : Fin n → Scalar) :
+    (s.writeMemoryRegisters type n destinations values).status=s.status :=
+  (vector_writeMemoryRegisters_frame s type n destinations values).2.2.1
+@[simp] theorem vector_writeMemoryRegisters_events (s : MachineState) (type : ScalarType) (n : Nat)
+    (destinations : Fin n → Register) (values : Fin n → Scalar) :
+    (s.writeMemoryRegisters type n destinations values).events=s.events :=
+  (vector_writeMemoryRegisters_frame s type n destinations values).2.2.2
+
 theorem evalVectorLoad_frame (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
     (spec : VectorLoad) (h : s.evalVectorLoad geometry thread environment oracle spec=.ok next) :
@@ -68,10 +101,10 @@ theorem evalVectorLoad_frame (s next : MachineState) (geometry : LaunchGeometry)
   all_goals subst next
   all_goals
     refine ⟨?_,?_,?_,?_⟩
-    · simp only [advance,vector_writeRegisters_pc]
-    · simp only [advance,vector_writeRegisters_instruction]
-    · simp only [advance,vector_writeRegisters_status]
-    · simp only [advance,vector_writeRegisters_events]
+    · simp only [advance,vector_writeMemoryRegisters_pc]
+    · simp only [advance,vector_writeMemoryRegisters_instruction]
+    · simp only [advance,vector_writeMemoryRegisters_status]
+    · simp only [advance,vector_writeMemoryRegisters_events]
       exact ⟨_,rfl⟩
 
 theorem evalVectorStore_frame (s next : MachineState) (geometry : LaunchGeometry)
@@ -136,7 +169,7 @@ theorem evalVectorLoad_event_decomposition (s next : MachineState) (geometry : L
     | split at h
   all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
   all_goals subst next
-  all_goals simp only [advance,vector_writeRegisters_events]
+  all_goals simp only [advance,vector_writeMemoryRegisters_events]
   all_goals refine ⟨_,?_,_,rfl⟩
   all_goals assumption
 

@@ -20,6 +20,10 @@
 | §9.7.3，实数一元运算 | [RealFunctions](../Common/PTX/RealFunctions.lean)、[Frontend/Real](../Frontend/Real.lean)、[Admission](../Common/PTX/Admission.lean)：neg/abs、合法 rcp/sqrt/rsqrt/ex2/lg2 形式 | [RealUnary](../Tests/Frontend/RealUnary.lean) | 复用既有精确实数求值并保留舍入/approx；FTZ、饱和和其他组合拒绝。IEEE 特殊值与数值误差不在本证据范围。 |
 
 
+## 机器相关 16 位整数
+
+§9.6.1 的窄计算/保留 32 位精度策略已接入公共 MachineProfile、寄存器 backing、标量求值及类型化访存写回。显式 cvt 是截断边界；声明乘积截取位置和移位计数保留。实际 run 回归及精确边界见 [INTEGER16](INTEGER16.md)。这不认证所有逐指令机器策略、编译器映射或完整 16 位 ISA 覆盖。
+
 ## 同步、异步与矩阵
 
 | 固定规范位置 | 当前形式与实现 | 代表检查 | 已知差异或未完成项 |

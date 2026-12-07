@@ -105,6 +105,7 @@ theorem evalOpcode_preserves_output_suffix {initial : InitialMemory} (p : Params
     refine ⟨by rw [hp];omega,(hother 21 outside).trans hreg,?_⟩
     intro event operation he hm access' hw
     rw [hn] at he
+    rw [MachineState.writeMemoryValue_events] at he
     change event∈s.events++[_] at he
     rcases List.mem_append.mp he with prior | fresh
     · exact hevents event operation prior hm access' hw

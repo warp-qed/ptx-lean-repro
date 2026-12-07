@@ -90,7 +90,7 @@ theorem evalVectorLoad_component_provenance (s next : MachineState) (geometry : 
                 | split at h
               all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
               all_goals subst next
-              all_goals simp only [advance,(vector_writeRegisters_frame _ _ _ _).2.2.2]
+              all_goals simp only [advance,vector_writeMemoryRegisters_events]
               all_goals refine ⟨raw,bytes,order,accesses,hraw,rfl,
                 ⟨positive,ordinary_vector_component_max_bytes spec.type bytes (by simpa using supported) width⟩,
                 ho,rfl,?_⟩

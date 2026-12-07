@@ -120,6 +120,8 @@ theorem actual_copy_pointer_step (p : Params) (profile : MachineProfile)
     (copyPointerPrefix p thread m n k a b s i.val).evalOpcode
       (geometry p) thread profile (memory p) O (.scalar (copyPointerOpcode i))=
       .ok (copyPointerPrefix p thread m n k a b s (i.val+1)) := by
+  have write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+      (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
   obtain ⟨r31,r32,r33,r7,r25,r26⟩:=tile_address_registers p thread m n k s active
   have aReg:=r25.trans ha
   have bReg:=r26.trans hb
@@ -127,7 +129,8 @@ theorem actual_copy_pointer_step (p : Params) (profile : MachineProfile)
     simp [copyPointerPrefix,copyPointerOpcode,copyPointerDst,copyPointerValue,
       aCopyElements,bCopyElements,aCopySource,bCopySource,laneARow,laneAColumn,laneBColumn,laneBRow,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,
-      MachineState.readMoveOperand,bits32_exact,bits64_exact,MachineState.write,
+      MachineState.readMoveOperand,bits32_exact,bits64_exact,write_regs,
+      MachineState.writeIntegerResult,
       MachineState.advance,PTX.put,r31,r32,r33,r7,aReg,bReg,IntegerWidth.bits,
       IntegerConversion.apply,integerBinary,MachineState.chooseInteger,
       MachineState.productBits,MachineState.productWidth,pure,Except.pure,bind,Except.bind]

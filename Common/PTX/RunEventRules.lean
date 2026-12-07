@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.VectorMemoryRules
 import Common.PTX.RegisterMemoryRules
 import Common.PTX.AddressConversionRules
@@ -14,6 +15,14 @@ import Common.PTX.WgmmaDataRules
 import Common.PTX.TmaExecutionRules
 
 namespace PTX.Model.MachineState
+set_option maxRecDepth 32768
+set_option maxHeartbeats 8000000
+private theorem scalar_error_bind {α β : Type} (fault : MachineFault)
+    (action : α → Except MachineFault β) :
+    (Except.error fault >>= action)=.error fault := rfl
+private theorem scalar_throw {α : Type} (fault : MachineFault) :
+    (throw fault : Except MachineFault α)=.error fault := rfl
+
 
 private theorem bind_success {α β : Type} (input : Except MachineFault α)
     (action : α → Except MachineFault β) (value : β)
@@ -82,48 +91,52 @@ theorem evalScalar_events_extend (s next : MachineState) (geometry : LaunchGeome
     (h : s.evalScalar geometry thread profile O opcode=.ok next) : EventsExtend s next := by
   cases opcode <;> simp only [evalScalar] at h
   case move type dst source =>
-    obtain ⟨⟨v,state⟩,hsource,h⟩ := bind_success _ _ _ h
-    obtain ⟨checked,_,h⟩ := bind_success _ _ _ h
-    simp only [pure,Except.pure,Except.ok.injEq] at h
-    subst next
-    obtain ⟨tail,he⟩ := readMoveOperand_events_extend s state geometry thread O source v hsource
-    exact ⟨tail,he⟩
+    obtain ⟨⟨v,state⟩,hsource,h⟩:=bind_success _ _ _ h
+    obtain ⟨checked,_,h⟩:=bind_success _ _ _ h
+    have frame:=writeInputValue_frame state.advance next source type dst checked _ h
+    obtain ⟨tail,events⟩:=readMoveOperand_events_extend s state geometry thread O source v hsource
+    exact ⟨tail,frame.2.2.2.2.1.trans events⟩
   case integerConvert conversion dst source =>
-    obtain ⟨⟨v,state⟩,hsource,h⟩ := bind_success _ _ _ h
-    obtain ⟨checked,_,h⟩ := bind_success _ _ _ h
+    obtain ⟨⟨v,state⟩,hsource,h⟩:=bind_success _ _ _ h
+    obtain ⟨checked,_,h⟩:=bind_success _ _ _ h
     simp only [pure,Except.pure,Except.ok.injEq] at h
     subst next
-    obtain ⟨tail,he⟩ := readMoveOperand_events_extend s state geometry thread O source v hsource
-    exact ⟨tail,he⟩
+    obtain ⟨tail,events⟩:=readMoveOperand_events_extend s state geometry thread O source v hsource
+    exact ⟨tail,by simpa only [writeMemoryValue_events,advance] using events⟩
   case integerBinary op signed width dst a b =>
-    obtain ⟨av,_,h⟩ := bind_success _ _ _ h
-    obtain ⟨ab,_,h⟩ := bind_success _ _ _ h
-    obtain ⟨bv,_,h⟩ := bind_success _ _ _ h
-    obtain ⟨bb,_,h⟩ := bind_success _ _ _ h
-    obtain ⟨⟨result,state⟩,hchoose,h⟩ := bind_success _ _ _ h
-    simp only [pure,Except.pure,Except.ok.injEq] at h
-    subst next
-    have he := chooseInteger_events_eq s.advance state O _ result hchoose
-    exact ⟨[],by simpa only [MachineState.write,List.append_nil,MachineState.advance] using he⟩
-  case compare comparison type dst complement a b combine =>
-    obtain ⟨av,_,h⟩ := bind_success _ _ _ h
-    obtain ⟨bv,_,h⟩ := bind_success _ _ _ h
-    cases type <;> cases combine
-    all_goals repeat' obtain ⟨v,hv,h⟩ := bind_success _ _ _ h
-    all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
-    all_goals first
-      | contradiction
-      | solve |
-        subst next
-        cases complement <;> exact ⟨[],by simp only [MachineState.write,MachineState.advance,List.append_nil]⟩
+    split at h
+    all_goals
+      obtain ⟨av,_,h⟩:=bind_success _ _ _ h
+      obtain ⟨ab,_,h⟩:=bind_success _ _ _ h
+      obtain ⟨bv,_,h⟩:=bind_success _ _ _ h
+      obtain ⟨bb,_,h⟩:=bind_success _ _ _ h
+      obtain ⟨⟨result,state⟩,hchoose,h⟩:=bind_success _ _ _ h
+      simp only [pure,Except.pure,Except.ok.injEq] at h
+      subst next
+      have events:=chooseInteger_events_eq s.advance state O _ result hchoose
+      exact ⟨[],by simpa only [writeInteger16,writeIntegerResult_pc,writeIntegerResult_instruction,writeIntegerResult_status,writeIntegerResult_events,writeIntegerResult_registers,writeMemoryValue_events,
+        write,advance,List.append_nil] using events⟩
+  case select type dst a b predicate =>
+    obtain ⟨av,_,h⟩:=bind_success _ _ _ h
+    obtain ⟨checkedA,_,h⟩:=bind_success _ _ _ h
+    obtain ⟨bv,_,h⟩:=bind_success _ _ _ h
+    obtain ⟨checkedB,_,h⟩:=bind_success _ _ _ h
+    obtain ⟨choice,_,h⟩:=bind_success _ _ _ h
+    have frame:=writeInputValue_frame s.advance next _ type dst _ _ h
+    exact ⟨[],by simpa only [advance,List.append_nil] using frame.2.2.2.2.1⟩
   case exit =>
     simp only [pure,Except.pure,Except.ok.injEq] at h
     subst next
     exact ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,.threadExit⟩],rfl⟩
-  all_goals repeat' obtain ⟨v,hv,h⟩ := bind_success _ _ _ h
+  all_goals
+    repeat' first
+      | contradiction
+      | fail_if_no_progress simp only [scalar_error_bind,scalar_throw] at h
+      | obtain ⟨value,hvalue,h⟩:=bind_success _ _ _ h
+      | split at h
   all_goals simp only [pure,Except.pure,Except.ok.injEq] at h
   all_goals subst next
-  all_goals exact ⟨[],by simp only [MachineState.write,MachineState.advance,List.append_nil]⟩
+  all_goals exact ⟨[],by simp [writeInteger16,writeIntegerResult_pc,writeIntegerResult_instruction,writeIntegerResult_status,writeIntegerResult_events,writeIntegerResult_registers,write,advance]⟩
 
 theorem evalLoad_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (O : Oracle) (load : ScalarLoad)
@@ -132,7 +145,7 @@ theorem evalLoad_events_extend (s next : MachineState) (geometry : LaunchGeometr
     evalLoad_data_provenance s next geometry thread environment O load h
   subst next
   exact ⟨[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
-    .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩],rfl⟩
+    .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩],by simp only [writeMemoryValue_events];rfl⟩
 
 theorem evalStore_events_extend (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (store : ScalarStore)

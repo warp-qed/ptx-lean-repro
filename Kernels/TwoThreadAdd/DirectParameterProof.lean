@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Kernels.TwoThreadAdd.SourceProof
 import Common.PTX.LoadSourceRules
 
@@ -68,6 +69,7 @@ theorem actual_parameter_load (p : Params) (s : MachineState) (t : Tid)
     MachineState.loadNextQuery,MachineState.emitMemory,MachineState.write,
     pure,bind,Except.bind,Except.pure]
   all_goals simp [thread,MachineState.advance]
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ rfl
 
 theorem successful_parameter_load (p : Params) (s next : MachineState) (t : Tid)
     (slot : Fin 3) (dst : Register) (O : Oracle)

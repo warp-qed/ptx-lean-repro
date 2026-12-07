@@ -30,6 +30,7 @@ theorem select_actual_predicate (p : Params) (t : ThreadCoord (geometry p))
     simp [MachineState.evalScalar,MachineState.operand,MachineState.requireType,
       ScalarType.accepts,IntegerWidth.bits,MachineState.predicate,compared,selectedState,MachineState.write,
       PTX.put,routeWord,selected,choose,pure,Except.pure,bind,Except.bind]
+  all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 theorem actual_decision_segment (p : Params) (t : ThreadCoord (geometry p))
     (profile : MachineProfile) (oracle : Oracle)

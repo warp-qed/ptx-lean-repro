@@ -17,16 +17,16 @@ def memory (available : Nat) : MemoryEnvironment :=
 the bytes touched by its one load. No expected memory result is supplied. -/
 theorem whole_launch_accepts_allocated_shared_and_local :
     (decodeSourceLaunch (Storage.storageModule ".shared" "ld.shared.u32") Storage.symbols {}
-      geometry ⟨.towardZero⟩ (memory 4) (fun _=>.bits 0)).toOption.isSome=true ∧
+      geometry { signedDivisionRounding:=.towardZero } (memory 4) (fun _=>.bits 0)).toOption.isSome=true ∧
     (decodeSourceLaunch (Storage.storageModule ".local" "ld.local.u32") Storage.symbols {}
-      geometry ⟨.towardZero⟩ (memory 4) (fun _=>.bits 0)).toOption.isSome=true := by
+      geometry { signedDivisionRounding:=.towardZero } (memory 4) (fun _=>.bits 0)).toOption.isSome=true := by
   constructor <;> rfl
 
 theorem whole_launch_rejects_missing_or_short_fixed_object :
     (decodeSourceLaunch (Storage.storageModule ".shared" "ld.shared.u32") Storage.symbols {}
-      geometry ⟨.towardZero⟩ (memory 0) (fun _=>.bits 0)).toOption.isNone=true ∧
+      geometry { signedDivisionRounding:=.towardZero } (memory 0) (fun _=>.bits 0)).toOption.isNone=true ∧
     (decodeSourceLaunch (Storage.storageModule ".local" "ld.local.u32") Storage.symbols {}
-      geometry ⟨.towardZero⟩ (memory 3) (fun _=>.bits 0)).toOption.isNone=true := by
+      geometry { signedDivisionRounding:=.towardZero } (memory 3) (fun _=>.bits 0)).toOption.isNone=true := by
   constructor <;> rfl
 
 def twoThreads : LaunchGeometry :=
@@ -42,7 +42,7 @@ def firstThreadOnly : MemoryEnvironment :=
 allocation check for a two-thread launch. -/
 theorem all_actual_local_owners_are_checked :
     (decodeSourceLaunch (Storage.storageModule ".local" "ld.local.u32") Storage.symbols {}
-      twoThreads ⟨.towardZero⟩ firstThreadOnly (fun _=>.bits 0)).toOption.isNone=true := rfl
+      twoThreads { signedDivisionRounding:=.towardZero } firstThreadOnly (fun _=>.bits 0)).toOption.isNone=true := rfl
 
 theorem fixed_object_cannot_wrap_runtime_shared_width :
     validateSourceStorageObject geometry (memory 4)
@@ -56,9 +56,9 @@ theorem fixed_object_cannot_wrap_runtime_shared_width :
 
 theorem whole_vector_object_extent_is_checked :
     (decodeSourceLaunch Storage.vectorStorageModule Storage.symbols {}
-      geometry ⟨.towardZero⟩ (memory 16) (fun _=>.bits 0)).toOption.isSome=true ∧
+      geometry { signedDivisionRounding:=.towardZero } (memory 16) (fun _=>.bits 0)).toOption.isSome=true ∧
     (decodeSourceLaunch Storage.vectorStorageModule Storage.symbols {}
-      geometry ⟨.towardZero⟩ (memory 15) (fun _=>.bits 0)).toOption.isNone=true := by
+      geometry { signedDivisionRounding:=.towardZero } (memory 15) (fun _=>.bits 0)).toOption.isNone=true := by
   constructor <;> rfl
 
 #print axioms whole_vector_object_extent_is_checked

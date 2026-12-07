@@ -4,6 +4,12 @@ open PTX.Model
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000
 
+private theorem write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+    (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
+
+private theorem advance_regs (state : MachineState) :
+    state.advance.registers=state.registers := rfl
+
 def warpSharedBase (p : Params) (thread : ThreadCoord (geometry p)) : Word :=
   warpWord p thread*768
 def sharedACopy (p : Params) (thread : ThreadCoord (geometry p)) : Word :=
@@ -114,11 +120,35 @@ theorem copy_pointer_registers (p : Params) (thread : ThreadCoord (geometry p))
   have lane:=(tile_address_registers p thread m n k s active).2.2.2.1
   have warp : (coordinatePrefix p thread m n s 12).registers 8=
       some (.bits 32 (warpWord p thread)) := by
-    simp [coordinatePrefix,coordinateDst,coordinateValue,MachineState.write,MachineState.advance,PTX.put]
+    simp [coordinatePrefix,coordinateDst,coordinateValue,write_regs,advance_regs,PTX.put]
   simp [copyPointerPrefix,copyPointerDst,copyPointerValue,tileAddressPrefix,tileAddressDst,
-    afterTileGuard,afterTileCompare,active,MachineState.write,MachineState.advance,PTX.put,
+    afterTileGuard,afterTileCompare,active,write_regs,advance_regs,PTX.put,
     warp,lane]
   exact (coordinates_actual_tiles p thread m n s).2.2
+
+/-- A proof projection of the actual prefix register file. This is not an
+execution relation or an alternative interpreter; the equality below is
+derived from the existing actual-state prefix. -/
+private def sharedInitRegisters (p : Params) (thread : ThreadCoord (geometry p))
+    (m n k : Word) (a b : BitVec 64) (s : MachineState) :
+    Nat → (Register → Option Scalar)
+  | 0=>(copyPointerPrefix p thread m n k a b s 20).registers
+  | count+1=>
+      let previous:=sharedInitRegisters p thread m n k a b s count
+      if h : count<29 then PTX.put previous (sharedInitDst ⟨count,h⟩)
+        (some (sharedInitValue p thread ⟨count,h⟩))
+      else previous
+
+private theorem shared_init_register_projection (p : Params) (thread : ThreadCoord (geometry p))
+    (m n k : Word) (a b : BitVec 64) (s : MachineState) (count : Nat) :
+    (sharedInitPrefix p thread m n k a b s count).registers=
+      sharedInitRegisters p thread m n k a b s count := by
+  induction count with
+  | zero=>rfl
+  | succ count ih=>
+    by_cases bound : count<29 <;>
+      simp only [sharedInitPrefix,sharedInitRegisters,bound,reduceDIte,
+        write_regs,advance_regs,ih]
 
 theorem actual_shared_init_step (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (m n k : Word) (a b : BitVec 64)
@@ -127,17 +157,24 @@ theorem actual_shared_init_step (p : Params) (profile : MachineProfile)
       (geometry p) thread profile (memory p) O (.scalar (sharedInitOpcode i))=
       .ok (sharedInitPrefix p thread m n k a b s (i.val+1)) := by
   have regs:=copy_pointer_registers p thread m n k a b s active
+  have registers:=shared_init_register_projection p thread m n k a b s i.val
+  conv_rhs =>
+    rw [sharedInitPrefix]
+    simp only [i.isLt,reduceDIte]
   fin_cases i <;>
-    simp [sharedInitPrefix,sharedInitOpcode,sharedInitDst,sharedInitValue,
+    simp [sharedInitOpcode,sharedInitDst,sharedInitValue,registers,sharedInitRegisters,
       warpSharedBase,sharedACopy,sharedBCopy,sharedARow,sharedBRow,aRowPart,aLdmatrixOffset,bLdmatrixOffset,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.requireType,
-      ScalarType.accepts,MachineState.readMoveOperand,bits32_exact,MachineState.write,
-      MachineState.advance,PTX.put,regs.2.2.1,regs.2.2.2,IntegerWidth.bits,
+      ScalarType.accepts,MachineState.readMoveOperand,bits32_exact,
+      MachineState.writeIntegerResult,MachineState.writeInputValue,MachineState.integer16Type,
+      MachineState.writeMemoryValue,MachineState.canonicalInteger16Word,
+      PTX.put,regs.2.2.1,regs.2.2.2,IntegerWidth.bits,
       integerBinary,MachineState.chooseInteger,MachineState.productBits,MachineState.productWidth,
       pure,Except.pure,bind,Except.bind]
   all_goals first
     | rfl
-    | exact congrArg (fun value : Word => PTX.put _ 12 (some (Scalar.bits 32 value)))
+    | exact congrArg (fun value : Word =>
+        (sharedInitPrefix p thread m n k a b s 2).advance.write 12 (.bits 32 value))
         (BitVec.add_zero (warpWord p thread*768))
 
 theorem shared_init_prefix_frame (p : Params) (thread : ThreadCoord (geometry p))

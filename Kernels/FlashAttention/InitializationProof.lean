@@ -2,6 +2,9 @@ import Kernels.FlashAttention.DispatchProof
 namespace FlashAttention
 open PTX.Model
 
+private theorem write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+    (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
+
 def rowElements (p : Params) (thread : ThreadCoord (geometry p)) : BitVec 64 :=
   integerWideProduct false (rowWord p thread) p.d
 
@@ -80,7 +83,8 @@ theorem actual_initial_step {initial : InitialMemory} (p : Params) (profile : Ma
       afterKeyGuard,afterKeyCompare,afterColGuard,afterColCompare,afterRowGuard,afterRowCompare,
       hrow,hcol,hkey,MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
       MachineState.operand,MachineState.bits,MachineState.requireType,ScalarType.accepts,
-      MachineState.write,MachineState.advance,PTX.put,MachineState.productBits,MachineState.productWidth,
+      write_regs,MachineState.advance,PTX.put,MachineState.productBits,MachineState.productWidth,
+      MachineState.writeIntegerResult,
       hc,hr,keepq,keepk,keepv,keepo,keepd,hq,hk,hv,ho,hd,IntegerWidth.bits,
       IntegerConversion.apply,integerBinary,MachineState.chooseInteger,pure,Except.pure,bind,Except.bind]
   all_goals rfl
@@ -155,7 +159,7 @@ theorem initial_keeps_parameter_registers (p : Params) (thread : ThreadCoord (ge
   fin_cases slot <;>
     simp [initialPrefix,initialDst,afterKeyGuard,afterKeyCompare,afterColGuard,afterColCompare,
       afterRowGuard,afterRowCompare,hrow,hcol,hkey,coordinatePrefix,coordinateDst,slotDst,
-      MachineState.write,MachineState.advance,PTX.put]
+      write_regs,MachineState.advance,PTX.put]
 
 theorem initial_loop_registers (p : Params) (thread : ThreadCoord (geometry p))
     (s : MachineState) (hrow : rowInactive p thread p.m=false)
@@ -171,7 +175,7 @@ theorem initial_loop_registers (p : Params) (thread : ThreadCoord (geometry p))
     (initialPrefix p thread s 13).registers 8=some (.bits 32 (rowWord p thread)) := by
   simp [initialPrefix,initialDst,initialValue,afterKeyGuard,afterKeyCompare,afterColGuard,
     afterColCompare,afterRowGuard,afterRowCompare,hrow,hcol,hkey,coordinatePrefix,coordinateDst,
-    coordinateValue,MachineState.write,MachineState.advance,PTX.put]
+    coordinateValue,write_regs,MachineState.advance,PTX.put]
 #print axioms initial_prefix_frame
 #print axioms initial_prefix_of_dispatch
 #print axioms consistent_initial_prefix

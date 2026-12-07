@@ -1,3 +1,5 @@
+import Common.PTX.Integer16FrameRules
+import Tests.Execution.Integer16
 import Tests.MemoryModel.Applicability
 import Common.PTX.ReadValueSpecification
 import Common.PTX.VectorComponentProvenance

@@ -23,6 +23,7 @@ structure MachineState where
   instruction : Nat := 1
   events : List (Event SymbolicByte) := []
   status : MachineStatus := .running
+  integer16Backing : Register → Option (BitVec 32) := fun _=>none
 
 abbrev Oracle := Nat → OracleValue
 
@@ -48,8 +49,68 @@ def initial (geometry : LaunchGeometry) (thread : ThreadCoord geometry) : Machin
 def advance (s : MachineState) : MachineState :=
   { s with pc := s.pc + 1, instruction := s.instruction + 1 }
 
+/-- Logical register writes erase stale physical precision. A known-empty
+backing is retained as-is, preserving the ordinary 32/64-bit execution path. -/
 def write (s : MachineState) (dst : Register) (value : Scalar) : MachineState :=
-  { s with registers := put s.registers dst (some value) }
+  let cleared:=match s.integer16Backing dst with
+    | none=>s.integer16Backing
+    | some _=>put s.integer16Backing dst none
+  let backing:=match value with
+    | .bits 16 bits=>put cleared dst (some (bits.setWidth 32))
+    | _=>cleared
+  { s with registers := put s.registers dst (some value),integer16Backing:=backing }
+
+/-- A retained physical word and its logical low half are written together.
+This does not create an event, query an Oracle or change instruction order. -/
+def writeInteger16 (s : MachineState) (dst : Register) (word : BitVec 32) : MachineState :=
+  { s.write dst (.bits 16 (word.setWidth 16)) with
+    integer16Backing:=put s.integer16Backing dst (some word) }
+
+/-- Explicit typed transfers establish a canonical 16-bit input boundary.
+Symbolic half-real fragments retain their existing representation. -/
+def canonicalInteger16Word (type : ScalarType) (value : Scalar) : Option (BitVec 32) :=
+  match type,value with
+  | .signed .w16,.bits 16 bits=>some (bits.signExtend 32)
+  | .raw .w16,.bits 16 bits | .unsigned .w16,.bits 16 bits=>some (bits.setWidth 32)
+  | _,_=>none
+
+def writeMemoryValue (s : MachineState) (type : ScalarType) (dst : Register)
+    (value : Scalar) : MachineState :=
+  let written:=s.write dst value
+  match canonicalInteger16Word type value with
+  | none=>written
+  | some word=>{written with integer16Backing:=put s.integer16Backing dst (some word)}
+
+theorem writeMemoryValue_frame (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) :
+    (s.writeMemoryValue type dst value).pc=s.pc ∧
+    (s.writeMemoryValue type dst value).instruction=s.instruction ∧
+    (s.writeMemoryValue type dst value).status=s.status ∧
+    (s.writeMemoryValue type dst value).query=s.query ∧
+    (s.writeMemoryValue type dst value).events=s.events ∧
+    (s.writeMemoryValue type dst value).registers=put s.registers dst (some value) := by
+  unfold writeMemoryValue
+  split <;> exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+@[simp] theorem writeMemoryValue_pc (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) : (s.writeMemoryValue type dst value).pc=s.pc :=
+  (writeMemoryValue_frame s type dst value).1
+@[simp] theorem writeMemoryValue_instruction (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) : (s.writeMemoryValue type dst value).instruction=s.instruction :=
+  (writeMemoryValue_frame s type dst value).2.1
+@[simp] theorem writeMemoryValue_status (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) : (s.writeMemoryValue type dst value).status=s.status :=
+  (writeMemoryValue_frame s type dst value).2.2.1
+@[simp] theorem writeMemoryValue_query (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) : (s.writeMemoryValue type dst value).query=s.query :=
+  (writeMemoryValue_frame s type dst value).2.2.2.1
+@[simp] theorem writeMemoryValue_events (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) : (s.writeMemoryValue type dst value).events=s.events :=
+  (writeMemoryValue_frame s type dst value).2.2.2.2.1
+@[simp] theorem writeMemoryValue_registers (s : MachineState) (type : ScalarType)
+    (dst : Register) (value : Scalar) : (s.writeMemoryValue type dst value).registers=
+      put s.registers dst (some value) :=
+  (writeMemoryValue_frame s type dst value).2.2.2.2.2
 
 def operand (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) : Operand → Except MachineFault Scalar
@@ -72,6 +133,58 @@ def predicate (s : MachineState) (p : PredicateOperand) : Except MachineFault Bo
 def bits (width : Nat) : Scalar → Except MachineFault (BitVec width)
   | .bits n value => if h : n = width then .ok (value.cast h) else .error .operandType
   | _ => .error .operandType
+
+/-- Physical backing is read only after the nominal operand has passed
+its original 16-bit type check. Immediates have canonical signed/unsigned
+extension. A launch profile is fixed across every thread and iteration. -/
+def integer16Word (s : MachineState) (source : Operand) (value : Scalar)
+    (signed : Bool) : Except MachineFault (BitVec 32) := do
+  let logical←bits 16 value
+  let canonical:=if signed then logical.signExtend 32 else logical.setWidth 32
+  match source with
+  | .register register=>return (s.integer16Backing register).getD canonical
+  | _=>return canonical
+
+def integer16Type : ScalarType → Bool
+  | .raw .w16 | .unsigned .w16 | .signed .w16=>true
+  | _=>false
+def integer16Signed : ScalarType → Bool
+  | .signed .w16=>true
+  | _=>false
+
+/-- Move/select writeback may preserve backing only for an actual integer
+word. Symbolic half fragments stay on their existing typed representation. -/
+def writeInputValue (s : MachineState) (source : Operand) (type : ScalarType)
+    (dst : Register) (value : Scalar) (retain : Bool) : Except MachineFault MachineState := do
+  if integer16Type type then
+    match value with
+    | .bits 16 _=>
+        if retain then
+          let word←s.integer16Word source value (integer16Signed type)
+          return s.writeInteger16 dst word
+        else return s.writeMemoryValue type dst value
+    | _=>return s.writeMemoryValue type dst value
+  else return s.writeMemoryValue type dst value
+
+def writeIntegerResult (s : MachineState) (signed : Bool) {width : Nat}
+    (dst : Register) (value : BitVec width) : MachineState :=
+  if width=16 then
+    s.writeMemoryValue (if signed then .signed .w16 else .raw .w16) dst (.bits width value)
+  else s.write dst (.bits width value)
+
+/-- The shift count retains the instruction's declared16bit clamp even
+when additional physical bits are available to the operation. -/
+def integerShift16Retained (left signed : Bool) (value : BitVec 32)
+    (count : BitVec 32) : BitVec 32 :=
+  integerShift left signed value (BitVec.ofNat 32 (min count.toNat 16))
+
+/-- The high-product bit position remains the instruction's declared16;
+retained precision does not reinterpret mul.hi.u16 as mul.hi.u32. -/
+def product16Retained (part : ProductPart) (signed : Bool)
+    (a b : BitVec 32) : BitVec 32 :=
+  match part with
+  | .low | .wide=>a*b
+  | .high=>(integerWideProduct signed a b).extractLsb' 16 32
 
 def real (format : FloatFormat) : Scalar → Except MachineFault ℝ
   | .real f value => if f = format then .ok value else .error .operandType
@@ -134,35 +247,70 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
   | .move type dst source =>
       let (value,state) ← s.readMoveOperand geometry thread oracle source
       let value ← requireType type value
-      return state.advance.write dst value
+      state.advance.writeInputValue source type dst value (profile.retainInteger16 s.pc)
   | .integerConvert conversion dst source =>
       let (value,state) ← s.readMoveOperand geometry thread oracle source
       let bitsValue ← bits conversion.sourceWidth.bits value
-      return state.advance.write dst (.bits conversion.destinationWidth.bits
+      let type:=if conversion.destinationSigned then .signed conversion.destinationWidth
+        else .unsigned conversion.destinationWidth
+      return state.advance.writeMemoryValue type dst (.bits conversion.destinationWidth.bits
         (conversion.apply bitsValue))
   | .integerBinary op signed width dst a b =>
-      let av ← bits width.bits (← s.operand geometry thread a)
-      let bv ← bits width.bits (← s.operand geometry thread b)
-      let (value, state) ← next.chooseInteger oracle (integerBinary profile op signed av bv)
-      return state.write dst (.bits width.bits value)
+      if width=.w16 && profile.retainInteger16 s.pc then
+        let av←s.integer16Word a (←s.operand geometry thread a) signed
+        let bv←s.integer16Word b (←s.operand geometry thread b) signed
+        let (value,state)←next.chooseInteger oracle (integerBinary profile op signed av bv)
+        return state.writeInteger16 dst value
+      else
+        let av ← bits width.bits (← s.operand geometry thread a)
+        let bv ← bits width.bits (← s.operand geometry thread b)
+        let (value, state) ← next.chooseInteger oracle (integerBinary profile op signed av bv)
+        return state.writeIntegerResult signed dst value
   | .integerUnary op width dst source =>
-      let value ← bits width.bits (← s.operand geometry thread source)
-      return next.write dst (.bits width.bits (integerUnary op value))
+      let signed:=op != .bitNot
+      if width=.w16 && profile.retainInteger16 s.pc then
+        let value←s.integer16Word source (←s.operand geometry thread source) signed
+        return next.writeInteger16 dst (integerUnary op value)
+      else
+        let value ← bits width.bits (← s.operand geometry thread source)
+        return next.writeIntegerResult signed dst (integerUnary op value)
   | .shift left signed width dst a count =>
-      let av ← bits width.bits (← s.operand geometry thread a)
-      let cv ← bits 32 (← s.operand geometry thread count)
-      return next.write dst (.bits width.bits (integerShift left signed av cv))
+      if width=.w16 && profile.retainInteger16 s.pc then
+        let av←s.integer16Word a (←s.operand geometry thread a) signed
+        let cv ← bits 32 (← s.operand geometry thread count)
+        return next.writeInteger16 dst (integerShift16Retained left signed av cv)
+      else
+        let av ← bits width.bits (← s.operand geometry thread a)
+        let cv ← bits 32 (← s.operand geometry thread count)
+        return next.writeIntegerResult signed dst (integerShift left signed av cv)
   | .product part signed width dst a b =>
-      let av ← bits width.bits (← s.operand geometry thread a)
-      let bv ← bits width.bits (← s.operand geometry thread b)
-      return next.write dst (.bits (productWidth part width.bits)
-        (productBits part signed av bv))
+      if width=.w16 && profile.retainInteger16 s.pc then
+        let av←s.integer16Word a (←s.operand geometry thread a) signed
+        let bv←s.integer16Word b (←s.operand geometry thread b) signed
+        let value:=product16Retained part signed av bv
+        match part with
+        | .wide=>return next.write dst (.bits 32 value)
+        | _=>return next.writeInteger16 dst value
+      else
+        let av ← bits width.bits (← s.operand geometry thread a)
+        let bv ← bits width.bits (← s.operand geometry thread b)
+        return next.writeIntegerResult signed dst (productBits part signed av bv)
   | .integerMad part signed width dst a b c =>
-      let av ← bits width.bits (← s.operand geometry thread a)
-      let bv ← bits width.bits (← s.operand geometry thread b)
-      let cv ← bits (productWidth part width.bits) (← s.operand geometry thread c)
-      return next.write dst (.bits (productWidth part width.bits)
-        (productBits part signed av bv + cv))
+      if width=.w16 && profile.retainInteger16 s.pc then
+        let av←s.integer16Word a (←s.operand geometry thread a) signed
+        let bv←s.integer16Word b (←s.operand geometry thread b) signed
+        let cv←match part with
+          | .wide=>bits 32 (←s.operand geometry thread c)
+          | _=>s.integer16Word c (←s.operand geometry thread c) signed
+        let value:=product16Retained part signed av bv+cv
+        match part with
+        | .wide=>return next.write dst (.bits 32 value)
+        | _=>return next.writeInteger16 dst value
+      else
+        let av ← bits width.bits (← s.operand geometry thread a)
+        let bv ← bits width.bits (← s.operand geometry thread b)
+        let cv ← bits (productWidth part width.bits) (← s.operand geometry thread c)
+        return next.writeIntegerResult signed dst (productBits part signed av bv + cv)
   | .realUnary op format mode dst source =>
       let value ← real format (← s.operand geometry thread source)
       return next.write dst (.real format (saturateReal mode (realUnary op value)))
@@ -178,7 +326,11 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
   | .compare comparison type dst complement a b combine =>
       let av ← s.operand geometry thread a
       let bv ← s.operand geometry thread b
-      let cmp ← match type with
+      let cmp ← if integer16Type type && profile.retainInteger16 s.pc then do
+          let physicalA←s.integer16Word a av (integer16Signed type)
+          let physicalB←s.integer16Word b bv (integer16Signed type)
+          pure (integerCompare comparison (integer16Signed type) physicalA physicalB)
+        else match type with
         | .pred => throw .operandType
         | .raw width | .unsigned width =>
             pure (integerCompare comparison false (← bits width.bits av) (← bits width.bits bv))
@@ -198,7 +350,8 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
       let av ← requireType type (← s.operand geometry thread a)
       let bv ← requireType type (← s.operand geometry thread b)
       let chooseA ← s.predicate predicate
-      return next.write dst (if chooseA then av else bv)
+      let value:=if chooseA then av else bv
+      next.writeInputValue (if chooseA then a else b) type dst value (profile.retainInteger16 s.pc)
   | .predicateBinary op dst a b =>
       let av ← s.predicate a
       let bv ← s.predicate b

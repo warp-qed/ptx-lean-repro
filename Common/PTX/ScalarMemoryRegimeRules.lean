@@ -57,7 +57,7 @@ theorem load_regime (K : KernelLaunch) (thread : ThreadCoord K.geometry) (O : Or
       MemoryRegime K ⟨.gpuThread (K.geometry.threadId thread),.load,load.attributes,some access,none⟩ := by
   obtain ⟨raw,value,encoded,access,_,_,_,encoding,_,proxy,actual,_,_,state⟩:=
     MachineState.evalLoad_data_provenance s next K.geometry thread K.memory O load h
-  refine ⟨access,by rw [state];rfl,proxy,?_⟩
+  refine ⟨access,by rw [state];simp only [MachineState.writeMemoryValue_events];rfl,proxy,?_⟩
   have forms : load.space=.param ∨ load.space=.global ∧ load.type.memoryBytes=some 4 := by
     simpa [dataProfile] using supported
   rcases forms with param | ⟨global,bytes⟩

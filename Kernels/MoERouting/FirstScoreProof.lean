@@ -28,7 +28,7 @@ theorem actual_wide_offset (p : Params) (profile : MachineProfile)
       (.scalar (.product .wide false .w32 10 (.register 5) (.immediate (.bits 32 4))))=
       .ok (afterOffset p thread s n) := by
   simp [afterOffset,afterGuard,hinactive,afterCompare,afterIndex,afterLocal,afterBlockSize,afterBlock,
-    MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+    MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,MachineState.operand,MachineState.bits,
     MachineState.write,MachineState.advance,PTX.put,IntegerWidth.bits,
     MachineState.productBits,MachineState.productWidth,integerWideProduct,indexWord,
     pure,bind,Except.bind,Except.pure]
@@ -42,7 +42,7 @@ theorem actual_input_pointer (p : Params) (profile : MachineProfile)
       .ok (afterInputPointer p thread s n xptr) := by
   cases h : inactive p thread n <;>
     simp [afterInputPointer,afterOffset,afterGuard,h,afterCompare,afterIndex,afterLocal,afterBlockSize,afterBlock,
-      MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+      MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,MachineState.operand,MachineState.bits,
       MachineState.write,MachineState.advance,PTX.put,IntegerWidth.bits,hx,
       MachineState.chooseInteger,integerBinary,
       pure,bind,Except.bind,Except.pure] <;> rfl

@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T15:46:37.819156+00:00",
+  "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Paper §3 unique-source-and-value clause is proved equivalent in both directions to ReadSourceLaw and ValueAgreement for the same graph/rf; actual CandidateConstraints and unified Consistent supply the same witness and computed integrated cause with global noMixedSizeRace and byte-local taint guards retained. Independent ByteGraph applicability fixture distinguishes unordered mixed-size racing writes from causally ordered partial overlap and checks the global effect on a disjoint untainted read. Fixture cause is explicit; no full source/step/Complete witness claimed. Proof/test/documentation additions only, no runtime, Kernel Pre/Post, async or consistency constraint changes. Final current all-project theorem Audit reuses successful exact-transitive-source artifacts and retains all10original-Pre certificates plus actual MoE. No fresh cold compile or22case Python frontend suite replay, and no full PTX/hardware-faithfulness certification."
+  "current_verification_scope": "Static-PC narrow/retain32 integer16 precision profiles and logical/physical register backing are connected to the actual shared scalar evaluator and typed scalar/vector/register-memory writeback. Actual unified-run regressions check visible extra precision, explicit conversion, fixed consumer masking, overwrite invalidation and no Oracle queries. Existing control/register/event/provenance proofs and all10 original-Pre application certificates plus actual MoE composition are rechecked under the changed common runtime; no Kernel PTX/Pre/Post, async protocol or consistency constraint changed. Final all-current project theorem Audit reuses only successful exact-transitive-source artifacts. This is a represented precision-policy family, not full machine/compiler/PTX behavior containment. No fresh cold scripts/check_all.sh or22case Python frontend suite replay; full model and semantic faithfulness remain incomplete."
 }

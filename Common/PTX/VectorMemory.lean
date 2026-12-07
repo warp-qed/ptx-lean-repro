@@ -106,7 +106,7 @@ noncomputable def evalVectorLoad (state : MachineState) (geometry : LaunchGeomet
           { state with
             events := state.events ++ events
             query := state.query+1+(afterScalar-state.query)*spec.count.lanes }
-        pure ((next.writeRegisters spec.count.lanes spec.destination values).advance)
+        pure ((next.writeMemoryRegisters spec.type spec.count.lanes spec.destination values).advance)
       else throw (.memory "vector component size disagrees with instruction")
     else throw (.memory "vector component width must be positive")
 

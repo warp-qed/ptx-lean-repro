@@ -55,6 +55,7 @@ theorem evalOpcode_preserves_read_spaces (p : Params) (profile : MachineProfile)
     have space:=made_parameter_access_space p thread raw encoded encoded.size read made
     intro event operation access he hm hw
     rw [hn] at he
+    simp only [MachineState.writeMemoryValue_events] at he
     change event∈s.events++[_] at he
     rcases List.mem_append.mp he with old | fresh
     · exact prior event operation access old hm hw

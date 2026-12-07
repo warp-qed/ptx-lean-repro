@@ -50,7 +50,7 @@ def memory : MemoryEnvironment :=
     fun _=>none⟩
 
 abbrev kernel : KernelLaunch :=
-  ⟨program,geometry,⟨.towardZero⟩,memory,fun _=>.bits 0⟩
+  ⟨program,geometry,{ signedDivisionRounding:=.towardZero },memory,fun _=>.bits 0⟩
 
 def execution : ExecutionCandidate kernel :=
   ⟨fun _ _=>.scalar (.bits 32 0),fun _=>8⟩
@@ -101,7 +101,7 @@ def state7 (t : Fin 2) : MachineState :=
   {s with query:=1} |>.write 3 (.bits 32 0)
 
 theorem run_three (t : Fin 2) :
-    MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 3=state3 t := by
   fin_cases t <;> rfl
 
@@ -135,26 +135,26 @@ theorem actual_store (t : Fin 2) :
   erw [check]
 
 theorem run_four (t : Fin 2) :
-    MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 4=state4 t := by
-  change MachineState.tick program geometry (coord t) ⟨.towardZero⟩ memory
+  change MachineState.tick program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
     (fun _=>.scalar (.bits 32 0))
-    (MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    (MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 3)=_
   rw [run_three]
-  change (state3 t).step geometry (coord t) ⟨.towardZero⟩ memory
+  change (state3 t).step geometry (coord t) { signedDivisionRounding:=.towardZero } memory
     (fun _=>.scalar (.bits 32 0))
     ⟨none,.store ⟨.unsigned .w32,.global,attributes,.register 1,⟨.register 4,0⟩⟩⟩=_
   simp only [MachineState.step,MachineState.evalOpcode,show (state3 t).status=.running from rfl,
     actual_store]
 
 theorem run_six (t : Fin 2) :
-    MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 6=state6 t := by
-  change MachineState.tick program geometry (coord t) ⟨.towardZero⟩ memory
+  change MachineState.tick program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
     (fun _=>.scalar (.bits 32 0)) (MachineState.tick program geometry (coord t)
-      ⟨.towardZero⟩ memory (fun _=>.scalar (.bits 32 0))
-      (MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+      { signedDivisionRounding:=.towardZero } memory (fun _=>.scalar (.bits 32 0))
+      (MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
         (fun _=>.scalar (.bits 32 0)) 4))=_
   rw [run_four]
   fin_cases t <;> rfl
@@ -188,14 +188,14 @@ theorem actual_load (t : Fin 2) :
   rfl
 
 theorem run_seven (t : Fin 2) :
-    MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 7=state7 t := by
-  change MachineState.tick program geometry (coord t) ⟨.towardZero⟩ memory
+  change MachineState.tick program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
     (fun _=>.scalar (.bits 32 0))
-    (MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    (MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 6)=_
   rw [run_six]
-  change (state6 t).step geometry (coord t) ⟨.towardZero⟩ memory
+  change (state6 t).step geometry (coord t) { signedDivisionRounding:=.towardZero } memory
     (fun _=>.scalar (.bits 32 0))
     ⟨none,.load ⟨.unsigned .w32,.global,attributes,3,⟨.register 5,0⟩⟩⟩=_
   simp only [MachineState.step,MachineState.evalOpcode,show (state6 t).status=.running from rfl,
@@ -206,9 +206,9 @@ theorem final_state (t : Fin 2) :
       {(state7 t).advance with
         status:=.exited
         events:=(state7 t).events++[⟨.program ⟨thread t,8,0,0⟩,.threadExit⟩]} := by
-  change MachineState.tick program geometry (coord t) ⟨.towardZero⟩ memory
+  change MachineState.tick program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
     (fun _=>.scalar (.bits 32 0))
-    (MachineState.run program geometry (coord t) ⟨.towardZero⟩ memory
+    (MachineState.run program geometry (coord t) { signedDivisionRounding:=.towardZero } memory
       (fun _=>.scalar (.bits 32 0)) 7)=_
   rw [run_seven]
   rfl

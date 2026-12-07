@@ -88,6 +88,7 @@ theorem actual_reset_step {initial : InitialMemory} (p : Params) (profile : Mach
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
       MachineState.requireType,ScalarType.accepts,MachineState.operand,
       MachineState.write,MachineState.advance,PTX.put,hq,hk,IntegerWidth.bits,pure,Except.pure,bind,Except.bind]
+  all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 theorem reset_prefix_frame (s : MachineState) (qptr kptr : BitVec 64) (count : Nat) (hc : count≤4) :
     (resetPrefix s qptr kptr count).pc=s.pc+count ∧

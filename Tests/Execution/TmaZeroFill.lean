@@ -1,3 +1,5 @@
+import Common.PTX.TmaRegisterBackingRules
+import Common.PTX.Integer16FrameRules
 import Common.PTX
 
 /- Actual finite-allocation TMA execution, object completion protocols and
@@ -4529,10 +4531,11 @@ theorem wait_true_branch (s : MachineState) (profile : MachineProfile) (O : Orac
 
 theorem failed_iteration_state (i : Nat) :
     { (waitResult (pollState i) false).advance with pc := 3 } = pollState (i+1) := by
+  have emptyBacking : afterTma.integer16Backing 0=none := rfl
   cases i with
   | zero => rfl
   | succ i =>
-    simp [waitResult,pollState,MachineState.advance,MachineState.write,put,
+    simp [waitResult,pollState,emptyBacking,MachineState.advance,MachineState.write,put,
       List.range_succ,List.map_append,List.map_singleton,List.append_assoc,
       failedWait,Nat.mul_add,Nat.add_assoc]
     funext reg
@@ -6322,7 +6325,10 @@ theorem successful_tma_seed (O : Oracle) (next : MachineState)
     (h : afterArrive.evalTma2D geometry coord memory O spec=.ok next) :
     next=seed next.query next.events := by
   have frame := MachineState.evalTma2D_control_frame afterArrive next geometry coord memory O spec h
-  rcases next with ⟨pc,registers,query,instruction,events,status⟩
+  have backing:=MachineState.evalTma2D_integer16Backing afterArrive next geometry coord memory O spec h
+  rcases next with ⟨pc,registers,query,instruction,events,status,backingWords⟩
+  change backingWords=afterArrive.integer16Backing at backing
+  subst backingWords
   change pc=3 ∧ instruction=4 ∧ registers=afterArrive.registers ∧ status=.running at frame
   rcases frame with ⟨rfl,rfl,rfl,rfl⟩
   rfl
@@ -6368,11 +6374,13 @@ theorem poll_zero (q : Nat) (events : List (Event SymbolicByte)) :
 
 theorem failed_iteration (q : Nat) (events : List (Event SymbolicByte)) (i : Nat) :
     {(waitResult (pollState q events i) false).advance with pc := 3}=pollState q events (i+1) := by
+  have emptyBacking : afterArrive.integer16Backing 0=none := rfl
+  have emptySeedBacking : (seed q events).integer16Backing 0=none := rfl
   cases i with
   | zero =>
-    simp [pollState,seed,waitResult,MachineState.advance,MachineState.write,failedWait,List.append_assoc]
+    simp [pollState,seed,emptyBacking,waitResult,MachineState.advance,MachineState.write,failedWait,List.append_assoc]
   | succ i =>
-    simp [waitResult,pollState,MachineState.advance,MachineState.write,
+    simp [waitResult,pollState,emptySeedBacking,MachineState.advance,MachineState.write,
       List.range_succ,List.map_append,List.map_singleton,List.append_assoc,
       failedWait,Nat.mul_add,Nat.add_assoc]
     funext reg

@@ -1,6 +1,11 @@
 import Kernels.MoEExperts.RouteHeaderProof
 namespace MoEExperts
 open PTX.Model
+
+private theorem write_regs (state : MachineState) (dst : Register) (value : Scalar) :
+    (state.write dst value).registers=PTX.put state.registers dst (some value) := rfl
+private theorem advance_regs (state : MachineState) :
+    state.advance.registers=state.registers := rfl
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 32768
 
@@ -52,9 +57,9 @@ theorem actual_initial_step (p : Params) (profile : MachineProfile)
       (.scalar (initialOpcode i))=.ok (initialPrefix p thread s (i.val+1)) := by
   fin_cases i <;>
     simp [initialPrefix,initialOpcode,initialValue,initialDst,xRowProduct,xRowBytes,columnBytes,strideBytes,
-      MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
+      MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,MachineState.operand,MachineState.bits,
       MachineState.readMoveOperand,MachineState.requireType,ScalarType.accepts,
-      MachineState.write,MachineState.advance,PTX.put,MachineState.productWidth,MachineState.productBits,
+      write_regs,advance_regs,PTX.put,MachineState.productWidth,MachineState.productBits,
       IntegerWidth.bits,hr,hc,hd,hh,hx,hw,pure,Except.pure,bind,Except.bind]
   all_goals rfl
 

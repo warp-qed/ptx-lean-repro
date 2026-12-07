@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.MemoryAccessRules
 import Kernels.HopperMatmulParam.ParameterWindowProof
 import Common.PTX.ParameterInputRules
@@ -174,6 +175,10 @@ def scalarParameterResult (p : Params) (thread : ThreadCoord (geometry p))
     ⟨.gpuThread ((geometry p).threadId thread),.load,⟨.weak,none,.generic⟩,
       some (scalarParameterAccess p slot),none⟩).advance).write slot.register (scalarParameterValue p slot)
 
+@[simp] theorem scalar_parameter_integer16_type (slot : ScalarParameter) :
+    MachineState.integer16Type (.unsigned slot.width)=false := by
+  cases slot <;> rfl
+
 /-- Actual C/T source instructions succeed without consuming a data Oracle
 answer. The real parameter read events are retained in the returned state. -/
 theorem actual_scalar_parameter_load (p : Params) (initial : InitialMemory)
@@ -194,7 +199,8 @@ theorem actual_scalar_parameter_load (p : Params) (initial : InitialMemory)
     encoding,Nat.not_lt.mpr size,access,MachineState.loadNextQuery,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,scalarParameterResult,
     pure,bind,Except.bind,Except.pure]
-  all_goals rfl
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ (scalar_parameter_integer16_type slot)
+
 
 #print axioms source_scalar_parameter_fetch
 #print axioms scalar_parameter_source

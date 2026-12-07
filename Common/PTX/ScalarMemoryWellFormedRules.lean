@@ -23,6 +23,7 @@ theorem evalOpcode_preserves_memory_well_formed (K : KernelLaunch)
       MachineState.evalLoad_data_provenance s next K.geometry thread K.memory O spec h
     intro event operation he hm
     rw [hn] at he
+    simp only [MachineState.writeMemoryValue_events] at he
     change event∈s.events++[_] at he
     rcases List.mem_append.mp he with prior | fresh
     · exact old event operation prior hm

@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.RealMemoryRules
 namespace PTX.Model.RealMemory
 set_option maxHeartbeats 3000000
@@ -16,6 +17,7 @@ theorem actual_load (G : LaunchGeometry) (t : ThreadCoord G) (memory : MemoryEnv
   simp [load,MachineState.readLoadValue,MachineState.loadNextQuery,pointer,ordinary,MachineState.inputNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,valid,answer,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,readResult,pure,bind,Except.bind,Except.pure,Except.mapError]
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ rfl
 
 theorem actual_store (G : LaunchGeometry) (t : ThreadCoord G) (memory : MemoryEnvironment)
     (s : MachineState) (operand : Operand) (address : MemoryOperand)

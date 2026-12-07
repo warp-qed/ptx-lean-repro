@@ -82,7 +82,7 @@ theorem actual_route_load (p : Params) (thread : ThreadCoord (geometry p)) (O : 
   simp [routeLoad,size,actual,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,routeResult,
     pure,bind,Except.bind,Except.pure,Except.mapError]
-
+  all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ rfl
 
 theorem run_output_and_exit (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (current : Nat) (s : MachineState)

@@ -5,7 +5,7 @@
 | 指令族 | 当前连接范围 | 明确未完成 |
 | --- | --- | --- |
 | 标量、分支、谓词、普通读写、整数原子 | 已表示的整型与精确实数形式、动态控制流、入口直接读取 | 剩余 packed/sink/b128、整数浮点互转和完整目标限制 |
-| 向量/较宽声明寄存器 | 普通 v2/v4、受限 32 位 v8；整数/raw 扩展与截断 | 所有类型/宽度组合及物理 16 位 datapath 对应 |
+| 向量/较宽声明寄存器 | 普通 v2/v4、受限 32 位 v8；整数/raw 扩展与截断 | 所有类型/宽度组合；16 位精度策略已连接，完整机器对应仍待核对（[详情](INTEGER16.md)） |
 | barrier/shuffle/fence | full-CTA sync、四种 shfl.sync、已表示 acq_rel/sc/alias/async/tensormap fence | named-count/arrive/reduction barrier、受限/fabric proxy |
 | cp.async/bulk/mbarrier | 已表示普通复制、四条线性 bulk、分组与对象协议 | 完整异步访问粒度对应、其余 bulk/report/multicast 形式 |
 | TMA | incoming 非交错 tiled 2D 与固定入口描述符 | 其余维度/方向/模式、原生描述符位编码、可变 global 描述符历史 |

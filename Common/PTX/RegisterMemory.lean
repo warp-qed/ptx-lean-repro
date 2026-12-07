@@ -105,6 +105,15 @@ theorem wider_register_byte_store_truncates (value : BitVec 64) :
   all_goals rfl
 
 
+def writeDeclaredMemoryValue (s : MachineState) (type : ScalarType)
+    (width : Nat) (dst : Register) (value : Scalar) : MachineState :=
+  if width=16 then s.writeMemoryValue type dst value else s.write dst value
+
+def writeDeclaredMemoryRegisters (s : MachineState) (type : ScalarType) (n : Nat)
+    (width : Fin n → Nat) (dst : Fin n → Register) (values : Fin n → Scalar) : MachineState :=
+  (List.finRange n).foldl
+    (fun state i=>state.writeDeclaredMemoryValue type (width i) (dst i) (values i)) s
+
 /-- Reuse the real scalar load event, fixed-input classification and query
 cursor; only its architectural register writeback is widened. -/
 noncomputable def evalRegisterLoad (s : MachineState) (geometry : LaunchGeometry)
@@ -115,7 +124,7 @@ noncomputable def evalRegisterLoad (s : MachineState) (geometry : LaunchGeometry
     | some value=>pure value
     | none=>throw (.missingRegister spec.load.dst)
   let written←loadRegisterValue spec.load.type spec.registerWidth value
-  pure (loaded.write spec.load.dst written)
+  pure (loaded.writeDeclaredMemoryValue spec.load.type spec.registerWidth spec.load.dst written)
 
 /-- Operand truncation precedes the unchanged scalar store evaluator.
 No temporary architectural register or additional memory event is added. -/
@@ -146,7 +155,8 @@ noncomputable def evalRegisterVectorLoad (s : MachineState) (geometry : LaunchGe
       | some value=>pure value
       | none=>throw (.missingRegister (spec.load.destination i))
     loadRegisterValue spec.load.type (spec.registerWidth i) value)
-  pure (loaded.writeRegisters spec.load.count.lanes spec.load.destination written)
+  pure (loaded.writeDeclaredMemoryRegisters spec.load.type spec.load.count.lanes
+    spec.registerWidth spec.load.destination written)
 
 /-- Each source is truncated from the same incoming state. The ordinary
 vector evaluator still performs the whole-access and all scalar checks. -/

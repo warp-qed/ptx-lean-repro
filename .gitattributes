@@ -1,0 +1,3 @@
+# Preserve exact compiler probe/tool output bytes, including final blank lines.
+References/Integer16/*.sass whitespace=-blank-at-eof
+References/Integer16/probe.ptx whitespace=-blank-at-eof

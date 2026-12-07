@@ -70,7 +70,7 @@ theorem load_regime {initial : InitialMemory} (p : Params) (thread : ThreadCoord
       MemoryRegime p ⟨.gpuThread ((geometry p).threadId thread),.load,load.attributes,some access,none⟩ := by
   obtain ⟨raw,value,encoded,access,_,_,ht,he,_,hproxy,haccess,_,_,hn⟩:=
     MachineState.evalLoad_data_provenance s next (geometry p) thread (memory (initial:=initial) p) O load h
-  refine ⟨access,by rw [hn];rfl,hproxy,?_⟩
+  refine ⟨access,by rw [hn,MachineState.writeMemoryValue_events];rfl,hproxy,?_⟩
   have forms : load.space=.param ∨ load.space=.global ∧ load.type=.float .f32 := by
     simpa [dataProfile] using supported
   rcases forms with hparam | ⟨hglobal,hfloat⟩

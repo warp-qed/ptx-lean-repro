@@ -63,7 +63,7 @@ theorem vector_components_and_signed_values_are_encoded :
 
 theorem kernel_launch_keeps_modified_global_instead_of_reinitializing :
     ((decodeSourceLaunch (source [[".global",".u32","data","=","1"]]) symbols {}
-      geometry ⟨.towardZero⟩ memory (fun _=>.bits 9)).toOption.map
+      geometry { signedDivisionRounding:=.towardZero } memory (fun _=>.bits 9)).toOption.map
         (fun launched=>launched.initial ⟨7,0⟩))=some (.bits 9) := rfl
 
 theorem initializer_form_boundaries_are_explicit :

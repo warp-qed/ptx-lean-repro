@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.ParameterInputRules
 import Common.PTX.Memory
 import Common.PTX.Event
@@ -97,7 +98,7 @@ theorem evalLoad_data_provenance
       (MemoryOperation.mk (.gpuThread (geometry.threadId thread)) .load load.attributes (some access) none).wellFormed ∧
       next=({(s.emitMemory geometry thread
         ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩).advance with
-          query := loadNextQuery s geometry thread environment load}).write load.dst value := by
+          query := loadNextQuery s geometry thread environment load}).writeMemoryValue load.type load.dst value := by
   classical
   unfold evalLoad at h
   obtain ⟨raw,hraw,h⟩ := memoryData_bind_success _ _ _ h
@@ -204,10 +205,10 @@ theorem evalLoad_state_frame
   obtain ⟨raw,value,_,_,hraw,ho,_,_,_,_,_,_,_,hn⟩ :=
     evalLoad_data_provenance s next geometry thread environment oracle load h
   subst next
-  refine ⟨value,⟨raw,hraw,ho⟩,rfl,rfl,rfl,rfl,?_,?_⟩
-  · simp [write,put]
+  refine ⟨value,⟨raw,hraw,ho⟩,by simp [advance,emitMemory],by simp [advance,emitMemory],by simp,by simp [advance,emitMemory],?_,?_⟩
+  · simp [writeMemoryValue_registers,write,put]
   · intro reg hreg
-    simp [write,put,hreg,advance,emitMemory]
+    simp [writeMemoryValue_registers,write,put,hreg,advance,emitMemory]
 
 theorem evalLoad_parameter_query_unchanged (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle) (load : ScalarLoad)
@@ -262,6 +263,7 @@ theorem evalLoad_data_event_in_context
   have he : next.events=s.events++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
       .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩] := by
     rw [hn]
+    simp only [writeMemoryValue_events]
     rfl
   have hc : g.events=(before++s.events)++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
       .memory ⟨.gpuThread (geometry.threadId thread),.load,load.attributes,some access,none⟩⟩]++after := by

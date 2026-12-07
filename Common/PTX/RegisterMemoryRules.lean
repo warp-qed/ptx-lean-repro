@@ -29,7 +29,7 @@ theorem evalRegisterLoad_provenance (s next : MachineState) (geometry : LaunchGe
       s.evalLoad geometry thread environment oracle spec.load=.ok loaded ∧
       loaded.registers spec.load.dst=some memoryValue ∧
       loadRegisterValue spec.load.type spec.registerWidth memoryValue=.ok written ∧
-      next=loaded.write spec.load.dst written := by
+      next=loaded.writeDeclaredMemoryValue spec.load.type spec.registerWidth spec.load.dst written := by
   unfold evalRegisterLoad at success
   obtain ⟨loaded,hload,success⟩:=register_bind_success _ _ _ success
   cases hreg : loaded.registers spec.load.dst with
@@ -39,7 +39,7 @@ theorem evalRegisterLoad_provenance (s next : MachineState) (geometry : LaunchGe
   | some memoryValue=>
     simp only [hreg,pure,Except.pure,register_ok_bind] at success
     obtain ⟨written,hwritten,success⟩:=register_bind_success _ _ _ success
-    change Except.ok (loaded.write spec.load.dst written)=.ok next at success
+    change Except.ok (loaded.writeDeclaredMemoryValue spec.load.type spec.registerWidth spec.load.dst written)=.ok next at success
     exact ⟨loaded,memoryValue,written,hload,hreg,hwritten,(Except.ok.inj success).symm⟩
 
 theorem evalRegisterStore_provenance (s next : MachineState) (geometry : LaunchGeometry)
@@ -66,11 +66,11 @@ theorem evalRegisterVectorLoad_provenance (s next : MachineState) (geometry : La
           | some value=>pure value
           | none=>throw (.missingRegister (spec.load.destination i))
         loadRegisterValue spec.load.type (spec.registerWidth i) value)=.ok written ∧
-      next=loaded.writeRegisters spec.load.count.lanes spec.load.destination written := by
+      next=loaded.writeDeclaredMemoryRegisters spec.load.type spec.load.count.lanes spec.registerWidth spec.load.destination written := by
   unfold evalRegisterVectorLoad at success
   obtain ⟨loaded,hload,success⟩:=register_bind_success _ _ _ success
   obtain ⟨written,hwritten,success⟩:=register_bind_success _ _ _ success
-  change Except.ok (loaded.writeRegisters spec.load.count.lanes spec.load.destination written)=.ok next at success
+  change Except.ok (loaded.writeDeclaredMemoryRegisters spec.load.type spec.load.count.lanes spec.registerWidth spec.load.destination written)=.ok next at success
   exact ⟨loaded,written,hload,hwritten,(Except.ok.inj success).symm⟩
 
 theorem evalRegisterVectorStore_provenance (s next : MachineState) (geometry : LaunchGeometry)
@@ -87,6 +87,31 @@ theorem evalRegisterVectorStore_provenance (s next : MachineState) (geometry : L
   obtain ⟨values,hvalues,success⟩:=register_bind_success _ _ _ success
   exact ⟨values,hvalues,success⟩
 
+theorem declared_write_frame (s : MachineState) (type : ScalarType)
+    (width : Nat) (dst : Register) (value : Scalar) :
+    (s.writeDeclaredMemoryValue type width dst value).pc=s.pc ∧
+    (s.writeDeclaredMemoryValue type width dst value).instruction=s.instruction ∧
+    (s.writeDeclaredMemoryValue type width dst value).status=s.status ∧
+    (s.writeDeclaredMemoryValue type width dst value).events=s.events := by
+  unfold writeDeclaredMemoryValue
+  split <;> simp [writeMemoryValue_frame,write]
+
+theorem declared_vector_write_frame (s : MachineState) (type : ScalarType) (n : Nat)
+    (width : Fin n → Nat) (dst : Fin n → Register) (values : Fin n → Scalar) :
+    (s.writeDeclaredMemoryRegisters type n width dst values).pc=s.pc ∧
+    (s.writeDeclaredMemoryRegisters type n width dst values).instruction=s.instruction ∧
+    (s.writeDeclaredMemoryRegisters type n width dst values).status=s.status ∧
+    (s.writeDeclaredMemoryRegisters type n width dst values).events=s.events := by
+  unfold writeDeclaredMemoryRegisters
+  generalize List.finRange n=indices
+  induction indices generalizing s with
+  | nil=>exact ⟨rfl,rfl,rfl,rfl⟩
+  | cons i rest ih=>
+    have frame:=declared_write_frame s type (width i) (dst i) (values i)
+    have tail:=ih (s.writeDeclaredMemoryValue type (width i) (dst i) (values i))
+    exact ⟨tail.1.trans frame.1,tail.2.1.trans frame.2.1,
+      tail.2.2.1.trans frame.2.2.1,tail.2.2.2.trans frame.2.2.2⟩
+
 /-- Reuse the SAME underlying ordinary memory execution. Register-width
 conversion changes no PC increment, dynamic instruction, status or event tail. -/
 theorem evalRegisterMemory_frame (s next : MachineState) (geometry : LaunchGeometry)
@@ -101,8 +126,13 @@ theorem evalRegisterMemory_frame (s next : MachineState) (geometry : LaunchGeome
       evalRegisterLoad_provenance s next geometry thread environment oracle spec success
     obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,hloaded⟩:=
       evalLoad_data_provenance s loaded geometry thread environment oracle spec.load hload
+    have frame:=declared_write_frame loaded spec.load.type spec.registerWidth spec.load.dst written
     subst loaded
-    exact ⟨rfl,rfl,rfl,⟨_,rfl⟩⟩
+    refine ⟨?_,?_,?_,?_⟩
+    · simpa [advance,emitMemory] using frame.1
+    · simpa [advance,emitMemory] using frame.2.1
+    · simpa [advance,emitMemory] using frame.2.2.1
+    · exact ⟨_,by simpa [advance,emitMemory] using frame.2.2.2⟩
   | store spec=>
     obtain ⟨source,written,_,_,hstore⟩:=
       evalRegisterStore_provenance s next geometry thread environment spec success
@@ -115,7 +145,7 @@ theorem evalRegisterMemory_frame (s next : MachineState) (geometry : LaunchGeome
     obtain ⟨loaded,written,hload,_,rfl⟩:=
       evalRegisterVectorLoad_provenance s next geometry thread environment oracle spec success
     have frame:=evalVectorLoad_frame s loaded geometry thread environment oracle spec.load hload
-    have converted:=vector_writeRegisters_frame loaded spec.load.count.lanes spec.load.destination written
+    have converted:=declared_vector_write_frame loaded spec.load.type spec.load.count.lanes spec.registerWidth spec.load.destination written
     refine ⟨converted.1.trans frame.1,converted.2.1.trans frame.2.1,
       converted.2.2.1.trans frame.2.2.1,?_⟩
     obtain ⟨tail,events⟩:=frame.2.2.2

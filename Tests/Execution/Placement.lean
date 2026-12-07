@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX
 
 namespace PTX.Model.Tests.Placement

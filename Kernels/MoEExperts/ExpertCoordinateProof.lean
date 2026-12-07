@@ -18,6 +18,7 @@ theorem actual_expert_coordinate (p : Params) (profile : MachineProfile)
   simp [expertState,expertWord,MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
     MachineState.operand,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,specialRegisterValue,
     geometry,pure,Except.pure,bind,Except.bind]
+  all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 theorem complete_expert_coordinate (p : Params) (profile : MachineProfile)
     (thread : ThreadCoord (geometry p)) (O : Oracle) (steps : Nat)

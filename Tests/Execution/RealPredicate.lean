@@ -1,3 +1,4 @@
+import Common.PTX.Integer16FrameRules
 import Common.PTX.ScalarStateRules
 
 namespace PTX.Model.Tests.RealPredicateExecution
@@ -25,6 +26,7 @@ theorem actual_real_selection (s : MachineState) (geometry : LaunchGeometry)
   cases take <;>
     simp [MachineState.evalScalar,MachineState.operand,MachineState.requireType,
       ScalarType.accepts,hp,pure,Except.pure,bind,Except.bind]
+  all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 #print axioms actual_ge_comparison
 #print axioms actual_real_selection
