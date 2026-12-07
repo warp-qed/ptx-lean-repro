@@ -76,10 +76,24 @@ def ordinaryVectorSuffix (tokens : List String) :
   | type::"v8"::rest=>(some .v8,(type::rest).reverse)
   | _=>(none,tokens)
 
-def ordinaryVectorRegisters (env : OperandEnvironment) (width count : Nat) :
-    PTX.Syntax.Operand → M (Fin count → Register)
+/-- Recover the actual PTX declaration width. A wider register is
+represented in the memory opcode rather than silently narrowed in the parser. -/
+def ordinaryMemoryRegisterInfo (env : OperandEnvironment) (type : ScalarType) :
+    PTX.Syntax.Operand → M (Nat × Register)
+  | .register name | .symbol name=>do
+      let (declaredWidth,register)←regInfo env.registers name
+      let memoryWidth:=sourceTypeBits type
+      unless memoryWidth≤declaredWidth do throw "ordinary memory register is narrower than instruction type"
+      if declaredWidth !=memoryWidth then
+        unless foundationRegisterMemoryWidth type declaredWidth do
+          throw "unsupported declared-register width or floating bit reinterpretation"
+      pure (declaredWidth,register)
+  | _=>throw "ordinary memory data operand requires a declared register"
+
+def ordinaryVectorRegisterInfo (env : OperandEnvironment) (type : ScalarType) (count : Nat) :
+    PTX.Syntax.Operand → M (Fin count → Nat × Register)
   | .vector operands=>do
-      let registers←operands.mapM (destinationRegister env width)
+      let registers←operands.mapM (ordinaryMemoryRegisterInfo env type)
       if h : registers.length=count then
         pure (fun i=>registers[i.val]'(by rw [h];exact i.isLt))
       else throw s!"ordinary vector requires exactly {count} registers"
@@ -102,33 +116,43 @@ def decodeEntryOrdinaryMemory (env : OperandEnvironment) (opcode : String)
   match opcodeTokens opcode,operands with
   | "ld" :: tokens,[dst,address] =>
       let (vector,tokens):=ordinaryVectorSuffix tokens
-      let (attributes,space,type) ← ordinaryQualifiers true tokens
+      let (attributes,space,type)←ordinaryQualifiers true tokens
+      let address←memoryOperand env address
       match vector with
       | none=>
-        return .load ⟨type,space,attributes,← destinationRegister env (sourceTypeBits type) dst,
-          ← memoryOperand env address⟩
+        let (declaredWidth,destination)←ordinaryMemoryRegisterInfo env type dst
+        let load : ScalarLoad:=⟨type,space,attributes,destination,address⟩
+        if declaredWidth=sourceTypeBits type then return .load load
+        else return .registerMemory (.load ⟨load,declaredWidth⟩)
       | some count=>
         ordinaryVectorSourceShape count type space
-        let destination←ordinaryVectorRegisters env (sourceTypeBits type) count.lanes dst
+        let registers←ordinaryVectorRegisterInfo env type count.lanes dst
+        let destination:=fun i=>(registers i).2
         unless ((List.finRange count.lanes).map destination).Nodup do
           throw "vector loads with repeated destination registers are not supported"
-        return .vectorLoad ⟨count,type,space,attributes,destination,←memoryOperand env address⟩
+        let load : VectorLoad:=⟨count,type,space,attributes,destination,address⟩
+        if (List.finRange count.lanes).all (fun i=>(registers i).1==sourceTypeBits type) then
+          return .vectorLoad load
+        else return .registerMemory (.vectorLoad ⟨load,fun i=>(registers i).1⟩)
   | "st" :: tokens,[address,value] =>
       let (vector,tokens):=ordinaryVectorSuffix tokens
-      let (attributes,space,type) ← ordinaryQualifiers false tokens
+      let (attributes,space,type)←ordinaryQualifiers false tokens
+      let address←memoryOperand env address
       match vector with
       | none=>
-        let source ← typedSourceOperand env type value
-        match source with
-        | .register _ =>
-            return .store ⟨type,space,attributes,source,← memoryOperand env address⟩
-        | _ => throw "ordinary store source must be a declared register"
+        let (declaredWidth,source)←ordinaryMemoryRegisterInfo env type value
+        let store : ScalarStore:=⟨type,space,attributes,.register source,address⟩
+        if declaredWidth=sourceTypeBits type then return .store store
+        else return .registerMemory (.store ⟨store,declaredWidth⟩)
       | some count=>
         ordinaryVectorSourceShape count type space
-        let registers←ordinaryVectorRegisters env (sourceTypeBits type) count.lanes value
-        return .vectorStore ⟨count,type,space,attributes,fun i=>.register (registers i),
-          ←memoryOperand env address⟩
-  | _,_ => throw "unsupported ordinary memory form"
+        let registers←ordinaryVectorRegisterInfo env type count.lanes value
+        let store : VectorStore:=⟨count,type,space,attributes,
+          fun i=>.register (registers i).2,address⟩
+        if (List.finRange count.lanes).all (fun i=>(registers i).1==sourceTypeBits type) then
+          return .vectorStore store
+        else return .registerMemory (.vectorStore ⟨store,fun i=>(registers i).1⟩)
+  | _,_=>throw "unsupported ordinary memory form"
 
 def sourceAtomicOperator : String → M AtomicOperator
   | "add" => pure .add | "inc" => pure .inc | "dec" => pure .dec

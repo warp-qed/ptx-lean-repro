@@ -28,7 +28,7 @@ VectorMemory 定义普通向量 ld/st；Unified 使用同一个 Opcode、step、
 
 已表示 v2/v4 的 raw、有符号、无符号8/16/32/64位分量及 f32/f64；v8 限32位分量。32字节形式必须实际解析为 global，源码与 module feature 层检查 PTX8.8 / sm100 门槛。显式 param::entry 和 volatile.local 的版本检查保留。
 
-当前入口只接入非 sink、目的寄存器互异、寄存器宽度与分量一致的形式。重复目的寄存器被明确列为未支持，不宣称它们在 ISA 中非法。以下仍是额外缺口：较宽PTX 寄存器的符号/零扩展及截断、支持的 sink 形式、b128 与其他 packed/wide 分解。不能因加入普通向量而宣称这些均已完成。
+当前入口接入非sink、目的寄存器互异的形式；整数/raw分量的较宽声明寄存器已由后续RegisterMemory接入。重复目的寄存器被明确列为未支持，不宣称它们在 ISA 中非法。以下仍是额外缺口：较宽PTX 寄存器的符号/零扩展及截断、支持的 sink 形式、b128 与其他 packed/wide 分解。不能因加入普通向量而宣称这些均已完成。
 
 ## 实数一元指令
 
@@ -43,3 +43,5 @@ VectorMemory 定义普通向量 ld/st；Unified 使用同一个 Opcode、step、
 通用事件分解证明直接从成功的 evalVectorLoad/evalVectorStore 提取所选排列和实际标量访问；状态保持证明用于统一 step/run 的现有通用证明。源码检查覆盖实际分量、限定符与拒绝路径；执行检查确认标量对齐不足以通过整条向量对齐，并检验反序排列。
 
 所有已迁移 Kernel 的证书必须在这些公共定义下重新检查，才可更新当前源码证据。原始 Pre/Post、Kernel PTX、异步协议及既有证明不因本轮扩展而削弱。
+
+本轮较宽声明寄存器传输、整条entry的访存/标量/地址/atomic声明类型检查及整数一元入口见[实现复核](declared-register-memory-and-source-types.md)。

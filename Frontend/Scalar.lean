@@ -142,6 +142,16 @@ def decodeEntryScalarOpcode (env : OperandEnvironment) (labels : List (String ×
         throw "unsupported plain move width"
       return .scalar (.move type (← destinationRegister env (sourceTypeBits type) dst)
         (← moveSource env type source))
+  | [operation,ty],[dst,source] =>
+      if operation="not" then
+        let width←sourceBitWidth ty
+        return .scalar (.integerUnary .bitNot width
+          (←destinationRegister env width.bits dst) (←bitOperand env width.bits source))
+      unless operation="neg" ∨ operation="abs" do throw "unsupported integer unary operation"
+      let (signed,width)←sourceIntegerType ty
+      unless signed do throw "integer neg/abs requires a signed instruction type"
+      return .scalar (.integerUnary (if operation="neg" then .neg else .abs) width
+        (←destinationRegister env width.bits dst) (←bitOperand env width.bits source))
   | ["mul",part,ty],[dst,a,b] =>
       let (signed,width) ← sourceIntegerType ty
       let part ← match part with

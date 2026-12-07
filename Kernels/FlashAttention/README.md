@@ -14,4 +14,4 @@
 
 Certificate.lean 导出 universal_correctness、joint_nonvacuity、correctness_and_nonvacuity、pre_satisfiable 和 empty_output_pre_satisfiable。全称正确性与逐 Pre 的联合非空洞性均保留原始 Pre/Post；不增加 correctOracle 等输入条件。入口参数没有 Oracle 模式或兼容回退。
 
-检查记录：[固定参数模型检查](../../References/flashattention-direct-parameter-check.json)。这些定理证明当前公共模型下的结果；完整论文模型的语义复核及其余 Kernel 迁移仍未完成。
+检查记录：[固定参数模型检查](../../References/flashattention-direct-parameter-check.json)。这些定理证明当前公共模型下的结果；当前已有10个独立Kernel变体的统一模型证书；完整论文模型语义复核及作者源码/完整范围对应仍未完成。

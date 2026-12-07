@@ -11,6 +11,7 @@ import Common.PTX.WgmmaMachine
 import Common.PTX.MmaMachine
 import Common.PTX.LdMatrixMachine
 import Common.PTX.VectorMemory
+import Common.PTX.RegisterMemory
 
 namespace PTX.Model
 
@@ -36,6 +37,7 @@ inductive Opcode where
   | store (spec : ScalarStore)
   | vectorLoad (spec : VectorLoad)
   | vectorStore (spec : VectorStore)
+  | registerMemory (spec : RegisterMemoryOpcode)
   | atomic (spec : ScalarAtomic)
   | shuffle (spec : ShuffleInstruction)
   | mbarrier (spec : MBarrierInstruction)
@@ -97,6 +99,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .store spec => s.evalStore geometry thread environment spec
   | .vectorLoad spec => s.evalVectorLoad geometry thread environment oracle spec
   | .vectorStore spec => s.evalVectorStore geometry thread environment oracle spec
+  | .registerMemory spec => s.evalRegisterMemory geometry thread environment oracle spec
   | .atomic spec => s.evalAtomic geometry thread environment oracle spec
   | .shuffle spec => s.evalShuffle geometry thread oracle spec
   | .mbarrier spec => s.evalMBarrier geometry thread environment oracle spec

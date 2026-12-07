@@ -64,11 +64,21 @@ def WgmmaInstruction.fragmentRegisters (spec : WgmmaInstruction) : List Register
 def WgmmaInstruction.destinationRegisters (spec : WgmmaInstruction) : List Register :=
   (List.finRange spec.n.accumulators).map spec.destination
 
+/-- Width conversion changes the value representation, not which incoming
+architectural registers are read or which destinations are written. -/
+def RegisterMemoryOpcode.registerFootprint : RegisterMemoryOpcode → RegisterFootprint
+  | .load spec=>⟨spec.load.address.registers,[spec.load.dst]⟩
+  | .store spec=>⟨spec.store.address.registers++spec.store.value.registers,[]⟩
+  | .vectorLoad spec=>⟨spec.load.address.registers,
+      (List.finRange spec.load.count.lanes).map spec.load.destination⟩
+  | .vectorStore spec=>⟨spec.store.address.registers++operandTupleRegisters spec.store.source,[]⟩
+
 /-- Operand/register-use metadata of the same Opcode evaluated by the unified
 step. It is not a second interpreter and does not compute memory values.
 Successful instructions only are used below; faulting prefixes are not assigned
 invented completed register writes. -/
 def Opcode.registerFootprint : Opcode → RegisterFootprint
+  | .registerMemory spec=>spec.registerFootprint
   | .scalar scalarOpcode => scalarOpcode.registerFootprint
   | .wgmma spec => ⟨spec.parameterRegisters ++ spec.fragmentRegisters, spec.destinationRegisters⟩
   | .cvtaParam spec => ⟨spec.source.registers,[spec.dst]⟩

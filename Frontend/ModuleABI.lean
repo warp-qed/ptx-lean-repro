@@ -1,4 +1,5 @@
 import Frontend.LaunchDirectives
+import Frontend.OperandRegisterTypes
 namespace PTX.Model.Source
 
 structure ExternSharedDecl where
@@ -64,6 +65,10 @@ def decodeSourceEntryABI (header : PTXModuleHeader) (globals : List ExternShared
   -- symbol even if both relocations happen to have the same numeric value.
   let body←indexFlatEntryBody entry.body
   let classes←registerClasses body.declarations
+  let declared←declaredRegisterClasses body.declarations
+  body.instructions.forM (validateOrdinaryMemoryRegisterTypes declared)
+  body.instructions.forM (validateScalarInstructionRegisterTypes declared)
+  body.instructions.forM (validateMemoryOperandRegisterTypes declared)
   body.instructions.forM fun statement=>do
     match statement with
     | .instruction _ opcode operands=>

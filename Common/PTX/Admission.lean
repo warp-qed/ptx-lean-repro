@@ -208,7 +208,42 @@ def foundationVectorShape (count : OrdinaryVectorCount) (type : ScalarType)
       (count != .v8 || bytes==4) &&
       (count.lanes*bytes≤16 || space==.global || space==.generic)
 
+
+/-- A capability boundary for represented integer/raw declared-register
+transfers. Floating bit reinterpretation and unsupported memory types do
+not become admitted by using this wrapper. -/
+def foundationRegisterMemoryWidth (type : ScalarType) (physical : Nat) : Bool :=
+  foundationMemoryType type &&
+    (physical==16 || physical==32 || physical==64) &&
+    match integerMemoryWidth type with
+    | some width=>decide (width.bits≤physical)
+    | none=>false
+
+def foundationRegisterMemoryForm : RegisterMemoryOpcode → Bool
+  | .load spec=>
+      foundationOrdinaryForm true spec.load.type spec.load.space spec.load.attributes &&
+      foundationRegisterMemoryWidth spec.load.type spec.registerWidth
+  | .store spec=>
+      foundationOrdinaryForm false spec.store.type spec.store.space spec.store.attributes &&
+      foundationRegisterMemoryWidth spec.store.type spec.registerWidth &&
+      (match spec.store.value with | .register _=>true | _=>false)
+  | .vectorLoad spec=>
+      foundationOrdinaryForm true spec.load.type spec.load.space spec.load.attributes &&
+      foundationVectorShape spec.load.count spec.load.type spec.load.space &&
+      decide (((List.finRange spec.load.count.lanes).map spec.load.destination).Nodup) &&
+      (List.finRange spec.load.count.lanes).all
+        (fun i=>foundationRegisterMemoryWidth spec.load.type (spec.registerWidth i))
+  | .vectorStore spec=>
+      foundationOrdinaryForm false spec.store.type spec.store.space spec.store.attributes &&
+      foundationVectorShape spec.store.count spec.store.type spec.store.space &&
+      (List.finRange spec.store.count.lanes).all (fun i=>
+        foundationRegisterMemoryWidth spec.store.type (spec.registerWidth i) &&
+        (match spec.store.source i with | .register _=>true | _=>false))
+
 def foundationOpcodeReason (length : Nat) : Opcode → Option String
+  | .registerMemory spec =>
+      if foundationRegisterMemoryForm spec then none
+      else some "unsupported ordinary declared-register memory transfer"
   | .scalar opcode => foundationScalarReason length opcode
   | .cvtaParam spec =>
       if foundationCvtaParamForm spec then none

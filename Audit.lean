@@ -1,3 +1,7 @@
+import Tests.Frontend.ScalarRegisterTypes
+import Tests.Frontend.OperandRegisterTypes
+import Tests.Frontend.MemoryRegisterTypes
+import Tests.Frontend.RegisterMemory
 import Tests.Frontend.RealUnary
 import Tests.Frontend.VectorMemory
 import Tests.Execution.VectorMemory

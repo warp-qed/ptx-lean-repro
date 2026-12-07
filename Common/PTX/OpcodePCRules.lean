@@ -109,6 +109,7 @@ theorem evalOpcode_pc (s next : MachineState) (geometry : LaunchGeometry)
     obtain ⟨value,answer,pc,rest⟩:=evalLoad_state_frame s next geometry thread environment oracle spec h
     exact pc
   | store spec=>exact (evalStore_state_frame s next geometry thread environment spec h).1
+  | registerMemory spec=>exact (evalRegisterMemory_frame s next geometry thread environment oracle spec h).1
   | vectorLoad spec=>exact (evalVectorLoad_frame s next geometry thread environment oracle spec h).1
   | vectorStore spec=>exact (evalVectorStore_frame s next geometry thread environment oracle spec h).1
   | shuffle spec=>exact evalShuffle_pc s next geometry thread oracle spec h

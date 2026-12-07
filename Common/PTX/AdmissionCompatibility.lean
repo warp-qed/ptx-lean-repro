@@ -1,7 +1,7 @@
 import Common.PTX.Consistency
 namespace PTX.Model
 def legacyOpcodeReason (length : Nat) : Opcode → Option String
-  | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
+  | .registerMemory _ | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
   | .cvtaParam _ => some "cvta.param is not part of this historical admission boundary"
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -54,6 +54,7 @@ theorem legacy_supported_still_supported (length : Nat) (opcode : Opcode)
     (old : legacyOpcodeReason length opcode=none) :
     foundationOpcodeReason length opcode=none := by
   cases opcode with
+  | registerMemory spec=>simp_all [legacyOpcodeReason]
   | vectorLoad spec | vectorStore spec=>simp_all [legacyOpcodeReason]
   | cvtaParam spec=>simp [legacyOpcodeReason] at old
   | bulkCopy spec=>simp [legacyOpcodeReason] at old
@@ -86,10 +87,11 @@ theorem legacy_component_certificate_preserved {kernel : KernelLaunch}
 #print axioms legacy_supported_still_supported
 #print axioms legacy_program_still_admitted
 #print axioms legacy_component_certificate_preserved
-/-- Literal capability boundary at published9a9578b, before directional
-tensor-map fences were connected. Existing helper definitions are unchanged. -/
+/-- Historical protocol-extension boundary before directional tensor-map
+fences were connected. Shared scalar and ordinary-memory form validators
+follow the current profile; this is not a frozen copy of every old gate. -/
 def bulkIntegratedOpcodeReason (length : Nat) : Opcode → Option String
-  | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
+  | .registerMemory _ | .vectorLoad _ | .vectorStore _ => some "ordinary vectors were outside this historical capability boundary"
   | .cvtaParam _ => some "cvta.param is not part of this historical admission boundary"
   | .scalar opcode => foundationScalarReason length opcode
   | .load spec =>
@@ -141,6 +143,7 @@ theorem bulk_integrated_supported_still_supported (length : Nat) (opcode : Opcod
     (old : bulkIntegratedOpcodeReason length opcode=none) :
     foundationOpcodeReason length opcode=none := by
   cases opcode with
+  | registerMemory spec=>simp_all [bulkIntegratedOpcodeReason]
   | vectorLoad spec | vectorStore spec=>simp_all [bulkIntegratedOpcodeReason]
   | cvtaParam spec=>simp [bulkIntegratedOpcodeReason] at old
   | proxyFence spec=>cases spec <;> simp_all [bulkIntegratedOpcodeReason,foundationOpcodeReason]
