@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.RaceCorrespondence",
         "Frontend.NativeMemoryRules",
         "Tests.Frontend.NativeMemory",
         "Kernels.TwoThreadAdd.NativeMemoryProof",
@@ -1476,7 +1477,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "a01dca646b9e08a6332ef92e81f2bc30b8cd16ecb9eba4fb459292dc12d529ab",
+      "source_sha256": "c4790ed2dfc89c68abb0d60a0ce74b5ddbbcb4bc9e8690d42be25da228e59beb",
       "runtime_root_reachable": false
     },
     {
@@ -2964,6 +2965,18 @@
         "Common.PTX.Memory"
       ],
       "source_sha256": "24f433f0e0a57690f5e051f5ae0a355dd1415f85d3b407060298a90bdaf956ef",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.OrdinaryRaceCorrespondence",
+      "path": "Common/PTX/OrdinaryRaceCorrespondence.lean",
+      "imports": [
+        "Common.PTX.RaceSpecification",
+        "Common.PTX.ByteGraphFacetRules",
+        "Common.PTX.CauseEndpointRules",
+        "Common.PTX.CausalityAbsenceRules"
+      ],
+      "source_sha256": "43fe70a47f6cf484704849d4041ba35fba2779c53a5dbe886c717c322d4c25b7",
       "runtime_root_reachable": false
     },
     {
@@ -14638,6 +14651,16 @@
         "Frontend.vendor.tx_verify.Syntax"
       ],
       "source_sha256": "c6ec1f8a0d6b5f44c07aaf01e4e0ec287b66a5155bab2df22cb0eb71c2c761b7",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.TwoThreadAdd.RaceCorrespondence",
+      "path": "Kernels/TwoThreadAdd/RaceCorrespondence.lean",
+      "imports": [
+        "Common.PTX.OrdinaryRaceCorrespondence",
+        "Kernels.TwoThreadAdd.Proof"
+      ],
+      "source_sha256": "c005dba1cc1b3e30c6ddb02660ea1eb708774d07ef43a29c9bf571c2ce62e07c",
       "runtime_root_reachable": false
     },
     {

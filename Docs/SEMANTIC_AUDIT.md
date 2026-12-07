@@ -65,3 +65,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 
 [Native raw 结构体浮点入口](NATIVE_PARAMETERS.md)扩展同一个 native 参数接口：源 .b8 数组内可按调用方显式 ABI 字段类型/偏移，从实际 buffer 解码有限浮点，保留其余原始字节；范围、标量/指针覆盖和补丁重叠均检查。规范化后复用既有固定参数读取器和源启动 sound 证明，不增加 Oracle 或一致性谓词。设备输入字节现可经原 layout 初始化所给物理区域，其余初值保持 base；TwoThreadAdd 已从实际 host 参数与任意32位设备输入推导原 Pre 并复用原正确性/非空洞性。字段说明与真实 host ABI 的外部对应、generic 指针/驱动分配映射、其他 Kernel 的完整原生入口、任意混合位视图和 tensor-map 编码/跨启动历史仍未认证。
+
+[普通访存 race/taint 对应](CONFLICT_CORRESPONDENCE.md)已从实际集成 cause 推导无 proxyFence/mbarrier/asyncWait 图中 generic 端点的统一大小 race 与两类 taint 双向等价，并在任意完成的 TwoThreadAdd 图中消解上述事件范围条件。全局 mixed-size guard、范围受限 proxy 及整组 coherence 对应仍未认证；没有新增 Pre 或一致性约束。

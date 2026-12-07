@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_native_device_input_original_Pre_bridge_and_current_project_audit",
+  "status": "passed_actual_ordinary_uniform_race_taint_correspondence_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
-  "scope": "Actual native global input bytes,optional finite-float field locations/types,original global layout mapping and checked physical-key uniqueness now construct the supplied regions of I. Unprovided bytes retain arbitrary base. Unallocated bytes,address-width overflow,overlapping fields and duplicate physical input descriptions reject. Combined adapter then calls the SAME native parameter/source-launch entry. Ordinary data and collective operations remain Oracle-driven and all22 common constraints are unchanged. TwoThreadAdd now derives its ORIGINAL Pre from actual24-byte host parameters plus arbitrary two-word A/B input byte buffers at every originally legal pointer layout; original universal correctness,same-candidate per-input Consistent/Complete nonvacuity and a valid original Pre instance are composed without input/output assumptions. Representative finite binary32 input initial-map and rejection checks passed. Current all-project theorem Audit passed with successful exact-transitive-source artifacts; original10 portable Kernel+actualMoE certificate closures unchanged and not freshly recompiled. Global addresses are already state-space virtual addresses; CUDA generic/driver/constant-bank correspondence,other Kernel native entry migration,arbitrary mixed bit views,tensor-map bits/mutable history and full paper/ISA faithfulness remain open. No new GPU/compiler run,full coldcheck_all or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T22:02:21.613665+00:00",
+  "scope": "Actual integrated wgmmaAwareCause now has a byte-independent base-or-Observation-prefix normal form when actual proxyFence,mbarrier and asyncWait events are absent. For completely overlapping generic endpoints,uniform-byte transfer is DERIVED from actual cause,shared virtual addresses and Observation interval/proxy preservation; no injective layout or uniform-cause input assumption. This yields uniform-size actual dataRace versus ByteUnionCause-projected operation-race equivalence and both whole taint cases equivalence for all-generic graphs. Actual ConsistencyWitness wrapper derives shape/mapping from run/Observer. TwoThreadAdd discharges event inventory and generic tags from EVERY completed common execution,for arbitrary relations/matching without Pre or Consistent. This remains comparison against the explicit ByteUnionCause projection,not whole ISA operation-causality certification. Nonuniform race guard,ranged/cross-proxy paths and full coherence/memory bundle inclusion remain open. Common interpreter,22constraints,async protocols and original Pre/Post unchanged. Original10 portable Kernel+actualMoE closures and native input certificate closure unchanged; reused successful exact-transitive-source artifacts,no fresh original proof recompilation. Current all-project theorem Audit passed. No new test program,GPU/compiler run,coldcheck_all or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24927,
+    "project_theorems_axiom_audited": 24941,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,15 +20,9 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Kernels/TwoThreadAdd/NativeMemoryProof.lean",
-      "Frontend.lean",
-      "Frontend/Verify.lean",
-      "Tests/Execution/CTABarrier.lean",
-      "Tests/Frontend/CTABarrier.lean",
-      "Tests/Frontend/Lexical.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1456,
+    "verified_exact_source_modules_reused": 1464,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -40,13 +34,10 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Frontend/NativeMemory.lean",
-      "Frontend/NativeMemoryRules.lean",
-      "Frontend/NativeLaunch.lean",
-      "Tests/Frontend/NativeMemory.lean",
-      "Kernels/TwoThreadAdd/NativeMemoryProof.lean"
+      "Common/PTX/OrdinaryRaceCorrespondence.lean",
+      "Kernels/TwoThreadAdd/RaceCorrespondence.lean"
     ],
-    "affected_dependency_check": "Native device input adapter,rules,combined source entry,actual float-input/boundary tests and TwoThreadAdd original-Pre bridge have positive current source-bound phases; current all-project Audit checked. Original10 portable applications+actualMoE closures unchanged; successful exact-source artifacts reused,no fresh portable application compilation claimed."
+    "affected_dependency_check": "Actual integrated ordinary cause transfer/race/taint and arbitrary-complete TwoThreadAdd inventory bridge checked; all-project Audit checked. Original10 portable applications+actualMoE and native device input certificate closures unchanged; successful exact-source artifacts reused,no original runtime/Kernel recompilation claimed."
   },
   "frontend": {
     "status": "passed",
@@ -143,7 +134,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "a01dca646b9e08a6332ef92e81f2bc30b8cd16ecb9eba4fb459292dc12d529ab",
+    "Audit.lean": "c4790ed2dfc89c68abb0d60a0ce74b5ddbbcb4bc9e8690d42be25da228e59beb",
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
     "Common/PTX/AsyncFenceGuardSpecification.lean": "4f1453005a098ef1cdc76d0b42ab268f19a45c22e16992b652f55b78dbbc08e6",
     "Common/PTX/AsyncIssueIncomingRules.lean": "ef611be12864fdebc472216c97714da846adea6a88793d41072612e27fb1d361",
@@ -168,6 +159,7 @@
     "Common/PTX/NativeFloatInput.lean": "4ff132870aba280174c4d938120dc8ba3e77f8c36b7234723c0f484916aaa058",
     "Common/PTX/ObservationIntervalRules.lean": "b1f0c193861c1a08edc14e8fc64b28699d528e573b1a7b70477043826d8a8454",
     "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
+    "Common/PTX/OrdinaryRaceCorrespondence.lean": "43fe70a47f6cf484704849d4041ba35fba2779c53a5dbe886c717c322d4c25b7",
     "Common/PTX/ProxyFenceSeparationRules.lean": "642fb6ec98661ceef445af1b59d67ad4fdf52018e2363a99e6dabef5f003a7f1",
     "Common/PTX/RaceSpecification.lean": "79fc275144a9ba0598cb43e532229ebb8a2c257e04cce2acd4fbb947e99f903e",
     "Common/PTX/ReadValueSpecification.lean": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
@@ -191,6 +183,7 @@
     "Kernels/TwoThreadAdd/NativeABI/parameter-info.elf.txt": "5095d54bd027f647776bbc634827d8da6d60bfe8357d3ef2b00eb21d051dc556",
     "Kernels/TwoThreadAdd/NativeInputProof.lean": "41a4d03ed53eba4f37df7f72c9e4ceedeebfbb72c477cc3ea78e98f9179df300",
     "Kernels/TwoThreadAdd/NativeMemoryProof.lean": "5bf8ab0208e654796d1dbd1d6371d35f6ddba2e161948c4499826cfe5dd6b260",
+    "Kernels/TwoThreadAdd/RaceCorrespondence.lean": "c005dba1cc1b3e30c6ddb02660ea1eb708774d07ef43a29c9bf571c2ce62e07c",
     "References/Integer16/O0.sass": "1e0465a43461e563b3afda47de74a62e09ae91ea4629e056d99782f03eb87ec6",
     "References/Integer16/compiler-reference.json": "e5adb653ec2afc2cb842d1298a7e1ee852c7623d6315610f73b9cec03d16aaa9",
     "References/Integer16/default.sass": "6c1a46538aa5995d4738032b2c142d499e3d7ff8f79e69d574c5ba3a28dae0ac",
@@ -508,5 +501,23 @@
     "remaining": "Range-limited proxy and byte race/taint/coherence joint correspondence,full ABI and mutable descriptor history",
     "runtime_or_async_protocol_or_Kernel_Pre_Post_changed": false,
     "new_async_test_or_observation_semantics_or_existence_witness": false
+  },
+  "ordinary_uniform_race_taint_correspondence": {
+    "sources": [
+      "Common/PTX/OrdinaryRaceCorrespondence.lean",
+      "Kernels/TwoThreadAdd/RaceCorrespondence.lean"
+    ],
+    "normative_reference": "PTX ISA9.4 §§8.7.1,8.9.5 and paper v1§3.3",
+    "actual_cause_normal_form": "PTX.Model.ExecutionGraph.wgmmaAwareCause_order_without_switches",
+    "derived_uniform_transfer": "PTX.Model.ExecutionGraph.wgmmaAwareCause_uniform_transfer_without_switches",
+    "uniform_race_equivalence": "PTX.Model.ExecutionGraph.uniform_dataRace_iff_operation_race_without_switches",
+    "taint_equivalence": "PTX.Model.ExecutionGraph.tainted_iff_operation_taint_without_switches",
+    "actual_graph_legality": "PTX.Model.ConsistencyWitness.tainted_iff_operation_taint_without_switches",
+    "all_complete_kernel_graphs": "TwoThreadAdd.Unified.RaceCorrespondence.complete_taint_correspondence",
+    "scope": "No actual proxyFence,mbarrier,asyncWait events; generic endpoints,uniformSize race. Both taint branches already require uniformSize. Actual TwoThreadAdd proves inventory for arbitrary complete executions without Pre/Consistent.",
+    "not_certified": "ByteUnionCause is still explicit comparison projection; nonuniform guard,ranged/cross-proxy and full memory/coherence inclusion remain open.",
+    "Kernel_Pre_or_constraints_changed": false,
+    "new_async_program_Observer_or_existence_witness": false,
+    "full_model_correspondence_complete": false
   }
 }

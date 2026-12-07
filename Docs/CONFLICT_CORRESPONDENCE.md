@@ -78,6 +78,18 @@ graph_conflict_iff_virtual:
 
 这些单向包含也不等于整组内存公理的行为包含证明。CoherenceRaceFreedom 同样依赖具体字节 race，必须连同 co、rf、实际 cause 及适用保护共同审核，不能仅由 taint 或 no-mixed 的单向比较宣称整模型可靠。
 
+## 普通访存范围的 race/taint 双向对应
+
+[OrdinaryRaceCorrespondence](../Common/PTX/OrdinaryRaceCorrespondence.lean)进一步使用同一个实际 wgmmaAwareCause，而不是任意给定的 cause。在实际图中没有 mbarrier、asyncWait 和 proxyFence 事件时，所有指令特定完成与显式 proxy 切换分支都由原定义排除。API 同步仍在原 base 中；普通 barrier、release/acquire、SC 或其他已经形成的 base 边没有被删除。此时任一实际字节 cause 都可还原成与物理字节无关的 base 边，或 Observation 前缀加 base 边。
+
+对于同为 generic 且完全重叠的操作对，任何实际冲突字节都能选择两端共同的虚拟地址，无需 layout 单射。Observation 前缀保留区间和 proxy，因而上述次序可重建到每个冲突字节。这里的 uniform-byte transfer 是证明结论，不是新增的 Pre 或 Consistent 字段；它只适用于上述实际事件范围，不能推广到带范围的 proxy acquire。
+
+据此，同一实际 cause 的 dataRace 与 OperationRaceSpecification 对统一大小的 generic 端点双向等价。tainted 的读写及写写两类分支本来就包含 uniformSize，所以当图中访存均为 generic 时，两类 taint 整体双向等价。ConsistencyWitness 的包装定理从实际 run/Observer 的 graph_memory_ready 推出合法性和映射，不把这些条件交给 Kernel Pre。
+
+[TwoThreadAdd/RaceCorrespondence](../Kernels/TwoThreadAdd/RaceCorrespondence.lean)从任意完成的原执行提取实际事件清单和 generic 标记，进而证明对任意 rf/co/sc/协议匹配见证、任意 read 和物理 byte 的 taint 对应。它不依赖原 Pre、Consistent 或特定非空洞性见证，也没有新建执行程序或改动原证明。
+
+上述结果仍以 ByteUnionCause 为操作比较关系；未认证其等于全部 ISA 操作因果关系。非统一大小 race 的 guard、范围受限/跨 proxy 路径、以及与 coherence 等全部约束的联合对应仍未完成，不能据此宣称整组 MemoryAxioms 或完整模型已经等价。
+
 ## 未完成边界
 
 当前认证的是 conflict 的表示及全部当前 Opcode/实际运行图的形状与映射接入，不是完整 race、taint 或 cause 对应。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。

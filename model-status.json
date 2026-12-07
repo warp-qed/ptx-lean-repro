@@ -218,7 +218,7 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "All current Opcode handlers preserve legal/mapped memory events through arbitrary common step/run and observed graphs, deriving unconditional actual conflict equivalence. Observation chains preserve entire virtual intervals,proxies and real address mappings; every final integrated witness cause byte edge has actual read/write payload endpoints at that byte. Ranged proxy,byte race/taint/coherence and full-memory correspondence remain separate open obligations; no global uniform-cause premise is introduced.",
+      "semantic_review": "All current Opcode/run/observed graphs derive legal mapped operations and actual conflict equivalence; Observation preserves intervals/proxy and actual cause retains real byte endpoints. In actual no-proxyFence/mbarrier/asyncWait graphs,the same full cause derives uniform-byte transfer for completely overlapping generic endpoints,closing uniform-size race and both taint cases versus explicit ByteUnionCause projection. Arbitrary complete TwoThreadAdd discharges inventory without Pre/Consistent. Nonuniform guard,ranged/cross-proxy and full coherence/memory inclusion remain open.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -237,10 +237,8 @@
         "Common/PTX/GraphMemoryEventInvariantRules.lean",
         "Common/PTX/ObservationIntervalRules.lean",
         "Common/PTX/CauseEndpointRules.lean",
-        "Frontend/NativeParameters.lean",
-        "Tests/Frontend/NativeParameterFields.lean",
-        "Tests/Frontend/NativeParameters.lean",
-        "Kernels/TwoThreadAdd/NativeInputProof.lean"
+        "Common/PTX/OrdinaryRaceCorrespondence.lean",
+        "Kernels/TwoThreadAdd/RaceCorrespondence.lean"
       ]
     },
     {
@@ -2541,7 +2539,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
+  "checked_at_utc": "2026-12-07T22:02:21.613665+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

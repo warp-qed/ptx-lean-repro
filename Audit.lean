@@ -1,3 +1,4 @@
+import Kernels.TwoThreadAdd.RaceCorrespondence
 import Frontend.NativeMemoryRules
 import Tests.Frontend.NativeMemory
 import Kernels.TwoThreadAdd.NativeMemoryProof
