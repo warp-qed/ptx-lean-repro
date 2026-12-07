@@ -1,3 +1,4 @@
+import Common.PTX.TensormapFenceGuardSpecification
 import Common.PTX.ConflictEventRules
 import Tests.MemoryModel.ConflictMapping
 import Common.PTX.ConflictSpecification

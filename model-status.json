@@ -315,12 +315,17 @@
     {
       "name": "proxy and alias fences",
       "implementation": "partial",
-      "semantic_review": "Bidirectional nine-path factorization matches reference path presentation over actual integrated base. Current endpoint/fence guards are parameters of the correspondence; their full ISA review and other directional/completion branches remain pending.",
+      "semantic_review": "Bidirectional nine-path factorization checked over actual integrated base. Actual directional tensormap fence metadata has an independently presented mutual-scope and128-byte global interval guard with same-event evaluator integration. Complete publication communication, alias-path and implicit-completion correspondence remain pending.",
       "module": "Common/PTX/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": true
+      "connected_to_consistent": true,
+      "correspondence_evidence": [
+        "Common/PTX/BidirectionalProxySpecification.lean",
+        "Common/PTX/AsyncFenceGuardSpecification.lean",
+        "Common/PTX/TensormapFenceGuardSpecification.lean"
+      ]
     },
     {
       "name": "barrier and shuffle matching",
@@ -2494,6 +2499,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T18:21:03.606792+00:00",
+  "checked_at_utc": "2026-12-07T18:26:46.594671+00:00",
   "repository_closeout_verified": true
 }

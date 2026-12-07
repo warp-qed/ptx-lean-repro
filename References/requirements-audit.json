@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T18:21:03.606792+00:00",
+  "checked_at_utc": "2026-12-07T18:26:46.594671+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Proof-only virtual/physical conflict correspondence under explicit well-formed/mapped endpoint obligations, connected to actual successful ordinary scalar store/load events in the same ExecutionGraph. Actual makeMemoryAccess supplies mapping without stronger Kernel Pre; no other graph endpoint assumptions are needed. An intentionally unmapped ByteGraph boundary shows why allocation cannot be omitted; no executable counterexample claimed. Runtime, same22 CandidateConstraints, async protocols and all10 original-Pre Kernel source closures plus actual MoE composition are byte-identical to their successful published certificates. New proofs checked and current all-project theorem Audit replayed using only successful exact-transitive-source artifacts. No complete cause/race/taint/all-instruction/ISA correspondence certification; no fresh cold scripts/check_all.sh or22case Python frontend suite replay."
+  "current_verification_scope": "Proof-only directional tensormap fence guard correspondence, connected to two actual successful common evalProxyFence results and real event positions. The acquire generic pointer resolves to its checked128-byte current-device global footprint; mutual scopes, generic-to-tensormap direction and exact destination range have an independent direct presentation equivalent to directionalProxyFences. Publication communication, alias paths, implicit completion and full model/ISA correspondence remain unverified. Runtime, same22 constraints, async protocols and all10 original-Pre Kernel plus actual MoE source closures are unchanged; existing successful certificates retained by exact source identity. New proof checked and current all-project theorem Audit replayed using verified exact-transitive-source artifacts. No new async test program, Observer or existence witness. No fresh complete cold run or22case Python frontend suite replay."
 }

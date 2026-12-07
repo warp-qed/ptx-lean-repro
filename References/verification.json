@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_conflict_representation_actual_scalar_event_integration_and_current_project_audit",
+  "status": "passed_tensormap_fence_guard_actual_event_integration_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T18:21:03.606792+00:00",
-  "scope": "Proof-only virtual/physical conflict correspondence under explicit well-formed/mapped endpoint obligations, connected to actual successful ordinary scalar store/load events in the same ExecutionGraph. Actual makeMemoryAccess supplies mapping without stronger Kernel Pre; no other graph endpoint assumptions are needed. An intentionally unmapped ByteGraph boundary shows why allocation cannot be omitted; no executable counterexample claimed. Runtime, same22 CandidateConstraints, async protocols and all10 original-Pre Kernel source closures plus actual MoE composition are byte-identical to their successful published certificates. New proofs checked and current all-project theorem Audit replayed using only successful exact-transitive-source artifacts. No complete cause/race/taint/all-instruction/ISA correspondence certification; no fresh cold scripts/check_all.sh or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T18:26:46.594671+00:00",
+  "scope": "Proof-only directional tensormap fence guard correspondence, connected to two actual successful common evalProxyFence results and real event positions. The acquire generic pointer resolves to its checked128-byte current-device global footprint; mutual scopes, generic-to-tensormap direction and exact destination range have an independent direct presentation equivalent to directionalProxyFences. Publication communication, alias paths, implicit completion and full model/ISA correspondence remain unverified. Runtime, same22 constraints, async protocols and all10 original-Pre Kernel plus actual MoE source closures are unchanged; existing successful certificates retained by exact source identity. New proof checked and current all-project theorem Audit replayed using verified exact-transitive-source artifacts. No new async test program, Observer or existence witness. No fresh complete cold run or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24367,
+    "project_theorems_axiom_audited": 24378,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -22,7 +22,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1439,
+    "verified_exact_source_modules_reused": 1440,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -34,9 +34,7 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/ConflictSpecification.lean",
-      "Common/PTX/ConflictEventRules.lean",
-      "Tests/MemoryModel/ConflictMapping.lean"
+      "Common/PTX/TensormapFenceGuardSpecification.lean"
     ],
     "affected_dependency_check": "New proof sources checked before final Audit; all10 original-Pre application certificate source closures are byte-identical to existing successful checked records; no fresh Kernel recompilation claimed."
   },
@@ -153,6 +151,7 @@
     "Common/PTX/ReadValueSpecification.lean": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
     "Common/PTX/RegisterMemory.lean": "7f48d083702916cc8ecc0f6a331c4b47026c46e229552d96ac992eeab2f4ecc6",
     "Common/PTX/SCOrderRules.lean": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
+    "Common/PTX/TensormapFenceGuardSpecification.lean": "a89a14a58e3b8649bcd72118f7ff916433eee9e535d0e5116f8c2bc74c6dfae7",
     "Common/PTX/TmaRegisterBackingRules.lean": "a6c4cbb4554112828ea5d3d61aabe1b4c137fd0e3b039ecc0bf483680749efe0",
     "Common/PTX/VectorComponentProvenance.lean": "5005bbde0ef88bac7f994444a8a4e63835412af3c33d5480efdd059138fa05d3",
     "Common/PTX/VectorMemory.lean": "4bc798d5507aa5d737bdad78bb7f3157f383ec8adbf332c22ed96544c9f6392e",
@@ -332,6 +331,17 @@
     "boundary": "Tests/MemoryModel/ConflictMapping.lean",
     "scope": "Conflict existence and actual ordinary scalar event integration only; complete byte cause/race/taint and all event-source prerequisites remain open.",
     "runtime_constraints_or_Kernel_Pre_Post_changed": false,
+    "full_model_correspondence_complete": false
+  },
+  "tensormap_fence_guard_correspondence": {
+    "reference": "PTX ISA9.4 §9.7.15.4",
+    "source": "Common/PTX/TensormapFenceGuardSpecification.lean",
+    "independent_specification": "PTX.Model.ExecutionGraph.TensormapFenceGuardSpecification",
+    "two_way": "PTX.Model.ExecutionGraph.tensormap_fence_guard_iff",
+    "actual_evaluator_integration": "PTX.Model.ExecutionGraph.eval_tensormap_fences_context_guards",
+    "scope": "Actual resolved generic global128-byte range, forward generic-to-tensormap direction and mutual scopes only; publication communication/alias paths and implicit completion are separate open obligations.",
+    "runtime_or_async_constraints_or_Kernel_Pre_Post_changed": false,
+    "new_async_test_or_Observer_or_existence_witness": false,
     "full_model_correspondence_complete": false
   }
 }

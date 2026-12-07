@@ -51,3 +51,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 当前模型以静态 PC 精度策略、逻辑值与额外物理 backing 区分窄计算和保留 32 位精度。类型化 load/cvt 写回与所有已表示的标量消费者已接入同一解释器；非 16 位写回恒等式供原 Kernel 证明复用。实际 run 回归检查精度可见、显式截断及覆盖失效，见 [INTEGER16](INTEGER16.md)。这不是完整逐操作机器对应或编译器行为包含证明；辅助 CUDA13.2 sm80 编译探针未进行 GPU 执行。全部当前 Kernel 的复核状态按 validation.json 判定。
 
 [冲突表示对应](CONFLICT_CORRESPONDENCE.md)证明实际物理字节 conflict 与虚拟重叠加写入条件的双向等价，显式要求被比较操作形状合法及字节已映射；成功普通标量 store/load 的实际事件已提供这些前提。无映射关系级边界说明不能省略该条件。该结论不认证字节 cause、race、taint、全部事件来源或完整语义，不修改公共运行定义及原 Kernel 规约。
+
+[Proxy fence 局部对应](PROXY_FENCE_CORRESPONDENCE.md)区分双向路径、实际 async guard 和实际方向性 tensormap fence guard。TensormapFenceGuardSpecification 从两条成功公共 evalProxyFence 推出真实范围及事件位置，并证明双方作用域、generic→tensormap 方向与128字节 global 范围的双向对应。通信链、alias 路径、隐式完成及完整 ISA 对应仍未认证，运行语义保持不变。

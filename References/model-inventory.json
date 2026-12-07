@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.TensormapFenceGuardSpecification",
         "Common.PTX.ConflictEventRules",
         "Tests.MemoryModel.ConflictMapping",
         "Common.PTX.ConflictSpecification",
@@ -1461,7 +1462,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "5cefe1a59ee32cbc70fe9193dbf8a56efe82fbdf6bbd07c5aeaad9587fd32f62",
+      "source_sha256": "0b7cd7cbbee9231d452cb54cb74ed5d74eb621b4d47a7ad54c51416a7bf2c10d",
       "runtime_root_reachable": false
     },
     {
@@ -3419,6 +3420,16 @@
         "Common.PTX.WgmmaReadOnlyRules"
       ],
       "source_sha256": "b48947a99bf8a4716a12a589b3d79495e9e45e5468c5317d04b65ce5ab029ebe",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.TensormapFenceGuardSpecification",
+      "path": "Common/PTX/TensormapFenceGuardSpecification.lean",
+      "imports": [
+        "Common.PTX.ProxyFenceUnifiedFrameRules",
+        "Common.PTX.ProxyOrdering"
+      ],
+      "source_sha256": "a89a14a58e3b8649bcd72118f7ff916433eee9e535d0e5116f8c2bc74c6dfae7",
       "runtime_root_reachable": false
     },
     {
