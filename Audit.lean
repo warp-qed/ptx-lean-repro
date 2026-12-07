@@ -1,3 +1,4 @@
+import Tests.MemoryModel.StoreBuffering
 import Frontend.ConstantPointers
 import Tests.Frontend.ConstantPointerSource
 import Tests.Frontend.ConstantPointers

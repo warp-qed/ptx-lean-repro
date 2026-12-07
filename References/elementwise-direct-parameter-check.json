@@ -189,5 +189,5 @@
   "whole_model_complete": false,
   "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",
   "check_result": "passed current proof-source closure and all-project theorem audit",
-  "full_project_axiom_audit_passed": true
+  "kernel_source_closure_axioms_checked": true
 }

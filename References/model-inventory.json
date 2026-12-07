@@ -1717,9 +1717,9 @@
       "module": "Common.PTX.SCOrderRules",
       "path": "Common/PTX/SCOrderRules.lean",
       "imports": [
-        "Common.PTX.Ordering"
+        "Common.PTX.WgmmaOrdering"
       ],
-      "source_sha256": "86586ec78fa9a5c61aa5c331cfa053e3ae3dd51a2f58e1de7f30ccac9fac4cef",
+      "source_sha256": "381ca544e6c01eb7d82df92bcba286f25361857aec0a0d242c3ca02afb178cc5",
       "runtime_root_reachable": false
     },
     {
@@ -13690,6 +13690,16 @@
         "Common.PTX.WgmmaLayout"
       ],
       "source_sha256": "4562e7979eedf9bb8a976cb51d69e751becbbcb29cc4741c80f328305b1ad31e",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.StoreBuffering",
+      "path": "Tests/MemoryModel/StoreBuffering.lean",
+      "imports": [
+        "Common.PTX.MemoryAxioms",
+        "Common.PTX.MemoryAccessRules"
+      ],
+      "source_sha256": "072d82d2f7a7b608ec77393fb65c60b494b587ed4d866a5a6d07197ce133411d",
       "runtime_root_reachable": false
     },
     {

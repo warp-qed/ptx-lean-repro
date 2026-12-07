@@ -10,10 +10,14 @@
 
 当前模型保留统一 22 项约束、mixed-size guard、taint 例外、异步来源和 guarded 矩阵结果。普通 generic 虚拟别名经过 alias fence 的因果路径已有回归测试；[GenericAlias](../Tests/MemoryModel/GenericAlias.lean) 不能单独替代完整 proxy 审核。
 
-SC 生成关系的闭包与普通 base-causality 表示性质由 [SCOrderRules](../Common/PTX/SCOrderRules.lean) 证明；该证明未增加论文省略的 Fence-SC 公理。固定参数读取、模块装载初始化与普通启动分开，防止启动时重置持久全局数据。
+SC 生成关系的闭包与普通与实际集成 base-causality 表示性质由 [SCOrderRules](../Common/PTX/SCOrderRules.lean) 证明；该证明未增加论文省略的 Fence-SC 公理。固定参数读取、模块装载初始化与普通启动分开，防止启动时重置持久全局数据。
 
 仍须完成逐定义的内存/proxy/访问分解对应、目标与 ABI 边界审核及论文应用范围核对。全部完成标志保持 false，具体缺口见 [STATUS](STATUS.md)。验证日期、检查范围与源码绑定见 [validation.json](../validation.json)；不得把历史成功或复用 artifact 写成重新编译。
 
 源码启动入口调用 [ConstantPointers](../Frontend/ConstantPointers.lean)，依据固定 PTX9.4 §5.1.6.1：显式 .ptr.const 参数与创建 generic 常量指针的 cvta.const 组合被拒绝。检查整条程序，包括带谓词的指令；常量参数本身、其他指针空间和反向 cvta.to.const 不因此一概拒绝。该检查只覆盖显式源码组合，未认证任意 generic 输入指针、constant bank 编码或原生 ABI。
 
 [实际 PTX fixture](../Tests/Frontend/fixtures/ConstantPointers.ptx)与[启动拒绝证明](../Tests/Frontend/ConstantPointers.lean)连接真实源码及任意启动输入；检查结果见 validation.json。
+
+SCOrderRules 的 integrated_base_unchanged_by_explicit_sc_closure 将生成边表示的闭包等价性接到实际 copy/mbarrier/WGMMA 共用的 base-causality，而不是仅在普通子模型成立。它不增加 Fence-SC 公理，也不把字节 cause 改成传递关系；任意外部 SC 见证的反向包含和完整模型可靠性仍未证明。
+
+StoreBuffering 的两个线程关系为 W(x,1);R(y,0) 与 W(y,1);R(x,0)。[符合性检查](../Tests/MemoryModel/StoreBuffering.lean)对同一 ByteGraph 构造 rf/co，证明完整 EnabledMemoryLaws 与 noMixedSizeRace，同时证明跨位置的 po∪communication 存在环。这检查 SC-per-location 没有被误写成全局 SC。该测试显式提供无同步 cause=False，是内存公理层的 Allowed/Regression 证据；没有声称已从统一 step 推出该 cause 或构造完整 Consistent/Complete 执行。

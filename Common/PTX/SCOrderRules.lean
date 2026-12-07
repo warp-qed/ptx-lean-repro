@@ -1,4 +1,4 @@
-import Common.PTX.Ordering
+import Common.PTX.WgmmaOrdering
 
 namespace PTX.Model.ExecutionGraph
 universe u
@@ -79,5 +79,39 @@ theorem ordinary_base_iff_closed_fence_sc (g : ExecutionGraph Byte)
 #print axioms fenceSCOrder_endpoints
 #print axioms fenceSCOrder_compares_strong_fences
 #print axioms ordinary_base_iff_closed_fence_sc
+
+
+/-- Closing SC generators explicitly inside the actual integrated base
+does not add any base edge, including when copy/mbarrier/WGMMA are present. -/
+theorem fence_sc_path_into_wgmma_base (g : ExecutionGraph Byte)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    {x y : Nat} (path : g.fenceSCOrder x y) :
+    g.wgmmaAwareBaseCausality barriers mbarriers x y := by
+  have closed : g.ordinaryBaseWithFenceSCOrder barriers x y :=
+    Rel.TC.edge (Or.inr (Or.inl path))
+  have ordinary := (g.ordinary_base_iff_closed_fence_sc barriers x y).mpr closed
+  exact g.copy_aware_base_subset_wgmma_base barriers mbarriers
+    (g.ordinary_base_subset_copy_aware_base barriers mbarriers ordinary)
+
+theorem integrated_base_unchanged_by_explicit_sc_closure (g : ExecutionGraph Byte)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching) :
+    Rel.TC (Rel.union (g.wgmmaAwareBaseCausality barriers mbarriers) g.fenceSCOrder) =
+      g.wgmmaAwareBaseCausality barriers mbarriers := by
+  funext x y
+  apply propext
+  constructor
+  · intro path
+    apply Rel.tc_of_transitive (r:=g.wgmmaAwareBaseCausality barriers mbarriers)
+      (by intro a b c first second; exact Rel.tc_trans first second)
+    apply Rel.tc_mono ?_ path
+    intro a b edge
+    rcases edge with integrated | closedSC
+    · exact integrated
+    · exact g.fence_sc_path_into_wgmma_base barriers mbarriers closedSC
+  · intro path
+    exact Rel.TC.edge (Or.inl path)
+
+#print axioms fence_sc_path_into_wgmma_base
+#print axioms integrated_base_unchanged_by_explicit_sc_closure
 
 end PTX.Model.ExecutionGraph

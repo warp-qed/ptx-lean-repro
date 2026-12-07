@@ -1,12 +1,12 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_repository_integration",
+  "status": "passed_targeted_memory_relation_review",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": false,
-  "current_tree_revalidation_pending": false,
+  "whole_project_revalidation_pending": true,
+  "current_tree_revalidation_pending": true,
   "unified_kernel_certificates": {
     "TwoThreadAdd": {
       "model": "Kernels/TwoThreadAdd/Kernel.lean",
@@ -167,8 +167,9 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
-  "checked_scope": "Current source-launch compatibility integration, all10existing source-launch proofs, all current project modules and theorem axiom audit. Existing frontend22-case evidence is reused only after verifying unchanged test source, shared helper, Common/Frontend.Entry dependencies and inlined execution fixture sources. No whole frontend-suite replay for this independent source-launch change.",
-  "full_project_axiom_audit_passed": true,
-  "full_project_cold_recompile": false
+  "checked_at_utc": "2026-12-07T12:28:36.271659+00:00",
+  "checked_scope": "Targeted SC-order integrated-base normalization and ordinary StoreBuffering relational conformance, with all project theorem axioms in the two checked roots and transitive dependencies audited. Common runtime definitions, all22constraints and all current kernel PTX/Pre/Post/proof-source closures unchanged. Whole-project Audit and frontend suite not replayed.",
+  "full_project_axiom_audit_passed": false,
+  "full_project_cold_recompile": false,
+  "targeted_project_axiom_audit_passed": true
 }

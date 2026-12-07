@@ -14,3 +14,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 统一运行见 [复现方法](../Docs/REPRODUCTION.md)。模型测试与 [Kernel 证明](../Kernels/README.md)、[基准清单](../Benchmarks/README.md)分开；通过测试不等于完整规范可靠性认证。
 
 [测试分类清单](manifest.json)逐条引用现有定理并区分 Allowed、Forbidden、Boundary、Regression；注明组件或完整候选范围。完整 litmus 覆盖矩阵尚待审核。
+
+[StoreBuffering](MemoryModel/StoreBuffering.lean)同时验证基础公理允许两个旧值读取、以及跨位置的 po/communication 环；其范围是 ByteGraph/MemoryAxioms，不是完整程序执行。

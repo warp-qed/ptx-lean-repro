@@ -49,6 +49,18 @@
       "source": "Tests/Frontend/ConstantPointers.lean",
       "theorem": "actual_source_launch_rejects_unsupported_combination",
       "scope": "Actual PTX source module and universal source-launch rejection of the explicit constant-buffer/cvta.const combination; no native-ABI completeness claim"
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/MemoryModel/StoreBuffering.lean",
+      "theorem": "relaxed_store_buffering_allowed",
+      "scope": "ByteGraph noMixedSizeRace and all EnabledMemoryLaws under explicit no-synchronization cause=False; not source/Consistent/Complete"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/StoreBuffering.lean",
+      "theorem": "all_location_communication_and_po_has_cycle",
+      "scope": "Cross-location po/communication cycle exists while SC-per-location holds; guards against accidental global SC"
     }
   ],
   "complete_litmus_coverage_certified": false

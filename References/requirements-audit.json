@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+  "checked_at_utc": "2026-12-07T12:28:36.271659+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -253,5 +253,6 @@
         "Docs/NEXT_PHASE.md"
       ]
     }
-  ]
+  ],
+  "current_verification_scope": "Targeted SC-order integrated-base normalization and ordinary StoreBuffering relational conformance, with all project theorem axioms in the two checked roots and transitive dependencies audited. Common runtime definitions, all22constraints and all current kernel PTX/Pre/Post/proof-source closures unchanged. Whole-project Audit and frontend suite not replayed."
 }

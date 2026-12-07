@@ -2392,16 +2392,16 @@
       ]
     },
     {
-      "name": "SC generator strict-order and ordinary base representation",
+      "name": "SC generator order and actual integrated-base normalization",
       "module": "Common/PTX/SCOrderRules.lean",
-      "implementation": "existing_SC_generators_close_to_strict_partial_order_and_ordinary_base_relation_is_identical_after_SC_closure",
+      "implementation": "strict_partial_order_closure_and_ordinary_plus_copy_mbarrier_wgmma_base_normalization_proved",
       "connected_to_step": false,
       "connected_to_event_graph": true,
       "connected_to_consistent": null,
-      "semantic_review": "partial",
+      "semantic_review": "representation normalization checked; arbitrary external witness equivalence and full ISA correspondence remain open",
       "known_limitations": [
-        "Proof/interface module; does not change runtime constraints or add the omitted Fence-SC axiom.",
-        "Ordinary-base equivalence is not a full PTX/async/hardware correspondence or arbitrary external SC-witness equivalence proof."
+        "No runtime constraint changes; final byte cause is not made transitive.",
+        "No proof of arbitrary external SC-witness equivalence or full model soundness."
       ]
     },
     {
@@ -2416,11 +2416,25 @@
         "Does not classify arbitrary generic pointer input values or native constant-bank/ABI encodings.",
         "Reverse conversion is not rejected by this creation-specific check; no general ABI support theorem is implied."
       ]
+    },
+    {
+      "name": "Ordinary store-buffering relational conformance",
+      "module": "Tests/MemoryModel/StoreBuffering.lean",
+      "implementation": "same_byte_graph_rf_co_enabled_memory_and_no_mixed_race_with_two_initial_reads_and_cross_location_cycle",
+      "connected_to_step": false,
+      "connected_to_event_graph": false,
+      "connected_to_byte_graph": true,
+      "connected_to_consistent": false,
+      "semantic_review": "targeted checked relation-level Allowed/Regression; full generated execution not yet connected",
+      "known_limitations": [
+        "cause=False is explicitly supplied to this component test; not derived from a complete unified execution.",
+        "No new kernel, Observer or per-Pre existence certificate."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": false,
-  "current_tree_revalidation_pending": false,
+  "whole_project_revalidation_pending": true,
+  "current_tree_revalidation_pending": true,
   "documentation": "Docs/STATUS.md",
   "requirements_audit": "References/requirements-audit.json",
   "next_phase_plan": "Docs/NEXT_PHASE.md",
@@ -2428,6 +2442,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T12:01:34.001047+00:00",
+  "checked_at_utc": "2026-12-07T12:28:36.271659+00:00",
   "repository_closeout_verified": true
 }
