@@ -1,6 +1,6 @@
 {
   "scope": "Current Common source/import inventory under Consistency and Sequential; structural reachability is not semantic certification.",
-  "generated_at_utc": "2026-12-07T08:11:55.883577+00:00",
+  "generated_at_utc": "2026-12-07T08:26:22.022956+00:00",
   "modules": [
     {
       "module": "Common",
@@ -2979,8 +2979,8 @@
   "optional_common_proof_or_interface_modules": 152,
   "current_tree_revalidation_pending": false,
   "semantic_faithfulness_certified": false,
-  "current_whole_source_check_stage": 2133,
-  "current_source_fixture_check_stage": 2133,
+  "current_whole_source_check_stage": 2141,
+  "current_source_fixture_check_stage": 2141,
   "runtime_roots": [
     "Common.PTX.Consistency",
     "Common.PTX.Sequential"

@@ -1,3 +1,4 @@
+import Frontend.RuntimePointers
 import Frontend.ProtocolRegisterTypes
 import Tests.Frontend.ProtocolRegisterTypes
 import Common.PTX.ExecutionInitialMemory

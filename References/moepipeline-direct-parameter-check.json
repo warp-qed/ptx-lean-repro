@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T08:11:55.883577+00:00",
+  "verified_at_utc": "2026-12-07T08:26:22.022956+00:00",
   "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
   "entry": "Kernels/MoEPipeline/Certificate.lean",
   "programs": [
@@ -358,8 +358,8 @@
     "Kernels/MoEExperts/kernel.ptx": "4d2ed299ff7931a7df04ca04c3ff325bfabba71d009dd1aaeae6d966b4024319",
     "Kernels/MoERouting/kernel.ptx": "6731d5ce39550609c1ef1e56894540b28455bfe1d86ab4e81001635596147443"
   },
-  "terminal_check_stage": 2133,
-  "terminal_receipt_sha256": "082a310d6df4583d639d149a5d8730b4cdc254253e87611792c6bde97c29fa5a",
+  "terminal_check_stage": 2141,
+  "terminal_receipt_sha256": "1ab6578ce245ec0c29128b62d435689501397950e92a9d97d6faf3ec7b6c6a6d",
   "whole_model_complete": false,
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,

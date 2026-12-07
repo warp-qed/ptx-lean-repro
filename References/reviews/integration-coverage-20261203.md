@@ -7,3 +7,5 @@
 准入检查整个程序，未支持的指令形式、参数或协议明确拒绝。TMA 当前为 incoming 非交错 tiled 2D；顺序组合明确拒绝跨 launch TMA/tensormap 协议。不能将后台构造器、编译通过或若干应用证明等同于完整语义覆盖。
 
 后续范围更新：固定入口描述符已有独立的全称顺序协议及Hopper实际来源证明，见[协议复核](sequential-entry-tensormap-protocol.md)。本文原时点的TMA全拒绝记录不代表最新接口；可变global缓存历史仍未接入。
+
+后续范围更新：固定入口描述符已有独立的全称顺序协议及Hopper实际来源证明，见[协议复核](sequential-entry-tensormap-protocol.md)。本文原时点的TMA全拒绝记录不代表最新接口；可变global缓存历史仍未接入。

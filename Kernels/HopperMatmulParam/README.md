@@ -123,3 +123,5 @@ MapA/MapB 的地址来自真实 `cvta.param`。描述符内容从实际入口字
 完整论文模型和原生硬件对应的认证状态仍为未完成。全部 Kernel 专用证明保留在本目录，公共 PTX 语义没有为本 Kernel 增加专用接受条件。
 
 [SequentialProtocolProof.lean](SequentialProtocolProof.lean)从原Pre和实际完整轨迹证明本阶段的固定入口描述符顺序协议，对所有incoming初始map和所有完整执行成立。EntryTensorMapsBase/Entry/LoopProof按原源程序传播来源；参数只读性由输出/shared与参数分配号区分推出。此项不新增多kernel正确性/非空洞性证书，可变global描述符缓存历史仍未实现。
+
+[SequentialProtocolProof.lean](SequentialProtocolProof.lean)从原Pre和实际完整轨迹证明本阶段的固定入口描述符顺序协议，对所有incoming初始map和所有完整执行成立。EntryTensorMapsBase/Entry/LoopProof按原源程序传播来源；参数只读性由输出/shared与参数分配号区分推出。此项不新增多kernel正确性/非空洞性证书，可变global描述符缓存历史仍未实现。

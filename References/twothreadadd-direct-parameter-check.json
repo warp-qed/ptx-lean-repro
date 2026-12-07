@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T08:11:55.883577+00:00",
+  "verified_at_utc": "2026-12-07T08:26:22.022956+00:00",
   "kernel": "TwoThreadAdd",
   "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
   "entry": "Kernels/TwoThreadAdd/Proof.lean",
@@ -180,10 +180,10 @@
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
     "Kernels/TwoThreadAdd/kernel.ptx": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e"
   },
-  "terminal_check_stage": 2133,
+  "terminal_check_stage": 2141,
   "whole_model_complete": false,
   "superseded_local_interpreter_present": false,
-  "terminal_receipt_sha256": "082a310d6df4583d639d149a5d8730b4cdc254253e87611792c6bde97c29fa5a",
+  "terminal_receipt_sha256": "1ab6578ce245ec0c29128b62d435689501397950e92a9d97d6faf3ec7b6c6a6d",
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,
   "full_project_axiom_audit_passed": true

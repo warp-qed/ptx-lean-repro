@@ -1,4 +1,4 @@
-import Frontend.Module
+import Frontend.RuntimePointers
 namespace PTX.Model.Source
 
 /-- Connected source launch constraints and common structural geometry only.
@@ -34,14 +34,6 @@ def validateSourceAddressWidths (header : PTXModuleHeader) (widths : AddressWidt
     throw "source address_size disagrees with connected generic/global/parameter widths"
   pure ()
 
-/-- Pointer attributes are retained by module parsing, but cannot be silently
-ignored when constructing an executable launch. Refuse them until runtime
-pointer space/alignment correspondence has actually been connected. -/
-def validateSourcePointerAttributes (parameters : List ParameterDecl) : M Unit:=do
-  unless parameters.all (fun parameter=>parameter.pointer.isNone) do
-    throw "runtime parameter pointer-attribute validation has not been connected"
-  pure ()
-
 /-- Build the actual common launch FROM the checked source program, retaining
 its supplied geometry, profile, address environment, immutable host parameter
 image and initial bytes. No oracle, expected result or Pre/Post is an input.
@@ -54,7 +46,7 @@ noncomputable def decodeSourceLaunch (sourceModule : PTX.Syntax.Module)
   let source←decodeSingleEntryModule sourceModule symbols model
   validateSourceLaunch source.abi.launch geometry
   validateSourceAddressWidths source.header memory.addressing.widths
-  validateSourcePointerAttributes source.abi.parameters
+  validateSourcePointerAttributes source.abi.layout geometry memory
   pure ⟨source.program,geometry,profile,memory,initial⟩
 
 theorem decodeSourceLaunch_of_checks (sourceModule : PTX.Syntax.Module)
@@ -65,7 +57,7 @@ theorem decodeSourceLaunch_of_checks (sourceModule : PTX.Syntax.Module)
     (geometry_ok : geometry.structuralValidity)
     (launch_ok : source.abi.launch.compatible geometry)
     (widths_ok : validateSourceAddressWidths source.header memory.addressing.widths=.ok ())
-    (pointer_attributes_ok : validateSourcePointerAttributes source.abi.parameters=.ok ()) :
+    (pointer_attributes_ok : validateSourcePointerAttributes source.abi.layout geometry memory=.ok ()) :
     decodeSourceLaunch sourceModule symbols model geometry profile memory initial=
       .ok ⟨source.program,geometry,profile,memory,initial⟩:=by
   have checked:= (validateSourceLaunch_ok_iff source.abi.launch geometry).mpr ⟨geometry_ok,launch_ok⟩
