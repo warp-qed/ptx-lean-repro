@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.CoherenceCorrespondence",
+        "Kernels.SimpleMegakernel.CoherenceCorrespondence",
         "Common.PTX.TensormapCauseRules",
         "Kernels.TwoThreadAdd.RaceCorrespondence",
         "Frontend.NativeMemoryRules",
@@ -1478,7 +1480,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "c7f377caaa64210bb687e32ca8c8fd0c381baab1945f29f9f9e95b4b0a761485",
+      "source_sha256": "617e5ee7f8dadeea89f3a84ee252c36d43d6bac86256958e9eb1e0ae59c98d39",
       "runtime_root_reachable": false
     },
     {
@@ -3822,12 +3824,41 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.UniformCauseTransferRules",
+      "path": "Common/PTX/UniformCauseTransferRules.lean",
+      "imports": [
+        "Common.PTX.UniformProxyTransferRules"
+      ],
+      "source_sha256": "244708464c7a780ba5dd7aaee300049a0e7b5d38d11b0c9a63274749022c1081",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.UniformEventLookupRules",
       "path": "Common/PTX/UniformEventLookupRules.lean",
       "imports": [
         "Common.PTX.FiniteRules"
       ],
       "source_sha256": "957cb1192a58890b60f8ceca255258a1f280d621a3409f6cc9a5c76f594992be",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.UniformProxyTransferRules",
+      "path": "Common/PTX/UniformProxyTransferRules.lean",
+      "imports": [
+        "Common.PTX.TensormapCauseRules",
+        "Common.PTX.OrdinaryRaceCorrespondence",
+        "Common.PTX.ProxyBasePathRules"
+      ],
+      "source_sha256": "3b1d75f6fa3a27448b0cc615c498d57a981bc07c525a5b360d083d33399cbd0d",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.UniformRaceCoherenceCorrespondence",
+      "path": "Common/PTX/UniformRaceCoherenceCorrespondence.lean",
+      "imports": [
+        "Common.PTX.UniformCauseTransferRules"
+      ],
+      "source_sha256": "b35542393d053d2ecb47bb5c1519984c35ae396ac5aaee15b47242396955b443",
       "runtime_root_reachable": false
     },
     {
@@ -14584,6 +14615,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.SimpleMegakernel.CoherenceCorrespondence",
+      "path": "Kernels/SimpleMegakernel/CoherenceCorrespondence.lean",
+      "imports": [
+        "Common.PTX.UniformRaceCoherenceCorrespondence",
+        "Kernels.SimpleMegakernel.Proof"
+      ],
+      "source_sha256": "fc27948dd6f5e5880e20c3120ae62157977aec4d3e4c4f6a397a6d6648142916",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.SimpleMegakernel.DirectParameterProof",
       "path": "Kernels/SimpleMegakernel/DirectParameterProof.lean",
       "imports": [
@@ -14651,6 +14692,16 @@
         "Kernels.SimpleMegakernel.Kernel"
       ],
       "source_sha256": "a28bb73bed9d0ca5883e407dc20a46d28df9aa548f85232f2b71f5f13a2f805e",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.TwoThreadAdd.CoherenceCorrespondence",
+      "path": "Kernels/TwoThreadAdd/CoherenceCorrespondence.lean",
+      "imports": [
+        "Common.PTX.UniformRaceCoherenceCorrespondence",
+        "Kernels.TwoThreadAdd.RaceCorrespondence"
+      ],
+      "source_sha256": "a2dd4be7e0f583c1d034a2669ddf1a5dc7e61501580f408cb27cd9f1a657d30e",
       "runtime_root_reachable": false
     },
     {

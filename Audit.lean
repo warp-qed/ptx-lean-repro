@@ -1,3 +1,5 @@
+import Kernels.TwoThreadAdd.CoherenceCorrespondence
+import Kernels.SimpleMegakernel.CoherenceCorrespondence
 import Common.PTX.TensormapCauseRules
 import Kernels.TwoThreadAdd.RaceCorrespondence
 import Frontend.NativeMemoryRules

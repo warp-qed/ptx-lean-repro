@@ -78,6 +78,8 @@ Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定�
 
 [RaceCorrespondence.lean](RaceCorrespondence.lean)另从任意完成执行的原轨迹推出 plain 事件与 generic 访存清单，复用公共普通访存范围的 cause 转移证明，得到任意关系/协议见证下的字节 taint 与操作投影 taint 双向对应。这一语义审核不依赖 Pre 或 Consistent，不替代原正确性/联合非空洞性证明，也不认证带范围 proxy 的完整内存模型。
 
+[CoherenceCorrespondence.lean](CoherenceCorrespondence.lean)从任意完成执行的原事件清单取得 generic 标记，并复用原 complete_no_mixed_size_race，消解公共联合比较中的形状/适用条件。对同一个 CandidateConstraints 见证，读源、读值与 coherence-race 均满足操作投影比较；不增加 Pre 或选择另一组有利的 rf/co。完整 ISA 行为包含关系仍需独立审核。
+
 ## 8. Non-vacuity Proof
 
 `TwoThreadAdd.Unified.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。

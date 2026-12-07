@@ -92,6 +92,20 @@ graph_conflict_iff_virtual:
 
 上述结果仍以 ByteUnionCause 为操作比较关系；未认证其等于全部 ISA 操作因果关系。非统一大小 race 的 guard、范围受限/跨 proxy 路径、以及与 coherence 等全部约束的联合对应仍未完成，不能据此宣称整组 MemoryAxioms 或完整模型已经等价。
 
+## 保留全部完成协议的统一大小转移与联合约束
+
+[UniformProxyTransferRules](../Common/PTX/UniformProxyTransferRules.lean)利用实际 fence 记录来源证明双向 fence 没有字节 range，状态空间覆盖对同一操作的各个字节保持。九类双向/alias 路径因此可转移到另一个两端共同访问的真实虚拟字节；不要求 layout 单射，也不删除原 scope、CTA、base 或 fence 条件。
+
+[UniformCauseTransferRules](../Common/PTX/UniformCauseTransferRules.lean)逐项覆盖最终模型中全部现有 proxy/完成分支，保留相同的逻辑身份、wait、匹配、完成与 base 保护，再处理原 Observation 前缀。只要目的操作不是 tensormap，同一个共同虚拟字节即可重建原因果边；完全重叠的访问由此在每个冲突字节上导出 cause 转移。该结论允许图中存在 proxy fence、mbarrier、bulk、copy 和 WGMMA 完成，已经不依赖“没有异步操作”的条件。带范围的 tensormap 发布仍保留上一节的实际 acquire 范围义务。
+
+[UniformRaceCoherenceCorrespondence](../Common/PTX/UniformRaceCoherenceCorrespondence.lean)据此证明非 tensormap 统一大小操作对的 race 双向对应，并把读源、读值和 coherence-race 三项约束一起比较。比较保留原图、同一 rf/co、同一 cause 和原 noMixedSizeRace 适用条件；OperationReadSourceSpecification、OperationValueAgreementSpecification、OperationCoherenceRaceSpecification 仅为证明侧比较谓词，未加入另一套 Consistent。
+
+一般 taint 与三项联合比较显式要求 UniformConflictsAvoidTensorMap：完全重叠的冲突操作对没有 tensormap 端点。它是尚须从一般程序的实际访存形状消解的审核义务，没有添加到 Kernel Pre 或 CandidateConstraints。当前不能据此宣称所有已准入程序都已消解该义务，也不能据此把原字节 mixed-size guard 等同于另一套操作级 guard。
+
+[TwoThreadAdd](../Kernels/TwoThreadAdd/CoherenceCorrespondence.lean)和[SimpleMegakernel](../Kernels/SimpleMegakernel/CoherenceCorrespondence.lean)已从各自任意完成执行的原事件清单推出 generic 标记及原 noMixedSizeRace，再对同一 CandidateConstraints 见证取得上述三项操作比较结论；没有新增 Pre、正确 Oracle、untainted 或外部 noMixed 假设。原正确性和联合非空洞性证书保持。
+
+这仍是对显式 ByteUnionCause 投影的比较，不认证该投影等于独立的完整 ISA 因果关系。其余公理的联合对应、一般访问形状、非统一大小 guard 与方向性发布/别名协议仍待完善。
+
 ## 未完成边界
 
 当前认证的是 conflict 的表示及全部当前 Opcode/实际运行图的形状与映射接入，不是完整 race、taint 或 cause 对应。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。

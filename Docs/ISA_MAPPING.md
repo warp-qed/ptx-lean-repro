@@ -94,3 +94,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 [普通访存 race/taint 对应](CONFLICT_CORRESPONDENCE.md)已从实际集成 cause 推导无 proxyFence/mbarrier/asyncWait 图中 generic 端点的统一大小 race 与两类 taint 双向等价，并在任意完成的 TwoThreadAdd 图中消解上述事件范围条件。全局 mixed-size guard、范围受限 proxy 及整组 coherence 对应仍未认证；没有新增 Pre 或一致性约束。
 
 [完整 generic→tensormap cause 分类](PROXY_FENCE_CORRESPONDENCE.md)已从全部当前 Opcode/任意有限 run 的真实 fence 元数据来源，证明最终因果边必须使用原方向性发布路径及实际覆盖目的字节的128字节 acquire；API/普通同步或其他完成分支不能绕过该范围。独立发布通信/别名对应、其他 proxy 形式及整组 memory/coherence 对应仍未认证。
+
+[统一大小因果与联合约束比较](CONFLICT_CORRESPONDENCE.md)现保留全部当前 proxy/异步完成协议，证明非 tensormap 完全重叠端点的逐字节转移，并在显式形状义务与原 noMixedSizeRace guard 下联合比较读源、读值、coherence-race。TwoThreadAdd/SimpleMegakernel 已由任意完成的原轨迹消解这些条件。一般形状、非统一大小 guard 及完整 ISA/整组内存对应仍未认证；没有新增 Pre 或运行约束。
