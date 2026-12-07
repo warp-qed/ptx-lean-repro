@@ -1,0 +1,26 @@
+# 论文与当前实现对应
+
+基准为[论文 v1](https://arxiv.org/html/2611.04447v1)。版本与来源哈希见 [sources.lock.json](../References/sources.lock.json)。这里记录实现位置及剩余义务；Lean 构建通过与论文语义对应是两个不同结论。当前检查结果以 [validation.json](../validation.json) 为准，完整复现仍未完成。
+| 论文位置 / 义务 | 实际实现 | 当前覆盖与限制 |
+| --- | --- | --- |
+| §3.2 浮点建模 | [Value](../Common/PTX/Value.lean)、[Arithmetic](../Common/PTX/Arithmetic.lean)、[RealFunctions](../Common/PTX/RealFunctions.lean)、[Codec](../Common/PTX/Codec.lean) | 使用带格式的精确实数及符号字节片段；不能推导 IEEE 舍入、NaN、溢出或量化误差结论。 |
+| §3.3 启动 K=(P,G,I) | [Launch](../Common/PTX/Launch.lean)、[Execution](../Common/PTX/Execution.lean) | 显式启动几何、地址布局与初始字节图。launch参数作为MemoryEnvironment.entryParameters中的固定字节映像；ld.param直接解码该输入并保留读取事件；固定入口及实际generic/global参数别名证书已检查。 |
+| §3.3 Oracle、状态、step、有限执行 | [Machine](../Common/PTX/Machine.lean)、[Unified](../Common/PTX/Unified.lean)、[Execution](../Common/PTX/Execution.lean) | 一套实际解释器；外部回答带类型，错误操作进入 fault，fault 不算退出；Complete 要求每个启动线程已退出，不证明所有执行终止。 |
+| §3.3 向量多次查询与标量事件分解 | [VectorMemory](../Common/PTX/VectorMemory.lean)、[VectorMemoryRules](../Common/PTX/VectorMemoryRules.lean)、[Frontend/Memory](../Frontend/Memory.lean) | 普通非 sink 向量形式已接到同一 step 与准入；每个分量保留实际标量访问和选择的顺序，先检查整条向量对齐。参数数据直接读取固定字节，但向量仍有一个排列查询；整数/raw较宽声明寄存器通过RegisterMemory接入；sink/b128/其他packed形式仍未完成。 |
+| §3.1、§3.3 事件与 rf/co/sc | [Event](../Common/PTX/Event.lean)、[ByteGraph](../Common/PTX/ByteGraph.lean)、[RelationWellFormed](../Common/PTX/RelationWellFormed.lean)、[Ordering](../Common/PTX/Ordering.lean) | 逐物理字节关系、独立虚拟地址和动态事件身份；合并列表不产生跨线程顺序。 |
+| §3.3 内存公理适用条件 | [MemoryLaws](../Common/PTX/MemoryLaws.lean)、[MemoryAxioms](../Common/PTX/MemoryAxioms.lean) | 保留全执行 noMixedSizeRace 条件，以及 uniform race/taint 的读值例外。不能为了恢复参数值而删除保护条件。 |
+| §3.3 一致性组装 | [ComponentConsistency](../Common/PTX/ComponentConsistency.lean)、[Consistency](../Common/PTX/Consistency.lean)、[Admission](../Common/PTX/Admission.lean) | Consistent = KernelAdmitted ∧ ComponentConsistent；后者存在同一图上的关系/匹配见证，满足原有全部22项 CandidateConstraints。准入不替代协议检查。 |
+| §3.4 最终内存 | [Observation](../Common/PTX/Observation.lean)、[Completion](../Common/PTX/Completion.lean)、[Observer](../Common/PTX/Observer.lean) | 同步后逻辑 observer 读受相同内存规则约束，observe 读取它们的 payload。全局物理字节代表与覆盖定义的规范对应仍需复核。 |
+| §3.5 CTA barrier | [Barrier](../Common/PTX/Barrier.lean)、[BarrierDataRules](../Common/PTX/BarrierDataRules.lean) | full-CTA sync、实际 arrival/return、generation 和退出豁免；named-count、arrive/reduction barrier 仍拒绝。 |
+| §3.5 proxy | [ProxyOrdering](../Common/PTX/ProxyOrdering.lean)、[ProxyFenceMachine](../Common/PTX/ProxyFenceMachine.lean) | 普通 alias/双向 async fence，以及已表示的 generic→tensormap release/acquire 已接入源码、统一准入与实际事件保持。acquire 使用实际 generic-global 地址的128B范围；配对、scope、字节覆盖与CTA条件沿用原关系。受限/fabric等其他形式仍拒绝；cause 不假定传递。 |
+| §3.5 异步复制 | [AsyncCopy](../Common/PTX/AsyncCopy.lean)、[AsyncGroups](../Common/PTX/AsyncGroups.lean)、[BulkCopy](../Common/PTX/BulkCopy.lean)、[BulkCompletion](../Common/PTX/BulkCompletion.lean)、[CopyMBarrierProtocol](../Common/PTX/CopyMBarrierProtocol.lean) | 普通 cp.async、所表示的四条线性 bulk 路线、copy-mbarrier 及分组完成接入同一模型；异步数据不进入 issuer po。访问分解粒度与 ISA 的包含关系尚未认证。 |
+| §3.5 mbarrier / TMA | [MBarrierLife](../Common/PTX/MBarrierLife.lean)、[MBarrierProtocol](../Common/PTX/MBarrierProtocol.lean)、[Tma2D](../Common/PTX/Tma2D.lean)、[CopyAwareCausality](../Common/PTX/CopyAwareCausality.lean) | 保留对象生命周期、计数、阶段、实际传输完成身份与非传递 proxy 可见性。TMA 当前仅 incoming 非交错 tiled 2D 范围；其他模式与物理 descriptor 编码对应未完成。 |
+| §3.5 WGMMA | [WgmmaMachine](../Common/PTX/WgmmaMachine.lean)、[WgmmaProtocol](../Common/PTX/WgmmaProtocol.lean)、[WgmmaRegisters](../Common/PTX/WgmmaRegisters.lean)、[WgmmaMatrices](../Common/PTX/WgmmaMatrices.lean) | 所表示的 dense half/BF16→f32 m64nNk16；只有原寄存器及内存同步条件满足时，才约束 Oracle 结果为矩阵计算。 |
+| §3.5 shuffle | [Shuffle](../Common/PTX/Shuffle.lean)、[Frontend/Shuffle](../Frontend/Shuffle.lean) | shfl.sync 四模式、成员/代次/partner 输入输出约束；不增加内存 sw。 |
+| §3.5 顺序 Kernel | [Sequential](../Common/PTX/Sequential.lean)、[MoEPipeline](../Kernels/MoEPipeline/README.md) | 实际前一阶段 observe 的 global 字节交接，以及每阶段私有 ABI 初始化；跨 launch tensormap 交接仍受静态限制。 |
+
+应用职责已覆盖 7 类、9 个论文角色的独立 entry，另有 TwoThreadAdd。每个独立变体均有原 Pre 下三项最终证明，MoE 顺序组合另列。职责相同不证明作者源码身份或完整验证范围相同；Ampere 独立程序 109 条、Hopper 按值描述符程序 68 条，分别不同于论文报告的 94/98 条。
+
+论文 §3.2 使用实数浮点抽象；§3.3/§5.4 省略 NTA 和 Fence-SC；§3.5 的 Cluster Launch Control 未被作者形式化。终止性、UB-freedom、SASS、多 GPU、非一致性读取及 TorchLean 集成属于论文说明的边界或未来工作。
+
+论文 §5.1 报告 81 个固定限定符形式，但未给出完整逐项清单。完整覆盖与语义可靠性仍待逐定义复核；不能根据本项目构造器或测试数量推断完成。具体剩余项见 [状态清单](STATUS.md)。

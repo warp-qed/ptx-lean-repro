@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "source": "Docs/REQUIREMENTS.md",
+  "overall_complete": false,
+  "items": [
+    {
+      "id": 1,
+      "status": "implemented_supported_scope_semantics_pending",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 2,
+      "status": "implemented_supported_scope_semantics_pending",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 3,
+      "status": "implemented_supported_scope_semantics_pending",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 4,
+      "status": "implemented_supported_scope_semantics_pending",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 5,
+      "status": "implemented_supported_scope_semantics_pending",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 6,
+      "status": "partial_semantic_correspondence",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 7,
+      "status": "passed_current_repository_check",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 8,
+      "status": "passed_current_repository_check",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 9,
+      "status": "passed_current_repository_check",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 10,
+      "status": "passed_current_repository_check",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 11,
+      "status": "passed_current_repository_check",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 12,
+      "status": "passed_current_repository_check",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 13,
+      "status": "documented",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 14,
+      "status": "current_dependency_boundaries_checked_automation_future",
+      "evidence": [
+        "Docs/STATUS.md",
+        "References/verification.json"
+      ]
+    }
+  ],
+  "uncompleted": [
+    "complete paper/ISA semantic correspondence",
+    "author application/source range identity",
+    "remaining necessary forms and protocols",
+    "native ABI/descriptor and target correspondence",
+    "proof automation measurement is future work"
+  ],
+  "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "repository_closeout_verified": true,
+  "sections": [
+    {
+      "id": 1,
+      "status": "full objective retained; incomplete",
+      "evidence": [
+        "Docs/GOAL.md"
+      ]
+    },
+    {
+      "id": 2,
+      "status": "current tree organized by logical responsibilities; no dummy module hierarchy",
+      "evidence": [
+        "Docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": 3,
+      "status": "current roles documented; complete semantic coverage remains partial",
+      "evidence": [
+        "Docs/MODEL_IMPLEMENTATION.md"
+      ]
+    },
+    {
+      "id": 4,
+      "status": "current full source dependency graph checked; no cycles or common-to-kernel imports",
+      "evidence": [
+        "References/model-inventory.json"
+      ]
+    },
+    {
+      "id": 5,
+      "status": "current models unified; complete correspondence remains open",
+      "evidence": [
+        "Common/PTX/Unified.lean",
+        "Docs/SEMANTIC_AUDIT.md"
+      ]
+    },
+    {
+      "id": 6,
+      "status": "all current22 constraints assembled; full semantics not certified",
+      "evidence": [
+        "Common/PTX/Consistency.lean"
+      ]
+    },
+    {
+      "id": 7,
+      "status": "all10current kernels and actual pipeline have universal correctness",
+      "evidence": [
+        "Benchmarks/manifest.json"
+      ]
+    },
+    {
+      "id": 8,
+      "status": "all10current kernels and actual pipeline have per-Pre joint nonvacuity and Pre satisfiability",
+      "evidence": [
+        "model-status.json"
+      ]
+    },
+    {
+      "id": 9,
+      "status": "existing tests preserved and classified; exhaustive coverage not certified",
+      "evidence": [
+        "Tests/manifest.json",
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 10,
+      "status": "current mapping and trust records exist; semantic audit incomplete",
+      "evidence": [
+        "Docs/PAPER_MAPPING.md",
+        "Docs/ISA_MAPPING.md",
+        "Docs/TRUSTED_COMPUTING_BASE.md"
+      ]
+    },
+    {
+      "id": 11,
+      "status": "base migrations and independently reconstructed application roles proved; full scope correspondence open",
+      "evidence": [
+        "Docs/STATUS.md"
+      ]
+    },
+    {
+      "id": 12,
+      "status": "unified entry includes structure/source/proof checks and result generation; current integration used verified closure reuse",
+      "evidence": [
+        "scripts/check_all.sh",
+        "scripts/check.sh",
+        "scripts/generate_report.py"
+      ]
+    },
+    {
+      "id": 13,
+      "status": "current claims/source identities/check scopes synchronized",
+      "evidence": [
+        "model-status.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": 14,
+      "status": "automation/benchmark measurement remains future work; no fabricated metrics",
+      "evidence": [
+        "Benchmarks/manifest.json"
+      ]
+    },
+    {
+      "id": 15,
+      "status": "all10formal kernel READMEs contain11sections and actual proof references",
+      "evidence": [
+        "Kernels/README.md"
+      ]
+    },
+    {
+      "id": 16,
+      "status": "isolated checks and actual scope reported; no full-model completion claim",
+      "evidence": [
+        "References/verification.json"
+      ]
+    },
+    {
+      "id": 17,
+      "status": "current artifact closeout verified; full goal not achieved",
+      "evidence": [
+        "Docs/STATUS.md",
+        "Docs/NEXT_PHASE.md"
+      ]
+    }
+  ]
+}

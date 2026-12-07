@@ -1,5 +1,22 @@
 # ScalarMatmul
 
+## 1. Kernel Overview
+
+每个有效线程沿完整 K 维累加，计算一个 C[r,c]=Σj A[r,j]B[j,c]。
+
+## 2. Mathematical Specification
+
+C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 数学规格与实际 `Pre`/`Post` 以 [Kernel.lean](Kernel.lean) 为准。
+
+## 3. PTX Implementation
+
+被证明的程序为 [kernel.ptx](kernel.ptx)，[Ptx.lean](Ptx.lean) 保存通用 parser 导出的源 AST。[SourceProof.lean](SourceProof.lean) 检查源程序与公共指令的对应。
+
+## 4. Launch and Memory Layout
+
+二维 grid 和二维 CTA；A/B/C 行主序、f32；入口参数共 36 字节。
+
+
 [kernel.ptx](kernel.ptx) 是独立重建的 42 条指令标量矩阵乘。每个线程根据二维 CTA/线程坐标计算一个 C 元素，沿完整 K 维逐项读取 A、B 并累加：
 
 \[
@@ -8,13 +25,25 @@ C_{r,c}=\sum_{j=0}^{K-1}A_{r,j}B_{j,c}.
 
 A、B、C 均按行存储，使用 f32 符号字节；公共模型采用实数算术。越界线程执行原退出分支；K=0 时保留零累加器并写回。
 
-## 数据和入口参数
+### 数据和入口参数
 
 [Kernel.lean](Kernel.lean) 保留原 Pre/Post。Pre 包括二维线程覆盖、索引不溢出、缓冲区对齐/不溢出/不重叠，以及参数和输入矩阵字节；输出和无关内存初值任意。
 
 六条 ld.param 读取 A/B/C 三个 64 位指针和 M/N/K 三个 32 位维度，字节偏移为 0、8、16、24、28、32。参数由固定启动映像直接解码，保留实际读取事件和指令时钟，不查询或消耗 Oracle。后续第 j 轮的两个普通输入读取使用查询 2j、2j+1。
 
-## 证明如何连接
+## 5. Preconditions
+
+采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
+
+## 6. Postconditions
+
+C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 `Post` 约束的是同一次执行的 `observe`，输出初值不被当作结果。
+
+## 7. Functional Correctness Proof
+
+### 7.1 Execution Trace
+
+以下是本 Kernel 实际证明文件之间的推导顺序；从任意 `Complete` 执行提取轨迹，不预设正确的 Oracle。
 
 1. [SourceProof.lean](SourceProof.lean) 检查 PTX 解码、参数布局、统一准入及 Pre 可满足性，包括单独的 K=0 实例。
 2. [DirectParameterProof.lean](DirectParameterProof.lean) 对任意 Oracle 证明实际参数前缀。ParameterArgument 记录类型与字节编码；ThreadData.LaunchArguments 记录实际读取值和固定启动参数的对应。
@@ -22,18 +51,44 @@ A、B、C 均按行存储，使用 f32 符号字节；公共模型采用实数�
 4. [CorrectnessProof.lean](CorrectnessProof.lean) 在同一执行图上推出公共内存规则的全局 mixed-size guard，连接每次实际输入读取与原始矩阵字节。对实际累加历史归纳，得到完整 K 维部分和；输出覆盖、唯一写入和 Observer 规则进一步确定 C 的所有字节，得到 universal_correctness。
 5. [NonvacuityProof.lean](NonvacuityProof.lean) 为每个原 Pre 构造实际执行。其 Oracle 只提供普通矩阵读取，入口参数由固定字节独立读取。再验证同一图上的全部 22 项组件约束及完成性，得到 joint_nonvacuity。
 
-主要结果为：
+### 7.2 Event Structure
 
-\[
-\mathrm{Pre}\Rightarrow
-\forall e,\ \mathrm{Consistent}(e)\land\mathrm{Complete}(e)
-\Rightarrow\mathrm{Post}(\mathrm{observe}(e)),
-\]
+实际公共解释器产生参数、普通访存、控制和本 Kernel 使用的集体事件。证明分类同一候选的访问范围；事件列表顺序不代表跨线程调度。各专用文件与最终入口均在本目录。
 
-\[
-\mathrm{Pre}\Rightarrow
-\exists e,\ \mathrm{Consistent}(e)\land\mathrm{Complete}(e)
-\land\mathrm{Post}(\mathrm{observe}(e)).
-\]
+### 7.3 Relation Reasoning
 
-原 PTX、Pre/Post、任意完整 K 和 K=0 路径均保留；没有增加正确 Oracle 或 noMixed 等 Pre 条件。上述正确性、逐 Pre 联合非空洞性及独立 Pre 可满足性已通过当前模型的 Lean 检查，依赖仅为 propext、Classical.choice、Quot.sound。源码哈希与检查范围见 [验证记录](../../References/scalarmatmul-direct-parameter-check.json)。全项目检查及完整论文语义审查由项目总状态分别记录。
+在同一个 `Consistent` 见证中使用 rf、co、因果及本 Kernel 的同步规则。先从真实访问结构推出内存公理适用条件，再排除不合法来源；不另选一套用于输出证明的关系。
+
+### 7.4 Oracle Reasoning
+
+[DirectParameterProof.lean](DirectParameterProof.lean) 固定入口值；普通数据或 RMW/集体结果仍取实际候选中的回答，由公共约束及 `Pre` 推导其值。
+
+### 7.5 Computational Correctness
+
+将上述实际值代入本 Kernel 的分支或循环证明，得到第 2 节的计算结果。存在性中构造的 Oracle 不参与此全称推导。
+
+### 7.6 Observer Reasoning
+
+真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `ScalarMatmul.universal_correctness`。
+
+## 8. Non-vacuity Proof
+
+`ScalarMatmul.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+
+## 9. Satisfiability of Preconditions
+
+`ScalarMatmul.pre_satisfiable、ScalarMatmul.zero_inner_pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
+
+## 10. Validation Results
+
+最终定理及证明依赖由 [当前证书](../../References/scalarmatmul-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/ScalarMatmul/Proof.lean、Kernels/ScalarMatmul/CorrectnessProof.lean、Kernels/ScalarMatmul/NonvacuityProof.lean`；完整证明仍由 Lean 检查。
+
+- `ScalarMatmul.universal_correctness`
+- `ScalarMatmul.joint_nonvacuity`
+- `ScalarMatmul.pre_satisfiable`
+- `ScalarMatmul.zero_inner_pre_satisfiable`
+- `ScalarMatmul.correctness_and_nonvacuity`
+
+## 11. Assumptions and Limitations
+
+这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。

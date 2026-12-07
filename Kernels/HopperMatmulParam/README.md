@@ -58,7 +58,7 @@ MapA/MapB 的地址来自真实 `cvta.param`。描述符内容从实际入口字
 
 ### 7.3 Relation Reasoning
 
-实际 source 日志把每个 producer arrival、copy issue、copy complete-tx、consumer wait 和 WGMMA 绑定到同一轮循环及正确阶段。旧缓冲写入、当前写入、未来覆盖均通过原同步和 proxy 规则比较；相同地址或字节数本身不足以证明 phase 匹配。
+实际 source 日志把每个 producer arrival、copy issue、copy complete-tx、consumer wait 和 WGMMA 绑定到同一轮循环及正确阶段。较早轮次的缓冲写入、当前写入、未来覆盖均通过原同步和 proxy 规则比较；相同地址或字节数本身不足以证明 phase 匹配。
 
 ### 7.4 Oracle Reasoning
 
@@ -109,7 +109,7 @@ MapA/MapB 的地址来自真实 `cvta.param`。描述符内容从实际入口字
 - `HopperMatmulParam.pre_satisfiable`
 - `HopperMatmulParam.correctness_and_nonvacuity`
 
-检查仅在 hina 隔离环境运行。允许的证明依赖仅为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。具体检查时间、源码及传递依赖哈希见本轮 References 检查记录和根目录 validation.json；未运行或失败的范围不计为通过。
+检查仅在 hina 隔离环境运行。允许的证明依赖仅为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。具体检查时间、源码及传递依赖哈希见[当前证书](../../References/hopperparam-direct-parameter-check.json)和根目录 validation.json；未运行或失败的范围不计为通过。
 
 ## 11. Assumptions and Limitations
 
@@ -121,7 +121,5 @@ MapA/MapB 的地址来自真实 `cvta.param`。描述符内容从实际入口字
 - 精确实数功能正确性与 IEEE 浮点误差、UB-freedom、编译器及硬件正确性。
 
 完整论文模型和原生硬件对应的认证状态仍为未完成。全部 Kernel 专用证明保留在本目录，公共 PTX 语义没有为本 Kernel 增加专用接受条件。
-
-[SequentialProtocolProof.lean](SequentialProtocolProof.lean)从原Pre和实际完整轨迹证明本阶段的固定入口描述符顺序协议，对所有incoming初始map和所有完整执行成立。EntryTensorMapsBase/Entry/LoopProof按原源程序传播来源；参数只读性由输出/shared与参数分配号区分推出。此项不新增多kernel正确性/非空洞性证书，可变global描述符缓存历史仍未实现。
 
 [SequentialProtocolProof.lean](SequentialProtocolProof.lean)从原Pre和实际完整轨迹证明本阶段的固定入口描述符顺序协议，对所有incoming初始map和所有完整执行成立。EntryTensorMapsBase/Entry/LoopProof按原源程序传播来源；参数只读性由输出/shared与参数分配号区分推出。此项不新增多kernel正确性/非空洞性证书，可变global描述符缓存历史仍未实现。

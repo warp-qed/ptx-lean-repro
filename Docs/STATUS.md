@@ -1,0 +1,47 @@
+# 已完成与未完成
+
+本页描述当前有效实现。应用证明闭环、模型语义覆盖及作者源码身份是不同结论；完整模型完成标志仍为 false。
+
+## 已完成
+
+| 项目 | 当前结果 |
+| --- | --- |
+| 统一执行主线 | 统一 Program/Oracle/State/step/run、字节事件、Consistent/Complete/observe 已用于当前所有 Kernel。 |
+| 基础与应用证明 | 10 个独立 Kernel 均有原 Pre 下全称正确性、逐 Pre 联合非空洞性及独立 Pre 实例；MoE 实际三阶段另有证书。 |
+| GPU 机制连接 | 已表示 barrier/shuffle/proxy/async copy/mbarrier/TMA/ldmatrix/MMA/WGMMA 形式接入同一图与协议。 |
+| 入口与源码 | 固定入口字节直接读取；当前 PTX/AST、统一解码与启动配置有专项证明。 |
+| 可信检查 | 已有语义/回归测试、公理审计和源哈希证据；本次收尾的完整检查状态由 validation.json 给出。 |
+
+正式 Kernel：AmpereTiledMatmul、Elementwise、FlashAttention、HopperMatmulParam、MoECombine、MoEExperts、MoERouting、ScalarMatmul、SimpleMegakernel、TwoThreadAdd。MoEPipeline 是实际三阶段组合，不计为第 11 个 Kernel。覆盖论文 7 类计算职责，不声称源码同一。
+
+## 未完成及下一阶段顺序
+
+| 优先级 | 工作 |
+| --- | --- |
+| P1 | 逐定义核对内存关系、公理适用条件、proxy 与异步访问粒度，形成可核查的语义对应结论。 |
+| P2 | 核对论文实际需要的指令形式/限定符/目标限制及应用范围，补齐真实缺失；不以作者源码不可得为完成依据。 |
+| P3 | 完善必要前端/表达式/声明与 ABI 对应，包括 constant-buffer 地址转换限制与机器相关 16 位计算。 |
+| P4 | 按实际依赖扩展 tensor-map 原生编码及可变 global 描述符跨启动缓存历史；保持固定入口协议。 |
+| P5 | 后续基准与证明自动化：先稳定公共接口，再记录真实证明成本、反馈和泛化结果。 |
+
+## 终极要求验收对照
+
+| §17 项 | 结论 | 证据与边界 |
+| --- | --- | --- |
+| 1–5 统一执行、Oracle、字节图、Consistent、Complete/Observer | 当前支持范围已接入 | Common/PTX 与全部当前 Kernel；完整语义覆盖仍未认证 |
+| 6 论文及 NVIDIA 语义审核 | 部分完成 | PAPER_MAPPING、ISA_MAPPING、SEMANTIC_AUDIT；逐定义可靠性仍待完成 |
+| 7 独立语义及回归测试 | 已有 | Tests；局部 fixture 不等于完整候选见证 |
+| 8 多类 Kernel 共用模型 | 已完成当前集合 | 10 个独立 Kernel、实际 MoE 组合 |
+| 9–10 全称正确性与非空洞性 | 已完成当前集合 | 各 Kernel 证书另含 Pre 可满足性 |
+| 11 无占位/自定义公理绕过 | 由当前检查证据判定 | 前端源扫描与全部项目定理公理审计 |
+| 12 统一脚本复现 | 入口已实现；当前运行范围见验证结果 | scripts/check_all.sh 与 validation.json；不能仅凭脚本存在判为完成 |
+| 13 范围/抽象/假设 | 已明确记录 | LIMITATIONS、TRUSTED_COMPUTING_BASE |
+| 14 模型、引理、Kernel、自动化解耦 | 当前依赖检查；自动化未完成 | 公共层不引用 Kernel；自动化按需求后续扩展 |
+
+## 收尾边界
+
+GitHub 当前树只保留有效源码、当前说明、固定来源和必要证据。阶段流水账、替代模型和过期状态不作为发布内容。当前代码的收尾不把尚未完成的完整论文模型目标改判为完成。
+
+语义测试已保留并建立四类代表性清单，但全部规范行为的覆盖矩阵尚未审核完成；不得把组件测试当作完整合法执行或硬件覆盖证明。
+
+当前收尾验证已通过：全部当前 Lean 模块和项目定理审计、源码工具、结构与链接检查，以及前端22项的当前方法覆盖。前端先运行全套，再对唯一缺失 import 的方法定点重验；没有把它写成修复后整套重跑。未变化证明仅按完整传递源码身份复用，未宣称全部重新编译。详细证据见 [verification.json](../References/verification.json)。

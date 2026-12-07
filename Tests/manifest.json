@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "Representative classification of existing checked tests; not an exhaustive coverage certificate",
+  "entries": [
+    {
+      "kind": "Allowed",
+      "source": "Tests/MemoryModel/OrdinarySpaces.lean",
+      "theorem": "weak_constant_load_remains_allowed",
+      "scope": "instruction state-space/semantics form only; not a complete execution witness"
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Execution/CpAsyncWeak.lean",
+      "theorem": "complete_joint_uniform_race_stale_output_exists",
+      "scope": "same actual complete candidate and all22 component constraints with uniform race/stale output; component certificate, not an additional migrated kernel"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/GenericAlias.lean",
+      "theorem": "stale_initial_source_violates_actual_causality",
+      "scope": "actual relation-level alias-fence causality excludes the stale source; not a complete kernel witness"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/VectorMemory.lean",
+      "theorem": "bad_tuple_arity_rejected",
+      "scope": "source vector tuple arity boundary"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/IntegerConversion.lean",
+      "theorem": "unsupported_width_rejected",
+      "scope": "explicit unsupported integer conversion width"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/SequentialParameters.lean",
+      "theorem": "launch_parameter_with_global_alias_keeps_fresh_host_initialization",
+      "scope": "fresh immutable entry bytes have priority over inherited global aliases"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/GenericAlias.lean",
+      "theorem": "integrated_alias_cause",
+      "scope": "actual WGMMA-aware causality retains the ordinary generic alias-fence path"
+    }
+  ],
+  "complete_litmus_coverage_certified": false
+}

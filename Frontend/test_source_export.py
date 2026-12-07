@@ -331,7 +331,7 @@ theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.completed_copy_to_load\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.complete_joint_synchronized_output_exists\n"
             "#print axioms PTX.Tests.CpAsyncSynchronizedExecution.UnknownOracle.component_correct_and_nonvacuous\n")
-        self.check_lean(source,assertions,imports="import Common.PTX\nimport Common.PTX.LoadSourceRules\nimport Frontend.Entry")
+        self.check_lean(source,assertions,imports="import Common.PTX\nimport Common.PTX.CpAsyncOrdinaryDataRules\nimport Common.PTX.LoadSourceRules\nimport Frontend.Entry")
 
 
     def test_bulk_read_reuse_source_to_actual_buffer_order(self):

@@ -1,50 +1,25 @@
 # Project rules
 
-- Canonical workspace: SSH hina, /home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现.
-- Install, run and check Lean only on hina. Do not install/run Lean on the local Windows computer.
-- Keep toolchains in .toolchain/, Python in .venv/, and caches/temp in .isolation/.
-- Do not use sudo, system package installs, global elan/lake/Python packages or shell profile edits.
-- Run commands through scripts/run.sh or scripts/check.sh. Do not use another project's environment.
-- Common/ is only for definitions independent of all kernel-specific choices. Do not generalize by name alone.
-- Fixed thread counts, buffer layouts, launch assumptions, fragment-only semantics, memory constraints, and kernel-specific adapters/tests belong in the corresponding kernel directory.
-- Each kernel owns its kernel.ptx, Kernel.lean, Proof.lean, README.md and any specialized Python adapters/tests in the same directory.
-- Frontend/ contains only the reusable parser and generic source audit tooling.
-- No sorry/admit or custom logical axioms. Check theorem dependencies with #print axioms.
-- Do not describe the initial straight-line fragment as the full PTX memory model.
-- Do not submit GPU jobs, benchmark or install CUDA as part of a Lean proof check.
-
-- README audience already understands the paper. Kernel READMEs explain the concrete computation, thread/address mapping, specification and actual proof dependencies, with source links and implementation excerpts.
-- Kernels/README.md documents the general per-kernel directory structure; the root README is an index and project entry point.
-- The default Lake library exports kernel models. Register each new Kernel.lean in Kernels.lean; scripts/check.sh must separately check every kernel Proof.lean with Lean. Native proof code export is optional and must not replace source theorem checking.
-
-## Full paper-model reproduction requirement (2026-12-01)
-
-- The user explicitly rejected kernel-specific simplifications and requires the complete modeling scope of the paper, implemented independently where author code is unavailable and as close to the paper as sources permit.
-- TwoThreadAdd and SimpleMegakernel use only the common PTX model in Kernel.lean and Proof.lean. The superseded local interpreters and their obsolete adapters have been removed; do not reintroduce them.
-- The target is the paper's stated model, including its documented boundaries; do not silently add further omissions, strengthen constraints, replace general axioms with kernel conclusions, impose fixed thread counts in the shared model, or substitute SC interleavings for PTX weak-memory semantics.
-- Unsupported semantics must remain explicitly unimplemented and must not be accepted by a fallback, a vacuous predicate, an uninterpreted callback presented as completed semantics, or an assumed observation rule.
-- Track definitions, Lean proof checking, semantic review, and end-to-end kernel migration separately. Compiling a module does not certify its faithfulness.
-- Preserve each kernel's PTX, specification and all kernel-specific proofs together. General byte/event/order/ISA definitions shared by all kernels belong in Common/PTX/.
-- Formalize the paper's observer events and derive observation from the common memory rules. Do not use CounterObservation/OutputObservation as substitutes in the new model.
-- Pin PTX ISA 9.4 (CUDA archive 13.4.2), the paper v1, mathematical dependencies and any reference artifact revisions. Do not use the current unversioned PTX page as the pinned source.
-
-## Continuous implementation and reporting (2026-12-01)
-
-- The user explicitly requests continued work until the complete model and migrations are implemented, with a progress report every 120 minutes.
-- Keep the active goal running until the objective is actually complete. Do not stop at a foundation checkpoint or ask to continue.
-- Track the reporting deadline in .isolation/progress-schedule.json using UTC; present report times in Asia/Shanghai. Report implemented code, verification evidence, remaining scope and actual blockers separately.
-- A checkpoint commit or passing build does not change full_model_complete to true. Keep unsupported protocols/instructions explicit until their semantics are implemented and reviewed.
-
-- User-requested build/check timeout is 1800 seconds (2026-12-01). Use asynchronous/logged checks and short polling so this limit does not block progress reporting.
-
-
-## Batched implementation and proportionate checks (2026-12-07)
-
-- The user explicitly permits several related source changes before checking.
-- Default to changed-module and affected-kernel checks; do not run a full
-  project regression after every batch or routine source adapter change.
-- Reserve full regression for broad core semantic changes or meaningful
-  integration milestones where it is needed to verify the claimed result.
-- Retain exact transitive-source provenance for reused proof artifacts.
-  Targeted success must not be reported as a full-current-project pass.
-- All concurrent project tasks share20 CPU and200 GiB;1800 seconds per module.
+- Canonical execution workspace: SSH hina, /home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现.
+- Install and run Lean only in this project's isolated hina environment. Local copies contain source and documentation only.
+- Toolchains belong in .toolchain/, Python in .venv/, caches and private run evidence in .isolation/. No sudo, global installation, shell profile changes or GPU jobs.
+- All concurrent computational tasks share at most20 CPU and200 GiB in ptx-lean.slice;1800 seconds per Lean module. Use scripts/run.sh or scripts/check_all.sh.
+- Implement the complete scope stated in paper2611.04447v1 as independently as necessary. Pin PTX ISA9.4/CUDA13.4.2 and mathematical/source dependencies.
+- Every supported instruction uses the same common step and candidate graph. No kernel-specific interpreter or separate legality predicate.
+- Common/ contains only kernel-independent model definitions and derived lemmas. Fixed sizes, layouts, launch assumptions, source positions and specialized adapters remain in Kernels/<name>/.
+- Each kernel owns kernel.ptx, Ptx.lean, Kernel.lean, Proof.lean and README.md plus its specialized proof modules.
+- Kernel READMEs explain actual computation, specification, launch layout and proof dependencies for readers who understand the paper. Use the11 sections specified in Docs/REQUIREMENTS.md.
+- Only represented forms are admitted. Unsupported instructions/protocols must fail explicitly; no no-op, vacuous fallback, assumed output or unproved callback.
+- Preserve all current asynchronous semantics, proofs and tests. Expand async work only for a core error, necessary protocol or actual next-stage dependency.
+- Never strengthen original Kernel Pre to assume correctOracle, noMixed, untainted or expected outputs. Retain the same22 public constraints and their applicability guards.
+- Entry parameters and supported parameter aliases read immutable host bytes directly. Ordinary data and collective answers remain Oracle-driven.
+- Derive Observer output from common memory rules; never assign the expected result as its semantics.
+- Follow the paper's exact-real floating abstraction and documented omissions. Do not add NTA/Fence-SC or infer WGMMA data visibility from issue alone.
+- No proof placeholders or custom logical axioms. Allowed theorem axioms are propext, Classical.choice and Quot.sound; audit final theorems and all project declarations.
+- Distinguish source correspondence, Lean checking, semantic faithfulness and kernel certificates. Current full-model coverage and semantic-faithfulness flags remain false until supported by evidence.
+- Batch related changes. Default to affected-module/kernel checks; use a full regression at a broad semantic or integration milestone. Reused artifacts need successful receipts and exact transitive source identity.
+- Report actual progress every120 minutes, using Asia/Shanghai for user-facing times. Keep the private UTC report schedule and never reset it merely for a build or publication.
+- Public files contain only current implementations, current explanations, pinned sources and necessary source-bound validation evidence. Do not publish development checkpoints, superseded models or stale progress descriptions.
+- Docs/ is the current documentation location. Preserve Git history without rewriting it.
+- Current work order: close out existing work against Docs/REQUIREMENTS.md, organize/synchronize, publish completed and pending scope, update the goal plan, then begin the next extension phase.
+- The full objective remains incomplete when a repository phase closes. Do not shrink the objective to the existing certificate set.

@@ -1,188 +1,23 @@
 {
-  "schema_version": 1,
+  "schema_version": 6,
   "target": "Independent reconstruction of the entire model described in arXiv 2611.04447v1; no additional kernel-specific simplifications",
   "full_model_complete": false,
   "instruction_interpreter_complete": false,
   "consistency_predicate_complete": false,
   "semantic_faithfulness_certified": false,
+  "scope": "Current independently reconstructed applications in the supported unified public model; paper-wide semantic correspondence remains incomplete.",
   "kernels_migrated_to_new_model": [
     "AmpereTiledMatmul",
-    "TwoThreadAdd",
-    "SimpleMegakernel",
-    "ScalarMatmul",
     "Elementwise",
     "FlashAttention",
-    "MoERouting",
+    "HopperMatmulParam",
     "MoECombine",
     "MoEExperts",
-    "HopperMatmulParam"
+    "MoERouting",
+    "ScalarMatmul",
+    "SimpleMegakernel",
+    "TwoThreadAdd"
   ],
-  "kernel_migration_progress": {
-    "TwoThreadAdd": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/TwoThreadAdd/Kernel.lean",
-      "proof": "Kernels/TwoThreadAdd/Proof.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/twothreadadd-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "SimpleMegakernel": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/SimpleMegakernel/Kernel.lean",
-      "proof": "Kernels/SimpleMegakernel/Proof.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/simplemegakernel-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "Elementwise": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/Elementwise/Kernel.lean",
-      "proof": "Kernels/Elementwise/Proof.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/elementwise-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "ScalarMatmul": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/ScalarMatmul/Kernel.lean",
-      "proof": "Kernels/ScalarMatmul/Proof.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/scalarmatmul-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "FlashAttention": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/FlashAttention/Kernel.lean",
-      "proof": "Kernels/FlashAttention/Certificate.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/flashattention-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "MoERouting": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/MoERouting/Kernel.lean",
-      "proof": "Kernels/MoERouting/Certificate.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/moerouting-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "MoEExperts": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/MoEExperts/Kernel.lean",
-      "proof": "Kernels/MoEExperts/Certificate.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/moeexperts-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "MoECombine": {
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "model": "Kernels/MoECombine/Kernel.lean",
-      "proof": "Kernels/MoECombine/Certificate.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "record": "References/moecombine-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "AmpereTiledMatmul": {
-      "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
-      "proof": "Kernels/AmpereTiledMatmul/Proof.lean",
-      "migration_complete": true,
-      "current_tree_revalidation_pending": false,
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "record": "References/ampere-direct-parameter-check.json",
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
-    },
-    "HopperMatmulParam": {
-      "model": "Kernels/HopperMatmulParam/Kernel.lean",
-      "proof": "Kernels/HopperMatmulParam/Proof.lean",
-      "universal_correctness": true,
-      "joint_nonvacuity": true,
-      "pre_satisfiable": true,
-      "combined": "HopperMatmulParam.correctness_and_nonvacuity",
-      "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "record": "References/hopperparam-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "complete_paper_semantic_correspondence_certified": false,
-      "author_source_identity_verified": false,
-      "migration_complete": true,
-      "targeted_integration_stage": 2176
-    }
-  },
   "unified_kernel_certificates": {
     "TwoThreadAdd": {
       "model": "Kernels/TwoThreadAdd/Kernel.lean",
@@ -192,15 +27,8 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "record": "References/twothreadadd-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/Kernel.lean",
@@ -210,15 +38,8 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "record": "References/simplemegakernel-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -228,15 +49,8 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "record": "References/elementwise-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
       "model": "Kernels/ScalarMatmul/Kernel.lean",
@@ -253,15 +67,8 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "record": "References/scalarmatmul-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
       "model": "Kernels/FlashAttention/Kernel.lean",
@@ -274,15 +81,8 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "record": "References/flashattention-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
       "model": "Kernels/MoERouting/Kernel.lean",
@@ -295,15 +95,8 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "record": "References/moerouting-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
       "model": "Kernels/MoEExperts/Kernel.lean",
@@ -316,15 +109,8 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "record": "References/moeexperts-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
       "model": "Kernels/MoECombine/Kernel.lean",
@@ -337,15 +123,8 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "record": "References/moecombine-direct-parameter-check.json",
-      "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -354,15 +133,8 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "current_tree_revalidation_pending": false,
-      "record": "References/ampere-direct-parameter-check.json",
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "complete_paper_semantic_correspondence_certified": false,
-      "whole_source_regression_stage": 2144,
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
       "model": "Kernels/HopperMatmulParam/Kernel.lean",
@@ -372,16 +144,8 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
-      "record": "References/hopperparam-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
-      "current_tree_revalidation_pending": false,
-      "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json",
-      "complete_paper_semantic_correspondence_certified": false,
-      "author_source_identity_verified": false,
-      "targeted_integration_stage": 2176
+      "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+      "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
   "moe_pipeline_certificate": {
@@ -391,33 +155,24 @@
     "joint_nonvacuity": "MoEPipeline.joint_nonvacuity",
     "pre_satisfiable": "MoEPipeline.demo_pre_satisfiable",
     "combined": "MoEPipeline.correctness_and_nonvacuity",
-    "actual_derivation": "MoEPipeline.actual_derivation",
     "actual_programs": [
       "MoERouting",
       "MoEExperts",
       "MoECombine"
     ],
     "checked": true,
-    "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
-    "counted_as_additional_kernel": false,
     "actual_predecessor_observe_handoff": true,
-    "private_parameter_abi_bytes": [
-      28,
-      60,
-      32
-    ],
-    "same_original_22_constraints_each_stage": true,
-    "complete_paper_semantic_correspondence_certified": false,
-    "current_tree_revalidation_pending": false,
-    "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "whole_source_regression_stage": 2144,
-    "full_regression_receipt": "References/fixed-input-cold-audit.json",
-    "targeted_integration_stage": 2176
+    "checked_at_utc": "2026-12-07T11:51:11.426264+00:00"
   },
-  "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
-  "note": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
+  "paper_application_progress": {
+    "independent_computation_families": 7,
+    "independent_paper_role_entries": 9,
+    "additional_basic_examples": 1,
+    "author_source_identity_verified": false,
+    "complete_author_validation_scope_verified": false
+  },
   "components": [
     {
       "name": "unbounded relational paths",
@@ -645,18 +400,6 @@
         "The fixed-entry capability is a universal proof obligation, not a condition on a chosen execution; the actual Hopper stage proof does not constitute a new multi-kernel correctness/nonvacuity certificate.",
         "Fixed single-device persistent global layout and no allocation/deallocation/concurrent host modification remain interface boundaries."
       ]
-    },
-    {
-      "name": "SimpleMegakernel migration",
-      "implementation": "completed_in_current_unified_foundational_model",
-      "semantic_review": "full_paper_correspondence_pending",
-      "known_limitations": []
-    },
-    {
-      "name": "TwoThreadAdd migration",
-      "implementation": "completed_in_current_unified_foundational_model",
-      "semantic_review": "full_paper_correspondence_pending",
-      "known_limitations": []
     },
     {
       "name": "scalar arithmetic and unspecified integer outcomes",
@@ -1445,7 +1188,7 @@
       "connected_to_consistent": false,
       "semantic_review": "pending",
       "known_limitations": [
-        "historical kernel proofs still use their old local models",
+        "All current formal kernels use the unified public model; kernel certificates and semantic correspondence are recorded separately",
         "source trees do not constitute decoding or full-model migration"
       ]
     },
@@ -1760,7 +1503,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "constructive witness covers every CandidateConstraints field on one actual interpreted execution and all 128 allocated global descriptor observers",
-        "data and descriptor acquiring-completion are additionally proved on the same observed graph, not only the historical false-rf/co protocol graph",
+        "Data and descriptor acquiring-completion properties are proved on the same observed graph; component fixtures do not replace final kernel certificates",
         "component acceptance is not the final paper Consistent predicate or PTX/hardware correspondence",
         "partial flat-body text decoding only; full module/target/ABI admission and all application migrations remain unfinished",
         "all-OOB incoming 2D TMA fixture; global frame concerns descriptor storage while data writes are shared"
@@ -1861,7 +1604,7 @@
         "polled scalar and output zero plus descriptor frame hold for all natural-number polling lengths, arbitrary values/rf/co/sc, under computed MemoryAxioms and the independently checked delayedMatching",
         "noDataRace and noMixedSizeRace are proved for the fixed-map family; no vacuous use of the memory-law guard",
         "UnknownMap.complete_candidate_events_without_map_assumption derives an actual successful TMA seed and complete poll/load/store/exit event normal form for every oracle and Complete candidate, without assuming any tensor-map answer",
-        "the unknown-map control theorem does not yet derive map identity from descriptor memory laws or prove output correctness for arbitrary map and matching witnesses",
+        "The unknown-map component control theorem alone does not establish matrix output; the formal HopperMatmulParam certificate separately derives its original matrix Post",
         "the signed -2 coordinate fixture is proved to require eight-byte elements after actual TMA origin checks; this does not restrict the common interpreter or assume the u64 element type",
         "full joint CandidateConstraints construction for arbitrary polling lengths remains unfinished; first-success joint witness remains separately checked",
         "not final paper Consistent, full launch ABI admission, hardware correspondence or an application migration"
@@ -2077,8 +1820,7 @@
       "name": "ordinary cp.async empty group wait_all and uncommitted no-base-path regressions",
       "module": [
         "Tests/Execution/CpAsyncData.lean",
-        "Tests/Execution/CpAsyncData.ptx",
-        "References/reviews/cp-async-data-and-groups.md"
+        "Tests/Execution/CpAsyncData.ptx"
       ],
       "implementation": "twenty_one_actual_empty_group_and_wait_all_rank_completion_and_uncommitted_memory_ordinary_sw_copy_step_and_arbitrary_finite_copy_base_path_exclusion_theorems_plus_five_source_entry_bodies",
       "connected_to_step": true,
@@ -2090,7 +1832,8 @@
         "uncommitted_write_no_copy_base excludes any outgoing copy-base path, not every full proxy-aware cause or a joint weak execution",
         "local graphs retain placeholder rf/co; no full Consistent or application migration claim",
         "byte-level interaction and complete source/ABI/target admission still require review"
-      ]
+      ],
+      "documentation": "Docs/SEMANTIC_AUDIT.md"
     },
     {
       "name": "ordinary cp.async exact per-byte payload transport",
@@ -2637,12 +2380,9 @@
         "Tests/Frontend/StorageSourceProof.lean"
       ],
       "implementation": "fixed_shared_local_global_constant_declarations_vector_array_extent_and_alignment_runtime_owner_and_allocation_checks_explicit_module_initialization_with_sparse_padding_and_finite_exact_real_literals",
-      "semantic_layer": "source ABI and explicit module-load InitialMemory construction",
       "connected_to_step": null,
       "connected_to_event_graph": true,
       "connected_to_consistent": null,
-      "lean_build_passed": true,
-      "semantic_tests_passed": true,
       "semantic_review": "partial",
       "known_limitations": [
         "Common step, ordinary data Oracle,22 CandidateConstraints and existing asynchronous semantics are unchanged.",
@@ -2653,15 +2393,11 @@
     },
     {
       "name": "SC generator strict-order and ordinary base representation",
-      "module": [
-        "Common/PTX/SCOrderRules.lean"
-      ],
+      "module": "Common/PTX/SCOrderRules.lean",
       "implementation": "existing_SC_generators_close_to_strict_partial_order_and_ordinary_base_relation_is_identical_after_SC_closure",
       "connected_to_step": false,
       "connected_to_event_graph": true,
       "connected_to_consistent": null,
-      "lean_build_passed": true,
-      "semantic_tests_passed": null,
       "semantic_review": "partial",
       "known_limitations": [
         "Proof/interface module; does not change runtime constraints or add the omitted Fence-SC axiom.",
@@ -2669,136 +2405,16 @@
       ]
     }
   ],
-  "unified_entry": {
-    "definition": "KernelAdmitted kernel ∧ ComponentConsistent e",
-    "component_definition": "∃ w, CandidateConstraints e w",
-    "same_graph_constraint_fields": 22,
-    "global_memory_guard_preserved": true
-  },
-  "launch_parameter_semantics": {
-    "mode": "direct_immutable_byte_image",
-    "query_increment": 0,
-    "Oracle_fallback": false,
-    "actual_read_events_retained": true,
-    "missing_or_malformed": "fault",
-    "note": "Fixed entry DATA is decoded directly. Scalar parameter operations query no Oracle; vector parameter operations retain one permutation query and no parameter-data query. Ordinary global/shared data remains Oracle-driven.",
-    "entry_objects_and_checked_global_generic_aliases_direct": true,
-    "ordinary_global_shared_reads_remain_oracle_based": true,
-    "tensor_map_input_requires_all_128_symbolic_fragments": true,
-    "tensor_map_native_binary_encoding_certified": false,
-    "whole_span_source_check": "actual makeMemoryAccess guard; mixed ordinary/immutable spans explicitly rejected",
-    "parameter_writes": "direct param and advertised global aliases rejected, including crossing writes",
-    "source_cvta_validation": "parameter-symbol/register syntax; whole-entry declaration kind; typed lowered opcode admission",
-    "new_tree_certificate_revalidation": "passed cold-based full Audit1646",
-    "review": "References/reviews/fixed-entry-input.md",
-    "validation_record": "References/fixed-input-cold-audit.json",
-    "scalar_query_increment": 0,
-    "scalar_parameter_operation_oracle_independent": true,
-    "vector_data_query_increment": 0,
-    "vector_order_query_increment": 1
-  },
-  "current_tree_revalidation_pending": true,
-  "paper_application_progress": {
-    "closed": 7,
-    "total": 7,
-    "additional_basic_kernel": "TwoThreadAdd",
-    "Hopper_closed": true,
-    "paper_entry_points_closed": 9,
-    "paper_entry_points_total": 9,
-    "extra_basic_entry_points": 1,
-    "count_scope": "Independent reconstructed variants with equivalent computation roles; author artifact identity remains uncertified."
-  },
-  "hopper_component": {
-    "active_variant": "HopperMatmulParam",
-    "independent_source_instruction_count": 68,
-    "author_source_identity_verified": false,
-    "source_and_ABI_checked": true,
-    "pre_satisfiable": true,
-    "actual_first4_from_Pre_for_every_Oracle": true,
-    "actual_complete_run_decomposition_checked": true,
-    "actual_entry_snapshot_host_values_checked": true,
-    "fixed_descriptor_input_and_data_cursor_checked": true,
-    "actual_output_and_ret_checked": true,
-    "unconditional_Complete_execution_witness": true,
-    "original_matrix_post": true,
-    "per_pre_joint_nonvacuity": true,
-    "full_Consistent_Complete_joint_witness": true,
-    "counted_as_migrated_kernel": true,
-    "record": "References/hopperparam-direct-parameter-check.json",
-    "remaining": [
-      "Complete generic paper/ISA coverage and semantic correspondence review.",
-      "Author98 instruction source identity and native CUDA tensor-map encoding correspondence remain uncertified."
-    ],
-    "global_no_mixed_guard_from_Pre_and_actual_Complete": true,
-    "no_mixed_theorem": "HopperMatmulParam.complete_pre_no_mixed",
-    "guard_assumed_in_Pre": false,
-    "enabled_memory_laws_from_same_candidate": true,
-    "memory_laws_theorem": "HopperMatmulParam.candidate_memory_laws_of_pre",
-    "input_storage_unwritten_from_actual_source": true,
-    "actual_prefill_matrix_writes_from_candidate_constraints": true,
-    "prefill_theorem": "HopperMatmulParam.EntrySnapshot.prefill_matrix_writes_of_candidate",
-    "refill_matrix_writes_under_source_register_and_counter_invariants": true,
-    "refill_theorem": "HopperMatmulParam.IterationSnapshot.refill_matrix_writes_of_candidate",
-    "all_source_refill_matrix_data_closed": true,
-    "WGMMA_shared_input_untaintedness": true,
-    "matrix_numerical_Post": true,
-    "per_Pre_joint_nonvacuity": true,
-    "all_source_refill_theorem": "HopperMatmulParam.graph_all_source_refill_matrix_data_of_candidate",
-    "actual_WGMMA_group_register_safety": true,
-    "register_safety_theorem": "HopperMatmulParam.graph_wgmma_group_register_safe",
-    "actual_successful_wait_phase_binding": true,
-    "wait_phase_theorem": "HopperMatmulParam.graph_complete_source_wait_phases_universal",
-    "actual_copy_own_completion_history_located": true,
-    "completion_history_theorem": "HopperMatmulParam.SourceCopyCompletion.history",
-    "phase_matched_completion_implies_acquiring_completion": true,
-    "phase_matched_completion_theorem": "HopperMatmulParam.source_completion_observed_by_matching_wait",
-    "copy_completion_phase_binding": true,
-    "full_value_agreement": true,
-    "all_22_same_candidate_constraints": true,
-    "full_value_agreement_theorem": "HopperMatmulParam.Witness.matrix_memory_values",
-    "consistency_theorem": "HopperMatmulParam.Witness.matrix_observed_consistent",
-    "universal_correctness_theorem": "HopperMatmulParam.universal_correctness",
-    "joint_nonvacuity_theorem": "HopperMatmulParam.joint_nonvacuity",
-    "checked_at_utc": "2026-12-07T02:42:19.351935+00:00"
-  },
-  "current_remaining_priorities": [
-    "Continue definition-by-definition PTX memory/proxy and instruction semantic correspondence review; full paper/ISA coverage remains uncertified.",
-    "Complete necessary source/target/native ABI and expression/declaration forms, constant-buffer addressing restrictions and machine-specific16bit computation, without silently narrowing supported behavior.",
-    "Mutable global tensor-map sequential cache histories remain unsupported; preserve the existing fixed-entry protocol and do not assume generic API descriptor refresh.",
-    "Resolve original paper application/source-range correspondence as primary evidence permits; source identity and the complete81-form list are unavailable."
-  ],
-  "traceability_documents": [
-    "PAPER_MAPPING.md",
-    "ISA_MAPPING.md",
-    "References/reviews/current-model-integration-20261204.md",
-    "References/reviews/public-model-module-audit.json",
-    "References/reviews/fixed-entry-input.md",
-    "References/reviews/ordinary-vector-and-real-unary.md",
-    "References/reviews/declared-register-memory-and-source-types.md",
-    "References/reviews/address-conversion-and-sequential-parameters.md",
-    "References/reviews/author-lecture125.md",
-    "References/reviews/real-conversion-and-matrix-source-types.md",
-    "References/reviews/sequential-entry-tensormap-protocol.md",
-    "References/reviews/protocol-source-register-types.md",
-    "References/reviews/runtime-pointer-abi.md",
-    "References/reviews/generic-alias-causality.md",
-    "References/reviews/source-storage-and-module-initialization.md",
-    "References/reviews/fence-sc-generator-order.md"
-  ],
-  "hopper_descriptor_bootstrap_diagnostic": {
-    "variant": "HopperMatmul (retained global-descriptor diagnostic)",
-    "record": "References/hopper-descriptor-bootstrap-check.json",
-    "current_reconstructed_model_counterexample_proved": true,
-    "same_candidate_Consistent_Complete_and_not_original_Post": true,
-    "author_ISA_hardware_counterexample": false,
-    "new_by_value_variant_correctness_inferred": false,
-    "kernel_migration_count_unchanged": true
-  },
-  "whole_source_audit": "References/fixed-input-cold-audit.json",
-  "module_inventory_record": "References/reviews/public-model-module-audit.json",
-  "module_inventory_scope": "Current source/import inventory; not a semantic certification or inference from theorem counts.",
-  "register_width_meaning": "Widths refer to declared PTX virtual registers, not physical allocation or PTX9.6.1 machine-specific16bit arithmetic promotion.",
-  "component_inventory_scope": "Component descriptions retain their original local proof boundary. Current global kernel/composition certificates are recorded separately; historical local limitations are not global migration status.",
   "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": true
+  "whole_project_revalidation_pending": false,
+  "current_tree_revalidation_pending": false,
+  "documentation": "Docs/STATUS.md",
+  "requirements_audit": "References/requirements-audit.json",
+  "next_phase_plan": "Docs/NEXT_PHASE.md",
+  "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
+  "current_verification": "References/verification.json",
+  "development_phase": "verified_repository_closeout",
+  "phase_plan": "Docs/GOAL.md",
+  "checked_at_utc": "2026-12-07T11:51:11.426264+00:00",
+  "repository_closeout_verified": true
 }

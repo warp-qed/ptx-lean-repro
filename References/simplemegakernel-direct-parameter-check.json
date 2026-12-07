@@ -1,23 +1,13 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T10:56:03.346492+00:00",
+  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
   "kernel": "SimpleMegakernel",
-  "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
   "entry": "Kernels/SimpleMegakernel/Proof.lean",
   "conclusions": {
     "universal_correctness": "SimpleMegakernel.Unified.universal_correctness",
     "per_Pre_joint_nonvacuity": "SimpleMegakernel.Unified.joint_nonvacuity",
     "Pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable"
   },
-  "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "parameter_Oracle_mode_present": false,
-  "parameter_query_increment": 0,
-  "extra_launch_input_consistency_filter": false,
-  "original_Pre_Post_and_PTX_preserved": true,
   "source_sha256": {
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "926992f381028b273661602f06265a109636582a09617d49dec5c00e6396a79b",
@@ -182,17 +172,15 @@
     "Kernels/SimpleMegakernel/SourceProof.lean": "a28bb73bed9d0ca5883e407dc20a46d28df9aa548f85232f2b71f5f13a2f805e",
     "Kernels/SimpleMegakernel/kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be"
   },
-  "terminal_check_stage": 2176,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "validation_record": "References/verification.json",
   "whole_model_complete": false,
-  "superseded_local_interpreter_present": false,
-  "terminal_receipt_sha256": "0de8932b30c8c210f66d602a04f0d985b532ea1eb65480c8e13be57c62cfbb45",
-  "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
-  "cold_project_base_stage": 1616,
-  "full_project_axiom_audit_passed": false,
-  "last_full_project_axiom_audit_stage": 2144,
-  "targeted_kernel_axiom_checks_passed": true,
-  "full_project_axiom_audit_replayed": false,
-  "terminal_artifact_origins": {
-    "Kernels/SimpleMegakernel/Proof.lean": 2169
-  }
+  "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",
+  "check_result": "passed current proof-source closure and all-project theorem audit",
+  "full_project_axiom_audit_passed": true
 }

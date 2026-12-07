@@ -1,0 +1,10 @@
+# 固定来源与当前证据
+
+- [sources.lock.json](sources.lock.json)：论文、PTX ISA、Mathlib 和复用工具的固定版本及哈希。
+- [模型清单](model-inventory.json)：当前模块、导入与 22 项统一约束；结构可达性不等于语义认证。
+- `*-direct-parameter-check.json`：10 个正式 Kernel 和实际 MoE 组合的最终定理、源码传递闭包和检查结果。
+- [verification.json](verification.json)：当前收尾检查范围、结果与 artifact 来源策略。
+- [requirements-audit.json](requirements-audit.json)：《终极要求》逐项验收结论。
+- [Ampere 来源与规格](ampere-source-and-contract.json)：独立程序与论文已知范围的对应边界。
+
+证据只绑定其列明的源码与检查范围。保留标准逻辑公理不代表已证明 parser、数学模型、编译器或硬件正确。公开树不存放开发阶段流水账或过期检查版本。

@@ -1,8 +1,25 @@
 # Elementwise
 
+## 1. Kernel Overview
+
+有效线程计算 y[i]=α·x[i]+β，越界线程退出。
+
+## 2. Mathematical Specification
+
+每个有效输出字节编码相应仿射映射结果。 数学规格与实际 `Pre`/`Post` 以 [Kernel.lean](Kernel.lean) 为准。
+
+## 3. PTX Implementation
+
+被证明的程序为 [kernel.ptx](kernel.ptx)，[Ptx.lean](Ptx.lean) 保存通用 parser 导出的源 AST。[SourceProof.lean](SourceProof.lean) 检查源程序与公共指令的对应。
+
+## 4. Launch and Memory Layout
+
+一维 grid，每个有效线程负责一个元素；固定 host 参数与普通 X/Y 数据区分开。
+
+
 [kernel.ptx](kernel.ptx) 的 18 条指令计算 \(Y_i=\alpha X_i+\beta\)。线程索引为 blockIdx.x * blockDim.x + threadIdx.x；越界线程走原退出分支。输入、输出按 f32 符号字节存储，算术遵循公共模型的实数抽象。
 
-## 固定启动参数
+### 固定启动参数
 
 五条实际 ld.param 读取 X/Y 两个 64 位指针、32 位 N、f32 alpha/beta，偏移为 0、8、16、20、24，共 28 字节。
 
@@ -10,7 +27,19 @@ alpha/beta 保持任意实数。原 Pre 已规定初始参数区的这些字节�
 
 Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，以及参数和 X 的字节约束；Post 要求 Y 的每个字节是上述仿射变换结果。
 
-## 证明过程
+## 5. Preconditions
+
+采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
+
+## 6. Postconditions
+
+每个有效输出字节编码相应仿射映射结果。 `Post` 约束的是同一次执行的 `observe`，输出初值不被当作结果。
+
+## 7. Functional Correctness Proof
+
+### 7.1 Execution Trace
+
+以下是本 Kernel 实际证明文件之间的推导顺序；从任意 `Complete` 执行提取轨迹，不预设正确的 Oracle。
 
 1. [SourceProof.lean](SourceProof.lean) 检查 PTX、参数布局、统一准入及任意 alpha/beta 下的 Pre 可满足性。
 2. [DirectParameterProof.lean](DirectParameterProof.lean) 从实际解释器的成功参数读取推出固定映像来源及逐字节关系。argumentSource/parameterValueSource 是实际字节解码等式，不是 Oracle 答案或新的一致性条件。
@@ -20,3 +49,44 @@ Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，
 6. [NonvacuityProof.lean](NonvacuityProof.lean) 对每个原 Pre 构造真实执行。Oracle 只提供普通 X 读取；参数由固定字节读取。再证明同一图上的全部 22 项组件和完成性，得到 joint_nonvacuity。
 
 [Certificate.lean](Certificate.lean) 同时检查上述全称正确性、逐 Pre 联合非空洞性及独立 Pre 可满足性。公理依赖仅为 propext、Classical.choice、Quot.sound。源码哈希及检查范围见 [验证记录](../../References/elementwise-direct-parameter-check.json)；完整论文模型与 ISA 语义对应仍由项目总状态另行记录。
+
+### 7.2 Event Structure
+
+实际公共解释器产生参数、普通访存、控制和本 Kernel 使用的集体事件。证明分类同一候选的访问范围；事件列表顺序不代表跨线程调度。各专用文件与最终入口均在本目录。
+
+### 7.3 Relation Reasoning
+
+在同一个 `Consistent` 见证中使用 rf、co、因果及本 Kernel 的同步规则。先从真实访问结构推出内存公理适用条件，再排除不合法来源；不另选一套用于输出证明的关系。
+
+### 7.4 Oracle Reasoning
+
+[DirectParameterProof.lean](DirectParameterProof.lean) 固定入口值；普通数据或 RMW/集体结果仍取实际候选中的回答，由公共约束及 `Pre` 推导其值。
+
+### 7.5 Computational Correctness
+
+将上述实际值代入本 Kernel 的分支或循环证明，得到第 2 节的计算结果。存在性中构造的 Oracle 不参与此全称推导。
+
+### 7.6 Observer Reasoning
+
+真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `Elementwise.universal_correctness`。
+
+## 8. Non-vacuity Proof
+
+`Elementwise.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+
+## 9. Satisfiability of Preconditions
+
+`Elementwise.pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
+
+## 10. Validation Results
+
+最终定理及证明依赖由 [当前证书](../../References/elementwise-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/Elementwise/Certificate.lean`；完整证明仍由 Lean 检查。
+
+- `Elementwise.universal_correctness`
+- `Elementwise.joint_nonvacuity`
+- `Elementwise.pre_satisfiable`
+- `Elementwise.correctness_and_nonvacuity`
+
+## 11. Assumptions and Limitations
+
+这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。

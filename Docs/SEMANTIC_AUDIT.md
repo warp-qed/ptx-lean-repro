@@ -1,0 +1,15 @@
+# 语义审核与证据层级
+
+| 证据 | 能说明什么 | 不能说明什么 |
+| --- | --- | --- |
+| 结构/依赖检查 | 路径有效、无循环、无 Kernel 特化进入公共层、Audit 覆盖当前源码 | 指令含义正确 |
+| 前端 AST 再生成和 Lean 解码 | 当前 PTX 与当前 Lean 程序的可检查对应 | Python parser 已形式化验证 |
+| Lean 构建与公理审计 | 当前定理由内核接受，仅依赖允许的标准逻辑公理 | 模型忠实于完整 PTX |
+| Allowed/Forbidden/Boundary/Regression 测试 | 被检查行为的局部或端到端性质 | 全部硬件行为包含关系 |
+| 当前 Kernel 最终证书 | 原 Pre 下的全称 Post、逐 Pre 联合非空洞性和 Pre 实例 | 一般终止性、IEEE 精度、作者源码身份 |
+
+当前模型保留统一 22 项约束、mixed-size guard、taint 例外、异步来源和 guarded 矩阵结果。普通 generic 虚拟别名经过 alias fence 的因果路径已有回归测试；[GenericAlias](../Tests/MemoryModel/GenericAlias.lean) 不能单独替代完整 proxy 审核。
+
+SC 生成关系的闭包与普通 base-causality 表示性质由 [SCOrderRules](../Common/PTX/SCOrderRules.lean) 证明；该证明未增加论文省略的 Fence-SC 公理。固定参数读取、模块装载初始化与普通启动分开，防止启动时重置持久全局数据。
+
+仍须完成逐定义的内存/proxy/访问分解对应、目标与 ABI 边界审核及论文应用范围核对。全部完成标志保持 false，具体缺口见 [STATUS](STATUS.md)。验证日期、检查范围与源码绑定见 [validation.json](../validation.json)；不得把历史成功或复用 artifact 写成重新编译。

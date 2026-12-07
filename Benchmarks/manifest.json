@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "Current independent proof artifacts; no duplicated PTX or measured performance claims",
+  "kernels": [
+    {
+      "name": "AmpereTiledMatmul",
+      "ptx": "Kernels/AmpereTiledMatmul/kernel.ptx",
+      "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
+      "proof": "Kernels/AmpereTiledMatmul/Proof.lean",
+      "certificate": "References/ampere-direct-parameter-check.json",
+      "universal_correctness": "AmpereTiledMatmul.Verification.original_pre_correct",
+      "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
+      "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "Elementwise",
+      "ptx": "Kernels/Elementwise/kernel.ptx",
+      "model": "Kernels/Elementwise/Kernel.lean",
+      "proof": "Kernels/Elementwise/Certificate.lean",
+      "certificate": "References/elementwise-direct-parameter-check.json",
+      "universal_correctness": "Elementwise.universal_correctness",
+      "joint_nonvacuity": "Elementwise.joint_nonvacuity",
+      "pre_satisfiable": "Elementwise.pre_satisfiable",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "FlashAttention",
+      "ptx": "Kernels/FlashAttention/kernel.ptx",
+      "model": "Kernels/FlashAttention/Kernel.lean",
+      "proof": "Kernels/FlashAttention/Certificate.lean",
+      "certificate": "References/flashattention-direct-parameter-check.json",
+      "universal_correctness": "FlashAttention.universal_correctness",
+      "joint_nonvacuity": "FlashAttention.joint_nonvacuity",
+      "pre_satisfiable": [
+        "FlashAttention.pre_satisfiable",
+        "FlashAttention.empty_output_pre_satisfiable"
+      ],
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "HopperMatmulParam",
+      "ptx": "Kernels/HopperMatmulParam/kernel.ptx",
+      "model": "Kernels/HopperMatmulParam/Kernel.lean",
+      "proof": "Kernels/HopperMatmulParam/Proof.lean",
+      "certificate": "References/hopperparam-direct-parameter-check.json",
+      "universal_correctness": "HopperMatmulParam.universal_correctness",
+      "joint_nonvacuity": "HopperMatmulParam.joint_nonvacuity",
+      "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "MoECombine",
+      "ptx": "Kernels/MoECombine/kernel.ptx",
+      "model": "Kernels/MoECombine/Kernel.lean",
+      "proof": "Kernels/MoECombine/Certificate.lean",
+      "certificate": "References/moecombine-direct-parameter-check.json",
+      "universal_correctness": "MoECombine.universal_correctness",
+      "joint_nonvacuity": "MoECombine.joint_nonvacuity",
+      "pre_satisfiable": [
+        "MoECombine.demo_pre_satisfiable"
+      ],
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "MoEExperts",
+      "ptx": "Kernels/MoEExperts/kernel.ptx",
+      "model": "Kernels/MoEExperts/Kernel.lean",
+      "proof": "Kernels/MoEExperts/Certificate.lean",
+      "certificate": "References/moeexperts-direct-parameter-check.json",
+      "universal_correctness": "MoEExperts.universal_correctness",
+      "joint_nonvacuity": "MoEExperts.joint_nonvacuity",
+      "pre_satisfiable": [
+        "MoEExperts.demo_pre_satisfiable"
+      ],
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "MoERouting",
+      "ptx": "Kernels/MoERouting/kernel.ptx",
+      "model": "Kernels/MoERouting/Kernel.lean",
+      "proof": "Kernels/MoERouting/Certificate.lean",
+      "certificate": "References/moerouting-direct-parameter-check.json",
+      "universal_correctness": "MoERouting.universal_correctness",
+      "joint_nonvacuity": "MoERouting.joint_nonvacuity",
+      "pre_satisfiable": [
+        "MoERouting.demo_pre_satisfiable"
+      ],
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "ScalarMatmul",
+      "ptx": "Kernels/ScalarMatmul/kernel.ptx",
+      "model": "Kernels/ScalarMatmul/Kernel.lean",
+      "proof": [
+        "Kernels/ScalarMatmul/Proof.lean",
+        "Kernels/ScalarMatmul/CorrectnessProof.lean",
+        "Kernels/ScalarMatmul/NonvacuityProof.lean"
+      ],
+      "certificate": "References/scalarmatmul-direct-parameter-check.json",
+      "universal_correctness": "ScalarMatmul.universal_correctness",
+      "joint_nonvacuity": "ScalarMatmul.joint_nonvacuity",
+      "pre_satisfiable": [
+        "ScalarMatmul.pre_satisfiable",
+        "ScalarMatmul.zero_inner_pre_satisfiable"
+      ],
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "SimpleMegakernel",
+      "ptx": "Kernels/SimpleMegakernel/kernel.ptx",
+      "model": "Kernels/SimpleMegakernel/Kernel.lean",
+      "proof": "Kernels/SimpleMegakernel/Proof.lean",
+      "certificate": "References/simplemegakernel-direct-parameter-check.json",
+      "universal_correctness": "SimpleMegakernel.Unified.universal_correctness",
+      "joint_nonvacuity": "SimpleMegakernel.Unified.joint_nonvacuity",
+      "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "TwoThreadAdd",
+      "ptx": "Kernels/TwoThreadAdd/kernel.ptx",
+      "model": "Kernels/TwoThreadAdd/Kernel.lean",
+      "proof": "Kernels/TwoThreadAdd/Proof.lean",
+      "certificate": "References/twothreadadd-direct-parameter-check.json",
+      "universal_correctness": "TwoThreadAdd.Unified.universal_correctness",
+      "joint_nonvacuity": "TwoThreadAdd.Unified.joint_nonvacuity",
+      "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
+      "author_source_identity_verified": false
+    }
+  ],
+  "composition": {
+    "name": "MoEPipeline",
+    "proof": "Kernels/MoEPipeline/Proof.lean",
+    "certificate": "References/moepipeline-direct-parameter-check.json"
+  },
+  "proof_automation_metrics": "not measured"
+}

@@ -1,0 +1,14 @@
+# 指令支持范围
+
+准入与实际执行采用同一个 [Admission](../Common/PTX/Admission.lean) 和 [Unified](../Common/PTX/Unified.lean)。各形式、限定符、语义抽象和代表测试见 [ISA_MAPPING](ISA_MAPPING.md)；机器可读的模块依赖见 [模型清单](../References/model-inventory.json)。这里不使用构造器数量代表论文 81 个形式的覆盖率。
+
+| 指令族 | 当前连接范围 | 明确未完成 |
+| --- | --- | --- |
+| 标量、分支、谓词、普通读写、整数原子 | 已表示的整型与精确实数形式、动态控制流、入口直接读取 | 剩余 packed/sink/b128、整数浮点互转和完整目标限制 |
+| 向量/较宽声明寄存器 | 普通 v2/v4、受限 32 位 v8；整数/raw 扩展与截断 | 所有类型/宽度组合及物理 16 位 datapath 对应 |
+| barrier/shuffle/fence | full-CTA sync、四种 shfl.sync、已表示 acq_rel/sc/alias/async/tensormap fence | named-count/arrive/reduction barrier、受限/fabric proxy |
+| cp.async/bulk/mbarrier | 已表示普通复制、四条线性 bulk、分组与对象协议 | 完整异步访问粒度对应、其余 bulk/report/multicast 形式 |
+| TMA | incoming 非交错 tiled 2D 与固定入口描述符 | 其余维度/方向/模式、原生描述符位编码、可变 global 描述符历史 |
+| ldmatrix/MMA/WGMMA | 当前 dense half/BF16 的已表示形状及同步协议 | 其余 dtype/形状与完整 ISA 对应 |
+
+不支持的指令或协议明确拒绝；拒绝只能说明支持边界清晰，不能自动证明完整覆盖。所有具体 Kernel 的支持范围由自己的源码、Pre/Post 和最终证书约束。

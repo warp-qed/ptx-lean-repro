@@ -1,8 +1,25 @@
 # TwoThreadAdd
 
+## 1. Kernel Overview
+
+两个线程分别计算 32 位模加法 C[t]=A[t]+B[t]，t∈{0,1}。
+
+## 2. Mathematical Specification
+
+输出字节等于两个实际输入的 32 位模加结果。 数学规格与实际 `Pre`/`Post` 以 [Kernel.lean](Kernel.lean) 为准。
+
+## 3. PTX Implementation
+
+被证明的程序为 [kernel.ptx](kernel.ptx)，[Ptx.lean](Ptx.lean) 保存通用 parser 导出的源 AST。[SourceProof.lean](SourceProof.lean) 检查源程序与公共指令的对应。
+
+## 4. Launch and Memory Layout
+
+一个 CTA、两个线程；A/B/C 各 8 字节，入口参数共 24 字节。
+
+
 一个 CTA 中的两个线程分别计算 \(C[t]=A[t]+B[t]\)，其中 \(t\in\{0,1\}\)，加法为 32 位模加法。每个线程读两个 4 字节输入，写一个 4 字节输出。
 
-## 源码与启动输入
+### 源码与启动输入
 
 [kernel.ptx](kernel.ptx) 有 13 条指令。[Kernel.lean](Kernel.lean) 定义同一程序、字节布局及 Pre/Post。入口三条 ld.param 读取 A/B/C 三个 64 位指针，参数映像共 24 字节，偏移依次为 0、8、16。
 
@@ -10,7 +27,19 @@
 
 Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定参数区和两个输入数组的字节。输出及无关字节的初值任意。Post 要求 C 的每个字节对应上述 32 位加法结果。
 
-## 证明过程
+## 5. Preconditions
+
+采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
+
+## 6. Postconditions
+
+输出字节等于两个实际输入的 32 位模加结果。 `Post` 约束的是同一次执行的 `observe`，输出初值不被当作结果。
+
+## 7. Functional Correctness Proof
+
+### 7.1 Execution Trace
+
+以下是本 Kernel 实际证明文件之间的推导顺序；从任意 `Complete` 执行提取轨迹，不预设正确的 Oracle。
 
 1. [SourceProof.lean](SourceProof.lean) 检查 PTX 解码、统一准入、参数地址/访问合法性，并证明任意两个输入数组都有满足 Pre 的启动实例。
 2. [DirectParameterProof.lean](DirectParameterProof.lean) 用公共参数解码规则证明三次实际 ld.param 读取固定指针，对任意 Oracle 成立。缺失或非法参数没有 Oracle 回退。
@@ -19,18 +48,43 @@ Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定�
 5. 证明每个输出字节的实际写入及其到 Observer 的顺序关系，得到 universal_correctness。
 6. 构造每个线程的两个真实输入读取答案及同一图上的全部组件见证，得到 joint_nonvacuity。它量化每个满足原 Pre 的启动；pre_satisfiable 独立保证 Pre 本身有实例。
 
-主要结论为：
+### 7.2 Event Structure
 
-\[
-\mathrm{Pre}\Rightarrow
-\forall e,\ \mathrm{Consistent}(e)\land\mathrm{Complete}(e)
-\Rightarrow\mathrm{Post}(\mathrm{observe}(e)),
-\]
+实际公共解释器产生参数、普通访存、控制和本 Kernel 使用的集体事件。证明分类同一候选的访问范围；事件列表顺序不代表跨线程调度。各专用文件与最终入口均在本目录。
 
-\[
-\mathrm{Pre}\Rightarrow
-\exists e,\ \mathrm{Consistent}(e)\land\mathrm{Complete}(e)
-\land\mathrm{Post}(\mathrm{observe}(e)).
-\]
+### 7.3 Relation Reasoning
 
-上述结果已在统一直接参数模型下通过 Lean 检查，依赖仅为 propext、Classical.choice、Quot.sound；原 Pre/Post 和 PTX 保留。入口为 Proof.lean，源码哈希与范围见 [验证记录](../../References/twothreadadd-direct-parameter-check.json)。完整论文模型的覆盖与语义对应仍由项目总状态单独记录。
+在同一个 `Consistent` 见证中使用 rf、co、因果及本 Kernel 的同步规则。先从真实访问结构推出内存公理适用条件，再排除不合法来源；不另选一套用于输出证明的关系。
+
+### 7.4 Oracle Reasoning
+
+[DirectParameterProof.lean](DirectParameterProof.lean) 固定入口值；普通数据或 RMW/集体结果仍取实际候选中的回答，由公共约束及 `Pre` 推导其值。
+
+### 7.5 Computational Correctness
+
+将上述实际值代入本 Kernel 的分支或循环证明，得到第 2 节的计算结果。存在性中构造的 Oracle 不参与此全称推导。
+
+### 7.6 Observer Reasoning
+
+真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `TwoThreadAdd.Unified.universal_correctness`。
+
+## 8. Non-vacuity Proof
+
+`TwoThreadAdd.Unified.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+
+## 9. Satisfiability of Preconditions
+
+`TwoThreadAdd.Unified.pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
+
+## 10. Validation Results
+
+最终定理及证明依赖由 [当前证书](../../References/twothreadadd-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/TwoThreadAdd/Proof.lean`；完整证明仍由 Lean 检查。
+
+- `TwoThreadAdd.Unified.universal_correctness`
+- `TwoThreadAdd.Unified.joint_nonvacuity`
+- `TwoThreadAdd.Unified.pre_satisfiable`
+- `TwoThreadAdd.Unified.correctness_and_nonvacuity`
+
+## 11. Assumptions and Limitations
+
+这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。

@@ -1,10 +1,39 @@
 # MoECombine
 
+## 1. Kernel Overview
+
+逐元素相加两个专家输出，写入 Y。
+
+## 2. Mathematical Specification
+
+Y[i,j]=E0[i,j]+E1[i,j]，包括原规格的空输出。 数学规格与实际 `Pre`/`Post` 以 [Kernel.lean](Kernel.lean) 为准。
+
+## 3. PTX Implementation
+
+被证明的程序为 [kernel.ptx](kernel.ptx)，[Ptx.lean](Ptx.lean) 保存通用 parser 导出的源 AST。[ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) 检查源程序与公共指令的对应。
+
+## 4. Launch and Memory Layout
+
+线程按 token/输出列定位；三个指针与 N/H 共 32 字节入口参数。
+
+
 对两个专家的输出矩阵逐元素求和。每个有效线程处理一个 token 和一个输出列，读取 E0、E1 并写入 Y；行或列越界时直接退出，覆盖任意符合原始 Pre 的尺寸与空输出情况。
 
 Kernel.lean 定义实际公共 PTX 模型实例及原始 Pre/Post。三个指针、N 和 H 由固定 32 字节 host 参数映像提供。5 次 ld.param 直接读取这些字节，保留实际事件和指令时钟，Oracle 查询编号不变；两个全局数据读取随后使用查询 0、1。
 
-证明顺序：
+## 5. Preconditions
+
+采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
+
+## 6. Postconditions
+
+Y[i,j]=E0[i,j]+E1[i,j]，包括原规格的空输出。 `Post` 约束的是同一次执行的 `observe`，输出初值不被当作结果。
+
+## 7. Functional Correctness Proof
+
+### 7.1 Execution Trace
+
+以下是本 Kernel 实际证明文件之间的推导顺序；从任意 `Complete` 执行提取轨迹，不预设正确的 Oracle。
 
 1. Proof/Admission/MemoryRegime/MemoryOrigin/MemoryGraph 检查源码、指令准入和任意实际轨迹的访存结构。
 2. ParameterFoundationProof 定义本 Kernel 的 ABI 与唯一的参数记录；DirectParameterProof 证明任意 Oracle 下实际参数前缀；ParameterGraph 保留这些读取在实际执行图中的来源。
@@ -13,6 +42,43 @@ Kernel.lean 定义实际公共 PTX 模型实例及原始 Pre/Post。三个指针
 5. Constructive 与 Witness 系列构造同一完成候选、读写来源和全部 22 项 CandidateConstraints，证明逐 Pre 联合非空洞性。
 6. PreSatisfiabilityProof 给出原始 Pre 的实例；FrameProof 证明未修改全局字节，供实际 MoE 顺序组合使用。
 
-Certificate.lean 检查全称正确性、逐 Pre 联合非空洞性、Pre 可满足性及 frame。旧参数 Oracle 恢复模块与见证 Oracle 的参数头部已删除。
+### 7.2 Event Structure
 
-检查记录：[直接参数模型证书](../../References/moecombine-direct-parameter-check.json)。公共 ordinary-real-load 辅助证明适配了新的读取来源接口；语义定义、原始 PTX 和 Pre/Post 均未修改。完整论文模型及实际 MoE 顺序组合的本轮验证仍未完成。
+实际公共解释器产生参数、普通访存、控制和本 Kernel 使用的集体事件。证明分类同一候选的访问范围；事件列表顺序不代表跨线程调度。各专用文件与最终入口均在本目录。
+
+### 7.3 Relation Reasoning
+
+在同一个 `Consistent` 见证中使用 rf、co、因果及本 Kernel 的同步规则。先从真实访问结构推出内存公理适用条件，再排除不合法来源；不另选一套用于输出证明的关系。
+
+### 7.4 Oracle Reasoning
+
+[DirectParameterProof.lean](DirectParameterProof.lean) 固定入口值；普通数据或 RMW/集体结果仍取实际候选中的回答，由公共约束及 `Pre` 推导其值。
+
+### 7.5 Computational Correctness
+
+将上述实际值代入本 Kernel 的分支或循环证明，得到第 2 节的计算结果。存在性中构造的 Oracle 不参与此全称推导。
+
+### 7.6 Observer Reasoning
+
+真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `MoECombine.universal_correctness`。
+
+## 8. Non-vacuity Proof
+
+`MoECombine.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+
+## 9. Satisfiability of Preconditions
+
+`MoECombine.demo_pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
+
+## 10. Validation Results
+
+最终定理及证明依赖由 [当前证书](../../References/moecombine-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/MoECombine/Certificate.lean`；完整证明仍由 Lean 检查。
+
+- `MoECombine.universal_correctness`
+- `MoECombine.joint_nonvacuity`
+- `MoECombine.demo_pre_satisfiable`
+- `MoECombine.correctness_and_nonvacuity`
+
+## 11. Assumptions and Limitations
+
+这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。

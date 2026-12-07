@@ -1,8 +1,7 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T10:56:03.346492+00:00",
+  "verified_at_utc": "2026-12-07T11:51:11.426264+00:00",
   "kernel": "MoECombine",
-  "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
   "entry": "Kernels/MoECombine/Certificate.lean",
   "conclusions": {
     "universal_correctness": "MoECombine.universal_correctness",
@@ -10,20 +9,6 @@
     "Pre_satisfiable": "MoECombine.demo_pre_satisfiable",
     "frame": "MoECombine.unmodified_global_bytes"
   },
-  "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "parameter_Oracle_mode_present": false,
-  "parameter_query_increment": 0,
-  "fixed_image_data_source": "32-byte fixed host argument image from Params; no callback or fallback",
-  "extra_Pre_constraints": false,
-  "original_Pre_Post_and_PTX_preserved": true,
-  "updated_common_proof_interfaces": [
-    "Common/PTX/RealMemoryForwardRules.lean",
-    "Common/PTX/RealMemoryRules.lean"
-  ],
   "source_sha256": {
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "926992f381028b273661602f06265a109636582a09617d49dec5c00e6396a79b",
@@ -235,16 +220,15 @@
     "Kernels/MoEPipeline/ArenaObservationProof.lean": "6439f96765bdf7d37cfd1d6730d120c379b018b9fbb996de543151467027b080",
     "Kernels/MoECombine/kernel.ptx": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20"
   },
-  "terminal_check_stage": 2176,
-  "terminal_receipt_sha256": "0de8932b30c8c210f66d602a04f0d985b532ea1eb65480c8e13be57c62cfbb45",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Current independent program, original Pre/Post, universal correctness, per-Pre same-candidate Consistent and Complete witness, and Pre satisfiability. Full paper/ISA/author-source correspondence remains uncertified.",
+  "validation_record": "References/verification.json",
   "whole_model_complete": false,
-  "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
-  "cold_project_base_stage": 1616,
-  "full_project_axiom_audit_passed": false,
-  "last_full_project_axiom_audit_stage": 2144,
-  "targeted_kernel_axiom_checks_passed": true,
-  "full_project_axiom_audit_replayed": false,
-  "terminal_artifact_origins": {
-    "Kernels/MoECombine/Certificate.lean": 2171
-  }
+  "parameter_input": "direct immutable host byte image; ordinary data Oracle unchanged",
+  "check_result": "passed current proof-source closure and all-project theorem audit",
+  "full_project_axiom_audit_passed": true
 }

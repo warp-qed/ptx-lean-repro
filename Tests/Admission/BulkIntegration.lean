@@ -1,6 +1,6 @@
 import Tests.Execution.BulkGroup
 import Tests.Execution.CpAsyncMBarrier
-import Common.PTX.AdmissionCompatibility
+import Common.PTX.Consistency
 namespace PTX.Tests.BulkUnifiedAdmission
 open PTX.Model
 set_option maxHeartbeats 4000000

@@ -8,8 +8,8 @@
   "payload_matches_paper_after_label_normalization": true,
   "source_sha256": {
     "kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be",
-    "Kernel.lean": "6b3753c494a354d3f54d15836e3604711712ff15c0ad9505bf34d3a7ca8aa358",
-    "Proof.lean": "c9ed2f66ae817d46f5041e50122567f87fa463e49e43d25beefb88b9f050b81b",
+    "Kernel.lean": "f87c2304b392de8210110ae0b4ddb51e9e9d0247e1985cfc58056a5933c01d4f",
+    "Proof.lean": "eee9a14d13e591a8339ff53dcf86cbdb3e00aa3220e725321f9789d04b581d71",
     "audit.py": "54d7049a609db3c1709feb5e5f980b4e74b881b31074288e46fd9242e77e38b6",
     "paper_reference.json": "228f0e63cf3e3005764b5c23f2eb08a40097afdb1178f442b317023803bb521c"
   },
