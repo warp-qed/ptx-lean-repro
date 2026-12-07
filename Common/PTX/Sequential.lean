@@ -1,4 +1,4 @@
-import Common.PTX.Consistency
+import Common.PTX.SequentialEntryProtocol
 
 namespace PTX.Model
 
@@ -31,13 +31,22 @@ noncomputable def SequentialStage.launch (stage : SequentialStage)
     (incoming : InitialMemory) : KernelLaunch :=
   ⟨stage.program,stage.geometry,stage.profile,stage.memory,stage.input incoming⟩
 
-/-- Tensormap cache refresh is not implied by the generic API boundary.
-Until a separate cross-launch descriptor protocol is implemented, reject all
-TMA instructions, including unreachable ones, at this sequential interface. -/
-def SequentialStage.protocolSupported (stage : SequentialStage) : Prop :=
+/-- The legacy branch certifies absence of TMA instructions. The second
+branch must classify every complete actual execution for every incoming byte
+map, using this launch's immutable entry image. Mutable global tensor maps
+remain unsupported; an API boundary does not imply cache refresh. Neither
+branch adds a condition to an individual candidate or weakens Consistent. -/
+def SequentialStage.noTensorMapTransfers (stage : SequentialStage) : Prop :=
   ∀ instruction ∈ stage.program, match instruction.opcode with
     | .tma2D _=>False
     | _=>True
+
+def SequentialStage.entryTensorMapProtocol (stage : SequentialStage) : Prop :=
+  ∀ incoming,∀ e : ExecutionCandidate (stage.launch incoming),
+    e.Complete → e.ImmutableEntryTensorMaps
+
+def SequentialStage.protocolSupported (stage : SequentialStage) : Prop :=
+  stage.noTensorMapTransfers ∨ stage.entryTensorMapProtocol
 
 /-- One fixed stream with persistent global allocations. Kernel-local address
 spaces and parameter contents need not coincide between launches. Allocation
@@ -98,12 +107,40 @@ theorem SequentialPlan.tail {stage : SequentialStage} {rest : List SequentialSta
   · intro a ha b hb
     exact plan.2.2 a (List.mem_cons_of_mem stage ha) b (List.mem_cons_of_mem stage hb)
 
-theorem SequentialPlan.tensormap_rejected {stages : List SequentialStage}
+/-- A stream containing a TMA instruction must supply the universal
+immutable-entry protocol. Merely choosing a particular successful execution
+cannot establish support for a global descriptor handoff. -/
+theorem SequentialPlan.tensormap_requires_entry_protocol {stages : List SequentialStage}
     (plan : SequentialPlan stages) (stage : SequentialStage) (member : stage ∈ stages)
     (instruction : Instruction) (hin : instruction ∈ stage.program) (spec : Tma2DInstruction)
-    (opcode : instruction.opcode=.tma2D spec) : False := by
-  have h:=plan.2.1 stage member instruction hin
-  simpa only [opcode] using h
+    (opcode : instruction.opcode=.tma2D spec) : stage.entryTensorMapProtocol := by
+  rcases plan.2.1 stage member with absent | supported
+  · have impossible:=absent instruction hin
+    simpa only [opcode] using impossible
+  · exact supported
+
+theorem SequentialPlan.tensormap_execution {stages : List SequentialStage}
+    (plan : SequentialPlan stages) (stage : SequentialStage) (member : stage ∈ stages)
+    (instruction : Instruction) (hin : instruction ∈ stage.program) (spec : Tma2DInstruction)
+    (opcode : instruction.opcode=.tma2D spec) (incoming : InitialMemory)
+    (e : ExecutionCandidate (stage.launch incoming)) (complete : e.Complete) :
+    e.ImmutableEntryTensorMaps :=
+  plan.tensormap_requires_entry_protocol stage member instruction hin spec opcode incoming e complete
+
+/-- A real complete execution outside the immutable-entry protocol is
+enough to reject the stage. It cannot be hidden by selecting some other
+execution or by relying on the generic API boundary. -/
+theorem SequentialStage.protocol_rejected_of_nonentry
+    (stage : SequentialStage) (instruction : Instruction) (member : instruction∈stage.program)
+    (spec : Tma2DInstruction) (opcode : instruction.opcode=.tma2D spec)
+    (incoming : InitialMemory) (e : ExecutionCandidate (stage.launch incoming))
+    (complete : e.Complete) (nonentry : ¬e.ImmutableEntryTensorMaps) :
+    ¬stage.protocolSupported := by
+  intro supported
+  rcases supported with absent | entry
+  · have impossible:=absent instruction member
+    simpa only [opcode] using impossible
+  · exact nonentry (entry incoming e complete)
 
 theorem SequentialPlan.global_handoff {first second : SequentialStage}
     {rest : List SequentialStage} (plan : SequentialPlan (first::second::rest))
@@ -184,7 +221,9 @@ theorem SequentialDerivation.correctness_and_nonvacuity
 #print axioms SequentialStage.input_parameter
 #print axioms SequentialStage.input_private
 #print axioms SequentialPlan.tail
-#print axioms SequentialPlan.tensormap_rejected
+#print axioms SequentialPlan.tensormap_requires_entry_protocol
+#print axioms SequentialPlan.tensormap_execution
+#print axioms SequentialStage.protocol_rejected_of_nonentry
 #print axioms SequentialPlan.global_handoff
 #print axioms SequentialDerivation.universal_correctness
 #print axioms SequentialDerivation.nonvacuity

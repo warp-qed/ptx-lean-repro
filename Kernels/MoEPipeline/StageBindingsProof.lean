@@ -20,6 +20,7 @@ private def noTma (instruction : Instruction) : Bool :=
   match instruction.opcode with | .tma2D _=>false | _=>true
 private theorem protocol_of_all (stage : SequentialStage) (all : stage.program.all noTma=true) :
     stage.protocolSupported := by
+  left
   intro instruction member
   have supported:=List.all_eq_true.mp all instruction member
   rcases instruction with ⟨guard,opcode⟩

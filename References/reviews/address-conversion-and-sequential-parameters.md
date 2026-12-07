@@ -28,7 +28,7 @@ Frontend/AddressConversion保留方向、空间、宽度和支持的storage-symb
 
 实际MoE三阶段的参数都由原布局映射到私有allocation3，arena缓冲区分配号与3不同。新增布局事实从这些原定义直接证明，然后接回原routing/experts/combine契约；原Kernel的PTX、Pre/Post和完整数学规格均未增强。证明工具所需的布局条件不是新增的Kernel输入假设。
 
-本轮没有取消SequentialStage对TMA的静态拒绝。新启动参数初始化与tensormap跨launch缓存可见性是两项不同义务；前者修正不能证明后者。尤其不能由generic API同步推出自动刷新global tensor-map descriptor。
+该地址转换/参数交接检查时尚未取消SequentialStage对TMA的静态拒绝；后续固定入口描述符扩展见[协议复核](sequential-entry-tensormap-protocol.md)。新启动参数初始化与tensormap跨launch缓存可见性是两项不同义务；前者修正不能证明后者。尤其不能由generic API同步推出自动刷新global tensor-map descriptor。
 
 ## 检查与边界
 

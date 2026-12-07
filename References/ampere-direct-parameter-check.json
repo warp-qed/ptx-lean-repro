@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T07:01:11.907210+00:00",
+  "verified_at_utc": "2026-12-07T08:11:55.883577+00:00",
   "kernel": "AmpereTiledMatmul",
   "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
   "entry": "Kernels/AmpereTiledMatmul/Proof.lean",
@@ -133,7 +133,8 @@
     "Common/PTX/ScalarRegisterRules.lean": "35ffc8ee547971afbc1b31231dfc95a3f6ba475a98fa46f8216ccb46692f7512",
     "Common/PTX/ScalarStateRules.lean": "bb2e8ea0721c00b0353ed832706e30b3db18526c4906a3e7459174c20cd0f7d5",
     "Common/PTX/Scope.lean": "5492b0d78b935ae7e25ab00219e26e8148ae6aedc60a12a0fb31dd2c3c179209",
-    "Common/PTX/Sequential.lean": "374f89cc184eec24dd67775113444dd8a4338d524fb87ad7a9ecb498ea00bba6",
+    "Common/PTX/Sequential.lean": "c98266793581e95aa51eb89acbea084b3b5afd9217c89670bb1f41cd3789e881",
+    "Common/PTX/SequentialEntryProtocol.lean": "c5101761fcbe8bc8605a4eedef18dd99380a90689dd80eb4ad15d482b77d81ae",
     "Common/PTX/Shuffle.lean": "70dde19dec7f981f5db0acbed1d6279d59ae872ac24526c96b8e93f16404bdbd",
     "Common/PTX/ShuffleTypes.lean": "05407a401229a9568b5cc2e782ce8e4bbd52e8dc12a70ab422874e589686c1f0",
     "Common/PTX/SpecialRegisterTypes.lean": "2868f2ec874fe2eb8044bf5b97b38dea5fef7f69c7dbd0268bf637f77c9ceea7",
@@ -470,8 +471,8 @@
     "Kernels/AmpereTiledMatmul/WriteSpacesProof.lean": "8b72c48e3264796167a686ca64ded1d1e57ab5a34baf194693cddd967fdd7c5c",
     "Kernels/AmpereTiledMatmul/kernel.ptx": "e7b4b67e6e6f13102ec546fdbdddc75ac84af9061c36447f45baf79ea4564524"
   },
-  "terminal_check_stage": 2122,
-  "terminal_receipt_sha256": "d3d96eece828030acca98598df0cb7e7e47be880cea259cfd1add1461b03d5b2",
+  "terminal_check_stage": 2133,
+  "terminal_receipt_sha256": "082a310d6df4583d639d149a5d8730b4cdc254253e87611792c6bde97c29fa5a",
   "whole_model_complete": false,
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,

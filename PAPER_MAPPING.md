@@ -50,6 +50,8 @@ MMA 与 ldmatrix 是论文 Ampere 应用的必要依赖，见 [ISA_MAPPING.md](I
 
 本轮较宽声明寄存器传输、整条entry的访存/标量/地址/atomic声明类型检查及整数一元入口见[实现复核](References/reviews/declared-register-memory-and-source-types.md)。
 
-通用cvta及顺序参数global别名优先级修复见[实现复核](References/reviews/address-conversion-and-sequential-parameters.md)和[逐源码检查记录](References/address-conversion-and-sequential-parameters-check.json)。TMA跨launch例外仍未补齐，顺序接口继续显式拒绝。
+通用cvta及顺序参数global别名优先级修复见[实现复核](References/reviews/address-conversion-and-sequential-parameters.md)和[逐源码检查记录](References/address-conversion-and-sequential-parameters-check.json)。固定入口描述符现有全称顺序协议证明；可变global描述符跨launch缓存历史仍未补齐。
 
 本轮标量f16/f32/f64格式转换、矩阵声明类型与alternate-format声明边界见[实现复核](References/reviews/real-conversion-and-matrix-source-types.md)。仍采用论文的精确实数抽象，完整覆盖与语义对应未认证。
+
+固定入口tensor-map顺序支持条件和实际Hopper来源证明见[协议复核](References/reviews/sequential-entry-tensormap-protocol.md)；同步/协议源码声明类型见[类型复核](References/reviews/protocol-source-register-types.md)。完整论文模型及作者源码身份仍未认证。

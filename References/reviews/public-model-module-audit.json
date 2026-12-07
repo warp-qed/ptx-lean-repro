@@ -1,6 +1,6 @@
 {
   "scope": "Current Common source/import inventory under Consistency and Sequential; structural reachability is not semantic certification.",
-  "generated_at_utc": "2026-12-07T07:01:11.907210+00:00",
+  "generated_at_utc": "2026-12-07T08:11:55.883577+00:00",
   "modules": [
     {
       "module": "Common",
@@ -903,6 +903,17 @@
       ],
       "public_root_reachable": true,
       "assessment": "runtime dependency of Consistency/Sequential",
+      "semantic_correspondence_certified": false
+    },
+    {
+      "module": "Common.PTX.ExecutionInitialMemory",
+      "path": "Common/PTX/ExecutionInitialMemory.lean",
+      "source_sha256": "80e17ee6746012f833c9540406fad364d4d3f1cd728fc7d071972beac2966d6b",
+      "imports": [
+        "Common.PTX.Observation"
+      ],
+      "public_root_reachable": false,
+      "assessment": "proof/interface module outside runtime closure",
       "semantic_correspondence_certified": false
     },
     {
@@ -2097,7 +2108,18 @@
     {
       "module": "Common.PTX.Sequential",
       "path": "Common/PTX/Sequential.lean",
-      "source_sha256": "374f89cc184eec24dd67775113444dd8a4338d524fb87ad7a9ecb498ea00bba6",
+      "source_sha256": "c98266793581e95aa51eb89acbea084b3b5afd9217c89670bb1f41cd3789e881",
+      "imports": [
+        "Common.PTX.SequentialEntryProtocol"
+      ],
+      "public_root_reachable": true,
+      "assessment": "runtime dependency of Consistency/Sequential",
+      "semantic_correspondence_certified": false
+    },
+    {
+      "module": "Common.PTX.SequentialEntryProtocol",
+      "path": "Common/PTX/SequentialEntryProtocol.lean",
+      "source_sha256": "c5101761fcbe8bc8605a4eedef18dd99380a90689dd80eb4ad15d482b77d81ae",
       "imports": [
         "Common.PTX.Consistency"
       ],
@@ -2208,6 +2230,19 @@
       ],
       "public_root_reachable": true,
       "assessment": "runtime dependency of Consistency/Sequential",
+      "semantic_correspondence_certified": false
+    },
+    {
+      "module": "Common.PTX.TensorMapProxyRules",
+      "path": "Common/PTX/TensorMapProxyRules.lean",
+      "source_sha256": "b48947a99bf8a4716a12a589b3d79495e9e45e5468c5317d04b65ce5ab029ebe",
+      "imports": [
+        "Common.PTX.TmaExecutionRules",
+        "Common.PTX.TmaDataRules",
+        "Common.PTX.WgmmaReadOnlyRules"
+      ],
+      "public_root_reachable": false,
+      "assessment": "proof/interface module outside runtime closure",
       "semantic_correspondence_certified": false
     },
     {
@@ -2940,12 +2975,12 @@
     "wgmma",
     "memory"
   ],
-  "runtime_reachable_common_modules": 88,
-  "optional_common_proof_or_interface_modules": 150,
+  "runtime_reachable_common_modules": 89,
+  "optional_common_proof_or_interface_modules": 152,
   "current_tree_revalidation_pending": false,
   "semantic_faithfulness_certified": false,
-  "current_whole_source_check_stage": 2122,
-  "current_source_fixture_check_stage": 2122,
+  "current_whole_source_check_stage": 2133,
+  "current_source_fixture_check_stage": 2133,
   "runtime_roots": [
     "Common.PTX.Consistency",
     "Common.PTX.Sequential"

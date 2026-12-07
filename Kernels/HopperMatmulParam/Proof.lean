@@ -1,3 +1,4 @@
+import Kernels.HopperMatmulParam.SequentialProtocolProof
 import Kernels.HopperMatmulParam.CombinedProof
 import Kernels.HopperMatmulParam.UniversalCorrectnessProof
 import Kernels.HopperMatmulParam.TmaAcquiringCompletionProof

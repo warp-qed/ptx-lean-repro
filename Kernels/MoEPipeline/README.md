@@ -16,6 +16,6 @@ StageBindingsProof.lean 绑定三个实际 PTX 程序、几何配置、公共内
 6. Proof.lean 将三个已检查的实际阶段契约组成 SequentialDerivation，得到全称正确性、逐 Pre 联合非空洞性和联合定理。
 7. PreSatisfiabilityProof 给出初始规约与完整三阶段执行的实例；Certificate.lean 检查核心定理的公理依赖。
 
-[本轮检查记录](../../References/moepipeline-direct-parameter-check.json)保存实际结论和传递源码哈希。此结果不增加 Kernel 数量；当前单流顺序模型明确拒绝跨启动 TMA 协议。HopperMatmulParam独立按值描述符变体已完成模型内证明；完整论文模型、作者源码和完整应用范围对应仍未完成。
+[本轮检查记录](../../References/moepipeline-direct-parameter-check.json)保存实际结论和传递源码哈希。此结果不增加 Kernel 数量；当前单流顺序模型要求TMA阶段证明全称固定入口描述符协议；可变global描述符跨启动缓存历史仍不受支持。HopperMatmulParam独立按值描述符变体已完成模型内证明；完整论文模型、作者源码和完整应用范围对应仍未完成。
 
 公共交接先识别本次launch的入口参数物理字节，再交接持久global字节；入口参数的global别名不会覆盖本次host初值。HandoffRulesProof从既有memory布局推出参数allocation3与arena缓冲区分离，并接回原三阶段契约；没有增加Kernel Pre。此修正不意味着tensormap跨launch协议已支持。

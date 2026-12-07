@@ -54,3 +54,5 @@ HopperMatmul 不计入迁移数。Ampere/Hopper 分别是109/68条的独立重�
 4. **范围对应及组合缺口。** 完整qualifier/target/ABI对应未认证；跨launch TMA/tensormap协议当前明确拒绝。论文有意不形式化的Cluster Launch Control、未证明一般终止性与外部UB-freedom、IEEE数值和多GPU边界，应与本项目额外未完成项区分。
 
 完整模型与语义可靠性认证标志保持false。后续以消除这些闭环障碍和完成必要机制为依据，不按新增定理数量判断进度。
+
+后续范围更新：固定入口描述符已有独立的全称顺序协议及Hopper实际来源证明，见[协议复核](sequential-entry-tensormap-protocol.md)。本文原时点的TMA全拒绝记录不代表最新接口；可变global缓存历史仍未接入。
