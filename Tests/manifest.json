@@ -217,6 +217,48 @@
       "source": "Tests/Frontend/NativeParameterFields.lean",
       "theorem": "unknown_field_parameter_rejected",
       "scope": "Floating field metadata must name an actual source-declared ABI parameter"
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "native_global_structure_normalized",
+      "scope": "Actual integer-header/binary32 buffer normalization through the shared finite decoder; no complete floating kernel certificate."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "global_bytes_mapped_to_actual_allocation",
+      "scope": "Every actual supplied byte resolves through the original layout to its physical allocation."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "native_global_float_initial_bytes",
+      "scope": "Accepted finite binary32 field materializes in the original initial memory,not Oracle or Observer."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "unrelated_initial_byte_preserved",
+      "scope": "Unprovided physical allocation retains the arbitrary base initial map."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "unallocated_native_byte_rejected",
+      "scope": "Advertised input byte with no original physical mapping is rejected."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "aliased_native_buffers_rejected",
+      "scope": "Conflicting input descriptions of the same physical byte are rejected."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/NativeMemory.lean",
+      "theorem": "native_address_width_checked",
+      "scope": "Input region overflowing the selected global state-space width is rejected."
     }
   ],
   "complete_litmus_coverage_certified": false,

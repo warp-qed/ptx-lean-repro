@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_native_structure_float_fields_fixed_reader_and_current_project_audit",
+  "status": "passed_native_device_input_original_Pre_bridge_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T21:22:51.519093+00:00",
-  "scope": "Native finite floating fields in source .b8 ABI structures now use optional checked location/type/count metadata in the SAME nativeParameterBytes/nativeEntryParameterImage/decodeNativeParameterSourceLaunch API. Actual host bytes are decoded; unannotated header/integer/padding bytes retained. Unknown names,non-array/scalar/pointer replacement,zero/out-of-extent fields and overlapping patches reject; original finite decoder rejects nonfinite/TF32. Generalized sound/of_checks proofs quantify arbitrary field metadata and still call the same checked source launch. Representative actual binary32 struct buffer reaches the existing immutable parameter reader without Oracle or alternate load semantics. Existing integer/finite conversion tests and original TwoThreadAdd native entry certificate checked in positive exact-source phases; current whole-project theorem Audit uses successful exact-transitive-source artifacts. Original10 portable application+actualMoE closures unchanged; no fresh original portable application recompilation claimed. Common interpreter,22constraints,async protocols and original Pre/Post unchanged. Supplied field metadata still needs external host-ABI correspondence; arbitrary mixed bit views,whole native device-memory maps,tensor-map bits/mutable cross-launch history and full paper/ISA faithfulness remain open. No fresh compiler/GPU run,coldcheck_all or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
+  "scope": "Actual native global input bytes,optional finite-float field locations/types,original global layout mapping and checked physical-key uniqueness now construct the supplied regions of I. Unprovided bytes retain arbitrary base. Unallocated bytes,address-width overflow,overlapping fields and duplicate physical input descriptions reject. Combined adapter then calls the SAME native parameter/source-launch entry. Ordinary data and collective operations remain Oracle-driven and all22 common constraints are unchanged. TwoThreadAdd now derives its ORIGINAL Pre from actual24-byte host parameters plus arbitrary two-word A/B input byte buffers at every originally legal pointer layout; original universal correctness,same-candidate per-input Consistent/Complete nonvacuity and a valid original Pre instance are composed without input/output assumptions. Representative finite binary32 input initial-map and rejection checks passed. Current all-project theorem Audit passed with successful exact-transitive-source artifacts; original10 portable Kernel+actualMoE certificate closures unchanged and not freshly recompiled. Global addresses are already state-space virtual addresses; CUDA generic/driver/constant-bank correspondence,other Kernel native entry migration,arbitrary mixed bit views,tensor-map bits/mutable history and full paper/ISA faithfulness remain open. No new GPU/compiler run,full coldcheck_all or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24773,
+    "project_theorems_axiom_audited": 24927,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,6 +20,7 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
+      "Kernels/TwoThreadAdd/NativeMemoryProof.lean",
       "Frontend.lean",
       "Frontend/Verify.lean",
       "Tests/Execution/CTABarrier.lean",
@@ -27,7 +28,7 @@
       "Tests/Frontend/Lexical.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1452,
+    "verified_exact_source_modules_reused": 1456,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -39,12 +40,13 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Frontend/NativeParameters.lean",
-      "Tests/Frontend/NativeParameterFields.lean",
-      "Tests/Frontend/NativeParameters.lean",
-      "Kernels/TwoThreadAdd/NativeInputProof.lean"
+      "Frontend/NativeMemory.lean",
+      "Frontend/NativeMemoryRules.lean",
+      "Frontend/NativeLaunch.lean",
+      "Tests/Frontend/NativeMemory.lean",
+      "Kernels/TwoThreadAdd/NativeMemoryProof.lean"
     ],
-    "affected_dependency_check": "Changed native adapter, existing conversion tests, new structure/fixed-reader boundaries and original TwoThreadAdd native certificate have positive current source-bound phases; current Audit checked. Original10 portable applications+actualMoE closures unchanged; successful exact-transitive-source artifacts reused, no fresh portable application recompilation claimed."
+    "affected_dependency_check": "Native device input adapter,rules,combined source entry,actual float-input/boundary tests and TwoThreadAdd original-Pre bridge have positive current source-bound phases; current all-project Audit checked. Original10 portable applications+actualMoE closures unchanged; successful exact-source artifacts reused,no fresh portable application compilation claimed."
   },
   "frontend": {
     "status": "passed",
@@ -141,6 +143,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
+    "Audit.lean": "a01dca646b9e08a6332ef92e81f2bc30b8cd16ecb9eba4fb459292dc12d529ab",
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
     "Common/PTX/AsyncFenceGuardSpecification.lean": "4f1453005a098ef1cdc76d0b42ab268f19a45c22e16992b652f55b78dbbc08e6",
     "Common/PTX/AsyncIssueIncomingRules.lean": "ef611be12864fdebc472216c97714da846adea6a88793d41072612e27fb1d361",
@@ -176,14 +179,18 @@
     "Common/PTX/VectorComponentProvenance.lean": "93a1f24d078548058dfb34244feb128b190f78356f1c33ef1551c9e8d97f543d",
     "Common/PTX/VectorMemory.lean": "4bc798d5507aa5d737bdad78bb7f3157f383ec8adbf332c22ed96544c9f6392e",
     "Docs/INTEGER16.md": "82159e4d340d4743ad6a1401caa8b5f8a9c0a33e8f38effa2bd626e2187a8ec0",
-    "Frontend.lean": "67e7bb4bf8c334044944ccdcecdbd495c1d7a4af5ef6d60a5d44230183f0a719",
+    "Frontend.lean": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
     "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
     "Frontend/Module.lean": "bece36d21d2eddb8ce3e697b81757db4346b108da789d1fd1e8f60b869d2d2e1",
     "Frontend/ModuleHeader.lean": "b61386b7c3a9122d119633107cb6d5d1d73ae07d95c7dec3a3836f4f4146d21f",
+    "Frontend/NativeLaunch.lean": "b64db5845d6669355322b9685aa8586a4d22ab86ebb91317223a108977f49116",
+    "Frontend/NativeMemory.lean": "a6d5facbac0233594b6870feb1e8ecb971162692115cb0d61a070ef4df3211f1",
+    "Frontend/NativeMemoryRules.lean": "2dc69b125c4e2a54af17001be5f5008a531a210cf67043bd437fddc6a929d3c9",
     "Frontend/NativeParameters.lean": "f7a95e41b60c1608df5bede205543b6077467f7f27c3afe2b8d83f1fb3ac6387",
     "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json": "eac19d264355b3b01f8eb2d756400d129bdc4485b0349c59c6475ad73cf7b1c4",
     "Kernels/TwoThreadAdd/NativeABI/parameter-info.elf.txt": "5095d54bd027f647776bbc634827d8da6d60bfe8357d3ef2b00eb21d051dc556",
     "Kernels/TwoThreadAdd/NativeInputProof.lean": "41a4d03ed53eba4f37df7f72c9e4ceedeebfbb72c477cc3ea78e98f9179df300",
+    "Kernels/TwoThreadAdd/NativeMemoryProof.lean": "5bf8ab0208e654796d1dbd1d6371d35f6ddba2e161948c4499826cfe5dd6b260",
     "References/Integer16/O0.sass": "1e0465a43461e563b3afda47de74a62e09ae91ea4629e056d99782f03eb87ec6",
     "References/Integer16/compiler-reference.json": "e5adb653ec2afc2cb842d1298a7e1ee852c7623d6315610f73b9cec03d16aaa9",
     "References/Integer16/default.sass": "6c1a46538aa5995d4738032b2c142d499e3d7ff8f79e69d574c5ba3a28dae0ac",
@@ -193,13 +200,14 @@
     "Tests/Execution/LdMatrixUnusedRow.lean": "01b2e5bc265a9d61ebca384e18f7b853d942d750642a017d3b76e8eec8f7eeb5",
     "Tests/Frontend/LdMatrixTarget.lean": "927020dd611abc32607658fe3f2c26c4e4cf2a004ec635da306018d2874e1001",
     "Tests/Frontend/ModuleAdmission.lean": "fbcb90e7f43423eec8b9ddfb2c91d7c5164107b1154facb267110742068471d8",
+    "Tests/Frontend/NativeMemory.lean": "23a4170e4f509b65508b77370ec0bb0d99e8f8885afa7e260915f9d19957649e",
     "Tests/Frontend/NativeParameterFields.lean": "4cd99993f3e05ae5a056a4798b531fee30ba497a2124a78062750702c6f2d780",
     "Tests/Frontend/NativeParameters.lean": "f28a0c4f570c09944589b515ccd4a9c7a551ed07d03d4145e8a2128a31ed7b34",
     "Tests/MemoryModel/Applicability.lean": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
     "Tests/MemoryModel/ConflictMapping.lean": "c2af28326f07302b7c9ad99df0b61f0a88ecccf8f1c38911074e1f446d2e630e",
     "Tests/MemoryModel/RaceProjection.lean": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
     "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
-    "Tests/manifest.json": "44c1024e4c998d636209ade30a457763345ea67a64eed07382b649e6d31707c6"
+    "Tests/manifest.json": "ea37f8cad9705609cb76fb40b423b61c3b67f0133a1b1f93e91e93e26b745726"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -399,7 +407,12 @@
       "Frontend/NativeParameters.lean",
       "Tests/Frontend/NativeParameters.lean",
       "Kernels/TwoThreadAdd/NativeInputProof.lean",
-      "Tests/Frontend/NativeParameterFields.lean"
+      "Tests/Frontend/NativeParameterFields.lean",
+      "Frontend/NativeMemory.lean",
+      "Frontend/NativeMemoryRules.lean",
+      "Frontend/NativeLaunch.lean",
+      "Tests/Frontend/NativeMemory.lean",
+      "Kernels/TwoThreadAdd/NativeMemoryProof.lean"
     ],
     "entry": "PTX.Model.Source.decodeNativeParameterSourceLaunch",
     "success_binding": "PTX.Model.Source.decodeNativeParameterSourceLaunch_sound",
@@ -412,8 +425,8 @@
     "original_Pre_satisfiable": "TwoThreadAdd.Unified.NativeInput.native_source_pre_satisfiable",
     "compiler_reference": "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json",
     "compiler_scope": "Exact current source, existing CUDA13.2 V13.2.78 ptxas/sm_80 ELF parameter offsets; no GPU execution or general compiler/driver proof",
-    "input_scope": "Declared finite float slots plus explicit source-bounded raw .b8 struct float-field metadata, actual host bytes to exact-real fragments; integer/pointer/unannotated bytes preserved. Supplied initial map still subject to original Pre.",
-    "unsupported": "Nonfinite/TF32 host encodings,arbitrary integer/float mixed bit views,automatic C/C++ field-layout inference,whole native device-memory and binary tensor-map conversion remain unimplemented.",
+    "input_scope": "Actual host parameter bytes and explicit ABI float fields plus actual supplied global buffers normalized/mapped into I; TwoThreadAdd derives original Pre from actual parameters and arbitrary input words at every original legal pointer layout.",
+    "unsupported": "CUDA generic-pointer/driver physical-allocation mapping,full external host ABI correspondence,nonfinite/TF32 encodings,arbitrary mixed bit views,other Kernel native-entry migration,binary tensor-map encoding and mutable cross-launch history remain open.",
     "existing_interpreter_or_constraints_or_Kernel_Pre_Post_changed": false,
     "full_native_ABI_or_model_correspondence_complete": false,
     "structured_fields": {
@@ -427,7 +440,22 @@
       "boundary": "Unknown name,source scalar/pointer replacement,out-of-extent and overlapping fields reject",
       "metadata_trust": "Caller-supplied host ABI field locations/types; actual host compiler/ABI correspondence remains external"
     },
-    "checked_at_utc": "2026-12-07T21:22:51.519093+00:00"
+    "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
+    "device_initial_map": {
+      "sources": [
+        "Frontend/NativeMemory.lean",
+        "Frontend/NativeMemoryRules.lean",
+        "Frontend/NativeLaunch.lean"
+      ],
+      "entry": "PTX.Model.Source.initializeNativeGlobalInputs",
+      "same_source_entry": "PTX.Model.Source.decodeNativeInputSourceLaunch",
+      "success_provenance": "PTX.Model.Source.initializeNativeGlobalInputs_sound",
+      "actual_written_values": "PTX.Model.Source.initializeNativeGlobalInputs_at_written",
+      "frame": "PTX.Model.Source.initializeNativeGlobalInputs_frame",
+      "boundaries": "Unmapped byte,state-space-width overflow,field overlap and duplicate physical write descriptions reject",
+      "regression": "Tests/Frontend/NativeMemory.lean",
+      "scope": "Supplied finite buffer regions at explicit global state-space addresses and original layout; arbitrary base outside,not full driver ABI certification"
+    }
   },
   "actual_memory_event_correspondence": {
     "sources": [

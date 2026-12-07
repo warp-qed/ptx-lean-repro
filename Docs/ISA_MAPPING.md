@@ -89,4 +89,4 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 [Observation 与实际 cause 端点](CONFLICT_CORRESPONDENCE.md)的公共证明保留 Observation 链的完整访问区间、proxy 和实际地址映射；最终 ConsistencyWitness.cause 的每条字节边两端均有实际访问与 payload，覆盖所有当前 proxy/完成分支及 Observation 前缀。不要求新增输入/Oracle/Consistent/Complete 假设，不改变解释器、22项约束或异步完成语义。该结论不把 causality 或 morally strong 当成传递关系，也不认证全局 uniform-cause、ranged proxy 的完整对应或整组 coherence/memory 行为包含。
 
 
-[Native raw 结构体浮点入口](NATIVE_PARAMETERS.md)扩展同一个 native 参数接口：源 .b8 数组内可按调用方显式 ABI 字段类型/偏移，从实际 buffer 解码有限浮点，保留其余原始字节；范围、标量/指针覆盖和补丁重叠均检查。规范化后复用既有固定参数读取器和源启动 sound 证明，不增加 Oracle 或一致性谓词。字段说明与真实 host ABI 的外部对应、任意混合位视图、原生设备内存映像和 tensor-map 编码/跨启动历史仍未认证。
+[Native raw 结构体浮点入口](NATIVE_PARAMETERS.md)扩展同一个 native 参数接口：源 .b8 数组内可按调用方显式 ABI 字段类型/偏移，从实际 buffer 解码有限浮点，保留其余原始字节；范围、标量/指针覆盖和补丁重叠均检查。规范化后复用既有固定参数读取器和源启动 sound 证明，不增加 Oracle 或一致性谓词。设备输入字节现可经原 layout 初始化所给物理区域，其余初值保持 base；TwoThreadAdd 已从实际 host 参数与任意32位设备输入推导原 Pre 并复用原正确性/非空洞性。字段说明与真实 host ABI 的外部对应、generic 指针/驱动分配映射、其他 Kernel 的完整原生入口、任意混合位视图和 tensor-map 编码/跨启动历史仍未认证。

@@ -4,7 +4,7 @@
 
 1. 作者 81 个固定限定符形式及原始 PTX/Lean 未取得，不能声称逐项同一或源码复刻。
 2. 统一准入只开放已表示的形式；named barrier、受限 proxy、其余 packed/转换/矩阵/TMA 形式仍有明确拒绝。
-3. 异步访问粒度、完整 proxy 方向与同步、目标限制、机器相关 16 位运算及完整原生 ABI 尚待复核。native 参数 buffer 的可选入口与 TwoThreadAdd 原启动已有对应，但不认证所有 ABI、任意位重解释或整个 native 设备内存映像。
+3. 异步访问粒度、完整 proxy 方向与同步、目标限制、机器相关 16 位运算及完整原生 ABI 尚待复核。native 参数和所给设备 buffer 的可选入口已连接原 I；TwoThreadAdd 已由两类实际字节推导原 Pre，但不认证所有 ABI、驱动 generic 地址与分配映射、其他 Kernel 的完整原生入口或任意位重解释。
 4. TMA 采用符号描述符，原生 descriptor 位编码对应未完成；顺序组合支持固定入口描述符协议，不支持可变 global tensor-map 跨启动缓存历史。
 5. 顺序组合采用固定单设备、持久 global 布局；分配释放、并发 host 写入与多设备执行不在当前接口内。
 6. 精确实数浮点、一般终止性、UB-freedom、编译器及硬件正确性按 [信任边界](TRUSTED_COMPUTING_BASE.md) 分别处理。

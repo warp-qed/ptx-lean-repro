@@ -31,6 +31,8 @@ Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定�
 
 [NativeInputProof.lean](NativeInputProof.lean)通过通用 [NativeParameters](../../Frontend/NativeParameters.lean) 将三个指针的24个 little-endian host 字节连接到同一启动，并保持原 Pre 下的正确性、联合非空洞性及 Pre 可满足性。它没有替换原逻辑输入映像或运行语义。当前是否已检查通过以 [validation.json](../../validation.json) 为准。
 
+[NativeMemoryProof.lean](NativeMemoryProof.lean)把两组任意32位输入转换为各8字节的实际 buffer，交由通用 NativeMemory 按原 global 布局构造 A/B 初值。参数物理区单独来自同一24字节 host 输入，不预先提供 A/B 或输出；其他初值任意保留。证明在原 noWrap/aligned/disjoint 下得到原 Pre，再组合原全称正确性、逐输入同候选联合非空洞性，以及独立合法布局实例。该文件是本 Kernel 的布局桥接；驱动 generic 指针映射及所有设备 ABI 未因此认证。
+
 [NativeABI](NativeABI/README.md)保存当前 PTX 在已有 CUDA13.2 ptxas/sm_80 下的参数元数据：每项8字节，偏移0/8/16，总长24。只做编译与 ELF 检查，无 GPU 执行；不宣称所有驱动/编译器布局相同。
 
 ## 5. Preconditions

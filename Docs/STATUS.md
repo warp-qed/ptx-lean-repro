@@ -9,7 +9,7 @@
 | 统一执行主线 | Program/Oracle/State/step/run、字节事件、统一 Consistent/Complete/observe 已用于全部当前 Kernel。Consistent 保留共同的 22 项约束与适用保护。 |
 | 基础与应用证明 | 当前已验集合含 10 个独立 Kernel：原 Pre 下全称正确性、同一候选的逐 Pre 联合非空洞性、独立 Pre 实例；实际 MoE 三阶段另有证书。公共语义修改后须按当前源码重验。 |
 | GPU 机制 | 当前已表示的 barrier/shuffle/proxy/cp.async/bulk/mbarrier/TMA/ldmatrix/MMA/WGMMA 接入统一执行图和协议；不代表所有指令形式及语义已认证。 |
-| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节，转换 typed 有限浮点及显式 ABI 标注的 raw 结构体浮点字段，TwoThreadAdd 已与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
+| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节，转换 typed 有限浮点及显式 ABI 标注的 raw 结构体浮点字段，所给设备输入区域经原 layout 写入 I，未提供字节保留 base；TwoThreadAdd 从实际 host 参数及任意两组32位设备输入字节推导原 Pre，并与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
 | 内存对应 | SC 闭包表示与严格偏序见证范围、九类双向 proxy 路径、实际 async fence 的方向/CTA/空间 guard、普通向量分量来源、论文读源/读值条款的双向表达对应均已有局部证明。虚拟/物理冲突表示的形状与映射前提已由全部当前 Opcode 的真实检查推导，并贯穿任意 step/run、线程拼接和既有观察事件；实际完整图的冲突等价不再需要外加这些前提，见 [CONFLICT_CORRESPONDENCE](CONFLICT_CORRESPONDENCE.md)。Observation 链的完整区间/proxy/实际地址映射保持，以及最终实际 cause 两端确实访问所索引字节均已证明。race/taint 与操作投影已有单向比较；完整等价仍需范围受限路径及整组内存约束的进一步证据。实际方向性 tensormap fence 的作用域/128字节范围 guard 已双向对应，并已证明实际 proxy fence 不直接充当普通 acquire/release SW 锚点，见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。 |
 | 独立回归 | 实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；模型允许两次读取 0，同时不强加全局 SC。mixed-size 全局保护与局部 taint 边界另有关系级检查。 |
 | 目标与精度 | ldmatrix 已区分 sm_75 全 lane 与 sm_80+ 地址供应者义务。16 位静态精度策略、物理 backing 与类型化写回已接入；真实 run 回归通过，完整机器对应仍未认证，见 [INTEGER16](INTEGER16.md)。 |
@@ -23,7 +23,7 @@
 | --- | --- |
 | P1 | 继续逐定义核对 cause、race/taint、方向性 proxy 通信/别名路径、隐式完成与其余访问分解；当前精度接入的依赖与全部应用证书已通过，保持原 PTX、Pre/Post、逐 Pre 联合见证和实际组合。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16 位各操作的物理扩展/掩码与编译器行为包含关系尚未建立。 |
-| P3 | native buffer 到固定参数映像及 TwoThreadAdd 原启动已接入；继续驱动 relocation、generic 输入窗口、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
+| P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；继续驱动 relocation、generic 输入窗口、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
 | P5 | 可靠接口稳定后再推进证明自动化、独立基准和真实证明成本测量；共享引理按具体依赖开发。 |
 

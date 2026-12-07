@@ -1,3 +1,6 @@
+import Frontend.NativeMemoryRules
+import Tests.Frontend.NativeMemory
+import Kernels.TwoThreadAdd.NativeMemoryProof
 import Tests.Frontend.NativeParameterFields
 import Common.PTX.CauseEndpointRules
 import Common.PTX.GraphMemoryEventInvariantRules

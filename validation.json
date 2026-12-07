@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_native_structure_float_fields_fixed_reader_and_current_project_audit",
+  "status": "passed_native_device_input_original_Pre_bridge_and_current_project_audit",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-07T21:22:51.519093+00:00",
-  "checked_scope": "Native finite floating fields in source .b8 ABI structures now use optional checked location/type/count metadata in the SAME nativeParameterBytes/nativeEntryParameterImage/decodeNativeParameterSourceLaunch API. Actual host bytes are decoded; unannotated header/integer/padding bytes retained. Unknown names,non-array/scalar/pointer replacement,zero/out-of-extent fields and overlapping patches reject; original finite decoder rejects nonfinite/TF32. Generalized sound/of_checks proofs quantify arbitrary field metadata and still call the same checked source launch. Representative actual binary32 struct buffer reaches the existing immutable parameter reader without Oracle or alternate load semantics. Existing integer/finite conversion tests and original TwoThreadAdd native entry certificate checked in positive exact-source phases; current whole-project theorem Audit uses successful exact-transitive-source artifacts. Original10 portable application+actualMoE closures unchanged; no fresh original portable application recompilation claimed. Common interpreter,22constraints,async protocols and original Pre/Post unchanged. Supplied field metadata still needs external host-ABI correspondence; arbitrary mixed bit views,whole native device-memory maps,tensor-map bits/mutable cross-launch history and full paper/ISA faithfulness remain open. No fresh compiler/GPU run,coldcheck_all or22case Python frontend suite replay.",
+  "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
+  "checked_scope": "Actual native global input bytes,optional finite-float field locations/types,original global layout mapping and checked physical-key uniqueness now construct the supplied regions of I. Unprovided bytes retain arbitrary base. Unallocated bytes,address-width overflow,overlapping fields and duplicate physical input descriptions reject. Combined adapter then calls the SAME native parameter/source-launch entry. Ordinary data and collective operations remain Oracle-driven and all22 common constraints are unchanged. TwoThreadAdd now derives its ORIGINAL Pre from actual24-byte host parameters plus arbitrary two-word A/B input byte buffers at every originally legal pointer layout; original universal correctness,same-candidate per-input Consistent/Complete nonvacuity and a valid original Pre instance are composed without input/output assumptions. Representative finite binary32 input initial-map and rejection checks passed. Current all-project theorem Audit passed with successful exact-transitive-source artifacts; original10 portable Kernel+actualMoE certificate closures unchanged and not freshly recompiled. Global addresses are already state-space virtual addresses; CUDA generic/driver/constant-bank correspondence,other Kernel native entry migration,arbitrary mixed bit views,tensor-map bits/mutable history and full paper/ISA faithfulness remain open. No new GPU/compiler run,full coldcheck_all or22case Python frontend suite replay.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -186,5 +186,6 @@
     "sc_per_location": true,
     "additional_application_kernel": false,
     "hardware_observation_measured": false
-  }
+  },
+  "native_device_input_certificate": "References/twothreadadd-native-memory-check.json"
 }

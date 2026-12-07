@@ -1,4 +1,4 @@
-# 原生参数字节到统一启动入口
+# 原生参数与设备输入字节到统一启动入口
 
 [NativeParameters](../Frontend/NativeParameters.lean)增加可选 host 字节缓冲区入口。它由同一 PTX 源码与实际参数符号 relocation 解出 ABI 布局，构造现有不可变 EntryParameterImage，再调用原 decodeSourceLaunch；没有新增解释器、Oracle 回调、一致性谓词或输出假设。
 
@@ -26,15 +26,29 @@ nativeParameterFieldWrites_sound 保留实际声明查找和字段范围检查�
 
 字段说明是调用方提供的 host ABI 类型/布局信息，其正确性仍属于外部 ABI 对应义务。这里没有自动推断 C/C++ 结构体布局，也没有建立任意整数/浮点混合位视图或 float 算术结果重新编码为原生字节的语义，不能据此宣称完整原生 ABI 认证。
 
+## 设备输入缓冲区
+
+[NativeMemory](../Frontend/NativeMemory.lean)接收实际设备输入字节、明确的 global 状态空间虚拟地址及可选浮点字段位置/类型。每个字节经原 MemoryEnvironment.layout 解析到真实物理标识，并写入本次启动的固定初始图 I。字段仍只包含 offset/format/count，有限浮点数从实际 little-endian 字节解码；未标注字节保留位模式。地址超出该 global 地址宽度、任一字节未分配、字段越界或重叠、不同输入描述重复写入同一物理字节均明确拒绝。重复物理输入描述被拒绝不妨碍程序通过原布局的别名读取同一份输入。
+
+[NativeMemoryRules](../Frontend/NativeMemoryRules.lean)证明成功输入的物理写入键唯一、每个接受的写入成为其物理字节的初值，以及没有提供的字节保持原 base。输出、无关内存及未初始化存储均不补0。[NativeLaunch](../Frontend/NativeLaunch.lean)先执行该输入检查，再调用原 decodeNativeParameterSourceLaunch；其 sound/of_checks 证明绑定同一条入口。普通 ld、collective 和一致性判定完全保持，没有将普通读改成直接读取 host buffer。
+
+[代表检查](../Tests/Frontend/NativeMemory.lean)将包含整数 header 和实际 binary32 的8字节 buffer 归一化，证明其1.5实数片段进入原物理初值，并检查无关字节保留及未分配/重复物理描述/地址溢出被拒绝。这不是完整浮点 Kernel 或 CUDA 驱动 ABI 证书。
+
+该接口中的地址已经属于 global 状态空间；CUDA generic 指针到状态空间窗口、驱动 relocation 及实际分配标识的对应仍是外部义务。完整设备映像只覆盖调用方实际提供并通过检查的输入区域，其余任意初值由 base 保留。参数物理初值与固定参数映像的一般对应仍需具体布局证明。
+
 ## TwoThreadAdd 接入
 
 [NativeInputProof](../Kernels/TwoThreadAdd/NativeInputProof.lean)将三个实际64位指针的24个 little-endian host 字节接到原 PTX 的启动。证明新入口得到原 kernel，并原样复用原 Pre 下全称正确性、同一候选 Consistent/Complete 非空洞性和独立 Pre 可满足性。检查状态以 [validation.json](../validation.json) 为准，pending 为 true 时不能把目标当作通过。
+
+[NativeMemoryProof](../Kernels/TwoThreadAdd/NativeMemoryProof.lean)进一步把两组任意32位输入的实际 little-endian 字节接到同一入口。parameterBase 只从实际24个 host 参数字节填充参数物理区，不预置 A/B；A/B 由通用设备输入转换经原布局分别进入原 allocation0/1，输出和其他初值任意保留。证明量化任意原合法指针布局和任意两组32位输入，在原 noWrap/aligned/disjoint 条件下推导原 Pre 的参数/inputA/inputB 三类字节条件，再复用原全称正确性及同候选 Consistent/Complete 非空洞性。native_pre_satisfiable 另给任意输入都有合法布局的启动。原 PTX、原 Pre/Post、普通数据 Oracle 和22项约束都没有改变。
+
+这是 TwoThreadAdd 的实际参数+设备字节到原规约闭环，不是所有 Kernel 的完整原生输入认证，也不证明 CUDA 驱动的实际地址窗口或 constant-bank 选址。
 
 该 Kernel 的[独立编译器参考](../Kernels/TwoThreadAdd/NativeABI/README.md)使用当前相同 kernel.ptx、已存在的 CUDA13.2 V13.2.78 ptxas 和 sm_80。ELF 元数据实际给出三个8字节参数、偏移0/8/16及总长24，与源 relocation 布局一致。没有 GPU 执行；本次二进制的 constant-bank base0x160 与参数区偏移是不同概念。它不证明所有编译器、驱动或规范 CUDA13.4.2 的 ABI。
 
 ## 未完成
 
-initial 仍是模型的初始字节图；本接口不自动转换整个设备内存或覆盖初始图。使用具体 Kernel 的证明时仍需满足其原有 Pre，包括参数初始字节与固定输入映像的对应。TwoThreadAdd 的 native 证明保持原 Pre，并不增加正确 Oracle 或参数值假设。
+initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd 已从实际参数和设备输入字节推导原 Pre；其他 Kernel 仍使用其原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
 
 
 原生缓冲区适配不等于完整 ABI/编译器对应。驱动提供的实际 relocation、generic 指针窗口、constant-bank 及多模块生命周期仍需对应；结构体 raw buffer 的有限浮点字段已有显式类型/布局入口；调用方字段说明与真实 host ABI 的对应、任意位重解释仍需验证。原生 tensor-map 编码、设备更新及跨启动缓存历史仍是独立未完成项。既有10个 Kernel 的逻辑输入映像和原规约没有被该可选入口替换或加强。

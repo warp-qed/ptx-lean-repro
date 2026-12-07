@@ -2511,16 +2511,23 @@
         "Common/PTX/NativeFloatInput.lean",
         "Frontend/NativeParameters.lean"
       ],
-      "implementation": "same_native_parameter_API_with_checked_explicit_raw_structure_float_fields_and_immutable_fixed_reader",
+      "implementation": "same_parameter_source_entry_plus_checked_global_input_regions_and_TwoThreadAdd_original_Pre_byte_bridge",
       "connected_to_source_launch": true,
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "semantic_review": "Finite typed slots and source-bounded raw-structure float metadata normalize actual host bytes; general source-launch sound proof covers any checked metadata. Original TwoThreadAdd native certificate rechecked at unchanged original Pre; whole native ABI/bit-layout faithfulness remains partial.",
+      "semantic_review": "Actual finite/raw native device input buffers checked for width,allocation,field and physical-key uniqueness then initialize supplied regions of original I,framing arbitrary base elsewhere. Combined source entry unchanged. TwoThreadAdd parameterBase derives parameter bytes from actual host image and device adapter derives inputA/inputB,proving original Pre at every original legal pointer layout; original universal correctness and joint nonvacuity reused without strengthening.",
       "known_limitations": [
-        "Host field type/offset metadata is supplied by caller and checked for source bounds,not inferred or proved from C/C++ compiler ABI.",
-        "Only finite floating inputs become exact reals; no IEEE arithmetic,arbitrary mixed bit reinterpretation or native encoding of computed real outputs.",
-        "Source relocation,initial native device map,generic window,constant-bank,tensor-map decoding and mutable cross-launch history remain open."
+        "Host float field metadata and actual compiler ABI require external correspondence.",
+        "Global buffer addresses are explicit state-space virtual addresses; CUDA generic-pointer/driver layout/constant-bank correspondence remains open.",
+        "Other Kernel native input migration,arbitrary mixed bit views,nonfinite/TF32 encodings,tensor-map encoding and mutable cross-launch history remain open."
+      ],
+      "correspondence_evidence": [
+        "Frontend/NativeMemory.lean",
+        "Frontend/NativeMemoryRules.lean",
+        "Frontend/NativeLaunch.lean",
+        "Tests/Frontend/NativeMemory.lean",
+        "Kernels/TwoThreadAdd/NativeMemoryProof.lean"
       ]
     }
   ],
@@ -2534,18 +2541,23 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T21:22:51.519093+00:00",
+  "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
       "source": "Kernels/TwoThreadAdd/NativeInputProof.lean",
       "checked": true,
-      "checked_at_utc": "2026-12-07T21:22:51.519093+00:00",
+      "checked_at_utc": "2026-12-07T21:51:56.762324+00:00",
       "same_original_launch": true,
       "original_Pre_universal_correctness": true,
       "original_Pre_joint_nonvacuity": true,
       "original_Pre_satisfiable": true,
-      "compiler_layout_reference_only": "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json"
+      "compiler_layout_reference_only": "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json",
+      "device_input_source": "Kernels/TwoThreadAdd/NativeMemoryProof.lean",
+      "actual_bytes_derive_original_Pre": true,
+      "all_original_legal_pointer_layouts": true,
+      "record": "References/twothreadadd-native-memory-check.json",
+      "driver_or_full_native_ABI_certified": false
     }
   }
 }
