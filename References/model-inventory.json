@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ActualOperationCausalityCorrespondence",
         "Common.PTX.ActualRaceCoherenceCorrespondence",
         "Common.PTX.OrdinaryFenceEventRules",
         "Tests.Frontend.OrdinaryDirectionalFence",
@@ -1483,7 +1484,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "c96c91d7be3022e2749810ce26f6350eb786afd93a66385250f4fc0c04791d53",
+      "source_sha256": "023bf00c6c7c67b13c76753c150feb341b38ae77e903905cfff6d893d57dc8ad",
       "runtime_root_reachable": false
     },
     {
@@ -1591,6 +1592,15 @@
         "Common.PTX.OrdinaryInputRules"
       ],
       "source_sha256": "926992f381028b273661602f06265a109636582a09617d49dec5c00e6396a79b",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ActualOperationCausalityCorrespondence",
+      "path": "Common/PTX/ActualOperationCausalityCorrespondence.lean",
+      "imports": [
+        "Common.PTX.OperationAddressMemorySpecification"
+      ],
+      "source_sha256": "7d44eebf2d3d73b2ea47cc51259e710400ec25d545d9951e21ca43d58b00eba7",
       "runtime_root_reachable": false
     },
     {
@@ -3012,6 +3022,34 @@
         "Common.PTX.RunEventRules"
       ],
       "source_sha256": "161082df8b271b1f6a1f4a758adc0b884b529cbd07974fd96537443758874655",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.OperationAddressMemorySpecification",
+      "path": "Common/PTX/OperationAddressMemorySpecification.lean",
+      "imports": [
+        "Common.PTX.OperationCausalitySpecification"
+      ],
+      "source_sha256": "bd52444fe64bbeeb019b2a7faceddf7c20ffcc6801b23844bdb746373d3cb288",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.OperationCausalitySpecification",
+      "path": "Common/PTX/OperationCausalitySpecification.lean",
+      "imports": [
+        "Common.PTX.OperationProxyAddressSpecification"
+      ],
+      "source_sha256": "e529fbc7f96618f7ae1b4ca024f26e4f95ff5a8911be983a3d99de8f3436c23a",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.OperationProxyAddressSpecification",
+      "path": "Common/PTX/OperationProxyAddressSpecification.lean",
+      "imports": [
+        "Common.PTX.ActualRaceCoherenceCorrespondence",
+        "Common.PTX.BidirectionalProxySpecification"
+      ],
+      "source_sha256": "54fb4ec40c72935a1863b965a63af1bcb5bb623931cb43e4e240221a6020b05f",
       "runtime_root_reachable": false
     },
     {

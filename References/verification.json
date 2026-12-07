@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_all_opcode_width_shape_and_general_guarded_memory_comparison",
+  "status": "passed_complete_current_operation_address_causality_and_guarded_memory_connection",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T23:28:17.919506+00:00",
-  "scope": "Actual ALL-Opcode event provenance now derives every write facet≤16B and every tensormap event read-only128B,then propagates through the SAME step/tick/run,all thread prefixes/concatenation and existing observation event classification. Thus arbitrary actual ObservedExecution graphs satisfy UniformConflictsAvoidTensorMap without Pre,Consistent,Complete,Oracle-correctness,opcode-subset or injective-layout assumptions. Actual uniform races and both taint cases are equivalent to the explicit ByteUnionCause operation comparison;read-source,value and coherence-race laws are jointly equivalent under the SAME original noMixedSizeRace guard. CandidateConstraints/Consistent expose this with their SAME accepted witness and no external shape obligation. Independent full ISA operation causality,projected nonuniform mixed-size applicability,whole memory bundle and directional publication/native history correspondence remain incomplete. Runtime,admission,22constraints,Kernel PTX/Pre/Post and async protocols unchanged. All11 original portable/composition and native certificate source closures unchanged;successful exact-source artifacts reused,current full-project theorem Audit passed. Existing23frontend case source/import closures unchanged and not rerun;no new async program,Observer result or existence witness,coldcheck_all or GPU/compiler run.",
+  "checked_at_utc": "2026-12-07T23:48:42.887686+00:00",
+  "scope": "All current integrated causality routes now have an operation-address presentation defined without byte cause/ByteUnionCause/runtime byte-Cause helpers:primitive virtual accesses,physical aliasing,9bidirectional/alias paths,directional release/acquire ranges,API and every bulk/copy/WGMMA/descriptor completion route,plus optional Observation prefix. Two-way correspondence to the actual complete byte-cause projection is proved using actual fence/operation validity,automatically derived for arbitrary ObservedExecution with no Pre/Consistent/Complete/Oracle/subset assumptions. Actual uniform race,both taint cases and same-rf/co guarded source/value/coherence-race bundle connected to SAME accepted CandidateConstraints/Consistent witness. Original byte noMixed guard implies operation-address guard;reverse remains UNPROVED and original runtime guard retained. This certifies full-current-model address/projection correspondence,not independent validation of every primitive protocol against ISA. Whole memory bundle,reverse nonuniform applicability,directional publication/alias/native history and necessary forms remain open. No runtime/admission/22constraint/Kernel PTX/Pre/Post/async changes. All11original portable/composition+native certificate closures unchanged;exact-source positive artifacts reused and current all-project Audit passed. Existing frontend23case sources/dependencies unchanged,not rerun;no new async test program,Observer result/existence witness,GPU/compiler run or coldcheck_all.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 25199,
+    "project_theorems_axiom_audited": 25225,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,11 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Common/PTX/ActualRaceCoherenceCorrespondence.lean",
+      "Common/PTX/OperationAddressMemorySpecification.lean",
+      "Common/PTX/ActualOperationCausalityCorrespondence.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1486,
+    "verified_exact_source_modules_reused": 1489,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,16 +36,12 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/TensorMapConflictShape.lean",
-      "Common/PTX/ScalarMemoryWidthRules.lean",
-      "Common/PTX/VectorMemoryWidthRules.lean",
-      "Common/PTX/AtomicCopyMemoryWidthRules.lean",
-      "Common/PTX/CollectiveMemoryWidthRules.lean",
-      "Common/PTX/UnifiedMemoryWidthRules.lean",
-      "Common/PTX/GraphMemoryWidthRules.lean",
-      "Common/PTX/ActualRaceCoherenceCorrespondence.lean"
+      "Common/PTX/OperationProxyAddressSpecification.lean",
+      "Common/PTX/OperationCausalitySpecification.lean",
+      "Common/PTX/OperationAddressMemorySpecification.lean",
+      "Common/PTX/ActualOperationCausalityCorrespondence.lean"
     ],
-    "affected_dependency_check": "New all-Opcode width preservation,whole actual graph shape,uniform race/taint and guarded joint three-law comparison checked;current all-project Audit replayed. Original10Kernel+actualMoE/native certificate source closures unchanged,not freshly recompiled."
+    "affected_dependency_check": "Primitive operation-address proxy guards/9paths,all10integrated route families,whole cause projection and actual same-candidate guarded memory comparison checked;current all-project Audit replayed. Original10Kernel+actualMoE/native and frontend source closures unchanged,not freshly recompiled or rerun."
   },
   "frontend": {
     "status": "passed",
@@ -174,7 +171,8 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "c96c91d7be3022e2749810ce26f6350eb786afd93a66385250f4fc0c04791d53",
+    "Audit.lean": "023bf00c6c7c67b13c76753c150feb341b38ae77e903905cfff6d893d57dc8ad",
+    "Common/PTX/ActualOperationCausalityCorrespondence.lean": "7d44eebf2d3d73b2ea47cc51259e710400ec25d545d9951e21ca43d58b00eba7",
     "Common/PTX/ActualRaceCoherenceCorrespondence.lean": "7dbd65fb32faca9284ccbd9cf583c05605d4802e40a381c986c99e19ffef601e",
     "Common/PTX/Admission.lean": "0ec9879f4c37b745dfff1afcc84cf03825cc188c3589f1aeff078f7e1ae3e9c6",
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
@@ -207,6 +205,9 @@
     "Common/PTX/MmaMachine.lean": "076c9af380ad2eca9bc443eecf7b81d6298b5fd72b521c42a3e8f548f2ad7b98",
     "Common/PTX/NativeFloatInput.lean": "4ff132870aba280174c4d938120dc8ba3e77f8c36b7234723c0f484916aaa058",
     "Common/PTX/ObservationIntervalRules.lean": "b1f0c193861c1a08edc14e8fc64b28699d528e573b1a7b70477043826d8a8454",
+    "Common/PTX/OperationAddressMemorySpecification.lean": "bd52444fe64bbeeb019b2a7faceddf7c20ffcc6801b23844bdb746373d3cb288",
+    "Common/PTX/OperationCausalitySpecification.lean": "e529fbc7f96618f7ae1b4ca024f26e4f95ff5a8911be983a3d99de8f3436c23a",
+    "Common/PTX/OperationProxyAddressSpecification.lean": "54fb4ec40c72935a1863b965a63af1bcb5bb623931cb43e4e240221a6020b05f",
     "Common/PTX/Ordering.lean": "1f9cb73b02df1d36366263125728939ea50497ea502f637af1aafb27a6fab25e",
     "Common/PTX/OrdinaryFenceEventRules.lean": "1ae2d730ec183ded073ccad75530c96df91039025fdbb2095a3cb4b974544fa9",
     "Common/PTX/OrdinaryRaceCorrespondence.lean": "43fe70a47f6cf484704849d4041ba35fba2779c53a5dbe886c717c322d4c25b7",
@@ -230,8 +231,9 @@
     "Common/PTX/VectorComponentProvenance.lean": "93a1f24d078548058dfb34244feb128b190f78356f1c33ef1551c9e8d97f543d",
     "Common/PTX/VectorMemory.lean": "4bc798d5507aa5d737bdad78bb7f3157f383ec8adbf332c22ed96544c9f6392e",
     "Common/PTX/VectorMemoryWidthRules.lean": "d6e9099c80e4d336ccb3f035eaf7ab6fa73291a8eaaff63dbf4f713af744d689",
-    "Docs/CONFLICT_CORRESPONDENCE.md": "d5743bb59a55db0bf6a60cef602506f62cf5933b3acb12e74557eb3789cc3aeb",
+    "Docs/CONFLICT_CORRESPONDENCE.md": "61109300e55be4eb1b9c342e5297931607bbbd3a5a6c9dfcfd4ac28683a23ea9",
     "Docs/INTEGER16.md": "82159e4d340d4743ad6a1401caa8b5f8a9c0a33e8f38effa2bd626e2187a8ec0",
+    "Docs/OPERATION_CAUSALITY.md": "6b12356c88ff61687ef539e1a0ff129e9ebd21df2402974aeb1a71c5267b8265",
     "Docs/ORDINARY_FENCES.md": "08d6c397a0cf9427ecfa70f7e90a55db37c9ee176ff68b677778049d41082681",
     "Frontend.lean": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
     "Frontend/Fence.lean": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
@@ -697,5 +699,35 @@
     "runtime_or_async_protocol_changed": false,
     "new_async_program_Observer_output_or_existence_proof": false,
     "scope": "Represented actual event inventory only;not all PTX forms or independent whole ISA operation-cause correspondence."
+  },
+  "complete_current_operation_address_causality": {
+    "sources": [
+      "Common/PTX/OperationProxyAddressSpecification.lean",
+      "Common/PTX/OperationCausalitySpecification.lean",
+      "Common/PTX/OperationAddressMemorySpecification.lean",
+      "Common/PTX/ActualOperationCausalityCorrespondence.lean"
+    ],
+    "independent_of_byte_cause_in_definitions": true,
+    "source_guard": "PTX.Model.ExecutionGraph.SourceProxyFenceAtAddress",
+    "destination_guard": "PTX.Model.ExecutionGraph.DestinationProxyFenceAtAddress",
+    "operation_paths": "PTX.Model.ExecutionGraph.OperationProxyPath",
+    "all_integrated_routes": "PTX.Model.ExecutionGraph.OperationPreservedRoute",
+    "operation_cause": "PTX.Model.ExecutionGraph.OperationCausalitySpecification",
+    "all10_route_families_included": true,
+    "physical_alias_and_virtual_range_guards_preserved": true,
+    "whole_projection_iff": "PTX.Model.ExecutionGraph.operation_causality_projection_iff",
+    "actual_projection_iff": "PTX.Model.ObservedExecution.graph_operation_causality_iff",
+    "actual_uniform_race": "PTX.Model.ObservedExecution.graph_uniform_dataRace_iff_address_operation_race",
+    "actual_both_taint_cases": "PTX.Model.ObservedExecution.graph_tainted_iff_address_operation_taint",
+    "actual_joint_memory_laws": "PTX.Model.ObservedExecution.graph_read_value_coherence_race_iff_address_specifications",
+    "same_candidate": "PTX.Model.CandidateConstraints.address_operation_read_value_coherence",
+    "same_unified_consistent": "PTX.Model.Consistent.address_operation_read_value_coherence",
+    "original_noMixedSizeRace_guard_preserved": true,
+    "guard_direction_proved": "PTX.Model.ObservedExecution.graph_noMixedSizeRace_implies_address_operation_guard",
+    "reverse_guard_equivalence_proved": false,
+    "scope": "Complete currently integrated operation-address/byte projection comparison;primitive protocol/metadata predicates reused compositionally and not all independently certified against ISA.",
+    "independent_full_ISA_protocol_validation_complete": false,
+    "runtime_admission_constraints_Kernel_Pre_Post_or_async_changed": false,
+    "new_async_program_Observer_output_or_existence_witness": false
   }
 }

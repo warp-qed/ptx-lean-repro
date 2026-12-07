@@ -218,7 +218,7 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "All actual Opcode/step/run/graph event widths derive UniformConflictsAvoidTensorMap with no Pre,Oracle,Complete,Consistent or subset assumptions. Actual uniform race and both taint cases equivalent to explicit ByteUnionCause comparison;source,value,coherence-race jointly compared under SAME original noMixedSizeRace guard and SAME accepted CandidateConstraints/Consistent witness. Independent ISA cause,nonuniform projected guard and whole memory correspondence remain open.",
+      "semantic_review": "Actual all-Opcode width shape derives uniform conflict tensor-map exclusion. Uniform race and both taint cases correspond to explicit operation-address causality;source/value/coherence-race jointly compared with SAME rf/co/protocol witness and ORIGINAL noMixed guard,connected accepted Consistent. Only original guard=>operation guard proved;reverse,full ISA primitive protocol and whole memory bundle correspondence remain open.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -251,7 +251,11 @@
         "Common/PTX/CollectiveMemoryWidthRules.lean",
         "Common/PTX/UnifiedMemoryWidthRules.lean",
         "Common/PTX/GraphMemoryWidthRules.lean",
-        "Common/PTX/ActualRaceCoherenceCorrespondence.lean"
+        "Common/PTX/ActualRaceCoherenceCorrespondence.lean",
+        "Common/PTX/OperationProxyAddressSpecification.lean",
+        "Common/PTX/OperationCausalitySpecification.lean",
+        "Common/PTX/OperationAddressMemorySpecification.lean",
+        "Common/PTX/ActualOperationCausalityCorrespondence.lean"
       ]
     },
     {
@@ -339,12 +343,18 @@
     {
       "name": "base and proxy-preserved causality",
       "implementation": "partial",
-      "semantic_review": "pending",
+      "semantic_review": "All existing explicit bidirectional/alias,directional,API and implicit completion propagation routes stated at primitive virtual addresses with physical aliases and actual scope/wait/identity guards;full current operation-address cause iff complete byte cause projection. Arbitrary actual graphs derive validity. This does not independently certify every primitive protocol against ISA;reverse mixed-size applicability and whole memory correspondence remain open.",
       "module": "Common/PTX/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": true
+      "connected_to_consistent": true,
+      "correspondence_evidence": [
+        "Common/PTX/OperationProxyAddressSpecification.lean",
+        "Common/PTX/OperationCausalitySpecification.lean",
+        "Common/PTX/OperationAddressMemorySpecification.lean",
+        "Common/PTX/ActualOperationCausalityCorrespondence.lean"
+      ]
     },
     {
       "name": "proxy and alias fences",
@@ -2566,7 +2576,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T23:28:17.919506+00:00",
+  "checked_at_utc": "2026-12-07T23:48:42.887686+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

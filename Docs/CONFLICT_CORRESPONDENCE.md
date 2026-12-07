@@ -125,6 +125,10 @@ proxy = tensormap ⇒ 存在128B read，且 write = none
 
 这些结论覆盖当前已表示的实际事件来源，没有扩大指令准入，也不证明 ByteUnionCause 就是独立的完整 ISA 操作因果关系。未来新增更宽写入或新的 tensor-map 事件来源时，需要重新证明相应实际事件性质，不能把当前宽度结论变成静默拒绝新形式的模型规则。
 
+## 操作地址表达
+
+[操作因果对应](OPERATION_CAUSALITY.md)已经将当前全部显式/方向性/API/完成路线及 Observation 前缀写成无字节 cause 参数的 OperationCausalitySpecification，并与完整实际 cause 的操作投影双向对应。定义直接保留虚拟地址、物理别名及真实协议条件；实际 ObservedExecution 不需外部合法性假设。统一大小 race、两类 taint 和同一候选的三项联合内存比较已连接该表达，原 noMixedSizeRace 保护保持。此结果不认证全部基本协议与 ISA 的独立对应；操作级 mixed-size 保护目前只有原字节保护推出它的方向，不能替换原模型保护。
+
 ## 未完成边界
 
 当前认证了 conflict 表示、全部当前 Opcode/实际图的合法性/映射及宽度接入，以及统一大小 race、两类 taint 和三项联合约束与显式操作投影的比较；完整独立 ISA race/taint/cause 对应仍未认证。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。
