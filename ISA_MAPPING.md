@@ -54,3 +54,5 @@
 固定入口tensor-map顺序支持条件和实际Hopper来源证明见[协议复核](References/reviews/sequential-entry-tensormap-protocol.md)；同步/协议源码声明类型见[类型复核](References/reviews/protocol-source-register-types.md)。完整论文模型及作者源码身份仍未认证。
 
 .ptr入口属性已连接实际host参数slot读取、地址空间/owner及对齐检查，见[启动指针ABI复核](References/reviews/runtime-pointer-abi.md)。这不构成完整物理ABI/硬件认证。
+
+普通generic虚拟别名的alias-fence路径与原因果公理的陈旧读取拒绝见[因果复核](References/reviews/generic-alias-causality.md)。此项修正computed cause，保留原22项约束字段与全部异步规则路径；不能声称整个一致性谓词含义未变。

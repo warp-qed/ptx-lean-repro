@@ -2,8 +2,8 @@
   "schema_version": 5,
   "host": "hina",
   "status": "passed_whole_source_and_axiom_audit",
-  "updated_at_utc": "2026-12-07T08:28:18.959568+00:00",
-  "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+  "updated_at_utc": "2026-12-07T09:17:33.177467+00:00",
+  "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
   "lean_version": "4.35.0",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -30,13 +30,13 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/twothreadadd-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "SimpleMegakernel": {
@@ -47,13 +47,13 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/simplemegakernel-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "Elementwise": {
@@ -64,13 +64,13 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/elementwise-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "ScalarMatmul": {
@@ -88,13 +88,13 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/scalarmatmul-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "FlashAttention": {
@@ -108,13 +108,13 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/flashattention-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "MoERouting": {
@@ -128,14 +128,14 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moerouting-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00"
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00"
     },
     "MoEExperts": {
       "model": "Kernels/MoEExperts/Kernel.lean",
@@ -148,14 +148,14 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moeexperts-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00"
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00"
     },
     "MoECombine": {
       "model": "Kernels/MoECombine/Kernel.lean",
@@ -168,14 +168,14 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moecombine-direct-parameter-check.json",
-      "whole_source_regression_stage": 2141,
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00"
+      "whole_source_regression_stage": 2144,
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00"
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -186,11 +186,11 @@
       "checked": true,
       "current_tree_revalidation_pending": false,
       "record": "References/ampere-direct-parameter-check.json",
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "complete_paper_semantic_correspondence_certified": false,
-      "whole_source_regression_stage": 2141,
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "whole_source_regression_stage": 2144,
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "full_regression_receipt": "References/fixed-input-cold-audit.json"
     },
     "HopperMatmulParam": {
@@ -201,12 +201,12 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
       "record": "References/hopperparam-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
-      "last_revalidated_at_utc": "2026-12-07T08:26:22.022956+00:00",
+      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
       "current_tree_revalidation_pending": false,
-      "whole_source_regression_stage": 2141,
+      "whole_source_regression_stage": 2144,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "complete_paper_semantic_correspondence_certified": false,
       "author_source_identity_verified": false
@@ -226,7 +226,7 @@
       "MoECombine"
     ],
     "checked": true,
-    "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+    "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
     "counted_as_additional_kernel": false,
     "actual_predecessor_observe_handoff": true,
     "private_parameter_abi_bytes": [
@@ -237,10 +237,10 @@
     "same_original_22_constraints_each_stage": true,
     "complete_paper_semantic_correspondence_certified": false,
     "current_tree_revalidation_pending": false,
-    "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+    "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "whole_source_regression_stage": 2141,
+    "whole_source_regression_stage": 2144,
     "full_regression_receipt": "References/fixed-input-cold-audit.json"
   },
   "parameter_semantics": {
@@ -262,10 +262,10 @@
     "validation_record": "References/fixed-input-cold-audit.json"
   },
   "source_audit": {
-    "stage": 2141,
+    "stage": 2144,
     "rc": 0,
-    "checked_at_utc": "2026-12-07T08:28:18.959568+00:00",
-    "scope": "Current pinned parser/generated ASTs/all11portable current-source certificates; unchanged Python/PTX fixture evidence retained."
+    "checked_at_utc": "2026-12-07T09:17:33.177467+00:00",
+    "scope": "Current pinned parser/generated ASTs/all11portable current-source certificates; unchanged Python/PTX fixtures retained."
   },
   "axioms_allowed": [
     "propext",
@@ -277,22 +277,22 @@
     "lean_threads": 1,
     "virtual_memory_MiB": 16384
   },
-  "checked_scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
+  "checked_scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
   "paper_correspondence": {
     "author_source_identity": false,
     "full_review": "pending",
     "IEEE_rounding": "outside paper real-number abstraction"
   },
   "whole_source_regression": {
-    "stage": 2141,
+    "stage": 2144,
     "rc": 0,
-    "finished_at_utc": "2026-12-07T08:26:22.022956+00:00",
+    "finished_at_utc": "2026-12-07T09:11:54.809724+00:00",
     "cold_project_base_stage": 1616,
     "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
     "own_project_cache_fallback": false,
-    "current_project_Lean_modules": 1762,
-    "preserved_test_modules": 84,
-    "compiled_terminal_modules": 13,
+    "current_project_Lean_modules": 1763,
+    "preserved_test_modules": 85,
+    "compiled_terminal_modules": 1490,
     "full_audit_all_project_theorems": true,
     "exhaustive_all_module_axiom_audit": {
       "unapproved_axioms": [],
@@ -302,8 +302,8 @@
         "Quot.sound"
       ]
     },
-    "terminal_receipt_sha256": "1ab6578ce245ec0c29128b62d435689501397950e92a9d97d6faf3ec7b6c6a6d",
-    "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified."
+    "terminal_receipt_sha256": "39472217205e4f156cd38e42d75d3378cd43607a282b8f964ee4eb18e9ac7eef",
+    "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified."
   },
   "portable_audit_record": "References/fixed-input-cold-audit.json",
   "project_record": "References/direct-parameter-project-check.json",
@@ -328,11 +328,10 @@
     "copy_completion_phase_binding": true
   },
   "frontend_fixture_reuse": {
-    "baseline_commit": "4ed341e777ad000f9589a36af67b6f6fb0876023",
-    "baseline_record": "References/direct-parameter-project-check.json at baseline commit",
+    "baseline_commit": "e03bcf12518cc2cc32dee5766da32ae816d75737",
     "unchanged_Python_and_PTX_sources": true,
     "source_export_fixture_suite_replayed": false,
-    "reason": "Parser/exporter/fixture/PTX sources unchanged. All changed Lean source validators, paired whole-entry checks and every current source/kernel proof checked."
+    "reason": "Parser/exporter/fixture/PTX sources unchanged; full current Lean source and semantic regression checked."
   },
   "HopperParam_original_matrix_Post": true,
   "HopperParam_per_Pre_joint_witness": true,
@@ -342,5 +341,6 @@
   "real_conversion_and_matrix_source_types_record": "References/real-conversion-and-matrix-source-types-check.json",
   "sequential_entry_tensormap_protocol_record": "References/sequential-entry-tensormap-protocol-check.json",
   "protocol_source_register_types_record": "References/protocol-source-register-types-check.json",
-  "runtime_pointer_abi_record": "References/runtime-pointer-abi-check.json"
+  "runtime_pointer_abi_record": "References/runtime-pointer-abi-check.json",
+  "generic_alias_causality_record": "References/generic-alias-causality-check.json"
 }

@@ -112,15 +112,16 @@ def directionalProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
     g.directionalProxyAliasPath base x release acquire ax ay ∧ base acquire y
 
 
-/-- §8.9.5 proxy preservation for bidirectional, byte-covered fences. The three
-generic-leg cases each allow an optional alias-fence path; together with the
-two direct cases they correspond to the eight paths in the mixed-proxy model.
+/-- §8.9.5 proxy preservation for byte-covered proxy and alias fences.
+Every generic segment, including generic-to-generic, retains its actual
+alias-fence requirement when virtual addresses differ. The explicit base
+endpoint condition is kept; byte causality is not made transitive.
 Protocol-supplied implicit proxy bridges are added by the async layer. -/
 def bidirectionalProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (x y : Nat) : Prop :=
   ∃ ax ay px py, g.accessesAddress x ax b ∧ g.accessesAddress y ay b ∧
     g.memoryProxy x px ∧ g.memoryProxy y py ∧
-    ((ax = ay ∧ px = .generic ∧ py = .generic ∧ base x y) ∨
+    ((g.genericProxyLeg base x y ax ay ∧ px = .generic ∧ py = .generic ∧ base x y) ∨
      (ax = ay ∧ px = py ∧ g.sameCTA x y ∧ base x y) ∨
      (py = .generic ∧ ∃ f, g.sourceProxyBridge base b x f px ∧
        g.genericProxyLeg base f y ax ay) ∨
@@ -158,13 +159,39 @@ def causeForBase (g : ExecutionGraph Byte) (base : Rel Nat)
   g.proxyPreservedBaseFor base b x y ∨
     ∃ z, g.toByteGraph.Observation g.po x z ∧ g.proxyPreservedBaseFor base b z y
 
+/-- PTX9.4 §8.9.5: a generic-to-generic alias path needs the actual
+alias fence between the endpoints. The base-order premise remains explicit
+even for an arbitrary supplied relation; no causality transitivity is added. -/
+theorem generic_alias_proxy_preserved_base (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x fence y : Nat) (ax ay : ByteAddress)
+    (hx : g.accessesAddress x ax b) (hy : g.accessesAddress y ay b)
+    (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
+    (event : Event Byte) (here : g.event? fence=some event) (kind : event.kind=.aliasFence)
+    (before : base x fence) (after : base fence y) (ordered : base x y) :
+    g.bidirectionalProxyPreservedBase base b x y :=
+  ⟨ax,ay,.generic,.generic,hx,hy,hpx,hpy,
+    Or.inl ⟨Or.inr ⟨fence,event,here,kind,before,after⟩,rfl,rfl,ordered⟩⟩
+
+theorem generic_alias_cause_for_base (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x fence y : Nat) (ax ay : ByteAddress)
+    (hx : g.accessesAddress x ax b) (hy : g.accessesAddress y ay b)
+    (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
+    (event : Event Byte) (here : g.event? fence=some event) (kind : event.kind=.aliasFence)
+    (before : base x fence) (after : base fence y) (ordered : base x y) :
+    g.causeForBase base b x y :=
+  Or.inl (Or.inl (Or.inl (g.generic_alias_proxy_preserved_base base b x fence y ax ay
+    hx hy hpx hpy event here kind before after ordered)))
+
+#print axioms generic_alias_proxy_preserved_base
+#print axioms generic_alias_cause_for_base
+
 theorem generic_cause_for_base (g : ExecutionGraph Byte) (base : Rel Nat)
     (b : PhysicalByte) (x y : Nat) (a : ByteAddress)
     (hx : g.accessesAddress x a b) (hy : g.accessesAddress y a b)
     (hpx : g.memoryProxy x .generic) (hpy : g.memoryProxy y .generic)
     (hbase : base x y) : g.causeForBase base b x y := by
   exact Or.inl (Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
-    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩))
+    Or.inl ⟨Or.inl ⟨rfl,hbase⟩, rfl, rfl, hbase⟩⟩))
 
 def ordinaryProxyPreservedBase (g : ExecutionGraph Byte) (matching : BarrierMatching)
     (b : PhysicalByte) : Rel Nat :=
@@ -187,7 +214,7 @@ theorem generic_cause_from_base (g : ExecutionGraph Byte)
     (hbase : g.ordinaryBaseCausality matching x y) :
     g.ordinaryCause matching b x y := by
   exact Or.inl (Or.inl (Or.inl ⟨a, a, .generic, .generic, hx, hy, hpx, hpy,
-    Or.inl ⟨rfl, rfl, rfl, hbase⟩⟩))
+    Or.inl ⟨Or.inl ⟨rfl,hbase⟩, rfl, rfl, hbase⟩⟩))
 
 theorem generic_cause_from_barrier_chain (g : ExecutionGraph Byte)
     (matching : BarrierMatching) (b : PhysicalByte) (w arr ret r : Nat)
@@ -252,7 +279,7 @@ theorem bidirectionalProxyPreservedBase_mono (g : ExecutionGraph Byte)
   obtain ⟨ax, ay, px, py, hx, hy, hpx, hpy, hpath⟩ := h
   refine ⟨ax, ay, px, py, hx, hy, hpx, hpy, ?_⟩
   rcases hpath with h | h | h | h | h
-  · exact Or.inl ⟨h.1, h.2.1, h.2.2.1, hbase h.2.2.2⟩
+  · exact Or.inl ⟨g.genericProxyLeg_mono hbase h.1, h.2.1, h.2.2.1, hbase h.2.2.2⟩
   · exact Or.inr (Or.inl ⟨h.1, h.2.1, h.2.2.1, hbase h.2.2.2⟩)
   · obtain ⟨hp, f, hf, hleg⟩ := h
     exact Or.inr (Or.inr (Or.inl ⟨hp, f,

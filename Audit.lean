@@ -1,3 +1,4 @@
+import Tests.MemoryModel.GenericAlias
 import Frontend.RuntimePointers
 import Frontend.ProtocolRegisterTypes
 import Tests.Frontend.ProtocolRegisterTypes

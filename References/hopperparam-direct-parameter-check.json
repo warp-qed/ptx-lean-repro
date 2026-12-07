@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T08:26:22.022956+00:00",
+  "verified_at_utc": "2026-12-07T09:11:54.809724+00:00",
   "kernel": "HopperMatmulParam",
   "scope": "Original unified22 constraints, unchanged ordinary data Oracle and direct immutable entry inputs. All current source modules and theorem axioms checked. Independent application variants; full paper/ISA semantic correspondence remains uncertified.",
   "entry": "Kernels/HopperMatmulParam/Proof.lean",
@@ -150,7 +150,7 @@
     "Common/PTX/ProgramIdentityRules.lean": "338a685f0fd7d074a94c80ba939bb8789d3748392bcabb7fd26d625aa35987e8",
     "Common/PTX/ProxyFenceMachine.lean": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
     "Common/PTX/ProxyFenceUnifiedFrameRules.lean": "2493e26fdb7b14e5cf1c5da2428f69b406f617d9899b6bfbc447c12d5f69e1c6",
-    "Common/PTX/ProxyOrdering.lean": "4d73509f55cc30884b8863c68eadaee4de1734e3d5492a75dd753312968010cb",
+    "Common/PTX/ProxyOrdering.lean": "3afe23b54fdc3b5bb306784060fdccd4acc24009cb969d2dd14c52bf1fc6a117",
     "Common/PTX/ReadIntervalRules.lean": "ebd42bab31d0714b2c99cf49766c5ca4ac58893cf0bab73cb706608ab51f10e6",
     "Common/PTX/ReadWriteRaceRules.lean": "c72527597ed8b1e1229a63bcf766c11451fe8526b497d5a0ca9c555f947636b6",
     "Common/PTX/RealConversion.lean": "6629500a3f9ad061aef96f288cf6100dabf8e90584e08f980e38abaf3c121769",
@@ -783,8 +783,8 @@
     "Kernels/HopperMatmulParam/WriteSpaceProof.lean": "c3116cacd37a8cc3f2b1d9923dabb594e39c13f6e084812ad940bab2ef5108e8",
     "Kernels/HopperMatmulParam/kernel.ptx": "3b435c337f44d0c80a6ff9c21d1ceca75aedb78e16ca079b20b363ff28993cea"
   },
-  "terminal_check_stage": 2141,
-  "terminal_receipt_sha256": "1ab6578ce245ec0c29128b62d435689501397950e92a9d97d6faf3ec7b6c6a6d",
+  "terminal_check_stage": 2144,
+  "terminal_receipt_sha256": "39472217205e4f156cd38e42d75d3378cd43607a282b8f964ee4eb18e9ac7eef",
   "whole_model_complete": false,
   "semantic_faithfulness_certified": false,
   "author_source_identity_verified": false,

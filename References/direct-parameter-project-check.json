@@ -1,12 +1,12 @@
 {
   "status": "passed_whole_source_and_axiom_audit",
-  "verified_at_utc": "2026-12-07T08:26:22.022956+00:00",
-  "checked_at_utc": "2026-12-07T08:26:22.022956+00:00",
+  "verified_at_utc": "2026-12-07T09:11:54.809724+00:00",
+  "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
   "host": "hina",
   "lean_version": "4.35.0",
-  "scope": "Complete frozen-project Lean and all-project-theorem axiom audit after direct immutable-host runtime pointer ABI slot decoding, pointee-space/owner and alignment checks, retaining universal fixed-entry tensormap sequential capability and source declaration-family validation. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/runtime ABI/hardware/source identity remain uncertified.",
-  "current_project_Lean_modules": 1762,
-  "preserved_test_modules": 84,
+  "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+  "current_project_Lean_modules": 1763,
+  "preserved_test_modules": 85,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -21,8 +21,8 @@
   "Hopper_per_Pre_joint_witness": false,
   "HopperParam_Complete_run_decomposition": true,
   "HopperParam_execution_existence": true,
-  "terminal_check_stage": 2141,
-  "terminal_receipt_sha256": "1ab6578ce245ec0c29128b62d435689501397950e92a9d97d6faf3ec7b6c6a6d",
+  "terminal_check_stage": 2144,
+  "terminal_receipt_sha256": "39472217205e4f156cd38e42d75d3378cd43607a282b8f964ee4eb18e9ac7eef",
   "cold_project_base_stage": 1616,
   "historical_private_artifacts_through1615_not_used": true,
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
@@ -31,9 +31,9 @@
   "paper_entry_points_total": 9,
   "additional_basic_kernel": "TwoThreadAdd",
   "current_tree_revalidation_pending": false,
-  "verified_baseline_commit": "4ed341e777ad000f9589a36af67b6f6fb0876023",
+  "verified_baseline_commit": "e03bcf12518cc2cc32dee5766da32ae816d75737",
   "source_sha256": {
-    "Audit.lean": "8fb3821c35bac03db3a0806c2eef752e1468460f17cd5f30c43d0d959e9a5160",
+    "Audit.lean": "2e567649de75a99471a36c564aad7cc613eaf3342a74241aa640263335bc32ce",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "926992f381028b273661602f06265a109636582a09617d49dec5c00e6396a79b",
@@ -178,7 +178,7 @@
     "Common/PTX/ProxyBasePathRules.lean": "5982c1b12bfcb6f4d77c648fb043bdfefd5e446a930d38c672efbc40c6da671a",
     "Common/PTX/ProxyFenceMachine.lean": "a1808c593e1ae15b4be883d8072c4d08622aef8332027e42a9f08677fc9f0c2b",
     "Common/PTX/ProxyFenceUnifiedFrameRules.lean": "2493e26fdb7b14e5cf1c5da2428f69b406f617d9899b6bfbc447c12d5f69e1c6",
-    "Common/PTX/ProxyOrdering.lean": "4d73509f55cc30884b8863c68eadaee4de1734e3d5492a75dd753312968010cb",
+    "Common/PTX/ProxyOrdering.lean": "3afe23b54fdc3b5bb306784060fdccd4acc24009cb969d2dd14c52bf1fc6a117",
     "Common/PTX/ReadIntervalRules.lean": "ebd42bab31d0714b2c99cf49766c5ca4ac58893cf0bab73cb706608ab51f10e6",
     "Common/PTX/ReadWriteRaceRules.lean": "c72527597ed8b1e1229a63bcf766c11451fe8526b497d5a0ca9c555f947636b6",
     "Common/PTX/RealConversion.lean": "6629500a3f9ad061aef96f288cf6100dabf8e90584e08f980e38abaf3c121769",
@@ -1791,6 +1791,7 @@
     "Tests/MemoryModel/BulkCompletion.lean": "7509a5fa805bd7d418fef8f93b8d2bc687154af84c7319472ec60a4323bd0620",
     "Tests/MemoryModel/Completion.lean": "388aee42370702530fc1a15160f32683f4c44df86fe4fd85c7c375c1a2e9df93",
     "Tests/MemoryModel/DirectionalProxy.lean": "fadb918b7aa3e9a4e83993037def3242a8cacadfe9996375bfc2e28756f9d05c",
+    "Tests/MemoryModel/GenericAlias.lean": "1a287909dc8b637e045cd2663b1200426c261f67eb06a70d4c12ace471a45fef",
     "Tests/MemoryModel/MBarrierForms.lean": "72f3b0a9b653b0a484bd16202f27c675a697344c6c1dc372a401c605d172cc19",
     "Tests/MemoryModel/OrdinarySpaces.lean": "7b12f5da9116e4f341f3d6290fb57c8789686ca64737cbfbd53b4cb619b79f6c",
     "Tests/MemoryModel/ParameterAddress.lean": "580787cb361faeda8bf895987da69b2a670bf135dfc59a7852b70b8d5cbe1e58",
@@ -1809,10 +1810,10 @@
     "scripts/axiom_audit_suffix.lean": "050ebb441dad922507931f163774dc5dd184e362d67fd2e984e70e5a695d895c"
   },
   "source_audit": {
-    "stage": 2141,
+    "stage": 2144,
     "rc": 0,
-    "checked_at_utc": "2026-12-07T08:28:18.959568+00:00",
-    "scope": "Current pinned parser/generated ASTs/all11portable current-source certificates; unchanged Python/PTX fixture evidence retained."
+    "checked_at_utc": "2026-12-07T09:17:33.177467+00:00",
+    "scope": "Current pinned parser/generated ASTs/all11portable current-source certificates; unchanged Python/PTX fixtures retained."
   },
   "checker_unit_tests": {
     "rc": 0,
@@ -1821,14 +1822,7 @@
     "scope": "transitive closure, missing source, cycle, own cache exclusion and full Audit coverage"
   },
   "source_export_fixture_policy": "No Python parser/exporter change; final generated AST/pin gate runs once; no redundant22-fixture replay.",
-  "unchanged_constraint_and_protocol_sources_from_previous_main": [
-    "Common/PTX/Consistency.lean",
-    "Common/PTX/ComponentConsistency.lean",
-    "Common/PTX/MemoryAxioms.lean",
-    "Common/PTX/MBarrierProtocol.lean",
-    "Common/PTX/WgmmaProtocol.lean",
-    "Common/PTX/Sequential.lean"
-  ],
+  "unchanged_constraint_and_protocol_sources_from_previous_main": false,
   "python_source_sha256": {
     "Frontend/test_source_export.py": "461cf6774784b9731b5810f8e1310f3da13ce546d1cf99adb3c27d1928a02de9",
     "Frontend/audit_sources.py": "5719a4e8c2c695a9f79ec708873b39e2d580792ef7127dfea39bfca730c8a34b",
@@ -1860,5 +1854,15 @@
   "HopperParam_original_matrix_Post": true,
   "HopperParam_per_Pre_joint_witness": true,
   "paper_entry_point_scope": "Independent reconstructed computation roles; not author source or complete verification-scope identity.",
-  "historical_Hopper_global_descriptor_diagnostic_only": true
+  "historical_Hopper_global_descriptor_diagnostic_only": true,
+  "constraint_update": {
+    "changed": [
+      "Common/PTX/ProxyOrdering.lean"
+    ],
+    "same_22_constraint_fields": true,
+    "memory_axiom_definitions_unchanged": true,
+    "computed_generic_alias_cause_corrected": true,
+    "kernel_PTX_Pre_Post_unchanged": true,
+    "async_evaluator_and_completion_rule_definitions_unchanged": true
+  }
 }
