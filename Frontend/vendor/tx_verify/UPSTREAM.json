@@ -4,7 +4,7 @@
   "path": "Tools/parse_ptx.py",
   "license": "Apache-2.0",
   "sha256": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
-  "note": "Unmodified parser only. This is independent related work, not claimed as the original paper artifact.",
+  "note": "Original parser file unmodified. A separately hashed local module-initializer grouping extension is used by Frontend/export_source.py; related upstream work is not claimed as the original paper artifact.",
   "additional_files": [
     {
       "path": "Core/Source/Syntax.lean",
@@ -29,9 +29,9 @@
       "path": "Tools/export_lean.py",
       "derived_local_path": "Frontend/vendor/tx_verify/export_lean.py",
       "original_sha256": "539596fda08cb4cf88739545056bfa009b32384e6df435c10afdc606679522c5",
-      "sha256": "f21481467907947bfc0e861fb0afb248d9d9df06894e9761c9f2a6cb08e6ad50",
+      "sha256": "334566b63f4527819699523e14d99e7f357c0117c2776dab035f2a5af0585072",
       "modified": true,
-      "reused_parts": "operand/statement/module syntax serializer and chunking; adapted imports/license path, numeric generated definition names, namespace validation, Unicode and byte-preserving IO; removed upstream style-linter coupling"
+      "reused_parts": "operand/statement/module syntax serializer and chunking; adapted imports/license path, numeric generated definition names, namespace validation, Unicode and byte-preserving IO; removed upstream style-linter coupling; optional explicit parser injection for the separately recorded local module-storage syntax extension"
     },
     {
       "path": "Core/Source/Decode.lean",
@@ -39,6 +39,15 @@
       "original_sha256": "5e3bd5b0bd4575aee82ab514ab7a05b89ca8ff8de7aa16f5d281e077d5c6ab57",
       "modified": true,
       "reused_parts": "parameter token splitting, dotted pointer attributes, alignment and scalar/object parsing patterns; own records, scalar storage alignment, declaration order and nonunique layout validator; no execution model or ISA grammar"
+    }
+  ],
+  "local_extensions": [
+    {
+      "local_path": "Frontend/storage_parser.py",
+      "sha256": "2f8b85f5d065034cbddcd501b0c02af596340f5456919660426b40f48fc78e06",
+      "upstream_file_modified": false,
+      "base_parser_revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+      "scope": "module-level balanced initializer grouping/token restoration; original tokenizer/function/operand parser and validation reused unchanged"
     }
   ]
 }

@@ -10,7 +10,7 @@
 
 | 固定规范位置 | 当前形式与实现 | 代表检查 | 已知差异或未完成项 |
 | --- | --- | --- | --- |
-| §8.2、§8.3，字节与状态空间 | [Address](Common/PTX/Address.lean)、[Addressing](Common/PTX/Addressing.lean)、[Memory](Common/PTX/Memory.lean)：虚实地址、generic 窗口、空间所有者、对齐/范围/分配检查 | [OrdinarySpaces](Tests/MemoryModel/OrdinarySpaces.lean) | 普通访存/atom/cvta地址声明类型已检查；全架构地址转换/窗口及完整module/ABI验证未完成；通用cvta的global/const/local/sharedCTA/generic双向形式及参数逆转换已连接；cluster转换与完整模块storage声明仍拒绝。 |
+| §8.2、§8.3，字节与状态空间 | [Address](Common/PTX/Address.lean)、[Addressing](Common/PTX/Addressing.lean)、[Memory](Common/PTX/Memory.lean)：虚实地址、generic 窗口、空间所有者、对齐/范围/分配检查 | [OrdinarySpaces](Tests/MemoryModel/OrdinarySpaces.lean) | 普通访存/atom/cvta地址声明类型已检查；全架构地址转换/窗口及完整module/ABI验证未完成；通用cvta的global/const/local/sharedCTA/generic双向形式及参数逆转换已连接；cluster转换仍拒绝；固定shared/local/global/const声明及已支持的模块初始化现有独立接口，完整模块/ABI对应未完成。 |
 | §9.7.10.8、§9.7.10.11，普通 ld/st | 标量整数/raw 1/2/4/8B 与 f32/f64；[Memory](Common/PTX/Memory.lean)、[Frontend/Memory](Frontend/Memory.lean) | [Memory frontend](Tests/Frontend/Memory.lean)、[MemoryDataRules](Common/PTX/MemoryDataRules.lean) | 普通 v2/v4 与受限 v8 已接入；较宽PTX 寄存器扩展/截断、sink、b128 及其他 packed 分解仍未完成；volatile、acquire/release、只读空间等由实际形式检查限制。 |
 | §9.7 标量、谓词与控制流 | [Arithmetic](Common/PTX/Arithmetic.lean)、[Instruction](Common/PTX/Instruction.lean)、[Machine](Common/PTX/Machine.lean)、[Frontend/Scalar](Frontend/Scalar.lean)、[Frontend/Predicate](Frontend/Predicate.lean) | [Scalar](Tests/Frontend/Scalar.lean)、[RealPredicate](Tests/Execution/RealPredicate.lean) | 当前准入主要为16/32/64位整数及列明的精确实数形式；声明类型按Table26检查，整数neg/abs/not入口已连接；声明类型按Table26检查，整数neg/abs/not入口已连接；声明类型按Table26检查，整数neg/abs/not入口已连接；未知格式/FTZ/饱和等不会静默剥离。不是全部算术指令支持声明。 |
 | §9.7.10.24，cvt | [IntegerConversion](Common/PTX/IntegerConversion.lean)、[Frontend/IntegerConversion](Frontend/IntegerConversion.lean)：16/32/64位整型扩展/截断 | [IntegerConversion](Tests/Execution/IntegerConversion.lean) | f16/f32/f64标量浮点格式转换已接入RealConversion；整数/浮点互转、积分舍入、饱和与其余未表示形式仍拒绝；真实数值舍入未建立。 |
@@ -56,3 +56,5 @@
 .ptr入口属性已连接实际host参数slot读取、地址空间/owner及对齐检查，见[启动指针ABI复核](References/reviews/runtime-pointer-abi.md)。这不构成完整物理ABI/硬件认证。
 
 普通generic虚拟别名的alias-fence路径与原因果公理的陈旧读取拒绝见[因果复核](References/reviews/generic-alias-causality.md)。此项修正computed cause，保留原22项约束字段与全部异步规则路径；不能声称整个一致性谓词含义未变。
+
+存储声明、完整范围与所有者检查、显式模块装载初始化及真实PTX文本链路见[实现复核](References/reviews/source-storage-and-module-initialization.md)和[针对性整合记录](References/source-storage-targeted-integration-check.json)。本批10个Kernel原Pre下的完整证书与实际MoE组合已重验，未重跑未改动的完整异步测试集合；全项目审计历史记录保留为2144，不标成本批重新执行。SC生成边与普通base关系的表示证明见[复核](References/reviews/fence-sc-generator-order.md)。完整论文/ISA/原生ABI及作者源码身份仍未认证。

@@ -18,6 +18,7 @@ theorem source_launch_decoded (p : Params) (profile : MachineProfile) (initial :
   · exact source_launch_compatible
   · rfl
   · rfl
+  · rfl
 
 /-- The original Pre yields correctness of EVERY consistent complete
 execution AND a joint witness for the actual source-constructed launch. -/

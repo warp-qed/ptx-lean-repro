@@ -29,9 +29,9 @@ theorem overlapping_register_declarations_rejected :
     (decodeFlatEntryBody (entry [registerDecl,registerDecl,ret]) []).toOption = none := rfl
 theorem unimplemented_nested_scope_not_flattened :
     (decodeFlatEntryBody (entry [.scope [ret]]) []).toOption = none := rfl
-theorem unimplemented_storage_declaration_not_discarded :
-    (decodeFlatEntryBody (entry [.declaration [".shared",".b32","data"],ret]) []).toOption =
-      none := rfl
+theorem fixed_storage_declaration_metadata_not_discarded :
+    ((indexFlatEntryBody (entry [.declaration [".shared",".b32","data"],ret]).body).toOption.map
+      FlatEntryBody.storage)=some [⟨"data",4,.sharedCTA,some 4,none⟩] := rfl
 theorem unimplemented_directive_not_discarded :
     (decodeFlatEntryBody (entry [.directive [".pragma","unknown"],ret]) []).toOption = none := rfl
 theorem device_function_return_not_thread_exit :

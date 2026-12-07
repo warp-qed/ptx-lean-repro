@@ -18,6 +18,7 @@ theorem source_launch_decoded (p : Params) (profile : MachineProfile) (initial :
   · exact source_launch_compatible p
   · rfl
   · rfl
+  · rfl
 
 theorem source_launch_of_admitted (p : Params) (profile : MachineProfile) (initial : InitialMemory)
     (admitted : KernelAdmitted (kernel p profile initial)) :

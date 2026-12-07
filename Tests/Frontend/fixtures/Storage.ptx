@@ -1,0 +1,20 @@
+.version 8.0
+.target sm_80
+.address_size 64
+
+.global .align 16 .u32 Data[2][2] = {{1, 2}, {3}};
+.const .align 4 .f32 Bias = 0f3f800000;
+
+.visible .entry storage_text() {
+  .reg .b64 %rd;
+  .reg .b32 %r<4>;
+  .shared .align 16 .v4 .u32 Shared;
+  .local .u32 Local;
+
+  cvta.global.u64 %rd, Data;
+  ld.global.u32 %r0, [Data];
+  ld.const.f32 %r1, [Bias];
+  st.local.u32 [Local], %r0;
+  ld.shared.v4.u32 {%r0, %r1, %r2, %r3}, [Shared];
+  ret;
+}

@@ -16,7 +16,7 @@ noncomputable def program : List Instruction:=
 
 def sourceHeader : Source.PTXModuleHeader:=
   (Source.decodeModuleHeader Kernels.HopperMatmulParam.Source.module.directives).toOption.get (by decide)
-def sourceGlobals : List Source.ExternSharedDecl:=
+def sourceGlobals : List Source.StorageDecl:=
   (Source.decodeModuleGlobals Kernels.HopperMatmulParam.Source.module.globals).toOption.get (by decide)
 def sourceABI : Source.SourceEntryABI:=
   (Source.decodeSourceEntryABI sourceHeader sourceGlobals Kernels.HopperMatmulParam.Source.sourceFunction0 parameterSymbols).toOption.get (by decide)

@@ -1,5 +1,6 @@
 import Frontend.Module
-import Kernels.MoERouting.Proof
+import Kernels.MoERouting.Kernel
+import Kernels.MoERouting.Ptx
 namespace MoERouting
 open PTX.Model
 set_option maxRecDepth 32768
@@ -8,7 +9,7 @@ namespace ModuleAdmission
 
 def header : Source.PTXModuleHeader :=
   (Source.decodeModuleHeader Kernels.MoERouting.Source.module.directives).toOption.get (by decide)
-def globals : List Source.ExternSharedDecl :=
+def globals : List Source.StorageDecl :=
   (Source.decodeModuleGlobals Kernels.MoERouting.Source.module.globals).toOption.get (by decide)
 def abi : Source.SourceEntryABI :=
   (Source.decodeSourceEntryABI header globals Kernels.MoERouting.Source.sourceFunction0 parameterSymbols).toOption.get (by decide)
@@ -16,7 +17,7 @@ def abi : Source.SourceEntryABI :=
 theorem body_decoded : Source.decodeFlatEntryBodyWithModel
     Kernels.MoERouting.Source.sourceFunction0 parameterSymbols {}=.ok program:=by
   change Source.decodeFlatEntryBody Kernels.MoERouting.Source.sourceFunction0 parameterSymbols=.ok program
-  exact source_program
+  rfl
 
 theorem program_admission : checkFoundationProgram program=.ok ():=by rfl
 noncomputable def checked : Source.CheckedSourceEntry :=

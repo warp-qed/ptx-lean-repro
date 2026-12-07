@@ -59,3 +59,5 @@ MMA 与 ldmatrix 是论文 Ampere 应用的必要依赖，见 [ISA_MAPPING.md](I
 .ptr入口属性已连接实际host参数slot读取、地址空间/owner及对齐检查，见[启动指针ABI复核](References/reviews/runtime-pointer-abi.md)。这不构成完整物理ABI/硬件认证。
 
 普通generic虚拟别名的alias-fence路径与原因果公理的陈旧读取拒绝见[因果复核](References/reviews/generic-alias-causality.md)。此项修正computed cause，保留原22项约束字段与全部异步规则路径；不能声称整个一致性谓词含义未变。
+
+存储声明、完整范围与所有者检查、显式模块装载初始化及真实PTX文本链路见[实现复核](References/reviews/source-storage-and-module-initialization.md)和[针对性整合记录](References/source-storage-targeted-integration-check.json)。本批10个Kernel原Pre下的完整证书与实际MoE组合已重验，未重跑未改动的完整异步测试集合；全项目审计历史记录保留为2144，不标成本批重新执行。SC生成边与普通base关系的表示证明见[复核](References/reviews/fence-sc-generator-order.md)。完整论文/ISA/原生ABI及作者源码身份仍未认证。

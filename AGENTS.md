@@ -36,3 +36,15 @@
 - A checkpoint commit or passing build does not change full_model_complete to true. Keep unsupported protocols/instructions explicit until their semantics are implemented and reviewed.
 
 - User-requested build/check timeout is 1800 seconds (2026-12-01). Use asynchronous/logged checks and short polling so this limit does not block progress reporting.
+
+
+## Batched implementation and proportionate checks (2026-12-07)
+
+- The user explicitly permits several related source changes before checking.
+- Default to changed-module and affected-kernel checks; do not run a full
+  project regression after every batch or routine source adapter change.
+- Reserve full regression for broad core semantic changes or meaningful
+  integration milestones where it is needed to verify the claimed result.
+- Retain exact transitive-source provenance for reused proof artifacts.
+  Targeted success must not be reported as a full-current-project pass.
+- All concurrent project tasks share20 CPU and200 GiB;1800 seconds per module.

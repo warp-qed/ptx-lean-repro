@@ -9,7 +9,13 @@ import sys
 
 VENDOR = Path(__file__).resolve().parent / "vendor" / "tx_verify"
 sys.path.insert(0, str(VENDOR))
-from export_lean import export
+from export_lean import export as export_syntax
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_parser import parse as parse_storage_source
+
+
+def export(source: str, namespace: str) -> str:
+    return export_syntax(source, namespace, parse_source=parse_storage_source)
 
 
 def main():

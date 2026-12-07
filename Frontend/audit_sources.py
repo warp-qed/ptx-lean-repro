@@ -23,8 +23,12 @@ for entry in pin.get("additional_files", []):
     elif "sha256" in entry:
         actual = hashlib.sha256((root/entry["derived_local_path"]).read_bytes()).hexdigest()
         assert actual == entry["sha256"], entry["path"]
+for extension in pin.get("local_extensions", []):
+    actual = hashlib.sha256((root/extension["local_path"]).read_bytes()).hexdigest()
+    assert actual == extension["sha256"], extension["local_path"]
 sys.path.insert(0,str(vendor))
-from export_lean import export
+sys.path.insert(0,str(root/"Frontend"))
+from export_source import export
 for kernel in sorted((root/"Kernels").glob("*/kernel.ptx")):
     tree=kernel.with_name("Ptx.lean")
     if tree.exists():

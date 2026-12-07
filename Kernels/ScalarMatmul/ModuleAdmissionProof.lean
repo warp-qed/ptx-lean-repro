@@ -8,7 +8,7 @@ namespace ModuleAdmission
 
 def header : Source.PTXModuleHeader :=
   (Source.decodeModuleHeader Kernels.ScalarMatmul.Source.module.directives).toOption.get (by decide)
-def globals : List Source.ExternSharedDecl :=
+def globals : List Source.StorageDecl :=
   (Source.decodeModuleGlobals Kernels.ScalarMatmul.Source.module.globals).toOption.get (by decide)
 def abi : Source.SourceEntryABI :=
   (Source.decodeSourceEntryABI header globals Kernels.ScalarMatmul.Source.sourceFunction0 parameterSymbols).toOption.get (by decide)

@@ -1,6 +1,6 @@
 {
   "scope": "Current Common source/import inventory under Consistency and Sequential; structural reachability is not semantic certification.",
-  "generated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+  "generated_at_utc": "2026-12-07T10:56:03.346492+00:00",
   "modules": [
     {
       "module": "Common",
@@ -2027,6 +2027,17 @@
       "semantic_correspondence_certified": false
     },
     {
+      "module": "Common.PTX.SCOrderRules",
+      "path": "Common/PTX/SCOrderRules.lean",
+      "source_sha256": "86586ec78fa9a5c61aa5c331cfa053e3ae3dd51a2f58e1de7f30ccac9fac4cef",
+      "imports": [
+        "Common.PTX.Ordering"
+      ],
+      "public_root_reachable": false,
+      "assessment": "proof/interface module outside runtime closure",
+      "semantic_correspondence_certified": false
+    },
+    {
       "module": "Common.PTX.ScalarMemoryGraphRules",
       "path": "Common/PTX/ScalarMemoryGraphRules.lean",
       "source_sha256": "c544e9df4745981c7001b82f5b25aa992e40a0e9d144def3695412a4ad9c49cc",
@@ -2976,13 +2987,15 @@
     "memory"
   ],
   "runtime_reachable_common_modules": 89,
-  "optional_common_proof_or_interface_modules": 152,
-  "current_tree_revalidation_pending": false,
+  "optional_common_proof_or_interface_modules": 153,
+  "current_tree_revalidation_pending": true,
   "semantic_faithfulness_certified": false,
-  "current_whole_source_check_stage": 2144,
+  "current_whole_source_check_stage": null,
   "current_source_fixture_check_stage": 2144,
   "runtime_roots": [
     "Common.PTX.Consistency",
     "Common.PTX.Sequential"
-  ]
+  ],
+  "last_full_project_check_stage": 2144,
+  "current_targeted_integration_stage": 2176
 }

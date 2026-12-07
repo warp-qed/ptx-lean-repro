@@ -16,7 +16,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "Frontend/vendor/tx_verify"
 sys.path.insert(0, str(VENDOR))
-from export_lean import export
+sys.path.insert(0, str(ROOT / "Frontend"))
+from export_source import export
 
 class SourceExport(unittest.TestCase):
     def check_lean(self, source, assertions, namespace="ExportFixture.Test", imports=""):

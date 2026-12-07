@@ -21,122 +21,130 @@
     "TwoThreadAdd": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/TwoThreadAdd/Kernel.lean",
       "proof": "Kernels/TwoThreadAdd/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/twothreadadd-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "SimpleMegakernel": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/SimpleMegakernel/Kernel.lean",
       "proof": "Kernels/SimpleMegakernel/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/simplemegakernel-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "Elementwise": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/Elementwise/Kernel.lean",
       "proof": "Kernels/Elementwise/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/elementwise-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "ScalarMatmul": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/ScalarMatmul/Kernel.lean",
       "proof": "Kernels/ScalarMatmul/Proof.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/scalarmatmul-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "FlashAttention": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/FlashAttention/Kernel.lean",
       "proof": "Kernels/FlashAttention/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/flashattention-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "MoERouting": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/MoERouting/Kernel.lean",
       "proof": "Kernels/MoERouting/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/moerouting-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "MoEExperts": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/MoEExperts/Kernel.lean",
       "proof": "Kernels/MoEExperts/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/moeexperts-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "MoECombine": {
       "migration_complete": true,
       "current_tree_revalidation_pending": false,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "model": "Kernels/MoECombine/Kernel.lean",
       "proof": "Kernels/MoECombine/Certificate.lean",
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
       "record": "References/moecombine-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -146,12 +154,13 @@
       "universal_correctness": true,
       "joint_nonvacuity": true,
       "pre_satisfiable": true,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "record": "References/ampere-direct-parameter-check.json",
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "whole_source_regression_stage": 2144,
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "HopperMatmulParam": {
       "model": "Kernels/HopperMatmulParam/Kernel.lean",
@@ -161,16 +170,17 @@
       "pre_satisfiable": true,
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "record": "References/hopperparam-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "whole_source_regression_stage": 2144,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "complete_paper_semantic_correspondence_certified": false,
       "author_source_identity_verified": false,
-      "migration_complete": true
+      "migration_complete": true,
+      "targeted_integration_stage": 2176
     }
   },
   "unified_kernel_certificates": {
@@ -182,14 +192,15 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/twothreadadd-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "SimpleMegakernel": {
       "model": "Kernels/SimpleMegakernel/Kernel.lean",
@@ -199,14 +210,15 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/simplemegakernel-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "Elementwise": {
       "model": "Kernels/Elementwise/Kernel.lean",
@@ -216,14 +228,15 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/elementwise-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "ScalarMatmul": {
       "model": "Kernels/ScalarMatmul/Kernel.lean",
@@ -240,14 +253,15 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/scalarmatmul-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "FlashAttention": {
       "model": "Kernels/FlashAttention/Kernel.lean",
@@ -260,14 +274,15 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "record": "References/flashattention-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "MoERouting": {
       "model": "Kernels/MoERouting/Kernel.lean",
@@ -280,14 +295,15 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moerouting-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "targeted_integration_stage": 2176
     },
     "MoEExperts": {
       "model": "Kernels/MoEExperts/Kernel.lean",
@@ -300,14 +316,15 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moeexperts-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "targeted_integration_stage": 2176
     },
     "MoECombine": {
       "model": "Kernels/MoECombine/Kernel.lean",
@@ -320,14 +337,15 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "record": "References/moecombine-direct-parameter-check.json",
       "whole_source_regression_stage": 2144,
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00"
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "targeted_integration_stage": 2176
     },
     "AmpereTiledMatmul": {
       "model": "Kernels/AmpereTiledMatmul/Kernel.lean",
@@ -338,12 +356,13 @@
       "checked": true,
       "current_tree_revalidation_pending": false,
       "record": "References/ampere-direct-parameter-check.json",
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "complete_paper_semantic_correspondence_certified": false,
       "whole_source_regression_stage": 2144,
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "full_regression_receipt": "References/fixed-input-cold-audit.json"
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "full_regression_receipt": "References/fixed-input-cold-audit.json",
+      "targeted_integration_stage": 2176
     },
     "HopperMatmulParam": {
       "model": "Kernels/HopperMatmulParam/Kernel.lean",
@@ -353,15 +372,16 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+      "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
       "record": "References/hopperparam-direct-parameter-check.json",
-      "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
-      "last_revalidated_at_utc": "2026-12-07T09:11:54.809724+00:00",
+      "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
+      "last_revalidated_at_utc": "2026-12-07T10:56:03.346492+00:00",
       "current_tree_revalidation_pending": false,
       "whole_source_regression_stage": 2144,
       "full_regression_receipt": "References/fixed-input-cold-audit.json",
       "complete_paper_semantic_correspondence_certified": false,
-      "author_source_identity_verified": false
+      "author_source_identity_verified": false,
+      "targeted_integration_stage": 2176
     }
   },
   "moe_pipeline_certificate": {
@@ -378,7 +398,7 @@
       "MoECombine"
     ],
     "checked": true,
-    "checked_at_utc": "2026-12-07T09:11:54.809724+00:00",
+    "checked_at_utc": "2026-12-07T10:56:03.346492+00:00",
     "counted_as_additional_kernel": false,
     "actual_predecessor_observe_handoff": true,
     "private_parameter_abi_bytes": [
@@ -389,14 +409,15 @@
     "same_original_22_constraints_each_stage": true,
     "complete_paper_semantic_correspondence_certified": false,
     "current_tree_revalidation_pending": false,
-    "scope": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+    "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
     "whole_source_regression_stage": 2144,
-    "full_regression_receipt": "References/fixed-input-cold-audit.json"
+    "full_regression_receipt": "References/fixed-input-cold-audit.json",
+    "targeted_integration_stage": 2176
   },
   "async_expansion_policy": "Preserve verified async work; pause nonessential new async tests, boundary proofs, observers and witnesses unless core semantics, necessary protocol or actual later dependency requires it",
-  "note": "Full frozen-project Lean and all-project-theorem axiom audit after connecting generic-to-generic virtual alias fence paths to actual byte causality. Same22 constraint fields and original memory axioms; computed generic alias cause is intentionally corrected. Kernel PTX/Pre/Post and all previous async rule definitions retained. All10 independent original-Pre universal/joint-nonvacuity/PreSat certificates and actual MoE sequence revalidated. Full paper/ISA/source identity remain uncertified.",
+  "note": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
   "components": [
     {
       "name": "unbounded relational paths",
@@ -2478,8 +2499,8 @@
       "semantic_review": "partial",
       "known_limitations": [
         "SharedCluster conversion is explicitly rejected. Multiple distinct generic representations are unsupported metadata.",
-        "General const/global/local storage declarations are not yet represented by the whole-module ABI; register addresses work within represented windows.",
-        "Full source/target/ABI, physical-address/hardware inclusion and machine-dependent16bit arithmetic remain uncertified."
+        "Full source/target/ABI, physical-address/hardware inclusion and machine-dependent16bit arithmetic remain uncertified.",
+        "Fixed declared shared/local/global/const storage is connected separately; complete declaration/linking and native ABI correspondence remain open."
       ]
     },
     {
@@ -2585,7 +2606,7 @@
       "known_limitations": [
         "Only integer/bit32_64 scalar pointer storage is connected; other storage forms are explicit runtime errors.",
         "Checks use the represented address environment and launch argument image; complete physical pointer/layout/ABI/hardware correspondence is not certified.",
-        "General module global/const/local storage and initializer semantics, const-buffer/generic-cvta combinations and remaining target restrictions need review."
+        "Supported storage/module initialization is connected separately; constant-buffer/generic-const-cvta combinations and remaining target restrictions require review."
       ]
     },
     {
@@ -2603,6 +2624,48 @@
       "known_limitations": [
         "The relation-level stale graph regression is not a new complete kernel/Observer or joint-existence witness.",
         "This repairs one required ordinary alias path; full directional/proxy and ISA/hardware correspondence remain uncertified."
+      ]
+    },
+    {
+      "name": "source storage declarations and explicit module data loading",
+      "module": [
+        "Frontend/Storage.lean",
+        "Frontend/StorageInitializers.lean",
+        "Frontend/RuntimeStorage.lean",
+        "Frontend/ModuleInitialization.lean",
+        "Frontend/storage_parser.py",
+        "Tests/Frontend/StorageSourceProof.lean"
+      ],
+      "implementation": "fixed_shared_local_global_constant_declarations_vector_array_extent_and_alignment_runtime_owner_and_allocation_checks_explicit_module_initialization_with_sparse_padding_and_finite_exact_real_literals",
+      "semantic_layer": "source ABI and explicit module-load InitialMemory construction",
+      "connected_to_step": null,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": null,
+      "lean_build_passed": true,
+      "semantic_tests_passed": true,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "Common step, ordinary data Oracle,22 CandidateConstraints and existing asynchronous semantics are unchanged.",
+        "No full native linker, multiple module-instance lifecycle, concurrent host modification, complete lexical/function scope or physical layout correspondence certificate.",
+        "Decimal floating rounding, symbol/function/generic()/mask() initializer expressions, full constant expressions and remaining declaration forms are explicit unsupported errors.",
+        "Constant-buffer/generic-const-cvta source combinations and machine-dependent16bit computation still require review."
+      ]
+    },
+    {
+      "name": "SC generator strict-order and ordinary base representation",
+      "module": [
+        "Common/PTX/SCOrderRules.lean"
+      ],
+      "implementation": "existing_SC_generators_close_to_strict_partial_order_and_ordinary_base_relation_is_identical_after_SC_closure",
+      "connected_to_step": false,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": null,
+      "lean_build_passed": true,
+      "semantic_tests_passed": null,
+      "semantic_review": "partial",
+      "known_limitations": [
+        "Proof/interface module; does not change runtime constraints or add the omitted Fence-SC axiom.",
+        "Ordinary-base equivalence is not a full PTX/async/hardware correspondence or arbitrary external SC-witness equivalence proof."
       ]
     }
   ],
@@ -2634,7 +2697,7 @@
     "vector_data_query_increment": 0,
     "vector_order_query_increment": 1
   },
-  "current_tree_revalidation_pending": false,
+  "current_tree_revalidation_pending": true,
   "paper_application_progress": {
     "closed": 7,
     "total": 7,
@@ -2699,9 +2762,10 @@
     "checked_at_utc": "2026-12-07T02:42:19.351935+00:00"
   },
   "current_remaining_priorities": [
-    "Continue definition-by-definition memory/proxy semantic review against pinned paper/ISA, distinguishing connected behavior from missing forms and correspondence obligations.",
-    "Complete remaining source/target/runtime ABI and storage coverage, including machine-dependent16bit arithmetic review and full author application/source-range correspondence.",
-    "Mutable global tensor-map sequential cache histories remain unsupported; do not infer generic API refresh or add unnecessary async toy/Observer/existence branches."
+    "Continue definition-by-definition PTX memory/proxy and instruction semantic correspondence review; full paper/ISA coverage remains uncertified.",
+    "Complete necessary source/target/native ABI and expression/declaration forms, constant-buffer addressing restrictions and machine-specific16bit computation, without silently narrowing supported behavior.",
+    "Mutable global tensor-map sequential cache histories remain unsupported; preserve the existing fixed-entry protocol and do not assume generic API descriptor refresh.",
+    "Resolve original paper application/source-range correspondence as primary evidence permits; source identity and the complete81-form list are unavailable."
   ],
   "traceability_documents": [
     "PAPER_MAPPING.md",
@@ -2717,7 +2781,9 @@
     "References/reviews/sequential-entry-tensormap-protocol.md",
     "References/reviews/protocol-source-register-types.md",
     "References/reviews/runtime-pointer-abi.md",
-    "References/reviews/generic-alias-causality.md"
+    "References/reviews/generic-alias-causality.md",
+    "References/reviews/source-storage-and-module-initialization.md",
+    "References/reviews/fence-sc-generator-order.md"
   ],
   "hopper_descriptor_bootstrap_diagnostic": {
     "variant": "HopperMatmul (retained global-descriptor diagnostic)",
@@ -2732,5 +2798,7 @@
   "module_inventory_record": "References/reviews/public-model-module-audit.json",
   "module_inventory_scope": "Current source/import inventory; not a semantic certification or inference from theorem counts.",
   "register_width_meaning": "Widths refer to declared PTX virtual registers, not physical allocation or PTX9.6.1 machine-specific16bit arithmetic promotion.",
-  "component_inventory_scope": "Component descriptions retain their original local proof boundary. Current global kernel/composition certificates are recorded separately; historical local limitations are not global migration status."
+  "component_inventory_scope": "Component descriptions retain their original local proof boundary. Current global kernel/composition certificates are recorded separately; historical local limitations are not global migration status.",
+  "current_kernel_certificates_pending": false,
+  "whole_project_revalidation_pending": true
 }

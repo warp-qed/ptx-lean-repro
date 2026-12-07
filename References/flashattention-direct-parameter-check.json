@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-07T09:11:54.809724+00:00",
+  "verified_at_utc": "2026-12-07T10:56:03.346492+00:00",
   "kernel": "FlashAttention",
-  "scope": "Shared fixed entry input and checked ABI alias runtime; ordinary data remain Oracle-driven. Full source/axiom regression passed. Not full paper semantic correspondence certification.",
+  "scope": "Targeted related-batch integration: actual original-Pre universal correctness, joint consistent-complete witnesses and Pre satisfiability of all10 independent kernel variants, actual MoE sequence, source-launch proofs and affected source/storage/module-initialization tests. Same Common runtime/22fields/kernel PTX/Pre/Post. Separate SC ordinary-base representation proof and real PTX text storage fixture checked. Full-project Audit and unchanged async fixture suite NOT replayed; current-source artifacts reused only with exact verified transitive closure. Full paper/ISA/author source identity remain open.",
   "entry": "Kernels/FlashAttention/Certificate.lean",
   "conclusions": {
     "universal_correctness": "FlashAttention.universal_correctness",
@@ -162,7 +162,7 @@
     "Frontend/Bulk.lean": "a9277b5efe8380ba173e950ab80d251db1c60d8205d789476cebf57cbbdce830",
     "Frontend/CTABarrier.lean": "d6eb9d460d2527fa837508a64a8d816d6bfacb74cd4842eaaad5090568197b17",
     "Frontend/CvtaParam.lean": "043280799898886f82b55dff5ba499b1b7e67af8c80ecbdcc009090df5489310",
-    "Frontend/Entry.lean": "27dedf9fa417bdc3d3954905b769c95419ac7b5dde2005ac80b3f934267a1757",
+    "Frontend/Entry.lean": "50c96e47b96ea7e2c6a33f2c99ce42aaed14c81e0a75909c1501af09e46e2f05",
     "Frontend/Fence.lean": "5f54bb004c3ba1f087c8d0d82c71fa1e1a813c24c9bb603f9a3fe4f5f93b586a",
     "Frontend/IntegerConversion.lean": "1c45081cf42f4664cf6838c9153c624332bdb8753a4e04b7709f6a505e5e5e33",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
@@ -177,6 +177,8 @@
     "Frontend/RealLiteral.lean": "925d781f9957f2483a1acc1e769dd149486cc54b22c930f482b686ff2cab10ba",
     "Frontend/Scalar.lean": "a157f88032539c081f797b0fec45b02270b15f161e2fd9fb3dda82c91119aabe",
     "Frontend/Shuffle.lean": "3c924f2d327bc300ffad7be761c4e6367bdb5d59b80031af1fe98858b61dab96",
+    "Frontend/Storage.lean": "ee3c35d9982716f4ea1f216319b4ffdb5ca0925498b82834f1b22a8909263c43",
+    "Frontend/StorageInitializers.lean": "10c8f9f81ca2fdf634700cd369ec9f887a56727f5e6c6cb9c7887c6572e93388",
     "Frontend/Wgmma.lean": "5851e4f097ae73c832b8e865806ae975ced32bd0d32190a5d1fe4b2d733fb1bf",
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
     "Kernels/FlashAttention/BufferLayoutProof.lean": "2030ee2302509ad887d7b610a627cf867afc7a98e13dd9a6271e91298b632f97",
@@ -224,10 +226,16 @@
     "Kernels/FlashAttention/WitnessWriteProof.lean": "c8960c7099d54766b79fb05447861752a63f668b2f83610e161f2edfdfdd12ae",
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18"
   },
-  "terminal_check_stage": 2144,
-  "terminal_receipt_sha256": "39472217205e4f156cd38e42d75d3378cd43607a282b8f964ee4eb18e9ac7eef",
+  "terminal_check_stage": 2176,
+  "terminal_receipt_sha256": "0de8932b30c8c210f66d602a04f0d985b532ea1eb65480c8e13be57c62cfbb45",
   "whole_model_complete": false,
   "cache_provenance_policy": "cold-project-or-verified-transitive-source-closure",
   "cold_project_base_stage": 1616,
-  "full_project_axiom_audit_passed": true
+  "full_project_axiom_audit_passed": false,
+  "last_full_project_axiom_audit_stage": 2144,
+  "targeted_kernel_axiom_checks_passed": true,
+  "full_project_axiom_audit_replayed": false,
+  "terminal_artifact_origins": {
+    "Kernels/FlashAttention/Certificate.lean": 2171
+  }
 }

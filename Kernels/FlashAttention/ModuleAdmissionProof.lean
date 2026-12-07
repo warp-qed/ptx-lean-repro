@@ -8,7 +8,7 @@ namespace ModuleAdmission
 
 def header : Source.PTXModuleHeader :=
   (Source.decodeModuleHeader Kernels.FlashAttention.Source.module.directives).toOption.get (by decide)
-def globals : List Source.ExternSharedDecl :=
+def globals : List Source.StorageDecl :=
   (Source.decodeModuleGlobals Kernels.FlashAttention.Source.module.globals).toOption.get (by decide)
 def abi : Source.SourceEntryABI :=
   (Source.decodeSourceEntryABI header globals Kernels.FlashAttention.Source.sourceFunction0 parameterSymbols).toOption.get (by decide)

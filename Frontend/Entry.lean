@@ -1,21 +1,25 @@
-import Frontend.Memory
+import Frontend.Storage
 
 namespace PTX.Model.Source
 
-/-- A flat entry-body indexing pass. Nested scopes and non-register storage
-declarations are unfinished and fail explicitly. Whole-module target/ABI/
-launch validation is separate from this partial body decoder. -/
+/-- Flat entry-body indexing retains every register and supported storage
+declaration. Nested scopes remain explicit errors. Storage addresses and
+actual allocation bounds are checked by the whole-source launch adapter. -/
 structure FlatEntryBody where
   declarations : List (List String) := []
   instructions : List PTX.Syntax.Statement := []
   labels : List (String × Nat) := []
+  storage : List StorageDecl := []
 
 def indexFlatEntryBody (body : List PTX.Syntax.Statement) : M FlatEntryBody :=
   body.foldlM (fun result statement => do
     match statement with
     | .declaration tokens =>
-        unless tokens.head? = some ".reg" do throw "entry storage declarations not implemented"
-        return {result with declarations := result.declarations ++ [tokens]}
+        if tokens.head? = some ".reg" then
+          return {result with declarations := result.declarations ++ [tokens]}
+        else
+          let declaration←decodeStorageDecl false tokens
+          return {result with storage:=result.storage++[declaration]}
     | .instruction .. =>
         return {result with instructions := result.instructions ++ [statement]}
     | .label name =>

@@ -1,3 +1,10 @@
+import Tests.Frontend.ModuleInitialization
+import Frontend.ModuleInitialization
+import Frontend.StorageInitializers
+import Tests.Frontend.RuntimeStorage
+import Tests.Frontend.Storage
+import Frontend.RuntimeStorage
+import Frontend.Storage
 import Tests.MemoryModel.GenericAlias
 import Frontend.RuntimePointers
 import Frontend.ProtocolRegisterTypes

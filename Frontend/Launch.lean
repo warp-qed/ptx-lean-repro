@@ -1,4 +1,5 @@
 import Frontend.RuntimePointers
+import Frontend.RuntimeStorage
 namespace PTX.Model.Source
 
 /-- Connected source launch constraints and common structural geometry only.
@@ -47,6 +48,7 @@ noncomputable def decodeSourceLaunch (sourceModule : PTX.Syntax.Module)
   validateSourceLaunch source.abi.launch geometry
   validateSourceAddressWidths source.header memory.addressing.widths
   validateSourcePointerAttributes source.abi.layout geometry memory
+  validateSourceStorageDeclarations source.abi.globals symbols geometry memory
   pure ⟨source.program,geometry,profile,memory,initial⟩
 
 theorem decodeSourceLaunch_of_checks (sourceModule : PTX.Syntax.Module)
@@ -57,9 +59,10 @@ theorem decodeSourceLaunch_of_checks (sourceModule : PTX.Syntax.Module)
     (geometry_ok : geometry.structuralValidity)
     (launch_ok : source.abi.launch.compatible geometry)
     (widths_ok : validateSourceAddressWidths source.header memory.addressing.widths=.ok ())
-    (pointer_attributes_ok : validateSourcePointerAttributes source.abi.layout geometry memory=.ok ()) :
+    (pointer_attributes_ok : validateSourcePointerAttributes source.abi.layout geometry memory=.ok ())
+    (storage_ok : validateSourceStorageDeclarations source.abi.globals symbols geometry memory=.ok ()) :
     decodeSourceLaunch sourceModule symbols model geometry profile memory initial=
       .ok ⟨source.program,geometry,profile,memory,initial⟩:=by
   have checked:= (validateSourceLaunch_ok_iff source.abi.launch geometry).mpr ⟨geometry_ok,launch_ok⟩
-  simp only [decodeSourceLaunch,decoded,checked,widths_ok,pointer_attributes_ok,bind,Except.bind,pure,Except.pure]
+  simp only [decodeSourceLaunch,decoded,checked,widths_ok,pointer_attributes_ok,storage_ok,bind,Except.bind,pure,Except.pure]
 end PTX.Model.Source

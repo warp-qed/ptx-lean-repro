@@ -20,3 +20,5 @@ HopperMatmulParam 保留双缓冲 TMA/mbarrier/WGMMA 流水线，使用两个按
 本轮检查保留所有已验证异步组件和测试，只重编译源码或传递依赖变化的模块；复用结果须有成功编译收据及完整传递源码哈希。全项目公理审计检查所有当前项目定理。构建成功不等于模型已经忠实覆盖全部论文或真实硬件行为。
 
 统一复现入口为 `bash scripts/check_all.sh`；其完整证明检查使用空项目缓存与固定外部依赖，并检查所有当前模块和定理的公理依赖。
+
+存储声明、完整范围与所有者检查、显式模块装载初始化及真实PTX文本链路见[实现复核](References/reviews/source-storage-and-module-initialization.md)和[针对性整合记录](References/source-storage-targeted-integration-check.json)。本批10个Kernel原Pre下的完整证书与实际MoE组合已重验，未重跑未改动的完整异步测试集合；全项目审计历史记录保留为2144，不标成本批重新执行。SC生成边与普通base关系的表示证明见[复核](References/reviews/fence-sc-generator-order.md)。完整论文/ISA/原生ABI及作者源码身份仍未认证。

@@ -46,3 +46,5 @@ full-CTA sync 同次调用代次约束与统一准入于 2026-12-02T22:00:21.723
 标量实数扩展于 2026-12-02T23:24:53.138750+00:00 通过完整隔离回归。原有4个闭环 Kernel 及 Ampere 的既有源码/Pre/参数前缀阶段均重新检查通过。全部22项同图约束、全局混合尺寸竞争保护、参数规则和异步实现保持不变；完整论文模型及其他应用仍未完成。
 
 .ptr入口属性已连接实际host参数slot读取、地址空间/owner及对齐检查，见[启动指针ABI复核](../References/reviews/runtime-pointer-abi.md)。这不构成完整物理ABI/硬件认证。
+
+模块存储扩展通过[storage_parser.py](storage_parser.py)保留全局初始化分组，复用原词法/函数体解析与序列化；上游parser文件保持原样，扩展及适配serializer的哈希记录在UPSTREAM.json。新的声明、启动范围检查与显式模块数据装载接口见[复核](../References/reviews/source-storage-and-module-initialization.md)。模块装载与普通Kernel启动分开，启动接收运行时当前I，不重复应用全局初始化。

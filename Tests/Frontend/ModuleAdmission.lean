@@ -52,9 +52,9 @@ theorem undeclared_relocation_rejected : rejected
 theorem wrong_address_width_rejected : rejected
     (decodeSourceEntryABI hopper [] entry [⟨"pointer",32,0⟩,⟨"count",64,8⟩])=true:=by decide
 theorem unused_shared_declaration_accepted :
-    (decodeSourceEntryABI hopper [⟨"dynamic",128⟩] entry validSymbols).toOption.isSome=true:=by decide
+    (decodeSourceEntryABI hopper [⟨"dynamic",128,.sharedCTA,none,none⟩] entry validSymbols).toOption.isSome=true:=by decide
 theorem unaligned_shared_binding_rejected : rejected
-    (decodeSourceEntryABI hopper [⟨"dynamic",128⟩] entry (validSymbols++[⟨"dynamic",32,16⟩]))=true:=by decide
+    (decodeSourceEntryABI hopper [⟨"dynamic",128,.sharedCTA,none,none⟩] entry (validSymbols++[⟨"dynamic",32,16⟩]))=true:=by decide
 
 theorem maxntid_limits_total_not_axes :
     (SourceLaunchConstraints.mk none (some ⟨32,2,1⟩)).compatible
@@ -73,7 +73,7 @@ theorem actual_parameter_cvta_symbol_accepted :
     (decodeSourceEntryABI hopper [] (cvtaEntry (.symbol "pointer")) validSymbols).toOption.isSome=true:=by decide
 
 theorem shared_symbol_cannot_masquerade_as_parameter : rejected
-    (decodeSourceEntryABI hopper [⟨"dynamic",128⟩] (cvtaEntry (.symbol "dynamic"))
+    (decodeSourceEntryABI hopper [⟨"dynamic",128,.sharedCTA,none,none⟩] (cvtaEntry (.symbol "dynamic"))
       (validSymbols++[⟨"dynamic",64,0⟩]))=true:=by decide
 
 theorem literal_cannot_masquerade_as_source_address_symbol : rejected

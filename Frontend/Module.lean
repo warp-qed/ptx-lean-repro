@@ -38,7 +38,7 @@ all header, ABI, feature and instruction-admission checks. -/
 theorem decodeSingleEntryModule_of_checks
     (sourceModule : PTX.Syntax.Module) (symbols : List AddressSymbol)
     (model : SourceModelConfig) (entry : PTX.Syntax.Function)
-    (header : PTXModuleHeader) (globals : List ExternSharedDecl)
+    (header : PTXModuleHeader) (globals : List StorageDecl)
     (abi : SourceEntryABI) (program : List Instruction)
     (header_ok : decodeModuleHeader sourceModule.directives=.ok header)
     (entries_ok : sourceModule.functions=[entry])

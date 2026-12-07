@@ -18,6 +18,7 @@ theorem source_launch_decoded (p : Params) (profile : MachineProfile) (initial :
   · exact source_launch_compatible
   · rfl
   · rfl
+  · rfl
 
 /-- Source construction retains both possible atomic ticket orders; the
 existing universal theorem and joint witness use the original unmodified Pre. -/
