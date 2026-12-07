@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_native_parameter_input_and_original_twothread_certificates_current_project_audit",
+  "status": "passed_actual_atomic_bulk_memory_guards_and_current_project_audit",
   "host": "hina",
-  "checked_at_utc": "2026-12-07T19:27:20.171496+00:00",
-  "scope": "Native host parameter byte-buffer interface normalizes supplied integer/pointer/raw bytes and typed finite binary16/bfloat16/binary32/binary64 inputs into the existing immutable entry image, then calls the same checked source-launch adapter, interpreter and direct ld.param semantics. Missing bytes/nonfinite or unsupported native float formats fail explicitly. TwoThreadAdd native buffer equals the original input image and exact original launch for all Params/profile/initial maps; original Pre yields universal correctness, same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability via existing certificates. Exact kernel.ptx compiled only with existing CUDA13.2 ptxas/sm_80 confirms three8-byte parameter offsets0/8/16 and24-byte extent in ELF metadata; no GPU execution or all-driver/compiler ABI claim. All10 original-Pre application and actual MoE source closures unchanged and retained. Current affected dependencies and full project theorem Audit passed by successful exact-transitive-source reuse; no full cold/Python frontend execution-suite replay. Existing interpreter/22constraints/async protocols and original Kernel PTX/Pre/Post unchanged. Native structured raw floating fields, arbitrary bit reinterpretation, global input-memory conversion, generic windows, tensor-map encoding/history and full model/ISA correspondence remain incomplete.",
+  "checked_at_utc": "2026-12-07T20:20:31.922881+00:00",
+  "scope": "Proof-only actual memory-event correspondence for successful scalar atomic RMW and all represented incoming/outgoing linear bulk-copy routes. Actual interpreter guards supply well-formed operations and allocated facets; atomic read/write virtual intervals overlap completely, bulk data facets retain16-byte size/natural alignment with issue/completion controls separate. Pinned PTX9.4 explicitly specifies relaxed.b128 element-wise atomic size16bytes, so it must not be blindly decomposed by the ordinary64-bit scalar rule. Weak bulk grouping/whole-ISA decomposition and actual cause/race/coherence joint correspondence remain uncertified; existing async_weak_not_strong is reused rather than introducing atomicity or extra programs. Existing interpreter,22constraints,async protocols and all original Kernel PTX/Pre/Post unchanged. All10 original application+actualMoE source closures retained by exact identity, native TwoThreadAdd closure retained; new proof modules and current whole-project theorem Audit checked with successful exact-transitive-source artifact reuse. No new async tests,Observer or existence witness; no full cold or22case Python frontend suite replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 24614,
+    "project_theorems_axiom_audited": 24624,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,17 +20,9 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Frontend/NativeParameters.lean",
-      "Kernels/TwoThreadAdd/NativeInputProof.lean",
-      "Tests/Frontend/NativeParameters.lean",
-      "Frontend.lean",
-      "Frontend/Verify.lean",
-      "Tests/Execution/CTABarrier.lean",
-      "Tests/Frontend/CTABarrier.lean",
-      "Tests/Frontend/Lexical.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1439,
+    "verified_exact_source_modules_reused": 1449,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -42,12 +34,10 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/NativeFloatInput.lean",
-      "Frontend/NativeParameters.lean",
-      "Tests/Frontend/NativeParameters.lean",
-      "Kernels/TwoThreadAdd/NativeInputProof.lean"
+      "Common/PTX/AtomicMemoryCorrespondence.lean",
+      "Common/PTX/BulkMemoryCorrespondence.lean"
     ],
-    "affected_dependency_check": "All native frontend/input proofs and affected root clients checked; TwoThreadAdd native-entry certificate checked. Existing10 original application+actualMoE source closures retained by exact identity, not claimed freshly recompiled."
+    "affected_dependency_check": "New actual atomic/bulk proof modules checked before Audit. Original10 application+actualMoE and native TwoThreadAdd proof sources unchanged; successful exact-transitive-source artifacts reused, no fresh application recompilation claimed."
   },
   "frontend": {
     "status": "passed",
@@ -147,7 +137,9 @@
     "Common/PTX/Arithmetic.lean": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
     "Common/PTX/AsyncFenceGuardSpecification.lean": "4f1453005a098ef1cdc76d0b42ab268f19a45c22e16992b652f55b78dbbc08e6",
     "Common/PTX/AsyncIssueIncomingRules.lean": "ef611be12864fdebc472216c97714da846adea6a88793d41072612e27fb1d361",
+    "Common/PTX/AtomicMemoryCorrespondence.lean": "8c3ff0d1eb389694224b0ecc3963e4ad32e52aa2a43d1a4127e286154a92523b",
     "Common/PTX/BidirectionalProxySpecification.lean": "770bbb2a8dc7e5bbddde622016f6eabea95afab86449a50974873b9ac29faf93",
+    "Common/PTX/BulkMemoryCorrespondence.lean": "fddc5d079d6f7e5889d07aeef401d407c5daa52d2ff89557560c52c731b40d02",
     "Common/PTX/ConflictEventRules.lean": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
     "Common/PTX/ConflictSpecification.lean": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
     "Common/PTX/FenceSCSpecification.lean": "d4f6cd3df0adf163d0a365c38bf857f6945de363c9620a86472b28fac257be39",
@@ -405,5 +397,21 @@
     "unsupported": "Nonfinite/TF32 host formats; raw structure floating fields, arbitrary bit reinterpretation and binary tensor-map conversion unimplemented.",
     "existing_interpreter_or_constraints_or_Kernel_Pre_Post_changed": false,
     "full_native_ABI_or_model_correspondence_complete": false
+  },
+  "actual_memory_event_correspondence": {
+    "sources": [
+      "Common/PTX/AtomicMemoryCorrespondence.lean",
+      "Common/PTX/BulkMemoryCorrespondence.lean"
+    ],
+    "atomic": "PTX.Model.MachineState.evalAtomic_fresh_memory_shape_and_mapping",
+    "bulk_chunk": "PTX.Model.MachineState.bulkCopyChunk_memory_shape_and_mapping",
+    "actual_bulk_opcode": "PTX.Model.MachineState.evalBulkCopy_fresh_memory_shape_and_mapping",
+    "allocation": "Existing actual makeMemoryAccess guards; no extra input/Oracle/Pre assumption",
+    "atomic_read_write_interval": "Complete virtual interval agreement derived from actual operation wellFormed guard",
+    "bulk_width": "Actual16-byte naturally aligned facets; PTX9.4 §9.7.10.28.4.1 relaxed.b128 explicit atomic element size",
+    "weak_boundary": "Current weak grouping only, not full decomposition or race/coherence certification; existing async_weak_not_strong retained",
+    "remaining": "Other represented vector/matrix/descriptor/observer sources and actual whole-graph/cause/coherence correspondence",
+    "runtime_or_async_protocol_or_Kernel_Pre_Post_changed": false,
+    "new_async_test_or_Observer_or_existence_witness": false
   }
 }

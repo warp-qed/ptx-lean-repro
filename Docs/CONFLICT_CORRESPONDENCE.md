@@ -27,6 +27,18 @@ evalStore_load_conflict_iff_virtual 将上述等价直接用于同一个实际�
 
 [ConflictMapping](../Tests/MemoryModel/ConflictMapping.lean) 检查映射前提的必要性：一个刻意没有任何物理映射的关系级图仍有虚拟冲突，却没有物理字节冲突。另一个结论证明成功 makeMemoryAccess 必有映射字节，因此不会产生这种完全未映射访问。这个反例是非法关系组件边界，不是可执行 PTX、完整 Consistent/Complete 候选或 GPU 行为。
 
+## Atomic 与 bulk 的实际事件前提
+
+[AtomicMemoryCorrespondence](../Common/PTX/AtomicMemoryCorrespondence.lean)从任意成功 evalAtomic 的真实新增访存事件推导：操作形状合法、读写分量都已映射，且读写覆盖同一完整虚拟区间。区间关系来自实际 wellFormed 检查，映射来自两次实际 makeMemoryAccess，不是新增的 Kernel Pre 或 Oracle 正确性假设。保留实际 RMW 单一事件身份。
+
+[BulkMemoryCorrespondence](../Common/PTX/BulkMemoryCorrespondence.lean)从任意成功 bulkCopyChunk 及完整 evalBulkCopy 推导同类前提，覆盖 incoming/outgoing 路线：新增的实际访存操作合法，每个分量大小16字节、基址自然对齐16字节且全部字节已映射。issue/complete-tx 控制记录不会被当成访存操作；原有 source/destination 数据传输、query、逻辑身份及完成规则保持。
+
+固定 [PTX9.4 §9.7.10.28.4.1](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cp-async-bulk)明确为 relaxed bulk 指定按 .type 的元素原子大小；当前已表示的 .b128 对应16字节，不能直接套用普通标量至多8字节的分解规则。前端已经要求该形式的 PTX9.3及 sm_90a/受支持10x或11x family 能力。该局部核对没有扩大当前支持的 route/限定符集合。
+
+对于 weak bulk，定理只描述目前实现的16字节事件分组及其实际检查，不宣称它与所有 ISA 分解方式等价。[现有 async_weak_not_strong](../Common/PTX/AsyncWeakMemoryRules.lean)表明实际无 po 点且无 effective scope 的弱异步事件不会获得 morally-strong 关系，因此不能仅凭分组大小推断16字节 single-copy atomicity；完整弱分解及 race/coherence 联合对应仍待审核。
+
+这些结论消除了两类实际指令事件在冲突表示证明中需要另行假设的形状/映射前提。其余向量、矩阵、描述符及合成 observer 事件仍需完成统一来源证明，不能把局部事件结果当作整个实际执行图的无条件对应。
+
 ## 字节 race 与操作投影的比较
 
 [RaceSpecification](../Common/PTX/RaceSpecification.lean)显式定义 ByteUnionCause(x,y) := ∃byte, cause(byte,x,y)，再以虚拟冲突、该投影中双向均无因果边及非 morally strong 定义 OperationRaceSpecification。它是比较谓词，未替换实际字节 cause，也不声称该投影已经等于 ISA 的完整操作因果关系。

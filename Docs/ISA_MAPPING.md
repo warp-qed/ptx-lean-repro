@@ -82,3 +82,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 [RaceSpecification](../Common/PTX/RaceSpecification.lean)仅比较实际字节 race/taint 与显式 ByteUnionCause 操作投影，证明形状/映射前提下的单向包含及需要额外 transfer 条件的 race 等价；[RaceProjection](../Tests/MemoryModel/RaceProjection.lean)说明无条件等价失败。该关系级边界显式提供 cause，不是硬件或完整候选反例，单向包含也不认证整组 coherence/memory 约束。[ProxyFenceSeparationRules](../Common/PTX/ProxyFenceSeparationRules.lean)另从真实成功 fence step 排除普通 release/acquire SW 锚点，保留代理专属通信及其他同步。
 
 [Native 参数入口](NATIVE_PARAMETERS.md)将实际 host 字节 buffer 经过既有源码 ABI 检查，转换为原不可变参数映像，并复用同一个 decodeSourceLaunch/step。TwoThreadAdd 的新 native 入口与原启动相同，保留原 Pre 下三项证书；其 kernel.ptx 在已有 CUDA13.2 ptxas/sm_80 下的独立 ELF 参数记录与0/8/16、每项8字节布局一致。该证据不认证所有驱动/编译器、完整原生内存映像或任意浮点/tensor-map 位编码；浮点运行算术仍遵循论文实数抽象。
+
+[实际 atomic/bulk 事件对应](CONFLICT_CORRESPONDENCE.md)从真实成功解释器调用推出操作合法与所有访问字节已映射；atomic 读写完整区间一致，bulk 分量还保留自然对齐16字节及真实 issue/completion 控制分离。固定 PTX9.4 对 relaxed.b128 明确规定16字节元素原子宽度，不能盲目按普通64位标量拆分。weak bulk 的当前分组不因此获得原子性或完整分解认证；全图来源及 race/coherence 联合对应仍未完成。没有更改解释器、22项约束、原 Kernel 规约或异步协议，也没有新增异步测试程序/Observer/存在性见证。

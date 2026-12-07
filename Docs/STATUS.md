@@ -10,7 +10,7 @@
 | 基础与应用证明 | 当前已验集合含 10 个独立 Kernel：原 Pre 下全称正确性、同一候选的逐 Pre 联合非空洞性、独立 Pre 实例；实际 MoE 三阶段另有证书。公共语义修改后须按当前源码重验。 |
 | GPU 机制 | 当前已表示的 barrier/shuffle/proxy/cp.async/bulk/mbarrier/TMA/ldmatrix/MMA/WGMMA 接入统一执行图和协议；不代表所有指令形式及语义已认证。 |
 | 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节并转换 typed 有限浮点，TwoThreadAdd 已与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
-| 内存对应 | SC 闭包表示与严格偏序见证范围、九类双向 proxy 路径、实际 async fence 的方向/CTA/空间 guard、普通向量分量来源、论文读源/读值条款的双向表达对应均已有局部证明。虚拟/物理冲突表示已在明确形状和映射条件下双向对应，并连接实际普通标量 store/load，见 [CONFLICT_CORRESPONDENCE](CONFLICT_CORRESPONDENCE.md)。race/taint 与操作投影已有单向比较；完整等价仍需额外实际因果证据。实际方向性 tensormap fence 的作用域/128字节范围 guard 已双向对应，并已证明实际 proxy fence 不直接充当普通 acquire/release SW 锚点，见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。 |
+| 内存对应 | SC 闭包表示与严格偏序见证范围、九类双向 proxy 路径、实际 async fence 的方向/CTA/空间 guard、普通向量分量来源、论文读源/读值条款的双向表达对应均已有局部证明。虚拟/物理冲突表示已在明确形状和映射条件下双向对应，并连接实际普通标量 store/load；实际 atomic RMW 与 incoming/outgoing bulk 的形状/映射前提也已从执行检查推出，见 [CONFLICT_CORRESPONDENCE](CONFLICT_CORRESPONDENCE.md)。race/taint 与操作投影已有单向比较；完整等价仍需额外实际因果证据。实际方向性 tensormap fence 的作用域/128字节范围 guard 已双向对应，并已证明实际 proxy fence 不直接充当普通 acquire/release SW 锚点，见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。 |
 | 独立回归 | 实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；模型允许两次读取 0，同时不强加全局 SC。mixed-size 全局保护与局部 taint 边界另有关系级检查。 |
 | 目标与精度 | ldmatrix 已区分 sm_75 全 lane 与 sm_80+ 地址供应者义务。16 位静态精度策略、物理 backing 与类型化写回已接入；真实 run 回归通过，完整机器对应仍未认证，见 [INTEGER16](INTEGER16.md)。 |
 | 可信检查 | 当前依赖哈希、项目定理公理审计、来源固定与代表测试由验证记录给出；不把复用成功 artifact 记作重新编译。 |

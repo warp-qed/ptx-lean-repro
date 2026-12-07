@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.AtomicMemoryCorrespondence",
+        "Common.PTX.BulkMemoryCorrespondence",
         "Kernels.TwoThreadAdd.NativeInputProof",
         "Frontend.NativeParameters",
         "Tests.Frontend.NativeParameters",
@@ -1468,7 +1470,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "10d27c2744ba004c81d638df4a6ee31fd632054bcda47295d579f6c06e7480b0",
+      "source_sha256": "4c38e319f0f704606dc21eda3435b9a554e138af4350b65c4531bc0b301e50bd",
       "runtime_root_reachable": false
     },
     {
@@ -1806,6 +1808,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.AtomicMemoryCorrespondence",
+      "path": "Common/PTX/AtomicMemoryCorrespondence.lean",
+      "imports": [
+        "Common.PTX.AtomicDataRules",
+        "Common.PTX.ConflictSpecification"
+      ],
+      "source_sha256": "8c3ff0d1eb389694224b0ecc3963e4ad32e52aa2a43d1a4127e286154a92523b",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.AtomicOrderingRules",
       "path": "Common/PTX/AtomicOrderingRules.lean",
       "imports": [
@@ -1961,6 +1973,17 @@
         "Common.PTX.WgmmaBarrierEventRules"
       ],
       "source_sha256": "8ec5b464ba8e4102262ece0a7490a20a37a3794551de19bbae9eb507173816dd",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.BulkMemoryCorrespondence",
+      "path": "Common/PTX/BulkMemoryCorrespondence.lean",
+      "imports": [
+        "Common.PTX.BulkByteTransport",
+        "Common.PTX.BulkExecutionRules",
+        "Common.PTX.ConflictSpecification"
+      ],
+      "source_sha256": "fddc5d079d6f7e5889d07aeef401d407c5daa52d2ff89557560c52c731b40d02",
       "runtime_root_reachable": false
     },
     {

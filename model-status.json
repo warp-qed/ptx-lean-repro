@@ -218,7 +218,7 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "Conflict existence correspondence connected to actual ordinary scalar events. Byte-race/taint versus explicit union-projected cause has one-way comparisons and a mapped relation-level non-equivalence boundary; actual cause transfer, all-event prerequisites and complete coherence/memory behavior inclusion remain pending.",
+      "semantic_review": "Conflict existence correspondence connected to ordinary scalar events; actual atomic and bulk opcodes now supply legal/mapped facets, atomic complete read/write intervals and bulk16byte alignment. Projected race/taint comparisons remain one-way without extra actual-cause evidence; all-event and whole coherence/memory inclusion remain pending.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -226,7 +226,9 @@
         "Common/PTX/ConflictEventRules.lean",
         "Tests/MemoryModel/ConflictMapping.lean",
         "Common/PTX/RaceSpecification.lean",
-        "Tests/MemoryModel/RaceProjection.lean"
+        "Tests/MemoryModel/RaceProjection.lean",
+        "Common/PTX/AtomicMemoryCorrespondence.lean",
+        "Common/PTX/BulkMemoryCorrespondence.lean"
       ]
     },
     {
@@ -2520,7 +2522,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T19:27:20.171496+00:00",
+  "checked_at_utc": "2026-12-07T20:20:31.922881+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

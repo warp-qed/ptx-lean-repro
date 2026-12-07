@@ -1,3 +1,5 @@
+import Common.PTX.AtomicMemoryCorrespondence
+import Common.PTX.BulkMemoryCorrespondence
 import Kernels.TwoThreadAdd.NativeInputProof
 import Frontend.NativeParameters
 import Tests.Frontend.NativeParameters
