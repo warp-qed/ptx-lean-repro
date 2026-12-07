@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
+  "checked_at_utc": "2026-12-07T18:21:03.606792+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Static-PC narrow/retain32 integer16 precision profiles and logical/physical register backing are connected to the actual shared scalar evaluator and typed scalar/vector/register-memory writeback. Actual unified-run regressions check visible extra precision, explicit conversion, fixed consumer masking, overwrite invalidation and no Oracle queries. Existing control/register/event/provenance proofs and all10 original-Pre application certificates plus actual MoE composition are rechecked under the changed common runtime; no Kernel PTX/Pre/Post, async protocol or consistency constraint changed. Final all-current project theorem Audit reuses only successful exact-transitive-source artifacts. This is a represented precision-policy family, not full machine/compiler/PTX behavior containment. No fresh cold scripts/check_all.sh or22case Python frontend suite replay; full model and semantic faithfulness remain incomplete."
+  "current_verification_scope": "Proof-only virtual/physical conflict correspondence under explicit well-formed/mapped endpoint obligations, connected to actual successful ordinary scalar store/load events in the same ExecutionGraph. Actual makeMemoryAccess supplies mapping without stronger Kernel Pre; no other graph endpoint assumptions are needed. An intentionally unmapped ByteGraph boundary shows why allocation cannot be omitted; no executable counterexample claimed. Runtime, same22 CandidateConstraints, async protocols and all10 original-Pre Kernel source closures plus actual MoE composition are byte-identical to their successful published certificates. New proofs checked and current all-project theorem Audit replayed using only successful exact-transitive-source artifacts. No complete cause/race/taint/all-instruction/ISA correspondence certification; no fresh cold scripts/check_all.sh or22case Python frontend suite replay."
 }

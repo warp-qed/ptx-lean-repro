@@ -133,6 +133,24 @@
       "source": "Tests/Execution/Integer16.lean",
       "theorem": "overwrite_does_not_reuse_stale_backing",
       "scope": "Actual unified move overwrites a previous retained result and prevents stale physical backing reuse."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/ConflictMapping.lean",
+      "theorem": "unmapped_virtual_conflict",
+      "scope": "Deliberately unmapped ByteGraph still has virtual write/read conflict; not an execution witness."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/ConflictMapping.lean",
+      "theorem": "unmapped_no_physical_conflict",
+      "scope": "Same malformed unmapped graph has no physical-byte conflict; allocation premise cannot be dropped."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/ConflictMapping.lean",
+      "theorem": "successful_access_has_a_mapped_byte",
+      "scope": "Actual successful makeMemoryAccess necessarily supplies a mapped byte; no expected Oracle or strengthened Kernel Pre."
     }
   ],
   "complete_litmus_coverage_certified": false,

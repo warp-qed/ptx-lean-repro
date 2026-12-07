@@ -10,7 +10,7 @@
 
 ## 后续实施顺序
 
-1. 继续逐定义审核内存的 cause、mixed-size race/taint 与适用条件；已有读值双向表达、SC 范围和 Store Buffering 完整候选为证据基础。
+1. 继续逐定义审核内存的 cause、mixed-size race/taint 与适用条件；已有读值双向表达、SC 范围、Store Buffering 完整候选及普通标量实际事件的[冲突表示对应](CONFLICT_CORRESPONDENCE.md)为证据基础；其余事件来源与字节 cause/race/taint 的对应仍未完成。
 2. 核对方向性 tensormap fence、隐式完成和其余访问分解。双向路径、实际 async fence guard 与普通向量分量已有局部对应；只在发现必要协议或实际依赖时扩充异步代码。
 3. 补齐论文实际需要的形式、限定符、目标条件；逐操作核对 16 位输入扩展/掩码、输出截断及 mul.hi/mad/比较的策略范围，需要时扩展表示，再证明行为包含关系。
 4. 推进原生 ABI/描述符与可变 global tensor-map 跨启动缓存历史；固定 host 入口仍直接读，普通数据仍使用 Oracle 与公共约束。

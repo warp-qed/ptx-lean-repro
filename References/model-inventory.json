@@ -30,6 +30,9 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ConflictEventRules",
+        "Tests.MemoryModel.ConflictMapping",
+        "Common.PTX.ConflictSpecification",
         "Common.PTX.Integer16FrameRules",
         "Tests.Execution.Integer16",
         "Tests.MemoryModel.Applicability",
@@ -1458,7 +1461,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "e93a6def6f99e2ab45ac91ea0cf650e67ce3e628dd84b6f52368ce64a9c25040",
+      "source_sha256": "5cefe1a59ee32cbc70fe9193dbf8a56efe82fbdf6bbd07c5aeaad9587fd32f62",
       "runtime_root_reachable": false
     },
     {
@@ -2070,6 +2073,25 @@
       ],
       "source_sha256": "58fd70153f086e08d3f88a981352881f0617e4d4e981696f345b2b510860e64a",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.ConflictEventRules",
+      "path": "Common/PTX/ConflictEventRules.lean",
+      "imports": [
+        "Common.PTX.ConflictSpecification",
+        "Common.PTX.MemoryDataRules"
+      ],
+      "source_sha256": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ConflictSpecification",
+      "path": "Common/PTX/ConflictSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryAccessRules"
+      ],
+      "source_sha256": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.Consistency",
@@ -15233,6 +15255,15 @@
         "Common.PTX.Observer"
       ],
       "source_sha256": "388aee42370702530fc1a15160f32683f4c44df86fe4fd85c7c375c1a2e9df93",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.ConflictMapping",
+      "path": "Tests/MemoryModel/ConflictMapping.lean",
+      "imports": [
+        "Common.PTX.ConflictSpecification"
+      ],
+      "source_sha256": "c2af28326f07302b7c9ad99df0b61f0a88ecccf8f1c38911074e1f446d2e630e",
       "runtime_root_reachable": false
     },
     {

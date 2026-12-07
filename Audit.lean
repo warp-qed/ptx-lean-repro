@@ -1,3 +1,6 @@
+import Common.PTX.ConflictEventRules
+import Tests.MemoryModel.ConflictMapping
+import Common.PTX.ConflictSpecification
 import Common.PTX.Integer16FrameRules
 import Tests.Execution.Integer16
 import Tests.MemoryModel.Applicability

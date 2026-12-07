@@ -218,9 +218,14 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "pending",
+      "semantic_review": "Conflict existence has a two-way virtual/physical representation proof under local endpoint shape/mapping obligations, integrated with actual ordinary scalar store/load events. Full race/taint/cause and all-event correspondence remain pending.",
       "connected_to_consistent": true,
-      "known_limitations": []
+      "known_limitations": [],
+      "correspondence_evidence": [
+        "Common/PTX/ConflictSpecification.lean",
+        "Common/PTX/ConflictEventRules.lean",
+        "Tests/MemoryModel/ConflictMapping.lean"
+      ]
     },
     {
       "name": "common memory laws and applicability",
@@ -2489,7 +2494,6 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T17:50:03.383178+00:00",
-  "repository_closeout_verified": true,
-  "current_development_scope": "Static-PC narrow/retain32 integer16 precision profiles and logical/physical register backing are connected to the actual shared scalar evaluator and typed scalar/vector/register-memory writeback. Actual unified-run regressions check visible extra precision, explicit conversion, fixed consumer masking, overwrite invalidation and no Oracle queries. Existing control/register/event/provenance proofs and all10 original-Pre application certificates plus actual MoE composition are rechecked under the changed common runtime; no Kernel PTX/Pre/Post, async protocol or consistency constraint changed. Final all-current project theorem Audit reuses only successful exact-transitive-source artifacts. This is a represented precision-policy family, not full machine/compiler/PTX behavior containment. No fresh cold scripts/check_all.sh or22case Python frontend suite replay; full model and semantic faithfulness remain incomplete."
+  "checked_at_utc": "2026-12-07T18:21:03.606792+00:00",
+  "repository_closeout_verified": true
 }
