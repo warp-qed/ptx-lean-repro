@@ -2599,7 +2599,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T00:54:15.863788+00:00",
+  "checked_at_utc": "2026-12-08T01:05:36.542833+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2617,5 +2617,17 @@
       "record": "References/twothreadadd-native-memory-check.json",
       "driver_or_full_native_ABI_certified": false
     }
+  },
+  "native_generic_input": {
+    "status": "checked",
+    "every_thread_and_byte": true,
+    "original_TwoThreadAdd_Pre_and_contracts": "preserved_and_bridged",
+    "driver_metadata_and_other_Kernel_ports": "incomplete",
+    "sources": [
+      "Frontend/NativeGenericMemory.lean",
+      "Frontend/NativeGenericLaunch.lean",
+      "Tests/Frontend/NativeGenericMemory.lean",
+      "Kernels/TwoThreadAdd/NativeGenericInputProof.lean"
+    ]
   }
 }

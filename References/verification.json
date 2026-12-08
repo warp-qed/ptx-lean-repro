@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_memory_strength_physical_location_and_address_alias_proxy_correspondence",
+  "status": "passed_native_generic_global_input_and_original_TwoThreadAdd_contract_bridge",
   "host": "hina",
-  "checked_at_utc": "2026-12-08T00:54:15.863788+00:00",
-  "scope": "Pinned PTX9.4 8.2/8.2.1/8.6/8.7 complete memory interval,physical start/declared width and virtual-address alias-proxy condition explicitly separated. Under allocatedsourcefootprint,current complete virtual interval iff identicaltranslated physical start/width AND samevirtualaddressproxy. Full memory morallyStrong iff explicit scope/po,coarse proxy equality and all facets physical-location/address-proxy conditions;currentgraph strong iff this specification. ALL current actual Opcode/run graph access allocation derives mapped start,no newPre/Consistent/Complete/layoutinjectivity/opcodesubset/globaluniformcause assumption. Doesnot certify arbitraryLayout ashardwarepage table/affinephysicalintervals,nonmemory classification,crossproxy communication orfullprotocol/ISA containment. Runtime/admission/22constraints/original10KernelPTX/Pre/Post/MoE/asyncsemantics unchanged. All11portable/composition+native closures unchanged;positiveexactsource artifactsreused,currentwholeprojectAuditpassed. Frontend23caseclosures unchanged,notreplayed;no newasyncprogram/Observeroutput/existence/coldcheck_all/GPUcompiler. Fullmodel remainsincomplete.",
+  "checked_at_utc": "2026-12-08T01:05:36.542833+00:00",
+  "scope": "NativeGenericGlobalBuffer explicitly labels host-supplied generic device pointers. Checked generic address extent and ALL launch threads/ALL input bytes with existing generic resolver plus immutable parameter alias lookup;global address must stay identical on launchdevice. Const/local/shared shadowing,crosswindow,parameteralias,ambiguouswindow,widthoverflow rejected. Accepted address/bytes/floatmetadata unchanged,reuse SAME nativeGlobalInput initialization/physicaldedup/finitefloat normalization anddecodeNativeInputSourceLaunch. Newinputguard sound andeveryThreadByte theorem,combinedsourcesound proved. Actual integer/header/float originalI regression and7negative boundaries passed. TwoThreadAdd foralloriginalnoWrap/aligned/disjoint/pointers/inputwords derived successfulgeneric entry equaloriginalkernel andoriginalPre,universalcorrectness,SAMEcandidatejointConsistent/Complete andPreinstance. No newKernelPre/expectedOracle/window-successpremise. Original10Kernel+MoE/native certificate sourceclosures unchanged;newgenericbridgeisadditioninsideownKernel folder. Runtime/admission/22constraints/ordinarydataOracle/fixedparameterdirectread/async unchanged. Positiveexactsource artifacts reused,currentallProjectAuditpassed. Original23parsercases unchanged/notreplayed;newLeaninputregressioncompiled. No GPU/compiler/coldcheck_all/newasyncprogram/Observeroutput/existencework. Driverwindowmetadata provenance/relocation/otherKernel nativeports/nativeTensorMap/fullprotocolISAcontainment remainincomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 25348,
+    "project_theorems_axiom_audited": 25438,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,10 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Common/PTX/AliasMemoryStrengthSpecification.lean",
+      "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1503,
+    "verified_exact_source_modules_reused": 1507,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,9 +35,12 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/AliasMemoryStrengthSpecification.lean"
+      "Frontend/NativeGenericMemory.lean",
+      "Frontend/NativeGenericLaunch.lean",
+      "Tests/Frontend/NativeGenericMemory.lean",
+      "Kernels/TwoThreadAdd/NativeGenericInputProof.lean"
     ],
-    "affected_dependency_check": "Physical start/declaredwidth and virtual-address proxy condition jointly iff completevirtualinterval;full memory strength correspondence and ALL actualgraph mapped-start derivation checked. Current wholeprojectAudit replayed,originalKernel/composition/native/frontend closures unchanged,not freshlyrecompiled/rerun."
+    "affected_dependency_check": "Newgeneric input/interface/everythreadbyte/same-source-launch proofs,actualregressions andTwoThreadAddoriginalcontractbridge checked. CurrentwholeProjectAudit replayed. Original10Kernel/MoE/native and23parser sourceclosures unchanged,exactpositiveartifactsreused;notfreshlyrecompiled/rerun."
   },
   "frontend": {
     "status": "passed",
@@ -167,7 +170,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "ce216f9974c87b407a95073dd5cd3b1b5b2acf2b2aeed6e2b9f292b0a35c1674",
+    "Audit.lean": "3eb93bd6e683f17f27236f089672edb463097622953a4921b5fe046f24a06d89",
     "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean": "bc7706f42fe5be01c240747e0e13afa484b188b3edd25612a942218bf03ae74f",
     "Common/PTX/ActualOperationCausalityCorrespondence.lean": "7d44eebf2d3d73b2ea47cc51259e710400ec25d545d9951e21ca43d58b00eba7",
     "Common/PTX/ActualRaceCoherenceCorrespondence.lean": "7dbd65fb32faca9284ccbd9cf583c05605d4802e40a381c986c99e19ffef601e",
@@ -244,21 +247,24 @@
     "Docs/ALIAS_MEMORY_STRENGTH.md": "b1133f031c46a6de0a7d2e484e594546bf3757d51e7e23613841d8450d0b20ae",
     "Docs/COMMUNICATION_CORRESPONDENCE.md": "ddf598f3242bed25fa3da4c4dea8480c4fc2f7c5c8515053cb010fb01be10804",
     "Docs/CONFLICT_CORRESPONDENCE.md": "c1f448e1ca8fb1ca23b57c063df4de036ff10cc2bd67e0e98d95a9f6d91b6d97",
-    "Docs/GOAL.md": "2f7d8d3d5db70cca2bf7121a125bb4b690adf3a5522b300c8fe5c8f8ebe53c8f",
+    "Docs/GOAL.md": "cab92ab512a84d6e84d0476af2b537611ba516d6f5797a1ac4afe55ea2e1aefc",
     "Docs/INTEGER16.md": "82159e4d340d4743ad6a1401caa8b5f8a9c0a33e8f38effa2bd626e2187a8ec0",
     "Docs/ISA_MEMORY_AXIOMS.md": "0aa6e34af8caff70dfbcb90e3f7ee8f4848cd9c6299e1b19c0c8c8760966003f",
     "Docs/MEMORY_STRENGTH_COHERENCE.md": "f93a8668561f2d8d19c0d7730a8837cd429388218d16de322ba565d0a42bcd62",
-    "Docs/NEXT_PHASE.md": "ab8810b0b9aefa0bdee3d071bc6310a66dd0f68fcac207d3b5bb82bba795c360",
+    "Docs/NATIVE_PARAMETERS.md": "c185f5c69c071de01a26b21a62033fe70a023138b05d101105386dc01aada615",
+    "Docs/NEXT_PHASE.md": "809c3967c1703c341bafecc9d03b58537acc4026c26a01a98a8170a3f2395b47",
     "Docs/OPERATION_CAUSALITY.md": "e62f6c47375b30f2bea45b0f5038b93d9de4c1864ebb4d755215c714fbf45f1c",
     "Docs/ORDINARY_FENCES.md": "08d6c397a0cf9427ecfa70f7e90a55db37c9ee176ff68b677778049d41082681",
-    "Docs/SEMANTIC_AUDIT.md": "e1965af2e9a0719f0c025ca26838dded3b7b99a51ded59e208e4642cc1378aa8",
-    "Docs/STATUS.md": "1b8eeab50c8674501deceda9b624488515146def83c179e4bcc980f60581aad8",
+    "Docs/SEMANTIC_AUDIT.md": "5e170d23521e7108acae3f885822ef815bc29000e0a8c87564cb68773465a51e",
+    "Docs/STATUS.md": "58262725061973ae71cc4b7c20399021eeb060d82bed97373bcca93054bee547",
     "Frontend.lean": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
     "Frontend/Fence.lean": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
     "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
     "Frontend/Module.lean": "bece36d21d2eddb8ce3e697b81757db4346b108da789d1fd1e8f60b869d2d2e1",
     "Frontend/ModuleFeatures.lean": "b46ef9b88875ccf634c19a011c81e0c2f69f8f867bc09300df34f46b144ee5fe",
     "Frontend/ModuleHeader.lean": "b61386b7c3a9122d119633107cb6d5d1d73ae07d95c7dec3a3836f4f4146d21f",
+    "Frontend/NativeGenericLaunch.lean": "9177f23bb19382801c4b7cb69794a38915f593ec08111e30900347c7136ccc31",
+    "Frontend/NativeGenericMemory.lean": "2692558a37ba54dc2b5833a89a2b08dd0911414360750f7ce420c25dc521efca",
     "Frontend/NativeLaunch.lean": "b64db5845d6669355322b9685aa8586a4d22ab86ebb91317223a108977f49116",
     "Frontend/NativeMemory.lean": "a6d5facbac0233594b6870feb1e8ecb971162692115cb0d61a070ef4df3211f1",
     "Frontend/NativeMemoryRules.lean": "2dc69b125c4e2a54af17001be5f5008a531a210cf67043bd437fddc6a929d3c9",
@@ -268,8 +274,10 @@
     "Kernels/TwoThreadAdd/CoherenceCorrespondence.lean": "a2dd4be7e0f583c1d034a2669ddf1a5dc7e61501580f408cb27cd9f1a657d30e",
     "Kernels/TwoThreadAdd/NativeABI/compiler-reference.json": "eac19d264355b3b01f8eb2d756400d129bdc4485b0349c59c6475ad73cf7b1c4",
     "Kernels/TwoThreadAdd/NativeABI/parameter-info.elf.txt": "5095d54bd027f647776bbc634827d8da6d60bfe8357d3ef2b00eb21d051dc556",
+    "Kernels/TwoThreadAdd/NativeGenericInputProof.lean": "9c5522eb5c268fb29c805c29a6030450bd5ee9db5a99f77c11808cabee031159",
     "Kernels/TwoThreadAdd/NativeInputProof.lean": "41a4d03ed53eba4f37df7f72c9e4ceedeebfbb72c477cc3ea78e98f9179df300",
     "Kernels/TwoThreadAdd/NativeMemoryProof.lean": "5bf8ab0208e654796d1dbd1d6371d35f6ddba2e161948c4499826cfe5dd6b260",
+    "Kernels/TwoThreadAdd/README.md": "f7b7cff3e50c525a817db6c19f3111468867bee6cf40cb40241409eb19173c31",
     "Kernels/TwoThreadAdd/RaceCorrespondence.lean": "c005dba1cc1b3e30c6ddb02660ea1eb708774d07ef43a29c9bf571c2ce62e07c",
     "References/Integer16/O0.sass": "1e0465a43461e563b3afda47de74a62e09ae91ea4629e056d99782f03eb87ec6",
     "References/Integer16/compiler-reference.json": "e5adb653ec2afc2cb842d1298a7e1ee852c7623d6315610f73b9cec03d16aaa9",
@@ -282,6 +290,7 @@
     "Tests/Frontend/Fence.lean": "40e2183149ff413a0f3fb6cf24d22fc93a77da28b722a579cb8723fbe8874b3c",
     "Tests/Frontend/LdMatrixTarget.lean": "927020dd611abc32607658fe3f2c26c4e4cf2a004ec635da306018d2874e1001",
     "Tests/Frontend/ModuleAdmission.lean": "fbcb90e7f43423eec8b9ddfb2c91d7c5164107b1154facb267110742068471d8",
+    "Tests/Frontend/NativeGenericMemory.lean": "d651f972d45b7940e68a946f5e3e0f59180feb2abb983922218df74d516c4c8b",
     "Tests/Frontend/NativeMemory.lean": "23a4170e4f509b65508b77370ec0bb0d99e8f8885afa7e260915f9d19957649e",
     "Tests/Frontend/NativeParameterFields.lean": "4cd99993f3e05ae5a056a4798b531fee30ba497a2124a78062750702c6f2d780",
     "Tests/Frontend/NativeParameters.lean": "f28a0c4f570c09944589b515ccd4a9c7a551ed07d03d4145e8a2128a31ed7b34",
@@ -885,6 +894,37 @@
     "arbitrary_layout_certified_as_hardware_page_table_or_affine_range": false,
     "nonmemory_classification_crossproxy_or_full_protocol_semantics_certified": false,
     "runtime_admission_constraints_Kernel_Pre_Post_async_changed": false,
+    "new_async_program_Observer_output_or_existence_witness": false
+  },
+  "native_generic_global_input_original_kernel_bridge": {
+    "sources": [
+      "Frontend/NativeGenericMemory.lean",
+      "Frontend/NativeGenericLaunch.lean",
+      "Tests/Frontend/NativeGenericMemory.lean",
+      "Kernels/TwoThreadAdd/NativeGenericInputProof.lean"
+    ],
+    "fixed_reference": "PTX ISA9.4/CUDA13.4.2 §6.4.1.1",
+    "every_thread_byte": "PTX.Model.Source.native_generic_global_buffer_every_thread_byte",
+    "same_source_launcher": "PTX.Model.Source.decodeNativeGenericInputSourceLaunch_sound",
+    "original_kernel_success": "TwoThreadAdd.Unified.NativeGenericInput.generic_source_launch",
+    "original_Pre_correctness_joint_nonvacuity": "TwoThreadAdd.Unified.NativeGenericInput.generic_correctness_and_nonvacuity",
+    "pre_satisfiability": "TwoThreadAdd.Unified.NativeGenericInput.generic_pre_satisfiable",
+    "original_noWrap_aligned_disjoint_only": true,
+    "every_launch_thread_and_input_byte_checked": true,
+    "original_float_normalization_and_physical_initialization_reused": true,
+    "negative_cases": [
+      "second-thread-only local shadow",
+      "mid-buffer shared window",
+      "const window",
+      "immutable parameter alias within global",
+      "contradictory windows",
+      "generic32 overflow",
+      "unallocated input"
+    ],
+    "new_input_adapter_does_not_modify_original_runtime_or_admission": true,
+    "new_correct_Oracle_output_window_success_or_kernel_Pre_premise": false,
+    "ordinary_data_oracle_fixed_parameter_direct_read_and22constraints_preserved": true,
+    "driver_window_provenance_relocation_or_all_kernel_native_ports_certified": false,
     "new_async_program_Observer_output_or_existence_witness": false
   }
 }

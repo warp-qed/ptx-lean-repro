@@ -34,7 +34,19 @@ nativeParameterFieldWrites_sound 保留实际声明查找和字段范围检查�
 
 [代表检查](../Tests/Frontend/NativeMemory.lean)将包含整数 header 和实际 binary32 的8字节 buffer 归一化，证明其1.5实数片段进入原物理初值，并检查无关字节保留及未分配/重复物理描述/地址溢出被拒绝。这不是完整浮点 Kernel 或 CUDA 驱动 ABI 证书。
 
-该接口中的地址已经属于 global 状态空间；CUDA generic 指针到状态空间窗口、驱动 relocation 及实际分配标识的对应仍是外部义务。完整设备映像只覆盖调用方实际提供并通过检查的输入区域，其余任意初值由 base 保留。参数物理初值与固定参数映像的一般对应仍需具体布局证明。
+NativeGlobalBuffer 地址明确属于 global 状态空间；上述可选 generic 入口另按实际窗口检查。驱动 relocation、窗口元数据来源与实际分配标识的外部对应仍是义务。完整设备映像只覆盖调用方实际提供并通过检查的输入区域，其余任意初值由 base 保留。参数物理初值与固定参数映像的一般对应仍需具体布局证明。
+
+## generic 设备输入指针
+
+[NativeGenericMemory](../Frontend/NativeGenericMemory.lean)接收单独的 NativeGenericGlobalBuffer 类型，明确其地址是 generic 指针。根据固定 [PTX §6.4.1.1](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#generic-addressing)，generic 指针在不被 const/local/shared 窗口遮蔽时指向同数值的 global 地址。
+
+checkNativeGenericGlobalBuffer 检查 generic 地址宽度，并对本次启动的每个线程、每个输入字节调用现有 resolve 与 entryParameterAddress：必须解析到本设备预期 global 字节，且不能是固定参数别名。只检查第一个线程或起始字节均不充分，因为窗口可以归属于特定线程，也可能只覆盖缓冲区后半段。歧义、const/local/shared 遮蔽、跨窗口、固定参数别名及地址溢出明确拒绝。
+
+接受后，原始地址、实际 bytes 和格式字段原样转给已有 NativeGlobalBuffer 初始化器；原 global 宽度、分配、浮点字段与物理重复检查继续执行。没有新建 layout、改写指针或补齐未分配字节。native_generic_global_buffer_every_thread_byte 对任意成功转换推导每个 ThreadCoord/字节的相同分类，无须增加 Kernel Pre。
+
+[NativeGenericLaunch](../Frontend/NativeGenericLaunch.lean)提供 decodeNativeGenericInputSourceLaunch，分类后调用同一个 decodeNativeInputSourceLaunch。sound/of_checks 证明连接原 host 参数转换、物理初始化及源码准入；普通数据仍查询原 Oracle，固定参数仍直接读。
+
+[代表回归](../Tests/Frontend/NativeGenericMemory.lean)检查实际整数/header/有限浮点 buffer 经新入口得到原初值，还检查第二线程专属 local 窗口、中途 shared 窗口、const 窗口、global 内的参数别名、矛盾窗口、generic32 溢出与未分配输入拒绝。本接口检查调用方提供的窗口元数据，不认证 CUDA 驱动如何生成这些窗口或真实物理分配。
 
 ## TwoThreadAdd 接入
 
@@ -43,6 +55,8 @@ nativeParameterFieldWrites_sound 保留实际声明查找和字段范围检查�
 [NativeMemoryProof](../Kernels/TwoThreadAdd/NativeMemoryProof.lean)进一步把两组任意32位输入的实际 little-endian 字节接到同一入口。parameterBase 只从实际24个 host 参数字节填充参数物理区，不预置 A/B；A/B 由通用设备输入转换经原布局分别进入原 allocation0/1，输出和其他初值任意保留。证明量化任意原合法指针布局和任意两组32位输入，在原 noWrap/aligned/disjoint 条件下推导原 Pre 的参数/inputA/inputB 三类字节条件，再复用原全称正确性及同候选 Consistent/Complete 非空洞性。native_pre_satisfiable 另给任意输入都有合法布局的启动。原 PTX、原 Pre/Post、普通数据 Oracle 和22项约束都没有改变。
 
 这是 TwoThreadAdd 的实际参数+设备字节到原规约闭环，不是所有 Kernel 的完整原生输入认证，也不证明 CUDA 驱动的实际地址窗口或 constant-bank 选址。
+
+[NativeGenericInputProof](../Kernels/TwoThreadAdd/NativeGenericInputProof.lean)进一步将 A/B 输入明确作为 generic 设备指针，证明在任意原 noWrap/aligned/disjoint 下，新公共检查得到原 global 输入映像，实际源启动等于原 kernel。generic_correctness_and_nonvacuity 保留原 Pre、原全称 Post 和同候选 Consistent/Complete；generic_pre_satisfiable 对任意两组输入提供合法布局。没有添加正确 Oracle、窗口成功或预期输出作为新的 Kernel 前提。当前 Kernel 自有窗口表为空，分类由真实公共 resolver 推导；不借此声称全部 Kernel 或驱动 ABI 已迁移。
 
 该 Kernel 的[独立编译器参考](../Kernels/TwoThreadAdd/NativeABI/README.md)使用当前相同 kernel.ptx、已存在的 CUDA13.2 V13.2.78 ptxas 和 sm_80。ELF 元数据实际给出三个8字节参数、偏移0/8/16及总长24，与源 relocation 布局一致。没有 GPU 执行；本次二进制的 constant-bank base0x160 与参数区偏移是不同概念。它不证明所有编译器、驱动或规范 CUDA13.4.2 的 ABI。
 

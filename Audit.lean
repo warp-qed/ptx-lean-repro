@@ -1,3 +1,7 @@
+import Kernels.TwoThreadAdd.NativeGenericInputProof
+import Tests.Frontend.NativeGenericMemory
+import Frontend.NativeGenericLaunch
+import Frontend.NativeGenericMemory
 import Common.PTX.AliasMemoryStrengthSpecification
 import Common.PTX.CommunicationOperationSpecification
 import Common.PTX.RMWCommunicationRules

@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T00:54:15.863788+00:00",
+  "checked_at_utc": "2026-12-08T01:05:36.542833+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Pinned PTX9.4 8.2/8.2.1/8.6/8.7 complete memory interval,physical start/declared width and virtual-address alias-proxy condition explicitly separated. Under allocatedsourcefootprint,current complete virtual interval iff identicaltranslated physical start/width AND samevirtualaddressproxy. Full memory morallyStrong iff explicit scope/po,coarse proxy equality and all facets physical-location/address-proxy conditions;currentgraph strong iff this specification. ALL current actual Opcode/run graph access allocation derives mapped start,no newPre/Consistent/Complete/layoutinjectivity/opcodesubset/globaluniformcause assumption. Doesnot certify arbitraryLayout ashardwarepage table/affinephysicalintervals,nonmemory classification,crossproxy communication orfullprotocol/ISA containment. Runtime/admission/22constraints/original10KernelPTX/Pre/Post/MoE/asyncsemantics unchanged. All11portable/composition+native closures unchanged;positiveexactsource artifactsreused,currentwholeprojectAuditpassed. Frontend23caseclosures unchanged,notreplayed;no newasyncprogram/Observeroutput/existence/coldcheck_all/GPUcompiler. Fullmodel remainsincomplete."
+  "current_verification_scope": "NativeGenericGlobalBuffer explicitly labels host-supplied generic device pointers. Checked generic address extent and ALL launch threads/ALL input bytes with existing generic resolver plus immutable parameter alias lookup;global address must stay identical on launchdevice. Const/local/shared shadowing,crosswindow,parameteralias,ambiguouswindow,widthoverflow rejected. Accepted address/bytes/floatmetadata unchanged,reuse SAME nativeGlobalInput initialization/physicaldedup/finitefloat normalization anddecodeNativeInputSourceLaunch. Newinputguard sound andeveryThreadByte theorem,combinedsourcesound proved. Actual integer/header/float originalI regression and7negative boundaries passed. TwoThreadAdd foralloriginalnoWrap/aligned/disjoint/pointers/inputwords derived successfulgeneric entry equaloriginalkernel andoriginalPre,universalcorrectness,SAMEcandidatejointConsistent/Complete andPreinstance. No newKernelPre/expectedOracle/window-successpremise. Original10Kernel+MoE/native certificate sourceclosures unchanged;newgenericbridgeisadditioninsideownKernel folder. Runtime/admission/22constraints/ordinarydataOracle/fixedparameterdirectread/async unchanged. Positiveexactsource artifacts reused,currentallProjectAuditpassed. Original23parsercases unchanged/notreplayed;newLeaninputregressioncompiled. No GPU/compiler/coldcheck_all/newasyncprogram/Observeroutput/existencework. Driverwindowmetadata provenance/relocation/otherKernel nativeports/nativeTensorMap/fullprotocolISAcontainment remainincomplete."
 }

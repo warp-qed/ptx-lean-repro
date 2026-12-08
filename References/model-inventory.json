@@ -30,6 +30,10 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.NativeGenericInputProof",
+        "Tests.Frontend.NativeGenericMemory",
+        "Frontend.NativeGenericLaunch",
+        "Frontend.NativeGenericMemory",
         "Common.PTX.AliasMemoryStrengthSpecification",
         "Common.PTX.CommunicationOperationSpecification",
         "Common.PTX.RMWCommunicationRules",
@@ -1493,7 +1497,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "ce216f9974c87b407a95073dd5cd3b1b5b2acf2b2aeed6e2b9f292b0a35c1674",
+      "source_sha256": "3eb93bd6e683f17f27236f089672edb463097622953a4921b5fe046f24a06d89",
       "runtime_root_reachable": false
     },
     {
@@ -4810,6 +4814,25 @@
         "Frontend.Launch"
       ],
       "source_sha256": "5a39eecb4a9609e8618ed9c9f3e274fa60d2a57d0d7bf9049ab9d2398189a56c",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Frontend.NativeGenericLaunch",
+      "path": "Frontend/NativeGenericLaunch.lean",
+      "imports": [
+        "Frontend.NativeGenericMemory",
+        "Frontend.NativeLaunch"
+      ],
+      "source_sha256": "9177f23bb19382801c4b7cb69794a38915f593ec08111e30900347c7136ccc31",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Frontend.NativeGenericMemory",
+      "path": "Frontend/NativeGenericMemory.lean",
+      "imports": [
+        "Frontend.NativeMemoryRules"
+      ],
+      "source_sha256": "2692558a37ba54dc2b5833a89a2b08dd0911414360750f7ce420c25dc521efca",
       "runtime_root_reachable": false
     },
     {
@@ -14992,6 +15015,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.TwoThreadAdd.NativeGenericInputProof",
+      "path": "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
+      "imports": [
+        "Frontend.NativeGenericLaunch",
+        "Kernels.TwoThreadAdd.NativeMemoryProof"
+      ],
+      "source_sha256": "9c5522eb5c268fb29c805c29a6030450bd5ee9db5a99f77c11808cabee031159",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.TwoThreadAdd.NativeInputProof",
       "path": "Kernels/TwoThreadAdd/NativeInputProof.lean",
       "imports": [
@@ -15643,6 +15676,16 @@
         "Frontend.ModuleInitialization"
       ],
       "source_sha256": "d998bcd76835ea63839fb4765ab50a6d4d9e892c786eaa929821775d312270cc",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.NativeGenericMemory",
+      "path": "Tests/Frontend/NativeGenericMemory.lean",
+      "imports": [
+        "Tests.Frontend.NativeMemory",
+        "Frontend.NativeGenericLaunch"
+      ],
+      "source_sha256": "d651f972d45b7940e68a946f5e3e0f59180feb2abb983922218df74d516c4c8b",
       "runtime_root_reachable": false
     },
     {

@@ -85,3 +85,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [通信分量与Table20分类](COMMUNICATION_CORRESPONDENCE.md)在同一实际候选上证明带类型分量投影与communication等价，隐藏边只在合法RMW内部；原内存法则下、morally-strong配对中的red内部RF/FR分别由co表达。该比较依赖现有SC/RMW法则，不能用来替换原SC约束或宣称完整独立ISA等价；保留原mixed-size guard、运行语义与规约。
 
 [物理位置与alias地址条件](ALIAS_MEMORY_STRENGTH.md)把内存完整虚拟区间与相同物理起点/宽度及地址proxy条件联立双向对应，结合显式strong/scope，连接任意实际图。起点映射由全部Opcode真实分量的已分配性质推导，无新增Pre/Consistent/Complete/单射layout假设。该对应不认证硬件页表/完整布局、非内存操作分类或跨proxy/完成协议，运行语义及原规约保持。
+
+[Native generic设备输入](NATIVE_PARAMETERS.md)按所有启动线程与每个字节调用既有resolver/参数别名分类，接受后复用原global初始化与源启动；回归覆盖第二线程遮蔽、跨窗口、const/参数别名/矛盾/溢出/未分配拒绝。TwoThreadAdd已由任意原布局/输入推导原Pre和同一kernel，保留原全称正确性、联合非空洞性与Pre实例；驱动元数据来源及全ABI仍未认证。

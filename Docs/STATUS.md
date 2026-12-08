@@ -9,7 +9,7 @@
 | 统一执行主线 | Program/Oracle/State/step/run、字节事件、统一 Consistent/Complete/observe 已用于全部当前 Kernel。Consistent 保留共同的 22 项约束与适用保护。 |
 | 基础与应用证明 | 当前已验集合含 10 个独立 Kernel：原 Pre 下全称正确性、同一候选的逐 Pre 联合非空洞性、独立 Pre 实例；实际 MoE 三阶段另有证书。公共语义修改后须按当前源码重验。 |
 | GPU 机制 | 当前已表示的 barrier/shuffle/proxy/cp.async/bulk/mbarrier/TMA/ldmatrix/MMA/WGMMA 接入统一执行图和协议；不代表所有指令形式及语义已认证。 |
-| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节，转换 typed 有限浮点及显式 ABI 标注的 raw 结构体浮点字段，所给设备输入区域经原 layout 写入 I，未提供字节保留 base；TwoThreadAdd 从实际 host 参数及任意两组32位设备输入字节推导原 Pre，并与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
+| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节，转换 typed 有限浮点及显式 ABI 标注的 raw 结构体浮点字段，所给设备输入区域经原 layout 写入 I，未提供字节保留 base；可选generic设备入口按实际窗口检查每个线程/字节，拒绝遮蔽、歧义和参数别名，再复用原初始化/源码启动；TwoThreadAdd 从实际 host 参数及任意两组32位设备输入字节推导原 Pre，并与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
 | 内存对应 | SC 闭包表示与严格偏序见证范围、九类双向 proxy 路径、实际 async fence 的方向/CTA/空间 guard、普通向量分量来源、论文读源/读值条款的双向表达对应均已有局部证明。虚拟/物理冲突表示的形状与映射前提已由全部当前 Opcode 的真实检查推导，并贯穿任意 step/run、线程拼接和既有观察事件；实际完整图的冲突等价不再需要外加这些前提，见 [CONFLICT_CORRESPONDENCE](CONFLICT_CORRESPONDENCE.md)。Observation 链的完整区间/proxy/实际地址映射保持，以及最终实际 cause 两端确实访问所索引字节均已证明。race/taint 与操作投影已有一般单向比较；在实际无 proxyFence/mbarrier/asyncWait 的 generic 访存范围，统一大小 race 及两类 taint 已双向对应，并覆盖任意完成的 TwoThreadAdd 图。保留全部完成协议时，非 tensormap 统一大小因果转移/race 已对应；全部实际 Opcode/step/run 的事件宽度已推导统一冲突避开 tensormap，贯穿线程拼接和原观察事件；实际统一大小 race、两类 taint 及读源/读值/coherence-race 联合比较不再需要外部形状假设，仍保留原 noMixedSizeRace guard。全部现有因果路线的无字节参数操作地址表达已双向对应，并连接实际 race/taint 与同一候选的三项联合约束，见[操作因果表达](OPERATION_CAUSALITY.md)。保留指定字节覆盖的 cause、任意大小 race/taint、原 mixed-size 保护及全部11项 memory 字段已[整组双向对应](ADDRESS_INDEXED_MEMORY.md)。单拷贝/RMW原子性及SC-per-location三条规范表达已有[双向条款比较](ISA_MEMORY_AXIOMS.md)，相对于既有端点/moral-strength/communication原语成立。strong qualifier/作用域及逐字节coherence四字段已有[联合比较](MEMORY_STRENGTH_COHERENCE.md)，保留实际候选、来源端点与原保护；通信分量投影/RMW内部FR及原法则下的red/Table20分类已[对应](COMMUNICATION_CORRESPONDENCE.md)，未替换SC约束。完整虚拟区间与物理起始位置/宽度、地址alias-proxy条件已有[联立比较](ALIAS_MEMORY_STRENGTH.md)，映射由实际运行推导；完整硬件布局与跨proxy协议仍待核对。任意字节投影的保护逆向、其余公理/基础原语和协议的独立 ISA 对应、范围受限发布及其他访问分解仍待审核。实际方向性 tensormap fence 的作用域/128字节范围 guard 已双向对应，并已证明全部实际运行的 proxy fence 来源/合法记录以及最终 generic→tensormap cause 必须经方向性路径、实际128字节 acquire 覆盖已证明；实际 proxy fence 不直接充当普通 acquire/release SW 锚点，见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。 |
 | 独立回归 | 实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；模型允许两次读取 0，同时不强加全局 SC。mixed-size 全局保护与局部 taint 边界另有关系级检查。 |
 | 目标与精度 | ldmatrix 已区分 sm_75 全 lane 与 sm_80+ 地址供应者义务。16 位静态精度策略、物理 backing 与类型化写回已接入；真实 run 回归通过，完整机器对应仍未认证，见 [INTEGER16](INTEGER16.md)。 |
@@ -23,7 +23,7 @@
 | --- | --- |
 | P1 | 继续逐定义核对 cause、race/taint、方向性 proxy 通信/别名路径、隐式完成与其余访问分解；当前精度接入的依赖与全部应用证书已通过，保持原 PTX、Pre/Post、逐 Pre 联合见证和实际组合。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16 位各操作的物理扩展/掩码与编译器行为包含关系尚未建立。 |
-| P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；继续驱动 relocation、generic 输入窗口、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
+| P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
 | P5 | 可靠接口稳定后再推进证明自动化、独立基准和真实证明成本测量；共享引理按具体依赖开发。 |
 
