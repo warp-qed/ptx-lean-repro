@@ -25,5 +25,12 @@
     "finding": "performWgmma rejectsnonzerobase;notusedasruntime/Consistent/code dependency."
   },
   "producer_layout_rawdescriptor_legality_or_hardware_containment_certified": false,
-  "full_model_complete": false
+  "full_model_complete": false,
+  "canonical_layout": {
+    "section": "9.7.17.5.1.2.1.3",
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#asynchronous-warpgroup-level-canonical-layouts",
+    "source": "Same pinned ISA HTML as ISA.sha256",
+    "scope": "Literal eight-row canonical CuTe coordinate table in element units, conversion to byte offsets and14bit descriptor16byte units; pre-swizzle only; no hardware containment or extra dtype support claim",
+    "specification": "Common/PTX/WgmmaCanonicalSpecification.lean"
+  }
 }

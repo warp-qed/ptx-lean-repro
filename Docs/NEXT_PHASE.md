@@ -27,3 +27,5 @@ Lean 只在 hina 项目隔离环境运行；并发合计最多 20 CPU、200 GiB�
 [逐字节 causality 与通信分量](CAUSAL_COMMUNICATION.md)已将原正向 coherence/两项读取因果约束，同“因果写入可比较＋通信不能反向抵触 cause”联合双向比较；严格 co 和正向 coherence 还保证内部 FR 的操作投影保持，覆盖 morally-weak pair，无须 SC/moral-strength 前提。内部 RMW 读取与外部 READ/acquire 分类保持分离；同一 Consistent witness 保留原 mixed-size 保护。全部现代分类/访问分解和完整协议仍未认证，当前检查状态见 validation.json。
 
 [WGMMA 非零 base 的相位核对](WGMMA_PATTERN_PHASE.md)覆盖完整3位字段、任意地址/offset、模式周期、带边界例外的编码代表及公共 shared operand 读取绑定。位证明使用高位代数消去、有限位比较与商余数推导，保持三项公理白名单。此项核对当前相对图案解释的代数，未独立认证 producer 布局、任意原始描述符合法性或硬件包含关系；不限制 base 为零、不改原 Kernel Pre/异步协议。当前检查状态见 validation.json。
+
+[WGMMA canonical 坐标与单位](WGMMA_CANONICAL_LAYOUT.md)把固定 ISA 的八项 CuTe 坐标轴表与字节偏移实现逐项比较，量化任意坐标/步长，覆盖当前地址层的1/2/4字节元素；真实14位描述符步长以16字节单位接入同一公共地址函数。此项不新增 dtype 准入、不认证非零 base 硬件含义或 producer 布局，当前验证状态见 validation.json。

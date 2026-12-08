@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.WgmmaCanonicalSpecification",
         "Common.PTX.WgmmaPatternPhaseRules",
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Common.PTX.CausalityFacetSpecification",
@@ -1507,7 +1508,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "0c84db39b762c24a50077907ecf5d27a0b14574e9cc5e84dd66b91e001e81b05",
+      "source_sha256": "ef356459c91fc40d4d2db74dedf51d9359580c823d4fe7a971cafae204a217c1",
       "runtime_root_reachable": false
     },
     {
@@ -4276,6 +4277,15 @@
         "Common.PTX.WgmmaInputShapeRules"
       ],
       "source_sha256": "afc15e208625644d9b440f8313da6d2a405df8da530d00ba2ffeea10a9a0ea94",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.WgmmaCanonicalSpecification",
+      "path": "Common/PTX/WgmmaCanonicalSpecification.lean",
+      "imports": [
+        "Common.PTX.WgmmaPatternPhaseRules"
+      ],
+      "source_sha256": "ab4f59909dc5ef5728811a6866f48de1eadb29b8828966e97dcf849e9cf93482",
       "runtime_root_reachable": false
     },
     {

@@ -711,14 +711,15 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "semantic_review": "Fullfield address algebra, encoded representative residues, repeating origin equivalence and actual shared operand read binding checked with kernel-checked direct proofs. Independent nonzero-base producer-layout/rawdescriptor legality/hardware correspondence remains pending.",
+      "semantic_review": "Literal ISA canonical coordinate table,byte/element/16byte descriptor units and actual address binding checked for arbitrary coordinates/strides and all represented element sizes. Existing fullfield phase and shared-read algebra remains checked. Independent nonzero-base producer-layout/rawdescriptor legality/hardware correspondence remains pending.",
       "known_limitations": [
         "nonzero base pattern-origin interpretation requires semantic review"
       ],
       "correspondence_evidence": [
         "Common/PTX/BitVectorPerturbation.lean",
         "Common/PTX/WgmmaPatternPhaseRules.lean",
-        "Tests/MemoryModel/WgmmaPatternPhase.lean"
+        "Tests/MemoryModel/WgmmaPatternPhase.lean",
+        "Common/PTX/WgmmaCanonicalSpecification.lean"
       ]
     },
     {
@@ -2624,7 +2625,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T03:51:07.656908+00:00",
+  "checked_at_utc": "2026-12-08T03:57:35.590284+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

@@ -1,3 +1,4 @@
+import Common.PTX.WgmmaCanonicalSpecification
 import Common.PTX.WgmmaPatternPhaseRules
 import Tests.MemoryModel.WgmmaPatternPhase
 import Common.PTX.CausalityFacetSpecification

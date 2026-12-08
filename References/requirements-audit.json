@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T03:51:07.656908+00:00",
+  "checked_at_utc": "2026-12-08T03:57:35.590284+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "WGMMA full three-bit base field address algebra checked for every64-bit start/offset, modes, canonical element sizes and major orders. Direct kernel-checked high-word cancellation, low-bit masks and natural quotient/remainder proofs establish row-phase subtraction, repeating-origin equivalence and ISA-encoding representative residues, retaining the boundary exception and explicit128-byte row-origin premise. Actual wgmmaSharedRead success resolves the same phase address and retains original Oracle payload, width and allocation checks. Address-layer fixtures cover nonzero/wrapped phases, smaller-mode equivalence, encoding boundaries and descriptor decoding;not hardware or full-candidate evidence. Runtime/admission/22constraints/10Kernel PTX/Pre/Post/actualMoE/async unchanged;13certificate source closures unchanged and exact-positive artifacts reused. New modules, whole-project axiom Audit and source gate passed. Existing23frontend source/importclosures unchanged,not replayed. Full paper/ISA/producer-layout/raw-descriptor legality/hardware correspondence and full model remain incomplete;not a cold check_all build."
+  "current_verification_scope": "The pinned PTX9.4 canonical eight-row CuTe table is represented as mixed-radix coordinate axes in ELEMENT units. For every represented1/2/4-byte element size,major,swizzle mode,arbitrary coordinate and element stride,the table offset multiplied by element bytes equals the existing canonical BYTE offset. Actual14bit descriptor offsets decode in16byte units without overflow;the same literal coordinate table reaches wgmmaOperandByteAddress with original start/full base/permutation. Ordinary kernel-checked proofs introduce no new axioms or Kernel Pre. Runtime/admission/22constraints/10KernelPTXPrePost/actualMoE/async unchanged;13certificate sourceclosures unchanged and successful exact artifacts reused. New module,whole-project axiom Audit and source-only gate passed. Existing23frontend closures unchanged,not replayed. This is pre-swizzle coordinate/unit correspondence,not new dtype support,full rawdescriptor legality,nonzero-base producer-layout/hardware or full-model certification. No cold check_all build."
 }
