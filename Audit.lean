@@ -1,3 +1,5 @@
+import Common.PTX.ObservationFacetSpecification
+import Tests.MemoryModel.ObservationPaths
 import Common.PTX.OrderedMemoryPatternRules
 import Tests.MemoryModel.OrderedMemoryPatterns
 import Tests.Execution.Integer16Masking

@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_ordered_memory_release_acquire_guards_and_regressions",
+  "status": "passed_observation_typed_RMW_facet_path_and_same_candidate_SW_correspondence",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-07T23:14:36.388932+00:00",
+      "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -153,7 +153,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-07T23:14:36.388932+00:00"
+    "checked_at_utc": "2026-12-08T02:01:10.288493+00:00"
   },
   "axioms_allowed": [
     "propext",
@@ -167,12 +167,12 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-08T02:25:50.441820+00:00",
-  "checked_scope": "Current ordinary memory-anchor release/acquire continuations:PO removes extra mutual-scope premises within a thread,but retains identicalproxy andallread/write completevirtualintervals;both directions proved foractual graph relations. Relation-level regressions distinguish samephysical/differentvirtualalias,proxy,ordinary fence different-address continuation,bothcross-threadanchorscopes andreduction-internal-read exclusion. This is not a newsourceexecution,fullcandidate,Kernel,Observer/existencebranch,hardwaremeasurement orcompleteISA/protocol certification. Runtime,admission,22constraints,alloriginalKernelPTX/Pre/Post,asyncsemantics unchanged. All13portable/composition/native sourceclosures exactlyunchanged;positiveartifacts reused. Newrules/tests andcurrentfullprojectAudit passed. Existing23frontend methods/importsourceclosures unchanged,notreplayed. Fullmodel remainsincomplete.",
+  "checked_at_utc": "2026-12-08T02:39:41.658515+00:00",
+  "checked_scope": "Existing Observation iff unbounded finitepaths on separatelytyped write/read facets:strong actualbyteRF andread-to-write transfer ofONE genuineatomicRMW only. SameCandidateConstraints/Consistent witness supplies unconditionalRFendpointtyping;ordinary/asyncSW patterns,matching,anchors retained. No additionalnoMixed/untainted/SC/valueequality/KernelPre premise. Relation fixturesretain atom/red internaltransfer,exclude po-separatedordinaryload/store transfer,andshow adjacentstrongRFdoesnotimplyouter moralstrength. This doesnot classify red asTable20externalREAD oracquireanchor. Runtime/admission/22constraints/original10KernelPTXPrePost/actualMoE/native/async unchanged;all13originalcertificateclosures checkedunchanged/exactpositiveartifacts reused. Newmodules andcurrentfullprojectAudit passed;existing23frontend source/importclosures unchanged/notreplayed. Notcoldcheck_all,sourceexecution,fullcandidate/hardware orcompleteISA/protocol certification. Fullmodelincomplete.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
-  "whole_project_revalidation_pending_reason": "Current ordered-memory-pattern rules/regressions andfullprojectAudit passed;original13Kernel/composition/native andexisting23frontend source/importclosures unchanged,positive exact-source artifactsreused. Completecold scripts/check_all.sh notexecuted.",
+  "whole_project_revalidation_pending_reason": "Current typedObservation/RMWfacetpath andsamecandidateSW correspondence,relationregressions andfullprojectAuditpassed;original13certificate/23frontend sourceclosuresunchanged,positiveexact-source artifactsreused. Completecold scripts/check_all.sh notexecuted.",
   "unified_store_buffering": {
     "source": "Tests/Execution/StoreBuffering/kernel.ptx",
     "entry": "Tests/Execution/StoreBuffering/Proof.lean",

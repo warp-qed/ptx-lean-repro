@@ -91,3 +91,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [16位输入/结果独立规范化](INTEGER16.md)已接到静态PC策略和实际共享evalScalar：三个16位算术数据输入分别可按声明符号性规范化，结果独立保留/规范化。wide32累加数/结果、u32移位计数、显式cvt和类型化输入边界保持；实际run比较完整保留/两个输入/单输入/结果掩码及signed/wide/count边界。模型策略及其回归不等于所有机器/编译器行为包含关系。公共语义已变，原Kernel/组合/native证书必须按当前依赖重新验证，状态以validation.json的pending及来源绑定为准。
 
 [普通 release/acquire 序列](ORDINARY_PATTERNS.md)已核对程序顺序内的 proxy/完整虚拟区间条件，以及与跨线程首末锚点双方作用域的区别；保留 alias 条件，未按物理地址直接放宽。普通 memory-anchor continuation 有双向表达，关系级回归检查别名、proxy、fence 与 reduction 边界。运行时、22项约束、原 Kernel PTX/Pre/Post 和异步协议保持。完整 Observation/完成协议对应仍待审核，当前检查状态见 validation.json。
+
+[Observation 分量路径](OBSERVATION_PATHS.md)已将 strong RF 与同一真实 RMW 的 read→write 转接形成的无界有限路径，同当前 Observation 双向比较，并接到同一 CandidateConstraints/Consistent 与原普通/异步 SW；只使用既有无条件 rf 端点类型，不改内存公理的 mixed-size 保护。关系级回归区分 atom/red 内部转接、普通 load/store 无法转接及外端 moral-strength 不传递。其余原语/完整协议的独立规范对应仍未认证，当前验证状态见 validation.json。

@@ -343,6 +343,30 @@
       "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
       "theorem": "reduction_then_acquire_fence_is_not_acquire_pattern",
       "scope": "Relation-level actual reduction record retains internal read facet,but Table20/ISA8.8 excludes it as an ordinary acquire-pattern read."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/MemoryModel/ObservationPaths.lean",
+      "theorem": "atomic_chain_has_typed_facet_path",
+      "scope": "Relation-level actual-byte typed RF andsameoperation atomic/RMW transfer,for atom andred;no sourcekernel/completecandidate/hardware claim."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/ObservationPaths.lean",
+      "theorem": "reduction_internal_transfer_is_retained",
+      "scope": "Relation-level red internal read/write transfer isretained withoutclassifying red asTable20externalREAD orordinaryacquireanchor."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/ObservationPaths.lean",
+      "theorem": "ordinary_load_then_store_does_not_transfer",
+      "scope": "Two actual strongRF edges witha po-ordered ordinaryload/store between them do not formone Observation;no implicitgeneraltransitivity."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/ObservationPaths.lean",
+      "theorem": "observation_does_not_imply_endpoint_moral_strength",
+      "scope": "Relation-level Observation can hold through strong adjacentpairs while outer scopes arenot mutuallyinclusive;no scope-transitivity premise added."
     }
   ],
   "complete_litmus_coverage_certified": false,

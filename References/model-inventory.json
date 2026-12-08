@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ObservationFacetSpecification",
+        "Tests.MemoryModel.ObservationPaths",
         "Common.PTX.OrderedMemoryPatternRules",
         "Tests.MemoryModel.OrderedMemoryPatterns",
         "Tests.Execution.Integer16Masking",
@@ -1501,7 +1503,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "a330fcac2271213ed6af12b8c33f30256147f36b1acdb8011fc5016e39caafac",
+      "source_sha256": "4843d0070ba2477120640074911fc871a5aec9fbc4ef56586a2b8e31822f83c8",
       "runtime_root_reachable": false
     },
     {
@@ -3091,6 +3093,16 @@
       ],
       "source_sha256": "8ac92ba804665803015b3b8d7ac27d68b921b7d7e21daf4d43d84fb24bcd218c",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.ObservationFacetSpecification",
+      "path": "Common/PTX/ObservationFacetSpecification.lean",
+      "imports": [
+        "Common.PTX.CommunicationFacetSpecification",
+        "Common.PTX.Consistency"
+      ],
+      "source_sha256": "5c0d630cf15efefe12f86726997b3b83231fab0578e6a027261594e749db776a",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.ObservationIntervalRules",
@@ -16034,6 +16046,16 @@
         "Common.PTX.BulkCompletion"
       ],
       "source_sha256": "72f3b0a9b653b0a484bd16202f27c675a697344c6c1dc372a401c605d172cc19",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.ObservationPaths",
+      "path": "Tests/MemoryModel/ObservationPaths.lean",
+      "imports": [
+        "Common.PTX.ObservationFacetSpecification",
+        "Tests.MemoryModel.OrderedMemoryPatterns"
+      ],
+      "source_sha256": "7f0e5aba1ba96f1e814ae60a87c68ec445a775ec6210ebb142fec151cbfd2d9b",
       "runtime_root_reachable": false
     },
     {

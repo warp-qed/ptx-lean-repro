@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T02:25:50.441820+00:00",
+  "checked_at_utc": "2026-12-08T02:39:41.658515+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current ordinary memory-anchor release/acquire continuations:PO removes extra mutual-scope premises within a thread,but retains identicalproxy andallread/write completevirtualintervals;both directions proved foractual graph relations. Relation-level regressions distinguish samephysical/differentvirtualalias,proxy,ordinary fence different-address continuation,bothcross-threadanchorscopes andreduction-internal-read exclusion. This is not a newsourceexecution,fullcandidate,Kernel,Observer/existencebranch,hardwaremeasurement orcompleteISA/protocol certification. Runtime,admission,22constraints,alloriginalKernelPTX/Pre/Post,asyncsemantics unchanged. All13portable/composition/native sourceclosures exactlyunchanged;positiveartifacts reused. Newrules/tests andcurrentfullprojectAudit passed. Existing23frontend methods/importsourceclosures unchanged,notreplayed. Fullmodel remainsincomplete."
+  "current_verification_scope": "Existing Observation iff unbounded finitepaths on separatelytyped write/read facets:strong actualbyteRF andread-to-write transfer ofONE genuineatomicRMW only. SameCandidateConstraints/Consistent witness supplies unconditionalRFendpointtyping;ordinary/asyncSW patterns,matching,anchors retained. No additionalnoMixed/untainted/SC/valueequality/KernelPre premise. Relation fixturesretain atom/red internaltransfer,exclude po-separatedordinaryload/store transfer,andshow adjacentstrongRFdoesnotimplyouter moralstrength. This doesnot classify red asTable20externalREAD oracquireanchor. Runtime/admission/22constraints/original10KernelPTXPrePost/actualMoE/native/async unchanged;all13originalcertificateclosures checkedunchanged/exactpositiveartifacts reused. Newmodules andcurrentfullprojectAudit passed;existing23frontend source/importclosures unchanged/notreplayed. Notcoldcheck_all,sourceexecution,fullcandidate/hardware orcompleteISA/protocol certification. Fullmodelincomplete."
 }
