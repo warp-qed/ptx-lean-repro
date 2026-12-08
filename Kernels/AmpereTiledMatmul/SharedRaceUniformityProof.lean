@@ -27,23 +27,25 @@ theorem weak_store_byte_physical (g : ExecutionGraph SymbolicByte) (id : Nat)
     (issuer : ThreadId) (access : MemoryAccess SymbolicByte)
     (actual : g.memory? id=some ⟨.gpuThread issuer,.store,⟨.weak,none,.generic⟩,none,some access⟩)
     (byte : PhysicalByte) (value : SymbolicByte) (written : g.toByteGraph.writes id byte value) :
-    access.atPhysical g.layout byte value := by
+    access.atPhysical (g.layoutAt id) byte value := by
   obtain ⟨operation,here,write,selected,physical⟩:=written
   have same:=Option.some.inj (here.symm.trans actual)
   rw [same] at selected
   have accessEq : write=access:=(Option.some.inj selected).symm
-  simpa only [accessEq,ExecutionGraph.toByteGraph] using physical
+  cases contexts : g.eventLayouts <;>
+    simpa only [accessEq,ExecutionGraph.toByteGraph,ByteGraph.layoutAt,ExecutionGraph.layoutAt,contexts] using physical
 
 theorem weak_load_byte_physical (g : ExecutionGraph SymbolicByte) (id : Nat)
     (issuer : ThreadId) (access : MemoryAccess SymbolicByte)
     (actual : g.memory? id=some ⟨.gpuThread issuer,.load,⟨.weak,none,.generic⟩,some access,none⟩)
     (byte : PhysicalByte) (value : SymbolicByte) (reading : g.toByteGraph.reads id byte value) :
-    access.atPhysical g.layout byte value := by
+    access.atPhysical (g.layoutAt id) byte value := by
   obtain ⟨operation,here,read,selected,physical⟩:=reading
   have same:=Option.some.inj (here.symm.trans actual)
   rw [same] at selected
   have accessEq : read=access:=(Option.some.inj selected).symm
-  simpa only [accessEq,ExecutionGraph.toByteGraph] using physical
+  cases contexts : g.eventLayouts <;>
+    simpa only [accessEq,ExecutionGraph.toByteGraph,ByteGraph.layoutAt,ExecutionGraph.layoutAt,contexts] using physical
 
 /-- Original-Pre shared-write races, if present, are necessarily uniform-size.
 Mixed copy/ldmatrix conflicts are ordered by the real protocols. Same-kind

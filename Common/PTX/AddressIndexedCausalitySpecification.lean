@@ -9,7 +9,7 @@ def AddressIndexedPreservedSpecification (graph : ExecutionGraph SymbolicByte)
     (barriers : BarrierMatching) (matching : MBarrierMatching)
     (byte : PhysicalByte) (x y : Nat) : Prop :=
   ∃ ax ay,graph.OperationAccesses x ax ∧ graph.OperationAccesses y ay ∧
-    graph.layout ax=some byte ∧ graph.layout ay=some byte ∧
+    graph.layoutAt x ax=some byte ∧ graph.layoutAt y ay=some byte ∧
     graph.OperationPreservedRoute matching (graph.wgmmaAwareBaseCausality barriers matching) ax ay x y
 
 def AddressIndexedCausalitySpecification (graph : ExecutionGraph SymbolicByte)

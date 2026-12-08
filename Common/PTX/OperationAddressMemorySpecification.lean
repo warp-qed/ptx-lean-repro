@@ -90,11 +90,16 @@ theorem noMixedSizeRace_implies_address_operation_guard
     (allocated : ∀ id operation access,graph.memory? id=some operation →
       (operation.read=some access ∨ operation.write=some access) → access.footprint.allocated graph.layout)
     (barriers : BarrierMatching) (matching : MBarrierMatching)
-    (original : graph.toByteGraph.noMixedSizeRace graph.po (graph.wgmmaAwareCause barriers matching)) :
+    (original : graph.toByteGraph.noMixedSizeRace graph.po (graph.wgmmaAwareCause barriers matching))
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.AddressNoMixedSizeRaceSpecification barriers matching := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph SymbolicByte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   intro x y racing
   have projected:=(graph.projected_race_iff_address_operation_race valid wellFormed barriers matching x y).mpr racing
-  exact graph.toByteGraph.noMixedSizeRace_implies_operation_guard graph.po _
+  exact graph.toByteGraph.noMixedSizeRace_implies_operation_guard (fixed:=rfl) graph.po _
     wellFormed allocated original x y projected
 
 #print axioms projected_race_iff_address_operation_race

@@ -15,7 +15,7 @@ def layout (a : ByteAddress) : Option PhysicalByte :=
   if a.space=.global 0 then some ⟨0,a.offset.toNat⟩ else none
 def graph : ByteGraph Nat :=
   ⟨layout,fun _=>0,fun id=>if id=0 then some writer else
-    if id=1 then some reader else none,fun _ _ _=>False,fun _ _ _=>False⟩
+    if id=1 then some reader else none,fun _ _ _=>False,fun _ _ _=>False,none⟩
 def po (_ _ : Nat) : Prop:=False
 def cause (byte : PhysicalByte) (x y : Nat) : Prop :=
   byte=⟨0,0⟩ ∧ x=0 ∧ y=1

@@ -101,7 +101,7 @@ specification. Virtual aliases still require a shared physical location. -/
 def OperationBidirectionalBase (graph : ExecutionGraph SymbolicByte) (base : Rel Nat)
     (x y : Nat) : Prop :=
   ∃ ax ay px py,graph.OperationAccesses x ax ∧ graph.OperationAccesses y ay ∧
-    Aliases graph.layout ax ay ∧ graph.memoryProxy x px ∧ graph.memoryProxy y py ∧
+    AliasesBetween (graph.layoutAt x) (graph.layoutAt y) ax ay ∧ graph.memoryProxy x px ∧ graph.memoryProxy y py ∧
     graph.OperationProxyPath base ax ay px py x y
 
 theorem operation_proxy_path_iff

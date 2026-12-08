@@ -79,7 +79,12 @@ theorem conflict_iff_virtual_specification (g : ByteGraph Byte) (x y : Nat)
     (wellFormed : ∀ id op,(id=x ∨ id=y) → g.operation id=some op → op.wellFormed)
     (allocated : ∀ id op access,(id=x ∨ id=y) → g.operation id=some op →
       (op.read=some access ∨ op.write=some access) →
-      access.footprint.allocated g.layout) : g.conflict x y ↔ g.VirtualConflictSpecification x y := by
+      access.footprint.allocated g.layout)
+    (fixed : g.eventLayouts=none := by first | assumption | rfl) : g.conflict x y ↔ g.VirtualConflictSpecification x y := by
+  rcases g with ⟨layout,initial,operation,rf,co,contexts⟩
+  cases fixed
+  let g : ByteGraph Byte := ⟨layout,initial,operation,rf,co,none⟩
+
   constructor
   · rintro ⟨byte,distinct,overlap,facets⟩
     refine ⟨distinct,overlap,?_⟩

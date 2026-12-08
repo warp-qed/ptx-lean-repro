@@ -99,7 +99,7 @@ theorem run_exit (profile : MachineProfile) (completion : AsyncCompletionKind) (
 
 noncomputable def graph (completion : AsyncCompletionKind) (bytes : Fin 16 → SymbolicByte) : ExecutionGraph SymbolicByte :=
   ⟨(afterExit completion bytes).events,memory.layout,(fun _ => .bits 0),
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 theorem event_inventory (completion : AsyncCompletionKind) (bytes : Fin 16 → SymbolicByte) :
     (graph completion bytes).events=[
       ⟨.program ⟨thread,0,0,0⟩,.threadStart⟩,

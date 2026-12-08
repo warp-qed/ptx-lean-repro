@@ -43,7 +43,8 @@ theorem wgmmaAwareCause_accesses
     (graph : ExecutionGraph Byte) (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
     (wellFormed : ∀ id operation,graph.memory? id=some operation → operation.wellFormed)
     (byte : PhysicalByte) (x y : Nat)
-    (cause : graph.wgmmaAwareCause barriers mbarriers byte x y) :
+    (cause : graph.wgmmaAwareCause barriers mbarriers byte x y)
+    (contexts : graph.ObservationAddressAgreement := by unfold ObservationAddressAgreement; intros; rfl) :
     ∃ source destination,graph.accessesAddress x source byte ∧
       graph.accessesAddress y destination byte := by
   rcases cause with preserved | ⟨middle,observation,preserved⟩
@@ -52,7 +53,8 @@ theorem wgmmaAwareCause_accesses
       graph.wgmmaAwareProxyPreserved_accesses barriers mbarriers byte middle y preserved
     refine ⟨source,destination,?_,last⟩
     exact (graph.observation_accessesAddress_iff x middle source byte observation
-      (fun id operation _ found=>wellFormed id operation found)).mpr first
+      (fun id operation _ found=>wellFormed id operation found)
+      (sameContext:=contexts x middle source byte observation (Or.inr first))).mpr first
 
 /-- Actual address coverage supplies a real read/write payload at that byte,
 without assuming an rf source or constraining the returned value. -/
@@ -61,7 +63,7 @@ theorem accessesAddress_has_actual_payload
     (accessed : graph.accessesAddress id address byte) :
     ∃ operation access value,graph.memory? id=some operation ∧
       (operation.read=some access ∨ operation.write=some access) ∧
-      access.atPhysical graph.layout byte value := by
+      access.atPhysical (graph.layoutAt id) byte value := by
   obtain ⟨mapped,operation,access,found,facet,inside⟩:=accessed
   obtain ⟨value,reading⟩:=access.value_of_contains address inside
   exact ⟨operation,access,value,found,facet,address,reading,mapped⟩
@@ -81,7 +83,7 @@ theorem cause_accesses (witness : ConsistencyWitness) (execution : ObservedExecu
     (byte : PhysicalByte) (x y : Nat) (cause : witness.cause execution byte x y) :
     ∃ source destination,(witness.graph execution).accessesAddress x source byte ∧
       (witness.graph execution).accessesAddress y destination byte := by
-  apply ExecutionGraph.wgmmaAwareCause_accesses _ witness.barriers witness.mbarriers
+  apply ExecutionGraph.wgmmaAwareCause_accesses (witness.graph execution) witness.barriers witness.mbarriers (contexts:=by unfold ExecutionGraph.ObservationAddressAgreement; intros; rfl)
     (fun id operation found=>(execution.graph_memory_ready witness.rf witness.co witness.sc id operation found).1)
     byte x y cause
 

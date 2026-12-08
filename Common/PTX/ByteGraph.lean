@@ -96,14 +96,26 @@ structure ByteGraph (Byte : Type u) where
   operation : Nat → Option (MemoryOperation Byte)
   rf : PhysicalByte → WriteSource → Nat → Prop
   co : PhysicalByte → WriteSource → WriteSource → Prop
+  /-- None is the original fixed-layout single-launch graph. A shared history
+  supplies the actual launch layout for each global event identity. -/
+  eventLayouts : Option (Nat → Layout) := none
 
 namespace ByteGraph
 variable {Byte : Type u}
 
+@[simp] def layoutAt (g : ByteGraph Byte) (id : Nat) : Layout :=
+  match g.eventLayouts with
+  | none=>g.layout
+  | some contexts=>contexts id
+
+theorem layoutAt_of_fixed (g : ByteGraph Byte) (fixed : g.eventLayouts=none) (id : Nat) :
+    g.layoutAt id=g.layout := by
+  simp only [layoutAt,fixed]
+
 def reads (g : ByteGraph Byte) (id : Nat) (b : PhysicalByte) (v : Byte) : Prop :=
-  ∃ op, g.operation id = some op ∧ op.reads g.layout b v
+  ∃ op, g.operation id = some op ∧ op.reads (g.layoutAt id) b v
 def writes (g : ByteGraph Byte) (id : Nat) (b : PhysicalByte) (v : Byte) : Prop :=
-  ∃ op, g.operation id = some op ∧ op.writes g.layout b v
+  ∃ op, g.operation id = some op ∧ op.writes (g.layoutAt id) b v
 def sourceValue (g : ByteGraph Byte) (b : PhysicalByte) : WriteSource → Byte → Prop
   | .initial, v => g.initial b = v
   | .event id, v => g.writes id b v

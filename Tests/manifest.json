@@ -445,6 +445,36 @@
       "source": "Tests/Execution/Integer16Operations.lean",
       "theorem": "normalized_equality_uses_nominal_operands",
       "scope": "Same actual program normalizing only the comparison inputs restores nominal equality;arbitrary geometry/thread/memory/Oracle."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/EventAddressContexts.lean",
+      "theorem": "alias_read_uses_its_event_context",
+      "scope": "Common ByteGraph later alias read resolves with its own layout to the earlier source physical byte;relation-level,no complete PTX history claim."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/EventAddressContexts.lean",
+      "theorem": "historical_source_retains_its_original_context",
+      "scope": "Actual sourceValue of the earlier graph write retains its own address context,independent of the later read layout."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/EventAddressContexts.lean",
+      "theorem": "distinct_context_read_uses_second_physical",
+      "scope": "Same virtual address can resolve to a distinct physical allocation in another graph context."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/EventAddressContexts.lean",
+      "theorem": "equal_virtual_ranges_still_overlap",
+      "scope": "Virtual-only comparison still observes equal virtual intervals;does not certify physical identity across contexts."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/EventAddressContexts.lean",
+      "theorem": "equal_virtual_ranges_need_not_physically_conflict",
+      "scope": "Virtual-only equivalence cannot be generalized without its fixed-layout premise;independent contextual graph counterexample."
     }
   ],
   "complete_litmus_coverage_certified": false,

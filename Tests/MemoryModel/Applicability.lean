@@ -18,7 +18,7 @@ def operation (id : Nat) : Option (MemoryOperation Nat):=
   if id=0 then some first else if id=1 then some second else if id=2 then some reader else none
 def layout (address : ByteAddress) : Option PhysicalByte:=
   if address.space=.global 0 then some ⟨0,address.offset.toNat⟩ else none
-def graph : ByteGraph Nat:=⟨layout,fun _=>0,operation,fun _ _ _=>False,fun _ _ _=>False⟩
+def graph : ByteGraph Nat:=⟨layout,fun _=>0,operation,fun _ _ _=>False,fun _ _ _=>False,none⟩
 def po (_ _ : Nat) : Prop:=False
 def unordered (_ : PhysicalByte) (_ _ : Nat) : Prop:=False
 def ordered (_ : PhysicalByte) (x y : Nat) : Prop:=x<y

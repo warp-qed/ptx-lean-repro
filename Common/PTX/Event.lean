@@ -203,9 +203,20 @@ structure ExecutionGraph (Byte : Type u) where
   rf : PhysicalByte → WriteSource → Nat → Prop
   co : PhysicalByte → WriteSource → WriteSource → Prop
   sc : Rel Nat
+  /-- Original per-event address interpretation for composed launches. -/
+  eventLayouts : Option (Nat → Layout) := none
 
 namespace ExecutionGraph
 variable {Byte : Type u}
+@[simp] def layoutAt (g : ExecutionGraph Byte) (id : Nat) : Layout :=
+  match g.eventLayouts with
+  | none=>g.layout
+  | some contexts=>contexts id
+
+theorem layoutAt_of_fixed (g : ExecutionGraph Byte) (fixed : g.eventLayouts=none) (id : Nat) :
+    g.layoutAt id=g.layout := by
+  simp only [layoutAt,fixed]
+
 def event? (g : ExecutionGraph Byte) (id : Nat) : Option (Event Byte) :=
   g.events[id]?
 
@@ -220,7 +231,7 @@ def po (g : ExecutionGraph Byte) (x y : Nat) : Prop :=
     g.programPoint y = some q ∧ p.before q
 
 def toByteGraph (g : ExecutionGraph Byte) : ByteGraph Byte :=
-  ⟨g.layout, g.initial, g.memory?, g.rf, g.co⟩
+  ⟨g.layout, g.initial, g.memory?, g.rf, g.co,g.eventLayouts⟩
 
 def eventOwnership (g : ExecutionGraph Byte) : Prop :=
   ∀ id e, g.event? id = some e → e.ownershipOK

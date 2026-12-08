@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.MemoryModel.EventAddressContexts",
         "Common.PTX.ProtocolViewExecutionRules",
         "Common.PTX.CollectiveEventLaunchOriginRules",
         "Common.PTX.MemoryEventLaunchOriginRules",
@@ -1519,7 +1520,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "7386d3c58c0c538b6babe90c60bd6d52b378f4d478730d2be1f27a747cde5f4e",
+      "source_sha256": "0d160f53bd0900fec67b6bd76aa21e59cc936a186744abc4814d85a39daa3cd9",
       "runtime_root_reachable": false
     },
     {
@@ -1662,7 +1663,7 @@
       "imports": [
         "Common.PTX.Relations"
       ],
-      "source_sha256": "46944da5b9d8b45bbe25cabef5caec821d78d61e8b61608d3d80aaf55ffdd32a",
+      "source_sha256": "5bc66b2702bb4a8c545621c0bf8392226a9c714fb6606646c302acfff38a3daa",
       "runtime_root_reachable": true
     },
     {
@@ -1689,7 +1690,7 @@
       "imports": [
         "Common.PTX.ActualOperationCausalityCorrespondence"
       ],
-      "source_sha256": "04f3ad6c2cedc8eff612004a73f7612a5172ba75991493995f89e3d04a2fb952",
+      "source_sha256": "35b7eea848e0038ea19f9c70e25ae0f9e55982bf9a86a13d8fe7f56dea1d1584",
       "runtime_root_reachable": false
     },
     {
@@ -1734,7 +1735,7 @@
       "imports": [
         "Common.PTX.CommunicationOperationSpecification"
       ],
-      "source_sha256": "7974b9b64a12e71a96480786656e9876a9d5486206fa9f8777331552d2450c36",
+      "source_sha256": "29fe04a0e3e1fbab044ad6fdb32b78d6e6561a4e15a63455afa5148c11a146b6",
       "runtime_root_reachable": false
     },
     {
@@ -2160,7 +2161,7 @@
       "imports": [
         "Common.PTX.Scope"
       ],
-      "source_sha256": "736e6e1cbeb69a914e8e007f633741ce5ca99450e42da411d2248afd45eed991",
+      "source_sha256": "6caf9419f9ec240f728549b65d97dbac7fc50c6a051cee2ad2d5af2b94f08cc4",
       "runtime_root_reachable": true
     },
     {
@@ -2169,7 +2170,7 @@
       "imports": [
         "Common.PTX.MemoryAccessRules"
       ],
-      "source_sha256": "b0b870ded0ebf1667e87cfe9a19a271f2cf28fe1a7dee84af137853ee397173e",
+      "source_sha256": "e4f5ae39947d247f5a521547e5be9f42e69d4abfa6747f81038cbc88eeb4a6b2",
       "runtime_root_reachable": false
     },
     {
@@ -2215,7 +2216,7 @@
         "Common.PTX.ObservationIntervalRules",
         "Common.PTX.Consistency"
       ],
-      "source_sha256": "9ca7c74897d994d6a1834d507e070f4557fc427b938ec5a0ade4a4e9771469db",
+      "source_sha256": "cd86e94f0f6fe39b62c1a125f03e03a35efab2be1e307d54bc58478307397660",
       "runtime_root_reachable": false
     },
     {
@@ -2353,7 +2354,7 @@
         "Common.PTX.ConflictSpecification",
         "Common.PTX.MemoryDataRules"
       ],
-      "source_sha256": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
+      "source_sha256": "d2957f2f05b6a64a03f03b048a2907755c751b593849dce8302a2966a0a6e3e0",
       "runtime_root_reachable": false
     },
     {
@@ -2362,7 +2363,7 @@
       "imports": [
         "Common.PTX.MemoryAccessRules"
       ],
-      "source_sha256": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
+      "source_sha256": "58e06ca79e5a86e85a311f6eccf856a9c8059f0fef89ecc4d67933d9a5bf8993",
       "runtime_root_reachable": false
     },
     {
@@ -2440,7 +2441,7 @@
         "Common.PTX.CopyMBarrierProtocol",
         "Common.PTX.WgmmaOrdering"
       ],
-      "source_sha256": "b5dbd2db5a336b1b7083fda44943a5a4c0805c8fa8cde7e006b1b785d4e753dd",
+      "source_sha256": "55fdca4ec97465a2d3c6e522a0cadabfb5fddd14edc41c08dd1f0180ca2afa9e",
       "runtime_root_reachable": false
     },
     {
@@ -2499,7 +2500,7 @@
         "Common.PTX.CpAsyncDataRules",
         "Common.PTX.WgmmaOrdering"
       ],
-      "source_sha256": "2be234b2720ab5d95bceb85870f40078cff76b995c0343fbfe730f28f9881e5f",
+      "source_sha256": "208a38f22ec76a8ed88348463183b315aca2706d77af00f2725b6e4e0c7b18ac",
       "runtime_root_reachable": false
     },
     {
@@ -2552,7 +2553,7 @@
         "Common.PTX.LdMatrixTypes",
         "Common.PTX.WgmmaTypes"
       ],
-      "source_sha256": "e9dbffd7ef44e6db00347afb969c693e9a2869c6ff2c139abb835880fc177dae",
+      "source_sha256": "cb231f52539cd8cbc9d180a2a38651044936d839c85d7b46b9ca033a2a313fb3",
       "runtime_root_reachable": true
     },
     {
@@ -2657,7 +2658,7 @@
         "Common.PTX.UnifiedMemoryEventInvariantRules",
         "Common.PTX.Observation"
       ],
-      "source_sha256": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
+      "source_sha256": "53632a5c761b1953dd82f4ddc51372451a4f1467b602dab787d28cb5e26c7dfc",
       "runtime_root_reachable": false
     },
     {
@@ -2968,7 +2969,7 @@
         "Common.PTX.MBarrierLife",
         "Common.PTX.Ordering"
       ],
-      "source_sha256": "495882741f3408716d2b17995f634f5308b5f5f8d670c7001003690104181aac",
+      "source_sha256": "57aa2d35bbb578e313084eddaf9fe7b68a028dd00e8bd1474e593de817041885",
       "runtime_root_reachable": true
     },
     {
@@ -3203,7 +3204,7 @@
         "Common.PTX.Communication",
         "Common.PTX.GraphMemoryEventInvariantRules"
       ],
-      "source_sha256": "b1f0c193861c1a08edc14e8fc64b28699d528e573b1a7b70477043826d8a8454",
+      "source_sha256": "fba8ed5711a8836eb2fbd722c59f3fceebebd629a158f059a0bbb27883bfe4ae",
       "runtime_root_reachable": false
     },
     {
@@ -3261,7 +3262,7 @@
       "imports": [
         "Common.PTX.OperationCausalitySpecification"
       ],
-      "source_sha256": "bd52444fe64bbeeb019b2a7faceddf7c20ffcc6801b23844bdb746373d3cb288",
+      "source_sha256": "7e51c6e64cf3558117e026b156d430cb19aff7d395d2958979ede9fc85c9c937",
       "runtime_root_reachable": false
     },
     {
@@ -3270,7 +3271,7 @@
       "imports": [
         "Common.PTX.OperationProxyAddressSpecification"
       ],
-      "source_sha256": "e529fbc7f96618f7ae1b4ca024f26e4f95ff5a8911be983a3d99de8f3436c23a",
+      "source_sha256": "f3a5aedea547120c4bf68d3da3376ccc4572c1c1acdfd8394236d56ee90d9cec",
       "runtime_root_reachable": false
     },
     {
@@ -3280,7 +3281,7 @@
         "Common.PTX.ActualRaceCoherenceCorrespondence",
         "Common.PTX.BidirectionalProxySpecification"
       ],
-      "source_sha256": "54fb4ec40c72935a1863b965a63af1bcb5bb623931cb43e4e240221a6020b05f",
+      "source_sha256": "965b03bac514140cfb158228a9b94f720a665bd1c3c80996c794f16454839877",
       "runtime_root_reachable": false
     },
     {
@@ -3347,7 +3348,7 @@
         "Common.PTX.CauseEndpointRules",
         "Common.PTX.CausalityAbsenceRules"
       ],
-      "source_sha256": "43fe70a47f6cf484704849d4041ba35fba2779c53a5dbe886c717c322d4c25b7",
+      "source_sha256": "c20edf76d553aab9fe4485a562b7d7c8de4c0d8d1c2a45c6e93a720e012210fe",
       "runtime_root_reachable": false
     },
     {
@@ -3499,7 +3500,7 @@
       "imports": [
         "Common.PTX.Observation"
       ],
-      "source_sha256": "32aa3c280ba3a473a0870a2948292b41a8e6f00824129261a498169a011c23d8",
+      "source_sha256": "28332c27e8bcc2eebda6c779e20ca10d91396ec98b13b7c421f438734cf4e7f4",
       "runtime_root_reachable": false
     },
     {
@@ -3576,7 +3577,7 @@
       "imports": [
         "Common.PTX.Ordering"
       ],
-      "source_sha256": "3afe23b54fdc3b5bb306784060fdccd4acc24009cb969d2dd14c52bf1fc6a117",
+      "source_sha256": "af875511fa6e1650e5163e797f32ef121cdd91a6ef78b5dfed4e9652daece303",
       "runtime_root_reachable": true
     },
     {
@@ -3594,7 +3595,7 @@
       "imports": [
         "Common.PTX.ConflictSpecification"
       ],
-      "source_sha256": "79fc275144a9ba0598cb43e532229ebb8a2c257e04cce2acd4fbb947e99f903e",
+      "source_sha256": "6c4517955898acc6992689ba14a13a1b95f22311a4b95132bd950e570f6cf6db",
       "runtime_root_reachable": false
     },
     {
@@ -3943,7 +3944,7 @@
       "imports": [
         "Common.PTX.SequentialTraceIndexRules"
       ],
-      "source_sha256": "8adc71b7dccab781b896d084925484de6c9cc8c8df8d6c89339f8b2cb69e59a9",
+      "source_sha256": "dcac8b58baa22a13daf40bd6c967c7e793a1834f2ce0fb50747376aee5327aad",
       "runtime_root_reachable": false
     },
     {
@@ -4301,7 +4302,7 @@
       "imports": [
         "Common.PTX.UniformProxyTransferRules"
       ],
-      "source_sha256": "244708464c7a780ba5dd7aaee300049a0e7b5d38d11b0c9a63274749022c1081",
+      "source_sha256": "b565984b9d2acdfb35906d12f48b1392a52c4d134f548639a7934a9192ab76ef",
       "runtime_root_reachable": false
     },
     {
@@ -4330,7 +4331,7 @@
       "imports": [
         "Common.PTX.UniformCauseTransferRules"
       ],
-      "source_sha256": "b35542393d053d2ecb47bb5c1519984c35ae396ac5aaee15b47242396955b443",
+      "source_sha256": "27e3f05007f7265232035760367fac3c07e895d6c87ce1f09f50fe5776744e50",
       "runtime_root_reachable": false
     },
     {
@@ -5755,7 +5756,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.GlobalStoreObserverOrderingProof"
       ],
-      "source_sha256": "5e68953994135e15215bcdd024ff9e27365c9c870ef0a547f53786bc4a3e9b79",
+      "source_sha256": "0d0dc98455a10f365e38ec8925bdc88d644e232b144894e8af04329d7cbf39e6",
       "runtime_root_reachable": false
     },
     {
@@ -6383,7 +6384,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.OutputByteUniquenessProof"
       ],
-      "source_sha256": "ee4a853895a184e3da416cda4a017de41a08fda21445f891ba08f196b70fbe48",
+      "source_sha256": "85e013e73e368a101ce53307e3259efab42460edabd988ebdcb3a291d5cc83a0",
       "runtime_root_reachable": false
     },
     {
@@ -6558,7 +6559,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.SharedOverlapClassificationProof"
       ],
-      "source_sha256": "10a3e3965d7e68d57002526bd4f55d5bfd8a7245cdae90ada79529fdf31013c9",
+      "source_sha256": "bcfc9150033aacdb1e9f435d6146551d9a27f1889887918590685307250c9883",
       "runtime_root_reachable": false
     },
     {
@@ -15183,7 +15184,7 @@
       "imports": [
         "Kernels.SimpleMegakernel.DirectParameterProof"
       ],
-      "source_sha256": "eee9a14d13e591a8339ff53dcf86cbdb3e00aa3220e725321f9789d04b581d71",
+      "source_sha256": "f4b51e6ad4a61bf2d3c6e8facf7e5f3c2a772ea585dfdb7c6b6f639458b31f35",
       "runtime_root_reachable": false
     },
     {
@@ -15446,7 +15447,7 @@
       "imports": [
         "Common.PTX"
       ],
-      "source_sha256": "32c5cc4c9dacd5f9e6f1730defa82447d2eccca4bd7a5979fe03a7d99314f91b",
+      "source_sha256": "cb4ec8f60c02834f69cfa0fe6cc91365c3db98e9a2e674472b9ede82509a580a",
       "runtime_root_reachable": false
     },
     {
@@ -15456,7 +15457,7 @@
         "Common.PTX",
         "Tests.Execution.CpAsyncData"
       ],
-      "source_sha256": "47e29ba0dc3c98f625fb35017cad06675318d411b3ec876d310ecada7abf376b",
+      "source_sha256": "fe369ec2ea5168c1ed81aa1fe1deb99fab56ee3a291d40c346a66b2e22a34a2a",
       "runtime_root_reachable": false
     },
     {
@@ -15466,7 +15467,7 @@
         "Common.PTX",
         "Tests.Execution.BulkGroup"
       ],
-      "source_sha256": "3ae08d5cfff077970d1669aa503a25b624e5d8d8055df170f071b13cd89f7ed6",
+      "source_sha256": "750fb5a7816ab7a4484c595e5d2e75e2c9bd608a9e43a54616558b2c121f1219",
       "runtime_root_reachable": false
     },
     {
@@ -15485,7 +15486,7 @@
       "imports": [
         "Common.PTX"
       ],
-      "source_sha256": "184a86595712e0bc4fe27b57eebe56630766ce2e4b12ca285f6d7ee0af75c46a",
+      "source_sha256": "6b8d4b81bf72ad46bdf5a90b224f2e4711bcc6cbeb51d0688476e3e58cb83057",
       "runtime_root_reachable": false
     },
     {
@@ -15496,7 +15497,7 @@
         "Tests.Execution.CpAsyncWeak",
         "Common.PTX.CopyMBarrierDataRules"
       ],
-      "source_sha256": "2a6c62f2f673f7aa483d4c00fab738e328b15bbd55ba8eab808b32d5f74a2e4e",
+      "source_sha256": "f7656c652af55bc0b733b8734ffbb7efc16443146c5b563eb5d1ef792ee444cd",
       "runtime_root_reachable": false
     },
     {
@@ -15530,7 +15531,7 @@
         "Tests.Execution.CpAsyncWeak",
         "Common.PTX.CpAsyncVisibility"
       ],
-      "source_sha256": "c734b72cff1427e6991baf32b8c41c4378f61c9617229b20f06f9ddeca589dd9",
+      "source_sha256": "ff99ebff64fa620816dd92a92c0764ea33a5b5dbc3f36d73ea4bf947d60eda2e",
       "runtime_root_reachable": false
     },
     {
@@ -15624,7 +15625,7 @@
         "Common.PTX.Integer16FrameRules",
         "Common.PTX"
       ],
-      "source_sha256": "c0db060b1bc699fdf889796e0386c02679ecbeea885cae0269db2513255135f0",
+      "source_sha256": "4d7baf295ee29e74c6d289932889a49e813a57e0ba5bece5b96f7555c9af7b3e",
       "runtime_root_reachable": false
     },
     {
@@ -15744,7 +15745,7 @@
         "Common.PTX.Integer16FrameRules",
         "Common.PTX"
       ],
-      "source_sha256": "7d2cf5cf98d4dbe7d8fcbf2e9be4e865135eea39428d63df76550c7643cd5aa0",
+      "source_sha256": "ef10ff5c4e1828a7e43fb752a6ce556b24089f3099e5c272aef70ae971a09077",
       "runtime_root_reachable": false
     },
     {
@@ -15997,7 +15998,7 @@
         "Tests.Frontend.OrdinaryDirectionalFenceSource",
         "Common.PTX.Ordering"
       ],
-      "source_sha256": "a347edc37170808c28cb9949a4f7c6043517a56e14f083e735c0f13bcbab82db",
+      "source_sha256": "900e744c19c49aed18e4266378e8a8a5ba45d44f03e16209435a447a2a3bfa5c",
       "runtime_root_reachable": false
     },
     {
@@ -16187,7 +16188,7 @@
         "Common.PTX.ReadValueSpecification",
         "Common.PTX.MemoryAccessRules"
       ],
-      "source_sha256": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
+      "source_sha256": "1ac8887d546bd3f6597952980df4f52b01ec45004bf931cf448db78e148fc611",
       "runtime_root_reachable": false
     },
     {
@@ -16206,7 +16207,7 @@
       "imports": [
         "Common.PTX"
       ],
-      "source_sha256": "2216f61a0a6268c47ce5e88598ecf5be12a0cc3a8e0721633c478b892c4257d3",
+      "source_sha256": "6899f26786612bf5a01ea4c78c14d8cf663fc2e356f1a10495b5f360fd39f291",
       "runtime_root_reachable": false
     },
     {
@@ -16225,7 +16226,7 @@
         "Common.PTX.CausalityFacetSpecification",
         "Tests.MemoryModel.OrderedMemoryPatterns"
       ],
-      "source_sha256": "b7ac431402400fda1dba5d596850cf564eb7d424115dead43093ad29f8094e89",
+      "source_sha256": "6213d12484be1a59b75df4ea76836237fb106cea6fc93f3c7b3b558d43b566c4",
       "runtime_root_reachable": false
     },
     {
@@ -16245,7 +16246,7 @@
       "imports": [
         "Common.PTX.ConflictSpecification"
       ],
-      "source_sha256": "c2af28326f07302b7c9ad99df0b61f0a88ecccf8f1c38911074e1f446d2e630e",
+      "source_sha256": "28d14f109d5db0b5fd0772b426b642504901e7a4258a31ab25f187ea85f71acd",
       "runtime_root_reachable": false
     },
     {
@@ -16255,6 +16256,16 @@
         "Common.PTX.ComponentConsistency"
       ],
       "source_sha256": "fadb918b7aa3e9a4e83993037def3242a8cacadfe9996375bfc2e28756f9d05c",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.EventAddressContexts",
+      "path": "Tests/MemoryModel/EventAddressContexts.lean",
+      "imports": [
+        "Common.PTX.Event",
+        "Common.PTX.ConflictSpecification"
+      ],
+      "source_sha256": "2a1336c04518e40a9b2db952240f4f5598fe986d59771b7506c07fc807e21bff",
       "runtime_root_reachable": false
     },
     {
@@ -16283,7 +16294,7 @@
         "Common.PTX.ObservationFacetSpecification",
         "Tests.MemoryModel.OrderedMemoryPatterns"
       ],
-      "source_sha256": "7f0e5aba1ba96f1e814ae60a87c68ec445a775ec6210ebb142fec151cbfd2d9b",
+      "source_sha256": "def8513b06cd56e5a427726648dce4594c878b122a5baafb1655f4815b6fd2b0",
       "runtime_root_reachable": false
     },
     {
@@ -16292,7 +16303,7 @@
       "imports": [
         "Common.PTX.OrderedMemoryPatternRules"
       ],
-      "source_sha256": "0729ae80c53d15eee2dc484d61b0c685afef5366f229683406702a5e70b5ff83",
+      "source_sha256": "74c420f1ccf58d4b7819f2abc983fc312a57dfbadcb6461ebfd9d276ce653561",
       "runtime_root_reachable": false
     },
     {
@@ -16346,7 +16357,7 @@
       "imports": [
         "Common.PTX.RaceSpecification"
       ],
-      "source_sha256": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
+      "source_sha256": "0c9841105f27436a3f6ed0f7834877a6ab8380d77b841f1e8eff83bad217f3be",
       "runtime_root_reachable": false
     },
     {
@@ -16364,7 +16375,7 @@
       "imports": [
         "Common.PTX.FenceSCSpecification"
       ],
-      "source_sha256": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
+      "source_sha256": "438bf60f581d45569d9139c298befe82014a89d74c716ac78c149bef5d629551",
       "runtime_root_reachable": false
     },
     {
@@ -16383,7 +16394,7 @@
         "Common.PTX.MemoryAxioms",
         "Common.PTX.MemoryAccessRules"
       ],
-      "source_sha256": "072d82d2f7a7b608ec77393fb65c60b494b587ed4d866a5a6d07197ce133411d",
+      "source_sha256": "4f2c8ba7773f176745f9b42fb46defe77f2d4753dc04e8190fa16f937a632323",
       "runtime_root_reachable": false
     },
     {

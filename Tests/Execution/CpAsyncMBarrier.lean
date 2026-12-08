@@ -213,7 +213,7 @@ theorem run_exit (profile : MachineProfile) (sem : MemorySemantics)
 
 noncomputable def graph (sem : MemorySemantics) : ExecutionGraph SymbolicByte :=
   ⟨(afterExit sem).events,memory.layout,initialBytes,
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 
 theorem event_inventory (sem : MemorySemantics) : (graph sem).events=[
     ⟨.program ⟨thread,0,0,0⟩,.threadStart⟩,

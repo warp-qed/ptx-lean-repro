@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T05:41:54.761506+00:00",
+  "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Launch-specific protocol views retain all shared memory events,global identities,rf/co/sc and the exact original ByteGraph;memory-endpoint po,moral-strength,race,mixed-size and taint guards preserve the same supplied cause. Five ORIGINAL collective checkers use actual launch geometry/execution prefixes and the shared graph cause. All current Opcode/step/tick/arbitrary finite-run event launch provenance proved without Pre/Consistent/Complete,including guards and faulted prefixes;actual ObservedExecution view equals original and original five CandidateConstraints fields reuse without a provenance premise. Actual historical po endpoints have the same declared launch. No runtime,original22constraints,original10KernelPrePost,actualMoE orasync semantics changed. Shared-history initialization/address interpretation,API/proxy cause and full22witness assembly remain incomplete;mutable descriptor gate retained and new end-to-end history certificates0. Nine current proof modules and full-projectAudit passed with exact positive-source artifact reuse;original13certificate/23frontend closures unchanged,not freshly replayed. No coldcheck_all orcomplete PTX/hardware inclusion claim."
+  "current_verification_scope": "Per-event address contexts integrated into the original common ExecutionGraph/ByteGraph, physical reads/writes, proxy/mbarrier endpoints, copy data mapping and raw sequential history. Actual history accesses and selected write sources retain their original launch layouts without a common-layout premise; singleton history is the original observed graph. Existing single-layout comparison theorems state their representation scope; physical Observation transport requires explicit address agreement, discharged definitionally for original single-launch graphs. Neither premise was added to Kernel Pre or the 22 CandidateConstraints. All original ten Kernel certificates, actual MoE composition, both native TwoThreadAdd entry bridges and all current project source closures validated with a full-project theorem axiom audit; exact verified dependency artifacts reused, not a cold check_all run. Successor private initialization/lifetimes, full API/proxy cause and shared-history 22-field witness assembly remain incomplete; mutable tensor-map gate retained, no new end-to-end history certificate."
 }

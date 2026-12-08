@@ -104,7 +104,7 @@ theorem forLaunchProtocols_memory (graph : ExecutionGraph Byte) (launch : Launch
 theorem forLaunchProtocols_byteGraph (graph : ExecutionGraph Byte) (launch : LaunchId) :
     (graph.forLaunchProtocols launch).toByteGraph=graph.toByteGraph := by
   change ByteGraph.mk graph.layout graph.initial (graph.forLaunchProtocols launch).memory?
-    graph.rf graph.co=ByteGraph.mk graph.layout graph.initial graph.memory? graph.rf graph.co
+    graph.rf graph.co graph.eventLayouts=ByteGraph.mk graph.layout graph.initial graph.memory? graph.rf graph.co graph.eventLayouts
   congr 1
   funext id
   exact forLaunchProtocols_memory graph launch id

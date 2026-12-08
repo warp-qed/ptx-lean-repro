@@ -21,7 +21,7 @@ def chain (isReduction : Bool) : ByteGraph (BitVec 8) :=
   ⟨layout,fun _=>0,fun id=>(chainOperations isReduction)[id]?,
     fun byte source read=>byte=⟨0,0⟩ ∧
       ((source=.event 0 ∧ read=1) ∨ (source=.event 1 ∧ read=2)),
-    fun _ _ _=>False⟩
+    fun _ _ _=>False,none⟩
 
 private theorem first_strong (isReduction : Bool) :
     (chain isReduction).strong noOrder 0 1 := by
@@ -89,7 +89,7 @@ def ordinary : ByteGraph (BitVec 8) :=
   ⟨layout,fun _=>0,fun id=>ordinaryOperations[id]?,
     fun byte source read=>byte=⟨0,0⟩ ∧
       ((source=.event 0 ∧ read=1) ∨ (source=.event 2 ∧ read=3)),
-    fun _ _ _=>False⟩
+    fun _ _ _=>False,none⟩
 
 private theorem ordinary_no_rmw : ∀ id,¬ordinary.rmw id := by
   rintro id ⟨operation,found,atomic⟩

@@ -86,7 +86,7 @@ theorem actual_common_run (oracle : Oracle) :
       (executed oracle).events=events := ⟨rfl,rfl,rfl⟩
 
 def graph : ExecutionGraph SymbolicByte :=
-  ⟨events,fun _=>none,fun _=>.bits 0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False⟩
+  ⟨events,fun _=>none,fun _=>.bits 0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False,none⟩
 
 theorem source_release_acquire_directions :
     (events[1]).hasRelease=true ∧ (events[1]).hasAcquire=false ∧

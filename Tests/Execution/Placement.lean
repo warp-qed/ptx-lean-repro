@@ -63,7 +63,7 @@ def graph : ExecutionGraph SymbolicByte :=
     readEvent 0 2 .warpId 9,readEvent 0 3 .nwarpId 16,
     readEvent 1 2 .nwarpId 16],
     fun _ => none,fun _ => .bits 0,fun _ _ _ => False,
-    fun _ _ _ => False,fun _ _ => False⟩
+    fun _ _ _ => False,fun _ _ => False,none⟩
 def hardware : HardwarePlacementWitness :=
   ⟨fun _ => 16,fun _ epoch warp => BitVec.ofNat 32 ((if epoch = 0 then 5 else 9)+warp),
     fun id => if id < 2 then 0 else 1⟩

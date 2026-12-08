@@ -27,7 +27,7 @@ theorem evalCpAsync_full_wait_cause_in_context (g : ExecutionGraph SymbolicByte)
       next.events=s.events++cpAsyncEvents (geometry.threadId thread) s.instruction read write ∧
       next.query=query ∧
       (∀ (i : Fin write.footprint.size) (byte : PhysicalByte),
-        g.layout (write.footprint.byteAt i)=some byte →
+        g.layoutAt (before.length+s.events.length+1+read.toList.length) (write.footprint.byteAt i)=some byte →
         g.accessesAddress readId (write.footprint.byteAt i) byte →
         g.wgmmaAwareCause barriers matching byte
           (before.length+s.events.length+1+read.toList.length) readId) := by

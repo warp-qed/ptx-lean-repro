@@ -83,8 +83,13 @@ injectivity of the original layout is needed. -/
 theorem uniform_conflict_common_address (graph : ExecutionGraph Byte)
     (byte : PhysicalByte) (x y : Nat)
     (uniform : graph.toByteGraph.uniformSize x y)
-    (conflict : graph.toByteGraph.conflictAt byte x y) :
+    (conflict : graph.toByteGraph.conflictAt byte x y)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     ∃ address,graph.accessesAddress x address byte ∧ graph.accessesAddress y address byte := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph Byte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   obtain ⟨⟨first,source,value,firstFound,sourceFacet,address,reading,mapped⟩,
     ⟨last,destination,other,lastFound,destinationFacet,_⟩⟩:=
       graph.toByteGraph.conflictAt_access_endpoints byte x y conflict
@@ -111,8 +116,13 @@ theorem wgmmaAwareCause_uniform_transfer_without_switches
     (x y : Nat) (genericX : graph.memoryProxy x .generic) (genericY : graph.memoryProxy y .generic)
     (uniform : graph.toByteGraph.uniformSize x y)
     (byte : PhysicalByte) (conflict : graph.toByteGraph.conflictAt byte x y)
-    (ordered : ByteGraph.ByteUnionCause (graph.wgmmaAwareCause barriers mbarriers) x y) :
+    (ordered : ByteGraph.ByteUnionCause (graph.wgmmaAwareCause barriers mbarriers) x y)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.wgmmaAwareCause barriers mbarriers byte x y := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph Byte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   obtain ⟨oldByte,oldCause⟩:=ordered
   have normal:=graph.wgmmaAwareCause_order_without_switches barriers mbarriers
     noBarrier noWait noProxy oldByte x y oldCause
@@ -143,15 +153,20 @@ theorem uniform_dataRace_iff_operation_race_without_switches
     (allocated : ∀ id operation access,graph.memory? id=some operation →
       (operation.read=some access ∨ operation.write=some access) → access.footprint.allocated graph.layout)
     (x y : Nat) (genericX : graph.memoryProxy x .generic) (genericY : graph.memoryProxy y .generic)
-    (uniform : graph.toByteGraph.uniformSize x y) :
+    (uniform : graph.toByteGraph.uniformSize x y)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.toByteGraph.dataRace graph.po (graph.wgmmaAwareCause barriers mbarriers) x y ↔
       graph.toByteGraph.OperationRaceSpecification graph.po
         (graph.wgmmaAwareCause barriers mbarriers) x y := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph Byte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   have reverse : graph.toByteGraph.uniformSize y x := by
     intro last first destination source lastFound firstFound destinationFacet sourceFacet
     have same:=uniform first last source destination firstFound lastFound sourceFacet destinationFacet
     exact ⟨same.1.symm,same.2.1.symm,same.2.2.symm⟩
-  apply graph.toByteGraph.dataRace_iff_operation_race_of_uniform_cause graph.po _
+  apply graph.toByteGraph.dataRace_iff_operation_race_of_uniform_cause (fixed:=rfl) graph.po _
     x y (fun id op _ found=>wellFormed id op found)
     (fun id op access _ found facet=>allocated id op access found facet)
   intro byte conflict
@@ -186,10 +201,15 @@ theorem tainted_iff_operation_taint_without_switches
     (allocated : ∀ id operation access,graph.memory? id=some operation →
       (operation.read=some access ∨ operation.write=some access) → access.footprint.allocated graph.layout)
     (generic : ∀ id operation,graph.memory? id=some operation → operation.attributes.proxy=.generic)
-    (read : Nat) (byte : PhysicalByte) :
+    (read : Nat) (byte : PhysicalByte)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.toByteGraph.tainted graph.po (graph.wgmmaAwareCause barriers mbarriers) read byte ↔
       graph.toByteGraph.OperationTaintSpecification graph.po
         (graph.wgmmaAwareCause barriers mbarriers) read byte := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph Byte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   have race (x y : Nat) (uniform : graph.toByteGraph.uniformSize x y)
       (racing : graph.toByteGraph.dataRace graph.po (graph.wgmmaAwareCause barriers mbarriers) x y) :
       graph.toByteGraph.OperationRaceSpecification graph.po

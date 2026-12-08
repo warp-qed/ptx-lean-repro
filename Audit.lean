@@ -1,3 +1,4 @@
+import Tests.MemoryModel.EventAddressContexts
 import Common.PTX.ProtocolViewExecutionRules
 import Common.PTX.CollectiveEventLaunchOriginRules
 import Common.PTX.MemoryEventLaunchOriginRules

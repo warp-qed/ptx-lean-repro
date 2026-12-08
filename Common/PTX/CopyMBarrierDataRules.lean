@@ -178,7 +178,7 @@ theorem evalCpAsync_mbarrier_wait_cause_in_context
     ∃ source destination count read write query,
       s.CpAsyncDataEvidence geometry thread environment oracle spec source destination count read write query ∧
       (∀ (i : Fin write.footprint.size) (byte : PhysicalByte),
-        g.layout (write.footprint.byteAt i)=some byte →
+        g.layoutAt (before.length+s.events.length+1+read.toList.length) (write.footprint.byteAt i)=some byte →
         g.accessesAddress readId (write.footprint.byteAt i) byte →
         g.wgmmaAwareCause barriers matching byte
           (before.length+s.events.length+1+read.toList.length) readId) := by

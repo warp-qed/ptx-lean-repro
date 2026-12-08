@@ -84,7 +84,7 @@ theorem run_exit (profile : MachineProfile) (bytes : Fin 16 → SymbolicByte) :
 
 noncomputable def graph (bytes : Fin 16 → SymbolicByte) : ExecutionGraph SymbolicByte :=
   ⟨(afterExit bytes).events,memory.layout,(fun _ => .bits 0),
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 theorem event_inventory (bytes : Fin 16 → SymbolicByte) : (graph bytes).events=[
     ⟨.program ⟨thread,0,0,0⟩,.threadStart⟩,
     ⟨.program ⟨thread,1,0,0⟩,.asyncIssue ⟨⟨thread,1,0⟩,.group .bulkCopy⟩⟩]++

@@ -74,6 +74,6 @@ memory?(G,x) = some m ∧ memory?(G,y) = some n
 
 当前未改变解释器、原 CandidateConstraints 的 22 项、Kernel PTX/Pre/Post 或异步协议。本阶段没有增加异步测试程序、Observer 输出证明或存在性见证。
 
-仍需完成跨启动初始化/物理生命周期和地址映射解释、API/proxy cause 及同一历史见证的全部 22 项组装。视图不会自动解决 [历史公共图](SEQUENTIAL_HISTORY.md) 的 AccessLayoutAgreement 或后继私有初始化。可变 global tensor-map 顺序启动的准入限制保持，新增端到端历史 Kernel 为 0。
+仍需完成跨启动初始化/物理生命周期和地址映射解释、API/proxy cause 及同一历史见证的全部 22 项组装。视图保留 [历史公共图](SEQUENTIAL_HISTORY.md) 的每事件地址上下文；后继私有初始化和物理生命周期仍需组装。可变 global tensor-map 顺序启动的准入限制保持，新增端到端历史 Kernel 为 0。
 
 当前验证范围见 [validation.json](../validation.json)。本阶段认证的是公共表示与真实执行来源桥，不声称建立完整 PTX/硬件行为包含关系。

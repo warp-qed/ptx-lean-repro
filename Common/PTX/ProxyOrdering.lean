@@ -9,7 +9,7 @@ variable {Byte : Type u}
 byte. Virtual alias identity is preserved separately from physical overlap. -/
 def accessesAddress (g : ExecutionGraph Byte) (id : Nat)
     (a : ByteAddress) (b : PhysicalByte) : Prop :=
-  g.layout a = some b ∧ ∃ m access,
+  g.layoutAt id a = some b ∧ ∃ m access,
     g.memory? id = some m ∧ (m.read = some access ∨ m.write = some access) ∧
     access.footprint.contains a
 

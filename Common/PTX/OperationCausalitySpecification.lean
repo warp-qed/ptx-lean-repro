@@ -59,7 +59,7 @@ inductive OperationPreservedRoute (graph : ExecutionGraph SymbolicByte)
 def OperationPreservedBase (graph : ExecutionGraph SymbolicByte)
     (barriers : BarrierMatching) (matching : MBarrierMatching) (x y : Nat) : Prop :=
   ∃ ax ay,graph.OperationAccesses x ax ∧ graph.OperationAccesses y ay ∧
-    Aliases graph.layout ax ay ∧
+    AliasesBetween (graph.layoutAt x) (graph.layoutAt y) ax ay ∧
     graph.OperationPreservedRoute matching (graph.wgmmaAwareBaseCausality barriers matching) ax ay x y
 
 /-- Observation may prefix one preserved route. There is no arbitrary

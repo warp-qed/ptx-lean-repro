@@ -75,8 +75,13 @@ theorem wgmmaAwareCause_transfer_without_tensormap_destination
     (oldByte byte : PhysicalByte) (x y : Nat) (address : ByteAddress)
     (source : graph.accessesAddress x address byte) (destination : graph.accessesAddress y address byte)
     (notTensorMap : ¬graph.memoryProxy y .tensormap)
-    (cause : graph.wgmmaAwareCause barriers mbarriers oldByte x y) :
+    (cause : graph.wgmmaAwareCause barriers mbarriers oldByte x y)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.wgmmaAwareCause barriers mbarriers byte x y := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph SymbolicByte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   rcases cause with preserved | ⟨middle,observation,preserved⟩
   · exact Or.inl (graph.wgmmaAwareProxyPreserved_transfer_without_tensormap_destination
       valid wellFormed barriers mbarriers oldByte byte x y address source destination notTensorMap preserved)
@@ -98,8 +103,13 @@ theorem uniform_cause_transfer_without_tensormap_destination
     (x y : Nat) (uniform : graph.toByteGraph.uniformSize x y)
     (notTensorMap : ¬graph.memoryProxy y .tensormap)
     (byte : PhysicalByte) (conflict : graph.toByteGraph.conflictAt byte x y)
-    (ordered : ByteGraph.ByteUnionCause (graph.wgmmaAwareCause barriers mbarriers) x y) :
+    (ordered : ByteGraph.ByteUnionCause (graph.wgmmaAwareCause barriers mbarriers) x y)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.wgmmaAwareCause barriers mbarriers byte x y := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph SymbolicByte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   obtain ⟨oldByte,cause⟩:=ordered
   obtain ⟨address,source,destination⟩:=graph.uniform_conflict_common_address byte x y uniform conflict
   exact graph.wgmmaAwareCause_transfer_without_tensormap_destination valid wellFormed

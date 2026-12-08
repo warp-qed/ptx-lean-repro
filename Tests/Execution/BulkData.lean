@@ -263,7 +263,7 @@ theorem incoming_actual_data_inventory (bytes : Fin 16 → SymbolicByte) :
 means this graph is not asserted Consistent, nor is a wait/lifetime assumed. -/
 noncomputable def incomingLocalGraph (next : MachineState) : ExecutionGraph SymbolicByte :=
   ⟨next.events,memory.layout,(fun _ => .bits 0),(fun _ _ _ => False),
-    (fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ => False),none⟩
 
 theorem incoming_actual_completion_provenance (bytes : Fin 16 → SymbolicByte) :
     ∃ next, state.evalBulkCopy geometry coord memory (incomingOracle bytes) incoming = .ok next ∧

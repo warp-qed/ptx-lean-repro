@@ -72,7 +72,7 @@ theorem run_exit (profile : MachineProfile) :
 
 noncomputable def graph (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) : ExecutionGraph SymbolicByte :=
-  ⟨afterExit.events,memory.layout,initialBytes,rf,co,(fun _ _ => False)⟩
+  ⟨afterExit.events,memory.layout,initialBytes,rf,co,(fun _ _ => False),none⟩
 
 variable (rf : PhysicalByte → WriteSource → Nat → Prop)
 variable (co : PhysicalByte → WriteSource → WriteSource → Prop)

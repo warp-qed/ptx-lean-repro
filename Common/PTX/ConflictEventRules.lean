@@ -14,10 +14,10 @@ theorem evalLoad_conflict_prerequisites
     (before after : List (Event SymbolicByte))
     (heval : s.evalLoad geometry thread environment oracle load=.ok next)
     (hevents : g.events=before++next.events++after)
-    (hlayout : g.layout=environment.layout) :
+    (hlayout : g.layoutAt (before.length+s.events.length)=environment.layout) :
     ∃ op, g.memory? (before.length+s.events.length)=some op ∧ op.wellFormed ∧
       ∀ access,(op.read=some access ∨ op.write=some access) →
-        access.footprint.allocated g.layout := by
+        access.footprint.allocated (g.layoutAt (before.length+s.events.length)) := by
   obtain ⟨raw,value,encoded,access,_,_,_,haccess,_,_,event⟩ :=
     evalLoad_data_event_in_context g s next geometry thread environment oracle load
       before after heval hevents
@@ -45,10 +45,10 @@ theorem evalStore_conflict_prerequisites
     (before after : List (Event SymbolicByte))
     (heval : s.evalStore geometry thread environment store=.ok next)
     (hevents : g.events=before++next.events++after)
-    (hlayout : g.layout=environment.layout) :
+    (hlayout : g.layoutAt (before.length+s.events.length)=environment.layout) :
     ∃ op, g.memory? (before.length+s.events.length)=some op ∧ op.wellFormed ∧
       ∀ access,(op.read=some access ∨ op.write=some access) →
-        access.footprint.allocated g.layout := by
+        access.footprint.allocated (g.layoutAt (before.length+s.events.length)) := by
   obtain ⟨raw,value,encoded,access,_,_,_,haccess,_,_,event⟩ :=
     evalStore_data_event_in_context g s next geometry thread environment store
       before after heval hevents
@@ -81,10 +81,15 @@ theorem evalStore_load_conflict_iff_virtual
     (readSuccess : readState.evalLoad geometry reader environment oracle load=.ok readNext)
     (writeEvents : g.events=beforeWrite++writeNext.events++afterWrite)
     (readEvents : g.events=beforeRead++readNext.events++afterRead)
-    (layout : g.layout=environment.layout) :
+    (layout : g.layout=environment.layout)
+    (fixed : g.eventLayouts=none := by first | assumption | rfl) :
     let x:=beforeWrite.length+writeState.events.length
     let y:=beforeRead.length+readState.events.length
     g.toByteGraph.conflict x y ↔ g.toByteGraph.VirtualConflictSpecification x y := by
+  rcases g with ⟨events,contextLayout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let g : ExecutionGraph SymbolicByte := ⟨events,contextLayout,initial,rf,co,sc,none⟩
+
   obtain ⟨writeOp,writeFound,writeShape,writeMapped⟩ :=
     evalStore_conflict_prerequisites g writeState writeNext geometry writer environment
       store beforeWrite afterWrite writeSuccess writeEvents layout
@@ -110,6 +115,7 @@ theorem evalStore_load_conflict_iff_virtual
       have equal : readOp=op:=Option.some.inj (readFound.symm.trans found)
       subst op
       exact readMapped access facet
+  · rfl
 
 #print axioms evalStore_load_conflict_iff_virtual
 #print axioms evalLoad_conflict_prerequisites

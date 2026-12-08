@@ -32,7 +32,7 @@ theorem global_write_race_uniform (p : Params) (profile : MachineProfile)
     obtain ⟨site,member,observed,sameByte⟩:=C_read_is_observer p profile initial a b pre e consistent complete w constraints
       other byte readValue output readByte
     have writeAtSite : writeAccess.atPhysical (memory p).layout site.physical writeValue:=by
-      simpa only [sameByte,ConsistencyWitness.graph,ObservedExecution.toGraph,kernel] using writePhysical
+      simpa only [sameByte,ConsistencyWitness.graph,ObservedExecution.toGraph,kernel,ExecutionGraph.layoutAt] using writePhysical
     have cause:=global_store_cause_to_observer p profile initial a b pre e consistent complete w constraints
       write other _ writeAccess canonicalWrite rfl global site member observed writeValue writeAtSite
     exact False.elim (noForward (by simpa only [sameByte] using cause))
@@ -41,7 +41,7 @@ theorem global_write_race_uniform (p : Params) (profile : MachineProfile)
       write _ writeAccess byte writeValue canonicalWrite rfl global writePhysical
     obtain ⟨otherOperation,otherHere,otherAccess,otherWritten,physical⟩:=otherWrite
     have otherPhysical : otherAccess.atPhysical (memory p).layout byte otherValue:=by
-      simpa only [ExecutionGraph.toByteGraph,ConsistencyWitness.graph,ObservedExecution.toGraph,kernel] using physical
+      simpa only [ExecutionGraph.toByteGraph,ConsistencyWitness.graph,ObservedExecution.toGraph,kernel,ByteGraph.layoutAt] using physical
     have otherGlobal:=graph_write_to_C_is_global p profile initial e w other otherOperation otherAccess byte otherValue
       output otherHere otherWritten otherPhysical
     exact graph_global_writes_overlap_uniform p profile initial a b pre e consistent complete w constraints

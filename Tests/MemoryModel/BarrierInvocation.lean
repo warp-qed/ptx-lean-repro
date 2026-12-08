@@ -13,7 +13,7 @@ def retLast : ProgramPoint:=⟨tid,2,1,1⟩
 def graph : ExecutionGraph Nat:=
   ⟨[⟨.program first,.barrierArrive use⟩,⟨.program retFirst,.barrierReturn use⟩,
     ⟨.program last,.barrierArrive use⟩,⟨.program retLast,.barrierReturn use⟩],
-    fun _=>none,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False⟩
+    fun _=>none,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False,none⟩
 def matching : BarrierMatching:=⟨fun id=>if id=2 then 1 else 0⟩
 
 theorem arrival_cases (id : Nat) (p : ProgramPoint) (u : BarrierUse)

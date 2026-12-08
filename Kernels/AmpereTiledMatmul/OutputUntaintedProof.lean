@@ -30,7 +30,7 @@ theorem global_write_no_race (p : Params) (profile : MachineProfile)
     obtain ⟨site,member,observed,sameByte⟩:=C_read_is_observer p profile initial a b pre e consistent complete w constraints
       other byte readValue output readByte
     have writeAtSite : writeAccess.atPhysical (memory p).layout site.physical writeValue:=by
-      simpa only [sameByte,ConsistencyWitness.graph,ObservedExecution.toGraph,kernel] using writePhysical
+      simpa only [sameByte,ConsistencyWitness.graph,ObservedExecution.toGraph,kernel,ExecutionGraph.layoutAt] using writePhysical
     have cause:=global_store_cause_to_observer p profile initial a b pre e consistent complete w constraints
       write other _ writeAccess canonicalWrite rfl global site member observed writeValue writeAtSite
     exact noForward (by simpa only [sameByte] using cause)

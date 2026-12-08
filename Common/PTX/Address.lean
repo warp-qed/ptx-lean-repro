@@ -51,6 +51,11 @@ structure PhysicalByte where
   deriving DecidableEq, Repr
 
 abbrev Layout := ByteAddress → Option PhysicalByte
+/-- Two event contexts may resolve the same or distinct virtual addresses
+to one common physical byte. Neither context is substituted for the other. -/
+def AliasesBetween (left right : Layout) (x y : ByteAddress) : Prop :=
+  ∃ b,left x=some b ∧ right y=some b
+
 def Aliases (layout : Layout) (x y : ByteAddress) : Prop :=
   ∃ b, layout x = some b ∧ layout y = some b
 

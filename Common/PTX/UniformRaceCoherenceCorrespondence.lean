@@ -74,11 +74,16 @@ theorem uniform_dataRace_iff_operation_race_with_completions
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
     (x y : Nat) (uniform : graph.toByteGraph.uniformSize x y)
     (notTensorX : ¬graph.memoryProxy x .tensormap)
-    (notTensorY : ¬graph.memoryProxy y .tensormap) :
+    (notTensorY : ¬graph.memoryProxy y .tensormap)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.toByteGraph.dataRace graph.po (graph.wgmmaAwareCause barriers mbarriers) x y ↔
       graph.toByteGraph.OperationRaceSpecification graph.po
         (graph.wgmmaAwareCause barriers mbarriers) x y := by
-  apply graph.toByteGraph.dataRace_iff_operation_race_of_uniform_cause graph.po _
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph SymbolicByte := ⟨events,layout,initial,rf,co,sc,none⟩
+
+  apply graph.toByteGraph.dataRace_iff_operation_race_of_uniform_cause (fixed:=rfl) graph.po _
     x y (fun id op _ found=>wellFormed id op found)
     (fun id op access _ found facet=>allocated id op access found facet)
   intro byte conflict
@@ -96,10 +101,15 @@ theorem tainted_iff_operation_taint_with_completions
     (allocated : ∀ id operation access,graph.memory? id=some operation →
       (operation.read=some access ∨ operation.write=some access) → access.footprint.allocated graph.layout)
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
-    (shape : graph.UniformConflictsAvoidTensorMap) (read : Nat) (byte : PhysicalByte) :
+    (shape : graph.UniformConflictsAvoidTensorMap) (read : Nat) (byte : PhysicalByte)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.toByteGraph.tainted graph.po (graph.wgmmaAwareCause barriers mbarriers) read byte ↔
       graph.toByteGraph.OperationTaintSpecification graph.po
         (graph.wgmmaAwareCause barriers mbarriers) read byte := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph SymbolicByte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   have race (x y : Nat) (uniform : graph.toByteGraph.uniformSize x y)
       (racing : graph.toByteGraph.dataRace graph.po (graph.wgmmaAwareCause barriers mbarriers) x y) :
       graph.toByteGraph.OperationRaceSpecification graph.po
@@ -130,13 +140,18 @@ theorem read_value_coherence_race_iff_with_completions
       (operation.read=some access ∨ operation.write=some access) → access.footprint.allocated graph.layout)
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
     (shape : graph.UniformConflictsAvoidTensorMap)
-    (applicable : graph.toByteGraph.noMixedSizeRace graph.po (graph.wgmmaAwareCause barriers mbarriers)) :
+    (applicable : graph.toByteGraph.noMixedSizeRace graph.po (graph.wgmmaAwareCause barriers mbarriers))
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     (graph.toByteGraph.ReadSourceLaw graph.po (graph.wgmmaAwareCause barriers mbarriers) ∧
       graph.toByteGraph.ValueAgreement graph.po (graph.wgmmaAwareCause barriers mbarriers) ∧
       graph.toByteGraph.CoherenceRaceFreedom graph.po (graph.wgmmaAwareCause barriers mbarriers)) ↔
     (graph.toByteGraph.OperationReadSourceSpecification graph.po (graph.wgmmaAwareCause barriers mbarriers) ∧
       graph.toByteGraph.OperationValueAgreementSpecification graph.po (graph.wgmmaAwareCause barriers mbarriers) ∧
       graph.toByteGraph.OperationCoherenceRaceSpecification graph.po (graph.wgmmaAwareCause barriers mbarriers)) := by
+  rcases graph with ⟨events,layout,initial,rf,co,sc,contexts⟩
+  cases fixed
+  let graph : ExecutionGraph SymbolicByte := ⟨events,layout,initial,rf,co,sc,none⟩
+
   have taint:=graph.tainted_iff_operation_taint_with_completions
     valid wellFormed allocated barriers mbarriers shape
   have sourceIff :

@@ -90,7 +90,8 @@ theorem strong_iff_alias_aware_physical_specification (graph : ByteGraph Byte)
     (allocated : ∀ id operation access,graph.operation id=some operation →
       (operation.read=some access ∨ operation.write=some access) →
         access.footprint.allocated graph.layout)
-    (first last : Nat) :
+    (first last : Nat)
+    (fixed : graph.eventLayouts=none := by first | assumption | rfl) :
     graph.strong po first last ↔ graph.ISAAliasAwareMemoryStrength po first last := by
   constructor
   · rintro ⟨left,right,leftFound,rightFound,strong⟩

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Common per-event address interpretation and actual sequential event contexts;fixed single-launch comparison scope retained;full history initialization/API/protocol assembly incomplete",
+  "ISA": {
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+    "version": "9.4",
+    "sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed",
+    "sections": {
+      "8.2": "memory-operations",
+      "8.2.1": "overlap",
+      "8.2.2": "aliases",
+      "8.2.6": "initialization",
+      "8.3": "state-spaces"
+    }
+  },
+  "core_sources": [
+    "Common/PTX/ByteGraph.lean",
+    "Common/PTX/Event.lean",
+    "Common/PTX/ProxyOrdering.lean",
+    "Common/PTX/MBarrierProtocol.lean",
+    "Common/PTX/SequentialTraceGraph.lean"
+  ],
+  "independent_boundary_source": "Tests/MemoryModel/EventAddressContexts.lean",
+  "single_launch_representation": "eventLayouts=None;actual original layout unchanged",
+  "history_physical_access_equality_requires_external_flat_layout_agreement": false,
+  "old_fixed_map_comparison_scope": "eventLayouts=None premise on comparison theorems only;not runtime acceptance or Kernel Pre",
+  "Observation_physical_transfer_requires_actual_context_agreement": true,
+  "private_initialization_lifetime_and_full_API_protocol_assembly_complete": false,
+  "mutable_descriptor_gate_retained": true,
+  "full_model_complete": false
+}

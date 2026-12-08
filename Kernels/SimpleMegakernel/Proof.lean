@@ -1106,7 +1106,7 @@ theorem consistent_counter_untainted (p : Params) (profile : MachineProfile) (in
 
 
 theorem counter_write_value (p : Params) (initial : InitialMemory) (pre : Pre p initial)
-    (g : ExecutionGraph SymbolicByte) (layout : g.layout=(memory p).layout)
+    (g : ExecutionGraph SymbolicByte) (layout : g.layoutAt=fun _=>(memory p).layout)
     (t : Tid) (ticket : Word) (id : Nat) (he : g.event? id=some (counterEvent p initial pre t ticket))
     (i : Fin 4) (value : SymbolicByte) (h : g.toByteGraph.writes id ⟨0,i.val⟩ value) :
     value=integerBytes 4 (ticket+1) i := by
@@ -1120,7 +1120,7 @@ theorem counter_write_value (p : Params) (initial : InitialMemory) (pre : Pre p 
   subst actual
   have heq:=Option.some.inj hw
   subst access
-  change (cellAccess p .counter (ticket+1) (pre.noWrap .counter)).atPhysical g.layout ⟨0,i.val⟩ value at hphysical
+  change (cellAccess p .counter (ticket+1) (pre.noWrap .counter)).atPhysical (g.layoutAt id) ⟨0,i.val⟩ value at hphysical
   rw [layout] at hphysical
   obtain ⟨j,hbyte,hvalue⟩:=cell_physical_index p initial pre .counter (ticket+1) ⟨0,i.val⟩ value hphysical
   have hij : j=i := Fin.ext (congrArg PhysicalByte.offset hbyte).symm

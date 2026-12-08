@@ -14,7 +14,7 @@ def reader : MemoryOperation Nat :=
   ⟨.gpuThread ⟨⟨⟨0,0,0⟩,1⟩,0,0⟩,.load,⟨.weak,none,.generic⟩,some access,none⟩
 def graph : ByteGraph Nat :=
   ⟨fun _=>none,fun _=>0,fun id=>if id=0 then some writer else
-    if id=1 then some reader else none,fun _ _ _=>False,fun _ _ _=>False⟩
+    if id=1 then some reader else none,fun _ _ _=>False,fun _ _ _=>False,none⟩
 
 theorem unmapped_virtual_conflict : graph.VirtualConflictSpecification 0 1 := by
   refine ⟨by decide,?_,Or.inl ⟨writer,access,rfl,rfl⟩⟩

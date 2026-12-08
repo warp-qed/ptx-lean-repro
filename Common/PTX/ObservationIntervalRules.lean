@@ -91,6 +91,14 @@ end PTX.Model.MemoryOperation
 namespace PTX.Model.ExecutionGraph
 variable {Byte : Type}
 
+/-- A locality premise for a derived endpoint-transfer theorem,not a new
+runtime memory axiom. It must be derived from actual allocation contexts;
+it is definitionally true on every fixed single-launch graph. -/
+def ObservationAddressAgreement (graph : ExecutionGraph Byte) : Prop :=
+  ∀ x y address byte,graph.toByteGraph.Observation graph.po x y →
+    (graph.accessesAddress x address byte ∨ graph.accessesAddress y address byte) →
+      graph.layoutAt x address=graph.layoutAt y address
+
 /-- Every actual virtual address and its physical mapping can be transferred
 between observation endpoints. This retains addresses, aliases and proxies;
 it does not infer transitivity of the full cause relation. -/
@@ -98,7 +106,8 @@ theorem observation_accessesAddress_iff
     (graph : ExecutionGraph Byte) (x y : Nat) (address : ByteAddress) (byte : PhysicalByte)
     (observation : graph.toByteGraph.Observation graph.po x y)
     (wellFormed : ∀ id operation,(id=x ∨ id=y) →
-      graph.memory? id=some operation → operation.wellFormed) :
+      graph.memory? id=some operation → operation.wellFormed)
+    (sameContext : graph.layoutAt x address=graph.layoutAt y address := by first | assumption | rfl) :
     graph.accessesAddress x address byte ↔ graph.accessesAddress y address byte := by
   obtain ⟨⟨first,firstFound⟩,⟨last,lastFound⟩⟩:=observation.endpoints
   obtain ⟨source,sourceFacet⟩:=MemoryOperation.wellFormed_has_facet first
@@ -111,14 +120,14 @@ theorem observation_accessesAddress_iff
     subst actual
     have interval:=observation.same_interval first last access destination
       firstFound lastFound facet destinationFacet
-    refine ⟨mapped,last,destination,lastFound,destinationFacet,?_⟩
+    refine ⟨sameContext.symm.trans mapped,last,destination,lastFound,destinationFacet,?_⟩
     simpa only [Footprint.contains,←interval.1,←interval.2.1,←interval.2.2] using inside
   · rintro ⟨mapped,actual,access,found,facet,inside⟩
     have same:=Option.some.inj (lastFound.symm.trans found)
     subst actual
     have interval:=observation.same_interval first last source access
       firstFound lastFound sourceFacet facet
-    refine ⟨mapped,first,source,firstFound,sourceFacet,?_⟩
+    refine ⟨sameContext.trans mapped,first,source,firstFound,sourceFacet,?_⟩
     simpa only [Footprint.contains,interval.1,interval.2.1,interval.2.2] using inside
 
 #print axioms observation_accessesAddress_iff
@@ -137,7 +146,7 @@ theorem graph_observation_accessesAddress_iff (execution : ObservedExecution ker
       (execution.toGraph rf co sc).po x y) :
     (execution.toGraph rf co sc).accessesAddress x address byte ↔
       (execution.toGraph rf co sc).accessesAddress y address byte := by
-  apply ExecutionGraph.observation_accessesAddress_iff _ x y address byte observation
+  apply ExecutionGraph.observation_accessesAddress_iff (execution.toGraph rf co sc) x y address byte observation (sameContext:=rfl)
   intro id operation endpoint found
   exact (execution.graph_memory_ready rf co sc id operation found).1
 

@@ -65,7 +65,7 @@ def graph : ByteGraph (BitVec 8) :=
     fun byte first second=>
       first=.initial ∧
         ((byte=physical 0 ∧ second=.event 0) ∨
-         (byte=physical 1 ∧ second=.event 2))⟩
+         (byte=physical 1 ∧ second=.event 2)),none⟩
 
 theorem active_operation (id : Nat) (op : MemoryOperation (BitVec 8))
     (h : graph.operation id=some op) : id=0 ∨ id=1 ∨ id=2 ∨ id=3 := by

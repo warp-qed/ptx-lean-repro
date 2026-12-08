@@ -85,6 +85,7 @@ theorem graph_conflict_iff_virtual (execution : ObservedExecution kernel)
     exact (execution.graph_memory_ready rf co sc id operation selected).1
   · intro id operation access endpoint selected facet
     exact (execution.graph_memory_ready rf co sc id operation selected).2 access facet
+  · rfl
 
 #print axioms PTX.Model.ExecutionCandidate.events_memory_ready
 #print axioms events_memory_ready

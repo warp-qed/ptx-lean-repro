@@ -34,19 +34,20 @@ globalId = offset(stage) + localId
 
 [SequentialTraceGraph](../Common/PTX/SequentialTraceGraph.lean) 使用现有 `ExecutionGraph SymbolicByte` 与 `ByteGraph`，不增加另一套内存公理或接受谓词。
 
-公共图当前使用一个 `Layout`。对一个给定共享 Layout，`AccessLayoutAgreement` 要求每个实际读写访问的虚拟字节与其原启动的映射一致；未访问字节和未使用私有映射不要求相等。该条件用于证明表示对应，不加入任何 Kernel Pre，也没有用它排除 raw trace。
+公共图通过每个真实事件的 `layoutAt id` 解释其原启动映射，不要求所有启动共享一份 Layout。接口和适用范围见 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)。
 
-在此条件下已证明：
+已证明：
 
 | 定理 | 对应内容 |
 | --- | --- |
-| `graph_reads` / `graph_writes` | 公共 ByteGraph 的每个物理字节读写，当且仅当历史中相同实际事件的读写 |
-| `graph_po` | 公共图 po 与原事件记录的线程程序顺序完全相同，与事件枚举位置无关 |
-| `graph_source_at_stage` | 任意历史阶段的实际写入，按共享编号成为同一 ByteGraph 的事件来源；不自动选择 rf |
-| `selected_history_source_value` | 若共同图满足原 MemoryAxioms，保留原 noMixedSizeRace 和 taint 条件，选定历史来源的读取值必须来自该实际写入 |
-| `graph_singleton` / `accessLayoutAgreement_singleton` | 单次启动的共享图等于原公共图，地址对应条件直接成立，无须额外 Kernel 假设 |
+| `graph_layoutAt` | 每个成功查询的全局事件使用其原启动的 Layout |
+| `graph_reads` / `graph_writes` | 公共 ByteGraph 的物理读写当且仅当原历史事件的读写，无额外共同映射前提 |
+| `graph_po` | 公共图 po 等于原事件记录的线程顺序 |
+| `graph_source_at_stage` | 任意历史写入按共享编号成为同一 ByteGraph 的事件来源 |
+| `selected_history_source_value` | 在原 MemoryAxioms、noMixedSizeRace、taint 保护下，选定历史来源继续受原 ValueAgreement 约束 |
+| `graph_singleton` | 单启动历史图等于原公共图 |
 
-`selected_history_source_value` 复用原 `EnabledMemoryLaws.values`。其 cause 是条件定理的参数；该定理没有声称已经从完整跨启动协议推导出 cause 或构造一致性见证。
+`selected_history_source_value` 的 cause 仍是条件定理的参数；它没有组装完整跨启动 cause 或证明关系见证存在。不同启动的物理生命周期和私有初始化仍待解释。
 
 ## API 控制边与内存可见性
 

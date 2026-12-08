@@ -10,7 +10,7 @@ def order (x y : Nat) : Prop:=x=0 ∧ y=1
 
 def graph : ExecutionGraph SymbolicByte :=
   ⟨[fence 0,fence 1],fun _=>none,fun _=>.bits 0,
-    fun _ _ _=>False,fun _ _ _=>False,order⟩
+    fun _ _ _=>False,fun _ _ _=>False,order,none⟩
 
 theorem event_bound (id : Nat) (event : Event SymbolicByte)
     (h : graph.event? id=some event) : id<2 :=

@@ -24,8 +24,13 @@ theorem operation_race_implies_dataRace (g : ByteGraph Byte)
     (wellFormed : ∀ id op,(id=x ∨ id=y) → g.operation id=some op → op.wellFormed)
     (allocated : ∀ id op access,(id=x ∨ id=y) → g.operation id=some op →
       (op.read=some access ∨ op.write=some access) → access.footprint.allocated g.layout)
-    (race : g.OperationRaceSpecification po cause x y) :
+    (race : g.OperationRaceSpecification po cause x y)
+    (fixed : g.eventLayouts=none := by first | assumption | rfl) :
     g.dataRace po cause x y := by
+  rcases g with ⟨layout,initial,operation,rf,co,contexts⟩
+  cases fixed
+  let g : ByteGraph Byte := ⟨layout,initial,operation,rf,co,none⟩
+
   obtain ⟨conflict,forward,backward,weak⟩:=race
   obtain ⟨byte,atByte⟩:=
     (g.conflict_iff_virtual_specification x y wellFormed allocated).mpr conflict
@@ -41,8 +46,13 @@ theorem dataRace_iff_operation_race_of_uniform_cause
       (op.read=some access ∨ op.write=some access) → access.footprint.allocated g.layout)
     (transfer : ∀ byte,g.conflictAt byte x y →
       (ByteUnionCause cause x y → cause byte x y) ∧
-      (ByteUnionCause cause y x → cause byte y x)) :
+      (ByteUnionCause cause y x → cause byte y x))
+    (fixed : g.eventLayouts=none := by first | assumption | rfl) :
     g.dataRace po cause x y ↔ g.OperationRaceSpecification po cause x y := by
+  rcases g with ⟨layout,initial,operation,rf,co,contexts⟩
+  cases fixed
+  let g : ByteGraph Byte := ⟨layout,initial,operation,rf,co,none⟩
+
   constructor
   · rintro ⟨byte,conflict,forward,backward,weak⟩
     refine ⟨(g.conflict_iff_virtual_specification x y wellFormed allocated).mp ⟨byte,conflict⟩,
@@ -58,8 +68,13 @@ theorem noMixedSizeRace_implies_operation_guard
     (wellFormed : ∀ id op,g.operation id=some op → op.wellFormed)
     (allocated : ∀ id op access,g.operation id=some op →
       (op.read=some access ∨ op.write=some access) → access.footprint.allocated g.layout)
-    (guard : g.noMixedSizeRace po cause) :
+    (guard : g.noMixedSizeRace po cause)
+    (fixed : g.eventLayouts=none := by first | assumption | rfl) :
     ∀ x y,g.OperationRaceSpecification po cause x y → g.uniformSize x y := by
+  rcases g with ⟨layout,initial,operation,rf,co,contexts⟩
+  cases fixed
+  let g : ByteGraph Byte := ⟨layout,initial,operation,rf,co,none⟩
+
   intro x y race
   apply guard x y
   exact g.operation_race_implies_dataRace po cause x y
@@ -87,8 +102,13 @@ theorem operation_taint_implies_tainted (g : ByteGraph Byte)
     (allocated : ∀ id op access,g.operation id=some op →
       (op.read=some access ∨ op.write=some access) → access.footprint.allocated g.layout)
     (read : Nat) (byte : PhysicalByte)
-    (taint : g.OperationTaintSpecification po cause read byte) :
+    (taint : g.OperationTaintSpecification po cause read byte)
+    (fixed : g.eventLayouts=none := by first | assumption | rfl) :
     g.tainted po cause read byte := by
+  rcases g with ⟨layout,initial,operation,rf,co,contexts⟩
+  cases fixed
+  let g : ByteGraph Byte := ⟨layout,initial,operation,rf,co,none⟩
+
   have race (x y : Nat) (h : g.OperationRaceSpecification po cause x y) :
       g.dataRace po cause x y :=
     g.operation_race_implies_dataRace po cause x y

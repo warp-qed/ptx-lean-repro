@@ -167,7 +167,7 @@ theorem run_with_pending_wait (profile : MachineProfile) (pending : Nat) (bytes 
 False rf/co are only placeholders here; no Consistent witness is claimed. -/
 noncomputable def graph (pending : Nat) (bytes : Fin 16 → SymbolicByte) : ExecutionGraph SymbolicByte :=
   ⟨(waitedState pending bytes).events,memory.layout,(fun _ => .bits 0),
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 
 theorem actual_event_inventory (pending : Nat) (bytes : Fin 16 → SymbolicByte) :
     (graph pending bytes).events=[
@@ -276,7 +276,7 @@ def uncommittedWaitedState (bytes : Fin 16 → SymbolicByte) : MachineState :=
   ((afterCopy bytes).emitKinds geometry coord [.asyncWait ⟨.copy,0,.full⟩]).advance
 noncomputable def uncommittedGraph (bytes : Fin 16 → SymbolicByte) : ExecutionGraph SymbolicByte :=
   ⟨(uncommittedWaitedState bytes).events,memory.layout,(fun _ => .bits 0),
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 
 theorem uncommitted_run_wait (profile : MachineProfile) (bytes : Fin 16 → SymbolicByte) :
     MachineState.run uncommittedProgram geometry coord profile memory (oracle16 bytes) 2=
@@ -391,7 +391,7 @@ def emptyWaitedState (bytes : Fin 16 → SymbolicByte) : MachineState :=
   ((emptyCommittedState bytes).emitKinds geometry coord [.asyncWait ⟨.copy,1,.full⟩]).advance
 noncomputable def emptyGroupGraph (bytes : Fin 16 → SymbolicByte) : ExecutionGraph SymbolicByte :=
   ⟨(emptyWaitedState bytes).events,memory.layout,(fun _ => .bits 0),
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 
 theorem empty_group_run_wait (profile : MachineProfile) (bytes : Fin 16 → SymbolicByte) :
     MachineState.run emptyGroupProgram geometry coord profile memory (oracle16 bytes) 4=
@@ -485,7 +485,7 @@ def waitAllState (bytes : Fin 16 → SymbolicByte) : MachineState :=
     [.asyncCommit .copy,.asyncWait ⟨.copy,0,.full⟩]).advance
 noncomputable def waitAllGraph (bytes : Fin 16 → SymbolicByte) : ExecutionGraph SymbolicByte :=
   ⟨(waitAllState bytes).events,memory.layout,(fun _ => .bits 0),
-    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False)⟩
+    (fun _ _ _ => False),(fun _ _ _ => False),(fun _ _ => False),none⟩
 
 theorem wait_all_run (profile : MachineProfile) (bytes : Fin 16 → SymbolicByte) :
     MachineState.run waitAllProgram geometry coord profile memory (oracle16 bytes) 2=waitAllState bytes := by

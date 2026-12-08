@@ -26,7 +26,7 @@ def rankedCo (operations : Nat → Option (MemoryOperation Byte)) (rank : WriteS
 
 def graph (operations : Nat → Option (MemoryOperation Byte))
     (rf : PhysicalByte → WriteSource → Nat → Prop) (rank : WriteSource → Nat) : ByteGraph Byte :=
-  ⟨layout,fun _=>0,operations,rf,rankedCo operations rank⟩
+  ⟨layout,fun _=>0,operations,rf,rankedCo operations rank,none⟩
 
 private theorem present_iff_source (operations : Nat → Option (MemoryOperation Byte))
     (rf : PhysicalByte → WriteSource → Nat → Prop) (rank : WriteSource → Nat)

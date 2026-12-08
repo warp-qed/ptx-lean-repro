@@ -30,12 +30,12 @@ def layout : Layout := fun address =>
 def releaseGraph (otherAlias : Bool) (proxy : Proxy) : ExecutionGraph (BitVec 8) :=
   ⟨[⟨.program (point producer 0),.memory (store .release .cta .generic false)⟩,
     ⟨.program (point producer 1),.memory (store .relaxed .gpu proxy otherAlias)⟩],
-    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False⟩
+    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False,none⟩
 
 def acquireGraph (otherAlias : Bool) (proxy : Proxy) : ExecutionGraph (BitVec 8) :=
   ⟨[⟨.program (point producer 0),.memory (load producer .relaxed .cta .generic false)⟩,
     ⟨.program (point producer 1),.memory (load producer .acquire .gpu proxy otherAlias)⟩],
-    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False⟩
+    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False,none⟩
 
 theorem aliases_have_same_physical_start :
     layout ⟨.global 0,0⟩=layout ⟨.global 0,64⟩ := rfl
@@ -95,7 +95,7 @@ theorem fence_release_has_different_address_continuation :
 def scopeGraph (leftScope rightScope : Scope) : ExecutionGraph (BitVec 8) :=
   ⟨[⟨.program (point producer 0),.memory (store .release leftScope .generic false)⟩,
     ⟨.program (point consumer 0),.memory (load consumer .acquire rightScope .generic false)⟩],
-    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False⟩
+    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False,none⟩
 
 private theorem scopeGraph_strength_iff (leftScope rightScope : Scope) :
     (scopeGraph leftScope rightScope).strong 0 1 ↔
@@ -122,7 +122,7 @@ def reduction : MemoryOperation (BitVec 8) :=
 def reductionGraph : ExecutionGraph (BitVec 8) :=
   ⟨[⟨.program (point producer 0),.memory reduction⟩,
     ⟨.program (point producer 1),.fence .acquire .gpu⟩],
-    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False⟩
+    layout,fun _=>0,fun _ _ _=>False,fun _ _ _=>False,fun _ _=>False,none⟩
 
 theorem reduction_then_acquire_fence_is_not_acquire_pattern :
     ¬reductionGraph.ordinaryAcquirePattern 0 1 :=

@@ -22,17 +22,17 @@ and read/write selection are retained, independent of rf/co/cause choices. -/
 theorem conflictAt_access_endpoints {Byte : Type} (graph : ByteGraph Byte)
     (byte : PhysicalByte) (first second : Nat) (conflict : graph.conflictAt byte first second) :
     (∃ operation access value,graph.operation first=some operation ∧
-      (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical graph.layout byte value) ∧
+      (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical (graph.layoutAt first) byte value) ∧
     (∃ operation access value,graph.operation second=some operation ∧
-      (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical graph.layout byte value):=by
+      (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical (graph.layoutAt second) byte value):=by
   have fromRead (id : Nat) (reading : ∃ value,graph.reads id byte value) :
       ∃ operation access value,graph.operation id=some operation ∧
-        (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical graph.layout byte value:=by
+        (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical (graph.layoutAt id) byte value:=by
     obtain ⟨value,operation,actual,access,selected,physical⟩:=reading
     exact ⟨operation,access,value,actual,Or.inl selected,physical⟩
   have fromWrite (id : Nat) (writing : ∃ value,graph.writes id byte value) :
       ∃ operation access value,graph.operation id=some operation ∧
-        (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical graph.layout byte value:=by
+        (operation.read=some access ∨ operation.write=some access) ∧ access.atPhysical (graph.layoutAt id) byte value:=by
     obtain ⟨value,operation,actual,access,selected,physical⟩:=writing
     exact ⟨operation,access,value,actual,Or.inr selected,physical⟩
   rcases conflict.2.2 with ⟨writing,(reading | otherWrite)⟩ | ⟨reading,writing⟩

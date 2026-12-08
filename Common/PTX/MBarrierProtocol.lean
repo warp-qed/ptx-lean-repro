@@ -31,11 +31,11 @@ updates and full synchronization/proxy assembly remain required components. -/
 structure MBarrierProtocol (g : ExecutionGraph Byte) (matching : MBarrierMatching) : Prop where
   uniqueHistory : ∀ object, (matching.history object).Nodup
   covers : ∀ id record, g.mbarrier? id = some record →
-    ∃ object index, g.layout record.address = some object ∧
+    ∃ object index, g.layoutAt id record.address = some object ∧
       mbarrierPosition matching object index id
   entries : ∀ object index id, mbarrierPosition matching object index id →
     ∃ record, g.mbarrier? id = some record ∧
-      g.layout record.address = some object ∧ record.qualifiersValid
+      g.layoutAt id record.address = some object ∧ record.qualifiersValid
   initial : ∀ object, matching.state object 0 = MBarrierLife.initial
   transition : ∀ object index id record,
     mbarrierPosition matching object index id → g.mbarrier? id = some record →

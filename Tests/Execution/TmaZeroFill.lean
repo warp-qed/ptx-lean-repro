@@ -3268,7 +3268,7 @@ theorem mbarrier_getter_unchanged (id : Nat) :
 
 theorem mbarrier_layout_same (id : Nat) (record : MBarrierRecord)
     (hm : (g).mbarrier? id = some record) :
-    (g).layout record.address = PTX.Tests.TmaDataExecution.reducedGraph.layout record.address := by
+    (g).layoutAt id record.address = PTX.Tests.TmaDataExecution.reducedGraph.layoutAt id record.address := by
   rw [mbarrier_getter_unchanged] at hm
   rcases actual_control_records id record hm with
     ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> rfl
