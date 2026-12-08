@@ -269,7 +269,7 @@
         "Common/PTX/MemoryAxioms.lean"
       ],
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
-      "semantic_review": "Entire11field address-indexed,atomicity/SC literal clauses,strongqualifier/scopes andperbytecoherence comparisonsretained. Typedfacet projection iff originalcommunication,onlyinternalRMW FR hidden;selfRF/co retained. StrongRMW RF/FR co-direction derived fromoriginalmemorylaws;red internalread communication equalsTable20externalread classification forstrongpairs. SAMEcandidate/originalguard,not replacementofSC or independentwholemodelproof. Physicalcomplete/aliasproxy,nonstrongcommunication andfullprotocol auditremainincomplete.",
+      "semantic_review": "Entire11field address-indexed,atomicity/SC literal clauses,strongqualifier/scopes,perbytecoherence andtypedcommunication/RMW/Table20 comparisonsretained. Memorycompletevirtualinterval iff translatedphysicalstart/width AND addressproxy;fullmemorystrength iff explicitphysical/addressproxy/scope clauses,actualallOpcodeallocation derivesmapping. No externalPre/Consistent/Complete/injectivelayout/subset assumptions. Hardwarelayout/page-table containment,nonmemoryclassification,crossproxy andfullprotocol auditremainincomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -284,7 +284,8 @@
         "Common/PTX/CoherenceOrderSpecification.lean",
         "Common/PTX/CommunicationFacetSpecification.lean",
         "Common/PTX/RMWCommunicationRules.lean",
-        "Common/PTX/CommunicationOperationSpecification.lean"
+        "Common/PTX/CommunicationOperationSpecification.lean",
+        "Common/PTX/AliasMemoryStrengthSpecification.lean"
       ]
     },
     {
@@ -2598,7 +2599,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T00:43:39.888299+00:00",
+  "checked_at_utc": "2026-12-08T00:54:15.863788+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.AliasMemoryStrengthSpecification",
         "Common.PTX.CommunicationOperationSpecification",
         "Common.PTX.RMWCommunicationRules",
         "Common.PTX.CommunicationFacetSpecification",
@@ -1492,7 +1493,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "3c69816c1d6f36a8e550e27d4366118f4d5e82b0ed647a22cf58c1432bc3d6b8",
+      "source_sha256": "ce216f9974c87b407a95073dd5cd3b1b5b2acf2b2aeed6e2b9f292b0a35c1674",
       "runtime_root_reachable": false
     },
     {
@@ -1700,6 +1701,15 @@
       ],
       "source_sha256": "0ec9879f4c37b745dfff1afcc84cf03825cc188c3589f1aeff078f7e1ae3e9c6",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.AliasMemoryStrengthSpecification",
+      "path": "Common/PTX/AliasMemoryStrengthSpecification.lean",
+      "imports": [
+        "Common.PTX.CommunicationOperationSpecification"
+      ],
+      "source_sha256": "7974b9b64a12e71a96480786656e9876a9d5486206fa9f8777331552d2450c36",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.Arithmetic",

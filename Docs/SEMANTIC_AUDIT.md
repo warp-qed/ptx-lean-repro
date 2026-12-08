@@ -83,3 +83,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [内存 strong/scope 与 coherence 基础比较](MEMORY_STRENGTH_COHERENCE.md)直接展开当前强内存限定符、volatile 系统作用域及参与者集合，并联合比较逐字节 coherence 四字段与严格偏序/来源/初始化/比较/因果/竞争写入条款。co 来源类型证明了任意竞争操作排除与竞争写入排除的衔接；同一 CandidateConstraints/Consistent 保留原 mixed-size 保护。完整虚拟区间与物理位置/alias proxy的整体条件、communication/RMW身份及完整协议仍未认证，运行语义与原规约未修改。
 
 [通信分量与Table20分类](COMMUNICATION_CORRESPONDENCE.md)在同一实际候选上证明带类型分量投影与communication等价，隐藏边只在合法RMW内部；原内存法则下、morally-strong配对中的red内部RF/FR分别由co表达。该比较依赖现有SC/RMW法则，不能用来替换原SC约束或宣称完整独立ISA等价；保留原mixed-size guard、运行语义与规约。
+
+[物理位置与alias地址条件](ALIAS_MEMORY_STRENGTH.md)把内存完整虚拟区间与相同物理起点/宽度及地址proxy条件联立双向对应，结合显式strong/scope，连接任意实际图。起点映射由全部Opcode真实分量的已分配性质推导，无新增Pre/Consistent/Complete/单射layout假设。该对应不认证硬件页表/完整布局、非内存操作分类或跨proxy/完成协议，运行语义及原规约保持。

@@ -1,3 +1,4 @@
+import Common.PTX.AliasMemoryStrengthSpecification
 import Common.PTX.CommunicationOperationSpecification
 import Common.PTX.RMWCommunicationRules
 import Common.PTX.CommunicationFacetSpecification

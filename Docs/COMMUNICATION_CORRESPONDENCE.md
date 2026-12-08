@@ -40,6 +40,6 @@ CandidateConstraints.table20_communication_correspondence 从同一实际候选�
 
 本次检查说明分量到操作身份的投影只隐藏合法 RMW 内部 FR，并说明在原法则成立的 morally-strong 范围内，red 的内部读取不会产生 Table20 分类之外的额外通信边。
 
-Table20 比较使用现有 SC 和 RMW 原子性，不能据此把原 SC 约束替换成更弱的 Table20-only 约束，也不是独立证明完整内存模型等价。对任意不满足这些法则的原始图，不声称可删除 red 内部通信。不同虚拟别名/物理完整位置的整体 proxy 条件、非 morally-strong 通信及完整同步/完成协议仍待审核。
+Table20 比较使用现有 SC 和 RMW 原子性，不能据此把原 SC 约束替换成更弱的 Table20-only 约束，也不是独立证明完整内存模型等价。对任意不满足这些法则的原始图，不声称可删除 red 内部通信。内存 moral-strength 中完整区间与物理位置/地址 proxy 联立条件已有[实际图比较](ALIAS_MEMORY_STRENGTH.md)；真实硬件布局、非 morally-strong 通信及跨 proxy/完整同步完成协议仍待审核。
 
 解释器、22项约束、Kernel PTX/Pre/Post、实际 MoE 组合和已有异步语义保持。没有新异步程序、Observer 结果或存在性见证。实际编译、全项目公理审计及相同源码闭包复用范围见 [validation.json](../validation.json)。

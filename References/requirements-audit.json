@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T00:43:39.888299+00:00",
+  "checked_at_utc": "2026-12-08T00:54:15.863788+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Pinned PTX9.4 8.9.7 communication forms independently typed at read/write data-facet vertices;projection retains selfRF/selfco and hides only internalFR. Original communication iff typed projection under SAME existing rf/co endpoint constraints;actual operation legality proves every omitted edge internal to genuineRMW,no newmixedguard/Pre. Table20 red is not READ:under original coherence comparability,RMWAtomicity andSC,morally-strong RF intoRMW andFR outofRMW imply forwardco;internalredread edges are redundant withWWco. Current communication iff explicitTable20typed communication only in strongpairs under those originalmemorylaws. SAME acceptedCandidateConstraints/Consistent supplies all premises with ORIGINAL mixed-size guard forTable20result. No replacementofSC/no independentwholemodel equivalenceclaimed;non-strongcommunication,physicalcomplete/aliasproxy andremainingprotocols pending. Runtime,admission,22constraints,all10KernelPTX/Pre/Post,MoE andasyncsemantics unchanged. All11portable/composition+native closures unchanged,positiveexact-source artifactsreused,currentwholeprojectAuditpassed. Frontend23cases/importclosures unchanged,notreplayed;no newasyncprogram/Observeroutput/existence/coldcheck_all/GPUcompiler. Fullmodel remainsincomplete."
+  "current_verification_scope": "Pinned PTX9.4 8.2/8.2.1/8.6/8.7 complete memory interval,physical start/declared width and virtual-address alias-proxy condition explicitly separated. Under allocatedsourcefootprint,current complete virtual interval iff identicaltranslated physical start/width AND samevirtualaddressproxy. Full memory morallyStrong iff explicit scope/po,coarse proxy equality and all facets physical-location/address-proxy conditions;currentgraph strong iff this specification. ALL current actual Opcode/run graph access allocation derives mapped start,no newPre/Consistent/Complete/layoutinjectivity/opcodesubset/globaluniformcause assumption. Doesnot certify arbitraryLayout ashardwarepage table/affinephysicalintervals,nonmemory classification,crossproxy communication orfullprotocol/ISA containment. Runtime/admission/22constraints/original10KernelPTX/Pre/Post/MoE/asyncsemantics unchanged. All11portable/composition+native closures unchanged;positiveexactsource artifactsreused,currentwholeprojectAuditpassed. Frontend23caseclosures unchanged,notreplayed;no newasyncprogram/Observeroutput/existence/coldcheck_all/GPUcompiler. Fullmodel remainsincomplete."
 }
