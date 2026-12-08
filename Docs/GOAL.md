@@ -2,13 +2,17 @@
 
 应用 goal 保持 active。目标是独立完整复现 Formalizing PTX in Lean to Prove GPU Kernel Correctness v1 的通用模型，并满足 [REQUIREMENTS](REQUIREMENTS.md)。当前 Kernel 证书不代替完整模型验收。
 
-## 当前阶段：公共语义对应与实际整合
+## 当前阶段：公共语义对应与实际跨启动接入
 
 当前已接入所表示的 16 位精度策略，以及带PTX8.6/sm_90条件的普通acquire/release fence；继续内存/proxy逐定义审核，见 [INTEGER16](INTEGER16.md)、[ORDINARY_FENCES](ORDINARY_FENCES.md) 与 [NEXT_PHASE](NEXT_PHASE.md)。16位promoted算术已按静态PC独立控制三个16位数据输入及16位结果的规范化，保留wide32累加/结果、u32移位计数及显式cvt边界；完整机器/编译器对应仍待核对。保留 10 个独立 Kernel 的原 Pre 下全称正确性、同候选逐 Pre 联合非空洞性、Pre 可满足性及实际 MoE 三阶段组合；当前源码是否已通过以 [validation.json](../validation.json) 判定。
 
 已有局部对应包括 SC 生成闭包与严格偏序范围、九类双向 proxy 路径、实际 async fence guard、普通向量分量来源，以及论文读源/读值条款的同见证双向表达。实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；这些独立语义检查不增加应用 Kernel 数量。
 
+[顺序启动历史](SEQUENTIAL_HISTORY.md)现已保留未经局部一致性过滤的真实候选、原事件/地址上下文及可双向查回的共享编号，并证明实际相邻完成启动的API控制边。已连接原公共ExecutionGraph/ByteGraph：在实际访问字节映射兼容时，读写及历史来源与原启动完全对应；单启动图等于原图，历史来源继续受原ValueAgreement与mixed-size/taint保护约束。后继私有初始化、API/proxy完整cause及共同22项协议见证尚未组装，原可变global描述符准入限制保持；不新增端到端Kernel。
+
 ## 接下来的工作
+
+当前扩展优先完成共同历史的初始化/地址解释、API与proxy因果接入和同一见证的完整协议组装，再开放可变global tensor-map；不能以条件图对应代替端到端一致性。
 
 1. 保持当前受影响依赖、应用证书和全部项目定理审计的有效闭包；继续内存/proxy 语义审核，按来源闭包更新证据并同步发布。
 2. 实际全运行宽度已消解通用 uniform-conflict 的 tensormap 形状义务；当前完整操作地址表达及保留字节覆盖的全部11项内存字段/原保护已双向对应；strong qualifier/作用域及逐字节coherence联合条款已核对；通信投影/RMW身份及原法则下red通信冗余已有对应；内存完整区间与物理位置/地址proxy联立条件已有实际图对应；继续非内存分类、独立完整通信及跨proxy/ISA基本协议、方向性proxy、隐式完成和其余访问分解。

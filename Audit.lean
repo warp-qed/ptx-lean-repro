@@ -1,3 +1,5 @@
+import Common.PTX.SequentialTraceGraph
+import Common.PTX.SequentialTraceIndexRules
 import Common.PTX.Integer16ExecutionCorrespondence
 import Tests.Execution.Integer16Operations
 import Common.PTX.WgmmaCanonicalSpecification

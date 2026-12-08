@@ -2623,6 +2623,46 @@
         "Tests/Frontend/NativeMemory.lean",
         "Kernels/TwoThreadAdd/NativeMemoryProof.lean"
       ]
+    },
+    {
+      "name": "actual sequential history identity and shared common graph representation",
+      "module": [
+        "Common/PTX/SequentialTrace.lean",
+        "Common/PTX/SequentialTraceRules.lean",
+        "Common/PTX/SequentialTraceAPIRules.lean",
+        "Common/PTX/SequentialTraceIndexRules.lean",
+        "Common/PTX/SequentialTraceGraph.lean"
+      ],
+      "implementation": "raw_actual_candidate_history_global_event_reindexing_context_preservation_API_control_and_common_graph_view",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_tests_passed": null,
+      "semantic_review": "Partial:actual-event/global-index/physical-access correspondence and singleton equality checked;not complete shared-history semantics.",
+      "paper_mapping": [
+        "Modeling Aspects of PTX:Multi-Kernel Pipelines"
+      ],
+      "isa_mapping": [
+        "PTX9.4 8.9.4 API synchronization",
+        "PTX9.4 8.9.5 causality order"
+      ],
+      "correspondence_evidence": [
+        "Common/PTX/SequentialTrace.lean",
+        "Common/PTX/SequentialTraceRules.lean",
+        "Common/PTX/SequentialTraceAPIRules.lean",
+        "Common/PTX/SequentialTraceIndexRules.lean",
+        "Common/PTX/SequentialTraceGraph.lean",
+        "Docs/SEQUENTIAL_HISTORY.md",
+        "References/sequential-history-reference-basis.json"
+      ],
+      "known_limitations": [
+        "Shared-history rf/co/sc and full22constraints not assembled.",
+        "API control edges not yet consumed by common proxy/cause.",
+        "Successor private initialization and allocation-lifetime framing remain open.",
+        "Common graph physical access equality needs actual-access layout agreement;not silently assumed.",
+        "Mutable global tensor-map stream gate retained;no new end-to-end Kernel certificate."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2635,7 +2675,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T04:23:03.298717+00:00",
+  "checked_at_utc": "2026-12-08T05:17:12.437031+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

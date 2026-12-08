@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "Actual sequential candidate traces and common graph representation;not shared-history consistency or mutable descriptor acceptance",
+  "ISA": {
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+    "version": "9.4",
+    "sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed",
+    "sections": {
+      "8.9.4": "memory-synchronization",
+      "8.9.5": "causality-order"
+    }
+  },
+  "paper": {
+    "url": "https://arxiv.org/abs/2611.04447v1",
+    "source_archive_sha256": "c89dc1ae084f550b20b198d920a623a01b781e1c509cad9945d4fcef89d17cca",
+    "source_file": "paper.tex",
+    "paragraph": "Multi-Kernel Pipelines"
+  },
+  "proof_sources": [
+    "Common/PTX/SequentialTrace.lean",
+    "Common/PTX/SequentialTraceRules.lean",
+    "Common/PTX/SequentialTraceAPIRules.lean",
+    "Common/PTX/SequentialTraceIndexRules.lean",
+    "Common/PTX/SequentialTraceGraph.lean"
+  ],
+  "distinctions": [
+    "Raw history retains actual interpreted candidates without prior local Consistent filtering.",
+    "Original history already retained candidates;the missing local rf source scope did not expose earlier writes.",
+    "Shared numbering preserves identity and introduces no program order.",
+    "Common graph physical read/write correspondence is conditional on actual accessed-byte layout agreement.",
+    "API completion to following task start does not itself acquire generic writes into the tensormap proxy.",
+    "Initial image is first actual launch input;successor private initialization still requires history framing."
+  ],
+  "connected_to_shared_consistent": false,
+  "mutable_global_tensormap_stream_accepted": false,
+  "old_kernel_Pre_strengthened": false,
+  "async_semantics_changed": false,
+  "full_model_complete": false
+}

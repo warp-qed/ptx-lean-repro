@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.SequentialTraceGraph",
+        "Common.PTX.SequentialTraceIndexRules",
         "Common.PTX.Integer16ExecutionCorrespondence",
         "Tests.Execution.Integer16Operations",
         "Common.PTX.WgmmaCanonicalSpecification",
@@ -1510,7 +1512,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "561f2280db4b76929baefd24a02e9953c5ec3d9636f0a67ee296d74ed32387ae",
+      "source_sha256": "acbf39ea53cf1a67c7d875d19c9a663bfe86658616d8a5672a526b66aca0f7cb",
       "runtime_root_reachable": false
     },
     {
@@ -3829,6 +3831,51 @@
       ],
       "source_sha256": "c5101761fcbe8bc8605a4eedef18dd99380a90689dd80eb4ad15d482b77d81ae",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.SequentialTrace",
+      "path": "Common/PTX/SequentialTrace.lean",
+      "imports": [
+        "Common.PTX.Sequential"
+      ],
+      "source_sha256": "5ecf550d2f3975add218edaa66c18b73c0d3fd7b0577cd8050a90c7f49287d36",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.SequentialTraceAPIRules",
+      "path": "Common/PTX/SequentialTraceAPIRules.lean",
+      "imports": [
+        "Common.PTX.SequentialTraceRules"
+      ],
+      "source_sha256": "ab94cbac539059f784bcbb3a46e9d76b251b7a568a522deadd777ab1ac9ee8f3",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.SequentialTraceGraph",
+      "path": "Common/PTX/SequentialTraceGraph.lean",
+      "imports": [
+        "Common.PTX.SequentialTraceIndexRules"
+      ],
+      "source_sha256": "8adc71b7dccab781b896d084925484de6c9cc8c8df8d6c89339f8b2cb69e59a9",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.SequentialTraceIndexRules",
+      "path": "Common/PTX/SequentialTraceIndexRules.lean",
+      "imports": [
+        "Common.PTX.SequentialTraceAPIRules"
+      ],
+      "source_sha256": "2dff80ad2478d729dcc1412d6bc927c8ab2ca29bbf8c4f8636608c178c7bccf6",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.SequentialTraceRules",
+      "path": "Common/PTX/SequentialTraceRules.lean",
+      "imports": [
+        "Common.PTX.SequentialTrace"
+      ],
+      "source_sha256": "874425345062a1b4be06027959d886f9a9c480b4904301341de3317d878928d2",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.Shuffle",

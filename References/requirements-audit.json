@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T04:23:03.298717+00:00",
+  "checked_at_utc": "2026-12-08T05:17:12.437031+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Canonical-input16-bit operation correspondence checked for arbitrary signed/unsigned operands:all three mul modes preserve their declared16/32bit destination widths,declared-clamp shifts match for every u32 count,and all six integer comparisons preserve values/order. Actual evalScalar success bridges establish the destination nominal result for arbitrary producer backing,output-normalization choice and Oracle under the selected static-PC input-normalization flags;setp bridge covers no additional Boolean combine or second destination. Two independent actual unified-run programs demonstrate retained-versus-normalized mul.hi/equality boundaries. No runtime,profile,admission,22constraints,original10KernelPrePost,actualMoE orasync changes;all13original certificate sourceclosures unchanged and exact successful artifacts reused. New proof/test modules,whole-project axiom Audit andsource-only gate passed. Existing23frontend closures unchanged,not replayed. No coldcheck_all,hardware/compiler equivalence,all-profile behavior containment orfull-model completion claim."
+  "current_verification_scope": "Actual unfiltered sequential candidates preserve each original interpreted event and launch/address context;global indices have total local-event coverage and inverse lookup;actual adjacent completed-launch API boundaries proved;old stage certificates round-trip. Existing common ExecutionGraph/ByteGraph physical reads,writes and historical sources correspond under actual accessed-byte layout agreement;single-launch graph equals original;selected historical source reuses original guarded ValueAgreement. No interpreter,22constraints,original10KernelPrePost,actualMoE orasync change. Shared-history initialization framing,API/proxy cause and full protocol witness assembly remain incomplete;mutable-global-tensormap stream gate retained. Current five proof modules and whole-project axiom Audit passed using positive exact-source artifact reuse;original13certificate/23frontend sourceclosures unchanged,not freshly replayed. No coldcheck_all orfull-model completion claim."
 }
