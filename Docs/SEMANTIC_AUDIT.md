@@ -79,3 +79,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [保留字节覆盖的整组内存表达](ADDRESS_INDEXED_MEMORY.md)已将当前 cause、任意大小 race、两类 taint、原 mixed-size 保护及全部11项 memory 字段与虚拟地址/协议路径双向对应，并连接同一 CandidateConstraints/Consistent 见证。这里保留指定字节的范围信息；任意字节操作投影的保护逆向仍未认证。五个不依赖 cause 的字段原样复用，基本协议/字段与完整ISA的独立对应仍需审核；没有修改运行约束或 Pre。
 
 [ISA 内存条款核对](ISA_MEMORY_AXIOMS.md)已把PTX9.4 §8.10.3的单拷贝/RMW禁止通信形式及§8.10.5的显式重叠切片循环形式，与原三项字段双向对应，并连接同一 CandidateConstraints/Consistent 见证及原 noMixedSizeRace 保护。端点类型与合法性来自既有约束/实际执行；基础 moral-strength、rf/co 和 communication 编码沿用原语，仍须分别完成其独立审核。
+
+[内存 strong/scope 与 coherence 基础比较](MEMORY_STRENGTH_COHERENCE.md)直接展开当前强内存限定符、volatile 系统作用域及参与者集合，并联合比较逐字节 coherence 四字段与严格偏序/来源/初始化/比较/因果/竞争写入条款。co 来源类型证明了任意竞争操作排除与竞争写入排除的衔接；同一 CandidateConstraints/Consistent 保留原 mixed-size 保护。完整虚拟区间与物理位置/alias proxy的整体条件、communication/RMW身份及完整协议仍未认证，运行语义与原规约未修改。

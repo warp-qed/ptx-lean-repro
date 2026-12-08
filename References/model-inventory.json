@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.CoherenceOrderSpecification",
+        "Common.PTX.MemoryStrengthSpecification",
         "Common.PTX.SCPerLocationAxiomSpecification",
         "Common.PTX.AtomicityAxiomCorrespondence",
         "Common.PTX.ActualAddressIndexedMemoryCorrespondence",
@@ -1487,7 +1489,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "2f029ccbc7bed286a609e76cd2bb3614e0162fe0fc9786f2f4434d0d6de13172",
+      "source_sha256": "6a609d758ee24a87bb234c317747e698cec77a38766be098c249535f28c82873",
       "runtime_root_reachable": false
     },
     {
@@ -2176,6 +2178,16 @@
         "Common.PTX.Codec"
       ],
       "source_sha256": "5fb91cfcb06cffd826a5ef155c0b5cbe7824c4ecccb363f5f5690b759e24e141",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.CoherenceOrderSpecification",
+      "path": "Common/PTX/CoherenceOrderSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryStrengthSpecification",
+        "Common.PTX.AtomicityAxiomCorrespondence"
+      ],
+      "source_sha256": "f88bb9390fcb9a210bcd4e5a003a097dd3ca2adca326ab95559e8aafa7bc363d",
       "runtime_root_reachable": false
     },
     {
@@ -2940,6 +2952,15 @@
         "Common.PTX.Memory"
       ],
       "source_sha256": "66aa0c3cb2d635064f45f772cd555af34fa348c21dd89abf24c9babbcd31e3fb",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.MemoryStrengthSpecification",
+      "path": "Common/PTX/MemoryStrengthSpecification.lean",
+      "imports": [
+        "Common.PTX.ByteGraph"
+      ],
+      "source_sha256": "69458c467056a0b104afaf75ec4c23613a9e106e865f64a626b0405403bd0830",
       "runtime_root_reachable": false
     },
     {

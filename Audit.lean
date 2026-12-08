@@ -1,3 +1,5 @@
+import Common.PTX.CoherenceOrderSpecification
+import Common.PTX.MemoryStrengthSpecification
 import Common.PTX.SCPerLocationAxiomSpecification
 import Common.PTX.AtomicityAxiomCorrespondence
 import Common.PTX.ActualAddressIndexedMemoryCorrespondence

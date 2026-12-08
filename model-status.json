@@ -269,7 +269,7 @@
         "Common/PTX/MemoryAxioms.lean"
       ],
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
-      "semantic_review": "Entire current11field memory bundle/original guard has exact address-indexed comparison. Pinned ISA8.10.3 single-copy/RMW forbidden-communication clauses and8.10.5 literal overlapping moral slice/cycle clause now iff original3fields,using existing rfEndpoints/actual operation legality and SAME accepted witness under ORIGINAL mixed-size guard. Moral-strength,rf/co/communication encoding,other fields and full protocol/ISA audit remain incomplete.",
+      "semantic_review": "Entire11field/original guard address-indexed comparison and literal atomicity/SC clauses retained. Supported strong qualifier/volatile scope/GPU participant sets independently expanded;per-byte coherence4field bundle iff strict partial order/source typing/initial minimality/explicit strong write comparability/causal direction/racy-write exclusion. SAME accepted witness,original guard retained. Physical complete-location/alias-proxy,unindexed union-coherence,communication/RMW identity and full protocol/ISA audit remain incomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -279,7 +279,9 @@
         "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean",
         "Common/PTX/AtomicityAxiomSpecification.lean",
         "Common/PTX/AtomicityAxiomCorrespondence.lean",
-        "Common/PTX/SCPerLocationAxiomSpecification.lean"
+        "Common/PTX/SCPerLocationAxiomSpecification.lean",
+        "Common/PTX/MemoryStrengthSpecification.lean",
+        "Common/PTX/CoherenceOrderSpecification.lean"
       ]
     },
     {
@@ -2593,7 +2595,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T00:17:00.671278+00:00",
+  "checked_at_utc": "2026-12-08T00:33:40.856660+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

@@ -1,6 +1,6 @@
 # PTX 原子性与 SC-per-location 条款核对
 
-本页固定使用 [PTX ISA9.4 / CUDA13.4.2](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)。这是规范条款本身与当前公共字段的比较，补充[当前整组内存表达对应](ADDRESS_INDEXED_MEMORY.md)。morally-strong、rf/co、communication 等基础原语沿用公共定义；这些原语、完整协议及全部硬件语义仍需分别审核。
+本页固定使用 [PTX ISA9.4 / CUDA13.4.2](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)。这是规范条款本身与当前公共字段的比较，补充[当前整组内存表达对应](ADDRESS_INDEXED_MEMORY.md)。morally-strong、rf/co、communication 等基础原语沿用公共定义；strong qualifier/作用域及逐字节 coherence 联合条款的核对见[基础定义比较](MEMORY_STRENGTH_COHERENCE.md)；完整基础原语、协议及全部硬件语义仍需分别审核。
 
 ## 单拷贝原子性
 
