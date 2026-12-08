@@ -134,3 +134,5 @@ proxy = tensormap ⇒ 存在128B read，且 write = none
 当前认证了 conflict 表示、全部当前 Opcode/实际图的合法性/映射及宽度接入，以及统一大小 race、两类 taint 和三项联合约束与显式操作投影的比较；完整独立 ISA race/taint/cause 对应仍未认证。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。
 
 当前 10 个原规约 Kernel 与实际 MoE 组合的来源闭包未改变；新证明模块通过当前源码检查后由项目 Audit 审计。验证范围以 [validation.json](../validation.json) 和 [verification.json](../References/verification.json) 为准。
+
+[保留字节覆盖的整组内存表达](ADDRESS_INDEXED_MEMORY.md)已将当前 cause、任意大小 race、两类 taint、原 mixed-size 保护及全部11项 memory 字段与虚拟地址/协议路径双向对应，并连接同一 CandidateConstraints/Consistent 见证。这里保留指定字节的范围信息；任意字节操作投影的保护逆向仍未认证。五个不依赖 cause 的字段原样复用，基本协议/字段与完整ISA的独立对应仍需审核；没有修改运行约束或 Pre。

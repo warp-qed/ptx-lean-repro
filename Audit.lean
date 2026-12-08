@@ -1,3 +1,4 @@
+import Common.PTX.ActualAddressIndexedMemoryCorrespondence
 import Common.PTX.ActualOperationCausalityCorrespondence
 import Common.PTX.ActualRaceCoherenceCorrespondence
 import Common.PTX.OrdinaryFenceEventRules

@@ -218,7 +218,7 @@
       "name": "bytewise memory graph and race/taint predicates",
       "module": "Common/PTX/ByteGraph.lean",
       "implementation": "partial",
-      "semantic_review": "Actual all-Opcode width shape derives uniform conflict tensor-map exclusion. Uniform race and both taint cases correspond to explicit operation-address causality;source/value/coherence-race jointly compared with SAME rf/co/protocol witness and ORIGINAL noMixed guard,connected accepted Consistent. Only original guard=>operation guard proved;reverse,full ISA primitive protocol and whole memory bundle correspondence remain open.",
+      "semantic_review": "Particular-byte primitive virtual-address route expression iff full actual cause;ALL-size race,both taint cases,ORIGINAL noMixed guard and ALL11memory fields/whole guarded bundle compare two ways with SAME graph/rf/co/po/protocol witness,connected SAME accepted Consistent. No uniform-size or extra Pre assumption. Five cause-independent definitions reused;independent full ISA axiom/protocol validation remains open. Earlier any-byte projection guard reverse not proved or substituted.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -255,7 +255,11 @@
         "Common/PTX/OperationProxyAddressSpecification.lean",
         "Common/PTX/OperationCausalitySpecification.lean",
         "Common/PTX/OperationAddressMemorySpecification.lean",
-        "Common/PTX/ActualOperationCausalityCorrespondence.lean"
+        "Common/PTX/ActualOperationCausalityCorrespondence.lean",
+        "Common/PTX/AddressIndexedCausalitySpecification.lean",
+        "Common/PTX/AddressIndexedMemorySpecification.lean",
+        "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
+        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean"
       ]
     },
     {
@@ -265,9 +269,15 @@
         "Common/PTX/MemoryAxioms.lean"
       ],
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
-      "semantic_review": "pending",
+      "semantic_review": "Particular-byte primitive virtual-address route expression iff full actual cause;ALL-size race,both taint cases,ORIGINAL noMixed guard and ALL11memory fields/whole guarded bundle compare two ways with SAME graph/rf/co/po/protocol witness,connected SAME accepted Consistent. No uniform-size or extra Pre assumption. Five cause-independent definitions reused;independent full ISA axiom/protocol validation remains open. Earlier any-byte projection guard reverse not proved or substituted.",
       "connected_to_consistent": true,
-      "known_limitations": []
+      "known_limitations": [],
+      "correspondence_evidence": [
+        "Common/PTX/AddressIndexedCausalitySpecification.lean",
+        "Common/PTX/AddressIndexedMemorySpecification.lean",
+        "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
+        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean"
+      ]
     },
     {
       "name": "communication, observation and SC-per-location",
@@ -343,7 +353,7 @@
     {
       "name": "base and proxy-preserved causality",
       "implementation": "partial",
-      "semantic_review": "All existing explicit bidirectional/alias,directional,API and implicit completion propagation routes stated at primitive virtual addresses with physical aliases and actual scope/wait/identity guards;full current operation-address cause iff complete byte cause projection. Arbitrary actual graphs derive validity. This does not independently certify every primitive protocol against ISA;reverse mixed-size applicability and whole memory correspondence remain open.",
+      "semantic_review": "Particular-byte primitive virtual-address route expression iff full actual cause;ALL-size race,both taint cases,ORIGINAL noMixed guard and ALL11memory fields/whole guarded bundle compare two ways with SAME graph/rf/co/po/protocol witness,connected SAME accepted Consistent. No uniform-size or extra Pre assumption. Five cause-independent definitions reused;independent full ISA axiom/protocol validation remains open. Earlier any-byte projection guard reverse not proved or substituted.",
       "module": "Common/PTX/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
@@ -353,7 +363,11 @@
         "Common/PTX/OperationProxyAddressSpecification.lean",
         "Common/PTX/OperationCausalitySpecification.lean",
         "Common/PTX/OperationAddressMemorySpecification.lean",
-        "Common/PTX/ActualOperationCausalityCorrespondence.lean"
+        "Common/PTX/ActualOperationCausalityCorrespondence.lean",
+        "Common/PTX/AddressIndexedCausalitySpecification.lean",
+        "Common/PTX/AddressIndexedMemorySpecification.lean",
+        "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
+        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean"
       ]
     },
     {
@@ -2576,7 +2590,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-07T23:48:42.887686+00:00",
+  "checked_at_utc": "2026-12-08T00:02:06.278887+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

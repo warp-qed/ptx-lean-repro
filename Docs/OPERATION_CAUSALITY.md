@@ -50,3 +50,5 @@ operation_causality_projection_iff 证明：对操作合法且实际 fence 记�
 这里认证的是现有完整模型的操作地址表达与字节投影之间的对应。基本同步/完成协议、方向性发布和 alias 条件与全部 ISA 规则的独立对应，以及其余内存公理的联合行为包含关系仍需审核。没有声称作者源码同一、全部 PTX 形式完成或完整硬件语义认证。
 
 公共解释器、准入、22项约束、原10个 Kernel 的 PTX/Pre/Post、实际 MoE 组合及既有异步语义均保持。验证状态见 [validation.json](../validation.json)。
+
+[保留字节覆盖的整组内存表达](ADDRESS_INDEXED_MEMORY.md)已将当前 cause、任意大小 race、两类 taint、原 mixed-size 保护及全部11项 memory 字段与虚拟地址/协议路径双向对应，并连接同一 CandidateConstraints/Consistent 见证。这里保留指定字节的范围信息；任意字节操作投影的保护逆向仍未认证。五个不依赖 cause 的字段原样复用，基本协议/字段与完整ISA的独立对应仍需审核；没有修改运行约束或 Pre。

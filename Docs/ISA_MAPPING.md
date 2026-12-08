@@ -98,3 +98,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 [统一大小因果与联合约束比较](CONFLICT_CORRESPONDENCE.md)现保留全部当前 proxy/异步完成协议，证明非 tensormap 完全重叠端点的逐字节转移，全部真实 Opcode/run 的写入宽度与只读128B tensor-map 分类已推导通用 UniformConflictsAvoidTensorMap；任意实际图的统一大小 race、两类 taint 与三项联合比较不再需要外部形状条件，仍保留原 noMixedSizeRace guard，并连接同一 CandidateConstraints/Consistent 见证。非统一大小 guard、独立完整 ISA 因果及整组内存对应仍未认证；没有新增 Pre 或运行约束。
 
 [操作因果表达](OPERATION_CAUSALITY.md)以实际虚拟地址、别名及全部现有显式/隐式协议路线定义不调用字节 cause 的操作关系，并与当前完整因果投影双向对应。任意实际图的统一大小 race、两类 taint 及原 mixed-size 保护下的三项联合约束比较已连接同一 Consistent 见证。基本协议的独立 ISA 对应及 mixed-size 保护的逆向仍未认证，没有替换运行模型或添加 Pre。
+
+[保留字节覆盖的整组内存表达](ADDRESS_INDEXED_MEMORY.md)已将当前 cause、任意大小 race、两类 taint、原 mixed-size 保护及全部11项 memory 字段与虚拟地址/协议路径双向对应，并连接同一 CandidateConstraints/Consistent 见证。这里保留指定字节的范围信息；任意字节操作投影的保护逆向仍未认证。五个不依赖 cause 的字段原样复用，基本协议/字段与完整ISA的独立对应仍需审核；没有修改运行约束或 Pre。

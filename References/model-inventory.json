@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ActualAddressIndexedMemoryCorrespondence",
         "Common.PTX.ActualOperationCausalityCorrespondence",
         "Common.PTX.ActualRaceCoherenceCorrespondence",
         "Common.PTX.OrdinaryFenceEventRules",
@@ -1484,7 +1485,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "023bf00c6c7c67b13c76753c150feb341b38ae77e903905cfff6d893d57dc8ad",
+      "source_sha256": "8e1717c09f343cbe7926768a0451958ae685b87c1759be379ffabce06b497542",
       "runtime_root_reachable": false
     },
     {
@@ -1595,6 +1596,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.ActualAddressIndexedMemoryCorrespondence",
+      "path": "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean",
+      "imports": [
+        "Common.PTX.AddressIndexedMemoryCorrespondence"
+      ],
+      "source_sha256": "bc7706f42fe5be01c240747e0e13afa484b188b3edd25612a942218bf03ae74f",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.ActualOperationCausalityCorrespondence",
       "path": "Common/PTX/ActualOperationCausalityCorrespondence.lean",
       "imports": [
@@ -1637,6 +1647,33 @@
         "Common.PTX.AddressConversion"
       ],
       "source_sha256": "8e1d64c92e1e0fef225a836e1728120781166974c277f3afc817a90bccb5cea2",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.AddressIndexedCausalitySpecification",
+      "path": "Common/PTX/AddressIndexedCausalitySpecification.lean",
+      "imports": [
+        "Common.PTX.ActualOperationCausalityCorrespondence"
+      ],
+      "source_sha256": "04f3ad6c2cedc8eff612004a73f7612a5172ba75991493995f89e3d04a2fb952",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.AddressIndexedMemoryCorrespondence",
+      "path": "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
+      "imports": [
+        "Common.PTX.AddressIndexedMemorySpecification"
+      ],
+      "source_sha256": "a50442627c21703429ec0ef0d49ca1a6429c705e9e9a399b086e6aeb92653ab3",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.AddressIndexedMemorySpecification",
+      "path": "Common/PTX/AddressIndexedMemorySpecification.lean",
+      "imports": [
+        "Common.PTX.AddressIndexedCausalitySpecification"
+      ],
+      "source_sha256": "0df35213ade45468fa27bf73d35f040afe2fc5ee44652a242c8bdd972ef7441e",
       "runtime_root_reachable": false
     },
     {
