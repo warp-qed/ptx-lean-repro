@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T01:05:36.542833+00:00",
+  "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "NativeGenericGlobalBuffer explicitly labels host-supplied generic device pointers. Checked generic address extent and ALL launch threads/ALL input bytes with existing generic resolver plus immutable parameter alias lookup;global address must stay identical on launchdevice. Const/local/shared shadowing,crosswindow,parameteralias,ambiguouswindow,widthoverflow rejected. Accepted address/bytes/floatmetadata unchanged,reuse SAME nativeGlobalInput initialization/physicaldedup/finitefloat normalization anddecodeNativeInputSourceLaunch. Newinputguard sound andeveryThreadByte theorem,combinedsourcesound proved. Actual integer/header/float originalI regression and7negative boundaries passed. TwoThreadAdd foralloriginalnoWrap/aligned/disjoint/pointers/inputwords derived successfulgeneric entry equaloriginalkernel andoriginalPre,universalcorrectness,SAMEcandidatejointConsistent/Complete andPreinstance. No newKernelPre/expectedOracle/window-successpremise. Original10Kernel+MoE/native certificate sourceclosures unchanged;newgenericbridgeisadditioninsideownKernel folder. Runtime/admission/22constraints/ordinarydataOracle/fixedparameterdirectread/async unchanged. Positiveexactsource artifacts reused,currentallProjectAuditpassed. Original23parsercases unchanged/notreplayed;newLeaninputregressioncompiled. No GPU/compiler/coldcheck_all/newasyncprogram/Observeroutput/existencework. Driverwindowmetadata provenance/relocation/otherKernel nativeports/nativeTensorMap/fullprotocolISAcontainment remainincomplete."
+  "current_verification_scope": "Shared16bit arithmetic now has independent STATIC perPC canonicalization of each16bit data operand and of its16bit result,with current narrow/retain presets preserved. Explicitcvt/typedload boundaries retained;wide32accumulator/results andu32shiftcounts not16masked. Arithmetic/unary/shift/product/mad/compare use sameevalScalar/step/run,no extraOracle/memoryevents/order. Actualrun regressions distinguish fullretain,bothinputmask,oneinputmask,resultmask,signedextension,explicitcvt,wide/count andnoqueryexit;nominal-low16preservation proved. SharedArithmetic/Machine changed,so ALL current project source/Audit and all10originalKernel+actualMoE/native contracts have current-source successful proof closures;13portable/composition/native source-bound records rebound only after positivecheck. Full23Python-export/Lean-source pipeline actually replayed against SAME current verified sourcecache. Exactpositive unmodified-transitive-source artifacts reused;not completecoldcheck_all. No originalKernelPTX/Pre/Post,22constraints,entrydirectread,ordinaryOracle orasyncprotocol change. Fullmachine-specific highbit/shift/comparison/compiler containment,remainingISA/protocol/nativehistory reproduction stillincomplete."
 }

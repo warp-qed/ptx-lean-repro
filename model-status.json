@@ -489,9 +489,17 @@
     {
       "name": "scalar arithmetic and unspecified integer outcomes",
       "module": "Common/PTX/Arithmetic.lean",
-      "implementation": "partial",
-      "semantic_review": "pending",
-      "known_limitations": []
+      "implementation": "static_independent_promoted16bit_operand_and_result_canonicalization",
+      "semantic_review": "Current narrow/retain andindependentperoperand/resultmask strategies connected tosameinterpreter;actualrun regression andall originalKernel/currentproject proofs rechecked. Completeinstruction-specific/compiler behavior containment remains pending.",
+      "known_limitations": [
+        "complete16bit machine/compiler behavior containment unproved",
+        "mul.hi/shift/comparison perinstruction promotion review still required"
+      ],
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "semantic_tests_passed": true
     },
     {
       "name": "scalar instruction vocabulary",
@@ -2599,7 +2607,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T01:05:36.542833+00:00",
+  "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

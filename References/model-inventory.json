@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.Integer16Masking",
+        "Common.PTX.Integer16MaskingRules",
         "Kernels.TwoThreadAdd.NativeGenericInputProof",
         "Tests.Frontend.NativeGenericMemory",
         "Frontend.NativeGenericLaunch",
@@ -1497,7 +1499,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "3eb93bd6e683f17f27236f089672edb463097622953a4921b5fe046f24a06d89",
+      "source_sha256": "028616d73014030aad4bbe4c4772dc9e84ef40ccfc56ae583a88e974e632a4f7",
       "runtime_root_reachable": false
     },
     {
@@ -1721,7 +1723,7 @@
       "imports": [
         "Common.PTX.Codec"
       ],
-      "source_sha256": "674dca92bf7e90f7954bbadbab2a97e21892dc35352988effc1aedd33ef0d448",
+      "source_sha256": "a12e24914a00f45b413258182fa92638899faa9f5657e999abaae30218de4745",
       "runtime_root_reachable": true
     },
     {
@@ -2652,6 +2654,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.Integer16MaskingRules",
+      "path": "Common/PTX/Integer16MaskingRules.lean",
+      "imports": [
+        "Common.PTX.Integer16FrameRules"
+      ],
+      "source_sha256": "3627b492d19a6d0fb772b99b57e54c7ff894b7d1cab64b584f8aa3a605747ef5",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.IntegerConversion",
       "path": "Common/PTX/IntegerConversion.lean",
       "imports": [
@@ -2892,7 +2903,7 @@
         "Common.PTX.Event",
         "Common.Functions"
       ],
-      "source_sha256": "37415e6195d6484585696c191d5217fe399d68dc009882bcd251f0ad8b5fb28a",
+      "source_sha256": "77b597518b8dc9de51e07057f79811cff5fae78d41d2692121da5c6d10d937ce",
       "runtime_root_reachable": true
     },
     {
@@ -15325,6 +15336,16 @@
         "Common.PTX.Unified"
       ],
       "source_sha256": "150dd171e002f35306b2a2102ca9039c2111b3a2e58e46d1074488064513b6ba",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.Integer16Masking",
+      "path": "Tests/Execution/Integer16Masking.lean",
+      "imports": [
+        "Tests.Execution.Integer16",
+        "Common.PTX.Integer16MaskingRules"
+      ],
+      "source_sha256": "176534f57a1dc8fcb32fcabd8ab9001d155b85afaaf9613c3c207dce751f76f3",
       "runtime_root_reachable": false
     },
     {

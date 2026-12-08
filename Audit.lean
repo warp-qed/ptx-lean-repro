@@ -1,3 +1,5 @@
+import Tests.Execution.Integer16Masking
+import Common.PTX.Integer16MaskingRules
 import Kernels.TwoThreadAdd.NativeGenericInputProof
 import Tests.Frontend.NativeGenericMemory
 import Frontend.NativeGenericLaunch

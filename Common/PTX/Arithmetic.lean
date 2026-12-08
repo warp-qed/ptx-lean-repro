@@ -6,21 +6,53 @@ inductive SignedDivisionRounding where
   | towardZero | towardNegativeInfinity
   deriving DecidableEq, Repr
 
-/-- A fixed compilation/execution profile states whether a16bit instruction
-retains physical32bit precision or establishes a logical16bit boundary.
-The policy is indexed by static PC, never by Oracle answers or loop iteration. -/
-inductive Integer16Execution where
-  | narrow | retain32
-  deriving DecidableEq, Repr
+/-- Static machine/compiler choices for a16bit instruction. Promoted
+arithmetic may mask EACH16bit data operand independently and independently
+canonicalize its16bit result. Fields never depend on values,thread or dynamic
+iteration. Ordinary mov/selp copies follow the promoted/narrow path;typed
+loads and explicit cvt keep their own canonical input boundaries. -/
+structure Integer16Execution where
+  promoted : Bool
+  canonicalArithmeticInput0 : Bool := false
+  canonicalArithmeticInput1 : Bool := false
+  canonicalArithmeticInput2 : Bool := false
+  canonicalArithmeticResult : Bool := false
+  deriving DecidableEq,Repr
 
-/-- Machine-specific choices are fixed for a launch, not selected per dynamic step.
+namespace Integer16Execution
+/-- Native16bit arithmetic and canonical transfers. -/
+def narrow : Integer16Execution := ⟨false,true,true,true,true⟩
+/-- Promoted arithmetic with all existing physical precision retained. -/
+def retain32 : Integer16Execution := ⟨true,false,false,false,false⟩
+/-- Compiler masks at arithmetic inputs,then retains the promoted result. -/
+def canonicalInputs32 : Integer16Execution := ⟨true,true,true,true,false⟩
+/-- Compiler retains input precision,then canonicalizes the16bit result. -/
+def canonicalResult32 : Integer16Execution := ⟨true,false,false,false,true⟩
+end Integer16Execution
+
+/-- Machine-specific choices are fixed for a launch,not selected per dynamic step.
 Signed remainder rounding follows PTX9.4 §9.7.1.10. -/
 structure MachineProfile where
   signedDivisionRounding : SignedDivisionRounding
   integer16Execution : Nat → Integer16Execution := fun _=>.narrow
 
 def MachineProfile.retainInteger16 (profile : MachineProfile) (pc : Nat) : Bool :=
-  profile.integer16Execution pc == .retain32
+  (profile.integer16Execution pc).promoted
+
+def MachineProfile.maskInteger16Input (profile : MachineProfile) (pc : Nat)
+    (operand : Fin 3) : Bool :=
+  match operand.val with
+  | 0 => (profile.integer16Execution pc).canonicalArithmeticInput0
+  | 1 => (profile.integer16Execution pc).canonicalArithmeticInput1
+  | _ => (profile.integer16Execution pc).canonicalArithmeticInput2
+
+/-- Only a declared16bit arithmetic RESULT is canonicalized. Wide products
+still have declared32bit results;predicates and u32 shift counts are separate. -/
+def MachineProfile.integer16Result (profile : MachineProfile) (pc : Nat)
+    (signed : Bool) (word : BitVec 32) : BitVec 32 :=
+  if (profile.integer16Execution pc).canonicalArithmeticResult then
+    if signed then (word.setWidth 16).signExtend 32 else (word.setWidth 16).setWidth 32
+  else word
 
 inductive IntegerBinary where
   | add | sub | mulLow | bitAnd | bitOr | bitXor | min | max | div | rem

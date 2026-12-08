@@ -145,6 +145,17 @@ def integer16Word (s : MachineState) (source : Operand) (value : Scalar)
   | .register register=>return (s.integer16Backing register).getD canonical
   | _=>return canonical
 
+/-- An arithmetic input mask is independent of result precision. Type
+checking is still performed on the nominal16bit value. A masked register
+uses that nominal value,not a possibly unrelated physical backing field. -/
+def integer16ArithmeticWord (s : MachineState) (source : Operand) (value : Scalar)
+    (signed mask : Bool) : Except MachineFault (BitVec 32) := do
+  if mask then
+    let logical←bits 16 value
+    return if signed then logical.signExtend 32 else logical.setWidth 32
+  else s.integer16Word source value signed
+
+
 def integer16Type : ScalarType → Bool
   | .raw .w16 | .unsigned .w16 | .signed .w16=>true
   | _=>false
@@ -257,10 +268,10 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
         (conversion.apply bitsValue))
   | .integerBinary op signed width dst a b =>
       if width=.w16 && profile.retainInteger16 s.pc then
-        let av←s.integer16Word a (←s.operand geometry thread a) signed
-        let bv←s.integer16Word b (←s.operand geometry thread b) signed
+        let av←s.integer16ArithmeticWord a (←s.operand geometry thread a) signed (profile.maskInteger16Input s.pc 0)
+        let bv←s.integer16ArithmeticWord b (←s.operand geometry thread b) signed (profile.maskInteger16Input s.pc 1)
         let (value,state)←next.chooseInteger oracle (integerBinary profile op signed av bv)
-        return state.writeInteger16 dst value
+        return state.writeInteger16 dst (profile.integer16Result s.pc signed value)
       else
         let av ← bits width.bits (← s.operand geometry thread a)
         let bv ← bits width.bits (← s.operand geometry thread b)
@@ -269,43 +280,43 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
   | .integerUnary op width dst source =>
       let signed:=op != .bitNot
       if width=.w16 && profile.retainInteger16 s.pc then
-        let value←s.integer16Word source (←s.operand geometry thread source) signed
-        return next.writeInteger16 dst (integerUnary op value)
+        let value←s.integer16ArithmeticWord source (←s.operand geometry thread source) signed (profile.maskInteger16Input s.pc 0)
+        return next.writeInteger16 dst (profile.integer16Result s.pc signed (integerUnary op value))
       else
         let value ← bits width.bits (← s.operand geometry thread source)
         return next.writeIntegerResult signed dst (integerUnary op value)
   | .shift left signed width dst a count =>
       if width=.w16 && profile.retainInteger16 s.pc then
-        let av←s.integer16Word a (←s.operand geometry thread a) signed
+        let av←s.integer16ArithmeticWord a (←s.operand geometry thread a) signed (profile.maskInteger16Input s.pc 0)
         let cv ← bits 32 (← s.operand geometry thread count)
-        return next.writeInteger16 dst (integerShift16Retained left signed av cv)
+        return next.writeInteger16 dst (profile.integer16Result s.pc signed (integerShift16Retained left signed av cv))
       else
         let av ← bits width.bits (← s.operand geometry thread a)
         let cv ← bits 32 (← s.operand geometry thread count)
         return next.writeIntegerResult signed dst (integerShift left signed av cv)
   | .product part signed width dst a b =>
       if width=.w16 && profile.retainInteger16 s.pc then
-        let av←s.integer16Word a (←s.operand geometry thread a) signed
-        let bv←s.integer16Word b (←s.operand geometry thread b) signed
+        let av←s.integer16ArithmeticWord a (←s.operand geometry thread a) signed (profile.maskInteger16Input s.pc 0)
+        let bv←s.integer16ArithmeticWord b (←s.operand geometry thread b) signed (profile.maskInteger16Input s.pc 1)
         let value:=product16Retained part signed av bv
         match part with
         | .wide=>return next.write dst (.bits 32 value)
-        | _=>return next.writeInteger16 dst value
+        | _=>return next.writeInteger16 dst (profile.integer16Result s.pc signed value)
       else
         let av ← bits width.bits (← s.operand geometry thread a)
         let bv ← bits width.bits (← s.operand geometry thread b)
         return next.writeIntegerResult signed dst (productBits part signed av bv)
   | .integerMad part signed width dst a b c =>
       if width=.w16 && profile.retainInteger16 s.pc then
-        let av←s.integer16Word a (←s.operand geometry thread a) signed
-        let bv←s.integer16Word b (←s.operand geometry thread b) signed
+        let av←s.integer16ArithmeticWord a (←s.operand geometry thread a) signed (profile.maskInteger16Input s.pc 0)
+        let bv←s.integer16ArithmeticWord b (←s.operand geometry thread b) signed (profile.maskInteger16Input s.pc 1)
         let cv←match part with
           | .wide=>bits 32 (←s.operand geometry thread c)
-          | _=>s.integer16Word c (←s.operand geometry thread c) signed
+          | _=>s.integer16ArithmeticWord c (←s.operand geometry thread c) signed (profile.maskInteger16Input s.pc 2)
         let value:=product16Retained part signed av bv+cv
         match part with
         | .wide=>return next.write dst (.bits 32 value)
-        | _=>return next.writeInteger16 dst value
+        | _=>return next.writeInteger16 dst (profile.integer16Result s.pc signed value)
       else
         let av ← bits width.bits (← s.operand geometry thread a)
         let bv ← bits width.bits (← s.operand geometry thread b)
@@ -327,8 +338,8 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
       let av ← s.operand geometry thread a
       let bv ← s.operand geometry thread b
       let cmp ← if integer16Type type && profile.retainInteger16 s.pc then do
-          let physicalA←s.integer16Word a av (integer16Signed type)
-          let physicalB←s.integer16Word b bv (integer16Signed type)
+          let physicalA←s.integer16ArithmeticWord a av (integer16Signed type) (profile.maskInteger16Input s.pc 0)
+          let physicalB←s.integer16ArithmeticWord b bv (integer16Signed type) (profile.maskInteger16Input s.pc 1)
           pure (integerCompare comparison (integer16Signed type) physicalA physicalB)
         else match type with
         | .pred => throw .operandType

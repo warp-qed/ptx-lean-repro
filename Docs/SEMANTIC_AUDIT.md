@@ -87,3 +87,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [物理位置与alias地址条件](ALIAS_MEMORY_STRENGTH.md)把内存完整虚拟区间与相同物理起点/宽度及地址proxy条件联立双向对应，结合显式strong/scope，连接任意实际图。起点映射由全部Opcode真实分量的已分配性质推导，无新增Pre/Consistent/Complete/单射layout假设。该对应不认证硬件页表/完整布局、非内存操作分类或跨proxy/完成协议，运行语义及原规约保持。
 
 [Native generic设备输入](NATIVE_PARAMETERS.md)按所有启动线程与每个字节调用既有resolver/参数别名分类，接受后复用原global初始化与源启动；回归覆盖第二线程遮蔽、跨窗口、const/参数别名/矛盾/溢出/未分配拒绝。TwoThreadAdd已由任意原布局/输入推导原Pre和同一kernel，保留原全称正确性、联合非空洞性与Pre实例；驱动元数据来源及全ABI仍未认证。
+
+[16位输入/结果独立规范化](INTEGER16.md)已接到静态PC策略和实际共享evalScalar：三个16位算术数据输入分别可按声明符号性规范化，结果独立保留/规范化。wide32累加数/结果、u32移位计数、显式cvt和类型化输入边界保持；实际run比较完整保留/两个输入/单输入/结果掩码及signed/wide/count边界。模型策略及其回归不等于所有机器/编译器行为包含关系。公共语义已变，原Kernel/组合/native证书必须按当前依赖重新验证，状态以validation.json的pending及来源绑定为准。
