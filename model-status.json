@@ -269,14 +269,17 @@
         "Common/PTX/MemoryAxioms.lean"
       ],
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
-      "semantic_review": "Particular-byte primitive virtual-address route expression iff full actual cause;ALL-size race,both taint cases,ORIGINAL noMixed guard and ALL11memory fields/whole guarded bundle compare two ways with SAME graph/rf/co/po/protocol witness,connected SAME accepted Consistent. No uniform-size or extra Pre assumption. Five cause-independent definitions reused;independent full ISA axiom/protocol validation remains open. Earlier any-byte projection guard reverse not proved or substituted.",
+      "semantic_review": "Entire current11field memory bundle/original guard has exact address-indexed comparison. Pinned ISA8.10.3 single-copy/RMW forbidden-communication clauses and8.10.5 literal overlapping moral slice/cycle clause now iff original3fields,using existing rfEndpoints/actual operation legality and SAME accepted witness under ORIGINAL mixed-size guard. Moral-strength,rf/co/communication encoding,other fields and full protocol/ISA audit remain incomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
         "Common/PTX/AddressIndexedCausalitySpecification.lean",
         "Common/PTX/AddressIndexedMemorySpecification.lean",
         "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
-        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean"
+        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean",
+        "Common/PTX/AtomicityAxiomSpecification.lean",
+        "Common/PTX/AtomicityAxiomCorrespondence.lean",
+        "Common/PTX/SCPerLocationAxiomSpecification.lean"
       ]
     },
     {
@@ -2590,7 +2593,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T00:02:06.278887+00:00",
+  "checked_at_utc": "2026-12-08T00:17:00.671278+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

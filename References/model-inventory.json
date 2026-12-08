@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.SCPerLocationAxiomSpecification",
+        "Common.PTX.AtomicityAxiomCorrespondence",
         "Common.PTX.ActualAddressIndexedMemoryCorrespondence",
         "Common.PTX.ActualOperationCausalityCorrespondence",
         "Common.PTX.ActualRaceCoherenceCorrespondence",
@@ -1485,7 +1487,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "8e1717c09f343cbe7926768a0451958ae685b87c1759be379ffabce06b497542",
+      "source_sha256": "2f029ccbc7bed286a609e76cd2bb3614e0162fe0fc9786f2f4434d0d6de13172",
       "runtime_root_reachable": false
     },
     {
@@ -1903,6 +1905,24 @@
         "Common.PTX.MemoryAxioms"
       ],
       "source_sha256": "d231382eb7dca9fa99e8d8b56a77e7d3318919339f820ac5f20170a01170e1c0",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.AtomicityAxiomCorrespondence",
+      "path": "Common/PTX/AtomicityAxiomCorrespondence.lean",
+      "imports": [
+        "Common.PTX.AtomicityAxiomSpecification"
+      ],
+      "source_sha256": "55c4de41e26dd77b907dc7e5f6911a6393ff599133d93a8189f292fb258613e1",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.AtomicityAxiomSpecification",
+      "path": "Common/PTX/AtomicityAxiomSpecification.lean",
+      "imports": [
+        "Common.PTX.ActualAddressIndexedMemoryCorrespondence"
+      ],
+      "source_sha256": "6c5b6ca08fd77e1ccc2198dbf453040bfb15fa654c429e6cfa82f89d461ee3e4",
       "runtime_root_reachable": false
     },
     {
@@ -3552,6 +3572,15 @@
         "Common.PTX.WgmmaOrdering"
       ],
       "source_sha256": "180d0058ea55c7110e130e6ea17fa82e5b7478c495e0356dc5780e72f41b8f05",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.SCPerLocationAxiomSpecification",
+      "path": "Common/PTX/SCPerLocationAxiomSpecification.lean",
+      "imports": [
+        "Common.PTX.AtomicityAxiomCorrespondence"
+      ],
+      "source_sha256": "5b5bc3e4bffc4852b0b16f65e61128c9c8f08b7fc88dadda3d7c2ebc941212c4",
       "runtime_root_reachable": false
     },
     {

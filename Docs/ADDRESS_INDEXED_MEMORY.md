@@ -61,3 +61,5 @@ CandidateConstraints.address_indexed_memory 从同一已接受候选的原 memor
 本结果认证当前完整内存记录的地址索引表达对应。五个不依赖 cause 的数学字段原样复用；各字段与全部 NVIDIA ISA 规则、基本同步/完成协议及访问分解的独立对应仍需审核。因此不能据此宣称完整论文模型或硬件行为包含关系已经认证。
 
 没有修改解释器、准入、22项公共约束、原10个 Kernel 的 PTX/Pre/Post、实际 MoE 组合或已验证异步语义；没有新增异步程序、Observer 输出证明或存在性见证。当前检查记录见 [validation.json](../validation.json)。
+
+[ISA 内存条款核对](ISA_MEMORY_AXIOMS.md)已把PTX9.4 §8.10.3的单拷贝/RMW禁止通信形式及§8.10.5的显式重叠切片循环形式，与原三项字段双向对应，并连接同一 CandidateConstraints/Consistent 见证及原 noMixedSizeRace 保护。端点类型与合法性来自既有约束/实际执行；基础 moral-strength、rf/co 和 communication 编码沿用原语，仍须分别完成其独立审核。

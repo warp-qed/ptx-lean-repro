@@ -1,3 +1,5 @@
+import Common.PTX.SCPerLocationAxiomSpecification
+import Common.PTX.AtomicityAxiomCorrespondence
 import Common.PTX.ActualAddressIndexedMemoryCorrespondence
 import Common.PTX.ActualOperationCausalityCorrespondence
 import Common.PTX.ActualRaceCoherenceCorrespondence

@@ -100,3 +100,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 [操作因果表达](OPERATION_CAUSALITY.md)以实际虚拟地址、别名及全部现有显式/隐式协议路线定义不调用字节 cause 的操作关系，并与当前完整因果投影双向对应。任意实际图的统一大小 race、两类 taint 及原 mixed-size 保护下的三项联合约束比较已连接同一 Consistent 见证。基本协议的独立 ISA 对应及 mixed-size 保护的逆向仍未认证，没有替换运行模型或添加 Pre。
 
 [保留字节覆盖的整组内存表达](ADDRESS_INDEXED_MEMORY.md)已将当前 cause、任意大小 race、两类 taint、原 mixed-size 保护及全部11项 memory 字段与虚拟地址/协议路径双向对应，并连接同一 CandidateConstraints/Consistent 见证。这里保留指定字节的范围信息；任意字节操作投影的保护逆向仍未认证。五个不依赖 cause 的字段原样复用，基本协议/字段与完整ISA的独立对应仍需审核；没有修改运行约束或 Pre。
+
+[ISA 内存条款核对](ISA_MEMORY_AXIOMS.md)已把PTX9.4 §8.10.3的单拷贝/RMW禁止通信形式及§8.10.5的显式重叠切片循环形式，与原三项字段双向对应，并连接同一 CandidateConstraints/Consistent 见证及原 noMixedSizeRace 保护。端点类型与合法性来自既有约束/实际执行；基础 moral-strength、rf/co 和 communication 编码沿用原语，仍须分别完成其独立审核。
