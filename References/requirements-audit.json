@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
+  "checked_at_utc": "2026-12-08T02:25:50.441820+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Shared16bit arithmetic now has independent STATIC perPC canonicalization of each16bit data operand and of its16bit result,with current narrow/retain presets preserved. Explicitcvt/typedload boundaries retained;wide32accumulator/results andu32shiftcounts not16masked. Arithmetic/unary/shift/product/mad/compare use sameevalScalar/step/run,no extraOracle/memoryevents/order. Actualrun regressions distinguish fullretain,bothinputmask,oneinputmask,resultmask,signedextension,explicitcvt,wide/count andnoqueryexit;nominal-low16preservation proved. SharedArithmetic/Machine changed,so ALL current project source/Audit and all10originalKernel+actualMoE/native contracts have current-source successful proof closures;13portable/composition/native source-bound records rebound only after positivecheck. Full23Python-export/Lean-source pipeline actually replayed against SAME current verified sourcecache. Exactpositive unmodified-transitive-source artifacts reused;not completecoldcheck_all. No originalKernelPTX/Pre/Post,22constraints,entrydirectread,ordinaryOracle orasyncprotocol change. Fullmachine-specific highbit/shift/comparison/compiler containment,remainingISA/protocol/nativehistory reproduction stillincomplete."
+  "current_verification_scope": "Current ordinary memory-anchor release/acquire continuations:PO removes extra mutual-scope premises within a thread,but retains identicalproxy andallread/write completevirtualintervals;both directions proved foractual graph relations. Relation-level regressions distinguish samephysical/differentvirtualalias,proxy,ordinary fence different-address continuation,bothcross-threadanchorscopes andreduction-internal-read exclusion. This is not a newsourceexecution,fullcandidate,Kernel,Observer/existencebranch,hardwaremeasurement orcompleteISA/protocol certification. Runtime,admission,22constraints,alloriginalKernelPTX/Pre/Post,asyncsemantics unchanged. All13portable/composition/native sourceclosures exactlyunchanged;positiveartifacts reused. Newrules/tests andcurrentfullprojectAudit passed. Existing23frontend methods/importsourceclosures unchanged,notreplayed. Fullmodel remainsincomplete."
 }

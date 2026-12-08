@@ -307,6 +307,42 @@
       "source": "Tests/Frontend/OrdinaryDirectionalFence.lean",
       "theorem": "standalone_fences_not_sc",
       "scope": "Actual single-direction fences retain directional metadata and are not SC fences."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "theorem": "release_sequence_exact_guard",
+      "scope": "Relation-level current graph:ordered release/store continuation iff same virtual alias and proxy,with different intra-thread scopes;not source execution or complete candidate."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "theorem": "acquire_sequence_exact_guard",
+      "scope": "Relation-level current graph:ordered read/acquire continuation iff same virtual alias and proxy;no strengthened Kernel Pre or mutual-scope premise inside PO."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "theorem": "physical_alias_does_not_form_sequences",
+      "scope": "Two different virtual aliases explicitly map to the same physical starting byte,but do not form ordinary memory-anchor sequences;not a complete candidate."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "theorem": "fence_release_has_different_address_continuation",
+      "scope": "Relation-level ordinary release fence can precede strong write at another address;not an inter-thread SW or full Kernel witness."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "theorem": "both_anchor_scopes_are_required",
+      "scope": "Relation-level cross-CTA anchors:CTA/gpu andgpu/CTA each fail inter-thread SW regardless of Observation;both anchor scopes retained."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "theorem": "reduction_then_acquire_fence_is_not_acquire_pattern",
+      "scope": "Relation-level actual reduction record retains internal read facet,but Table20/ISA8.8 excludes it as an ordinary acquire-pattern read."
     }
   ],
   "complete_litmus_coverage_certified": false,

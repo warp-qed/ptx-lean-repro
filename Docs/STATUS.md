@@ -48,3 +48,5 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 公开树只保留当前实现、说明、固定来源和必要证据。开发检查点及失败阶段留在项目隔离目录，不发布为替代版本。已有异步实现、证明和测试全部保留；除核心错误、必要协议或实际依赖外不继续扩充该分支。整理和应用证书通过均不代表完整论文复现完成。
 
 [普通 acquire/release fence](ORDINARY_FENCES.md) 已连接源码 module 的PTX8.6/sm_90检查、统一准入、真实公共执行事件和原release/acquire通信模式。单独两条fence不产生SW或SC；proxy tensormap保留自身PTX8.3条件。当前重验范围以validation.json为准，完整模型与硬件包含关系仍未认证。
+
+[普通 release/acquire 序列](ORDINARY_PATTERNS.md)已核对程序顺序内的 proxy/完整虚拟区间条件，以及与跨线程首末锚点双方作用域的区别；保留 alias 条件，未按物理地址直接放宽。普通 memory-anchor continuation 有双向表达，关系级回归检查别名、proxy、fence 与 reduction 边界。运行时、22项约束、原 Kernel PTX/Pre/Post 和异步协议保持。完整 Observation/完成协议对应仍待审核，当前检查状态见 validation.json。

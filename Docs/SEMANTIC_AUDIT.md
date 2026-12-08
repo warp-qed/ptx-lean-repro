@@ -89,3 +89,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [Native generic设备输入](NATIVE_PARAMETERS.md)按所有启动线程与每个字节调用既有resolver/参数别名分类，接受后复用原global初始化与源启动；回归覆盖第二线程遮蔽、跨窗口、const/参数别名/矛盾/溢出/未分配拒绝。TwoThreadAdd已由任意原布局/输入推导原Pre和同一kernel，保留原全称正确性、联合非空洞性与Pre实例；驱动元数据来源及全ABI仍未认证。
 
 [16位输入/结果独立规范化](INTEGER16.md)已接到静态PC策略和实际共享evalScalar：三个16位算术数据输入分别可按声明符号性规范化，结果独立保留/规范化。wide32累加数/结果、u32移位计数、显式cvt和类型化输入边界保持；实际run比较完整保留/两个输入/单输入/结果掩码及signed/wide/count边界。模型策略及其回归不等于所有机器/编译器行为包含关系。公共语义已变，原Kernel/组合/native证书必须按当前依赖重新验证，状态以validation.json的pending及来源绑定为准。
+
+[普通 release/acquire 序列](ORDINARY_PATTERNS.md)已核对程序顺序内的 proxy/完整虚拟区间条件，以及与跨线程首末锚点双方作用域的区别；保留 alias 条件，未按物理地址直接放宽。普通 memory-anchor continuation 有双向表达，关系级回归检查别名、proxy、fence 与 reduction 边界。运行时、22项约束、原 Kernel PTX/Pre/Post 和异步协议保持。完整 Observation/完成协议对应仍待审核，当前检查状态见 validation.json。

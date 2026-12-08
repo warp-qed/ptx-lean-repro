@@ -331,7 +331,7 @@
     {
       "name": "release/acquire synchronization",
       "implementation": "partial",
-      "semantic_review": "pending",
+      "semantic_review": "Ordinary memory-anchor continuation iff sameproxy/allfacetcompletevirtualinterval underactualPO;no additionalmutualscopecondition insidePO. Actualgraph relation regressions distinguish physicalaliases,proxy,fence,twosidedcross-threadscopes andreductionread. Runtime unchanged. IndependentwholeObservation/async/mbarrier/protocol/ISA correspondence remainsopen.",
       "module": "Common/PTX/Ordering.lean",
       "connected_to_consistent": true,
       "known_limitations": [],
@@ -340,7 +340,9 @@
       "correspondence_evidence": [
         "Common/PTX/OrdinaryFenceEventRules.lean",
         "Tests/Frontend/OrdinaryDirectionalFence.lean",
-        "Tests/Frontend/OrdinaryDirectionalFenceSource.lean"
+        "Tests/Frontend/OrdinaryDirectionalFenceSource.lean",
+        "Common/PTX/OrderedMemoryPatternRules.lean",
+        "Tests/MemoryModel/OrderedMemoryPatterns.lean"
       ]
     },
     {
@@ -2607,7 +2609,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T02:01:10.288493+00:00",
+  "checked_at_utc": "2026-12-08T02:25:50.441820+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

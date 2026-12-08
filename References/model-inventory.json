@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.OrderedMemoryPatternRules",
+        "Tests.MemoryModel.OrderedMemoryPatterns",
         "Tests.Execution.Integer16Masking",
         "Common.PTX.Integer16MaskingRules",
         "Kernels.TwoThreadAdd.NativeGenericInputProof",
@@ -1499,7 +1501,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "028616d73014030aad4bbe4c4772dc9e84ef40ccfc56ae583a88e974e632a4f7",
+      "source_sha256": "a330fcac2271213ed6af12b8c33f30256147f36b1acdb8011fc5016e39caafac",
       "runtime_root_reachable": false
     },
     {
@@ -3175,6 +3177,15 @@
         "Common.PTX.BidirectionalProxySpecification"
       ],
       "source_sha256": "54fb4ec40c72935a1863b965a63af1bcb5bb623931cb43e4e240221a6020b05f",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.OrderedMemoryPatternRules",
+      "path": "Common/PTX/OrderedMemoryPatternRules.lean",
+      "imports": [
+        "Common.PTX.Ordering"
+      ],
+      "source_sha256": "2fa2db50933e0afa52cf42088aa8c587e19f6f4d1242b56dae719d6b51a2cf50",
       "runtime_root_reachable": false
     },
     {
@@ -16023,6 +16034,15 @@
         "Common.PTX.BulkCompletion"
       ],
       "source_sha256": "72f3b0a9b653b0a484bd16202f27c675a697344c6c1dc372a401c605d172cc19",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.OrderedMemoryPatterns",
+      "path": "Tests/MemoryModel/OrderedMemoryPatterns.lean",
+      "imports": [
+        "Common.PTX.OrderedMemoryPatternRules"
+      ],
+      "source_sha256": "0729ae80c53d15eee2dc484d61b0c685afef5366f229683406702a5e70b5ff83",
       "runtime_root_reachable": false
     },
     {

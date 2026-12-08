@@ -1,3 +1,5 @@
+import Common.PTX.OrderedMemoryPatternRules
+import Tests.MemoryModel.OrderedMemoryPatterns
 import Tests.Execution.Integer16Masking
 import Common.PTX.Integer16MaskingRules
 import Kernels.TwoThreadAdd.NativeGenericInputProof

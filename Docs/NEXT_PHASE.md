@@ -19,3 +19,5 @@
 每批记录当前源码、实际验证范围、定理量化范围和剩余义务。批量修改后默认检查受影响依赖；公共语义或重要整合时扩大检查。只有成功记录和完全相同传递来源闭包才可复用 artifact，不把复用记作重新编译。
 
 Lean 只在 hina 项目隔离环境运行；并发合计最多 20 CPU、200 GiB，每模块 1800 秒。实际进度汇报间隔 120 分钟，出版或启动检查不重置报告时钟。
+
+[普通 release/acquire 序列](ORDINARY_PATTERNS.md)已核对程序顺序内的 proxy/完整虚拟区间条件，以及与跨线程首末锚点双方作用域的区别；保留 alias 条件，未按物理地址直接放宽。普通 memory-anchor continuation 有双向表达，关系级回归检查别名、proxy、fence 与 reduction 边界。运行时、22项约束、原 Kernel PTX/Pre/Post 和异步协议保持。完整 Observation/完成协议对应仍待审核，当前检查状态见 validation.json。

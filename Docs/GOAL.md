@@ -19,3 +19,5 @@
 全部异步成果保留，除核心错误、必要协议或真实依赖外不新增异步分支。完整模型、完整行为包含关系及作者源码身份仍未认证；已完成与未完成项见 [STATUS](STATUS.md)。
 
 每 120 分钟汇报实际进度；Lean 仅在 hina 隔离环境运行，合计最多 20 CPU、200 GiB，每模块 1800 秒。默认合批修改与受影响检查，重要公共语义整合再扩大范围。
+
+[普通 release/acquire 序列](ORDINARY_PATTERNS.md)已核对程序顺序内的 proxy/完整虚拟区间条件，以及与跨线程首末锚点双方作用域的区别；保留 alias 条件，未按物理地址直接放宽。普通 memory-anchor continuation 有双向表达，关系级回归检查别名、proxy、fence 与 reduction 边界。运行时、22项约束、原 Kernel PTX/Pre/Post 和异步协议保持。完整 Observation/完成协议对应仍待审核，当前检查状态见 validation.json。
