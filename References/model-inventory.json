@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.CausalityFacetSpecification",
+        "Tests.MemoryModel.CausalCommunication",
         "Common.PTX.ObservationFacetSpecification",
         "Tests.MemoryModel.ObservationPaths",
         "Common.PTX.OrderedMemoryPatternRules",
@@ -1503,7 +1505,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4843d0070ba2477120640074911fc871a5aec9fbc4ef56586a2b8e31822f83c8",
+      "source_sha256": "2dd0ae44fbfda5d45f8676019037911c1aa451b7b2c672678c3b2f000c088998",
       "runtime_root_reachable": false
     },
     {
@@ -2154,6 +2156,15 @@
         "Common.PTX.WgmmaOrdering"
       ],
       "source_sha256": "3553ce939fea77d93b7dd7b8a92181ee73cf63c0e2ab9fb7795ab8dee26d9864",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.CausalityFacetSpecification",
+      "path": "Common/PTX/CausalityFacetSpecification.lean",
+      "imports": [
+        "Common.PTX.ObservationFacetSpecification"
+      ],
+      "source_sha256": "fe0765faa8197cbda560f78a1f08f462ba7c4e7253e218b68287acf6ce913ffd",
       "runtime_root_reachable": false
     },
     {
@@ -15998,6 +16009,16 @@
         "Common.PTX.WgmmaOrdering"
       ],
       "source_sha256": "7509a5fa805bd7d418fef8f93b8d2bc687154af84c7319472ec60a4323bd0620",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.CausalCommunication",
+      "path": "Tests/MemoryModel/CausalCommunication.lean",
+      "imports": [
+        "Common.PTX.CausalityFacetSpecification",
+        "Tests.MemoryModel.OrderedMemoryPatterns"
+      ],
+      "source_sha256": "b7ac431402400fda1dba5d596850cf564eb7d424115dead43093ad29f8094e89",
       "runtime_root_reachable": false
     },
     {

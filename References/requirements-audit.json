@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T02:39:41.658515+00:00",
+  "checked_at_utc": "2026-12-08T02:56:56.051050+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Existing Observation iff unbounded finitepaths on separatelytyped write/read facets:strong actualbyteRF andread-to-write transfer ofONE genuineatomicRMW only. SameCandidateConstraints/Consistent witness supplies unconditionalRFendpointtyping;ordinary/asyncSW patterns,matching,anchors retained. No additionalnoMixed/untainted/SC/valueequality/KernelPre premise. Relation fixturesretain atom/red internaltransfer,exclude po-separatedordinaryload/store transfer,andshow adjacentstrongRFdoesnotimplyouter moralstrength. This doesnot classify red asTable20externalREAD oracquireanchor. Runtime/admission/22constraints/original10KernelPTXPrePost/actualMoE/native/async unchanged;all13originalcertificateclosures checkedunchanged/exactpositiveartifacts reused. Newmodules andcurrentfullprojectAudit passed;existing23frontend source/importclosures unchanged/notreplayed. Notcoldcheck_all,sourceexecution,fullcandidate/hardware orcompleteISA/protocol certification. Fullmodelincomplete."
+  "current_verification_scope": "CurrentpositiveCoherenceAxiom andtwo read-causality exclusions JOINTLY iff causalwritecomparability plusbyte-indexed typedRF/co/FR compatibility underexistingstrictco/sourceendpoints. No moralstrength,SC orRMWAtomicity premise;ALLpairs includingmorallyweaksemanticRMWreads retained. Positivecoherence+strictco exclude writing self-cause,sohidingonlyinternalFR preservesALLpair causalcompatibility inoperationprojection;redexternalREAD/acquireclassification notchanged. Relationfixtures demonstratewhyreversecommunication exclusion aloneinsufficient,weakredpair stillsubjecttoreadcausality,andinternalFRprojection boundary. SAMECandidateConstraints/Consistent witness,ORIGINALglobalnoMixed guard. Runtime/admission/22constraints/10KernelPTXPrePost/actualMoE/async unchanged;all13originalcertificate sourceclosures unchanged/exactpositiveartifactreused. Newmodules/fullprojectAudit/sourcegatepassed;existing23frontend source/importclosuresunchanged/notreplayed. Notcoldcheck_all,source/fullcandidate/hardware orcompleteISA/Alloy/protocol certification. Fullmodelincomplete."
 }

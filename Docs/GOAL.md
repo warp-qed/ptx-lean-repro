@@ -23,3 +23,5 @@
 [普通 release/acquire 序列](ORDINARY_PATTERNS.md)已核对程序顺序内的 proxy/完整虚拟区间条件，以及与跨线程首末锚点双方作用域的区别；保留 alias 条件，未按物理地址直接放宽。普通 memory-anchor continuation 有双向表达，关系级回归检查别名、proxy、fence 与 reduction 边界。运行时、22项约束、原 Kernel PTX/Pre/Post 和异步协议保持。完整 Observation/完成协议对应仍待审核，当前检查状态见 validation.json。
 
 [Observation 分量路径](OBSERVATION_PATHS.md)已将 strong RF 与同一真实 RMW 的 read→write 转接形成的无界有限路径，同当前 Observation 双向比较，并接到同一 CandidateConstraints/Consistent 与原普通/异步 SW；只使用既有无条件 rf 端点类型，不改内存公理的 mixed-size 保护。关系级回归区分 atom/red 内部转接、普通 load/store 无法转接及外端 moral-strength 不传递。其余原语/完整协议的独立规范对应仍未认证，当前验证状态见 validation.json。
+
+[逐字节 causality 与通信分量](CAUSAL_COMMUNICATION.md)已将原正向 coherence/两项读取因果约束，同“因果写入可比较＋通信不能反向抵触 cause”联合双向比较；严格 co 和正向 coherence 还保证内部 FR 的操作投影保持，覆盖 morally-weak pair，无须 SC/moral-strength 前提。内部 RMW 读取与外部 READ/acquire 分类保持分离；同一 Consistent witness 保留原 mixed-size 保护。全部现代分类/访问分解和完整协议仍未认证，当前检查状态见 validation.json。

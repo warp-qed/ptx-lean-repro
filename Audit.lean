@@ -1,3 +1,5 @@
+import Common.PTX.CausalityFacetSpecification
+import Tests.MemoryModel.CausalCommunication
 import Common.PTX.ObservationFacetSpecification
 import Tests.MemoryModel.ObservationPaths
 import Common.PTX.OrderedMemoryPatternRules

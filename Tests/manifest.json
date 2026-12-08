@@ -367,6 +367,24 @@
       "source": "Tests/MemoryModel/ObservationPaths.lean",
       "theorem": "observation_does_not_imply_endpoint_moral_strength",
       "scope": "Relation-level Observation can hold through strong adjacentpairs while outer scopes arenot mutuallyinclusive;no scope-transitivity premise added."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/CausalCommunication.lean",
+      "theorem": "excluding_reverse_communication_does_not_supply_causal_coherence",
+      "scope": "Relation-level stricttypedpartialco/initminimality plusno reversefacetcommunication doNOTsupplyrequiredcausalcoedge;positivecausalwritecomparability isnecessary."
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/MemoryModel/CausalCommunication.lean",
+      "theorem": "red_internal_causality_is_not_guarded_by_moral_strength",
+      "scope": "Relation-level 4byte red/write fixture:strictco/positivecoherence retained,morallyweak pair,butsemanticRMWread causes reverseFR violation. Current/referencefacet interpretation only;not fullcandidate orhardwarebehavior."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/CausalCommunication.lean",
+      "theorem": "internal_fr_projection_retains_causal_boundary",
+      "scope": "Relation-level internalRMWFR exists,butoperationprojection hidesonlythisedge andnoreverseselfcauseexists;otherred RF/FRnotremoved."
     }
   ],
   "complete_litmus_coverage_certified": false,

@@ -269,7 +269,7 @@
         "Common/PTX/MemoryAxioms.lean"
       ],
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
-      "semantic_review": "Entire11field address-indexed,atomicity/SC literal clauses,strongqualifier/scopes,perbytecoherence andtypedcommunication/RMW/Table20 comparisonsretained. Memorycompletevirtualinterval iff translatedphysicalstart/width AND addressproxy;fullmemorystrength iff explicitphysical/addressproxy/scope clauses,actualallOpcodeallocation derivesmapping. No externalPre/Consistent/Complete/injectivelayout/subset assumptions. Hardwarelayout/page-table containment,nonmemoryclassification,crossproxy andfullprotocol auditremainincomplete.",
+      "semantic_review": "Entire11field address-indexed,atomicity/SC literal clauses,strongqualifier/scopes,perbytecoherence andtypedcommunication/RMW/Table20 comparisonsretained. Memorycompletevirtualinterval iff translatedphysicalstart/width AND addressproxy;fullmemorystrength iff explicitphysical/addressproxy/scope clauses,actualallOpcodeallocation derivesmapping. No externalPre/Consistent/Complete/injectivelayout/subset assumptions. Hardwarelayout/page-table containment,nonmemoryclassification,crossproxy andfullprotocol auditremainincomplete. Perbytepositivecoherence/tworead-causality fieldsJOINTLY iff causalwritecomparability+typedRF/co/FR opposition;internalFRprojection preservesALLpaircausalcompatibility withstrictco/positivecoherence,withoutmoralstrength/SCpremise. SAMEwitness/originalguard;semanticRMWreadstaysdistinctfromexternalREAD;fullprimitive/ISA/protocol correspondence remainsincomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
@@ -285,19 +285,23 @@
         "Common/PTX/CommunicationFacetSpecification.lean",
         "Common/PTX/RMWCommunicationRules.lean",
         "Common/PTX/CommunicationOperationSpecification.lean",
-        "Common/PTX/AliasMemoryStrengthSpecification.lean"
+        "Common/PTX/AliasMemoryStrengthSpecification.lean",
+        "Common/PTX/CausalityFacetSpecification.lean",
+        "Tests/MemoryModel/CausalCommunication.lean"
       ]
     },
     {
       "name": "communication, observation and SC-per-location",
       "module": "Common/PTX/Communication.lean",
       "implementation": "partial",
-      "semantic_review": "Communication/SC literalcomparisons retained;Observation iff unboundedtyped strongRF/RMWfacetpath underexistingunconditionalRFendpointtyping,connected SAMECandidateConstraints/Consistent andSW patterns/anchors/matching. Atom/red internaltransfer retained;ordinaryPOload/store notforwarded;outermoralstrength notassumedtransitive. Underlyingprimitive/classification/fullprotocol/ISA correspondence remainsincomplete.",
+      "semantic_review": "Communication/SC literalcomparisons retained;Observation iff unboundedtyped strongRF/RMWfacetpath underexistingunconditionalRFendpointtyping,connected SAMECandidateConstraints/Consistent andSW patterns/anchors/matching. Atom/red internaltransfer retained;ordinaryPOload/store notforwarded;outermoralstrength notassumedtransitive. Underlyingprimitive/classification/fullprotocol/ISA correspondence remainsincomplete. Perbytepositivecoherence/tworead-causality fieldsJOINTLY iff causalwritecomparability+typedRF/co/FR opposition;internalFRprojection preservesALLpaircausalcompatibility withstrictco/positivecoherence,withoutmoralstrength/SCpremise. SAMEwitness/originalguard;semanticRMWreadstaysdistinctfromexternalREAD;fullprimitive/ISA/protocol correspondence remainsincomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
         "Common/PTX/ObservationFacetSpecification.lean",
-        "Tests/MemoryModel/ObservationPaths.lean"
+        "Tests/MemoryModel/ObservationPaths.lean",
+        "Common/PTX/CausalityFacetSpecification.lean",
+        "Tests/MemoryModel/CausalCommunication.lean"
       ]
     },
     {
@@ -2615,7 +2619,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T02:39:41.658515+00:00",
+  "checked_at_utc": "2026-12-08T02:56:56.051050+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

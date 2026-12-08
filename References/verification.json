@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_observation_typed_RMW_facet_path_and_same_candidate_SW_correspondence",
+  "status": "passed_per_byte_causal_facet_bundle_and_all_pair_internal_FR_projection",
   "host": "hina",
-  "checked_at_utc": "2026-12-08T02:39:41.658515+00:00",
-  "scope": "Existing Observation iff unbounded finitepaths on separatelytyped write/read facets:strong actualbyteRF andread-to-write transfer ofONE genuineatomicRMW only. SameCandidateConstraints/Consistent witness supplies unconditionalRFendpointtyping;ordinary/asyncSW patterns,matching,anchors retained. No additionalnoMixed/untainted/SC/valueequality/KernelPre premise. Relation fixturesretain atom/red internaltransfer,exclude po-separatedordinaryload/store transfer,andshow adjacentstrongRFdoesnotimplyouter moralstrength. This doesnot classify red asTable20externalREAD oracquireanchor. Runtime/admission/22constraints/original10KernelPTXPrePost/actualMoE/native/async unchanged;all13originalcertificateclosures checkedunchanged/exactpositiveartifacts reused. Newmodules andcurrentfullprojectAudit passed;existing23frontend source/importclosures unchanged/notreplayed. Notcoldcheck_all,sourceexecution,fullcandidate/hardware orcompleteISA/protocol certification. Fullmodelincomplete.",
+  "checked_at_utc": "2026-12-08T02:56:56.051050+00:00",
+  "scope": "CurrentpositiveCoherenceAxiom andtwo read-causality exclusions JOINTLY iff causalwritecomparability plusbyte-indexed typedRF/co/FR compatibility underexistingstrictco/sourceendpoints. No moralstrength,SC orRMWAtomicity premise;ALLpairs includingmorallyweaksemanticRMWreads retained. Positivecoherence+strictco exclude writing self-cause,sohidingonlyinternalFR preservesALLpair causalcompatibility inoperationprojection;redexternalREAD/acquireclassification notchanged. Relationfixtures demonstratewhyreversecommunication exclusion aloneinsufficient,weakredpair stillsubjecttoreadcausality,andinternalFRprojection boundary. SAMECandidateConstraints/Consistent witness,ORIGINALglobalnoMixed guard. Runtime/admission/22constraints/10KernelPTXPrePost/actualMoE/async unchanged;all13originalcertificate sourceclosures unchanged/exactpositiveartifactreused. Newmodules/fullprojectAudit/sourcegatepassed;existing23frontend source/importclosuresunchanged/notreplayed. Notcoldcheck_all,source/fullcandidate/hardware orcompleteISA/Alloy/protocol certification. Fullmodelincomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 25600,
+    "project_theorems_axiom_audited": 25641,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,10 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Tests/MemoryModel/ObservationPaths.lean",
+      "Tests/MemoryModel/CausalCommunication.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1513,
+    "verified_exact_source_modules_reused": 1515,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,10 +35,10 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/ObservationFacetSpecification.lean",
-      "Tests/MemoryModel/ObservationPaths.lean"
+      "Common/PTX/CausalityFacetSpecification.lean",
+      "Tests/MemoryModel/CausalCommunication.lean"
     ],
-    "affected_dependency_check": "New typedfacetpath/candidateSW correspondence andmemoryrelationfixtures checked;wholeprojectAudit replayed;alloriginal13certificate and23frontend source/importclosuresunchanged,not freshlycompiled/rerun."
+    "affected_dependency_check": "Newperbytecausalbundle/allpairfacetprojection and4byteintervalrelationfixtures checked;currentwholeprojectAuditpassed. Original13certificate/23frontend sourceimportclosures unchanged,notfreshly compiled/replayed."
   },
   "frontend": {
     "status": "passed",
@@ -172,7 +172,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "4843d0070ba2477120640074911fc871a5aec9fbc4ef56586a2b8e31822f83c8",
+    "Audit.lean": "2dd0ae44fbfda5d45f8676019037911c1aa451b7b2c672678c3b2f000c088998",
     "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean": "bc7706f42fe5be01c240747e0e13afa484b188b3edd25612a942218bf03ae74f",
     "Common/PTX/ActualOperationCausalityCorrespondence.lean": "7d44eebf2d3d73b2ea47cc51259e710400ec25d545d9951e21ca43d58b00eba7",
     "Common/PTX/ActualRaceCoherenceCorrespondence.lean": "7dbd65fb32faca9284ccbd9cf583c05605d4802e40a381c986c99e19ffef601e",
@@ -190,6 +190,7 @@
     "Common/PTX/AtomicityAxiomSpecification.lean": "6c5b6ca08fd77e1ccc2198dbf453040bfb15fa654c429e6cfa82f89d461ee3e4",
     "Common/PTX/BidirectionalProxySpecification.lean": "770bbb2a8dc7e5bbddde622016f6eabea95afab86449a50974873b9ac29faf93",
     "Common/PTX/BulkMemoryCorrespondence.lean": "fddc5d079d6f7e5889d07aeef401d407c5daa52d2ff89557560c52c731b40d02",
+    "Common/PTX/CausalityFacetSpecification.lean": "fe0765faa8197cbda560f78a1f08f462ba7c4e7253e218b68287acf6ce913ffd",
     "Common/PTX/CauseEndpointRules.lean": "9ca7c74897d994d6a1834d507e070f4557fc427b938ec5a0ade4a4e9771469db",
     "Common/PTX/CoherenceOrderSpecification.lean": "f88bb9390fcb9a210bcd4e5a003a097dd3ca2adca326ab95559e8aafa7bc363d",
     "Common/PTX/CollectiveMemoryEventInvariantRules.lean": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
@@ -250,20 +251,21 @@
     "Common/PTX/VectorMemoryWidthRules.lean": "d6e9099c80e4d336ccb3f035eaf7ab6fa73291a8eaaff63dbf4f713af744d689",
     "Docs/ADDRESS_INDEXED_MEMORY.md": "a064f89008b3376bc006d635107546be167b7b0cf420dc9cebd793c2c4947e24",
     "Docs/ALIAS_MEMORY_STRENGTH.md": "b1133f031c46a6de0a7d2e484e594546bf3757d51e7e23613841d8450d0b20ae",
+    "Docs/CAUSAL_COMMUNICATION.md": "956df2b4d2077f95c1ea428626e73de5b511a84554f3fa9cc061bf12762cbf85",
     "Docs/COMMUNICATION_CORRESPONDENCE.md": "ddf598f3242bed25fa3da4c4dea8480c4fc2f7c5c8515053cb010fb01be10804",
     "Docs/CONFLICT_CORRESPONDENCE.md": "c1f448e1ca8fb1ca23b57c063df4de036ff10cc2bd67e0e98d95a9f6d91b6d97",
-    "Docs/GOAL.md": "e0300c36bb50e6b81cdf20c8ebc86438a37a45815f1f0cdf3948f0b03cf0eae5",
+    "Docs/GOAL.md": "931d3d6e9ec0764b9e03bab2d39cab7808b6827c8a82215dbfd08205d1c0afe7",
     "Docs/INTEGER16.md": "5cf190dcf65a03a868ce227b435bfd8afc4b083ffcb7ac9d9b148f494d9a44d3",
     "Docs/ISA_MEMORY_AXIOMS.md": "0aa6e34af8caff70dfbcb90e3f7ee8f4848cd9c6299e1b19c0c8c8760966003f",
     "Docs/MEMORY_STRENGTH_COHERENCE.md": "f93a8668561f2d8d19c0d7730a8837cd429388218d16de322ba565d0a42bcd62",
     "Docs/NATIVE_PARAMETERS.md": "c185f5c69c071de01a26b21a62033fe70a023138b05d101105386dc01aada615",
-    "Docs/NEXT_PHASE.md": "159ce1bf28bf7e88d2f23daf2d1d67750d5f50c1d51389754979534b41d8fde5",
+    "Docs/NEXT_PHASE.md": "17f32fd59ff2d6cba09e357eec5ddb875b5aab6018727453070e9101d9253aeb",
     "Docs/OBSERVATION_PATHS.md": "ba9f70ce1190c63cd13f22881393ec5fb6a03fa491f4441016f360811d592041",
     "Docs/OPERATION_CAUSALITY.md": "e62f6c47375b30f2bea45b0f5038b93d9de4c1864ebb4d755215c714fbf45f1c",
     "Docs/ORDINARY_FENCES.md": "08d6c397a0cf9427ecfa70f7e90a55db37c9ee176ff68b677778049d41082681",
     "Docs/ORDINARY_PATTERNS.md": "068fc99be86ce0442704a3ec0b3f42c8cc10987087c8d4a03ad7dbe2b6807a4d",
-    "Docs/SEMANTIC_AUDIT.md": "d877ccc6ad3e029bc2b422bd7ad71da5e6a1865d450d84d73d47a2308a1c285e",
-    "Docs/STATUS.md": "d01344f62e93e873cd513e9e57c98206070c605640334b01d0f7dc9d58895bb3",
+    "Docs/SEMANTIC_AUDIT.md": "69e71bf123669181c63c5ccc5eed67252cf48b5654afe2e808e2b9406c518ff0",
+    "Docs/STATUS.md": "46d71c6d2f8a68575cc06092a7820ca10717d39fb49179964fde1a1da30e2bd6",
     "Frontend.lean": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
     "Frontend/Fence.lean": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
     "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
@@ -290,6 +292,7 @@
     "References/Integer16/compiler-reference.json": "e5adb653ec2afc2cb842d1298a7e1ee852c7623d6315610f73b9cec03d16aaa9",
     "References/Integer16/default.sass": "6c1a46538aa5995d4738032b2c142d499e3d7ff8f79e69d574c5ba3a28dae0ac",
     "References/Integer16/probe.ptx": "89ff16a14515bd5de9bc67ff012ca8a19f3887cd426443bd77e57c384dd1495e",
+    "References/ptx-causality-reference-basis.json": "a1cc1a53d9b317b4dcf332d2b9d163266eaf8449bcff029e8660d1a99f511943",
     "References/sources.lock.json": "254fb9f3ee9bb6780f0429de44588c520648333ecc17a7a5e51fe184117be02e",
     "Tests/Admission/Foundation.lean": "82bf021aee4c6f7c8398692e62500ff31f8944ffd852db2f2b65c57805aeabe9",
     "Tests/Execution/Integer16.lean": "150dd171e002f35306b2a2102ca9039c2111b3a2e58e46d1074488064513b6ba",
@@ -306,12 +309,13 @@
     "Tests/Frontend/OrdinaryDirectionalFenceSource.lean": "89fb1781791aff95d3ff559d9088c71a4f11b8ddb7cf21c9fc9b236d9b71aa38",
     "Tests/Frontend/fixtures/OrdinaryDirectionalFence.ptx": "6a11cceee44b604450de5060c82561ce437012ba14424b297ee8c22001d3d6a8",
     "Tests/MemoryModel/Applicability.lean": "c289c04bf424a05f4443dfe1d34fc2a4e5565fcba03fb02a42c12acea4fa77cd",
+    "Tests/MemoryModel/CausalCommunication.lean": "b7ac431402400fda1dba5d596850cf564eb7d424115dead43093ad29f8094e89",
     "Tests/MemoryModel/ConflictMapping.lean": "c2af28326f07302b7c9ad99df0b61f0a88ecccf8f1c38911074e1f446d2e630e",
     "Tests/MemoryModel/ObservationPaths.lean": "7f0e5aba1ba96f1e814ae60a87c68ec445a775ec6210ebb142fec151cbfd2d9b",
     "Tests/MemoryModel/OrderedMemoryPatterns.lean": "0729ae80c53d15eee2dc484d61b0c685afef5366f229683406702a5e70b5ff83",
     "Tests/MemoryModel/RaceProjection.lean": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
     "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
-    "Tests/manifest.json": "58de9ab784ebfff9057c6c87c3b201ee081ebd0dd1a6ef2eba19702fe2510ce6"
+    "Tests/manifest.json": "b4519b59762139ef3bfe182fcf6d78d8ad2c372fda1a940f854bcfe9f85295ae"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -1121,5 +1125,32 @@
     "original_runtime_admission_constraints_kernel_Pre_Post_async_changed": false,
     "source_execution_fullcandidate_Observer_existence_or_hardware_claim": false,
     "entire_observation_primitives_or_protocols_independently_certified": false
+  },
+  "per_byte_causal_facet_bundle_and_operation_projection": {
+    "sources": [
+      "Common/PTX/CausalityFacetSpecification.lean",
+      "Tests/MemoryModel/CausalCommunication.lean"
+    ],
+    "reference_basis": "References/ptx-causality-reference-basis.json",
+    "causal_bundle_iff": "PTX.Model.ByteGraph.causal_bundle_iff_facet_specification",
+    "writing_self_cause_exclusion": "PTX.Model.ByteGraph.causal_write_self_impossible",
+    "all_pair_causal_projection_iff": "PTX.Model.ByteGraph.facet_causal_compatibility_iff_operation",
+    "actual_candidate_guarantees": "PTX.Model.CandidateConstraints.facet_causality_guarantees",
+    "same_consistent_witness": "PTX.Model.Consistent.facet_causality_guarantees",
+    "covered_original_fields": [
+      "CoherenceAxiom",
+      "CausalityReadBeforeWrite",
+      "CausalityWriteBeforeRead"
+    ],
+    "positive_causal_write_comparability_retained": true,
+    "specified_physical_byte_retained": true,
+    "moral_strength_SC_RMWAtomicity_extra_premises": false,
+    "all_original_RMW_semantic_read_RF_FR_preserved": true,
+    "only_internal_FR_hidden_by_operation_projection": true,
+    "red_external_READ_or_acquire_reclassified": false,
+    "original_noMixed_global_applicability_guard_retained": true,
+    "runtime_admission_constraints_kernel_Pre_Post_async_changed": false,
+    "new_source_execution_candidate_Observer_existence_or_hardware_claim": false,
+    "complete_modern_ISA_Alloy_RMW_classification_or_protocol_certified": false
   }
 }
