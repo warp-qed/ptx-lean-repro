@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T00:33:40.856660+00:00",
+  "checked_at_utc": "2026-12-08T00:43:39.888299+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Pinned PTX9.4 Table20/8.4.2/8.5 supported strong memory qualifiers,volatile system scope and participating GPU scope sets independently expanded and iff current effectiveScope/includesParticipant;malformed strong qualifier needs existing attribute wellFormedness to provide a scope. Memory moral-strength first clause expanded into po or mutual explicit strong scopes,same proxy/complete virtual intervals retained. Original4coherence fields jointly iff per-physical-byte strict order/source typing/initial minimality/strong write comparability/causal direction/racy write exclusion. co source typing derives equivalence of arbitrary competing-operation exclusion to literal write/write exclusion. SAME CandidateConstraints/unifiedConsistent supplies per-byte specification under ORIGINAL mixed-size guard. No unindexed union-co order,physical complete-location/virtual-alias proxy equivalence,full communication/RMW encoding or full protocol/ISA certification claimed. No runtime,admission,22constraints,KernelPTX/Pre/Post or async semantics change. All11portable/composition+native certificate closures unchanged;positive exact-source artifacts reused,current all-project Audit passed. Frontend23case closures unchanged,not replayed;no new async program,Observer output/existence,coldcheck_all or GPU/compiler run. Complete forms/protocol/native-history reproduction remains incomplete."
+  "current_verification_scope": "Pinned PTX9.4 8.9.7 communication forms independently typed at read/write data-facet vertices;projection retains selfRF/selfco and hides only internalFR. Original communication iff typed projection under SAME existing rf/co endpoint constraints;actual operation legality proves every omitted edge internal to genuineRMW,no newmixedguard/Pre. Table20 red is not READ:under original coherence comparability,RMWAtomicity andSC,morally-strong RF intoRMW andFR outofRMW imply forwardco;internalredread edges are redundant withWWco. Current communication iff explicitTable20typed communication only in strongpairs under those originalmemorylaws. SAME acceptedCandidateConstraints/Consistent supplies all premises with ORIGINAL mixed-size guard forTable20result. No replacementofSC/no independentwholemodel equivalenceclaimed;non-strongcommunication,physicalcomplete/aliasproxy andremainingprotocols pending. Runtime,admission,22constraints,all10KernelPTX/Pre/Post,MoE andasyncsemantics unchanged. All11portable/composition+native closures unchanged,positiveexact-source artifactsreused,currentwholeprojectAuditpassed. Frontend23cases/importclosures unchanged,notreplayed;no newasyncprogram/Observeroutput/existence/coldcheck_all/GPUcompiler. Fullmodel remainsincomplete."
 }

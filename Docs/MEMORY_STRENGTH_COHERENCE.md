@@ -48,6 +48,6 @@ CandidateConstraints.isa_per_byte_coherence_guarantees 由同一个已接受候�
 
 [§8.2.1](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#overlap)按虚拟地址交集定义操作 overlap，并用物理位置描述完整重叠。[§8.6](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#proxies)要求不同虚拟别名通过 proxy fence 建立顺序。当前完整区间条件使用相同虚拟区间；本次作用域比较保留它，未证明任意 Layout 下它与物理完整位置、alias proxy 的整体条件双向等价。
 
-coherence 比较保留逐字节索引，未把不同字节的 co 合并为一个无索引操作顺序。完整通信编码、RMW 读写身份合并、alias/proxy 与同步/完成协议的独立 ISA 对应仍待核对。
+coherence 比较保留逐字节索引，未把不同字节的 co 合并为一个无索引操作顺序。通信分量投影、合法 RMW 内部 FR 及原法则下 red 的 Table20 分类已有[比较](COMMUNICATION_CORRESPONDENCE.md)；独立完整通信语义、alias/proxy 与同步/完成协议的 ISA 对应仍待核对。
 
 本次没有更改解释器、准入、22项候选约束、原10个 Kernel PTX/Pre/Post、MoE 组合或异步语义。实际检查与来源闭包复用范围以 [validation.json](../validation.json) 为准；完整模型和整体语义可信性标志仍为 false。

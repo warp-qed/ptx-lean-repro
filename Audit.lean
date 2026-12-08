@@ -1,3 +1,6 @@
+import Common.PTX.CommunicationOperationSpecification
+import Common.PTX.RMWCommunicationRules
+import Common.PTX.CommunicationFacetSpecification
 import Common.PTX.CoherenceOrderSpecification
 import Common.PTX.MemoryStrengthSpecification
 import Common.PTX.SCPerLocationAxiomSpecification

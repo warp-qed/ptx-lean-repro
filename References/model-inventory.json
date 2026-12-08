@@ -30,6 +30,9 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.CommunicationOperationSpecification",
+        "Common.PTX.RMWCommunicationRules",
+        "Common.PTX.CommunicationFacetSpecification",
         "Common.PTX.CoherenceOrderSpecification",
         "Common.PTX.MemoryStrengthSpecification",
         "Common.PTX.SCPerLocationAxiomSpecification",
@@ -1489,7 +1492,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "6a609d758ee24a87bb234c317747e698cec77a38766be098c249535f28c82873",
+      "source_sha256": "3c69816c1d6f36a8e550e27d4366118f4d5e82b0ed647a22cf58c1432bc3d6b8",
       "runtime_root_reachable": false
     },
     {
@@ -2232,6 +2235,25 @@
       ],
       "source_sha256": "64c0f73806f7ce6e8a9d5158e6bfdab09dc5609379935afdc229f34584e999ac",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.CommunicationFacetSpecification",
+      "path": "Common/PTX/CommunicationFacetSpecification.lean",
+      "imports": [
+        "Common.PTX.CoherenceOrderSpecification"
+      ],
+      "source_sha256": "e56220bb6fbdcc8e44dd9dd1b8e510fc27582cfd30362e7d21f105b8fe86ed22",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.CommunicationOperationSpecification",
+      "path": "Common/PTX/CommunicationOperationSpecification.lean",
+      "imports": [
+        "Common.PTX.RMWCommunicationRules",
+        "Common.PTX.SCPerLocationAxiomSpecification"
+      ],
+      "source_sha256": "ca487f9efaa8a3b9fc34f1290c01b3e638a8dbee1d3281b6a29b6de8f71f1717",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.Completion",
@@ -3376,6 +3398,15 @@
       ],
       "source_sha256": "3afe23b54fdc3b5bb306784060fdccd4acc24009cb969d2dd14c52bf1fc6a117",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.RMWCommunicationRules",
+      "path": "Common/PTX/RMWCommunicationRules.lean",
+      "imports": [
+        "Common.PTX.CommunicationFacetSpecification"
+      ],
+      "source_sha256": "d9a45c5d60070cb3b4591c14f36f1f062f238d6bce60256535df28122731dc57",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.RaceSpecification",

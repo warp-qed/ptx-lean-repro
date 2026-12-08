@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_pinned_ISA_memory_strength_scope_and_per_byte_coherence_correspondence",
+  "status": "passed_typed_communication_projection_and_strong_reduction_Table20_correspondence",
   "host": "hina",
-  "checked_at_utc": "2026-12-08T00:33:40.856660+00:00",
-  "scope": "Pinned PTX9.4 Table20/8.4.2/8.5 supported strong memory qualifiers,volatile system scope and participating GPU scope sets independently expanded and iff current effectiveScope/includesParticipant;malformed strong qualifier needs existing attribute wellFormedness to provide a scope. Memory moral-strength first clause expanded into po or mutual explicit strong scopes,same proxy/complete virtual intervals retained. Original4coherence fields jointly iff per-physical-byte strict order/source typing/initial minimality/strong write comparability/causal direction/racy write exclusion. co source typing derives equivalence of arbitrary competing-operation exclusion to literal write/write exclusion. SAME CandidateConstraints/unifiedConsistent supplies per-byte specification under ORIGINAL mixed-size guard. No unindexed union-co order,physical complete-location/virtual-alias proxy equivalence,full communication/RMW encoding or full protocol/ISA certification claimed. No runtime,admission,22constraints,KernelPTX/Pre/Post or async semantics change. All11portable/composition+native certificate closures unchanged;positive exact-source artifacts reused,current all-project Audit passed. Frontend23case closures unchanged,not replayed;no new async program,Observer output/existence,coldcheck_all or GPU/compiler run. Complete forms/protocol/native-history reproduction remains incomplete.",
+  "checked_at_utc": "2026-12-08T00:43:39.888299+00:00",
+  "scope": "Pinned PTX9.4 8.9.7 communication forms independently typed at read/write data-facet vertices;projection retains selfRF/selfco and hides only internalFR. Original communication iff typed projection under SAME existing rf/co endpoint constraints;actual operation legality proves every omitted edge internal to genuineRMW,no newmixedguard/Pre. Table20 red is not READ:under original coherence comparability,RMWAtomicity andSC,morally-strong RF intoRMW andFR outofRMW imply forwardco;internalredread edges are redundant withWWco. Current communication iff explicitTable20typed communication only in strongpairs under those originalmemorylaws. SAME acceptedCandidateConstraints/Consistent supplies all premises with ORIGINAL mixed-size guard forTable20result. No replacementofSC/no independentwholemodel equivalenceclaimed;non-strongcommunication,physicalcomplete/aliasproxy andremainingprotocols pending. Runtime,admission,22constraints,all10KernelPTX/Pre/Post,MoE andasyncsemantics unchanged. All11portable/composition+native closures unchanged,positiveexact-source artifactsreused,currentwholeprojectAuditpassed. Frontend23cases/importclosures unchanged,notreplayed;no newasyncprogram/Observeroutput/existence/coldcheck_all/GPUcompiler. Fullmodel remainsincomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 25317,
+    "project_theorems_axiom_audited": 25341,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,12 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Common/PTX/CoherenceOrderSpecification.lean",
+      "Common/PTX/CommunicationFacetSpecification.lean",
+      "Common/PTX/RMWCommunicationRules.lean",
+      "Common/PTX/CommunicationOperationSpecification.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1499,
+    "verified_exact_source_modules_reused": 1500,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,10 +37,11 @@
       "scope": "shared project-only transient user slice, all proof stages combined"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/MemoryStrengthSpecification.lean",
-      "Common/PTX/CoherenceOrderSpecification.lean"
+      "Common/PTX/CommunicationFacetSpecification.lean",
+      "Common/PTX/RMWCommunicationRules.lean",
+      "Common/PTX/CommunicationOperationSpecification.lean"
     ],
-    "affected_dependency_check": "Supported strong memory qualifier/scope membership and per-byte coherence bundle iff and same-candidate guarantees checked;current all-project Audit replayed. Original10Kernel+actualMoE/native and frontend closures unchanged,not freshly recompiled or rerun."
+    "affected_dependency_check": "Typed facet/operation communication projection and omitted internalRMW FR;strong RF/FR coherence direction and red/Table20 correspondence under originalmemorylaws;SAME candidate APIs checked. Current wholeproject Audit replayed,original Kernel/composition/native/frontend closures unchanged,not freshly recompiled/rerun."
   },
   "frontend": {
     "status": "passed",
@@ -168,7 +171,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "6a609d758ee24a87bb234c317747e698cec77a38766be098c249535f28c82873",
+    "Audit.lean": "3c69816c1d6f36a8e550e27d4366118f4d5e82b0ed647a22cf58c1432bc3d6b8",
     "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean": "bc7706f42fe5be01c240747e0e13afa484b188b3edd25612a942218bf03ae74f",
     "Common/PTX/ActualOperationCausalityCorrespondence.lean": "7d44eebf2d3d73b2ea47cc51259e710400ec25d545d9951e21ca43d58b00eba7",
     "Common/PTX/ActualRaceCoherenceCorrespondence.lean": "7dbd65fb32faca9284ccbd9cf583c05605d4802e40a381c986c99e19ffef601e",
@@ -190,6 +193,8 @@
     "Common/PTX/CollectiveMemoryEventInvariantRules.lean": "b8fa3a4b7cadadc553c3e271059a0939140d3e227c9f33c9f5c42a5ed73d6d2b",
     "Common/PTX/CollectiveMemoryWidthRules.lean": "8757b36ea265d3f7a5c0c5d2827ae4f87885786090244ac712121eabcc697f80",
     "Common/PTX/CollectiveProxyEventRules.lean": "d01ae3a38fe6f0f0892f94c82686a04bebd06075a8cd04efdb2d535a2592f435",
+    "Common/PTX/CommunicationFacetSpecification.lean": "e56220bb6fbdcc8e44dd9dd1b8e510fc27582cfd30362e7d21f105b8fe86ed22",
+    "Common/PTX/CommunicationOperationSpecification.lean": "ca487f9efaa8a3b9fc34f1290c01b3e638a8dbee1d3281b6a29b6de8f71f1717",
     "Common/PTX/ConflictEventRules.lean": "b6707898443789785778d47898307b2661592b31751acb5c22ba29603fa4b5a2",
     "Common/PTX/ConflictSpecification.lean": "55469d76694f468c7e30052709ec2c1d088a35d2fe8f50d460624f372dc097d7",
     "Common/PTX/ControlMemoryEventInvariantRules.lean": "6b62ecf3e33d131bb1c2d08fe0d55d4c2d4634c111dfbb235f5e571c12ccd4cc",
@@ -217,6 +222,7 @@
     "Common/PTX/OrdinaryFenceEventRules.lean": "1ae2d730ec183ded073ccad75530c96df91039025fdbb2095a3cb4b974544fa9",
     "Common/PTX/OrdinaryRaceCorrespondence.lean": "43fe70a47f6cf484704849d4041ba35fba2779c53a5dbe886c717c322d4c25b7",
     "Common/PTX/ProxyFenceSeparationRules.lean": "642fb6ec98661ceef445af1b59d67ad4fdf52018e2363a99e6dabef5f003a7f1",
+    "Common/PTX/RMWCommunicationRules.lean": "d9a45c5d60070cb3b4591c14f36f1f062f238d6bce60256535df28122731dc57",
     "Common/PTX/RaceSpecification.lean": "79fc275144a9ba0598cb43e532229ebb8a2c257e04cce2acd4fbb947e99f903e",
     "Common/PTX/ReadValueSpecification.lean": "30ac435accbfb4c36db46d26e33188d5d5bce61e6ff911a15c673b2456d526bc",
     "Common/PTX/RegisterMemory.lean": "7f48d083702916cc8ecc0f6a331c4b47026c46e229552d96ac992eeab2f4ecc6",
@@ -238,16 +244,17 @@
     "Common/PTX/VectorMemory.lean": "4bc798d5507aa5d737bdad78bb7f3157f383ec8adbf332c22ed96544c9f6392e",
     "Common/PTX/VectorMemoryWidthRules.lean": "d6e9099c80e4d336ccb3f035eaf7ab6fa73291a8eaaff63dbf4f713af744d689",
     "Docs/ADDRESS_INDEXED_MEMORY.md": "a064f89008b3376bc006d635107546be167b7b0cf420dc9cebd793c2c4947e24",
+    "Docs/COMMUNICATION_CORRESPONDENCE.md": "f1af9499c5135b0ceb24b5aef26b8fa6ab08bb008bfa94cac841710ca05ddbb0",
     "Docs/CONFLICT_CORRESPONDENCE.md": "c1f448e1ca8fb1ca23b57c063df4de036ff10cc2bd67e0e98d95a9f6d91b6d97",
-    "Docs/GOAL.md": "b914684ae0c2086450469fd114e2e34d5bb88bd8af23551b51fed89dbc20b184",
+    "Docs/GOAL.md": "98c05ee611d3a9cdb366e6c500aa31725b488ae28fbf3be9cc02c65304c8432a",
     "Docs/INTEGER16.md": "82159e4d340d4743ad6a1401caa8b5f8a9c0a33e8f38effa2bd626e2187a8ec0",
     "Docs/ISA_MEMORY_AXIOMS.md": "6a777cd73175b12539d298682d4b2ff68d2122e2ddb7407ce450d002ddcb144c",
-    "Docs/MEMORY_STRENGTH_COHERENCE.md": "be41088a896651872bf839848e1888c7324419ee1b7c07c64fbeecbd981dd7c4",
-    "Docs/NEXT_PHASE.md": "fab5c503fdcd407f760a9b69d2cdfaea0e73b6620b0f95082a2ca39c222089e8",
+    "Docs/MEMORY_STRENGTH_COHERENCE.md": "c213212f879faaf663e394273296b2ea8e780c166558af502b84e6eb8d0346a1",
+    "Docs/NEXT_PHASE.md": "b2612e3e2236d170eb948e1d5e5573ac68cbfd4ee349827658d4aa268cb07043",
     "Docs/OPERATION_CAUSALITY.md": "e62f6c47375b30f2bea45b0f5038b93d9de4c1864ebb4d755215c714fbf45f1c",
     "Docs/ORDINARY_FENCES.md": "08d6c397a0cf9427ecfa70f7e90a55db37c9ee176ff68b677778049d41082681",
-    "Docs/SEMANTIC_AUDIT.md": "fc493ff041c1ad4e6c980885f65420ad74dc3682c98054fb22deb5def8610902",
-    "Docs/STATUS.md": "732802059df50616a7d0832487ddef8f98c1b393f6d3c061aa51209526a00d2f",
+    "Docs/SEMANTIC_AUDIT.md": "ff0b6e745e792047cda028328aa01070efe35915b95a6637f146f6b78ca58f57",
+    "Docs/STATUS.md": "76aeda939dd6517073f8ef113ce32d00b106a21191c0ea33e6b00b9c959b9241",
     "Frontend.lean": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
     "Frontend/Fence.lean": "4c7610bbcc9687125f06bffb960470262871d37c6b64cc0f1a8eaed850d20b74",
     "Frontend/Matrix.lean": "9da1db6cee237360ac3d129dd6dcf31f75e682105bec263edf79e192b50c625b",
@@ -835,6 +842,33 @@
     "complete_communication_RMW_identity_encoding_certified": false,
     "scope": "Supported memory qualifier/scopes and original four coherence fields in paper per-byte representation;not full independent primitive/protocol/ISA certification.",
     "runtime_admission_constraints_Kernel_Pre_Post_or_async_changed": false,
+    "new_async_program_Observer_output_or_existence_witness": false
+  },
+  "typed_communication_and_Table20_correspondence": {
+    "sources": [
+      "Common/PTX/CommunicationFacetSpecification.lean",
+      "Common/PTX/RMWCommunicationRules.lean",
+      "Common/PTX/CommunicationOperationSpecification.lean"
+    ],
+    "fixed_reference": "PTX ISA9.4/CUDA13.4.2 8.9.7 andTable20",
+    "typed_projection_iff": "PTX.Model.ByteGraph.communication_iff_typed_facet_projection",
+    "only_internal_rmw_omitted": "PTX.Model.ByteGraph.communication_projection_omits_only_internal_rmw",
+    "rf_into_rmw_co_direction": "PTX.Model.ByteGraph.reads_from_into_rmw_implies_co",
+    "fr_outof_rmw_co_direction": "PTX.Model.ByteGraph.from_read_out_of_rmw_implies_co",
+    "table20_strong_pair_iff": "PTX.Model.ByteGraph.strong_communication_iff_table20",
+    "same_candidate_projection": "PTX.Model.CandidateConstraints.communication_facet_correspondence",
+    "same_candidate_table20": "PTX.Model.CandidateConstraints.table20_communication_correspondence",
+    "same_unified_consistent": "PTX.Model.Consistent.communication_correspondence",
+    "projection_requires_existing_endpoint_typing_only": true,
+    "omitted_edge_legality_derived_from_actual_interpreter": true,
+    "table20_result_restricted_to_morally_strong_pairs": true,
+    "table20_result_uses_existing_comparability_RMWAtomicity_SC": true,
+    "table20_only_SC_constraint_equivalence_claimed": false,
+    "self_rf_co_preserved": true,
+    "red_internal_data_reads_preserved": true,
+    "original_mixed_size_guard_preserved": true,
+    "complete_physical_location_alias_proxy_and_nonstrong_communication_certified": false,
+    "runtime_admission_constraints_Kernel_Pre_Post_async_changed": false,
     "new_async_program_Observer_output_or_existence_witness": false
   }
 }
