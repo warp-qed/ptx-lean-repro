@@ -421,6 +421,30 @@
       "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
       "theorem": "later_pattern_period_has_same_complete_address_function",
       "scope": "ALLstart/offset words:encodedrepresentative agreeswithalignedsourceoriginabovefirstperiod;relativepatternmath,not fullcandidate."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/Integer16Operations.lean",
+      "theorem": "retained_high_product_observes_extra_operand_bits",
+      "scope": "Actual unified run:retained physical131070 operands yield nominal mul.hi16 result65528;fixed-PC model profile,not hardware conformance or full candidate."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/Integer16Operations.lean",
+      "theorem": "normalized_high_product_uses_nominal_operands",
+      "scope": "Same actual program normalizing only the high-product inputs yields65532;producer precision and output policy otherwise retained."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/Integer16Operations.lean",
+      "theorem": "retained_equality_observes_extra_operand_bits",
+      "scope": "Actual promoted equality sees retained physical65536 despite nominal zero;fixed-PC model-profile boundary."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/Integer16Operations.lean",
+      "theorem": "normalized_equality_uses_nominal_operands",
+      "scope": "Same actual program normalizing only the comparison inputs restores nominal equality;arbitrary geometry/thread/memory/Oracle."
     }
   ],
   "complete_litmus_coverage_certified": false,

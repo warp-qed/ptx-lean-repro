@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Canonical-input nominal16-bit product/shift/comparison correspondence and actual scalar writeback;not complete machine-specific containment.",
+  "ISA": {
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+    "version": "9.4",
+    "sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed",
+    "sections": {
+      "9.6.1": "machine-specific-semantics-of-16-bit-code",
+      "9.7.1.3": "integer-arithmetic-instructions-mul",
+      "9.7.7.2": "comparison-and-selection-instructions-setp",
+      "9.7.9.8": "logic-and-shift-instructions-shl",
+      "9.7.9.9": "logic-and-shift-instructions-shr"
+    }
+  },
+  "normative_distinctions": [
+    "The ISA permits machine-specific16-bit promotion and observable extra precision.",
+    "Nominal mul mode widths and high-product extraction are distinguished from promoted physical width.",
+    "Shift count operand is32-bit and nominal shifts clamp to declared width.",
+    "Signed and unsigned comparison orders differ;bit-size setp is restricted to eq/ne by existing admission."
+  ],
+  "proof_sources": [
+    "Common/PTX/Integer16OperationCorrespondence.lean",
+    "Common/PTX/Integer16ExecutionCorrespondence.lean"
+  ],
+  "boundary_program_source": "Tests/Execution/Integer16Operations.lean",
+  "runtime_changed": false,
+  "kernel_Pre_strengthened": false,
+  "complete_hardware_profile_or_machine_specific_behavior_containment": false,
+  "full_model_complete": false
+}

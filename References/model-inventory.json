@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.Integer16ExecutionCorrespondence",
+        "Tests.Execution.Integer16Operations",
         "Common.PTX.WgmmaCanonicalSpecification",
         "Common.PTX.WgmmaPatternPhaseRules",
         "Tests.MemoryModel.WgmmaPatternPhase",
@@ -1508,7 +1510,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "ef356459c91fc40d4d2db74dedf51d9359580c823d4fe7a971cafae204a217c1",
+      "source_sha256": "561f2280db4b76929baefd24a02e9953c5ec3d9636f0a67ee296d74ed32387ae",
       "runtime_root_reachable": false
     },
     {
@@ -2671,6 +2673,15 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.Integer16ExecutionCorrespondence",
+      "path": "Common/PTX/Integer16ExecutionCorrespondence.lean",
+      "imports": [
+        "Common.PTX.Integer16OperationCorrespondence"
+      ],
+      "source_sha256": "966431161cf986d961662bc13da711d0280925d93f56d0dc101ade04dfe2b451",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.Integer16FrameRules",
       "path": "Common/PTX/Integer16FrameRules.lean",
       "imports": [
@@ -2687,6 +2698,15 @@
         "Common.PTX.Integer16FrameRules"
       ],
       "source_sha256": "3627b492d19a6d0fb772b99b57e54c7ff894b7d1cab64b584f8aa3a605747ef5",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.Integer16OperationCorrespondence",
+      "path": "Common/PTX/Integer16OperationCorrespondence.lean",
+      "imports": [
+        "Common.PTX.Integer16MaskingRules"
+      ],
+      "source_sha256": "1888ce76149aefa0383d2cdba5a48efff063cb0477d2d7858e2ce0d038ae8eb2",
       "runtime_root_reachable": false
     },
     {
@@ -15412,6 +15432,15 @@
         "Common.PTX.Integer16MaskingRules"
       ],
       "source_sha256": "176534f57a1dc8fcb32fcabd8ab9001d155b85afaaf9613c3c207dce751f76f3",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.Integer16Operations",
+      "path": "Tests/Execution/Integer16Operations.lean",
+      "imports": [
+        "Tests.Execution.Integer16"
+      ],
+      "source_sha256": "224b020d7c16d35a1c13c65c5ecbe2783b762f433e4fb053c3ab0493c0f57b19",
       "runtime_root_reachable": false
     },
     {

@@ -123,7 +123,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-08T03:57:35.590284+00:00",
+  "checked_at_utc": "2026-12-08T04:23:03.298717+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "current_verification_scope": "The pinned PTX9.4 canonical eight-row CuTe table is represented as mixed-radix coordinate axes in ELEMENT units. For every represented1/2/4-byte element size,major,swizzle mode,arbitrary coordinate and element stride,the table offset multiplied by element bytes equals the existing canonical BYTE offset. Actual14bit descriptor offsets decode in16byte units without overflow;the same literal coordinate table reaches wgmmaOperandByteAddress with original start/full base/permutation. Ordinary kernel-checked proofs introduce no new axioms or Kernel Pre. Runtime/admission/22constraints/10KernelPTXPrePost/actualMoE/async unchanged;13certificate sourceclosures unchanged and successful exact artifacts reused. New module,whole-project axiom Audit and source-only gate passed. Existing23frontend closures unchanged,not replayed. This is pre-swizzle coordinate/unit correspondence,not new dtype support,full rawdescriptor legality,nonzero-base producer-layout/hardware or full-model certification. No cold check_all build."
+  "current_verification_scope": "Canonical-input16-bit operation correspondence checked for arbitrary signed/unsigned operands:all three mul modes preserve their declared16/32bit destination widths,declared-clamp shifts match for every u32 count,and all six integer comparisons preserve values/order. Actual evalScalar success bridges establish the destination nominal result for arbitrary producer backing,output-normalization choice and Oracle under the selected static-PC input-normalization flags;setp bridge covers no additional Boolean combine or second destination. Two independent actual unified-run programs demonstrate retained-versus-normalized mul.hi/equality boundaries. No runtime,profile,admission,22constraints,original10KernelPrePost,actualMoE orasync changes;all13original certificate sourceclosures unchanged and exact successful artifacts reused. New proof/test modules,whole-project axiom Audit andsource-only gate passed. Existing23frontend closures unchanged,not replayed. No coldcheck_all,hardware/compiler equivalence,all-profile behavior containment orfull-model completion claim."
 }

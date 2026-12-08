@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_wgmma_literal_canonical_coordinate_and_descriptor_byte_units",
+  "status": "passed_integer16_canonical_operation_and_actual_scalar_writeback_correspondence",
   "host": "hina",
-  "checked_at_utc": "2026-12-08T03:57:35.590284+00:00",
-  "scope": "The pinned PTX9.4 canonical eight-row CuTe table is represented as mixed-radix coordinate axes in ELEMENT units. For every represented1/2/4-byte element size,major,swizzle mode,arbitrary coordinate and element stride,the table offset multiplied by element bytes equals the existing canonical BYTE offset. Actual14bit descriptor offsets decode in16byte units without overflow;the same literal coordinate table reaches wgmmaOperandByteAddress with original start/full base/permutation. Ordinary kernel-checked proofs introduce no new axioms or Kernel Pre. Runtime/admission/22constraints/10KernelPTXPrePost/actualMoE/async unchanged;13certificate sourceclosures unchanged and successful exact artifacts reused. New module,whole-project axiom Audit and source-only gate passed. Existing23frontend closures unchanged,not replayed. This is pre-swizzle coordinate/unit correspondence,not new dtype support,full rawdescriptor legality,nonzero-base producer-layout/hardware or full-model certification. No cold check_all build.",
+  "checked_at_utc": "2026-12-08T04:23:03.298717+00:00",
+  "scope": "Canonical-input16-bit operation correspondence checked for arbitrary signed/unsigned operands:all three mul modes preserve their declared16/32bit destination widths,declared-clamp shifts match for every u32 count,and all six integer comparisons preserve values/order. Actual evalScalar success bridges establish the destination nominal result for arbitrary producer backing,output-normalization choice and Oracle under the selected static-PC input-normalization flags;setp bridge covers no additional Boolean combine or second destination. Two independent actual unified-run programs demonstrate retained-versus-normalized mul.hi/equality boundaries. No runtime,profile,admission,22constraints,original10KernelPrePost,actualMoE orasync changes;all13original certificate sourceclosures unchanged and exact successful artifacts reused. New proof/test modules,whole-project axiom Audit andsource-only gate passed. Existing23frontend closures unchanged,not replayed. No coldcheck_all,hardware/compiler equivalence,all-profile behavior containment orfull-model completion claim.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_theorems_axiom_audited": 25766,
+    "project_theorems_axiom_audited": 25885,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -20,10 +20,9 @@
     ],
     "artifact_policy": "only successful exact-transitive-source-closure artifacts reused",
     "fresh_compiled_modules": [
-      "Common/PTX/WgmmaCanonicalSpecification.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1519,
+    "verified_exact_source_modules_reused": 1523,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,9 +34,11 @@
       "scope": "shared project-only slice, aggregate20CPU/200GiB; default10workers with2Lean threads; high-memory certificate route replaced with direct proofs"
     },
     "targeted_current_proof_sources_checked": [
-      "Common/PTX/WgmmaCanonicalSpecification.lean"
+      "Common/PTX/Integer16OperationCorrespondence.lean",
+      "Common/PTX/Integer16ExecutionCorrespondence.lean",
+      "Tests/Execution/Integer16Operations.lean"
     ],
-    "affected_dependency_check": "Literal ISA canonical coordinate table,byte-unit and actual descriptor/address correspondence checked;current whole-project Audit passed. Original13certificate/23frontend closures unchanged,not freshly compiled/replayed."
+    "affected_dependency_check": "Canonical16bit product/shift/comparison equations and actual scalar-writeback bridges checked;two independent run programs show precision boundaries;current whole-project Audit passed. Original13certificate/23frontend closures unchanged,not freshly compiled/replayed."
   },
   "frontend": {
     "status": "passed",
@@ -171,7 +172,7 @@
     "timeout_seconds_per_module": 1800
   },
   "source_sha256": {
-    "Audit.lean": "ef356459c91fc40d4d2db74dedf51d9359580c823d4fe7a971cafae204a217c1",
+    "Audit.lean": "561f2280db4b76929baefd24a02e9953c5ec3d9636f0a67ee296d74ed32387ae",
     "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean": "bc7706f42fe5be01c240747e0e13afa484b188b3edd25612a942218bf03ae74f",
     "Common/PTX/ActualOperationCausalityCorrespondence.lean": "7d44eebf2d3d73b2ea47cc51259e710400ec25d545d9951e21ca43d58b00eba7",
     "Common/PTX/ActualRaceCoherenceCorrespondence.lean": "7dbd65fb32faca9284ccbd9cf583c05605d4802e40a381c986c99e19ffef601e",
@@ -207,8 +208,10 @@
     "Common/PTX/GraphMemoryEventInvariantRules.lean": "19e873d936023ac57488d05dd248554f54fc22cba8b04c4b206e14780b7d57a3",
     "Common/PTX/GraphMemoryWidthRules.lean": "1a8321bb5a16f1e358a24df1765d88bba67f3f1174d9b4c6ee34388b1aa085ef",
     "Common/PTX/GraphProxyEventRules.lean": "26d980bfe78995d04f75b20c226c1d3d6c3d103ae10a6bff744e1d3c55a65179",
+    "Common/PTX/Integer16ExecutionCorrespondence.lean": "966431161cf986d961662bc13da711d0280925d93f56d0dc101ade04dfe2b451",
     "Common/PTX/Integer16FrameRules.lean": "49808dad4f23f6602748e54b05b29639dfac1236aef1dda09b3ed3ae56d8105a",
     "Common/PTX/Integer16MaskingRules.lean": "3627b492d19a6d0fb772b99b57e54c7ff894b7d1cab64b584f8aa3a605747ef5",
+    "Common/PTX/Integer16OperationCorrespondence.lean": "1888ce76149aefa0383d2cdba5a48efff063cb0477d2d7858e2ce0d038ae8eb2",
     "Common/PTX/LdMatrixDataRules.lean": "ababd72e08777b29faa68e0df3e146c9439138f333f43ae744595b283ef2429e",
     "Common/PTX/LdMatrixMachine.lean": "60613981dc3ef4c234bc353e386646f5c91c4fa47c30d3a2655476051526c38a",
     "Common/PTX/MBarrierEffectIncomingRules.lean": "2006c94a2854d0a68d6899cfa12d9cf0a4a44937c3c17134330771cf15f4fdd0",
@@ -256,18 +259,20 @@
     "Docs/CAUSAL_COMMUNICATION.md": "956df2b4d2077f95c1ea428626e73de5b511a84554f3fa9cc061bf12762cbf85",
     "Docs/COMMUNICATION_CORRESPONDENCE.md": "ddf598f3242bed25fa3da4c4dea8480c4fc2f7c5c8515053cb010fb01be10804",
     "Docs/CONFLICT_CORRESPONDENCE.md": "c1f448e1ca8fb1ca23b57c063df4de036ff10cc2bd67e0e98d95a9f6d91b6d97",
-    "Docs/GOAL.md": "f97dfb41f57520212f02a9f41f534b5b7af7c8cc341dfc647be1d8193983746e",
-    "Docs/INTEGER16.md": "5cf190dcf65a03a868ce227b435bfd8afc4b083ffcb7ac9d9b148f494d9a44d3",
+    "Docs/GOAL.md": "5010e864430de8d049c3e337eef4dec610a1996d6615ef4e63f0df94718ad100",
+    "Docs/INSTRUCTION_COVERAGE.md": "3adf0b75274d9301b61ba6e2efb2253721827f8a346ea0cdcd90fb53be9a6bb1",
+    "Docs/INTEGER16.md": "d81fcaf137c444d79950f173e414346e48c1b794fa1e3c875f36b734607285cb",
     "Docs/ISA_MEMORY_AXIOMS.md": "0aa6e34af8caff70dfbcb90e3f7ee8f4848cd9c6299e1b19c0c8c8760966003f",
     "Docs/MEMORY_STRENGTH_COHERENCE.md": "f93a8668561f2d8d19c0d7730a8837cd429388218d16de322ba565d0a42bcd62",
     "Docs/NATIVE_PARAMETERS.md": "c185f5c69c071de01a26b21a62033fe70a023138b05d101105386dc01aada615",
-    "Docs/NEXT_PHASE.md": "2e1c8531ef6a5f67a4df1bd591ebc181cf480ca2240838c3c212ffee3aaf46e1",
+    "Docs/NEXT_PHASE.md": "b7be509c9626131ea66914a2ee3fcaf128f763195fb2e09d443f1334b7b07404",
     "Docs/OBSERVATION_PATHS.md": "ba9f70ce1190c63cd13f22881393ec5fb6a03fa491f4441016f360811d592041",
     "Docs/OPERATION_CAUSALITY.md": "e62f6c47375b30f2bea45b0f5038b93d9de4c1864ebb4d755215c714fbf45f1c",
     "Docs/ORDINARY_FENCES.md": "08d6c397a0cf9427ecfa70f7e90a55db37c9ee176ff68b677778049d41082681",
     "Docs/ORDINARY_PATTERNS.md": "068fc99be86ce0442704a3ec0b3f42c8cc10987087c8d4a03ad7dbe2b6807a4d",
-    "Docs/SEMANTIC_AUDIT.md": "1eb00e0a866d8d196f2f2cb65fc0a6d342a58a6b091cedb6db040fd6723b3537",
-    "Docs/STATUS.md": "c00684667dcaf9dd930c666a371ab0bc250b0bf01f9f3a5b508d10322b205985",
+    "Docs/PAPER_MAPPING.md": "9118c6c47f3aa838c9f6ae9015bac29846d9301d7dd2e2f4790c50f055340385",
+    "Docs/SEMANTIC_AUDIT.md": "0bc5d62a2dc652f8a2af41421e173d0e9ab6257d897db3dccf7df5f16e99ef8e",
+    "Docs/STATUS.md": "040d8fd533e96f4641e1777258c914123d431e75aa75868000d943f97b8f9c39",
     "Docs/WGMMA_CANONICAL_LAYOUT.md": "a79a96a51fa7a0b991979e619ec440eb1a679557ff4da521c4783344368928f3",
     "Docs/WGMMA_PATTERN_PHASE.md": "8fbe8eaff9d2d5fc5654d06464cd62a0bd5b8ae9d7e704ee053996357e0d5b97",
     "Frontend.lean": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
@@ -296,12 +301,14 @@
     "References/Integer16/compiler-reference.json": "e5adb653ec2afc2cb842d1298a7e1ee852c7623d6315610f73b9cec03d16aaa9",
     "References/Integer16/default.sass": "6c1a46538aa5995d4738032b2c142d499e3d7ff8f79e69d574c5ba3a28dae0ac",
     "References/Integer16/probe.ptx": "89ff16a14515bd5de9bc67ff012ca8a19f3887cd426443bd77e57c384dd1495e",
+    "References/integer16-operation-reference-basis.json": "bde82a3626318eacb489df532ea489ec18a19fca553adb23959e480ceacbf916",
     "References/ptx-causality-reference-basis.json": "a1cc1a53d9b317b4dcf332d2b9d163266eaf8449bcff029e8660d1a99f511943",
     "References/sources.lock.json": "254fb9f3ee9bb6780f0429de44588c520648333ecc17a7a5e51fe184117be02e",
     "References/wgmma-pattern-reference-basis.json": "7651fa5d4ca07e29478962ef8e1642bd858838f9a28c607e43f819cb458078bc",
     "Tests/Admission/Foundation.lean": "82bf021aee4c6f7c8398692e62500ff31f8944ffd852db2f2b65c57805aeabe9",
     "Tests/Execution/Integer16.lean": "150dd171e002f35306b2a2102ca9039c2111b3a2e58e46d1074488064513b6ba",
     "Tests/Execution/Integer16Masking.lean": "176534f57a1dc8fcb32fcabd8ab9001d155b85afaaf9613c3c207dce751f76f3",
+    "Tests/Execution/Integer16Operations.lean": "224b020d7c16d35a1c13c65c5ecbe2783b762f433e4fb053c3ab0493c0f57b19",
     "Tests/Execution/LdMatrixUnusedRow.lean": "01b2e5bc265a9d61ebca384e18f7b853d942d750642a017d3b76e8eec8f7eeb5",
     "Tests/Frontend/Fence.lean": "40e2183149ff413a0f3fb6cf24d22fc93a77da28b722a579cb8723fbe8874b3c",
     "Tests/Frontend/LdMatrixTarget.lean": "927020dd611abc32607658fe3f2c26c4e4cf2a004ec635da306018d2874e1001",
@@ -321,7 +328,7 @@
     "Tests/MemoryModel/RaceProjection.lean": "00e8bae0c64408c2e2a055f9298efa609eec34c381dcfc5c9cd03d6060392dc1",
     "Tests/MemoryModel/SCWitnessRange.lean": "9d9134ce14c97627902fccb94d4a88c0777174ec275d304c413aec17b1477007",
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "545c57c2bafcdaf164b0d55333c4861b01fdff8b09382f58bce9d1926e2a2527",
-    "Tests/manifest.json": "46ddc030939429de43f396654413988217c20e76e81a05e915e01fd59f8501ae"
+    "Tests/manifest.json": "fea290e41bc1ec0dfa1b924976ef740df36ef809e985441c080f1270d541647e"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -1203,6 +1210,44 @@
     "runtime_or_dtype_admission_changed": false,
     "pre_swizzle_only": true,
     "producer_layout_nonzero_base_hardware_or_rawdescriptor_legality_certified": false,
+    "full_model_complete": false
+  },
+  "integer16_canonical_operation_and_execution_correspondence": {
+    "sources": [
+      "Common/PTX/Integer16OperationCorrespondence.lean",
+      "Common/PTX/Integer16ExecutionCorrespondence.lean",
+      "Tests/Execution/Integer16Operations.lean"
+    ],
+    "reference_basis": "References/integer16-operation-reference-basis.json",
+    "canonical_operation_theorems": [
+      "PTX.Model.Integer16Correspondence.canonical_product",
+      "PTX.Model.Integer16Correspondence.canonical_shift",
+      "PTX.Model.Integer16Correspondence.canonical_compare"
+    ],
+    "actual_execution_bridges": [
+      "PTX.Model.MachineState.evalScalar_canonical16_product",
+      "PTX.Model.MachineState.evalScalar_canonical16_shift",
+      "PTX.Model.MachineState.evalScalar_canonical16_compare"
+    ],
+    "all_nominal16_inputs_signed_unsigned": true,
+    "all_u32_shift_counts": true,
+    "wide_product_destination_bits": 32,
+    "other_product_destination_bits": 16,
+    "compare_ops": [
+      "eq",
+      "ne",
+      "lt",
+      "le",
+      "gt",
+      "ge"
+    ],
+    "profile_conditions": "promoted and required16bit arithmetic inputs normalized at the same static PC;output normalization arbitrary",
+    "arbitrary_producer_backing_and_Oracle": true,
+    "setp_bridge_boolean_combine_and_second_destination": false,
+    "independent_actual_run_programs": 2,
+    "independent_boundary_results": 4,
+    "runtime_profile_admission_constraints_or_kernel_Pre_Post_changed": false,
+    "full_machine_policy_or_compiler_hardware_containment_certified": false,
     "full_model_complete": false
   }
 }

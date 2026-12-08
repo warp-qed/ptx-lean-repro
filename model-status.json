@@ -502,16 +502,21 @@
       "name": "scalar arithmetic and unspecified integer outcomes",
       "module": "Common/PTX/Arithmetic.lean",
       "implementation": "static_independent_promoted16bit_operand_and_result_canonicalization",
-      "semantic_review": "Current narrow/retain andindependentperoperand/resultmask strategies connected tosameinterpreter;actualrun regression andall originalKernel/currentproject proofs rechecked. Completeinstruction-specific/compiler behavior containment remains pending.",
+      "semantic_review": "Canonical-input16bit mul modes,all u32 count shifts and six comparisons agree with nominal results;actual scalar writeback preserves that correspondence for arbitrary producer backing/output normalization/Oracle. Independent run programs expose retained-versus-normalized high-product and equality differences. Full machine/compiler behavior containment remains incomplete.",
       "known_limitations": [
         "complete16bit machine/compiler behavior containment unproved",
-        "mul.hi/shift/comparison perinstruction promotion review still required"
+        "Unnormalized-input and full physical-width choices of mul.hi/shift/comparison remain uncertified;canonical-input nominal correspondence is checked."
       ],
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "lean_build_passed": true,
-      "semantic_tests_passed": true
+      "semantic_tests_passed": true,
+      "correspondence_evidence": [
+        "Common/PTX/Integer16OperationCorrespondence.lean",
+        "Common/PTX/Integer16ExecutionCorrespondence.lean",
+        "Tests/Execution/Integer16Operations.lean"
+      ]
     },
     {
       "name": "scalar instruction vocabulary",
@@ -2582,11 +2587,16 @@
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
-      "semantic_review": "partial",
+      "semantic_review": "Canonical-input16bit mul modes,all u32 count shifts and six comparisons agree with nominal results;actual scalar writeback preserves that correspondence for arbitrary producer backing/output normalization/Oracle. Independent run programs expose retained-versus-normalized high-product and equality differences. Full machine/compiler behavior containment remains incomplete.",
       "known_limitations": [
         "Full per-operation machine/compiler policy correspondence and real-PTX behavior containment remain uncertified.",
         "The fixed-PC profile is a mathematical execution parameter, not a callback returning expected values or a certified compiler mapping.",
         "Current original-Pre application proof revalidation is determined by current source-bound validation records; no full ISA coverage claim."
+      ],
+      "correspondence_evidence": [
+        "Common/PTX/Integer16OperationCorrespondence.lean",
+        "Common/PTX/Integer16ExecutionCorrespondence.lean",
+        "Tests/Execution/Integer16Operations.lean"
       ]
     },
     {
@@ -2625,7 +2635,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T03:57:35.590284+00:00",
+  "checked_at_utc": "2026-12-08T04:23:03.298717+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

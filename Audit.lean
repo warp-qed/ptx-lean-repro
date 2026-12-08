@@ -1,3 +1,5 @@
+import Common.PTX.Integer16ExecutionCorrespondence
+import Tests.Execution.Integer16Operations
 import Common.PTX.WgmmaCanonicalSpecification
 import Common.PTX.WgmmaPatternPhaseRules
 import Tests.MemoryModel.WgmmaPatternPhase

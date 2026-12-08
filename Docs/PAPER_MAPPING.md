@@ -5,7 +5,7 @@
 | --- | --- | --- |
 | §3.2 浮点建模 | [Value](../Common/PTX/Value.lean)、[Arithmetic](../Common/PTX/Arithmetic.lean)、[RealFunctions](../Common/PTX/RealFunctions.lean)、[Codec](../Common/PTX/Codec.lean) | 使用带格式的精确实数及符号字节片段；不能推导 IEEE 舍入、NaN、溢出或量化误差结论。 |
 | §3.3 启动 K=(P,G,I) | [Launch](../Common/PTX/Launch.lean)、[Execution](../Common/PTX/Execution.lean) | 显式启动几何、地址布局与初始字节图。launch参数作为MemoryEnvironment.entryParameters中的固定字节映像；ld.param直接解码该输入并保留读取事件；固定入口及实际generic/global参数别名证书已检查。 |
-| 整数语义与固定 ISA §9.6.1 | [Machine](../Common/PTX/Machine.lean)、[精度范围](INTEGER16.md) | 静态 PC 窄/保留精度策略、物理 backing 和类型化写回已接入；实际 run 回归不等于全部 16 位机器/编译器对应。 |
+| 整数语义与固定 ISA §9.6.1 | [Machine](../Common/PTX/Machine.lean)、[精度范围](INTEGER16.md) | 静态 PC 精度策略、物理 backing 和类型化写回已接入；规范化输入下三种乘法模式、任意u32计数移位、六种比较及实际evalScalar写回已有任意值证明，两个真实run展示精度边界；全部机器/编译器包含仍未认证。 |
 | §3.3 Oracle、状态、step、有限执行 | [Machine](../Common/PTX/Machine.lean)、[Unified](../Common/PTX/Unified.lean)、[Execution](../Common/PTX/Execution.lean) | 一套实际解释器；外部回答带类型，错误操作进入 fault，fault 不算退出；Complete 要求每个启动线程已退出，不证明所有执行终止。 |
 | §3.3 向量多次查询与标量事件分解 | [VectorMemory](../Common/PTX/VectorMemory.lean)、[VectorMemoryRules](../Common/PTX/VectorMemoryRules.lean)、[Frontend/Memory](../Frontend/Memory.lean) | 普通非 sink 向量形式已接到同一 step 与准入；每个分量保留实际标量访问和选择的顺序，先检查整条向量对齐。参数数据直接读取固定字节，但向量仍有一个排列查询；整数/raw较宽声明寄存器通过RegisterMemory接入；sink/b128/其他packed形式仍未完成。 |
 | §3.1、§3.3 事件与 rf/co/sc | [Event](../Common/PTX/Event.lean)、[ByteGraph](../Common/PTX/ByteGraph.lean)、[RelationWellFormed](../Common/PTX/RelationWellFormed.lean)、[Ordering](../Common/PTX/Ordering.lean) | 逐物理字节关系、独立虚拟地址和动态事件身份；合并列表不产生跨线程顺序。 |

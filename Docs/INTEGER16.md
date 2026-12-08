@@ -55,8 +55,42 @@ integer16Backing[dst] = some(w)
 
 [Integer16FrameRules](../Common/PTX/Integer16FrameRules.lean) 证明写回的控制/事件/寄存器不变性，并给出非 16 位类型的类型化写回与原普通写回的恒等式。现有 Kernel 用该恒等式适配证明，原 PTX、Pre/Post 和异步协议不因此改变。已有 TMA 轮询证明还需要保持新增的 backing 字段；[TmaRegisterBackingRules](../Common/PTX/TmaRegisterBackingRules.lean) 从真实 issue 语义证明该字段不变，供现有测试复用，没有新增异步测试或改变协议。当前应用重验结果由 [validation.json](../validation.json) 给出。
 
+## 已证明的逐指令对应与实际解释器连接
+
+[Integer16OperationCorrespondence](../Common/PTX/Integer16OperationCorrespondence.lean) 采用独立的符号输入 a、b 和 signed/unsigned 扩展 E，证明以下三类关系。a、b 是任意16位值，count 是任意32位值。
+
+```text
+low_destination_width(productRetained(E(a), E(b))) = product16(a, b)
+low16(shiftRetained(E(a), count))                   = shift16(a, count)
+compare32(E(a), E(b))                              = compare16(a, b)
+```
+
+| 运算 | 本项对应范围 | 保留的区别 |
+| --- | --- | --- |
+| mul.lo / mul.hi / mul.wide | signed、unsigned；任意两个16位输入 | lo/hi 的名义目的宽度16，wide 的目的宽度32；hi 从第16位截取 |
+| shl / shr | signed、unsigned；任意u32计数 | 当前 retained 语义保留声明宽度16的计数上限；count 仍完整读u32 |
+| setp 的整数比较 | eq、ne、lt、le、gt、ge | signed 使用符号扩展和有符号次序，unsigned 使用零扩展和无符号次序 |
+
+乘法对应保留结果宽度，不能通过统一截断16位来证明 wide。右移的证明还检查符号扩展后的高位填充；比较的证明检查扩展的单射性及 signed/unsigned 次序，而不是仅验证几个常数输入。
+
+[Integer16ExecutionCorrespondence](../Common/PTX/Integer16ExecutionCorrespondence.lean) 将这些等式连接到实际 evalScalar 的成功结果。profile 在当前静态PC选择 promoted，并规范化所需16位输入时，任意原物理 backing、任意输出规范化选择和任意 Oracle 下，目的寄存器的名义结果均满足上述关系。product 与 shift 覆盖其表示参数；setp 执行连接覆盖无额外 Boolean combine、无第二目的寄存器的六种比较形式。
+
+这里的输入规范化条件是被量化的 profile 选择及类型化源值条件，未加入任何 Kernel Pre。它们不是宣称每台GPU或每个编译器都采用这些选择；额外精度 profile 的完整机器包含关系仍待证明。
+
+[Integer16Operations](../Tests/Execution/Integer16Operations.lean) 用两段实际统一 run 检查上述条件为何必要：
+
+| 同一消费位置的策略 | 生产者物理值 / 名义值 | 消费结果 |
+| --- | --- | --- |
+| mul.hi 输入保留 | 131070 / 65534 | 名义高半字65528 |
+| 仅 mul.hi 输入规范化 | 同一生产者 | 名义高半字65532 |
+| 相等比较输入保留 | 65536 / 0，与0比较 | false |
+| 仅比较输入规范化 | 同一生产者 | true |
+
+所有运行结果均量化任意几何、线程、内存和 Oracle。它们说明当前静态 profile 模型中的精度边界，不是硬件测量、编译器等价证明或新的完整候选证书。新证明没有更改 profile、运行语义、指令准入、公共约束或原应用规约。
+
+
 ## 证据边界
 
 [独立辅助参考](../References/Integer16/README.md)保存实际探针、工具/源码哈希和两种优化配置的 SASS，使用现有 CUDA 13.2.78 的 ptxas/cuobjdump，针对 sm80 编译四个小程序，检查默认优化和 -O0 的 SASS。它们均编译成功；观察到编译器插入掩码或作其他优化，没有在这些样本中获得未掩码额外精度的硬件反例。未执行 GPU 程序。工具版本与规范基准 CUDA 13.4.2 不同，不能据此认证规范覆盖或固定 profile 与实际编译器的等价。
 
-当前实现给出了可检查的静态精度策略及其传播路径，算术输入掩码/符号扩展和结果规范化已按操作数独立接入；不把这些预设视为穷尽所有机器选择。mul.hi 的高位位置、移位宽度、比较及其他逐指令机器行为仍需规范核对。所有逐指令机器选择、加载高位、编译器掩码边界及其行为包含关系尚未证明；完整 16 位 ISA 对应和完整论文模型仍为未完成。Kernel 证书通过也只证明其原规约在当前模型下成立。
+当前实现给出了可检查的静态精度策略及其传播路径，算术输入掩码/符号扩展和结果规范化已按操作数独立接入；不把这些预设视为穷尽所有机器选择。规范化输入下的乘法模式、声明宽度移位和六种比较已逐项证明名义结果对应，并接入实际解释器；未规范化输入及其他机器相关选择仍需独立核对。所有逐指令机器选择、加载高位、编译器掩码边界及其行为包含关系尚未证明；完整 16 位 ISA 对应和完整论文模型仍为未完成。Kernel 证书通过也只证明其原规约在当前模型下成立。
