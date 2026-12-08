@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "Encoding/period/fullfield rowphase properties ofcurrentrelativepattern interpretation,notindependenthardwarecertification.",
+  "ISA": {
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+    "version": "9.4",
+    "sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed",
+    "section": "9.7.17.5.1.2.2"
+  },
+  "CUTLASS": {
+    "revision": "3e81d0d41f8741918e7e4f83f37d219d0f3ea6dc",
+    "repository": "https://github.com/NVIDIA/cutlass",
+    "source_sha256": {
+      "cutlass-include_cute_atom_mma_traits_sm90_gmma.hpp": "1acfb89aa944aa3eef8ab581d886b589d5df92262535a75864b986bc313ac7fb",
+      "cutlass-include_cute_pointer_swizzle.hpp": "2ad82140e2596ce418c91c64ee0b1dd0c823233ba36cc961e0fc32ac421fa751"
+    },
+    "finding": "Constructorbasezero,raw_pointer_castbeforeaddressswizzle;doesnotindependentlyimplementnonzero-base."
+  },
+  "TensorLean_static_reference": {
+    "repository": "https://github.com/TensorLean/TensorLean",
+    "revision": "2f70cfcd6bdf9ef804e23318dd339e2d5136addd",
+    "license": "Apache-2.0",
+    "file": "lean/PtxSem/Semantics/Wgmma.lean",
+    "source_sha256": "aa780ae72ace69ab044c72caad3aae3bcd7fb6f1e0931a3d9c3870e26c8f3ab1",
+    "finding": "performWgmma rejectsnonzerobase;notusedasruntime/Consistent/code dependency."
+  },
+  "producer_layout_rawdescriptor_legality_or_hardware_containment_certified": false,
+  "full_model_complete": false
+}

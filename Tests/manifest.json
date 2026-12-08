@@ -385,6 +385,42 @@
       "source": "Tests/MemoryModel/CausalCommunication.lean",
       "theorem": "internal_fr_projection_retains_causal_boundary",
       "scope": "Relation-level internalRMWFR exists,butoperationprojection hidesonlythisedge andnoreverseselfcauseexists;otherred RF/FRnotremoved."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "theorem": "nonzero_phase_changes_following_rows",
+      "scope": "Currentrelativepattern interpretation:nonzero phase changesfollowingrows,distinguishes subtraction fromXORphase;not hardwareconformance."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "theorem": "phase_wraps_below_origin",
+      "scope": "Currentfull64bit base interpretationwraps rowphaseforaddressesbeforeorigin."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "theorem": "higher_base_bits_are_phase_equivalent_in_smaller_modes",
+      "scope": "ALLstart/offset words:raw3bitbase equivalencesinsmallerpatterns;notclaimallrawfieldcodesareISAlegal."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "theorem": "encoding_retains_mode_boundary_exception",
+      "scope": "ISAzero-on-modeperiod-boundary differsfrombarehighbitextraction for32/64Bmodes."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "theorem": "decoded_descriptor_both_major_orders",
+      "scope": "Actualencode/fields/commonaddress routine withnonzero3bitbaseandbothmajororders;address-layerfixtureonly."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "theorem": "later_pattern_period_has_same_complete_address_function",
+      "scope": "ALLstart/offset words:encodedrepresentative agreeswithalignedsourceoriginabovefirstperiod;relativepatternmath,not fullcandidate."
     }
   ],
   "complete_litmus_coverage_certified": false,

@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.WgmmaPatternPhaseRules",
+        "Tests.MemoryModel.WgmmaPatternPhase",
         "Common.PTX.CausalityFacetSpecification",
         "Tests.MemoryModel.CausalCommunication",
         "Common.PTX.ObservationFacetSpecification",
@@ -1505,7 +1507,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "2dd0ae44fbfda5d45f8676019037911c1aa451b7b2c672678c3b2f000c088998",
+      "source_sha256": "0c84db39b762c24a50077907ecf5d27a0b14574e9cc5e84dd66b91e001e81b05",
       "runtime_root_reachable": false
     },
     {
@@ -2007,6 +2009,15 @@
         "Common.PTX.WgmmaOrdering"
       ],
       "source_sha256": "770bbb2a8dc7e5bbddde622016f6eabea95afab86449a50974873b9ac29faf93",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.BitVectorPerturbation",
+      "path": "Common/PTX/BitVectorPerturbation.lean",
+      "imports": [
+        "Common.PTX.WgmmaLayout"
+      ],
+      "source_sha256": "87c53277d80a14956ca10d0fe380d63e1dcbf6328e1dcc16ac8c80ca88afb53c",
       "runtime_root_reachable": false
     },
     {
@@ -4463,6 +4474,17 @@
       ],
       "source_sha256": "0c6037af5023ca29d3946a6eb5e32a8e24b00179b81e5ae2a41aa589f97fcf89",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.WgmmaPatternPhaseRules",
+      "path": "Common/PTX/WgmmaPatternPhaseRules.lean",
+      "imports": [
+        "Common.PTX.WgmmaMachine",
+        "Common.PTX.MemoryAccessRules",
+        "Common.PTX.BitVectorPerturbation"
+      ],
+      "source_sha256": "6519a65eb128095e555b5f128f03345ef88d1852333fc4f9e74b9e4cd4cd4bd7",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.WgmmaProtocol",
@@ -16234,6 +16256,15 @@
         "Common.PTX.WgmmaProtocol"
       ],
       "source_sha256": "c48f5a45ecf05a47e20e8bf8b983688718321ed02db2065f51a9d5e6d6b2fc45",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.WgmmaPatternPhase",
+      "path": "Tests/MemoryModel/WgmmaPatternPhase.lean",
+      "imports": [
+        "Common.PTX.WgmmaPatternPhaseRules"
+      ],
+      "source_sha256": "545c57c2bafcdaf164b0d55333c4861b01fdff8b09382f58bce9d1926e2a2527",
       "runtime_root_reachable": false
     },
     {
