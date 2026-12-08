@@ -35,3 +35,5 @@
 [WGMMA canonical 坐标与单位](WGMMA_CANONICAL_LAYOUT.md)把固定 ISA 的八项 CuTe 坐标轴表与字节偏移实现逐项比较，量化任意坐标/步长，覆盖当前地址层的1/2/4字节元素；真实14位描述符步长以16字节单位接入同一公共地址函数。此项不新增 dtype 准入、不认证非零 base 硬件含义或 producer 布局，当前验证状态见 validation.json。
 
 [16位乘法、移位和比较](INTEGER16.md)已建立规范化输入下的任意值对应：三种乘法模式保留各自目的宽度，移位保留完整u32计数与当前声明宽度上限，六种比较保留signed/unsigned次序；实际evalScalar写回连接及两个真实run的精度边界检查覆盖任意物理backing/输出规范化/Oracle。此项不改变运行语义或Kernel Pre，不认证未规范化输入的全部机器行为；当前验证状态见validation.json。
+
+[按启动限定的协议上下文](PROTOCOL_CONTEXT.md)保留共同图的所有内存事件与全局编号，只有其他启动的非内存控制/集体记录被隐藏。原ByteGraph、内存端点po、race/noMixedSizeRace及两类taint保持，WGMMA继续使用共同图cause和真实寄存器前缀。全部当前Opcode/step/run及完整ObservedExecution的启动归属已建立来源桥，原五类集体证据无需新增Pre假设即可复用，历史po两端属于同一实际启动。完整跨启动初始化、API/proxy cause与共同22项组装仍未完成；原准入限制保持。

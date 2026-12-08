@@ -2663,6 +2663,57 @@
         "Common graph physical access equality needs actual-access layout agreement;not silently assumed.",
         "Mutable global tensor-map stream gate retained;no new end-to-end Kernel certificate."
       ]
+    },
+    {
+      "name": "shared-memory-preserving launch collective protocol context",
+      "module": [
+        "Common/PTX/ProtocolView.lean",
+        "Common/PTX/ProtocolViewMemoryRules.lean",
+        "Common/PTX/ProtocolViewCollectives.lean",
+        "Common/PTX/EventLaunchOriginRules.lean",
+        "Common/PTX/MemoryEventLaunchOriginRules.lean",
+        "Common/PTX/ControlEventLaunchOriginRules.lean",
+        "Common/PTX/CollectiveEventLaunchOriginRules.lean",
+        "Common/PTX/UnifiedEventLaunchOriginRules.lean",
+        "Common/PTX/ProtocolViewExecutionRules.lean"
+      ],
+      "implementation": "full_shared_ByteGraph_with_launch_scoped_nonmemory_protocol_view_and_actual_all_current_opcode_provenance",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "existing_single_launch_CandidateConstraints_five_protocol_fields_reused": true,
+      "connected_to_full_shared_history_consistent": false,
+      "lean_build_passed": true,
+      "semantic_tests_passed": null,
+      "semantic_review": "Representation/guard equality and actual all-opcode finite-run provenance checked;single-launch certificate bridge unconditional. Complete history initialization/API/proxy/full22assembly still open.",
+      "paper_mapping": [
+        "Model:per-thread execution and event generation",
+        "Modeling Aspects of PTX:Multi-Kernel Pipelines"
+      ],
+      "isa_mapping": [
+        "PTX9.4 launch/thread identities",
+        "PTX9.4 8.9.4 API synchronization"
+      ],
+      "correspondence_evidence": [
+        "Common/PTX/ProtocolView.lean",
+        "Common/PTX/ProtocolViewMemoryRules.lean",
+        "Common/PTX/ProtocolViewCollectives.lean",
+        "Common/PTX/EventLaunchOriginRules.lean",
+        "Common/PTX/MemoryEventLaunchOriginRules.lean",
+        "Common/PTX/ControlEventLaunchOriginRules.lean",
+        "Common/PTX/CollectiveEventLaunchOriginRules.lean",
+        "Common/PTX/UnifiedEventLaunchOriginRules.lean",
+        "Common/PTX/ProtocolViewExecutionRules.lean",
+        "Docs/PROTOCOL_CONTEXT.md",
+        "References/protocol-context-reference-basis.json"
+      ],
+      "known_limitations": [
+        "Full stream initialization/lifetime and per-launch address interpretation remain open.",
+        "API/proxy cause and complete22shared-history witness not assembled.",
+        "Global cause must be the same on every protocol view;view-local cause recomputation is not certified.",
+        "Actual source launch provenance does not replace program-point/async-slot uniqueness or prove values.",
+        "Original mutable-global-tensormap stream gate retained;new end-to-end historical Kernel count0."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2675,7 +2726,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "semantic_correspondence_extension",
   "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T05:17:12.437031+00:00",
+  "checked_at_utc": "2026-12-08T05:41:54.761506+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {

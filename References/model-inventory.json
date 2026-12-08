@@ -30,6 +30,13 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.ProtocolViewExecutionRules",
+        "Common.PTX.CollectiveEventLaunchOriginRules",
+        "Common.PTX.MemoryEventLaunchOriginRules",
+        "Common.PTX.ControlEventLaunchOriginRules",
+        "Common.PTX.EventLaunchOriginRules",
+        "Common.PTX.ProtocolViewCollectives",
+        "Common.PTX.ProtocolViewMemoryRules",
         "Common.PTX.SequentialTraceGraph",
         "Common.PTX.SequentialTraceIndexRules",
         "Common.PTX.Integer16ExecutionCorrespondence",
@@ -1512,7 +1519,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "acbf39ea53cf1a67c7d875d19c9a663bfe86658616d8a5672a526b66aca0f7cb",
+      "source_sha256": "7386d3c58c0c538b6babe90c60bd6d52b378f4d478730d2be1f27a747cde5f4e",
       "runtime_root_reachable": false
     },
     {
@@ -2241,6 +2248,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.CollectiveEventLaunchOriginRules",
+      "path": "Common/PTX/CollectiveEventLaunchOriginRules.lean",
+      "imports": [
+        "Common.PTX.EventLaunchOriginRules",
+        "Common.PTX.TmaAsyncIdentityRules",
+        "Common.PTX.BulkDataRules"
+      ],
+      "source_sha256": "59357b1849a670fec2d6153529262b5e90bc771dd232b1dd30a3526f3beb440a",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.CollectiveMemoryEventInvariantRules",
       "path": "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
       "imports": [
@@ -2356,6 +2374,15 @@
       ],
       "source_sha256": "168b4b6df522b129333d3e93bbeda7635b9a84f9cba27c5d4bfe386543455699",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.ControlEventLaunchOriginRules",
+      "path": "Common/PTX/ControlEventLaunchOriginRules.lean",
+      "imports": [
+        "Common.PTX.EventLaunchOriginRules"
+      ],
+      "source_sha256": "a90ff3f1e95bfcbe4687c0a8cfa287490b5f7a815ed5dc79b57b0f4249474dff",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.ControlMemoryEventInvariantRules",
@@ -2535,6 +2562,16 @@
         "Common.PTX.Event"
       ],
       "source_sha256": "3f308ae46038c8beb8c822e17d5bec9576c767607f5c645a00dd373fdc90a99d",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.EventLaunchOriginRules",
+      "path": "Common/PTX/EventLaunchOriginRules.lean",
+      "imports": [
+        "Common.PTX.ProtocolView",
+        "Common.PTX.RunEventRules"
+      ],
+      "source_sha256": "6fca9a0e3570bccd183e45fe2173e4c4221cc097c383e63ae439abfee1344c11",
       "runtime_root_reachable": false
     },
     {
@@ -3033,6 +3070,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.PTX.MemoryEventLaunchOriginRules",
+      "path": "Common/PTX/MemoryEventLaunchOriginRules.lean",
+      "imports": [
+        "Common.PTX.EventLaunchOriginRules",
+        "Common.PTX.VectorComponentProvenance"
+      ],
+      "source_sha256": "5d630839bcac31a7f62ffcc3f7e969438672bc40031351b604e81af802cfd7a8",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.PTX.MemoryLaws",
       "path": "Common/PTX/MemoryLaws.lean",
       "imports": [
@@ -3444,6 +3491,46 @@
         "Mathlib.Data.List.Nodup"
       ],
       "source_sha256": "338a685f0fd7d074a94c80ba939bb8789d3748392bcabb7fd26d625aa35987e8",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ProtocolView",
+      "path": "Common/PTX/ProtocolView.lean",
+      "imports": [
+        "Common.PTX.Observation"
+      ],
+      "source_sha256": "32aa3c280ba3a473a0870a2948292b41a8e6f00824129261a498169a011c23d8",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ProtocolViewCollectives",
+      "path": "Common/PTX/ProtocolViewCollectives.lean",
+      "imports": [
+        "Common.PTX.ComponentConsistency",
+        "Common.PTX.ProtocolViewMemoryRules"
+      ],
+      "source_sha256": "282462434afafe8aeb5293694fd329211c04e3df6d88ec174b602335b9319507",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ProtocolViewExecutionRules",
+      "path": "Common/PTX/ProtocolViewExecutionRules.lean",
+      "imports": [
+        "Common.PTX.UnifiedEventLaunchOriginRules",
+        "Common.PTX.ProtocolViewCollectives",
+        "Common.PTX.SequentialTraceGraph"
+      ],
+      "source_sha256": "8d4cf3d7bcd9acaf8f31e49b38e14ab0917ae27ac4b5de201b2ddc44245804e1",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.ProtocolViewMemoryRules",
+      "path": "Common/PTX/ProtocolViewMemoryRules.lean",
+      "imports": [
+        "Common.PTX.ProtocolView",
+        "Common.PTX.MemoryAxioms"
+      ],
+      "source_sha256": "108d07f88a24255b07a088bcbfe07a372100668bd16974790eeccd450fd6fcfb",
       "runtime_root_reachable": false
     },
     {
@@ -4164,6 +4251,18 @@
       ],
       "source_sha256": "1dbc6f37d6d9609269e836554a868e3aa7cf3ad288ae51aa9987e42bc3b72eea",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.UnifiedEventLaunchOriginRules",
+      "path": "Common/PTX/UnifiedEventLaunchOriginRules.lean",
+      "imports": [
+        "Common.PTX.CvtaParamRules",
+        "Common.PTX.MemoryEventLaunchOriginRules",
+        "Common.PTX.ControlEventLaunchOriginRules",
+        "Common.PTX.CollectiveEventLaunchOriginRules"
+      ],
+      "source_sha256": "7d3c89965b6c9e98bbcf62afeba545f0f8f790541fd12bed200a7280906c3fbd",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.UnifiedMemoryEventInvariantRules",

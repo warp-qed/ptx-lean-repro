@@ -1,3 +1,10 @@
+import Common.PTX.ProtocolViewExecutionRules
+import Common.PTX.CollectiveEventLaunchOriginRules
+import Common.PTX.MemoryEventLaunchOriginRules
+import Common.PTX.ControlEventLaunchOriginRules
+import Common.PTX.EventLaunchOriginRules
+import Common.PTX.ProtocolViewCollectives
+import Common.PTX.ProtocolViewMemoryRules
 import Common.PTX.SequentialTraceGraph
 import Common.PTX.SequentialTraceIndexRules
 import Common.PTX.Integer16ExecutionCorrespondence

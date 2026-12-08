@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "Shared-memory-preserving launch-specific collective checker context and actual all-current-opcode launch provenance;not full stream consistency",
+  "ISA_reference": "References/sequential-history-reference-basis.json",
+  "paper_model_basis": "Actual per-thread execution/event generation and Multi-Kernel Pipelines;representation bridge derived from current common model",
+  "proof_sources": [
+    "Common/PTX/ProtocolView.lean",
+    "Common/PTX/ProtocolViewMemoryRules.lean",
+    "Common/PTX/ProtocolViewCollectives.lean",
+    "Common/PTX/EventLaunchOriginRules.lean",
+    "Common/PTX/MemoryEventLaunchOriginRules.lean",
+    "Common/PTX/ControlEventLaunchOriginRules.lean",
+    "Common/PTX/CollectiveEventLaunchOriginRules.lean",
+    "Common/PTX/UnifiedEventLaunchOriginRules.lean",
+    "Common/PTX/ProtocolViewExecutionRules.lean"
+  ],
+  "mathematical_obligations": [
+    "All memory events/global IDs/rf/co/sc preserved.",
+    "ByteGraph equality and memory-endpoint po equivalence.",
+    "NoMixedSizeRace and both taint branches preserved with the SAME cause.",
+    "Existing five collective checkers use actual launch geometry/register prefixes.",
+    "All actual current-opcode finite runs retain their launch identity without Pre/Consistent/Complete.",
+    "Every actual single-launch graph is unchanged by the view;existing five fields reused."
+  ],
+  "runtime_or_old22constraints_or_kernel_Pre_Post_changed": false,
+  "shared_history_full22assembly_complete": false,
+  "API_and_private_initialization_complete": false,
+  "mutable_descriptor_gate_retained": true,
+  "full_model_complete": false
+}

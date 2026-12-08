@@ -73,3 +73,5 @@ globalId = offset(stage) + localId
 `SequentialPlan.protocolSupported` 保持原样。可变描述符的端到端新增 Kernel 数量为 0；完整模型及硬件行为包含关系仍未认证。
 
 当前源码验证和复用范围见 [validation.json](../validation.json)。本阶段增加公共表示及条件对应证明，不新增异步测试程序、Observer 输出证明或存在性见证，不改原 Kernel PTX/Pre/Post。
+
+[按启动限定的协议上下文](PROTOCOL_CONTEXT.md)保留共同图的所有内存事件与全局编号，只有其他启动的非内存控制/集体记录被隐藏。原ByteGraph、内存端点po、race/noMixedSizeRace及两类taint保持，WGMMA继续使用共同图cause和真实寄存器前缀。全部当前Opcode/step/run及完整ObservedExecution的启动归属已建立来源桥，原五类集体证据无需新增Pre假设即可复用，历史po两端属于同一实际启动。完整跨启动初始化、API/proxy cause与共同22项组装仍未完成；原准入限制保持。
