@@ -1,7 +1,7 @@
 import Kernels.HopperMatmulParam.SourceReadCompletionProof
 import Kernels.HopperMatmulParam.SourceProducerWaitProof
 import Kernels.HopperMatmulParam.SharedWriteComparableProof
-import Common.PTX.AsyncSameProxyRules
+import Common.Proof.Relations.AsyncSameProxyRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

@@ -4,7 +4,7 @@
   "source_instructions": 109,
   "author_reported_instructions": 94,
   "author_source_identity": false,
-  "direct_parameter_module": "Common/PTX/ParameterInput.lean",
+  "direct_parameter_module": "Common/PTX/Base/ParameterInput.lean",
   "kernel_revalidation": "passed_current_source_bound_certificates",
   "current_model": "direct fixed launch parameter image; no parameter Oracle or input consistency filter",
   "current_validation": {

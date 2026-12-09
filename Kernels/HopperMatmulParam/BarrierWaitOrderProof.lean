@@ -1,4 +1,4 @@
-import Common.PTX.MBarrierPhaseOrderRules
+import Common.Proof.Execution.Collectives.MBarrierPhaseOrderRules
 import Kernels.HopperMatmulParam.AllBarrierGraphProof
 namespace HopperMatmulParam
 open PTX.Model

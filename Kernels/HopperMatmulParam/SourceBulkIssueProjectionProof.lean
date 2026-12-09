@@ -1,4 +1,4 @@
-import Common.PTX.BulkIssueProjectionRules
+import Common.Proof.Execution.Collectives.BulkIssueProjectionRules
 import Kernels.HopperMatmulParam.SourceTmaCompletionProof
 namespace HopperMatmulParam
 open PTX.Model

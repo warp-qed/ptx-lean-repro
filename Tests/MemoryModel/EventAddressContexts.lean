@@ -1,5 +1,5 @@
-import Common.PTX.Event
-import Common.PTX.ConflictSpecification
+import Common.PTX.Events.Event
+import Common.Proof.Correspondence.ConflictSpecification
 
 namespace PTX.Model.Tests.EventAddressContexts
 

@@ -1,4 +1,4 @@
-import Common.PTX.RegisterAccess
+import Common.PTX.Execution.RegisterAccess
 
 namespace PTX.Tests.ProxyFence
 open PTX.Model

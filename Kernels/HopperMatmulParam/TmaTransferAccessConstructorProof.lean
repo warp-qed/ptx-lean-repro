@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.TmaElementAccessConstructorProof
-import Common.PTX.TmaElementReachabilityRules
+import Common.Proof.Execution.Collectives.TmaElementReachabilityRules
 import Kernels.HopperMatmulParam.FixedTransferInputProof
 namespace HopperMatmulParam
 open PTX.Model

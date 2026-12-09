@@ -4,7 +4,7 @@ import Kernels.HopperMatmulParam.WitnessMBarrierProtocolProof
 import Kernels.HopperMatmulParam.SourceEventFormsSCProof
 import Kernels.HopperMatmulParam.GraphFoundationProof
 import Kernels.HopperMatmulParam.WitnessMBarrierCausalOrderProof
-import Common.PTX.CausalityProtocolEvidence
+import Common.Proof.Relations.CausalityProtocolEvidence
 namespace HopperMatmulParam.Witness
 open PTX.Model
 set_option maxHeartbeats 8000000

@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.RawExecutionProof
-import Common.PTX.TmaBarrierEventRules
-import Common.PTX.WgmmaBarrierEventRules
+import Common.Proof.Execution.Collectives.TmaBarrierEventRules
+import Common.Proof.Execution.Collectives.WgmmaBarrierEventRules
 
 namespace HopperMatmulParam
 open PTX.Model

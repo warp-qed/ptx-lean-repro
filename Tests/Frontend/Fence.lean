@@ -1,6 +1,6 @@
 import Frontend.Entry
 import Frontend.Fence
-import Common.PTX.Admission
+import Common.PTX.Syntax.Admission
 
 namespace PTX.Model.Tests.FenceSource
 open Source

@@ -8,6 +8,7 @@ import argparse
 import json
 import re
 import sys
+import subprocess
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ SOURCE_ROOTS = ("Common", "Frontend", "Kernels", "Tests")
 
 def source_inventory(root):
     sources = [p for name in SOURCE_ROOTS for p in (root / name).rglob("*.lean")]
-    sources += [root / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Audit.lean")
+    sources += [root / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Tests.lean", "Audit.lean")
                 if (root / name).is_file()]
     return {".".join(p.relative_to(root).with_suffix("").parts): p for p in sources}
 
@@ -42,6 +43,8 @@ def check(root):
         active.add(name)
         for dependency in imports(modules[name]):
             if dependency in modules:
+                if name.startswith("Common.PTX") and dependency.startswith(("Common.Proof", "Common.Automation", "Automation.")):
+                    raise ValueError("public model imports proof/automation layer: " + name + " -> " + dependency)
                 if name.startswith(("Common.", "Frontend.")) and dependency.startswith("Kernels."):
                     raise ValueError("kernel specialization imported into common/frontend: " + name)
                 if name.startswith("Kernels.") and dependency.startswith("Kernels."):
@@ -89,6 +92,14 @@ def check(root):
         for number in range(1, 12):
             if not re.search(rf"(?m)^## {number}\. ", readme):
                 raise ValueError(f"missing README section {number}: {entry['name']}")
+    for directory_name in sorted(expected | {"MoEPipeline"}):
+        readme = (root / "Kernels" / directory_name / "README.md").read_text(encoding="utf-8")
+        for number in range(1, 12):
+            if not re.search(rf"(?m)^## {number}\. ", readme):
+                raise ValueError(f"missing README section {number}: {directory_name}")
+        for number in range(1, 7):
+            if not re.search(rf"(?m)^### 7\.{number} ", readme):
+                raise ValueError(f"missing proof-process section 7.{number}: {directory_name}")
     for directory in (root / "Kernels").iterdir():
         if directory.is_dir() and directory.name not in expected | {"MoEPipeline"}:
             raise ValueError("unregistered kernel directory: " + str(directory))
@@ -125,6 +136,7 @@ def main():
     args = parser.parse_args()
     try:
         result = check(ROOT)
+        subprocess.run([sys.executable, str(ROOT / "scripts/generate_module_index.py"), "--check"], check=True, stdout=subprocess.DEVNULL)
     except (ValueError, OSError, KeyError) as error:
         sys.exit(str(error))
     report = json.dumps(result, ensure_ascii=False, indent=2) + "\n"

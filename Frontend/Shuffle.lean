@@ -1,5 +1,5 @@
 import Frontend.Scalar
-import Common.PTX.Shuffle
+import Common.PTX.Semantics.Shuffle
 
 namespace PTX.Model.Source
 

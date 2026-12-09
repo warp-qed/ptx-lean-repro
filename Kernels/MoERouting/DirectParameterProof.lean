@@ -1,7 +1,7 @@
-import Common.PTX.Integer16FrameRules
+import Common.Proof.Values.Integer16FrameRules
 import Kernels.MoERouting.ParameterFoundationProof
-import Common.PTX.ParameterInputRules
-import Common.PTX.MemoryDataRules
+import Common.PTX.Base.ParameterInputRules
+import Common.Proof.Execution.Memory.MemoryDataRules
 
 namespace MoERouting
 open PTX.Model

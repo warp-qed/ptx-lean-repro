@@ -1,4 +1,4 @@
-import Common.PTX.ParameterTensorMapInput
+import Common.PTX.Base.ParameterTensorMapInput
 namespace PTX.Model.Tests.ParameterTensorMapInput
 open EntryParameters
 

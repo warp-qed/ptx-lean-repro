@@ -1,5 +1,5 @@
 import Kernels.MoEExperts.AdmissionProof
-import Common.PTX.ScalarMemoryRegimeRules
+import Common.Proof.Execution.Memory.ScalarMemoryRegimeRules
 namespace MoEExperts
 open PTX.Model
 set_option maxRecDepth 32768

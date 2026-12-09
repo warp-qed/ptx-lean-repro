@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.SourcePrefixProof
 import Kernels.HopperMatmulParam.ParameterInputProof
-import Common.PTX.ParameterAddressRules
+import Common.Proof.Execution.Memory.ParameterAddressRules
 namespace HopperMatmulParam
 open PTX.Model
 

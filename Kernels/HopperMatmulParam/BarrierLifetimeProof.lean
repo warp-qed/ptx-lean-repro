@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.AllBarrierGraphProof
-import Common.PTX.MBarrierLifeFrameRules
+import Common.Proof.Execution.Collectives.MBarrierLifeFrameRules
 
 namespace HopperMatmulParam
 open PTX.Model

@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceThreadIssueProof
-import Common.PTX.WgmmaSourceOrdinalRules
+import Common.Proof.Witness.WgmmaSourceOrdinalRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

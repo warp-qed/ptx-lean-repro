@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 
 
 namespace PTX.Tests.TmaDescriptorCompletion

@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.GlobalBufferLayoutProof
-import Common.PTX.MemoryAccessRules
-import Common.PTX.ParameterAddressRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
+import Common.Proof.Execution.Memory.ParameterAddressRules
 import Kernels.HopperMatmulParam.TensorMapProof
 namespace HopperMatmulParam
 open PTX.Model

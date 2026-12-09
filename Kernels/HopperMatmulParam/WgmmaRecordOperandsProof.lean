@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.WgmmaMemoryObligationsProof
-import Common.PTX.WgmmaOperandRecordRules
+import Common.Proof.Execution.Collectives.WgmmaOperandRecordRules
 import Kernels.HopperMatmulParam.TensorMapProof
 import Kernels.HopperMatmulParam.SharedBoundsProof
 namespace HopperMatmulParam

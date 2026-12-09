@@ -1,6 +1,6 @@
 import Tests.Execution.StoreBuffering.GraphProof
-import Common.PTX.PlainCausalityRules
-import Common.PTX.ScalarMemoryGraphRules
+import Common.Proof.Relations.PlainCausalityRules
+import Common.Proof.Execution.Memory.ScalarMemoryGraphRules
 
 namespace PTX.Model.Tests.StoreBufferingExecution
 open PTX.Model

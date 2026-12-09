@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.WitnessOrderedObjectLogProof
 import Kernels.HopperMatmulParam.InitializationFenceEventsProof
-import Common.PTX.WgmmaControlProjectionRules
+import Common.Proof.Execution.Collectives.WgmmaControlProjectionRules
 namespace HopperMatmulParam.Witness
 open PTX.Model
 set_option maxHeartbeats 6000000

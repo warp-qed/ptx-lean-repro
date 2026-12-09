@@ -6,7 +6,7 @@
 
 执行器最终需要字节地址，但规范用 CuTe 的分层坐标和步长描述矩阵。仅证明代码里某个地址公式等于它的另一种展开，还没有核对坐标和单位是否来自规范表格。
 
-[WgmmaCanonicalSpecification](../Common/PTX/WgmmaCanonicalSpecification.lean) 因此单独记录表格的两条坐标轴，再证明：
+[WgmmaCanonicalSpecification](../Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean) 因此单独记录表格的两条坐标轴，再证明：
 
 ```text
 规范表格的元素偏移 × 每元素字节数

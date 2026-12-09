@@ -4,9 +4,9 @@
 
 | 范围 | 当前结论 | 尚未认证 |
 | --- | --- | --- |
-| 双向路径 | [BidirectionalProxySpecification](../Common/PTX/BidirectionalProxySpecification.lean) 的九类路径分解与当前实际集成 base 双向对应。 | 所有端点 guard 与协议的独立 ISA 对应。 |
-| 双向 async guard | [AsyncFenceGuardSpecification](../Common/PTX/AsyncFenceGuardSpecification.lean) 连接实际 fence 事件的方向、CTA、访问字节与限定状态空间。 | 方向性协议、隐式完成及完整硬件对应。 |
-| 方向性 tensormap guard | [TensormapFenceGuardSpecification](../Common/PTX/TensormapFenceGuardSpecification.lean) 连接实际 release/acquire 指令的方向、相互作用域和128字节 global 范围。 | 完整发布通信链、别名路径及其他 proxy 形式。 |
+| 双向路径 | [BidirectionalProxySpecification](../Common/Proof/Correspondence/BidirectionalProxySpecification.lean) 的九类路径分解与当前实际集成 base 双向对应。 | 所有端点 guard 与协议的独立 ISA 对应。 |
+| 双向 async guard | [AsyncFenceGuardSpecification](../Common/Proof/Correspondence/AsyncFenceGuardSpecification.lean) 连接实际 fence 事件的方向、CTA、访问字节与限定状态空间。 | 方向性协议、隐式完成及完整硬件对应。 |
+| 方向性 tensormap guard | [TensormapFenceGuardSpecification](../Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean) 连接实际 release/acquire 指令的方向、相互作用域和128字节 global 范围。 | 完整发布通信链、别名路径及其他 proxy 形式。 |
 
 ## 方向性 tensormap fence
 
@@ -31,19 +31,19 @@ tensormap_fence_guard_iff 对实际解析出的 release/acquire 记录证明：�
 
 当前 directionalProxyCommunication 保留两类路径：已有 base 顺序；或 release 后的 strong generic 写入，经实际 Observation（可经 atomic RMW 中转）到 acquire 前的 strong generic 读取。双方 fence 的作用域由配对 guard 另行核对。此代理专属通信没有被加入普通 base-causality 的同步边，否则会连带发布与 tensormap 无关的 generic 数据。
 
-[ProxyFenceSeparationRules](../Common/PTX/ProxyFenceSeparationRules.lean)将这项分离连接到任意成功公共 evalProxyFence 的真实事件：该事件不能作为普通 release pattern 的开头或普通 acquire pattern 的结尾，因此不能直接作为 ordinary acquireReleaseSW 的任一锚点。该结论不排除其他真实同步给这些事件建立 base 顺序，也不删除现有代理专属 relay。
+[ProxyFenceSeparationRules](../Common/Proof/Relations/ProxyFenceSeparationRules.lean)将这项分离连接到任意成功公共 evalProxyFence 的真实事件：该事件不能作为普通 release pattern 的开头或普通 acquire pattern 的结尾，因此不能直接作为 ordinary acquireReleaseSW 的任一锚点。该结论不排除其他真实同步给这些事件建立 base 顺序，也不删除现有代理专属 relay。
 
 别名路径当前允许：源端 base 前缀上的 alias fence、release/acquire 的 base 路径内的 alias fence，或同一有效 flag relay 的 producer 后缀/consumer 前缀上的 alias fence。alias fence 不能靠放在 acquire 后面取得这里的 generic→tensormap 发布效果。现有 [DirectionalProxy](../Tests/MemoryModel/DirectionalProxy.lean) 检查正确 flag、作用域、CTA、范围及别名位置；这些是关系级图，不能作为完整源程序执行或发布协议完备性证书。
 
 ## 全部实际执行中的记录来源
 
-[ScalarProxyEventRules](../Common/PTX/ScalarProxyEventRules.lean)、[DataProxyEventRules](../Common/PTX/DataProxyEventRules.lean)、[ControlProxyEventRules](../Common/PTX/ControlProxyEventRules.lean)与[CollectiveProxyEventRules](../Common/PTX/CollectiveProxyEventRules.lean)从既有解释器的真实事件来源证明：其他指令不会生成 proxyFence 记录。TMA、bulk、cp.async、ldmatrix 和 WGMMA 的数据/控制事件沿用原实现，没有新添异步程序、Observer 或存在性见证。
+[ScalarProxyEventRules](../Common/Proof/Relations/ScalarProxyEventRules.lean)、[DataProxyEventRules](../Common/Proof/Relations/DataProxyEventRules.lean)、[ControlProxyEventRules](../Common/Proof/Relations/ControlProxyEventRules.lean)与[CollectiveProxyEventRules](../Common/Proof/Relations/CollectiveProxyEventRules.lean)从既有解释器的真实事件来源证明：其他指令不会生成 proxyFence 记录。TMA、bulk、cp.async、ldmatrix 和 WGMMA 的数据/控制事件沿用原实现，没有新添异步程序、Observer 或存在性见证。
 
-[UnifiedProxyEventRules](../Common/PTX/UnifiedProxyEventRules.lean)覆盖全部当前 Opcode，并贯穿同一 step/tick/run：任意 Oracle 和任意有限前缀中的 proxyFence 都来自程序指令，记录满足 supportedFor。谓词为假、退出与故障前缀同样覆盖；无需 Pre、Consistent、Complete 或额外指令子集。[GraphProxyEventRules](../Common/PTX/GraphProxyEventRules.lean)再将它连接到任意实际线程拼接及既有观察事件。ProxyFenceEventsValid 是从运行推出的证明侧不变量，没有添加到 CandidateConstraints。
+[UnifiedProxyEventRules](../Common/Proof/Relations/UnifiedProxyEventRules.lean)覆盖全部当前 Opcode，并贯穿同一 step/tick/run：任意 Oracle 和任意有限前缀中的 proxyFence 都来自程序指令，记录满足 supportedFor。谓词为假、退出与故障前缀同样覆盖；无需 Pre、Consistent、Complete 或额外指令子集。[GraphProxyEventRules](../Common/Proof/Relations/GraphProxyEventRules.lean)再将它连接到任意实际线程拼接及既有观察事件。ProxyFenceEventsValid 是从运行推出的证明侧不变量，没有添加到 CandidateConstraints。
 
 ## generic 到 tensormap 的完整 cause 路径
 
-[TensormapCauseRules](../Common/PTX/TensormapCauseRules.lean)检查最终 wgmmaAwareProxyPreserved 的每个现有分支。对于源 generic、目的 tensormap 的操作对：
+[TensormapCauseRules](../Common/Proof/Relations/TensormapCauseRules.lean)检查最终 wgmmaAwareProxyPreserved 的每个现有分支。对于源 generic、目的 tensormap 的操作对：
 
 - 已支持的双向 fence 只能连接 generic/async，不能伪装成双向 tensormap 刷新；
 - API 同步保留原目的 proxy 例外；

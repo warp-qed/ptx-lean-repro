@@ -1,5 +1,5 @@
 import Frontend.Entry
-import Common.PTX
+import Common.Proof
 namespace PTX.Model.Tests.RealArithmeticSource
 open Source
 def env : OperandEnvironment :=

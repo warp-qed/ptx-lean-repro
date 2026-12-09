@@ -1,4 +1,4 @@
-import Common.PTX.TmaExecutionRules
+import Common.Proof.Execution.Collectives.TmaExecutionRules
 import Kernels.HopperMatmulParam.PrefillDispatchProof
 import Kernels.HopperMatmulParam.ExpectProof
 namespace HopperMatmulParam

@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.InputWriteExclusionProof
-import Common.PTX.RunClockRules
+import Common.Proof.Execution.Trace.RunClockRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

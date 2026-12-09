@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceMatrixAccumulationProof
-import Common.PTX.FiniteRealSumRules
+import Common.Proof.Values.FiniteRealSumRules
 namespace HopperMatmulParam
 open PTX.Model
 open scoped BigOperators

@@ -1,5 +1,5 @@
 import Frontend
-import Common.PTX
+import Common.Proof
 
 namespace PTX.Model.Tests.CTABarrierExecution
 def previewResource : Operand:=.immediate (.bits 32 0)

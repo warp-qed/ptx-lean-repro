@@ -1,5 +1,5 @@
-import Common.PTX.Admission
-import Common.PTX.Observation
+import Common.PTX.Syntax.Admission
+import Common.PTX.Observation.Observation
 import Frontend.MatrixContext
 import Kernels.AmpereTiledMatmul.Ptx
 

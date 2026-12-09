@@ -1,5 +1,5 @@
-import Common.PTX.ReadValueSpecification
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Correspondence.ReadValueSpecification
+import Common.Proof.Execution.Memory.MemoryAccessRules
 
 namespace PTX.Model.Tests.MemoryApplicability
 open PTX.Model

@@ -1,5 +1,5 @@
-import Common.PTX.AsyncIssueIncomingRules
-import Common.PTX.WgmmaObservedEventRules
+import Common.Proof.Execution.Collectives.AsyncIssueIncomingRules
+import Common.Proof.Execution.Collectives.WgmmaObservedEventRules
 import Kernels.HopperMatmulParam.SourceCopyGenerationProof
 namespace HopperMatmulParam
 open PTX.Model

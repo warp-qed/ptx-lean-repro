@@ -1,6 +1,6 @@
-import Common.PTX
+import Common.Proof
 import Tests.Execution.CpAsyncWeak
-import Common.PTX.CopyMBarrierDataRules
+import Common.Proof.Execution.State.CopyMBarrierDataRules
 
 namespace PTX.Tests.CpAsyncMBarrierExecution
 open PTX.Model

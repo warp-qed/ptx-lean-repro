@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -164,7 +164,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-08T07:06:52.402332+00:00"
+    "checked_at_utc": "2026-12-09T09:11:29.720832+00:00"
   },
   "paper_application_progress": {
     "independent_computation_families": 7,
@@ -176,7 +176,7 @@
   "components": [
     {
       "name": "unbounded relational paths",
-      "module": "Common/PTX/Relations.lean",
+      "module": "Common/PTX/MemoryModel/Relations/Relations.lean",
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -184,7 +184,7 @@
     },
     {
       "name": "byte footprints and storage namespaces",
-      "module": "Common/PTX/Address.lean",
+      "module": "Common/PTX/Base/Address.lean",
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -192,7 +192,7 @@
     },
     {
       "name": "scope and memory attributes",
-      "module": "Common/PTX/Scope.lean",
+      "module": "Common/PTX/Base/Scope.lean",
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -200,7 +200,7 @@
     },
     {
       "name": "symbolic real byte fragments and typed scalars",
-      "module": "Common/PTX/Value.lean",
+      "module": "Common/PTX/Base/Value.lean",
       "implementation": "foundation",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -208,7 +208,7 @@
     },
     {
       "name": "scalar byte codecs and register-value recovery",
-      "module": "Common/PTX/Codec.lean",
+      "module": "Common/PTX/Base/Codec.lean",
       "implementation": "partial",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -216,97 +216,97 @@
     },
     {
       "name": "bytewise memory graph and race/taint predicates",
-      "module": "Common/PTX/ByteGraph.lean",
+      "module": "Common/PTX/MemoryModel/ByteGraph.lean",
       "implementation": "partial",
       "semantic_review": "Particular-byte primitive virtual-address route expression iff full actual cause;ALL-size race,both taint cases,ORIGINAL noMixed guard and ALL11memory fields/whole guarded bundle compare two ways with SAME graph/rf/co/po/protocol witness,connected SAME accepted Consistent. No uniform-size or extra Pre assumption. Five cause-independent definitions reused;independent full ISA axiom/protocol validation remains open. Earlier any-byte projection guard reverse not proved or substituted.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
-        "Common/PTX/ConflictSpecification.lean",
-        "Common/PTX/ConflictEventRules.lean",
+        "Common/Proof/Correspondence/ConflictSpecification.lean",
+        "Common/Proof/Execution/State/ConflictEventRules.lean",
         "Tests/MemoryModel/ConflictMapping.lean",
-        "Common/PTX/RaceSpecification.lean",
+        "Common/Proof/Correspondence/RaceSpecification.lean",
         "Tests/MemoryModel/RaceProjection.lean",
-        "Common/PTX/AtomicMemoryCorrespondence.lean",
-        "Common/PTX/BulkMemoryCorrespondence.lean",
-        "Common/PTX/VectorComponentProvenance.lean",
-        "Common/PTX/MemoryEventInvariantRules.lean",
-        "Common/PTX/CollectiveMemoryEventInvariantRules.lean",
-        "Common/PTX/ControlMemoryEventInvariantRules.lean",
-        "Common/PTX/UnifiedMemoryEventInvariantRules.lean",
-        "Common/PTX/GraphMemoryEventInvariantRules.lean",
-        "Common/PTX/ObservationIntervalRules.lean",
-        "Common/PTX/CauseEndpointRules.lean",
-        "Common/PTX/OrdinaryRaceCorrespondence.lean",
+        "Common/Proof/Correspondence/AtomicMemoryCorrespondence.lean",
+        "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean",
+        "Common/Proof/Execution/Memory/VectorComponentProvenance.lean",
+        "Common/Proof/Execution/Memory/MemoryEventInvariantRules.lean",
+        "Common/Proof/Execution/Collectives/CollectiveMemoryEventInvariantRules.lean",
+        "Common/Proof/Execution/State/ControlMemoryEventInvariantRules.lean",
+        "Common/Proof/Execution/State/UnifiedMemoryEventInvariantRules.lean",
+        "Common/Proof/Execution/Memory/GraphMemoryEventInvariantRules.lean",
+        "Common/Proof/Observation/ObservationIntervalRules.lean",
+        "Common/Proof/Relations/CauseEndpointRules.lean",
+        "Common/Proof/Correspondence/OrdinaryRaceCorrespondence.lean",
         "Kernels/TwoThreadAdd/RaceCorrespondence.lean",
-        "Common/PTX/UniformProxyTransferRules.lean",
-        "Common/PTX/UniformCauseTransferRules.lean",
-        "Common/PTX/UniformRaceCoherenceCorrespondence.lean",
+        "Common/Proof/Relations/UniformProxyTransferRules.lean",
+        "Common/Proof/Relations/UniformCauseTransferRules.lean",
+        "Common/Proof/Correspondence/UniformRaceCoherenceCorrespondence.lean",
         "Kernels/TwoThreadAdd/CoherenceCorrespondence.lean",
         "Kernels/SimpleMegakernel/CoherenceCorrespondence.lean",
-        "Common/PTX/TensorMapConflictShape.lean",
-        "Common/PTX/ScalarMemoryWidthRules.lean",
-        "Common/PTX/VectorMemoryWidthRules.lean",
-        "Common/PTX/AtomicCopyMemoryWidthRules.lean",
-        "Common/PTX/CollectiveMemoryWidthRules.lean",
-        "Common/PTX/UnifiedMemoryWidthRules.lean",
-        "Common/PTX/GraphMemoryWidthRules.lean",
-        "Common/PTX/ActualRaceCoherenceCorrespondence.lean",
-        "Common/PTX/OperationProxyAddressSpecification.lean",
-        "Common/PTX/OperationCausalitySpecification.lean",
-        "Common/PTX/OperationAddressMemorySpecification.lean",
-        "Common/PTX/ActualOperationCausalityCorrespondence.lean",
-        "Common/PTX/AddressIndexedCausalitySpecification.lean",
-        "Common/PTX/AddressIndexedMemorySpecification.lean",
-        "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
-        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean"
+        "Common/Proof/Correspondence/TensorMapConflictShape.lean",
+        "Common/Proof/Execution/Memory/ScalarMemoryWidthRules.lean",
+        "Common/Proof/Execution/Memory/VectorMemoryWidthRules.lean",
+        "Common/Proof/Execution/State/AtomicCopyMemoryWidthRules.lean",
+        "Common/Proof/Execution/Collectives/CollectiveMemoryWidthRules.lean",
+        "Common/Proof/Execution/State/UnifiedMemoryWidthRules.lean",
+        "Common/Proof/Execution/Memory/GraphMemoryWidthRules.lean",
+        "Common/Proof/Correspondence/ActualRaceCoherenceCorrespondence.lean",
+        "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean",
+        "Common/Proof/Correspondence/OperationCausalitySpecification.lean",
+        "Common/Proof/Correspondence/OperationAddressMemorySpecification.lean",
+        "Common/Proof/Correspondence/ActualOperationCausalityCorrespondence.lean",
+        "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedMemorySpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedMemoryCorrespondence.lean",
+        "Common/Proof/Correspondence/ActualAddressIndexedMemoryCorrespondence.lean"
       ]
     },
     {
       "name": "common memory laws and applicability",
       "module": [
-        "Common/PTX/MemoryLaws.lean",
-        "Common/PTX/MemoryAxioms.lean"
+        "Common/PTX/MemoryModel/Axioms/MemoryLaws.lean",
+        "Common/PTX/MemoryModel/Axioms/MemoryAxioms.lean"
       ],
       "implementation": "partial_guarded_memory_axiom_bundle_full_causality_pending",
       "semantic_review": "Entire11field address-indexed,atomicity/SC literal clauses,strongqualifier/scopes,perbytecoherence andtypedcommunication/RMW/Table20 comparisonsretained. Memorycompletevirtualinterval iff translatedphysicalstart/width AND addressproxy;fullmemorystrength iff explicitphysical/addressproxy/scope clauses,actualallOpcodeallocation derivesmapping. No externalPre/Consistent/Complete/injectivelayout/subset assumptions. Hardwarelayout/page-table containment,nonmemoryclassification,crossproxy andfullprotocol auditremainincomplete. Perbytepositivecoherence/tworead-causality fieldsJOINTLY iff causalwritecomparability+typedRF/co/FR opposition;internalFRprojection preservesALLpaircausalcompatibility withstrictco/positivecoherence,withoutmoralstrength/SCpremise. SAMEwitness/originalguard;semanticRMWreadstaysdistinctfromexternalREAD;fullprimitive/ISA/protocol correspondence remainsincomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
-        "Common/PTX/AddressIndexedCausalitySpecification.lean",
-        "Common/PTX/AddressIndexedMemorySpecification.lean",
-        "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
-        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean",
-        "Common/PTX/AtomicityAxiomSpecification.lean",
-        "Common/PTX/AtomicityAxiomCorrespondence.lean",
-        "Common/PTX/SCPerLocationAxiomSpecification.lean",
-        "Common/PTX/MemoryStrengthSpecification.lean",
-        "Common/PTX/CoherenceOrderSpecification.lean",
-        "Common/PTX/CommunicationFacetSpecification.lean",
-        "Common/PTX/RMWCommunicationRules.lean",
-        "Common/PTX/CommunicationOperationSpecification.lean",
-        "Common/PTX/AliasMemoryStrengthSpecification.lean",
-        "Common/PTX/CausalityFacetSpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedMemorySpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedMemoryCorrespondence.lean",
+        "Common/Proof/Correspondence/ActualAddressIndexedMemoryCorrespondence.lean",
+        "Common/Proof/Correspondence/AtomicityAxiomSpecification.lean",
+        "Common/Proof/Correspondence/AtomicityAxiomCorrespondence.lean",
+        "Common/Proof/Correspondence/SCPerLocationAxiomSpecification.lean",
+        "Common/Proof/Correspondence/MemoryStrengthSpecification.lean",
+        "Common/Proof/Correspondence/CoherenceOrderSpecification.lean",
+        "Common/Proof/Correspondence/CommunicationFacetSpecification.lean",
+        "Common/Proof/Relations/RMWCommunicationRules.lean",
+        "Common/Proof/Correspondence/CommunicationOperationSpecification.lean",
+        "Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean",
+        "Common/Proof/Correspondence/CausalityFacetSpecification.lean",
         "Tests/MemoryModel/CausalCommunication.lean"
       ]
     },
     {
       "name": "communication, observation and SC-per-location",
-      "module": "Common/PTX/Communication.lean",
+      "module": "Common/PTX/MemoryModel/Relations/Communication.lean",
       "implementation": "partial",
       "semantic_review": "Communication/SC literalcomparisons retained;Observation iff unboundedtyped strongRF/RMWfacetpath underexistingunconditionalRFendpointtyping,connected SAMECandidateConstraints/Consistent andSW patterns/anchors/matching. Atom/red internaltransfer retained;ordinaryPOload/store notforwarded;outermoralstrength notassumedtransitive. Underlyingprimitive/classification/fullprotocol/ISA correspondence remainsincomplete. Perbytepositivecoherence/tworead-causality fieldsJOINTLY iff causalwritecomparability+typedRF/co/FR opposition;internalFRprojection preservesALLpaircausalcompatibility withstrictco/positivecoherence,withoutmoralstrength/SCpremise. SAMEwitness/originalguard;semanticRMWreadstaysdistinctfromexternalREAD;fullprimitive/ISA/protocol correspondence remainsincomplete.",
       "connected_to_consistent": true,
       "known_limitations": [],
       "correspondence_evidence": [
-        "Common/PTX/ObservationFacetSpecification.lean",
+        "Common/Proof/Correspondence/ObservationFacetSpecification.lean",
         "Tests/MemoryModel/ObservationPaths.lean",
-        "Common/PTX/CausalityFacetSpecification.lean",
+        "Common/Proof/Correspondence/CausalityFacetSpecification.lean",
         "Tests/MemoryModel/CausalCommunication.lean"
       ]
     },
     {
       "name": "observer consequences",
-      "module": "Common/PTX/Observer.lean",
+      "module": "Common/Proof/Execution/State/Observer.lean",
       "implementation": "conditional_lemmas",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -316,7 +316,7 @@
       "name": "full event identity and execution graph",
       "implementation": "partial",
       "semantic_review": "pending",
-      "module": "Common/PTX/Event.lean",
+      "module": "Common/PTX/Events/Event.lean",
       "connected_to_consistent": true,
       "known_limitations": []
     },
@@ -324,7 +324,7 @@
       "name": "launch configuration and allocations",
       "implementation": "partial",
       "semantic_review": "pending",
-      "module": "Common/PTX/Launch.lean",
+      "module": "Common/PTX/Execution/Launch.lean",
       "connected_to_consistent": true,
       "known_limitations": []
     },
@@ -332,7 +332,7 @@
       "name": "supported instruction inventory and small-step interpreter",
       "implementation": "partial_unified_scalar_memory_sync_shuffle",
       "semantic_review": "pending",
-      "module": "Common/PTX/Unified.lean",
+      "module": "Common/PTX/Execution/Unified.lean",
       "connected_to_consistent": true,
       "known_limitations": []
     },
@@ -340,18 +340,18 @@
       "name": "release/acquire synchronization",
       "implementation": "partial",
       "semantic_review": "Ordinarymemory-anchor continuations preserveactualPO,sameproxy/allfacetcompletevirtualinterval;noextramutualscopepremise insidePO. InterveningObservation iff typedstrongRF/RMWfacetpaths onSAMEcandidate,originalpatterns/matching/stronganchors retained. Completeindependentqualifier/proxy/async/mbarrier/ISA correspondence remainsincomplete.",
-      "module": "Common/PTX/Ordering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/Ordering.lean",
       "connected_to_consistent": true,
       "known_limitations": [],
       "ordinary_directional_fence_source_connected": true,
       "ordinary_directional_fence_target": "PTX8.6/sm90+; actual common eval events and existing guarded SW patterns",
       "correspondence_evidence": [
-        "Common/PTX/OrdinaryFenceEventRules.lean",
+        "Common/Proof/Execution/Memory/OrdinaryFenceEventRules.lean",
         "Tests/Frontend/OrdinaryDirectionalFence.lean",
         "Tests/Frontend/OrdinaryDirectionalFenceSource.lean",
-        "Common/PTX/OrderedMemoryPatternRules.lean",
+        "Common/Proof/Execution/State/OrderedMemoryPatternRules.lean",
         "Tests/MemoryModel/OrderedMemoryPatterns.lean",
-        "Common/PTX/ObservationFacetSpecification.lean",
+        "Common/Proof/Correspondence/ObservationFacetSpecification.lean",
         "Tests/MemoryModel/ObservationPaths.lean"
       ]
     },
@@ -359,7 +359,7 @@
       "name": "sc ordering and synchronization",
       "implementation": "partial",
       "semantic_review": "pending",
-      "module": "Common/PTX/Ordering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/Ordering.lean",
       "connected_to_consistent": true,
       "known_limitations": []
     },
@@ -367,7 +367,7 @@
       "name": "API synchronization",
       "implementation": "partial",
       "semantic_review": "pending",
-      "module": "Common/PTX/Ordering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/Ordering.lean",
       "connected_to_consistent": true,
       "known_limitations": []
     },
@@ -375,43 +375,43 @@
       "name": "base and proxy-preserved causality",
       "implementation": "partial",
       "semantic_review": "Particular-byte primitive virtual-address route expression iff full actual cause;ALL-size race,both taint cases,ORIGINAL noMixed guard and ALL11memory fields/whole guarded bundle compare two ways with SAME graph/rf/co/po/protocol witness,connected SAME accepted Consistent. No uniform-size or extra Pre assumption. Five cause-independent definitions reused;independent full ISA axiom/protocol validation remains open. Earlier any-byte projection guard reverse not proved or substituted.",
-      "module": "Common/PTX/ProxyOrdering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "correspondence_evidence": [
-        "Common/PTX/OperationProxyAddressSpecification.lean",
-        "Common/PTX/OperationCausalitySpecification.lean",
-        "Common/PTX/OperationAddressMemorySpecification.lean",
-        "Common/PTX/ActualOperationCausalityCorrespondence.lean",
-        "Common/PTX/AddressIndexedCausalitySpecification.lean",
-        "Common/PTX/AddressIndexedMemorySpecification.lean",
-        "Common/PTX/AddressIndexedMemoryCorrespondence.lean",
-        "Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean"
+        "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean",
+        "Common/Proof/Correspondence/OperationCausalitySpecification.lean",
+        "Common/Proof/Correspondence/OperationAddressMemorySpecification.lean",
+        "Common/Proof/Correspondence/ActualOperationCausalityCorrespondence.lean",
+        "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedMemorySpecification.lean",
+        "Common/Proof/Correspondence/AddressIndexedMemoryCorrespondence.lean",
+        "Common/Proof/Correspondence/ActualAddressIndexedMemoryCorrespondence.lean"
       ]
     },
     {
       "name": "proxy and alias fences",
       "implementation": "partial",
       "semantic_review": "Actual supported proxy-fence record provenance derives through ALL current Opcode/step/run/thread concatenation/observation graphs without extra Pre/constraints. Complete integrated generic-to-tensormap preservation/final Observation-prefixed cause classify only to existing directional publication; a real128-byte acquire must cover destination actual virtual byte and retain sameCTA. Bidirectional/API/bulk/copy/WGMMA/descriptor completion cannot bypass this route. Independent full publication/alias protocol,other ISA proxy forms and full memory/coherence correspondence remain open.",
-      "module": "Common/PTX/ProxyOrdering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
       "known_limitations": [],
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "correspondence_evidence": [
-        "Common/PTX/BidirectionalProxySpecification.lean",
-        "Common/PTX/AsyncFenceGuardSpecification.lean",
-        "Common/PTX/TensormapFenceGuardSpecification.lean",
-        "Common/PTX/ProxyFenceSeparationRules.lean",
-        "Common/PTX/ScalarProxyEventRules.lean",
-        "Common/PTX/DataProxyEventRules.lean",
-        "Common/PTX/ControlProxyEventRules.lean",
-        "Common/PTX/CollectiveProxyEventRules.lean",
-        "Common/PTX/UnifiedProxyEventRules.lean",
-        "Common/PTX/GraphProxyEventRules.lean",
-        "Common/PTX/TensormapCauseRules.lean"
+        "Common/Proof/Correspondence/BidirectionalProxySpecification.lean",
+        "Common/Proof/Correspondence/AsyncFenceGuardSpecification.lean",
+        "Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean",
+        "Common/Proof/Relations/ProxyFenceSeparationRules.lean",
+        "Common/Proof/Relations/ScalarProxyEventRules.lean",
+        "Common/Proof/Relations/DataProxyEventRules.lean",
+        "Common/Proof/Relations/ControlProxyEventRules.lean",
+        "Common/Proof/Relations/CollectiveProxyEventRules.lean",
+        "Common/Proof/Relations/UnifiedProxyEventRules.lean",
+        "Common/Proof/Relations/GraphProxyEventRules.lean",
+        "Common/Proof/Relations/TensormapCauseRules.lean"
       ]
     },
     {
@@ -419,8 +419,8 @@
       "implementation": "full_CTA_sync_and_four_mode_shfl_sync_source_step_matching_connected",
       "semantic_review": "pending",
       "module": [
-        "Common/PTX/Barrier.lean",
-        "Common/PTX/Shuffle.lean"
+        "Common/PTX/MemoryModel/Protocols/Barrier.lean",
+        "Common/PTX/Semantics/Shuffle.lean"
       ],
       "known_limitations": [
         "named-count, arrive and reduction barriers explicitly rejected",
@@ -435,8 +435,8 @@
       "implementation": "ordinary_cp_async_and_supported_bulk_group_data_completion_connected",
       "semantic_review": "pending",
       "module": [
-        "Common/PTX/AsyncCopy.lean",
-        "Common/PTX/CopyOrdering.lean"
+        "Common/PTX/Semantics/AsyncCopy.lean",
+        "Common/PTX/MemoryModel/Protocols/CopyOrdering.lean"
       ],
       "known_limitations": [],
       "connected_to_step": true,
@@ -448,9 +448,9 @@
       "implementation": "explicit_form_valid_mbarrier_and_incoming_noninterleaved_tiled_2D_TMA_source_step_protocol_connected",
       "semantic_review": "pending",
       "module": [
-        "Common/PTX/MBarrierLife.lean",
-        "Common/PTX/MBarrierProtocol.lean",
-        "Common/PTX/MBarrierMachine.lean"
+        "Common/PTX/MemoryModel/Protocols/MBarrierLife.lean",
+        "Common/PTX/MemoryModel/Protocols/MBarrierProtocol.lean",
+        "Common/PTX/Semantics/MBarrierMachine.lean"
       ],
       "known_limitations": [
         "Other TMA dimensions/interleaved modes outside connected scope",
@@ -466,9 +466,9 @@
       "implementation": "dense_half_bfloat_m64nNk16_actual_data_protocol_execution_link_and_fail_closed_admission",
       "semantic_review": "pending",
       "module": [
-        "Common/PTX/WgmmaMachine.lean",
-        "Common/PTX/WgmmaProtocolCore.lean",
-        "Common/PTX/WgmmaMatrices.lean"
+        "Common/PTX/Semantics/WgmmaMachine.lean",
+        "Common/PTX/MemoryModel/Protocols/WgmmaProtocolCore.lean",
+        "Common/PTX/Base/Layouts/WgmmaMatrices.lean"
       ],
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -480,8 +480,8 @@
       "implementation": "unified_fail_closed_admission_and_all_22_same_graph_component_constraints",
       "semantic_review": "full_paper_correspondence_pending",
       "module": [
-        "Common/PTX/Consistency.lean",
-        "Common/PTX/Admission.lean"
+        "Common/PTX/MemoryModel/Consistency.lean",
+        "Common/PTX/Syntax/Admission.lean"
       ],
       "connected_to_consistent": true,
       "known_limitations": []
@@ -490,7 +490,7 @@
       "name": "sequential kernel composition",
       "implementation": "actual_global_handoff_fresh_entry_storage_and_universal_immutable_entry_tensormap_capability_with_stage_contract_composition",
       "semantic_review": "full_paper_correspondence_pending",
-      "module": "Common/PTX/Sequential.lean",
+      "module": "Common/PTX/Composition/Sequential.lean",
       "connected_to_consistent": true,
       "known_limitations": [
         "Mutable global tensor-map cross-launch cache/history handling remains unsupported.",
@@ -500,7 +500,7 @@
     },
     {
       "name": "scalar arithmetic and unspecified integer outcomes",
-      "module": "Common/PTX/Arithmetic.lean",
+      "module": "Common/PTX/Semantics/Arithmetic.lean",
       "implementation": "static_independent_promoted16bit_operand_and_result_canonicalization",
       "semantic_review": "Canonical-input16bit mul modes,all u32 count shifts and six comparisons agree with nominal results;actual scalar writeback preserves that correspondence for arbitrary producer backing/output normalization/Oracle. Independent run programs expose retained-versus-normalized high-product and equality differences. Full machine/compiler behavior containment remains incomplete.",
       "known_limitations": [
@@ -513,42 +513,42 @@
       "lean_build_passed": true,
       "semantic_tests_passed": true,
       "correspondence_evidence": [
-        "Common/PTX/Integer16OperationCorrespondence.lean",
-        "Common/PTX/Integer16ExecutionCorrespondence.lean",
+        "Common/Proof/Correspondence/Integer16OperationCorrespondence.lean",
+        "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
         "Tests/Execution/Integer16Operations.lean"
       ]
     },
     {
       "name": "scalar instruction vocabulary",
-      "module": "Common/PTX/Instruction.lean",
+      "module": "Common/PTX/Syntax/Instruction.lean",
       "implementation": "partial",
       "semantic_review": "pending",
       "known_limitations": []
     },
     {
       "name": "generic and state-space address resolution",
-      "module": "Common/PTX/Addressing.lean",
+      "module": "Common/PTX/Semantics/Addressing.lean",
       "implementation": "partial",
       "semantic_review": "pending",
       "known_limitations": []
     },
     {
       "name": "direct fixed parameter loads and Oracle-driven ordinary loads/stores",
-      "module": "Common/PTX/Memory.lean",
+      "module": "Common/PTX/Semantics/Memory.lean",
       "implementation": "partial",
       "semantic_review": "pending",
       "known_limitations": []
     },
     {
       "name": "scalar atomic read-modify-write events",
-      "module": "Common/PTX/Atomic.lean",
+      "module": "Common/PTX/Semantics/Atomic.lean",
       "implementation": "partial",
       "semantic_review": "pending",
       "known_limitations": []
     },
     {
       "name": "per-thread finite execution candidates",
-      "module": "Common/PTX/Execution.lean",
+      "module": "Common/PTX/Execution/Execution.lean",
       "implementation": "actual_candidates_connected_to_unified_consistency",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -556,7 +556,7 @@
     },
     {
       "name": "observer domain and read-payload output map",
-      "module": "Common/PTX/Observation.lean",
+      "module": "Common/PTX/Observation/Observation.lean",
       "implementation": "implemented_construction_semantic_review_pending",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -564,14 +564,14 @@
     },
     {
       "name": "async group identities and completion edges",
-      "module": "Common/PTX/AsyncGroups.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/AsyncGroups.lean",
       "implementation": "partial_actual_copy_bulk_wgmma_identities_and_group_completion_edges_full_correspondence_pending",
       "semantic_review": "pending",
       "known_limitations": []
     },
     {
       "name": "mbarrier count and primary/conditional phase algebra",
-      "module": "Common/PTX/MBarrierCounts.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/MBarrierCounts.lean",
       "implementation": "partial_count_algebra_with_successful_update_invariant",
       "semantic_review": "pending",
       "known_limitations": [],
@@ -579,7 +579,7 @@
     },
     {
       "name": "exact real exponential logarithm and square-root scalar backend",
-      "module": "Common/PTX/RealFunctions.lean",
+      "module": "Common/PTX/Base/RealFunctions.lean",
       "implementation": "existing_exact_real_backend_connected_to_qualifier_checked_neg_abs_rcp_sqrt_rsqrt_ex2_lg2_source_and_unified_admission",
       "semantic_review": "partial",
       "known_limitations": [
@@ -593,8 +593,8 @@
     {
       "name": "typed scalar and symbolic-byte oracle answers",
       "module": [
-        "Common/PTX/Value.lean",
-        "Common/PTX/Memory.lean"
+        "Common/PTX/Base/Value.lean",
+        "Common/PTX/Semantics/Memory.lean"
       ],
       "implementation": "typed_transport_connected_to_cp_async",
       "semantic_review": "pending",
@@ -602,7 +602,7 @@
     },
     {
       "name": "zero-fill compatible symbolic real byte encoding",
-      "module": "Common/PTX/Value.lean",
+      "module": "Common/PTX/Base/Value.lean",
       "implementation": "canonical_zero_with_real_uniqueness_proof",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -610,7 +610,7 @@
     },
     {
       "name": "symbolic half/bfloat packed registers",
-      "module": "Common/PTX/Packing.lean",
+      "module": "Common/PTX/Base/Packing.lean",
       "implementation": "typed_packing_and_byte_injectivity",
       "semantic_review": "pending",
       "known_limitations": []
@@ -618,10 +618,10 @@
     {
       "name": "Ampere m16n8k16 floating MMA",
       "module": [
-        "Common/PTX/MmaFragments.lean",
-        "Common/PTX/MmaTypes.lean",
-        "Common/PTX/MmaMachine.lean",
-        "Common/PTX/MmaProtocol.lean"
+        "Common/PTX/Base/Layouts/MmaFragments.lean",
+        "Common/PTX/Syntax/MmaTypes.lean",
+        "Common/PTX/Semantics/MmaMachine.lean",
+        "Common/PTX/MemoryModel/Protocols/MmaProtocol.lean"
       ],
       "implementation": "actual_half_bfloat_fragment_data_and_protocol_connected_with_ldmatrix_support",
       "semantic_review": "pending",
@@ -631,9 +631,9 @@
     {
       "name": "m8n8.b16 half/bfloat ldmatrix",
       "module": [
-        "Common/PTX/LdMatrixTypes.lean",
-        "Common/PTX/LdMatrixMachine.lean",
-        "Common/PTX/LdMatrixProtocol.lean"
+        "Common/PTX/Syntax/LdMatrixTypes.lean",
+        "Common/PTX/Semantics/LdMatrixMachine.lean",
+        "Common/PTX/MemoryModel/Protocols/LdMatrixProtocol.lean"
       ],
       "implementation": "actual_scalar_reads_order_permutations_supplier_matching_and_source_target_derived_sm75_all_lane_address_check",
       "semantic_review": "PTX9.4§9.7.16.5.15 target operand validity connected; actual data decomposition and full ISA correspondence remain under review.",
@@ -648,7 +648,7 @@
     },
     {
       "name": "linear bulk-copy data backend",
-      "module": "Common/PTX/BulkCopy.lean",
+      "module": "Common/PTX/Semantics/BulkCopy.lean",
       "implementation": "partial_four_linear_routes_tensor_mask_oob_multicast_reports_missing",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -662,7 +662,7 @@
     },
     {
       "name": "bulk mbarrier and group completion provenance",
-      "module": "Common/PTX/BulkCompletion.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/BulkCompletion.lean",
       "implementation": "partial_actual_own_release_complete_tx_scoped_phase_observation_and_nontransitive_publication",
       "connected_to_step": null,
       "connected_to_event_graph": true,
@@ -676,8 +676,8 @@
     {
       "name": "cp.async.mbarrier.arrive backend and pending reservation",
       "module": [
-        "Common/PTX/CopyMBarrier.lean",
-        "Common/PTX/CopyMBarrierProtocol.lean"
+        "Common/PTX/Semantics/CopyMBarrier.lean",
+        "Common/PTX/MemoryModel/Protocols/CopyMBarrierProtocol.lean"
       ],
       "implementation": "partial_backend_lifetime_phase_provenance_and_nontransitive_visibility_component",
       "connected_to_step": true,
@@ -698,7 +698,7 @@
     },
     {
       "name": "byte-unit 16B-sector swizzle permutation",
-      "module": "Common/PTX/Swizzle.lean",
+      "module": "Common/PTX/Base/Layouts/Swizzle.lean",
       "implementation": "pure_permutation_involution_injectivity_sector_position_proved",
       "connected_to_step": false,
       "connected_to_event_graph": false,
@@ -709,8 +709,8 @@
     {
       "name": "WGMMA descriptor and canonical byte offsets",
       "module": [
-        "Common/PTX/WgmmaDescriptor.lean",
-        "Common/PTX/WgmmaLayout.lean"
+        "Common/PTX/Base/Layouts/WgmmaDescriptor.lean",
+        "Common/PTX/Base/Layouts/WgmmaLayout.lean"
       ],
       "implementation": "partial_raw_fields_canonical_offsets_position_dependent_byte_address_formula",
       "connected_to_step": true,
@@ -721,10 +721,10 @@
         "nonzero base pattern-origin interpretation requires semantic review"
       ],
       "correspondence_evidence": [
-        "Common/PTX/BitVectorPerturbation.lean",
-        "Common/PTX/WgmmaPatternPhaseRules.lean",
+        "Common/Proof/Values/BitVectorPerturbation.lean",
+        "Common/Proof/Execution/Collectives/WgmmaPatternPhaseRules.lean",
         "Tests/MemoryModel/WgmmaPatternPhase.lean",
-        "Common/PTX/WgmmaCanonicalSpecification.lean"
+        "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean"
       ]
     },
     {
@@ -736,7 +736,7 @@
     },
     {
       "name": "immutable 2D tiled tensor-map abstraction",
-      "module": "Common/PTX/TensorMap.lean",
+      "module": "Common/PTX/Base/Layouts/TensorMap.lean",
       "implementation": "partial_noninterleaved_zero_fill_properties_addressing_and_ceil_traversal",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -749,7 +749,7 @@
     },
     {
       "name": "incoming 2D TMA tile backend",
-      "module": "Common/PTX/Tma2D.lean",
+      "module": "Common/PTX/Semantics/Tma2D.lean",
       "implementation": "partial_actual_descriptor_and_element_events_separate_map_group_data_mbarrier_completion",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -770,7 +770,7 @@
     },
     {
       "name": "integrated copy and mbarrier phase causality component",
-      "module": "Common/PTX/CopyAwareCausality.lean",
+      "module": "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean",
       "implementation": "partial_primary_or_observed_conditional_phase_base_and_nontransitive_copy_publication",
       "connected_to_step": null,
       "connected_to_event_graph": true,
@@ -783,7 +783,7 @@
     },
     {
       "name": "WGMMA m64nNk16 register fragment permutations",
-      "module": "Common/PTX/WgmmaFragments.lean",
+      "module": "Common/PTX/Base/Layouts/WgmmaFragments.lean",
       "implementation": "all_32_N_shapes_cover_and_unique_via_kernel_checked_inverse",
       "connected_to_step": false,
       "connected_to_event_graph": false,
@@ -794,8 +794,8 @@
     {
       "name": "WGMMA sync aligned control protocol",
       "module": [
-        "Common/PTX/WgmmaTypes.lean",
-        "Common/PTX/WgmmaControl.lean"
+        "Common/PTX/Syntax/WgmmaTypes.lean",
+        "Common/PTX/MemoryModel/Protocols/WgmmaControl.lean"
       ],
       "implementation": "partial_actual_fence_commit_wait_control_backend_and_group_participation",
       "connected_to_step": true,
@@ -808,7 +808,7 @@
     },
     {
       "name": "unified execution register operand-use reconstruction",
-      "module": "Common/PTX/RegisterAccess.lean",
+      "module": "Common/PTX/Execution/RegisterAccess.lean",
       "implementation": "computed_successful_prefix_register_uses_with_guard_handling",
       "connected_to_step": true,
       "connected_to_event_graph": false,
@@ -829,7 +829,7 @@
     },
     {
       "name": "WGMMA collective shared operand read partition",
-      "module": "Common/PTX/WgmmaOperandMap.lean",
+      "module": "Common/PTX/Base/Layouts/WgmmaOperandMap.lean",
       "implementation": "cover_and_unique_logical_B_read_partition_all_N_shapes",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -837,7 +837,7 @@
     },
     {
       "name": "WGMMA actual input and symbolic result instruction backend",
-      "module": "Common/PTX/WgmmaMachine.lean",
+      "module": "Common/PTX/Semantics/WgmmaMachine.lean",
       "implementation": "partial_half_bfloat_f32_accum_register_or_shared_A_shared_B_real_reads_oracle_D",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -850,7 +850,7 @@
     },
     {
       "name": "WGMMA input group and recorded byte-read protocol",
-      "module": "Common/PTX/WgmmaProtocolCore.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/WgmmaProtocolCore.lean",
       "implementation": "partial_actual_group_descriptors_input_reads_no_result_constraint",
       "connected_to_step": null,
       "connected_to_event_graph": true,
@@ -860,7 +860,7 @@
     },
     {
       "name": "WGMMA actual fragment matrix arithmetic",
-      "module": "Common/PTX/WgmmaMatrices.lean",
+      "module": "Common/PTX/Base/Layouts/WgmmaMatrices.lean",
       "implementation": "real_input_reconstruction_sign_scale_and_product_theorem",
       "semantic_review": "pending",
       "connected_to_consistent": true,
@@ -876,7 +876,7 @@
     },
     {
       "name": "WGMMA computed register fence and group-wait lifetime guard",
-      "module": "Common/PTX/WgmmaRegisters.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/WgmmaRegisters.lean",
       "implementation": "partial_actual_register_uses_fence_and_required_group_same_shape_accumulator_exception",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -886,7 +886,7 @@
     },
     {
       "name": "proxy fence instruction lowering and endpoint coverage",
-      "module": "Common/PTX/ProxyFenceMachine.lean",
+      "module": "Common/PTX/Semantics/ProxyFenceMachine.lean",
       "implementation": "partial_bidirectional_async_state_space_runtime_tensor_map_range",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -924,7 +924,7 @@
     },
     {
       "name": "WGMMA shared operand and completion causality",
-      "module": "Common/PTX/WgmmaOrdering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/WgmmaOrdering.lean",
       "implementation": "partial_same_cta_or_explicit_destination_proxy_bridge_bulk_to_wgmma_completion_reuse_and_copy_cause_inclusion",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -937,7 +937,7 @@
     },
     {
       "name": "WGMMA guarded matrix result protocol",
-      "module": "Common/PTX/WgmmaProtocol.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/WgmmaProtocol.lean",
       "implementation": "partial_actual_collectives_computed_register_and_memory_guard_and_real_fragment_product",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -958,7 +958,7 @@
     },
     {
       "name": "asynchronous API completion and observer causality",
-      "module": "Common/PTX/Completion.lean",
+      "module": "Common/PTX/Observation/Completion.lean",
       "implementation": "actual_async_event_to_matching_kernel_end_api_edge_and_derived_observer_cause_with_tensormap_exception",
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
@@ -979,7 +979,7 @@
     },
     {
       "name": "tensor-map read completion and generic descriptor storage reuse",
-      "module": "Common/PTX/BulkCompletion.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/BulkCompletion.lean",
       "implementation": "bulk_full_and_read_waits_complete_tensormap_loads_without_completing_mbarrier_data",
       "connected_to_event_graph": true,
       "connected_to_consistent": false,
@@ -1000,7 +1000,7 @@
     },
     {
       "name": "actual rf co and async origin endpoint structure",
-      "module": "Common/PTX/RelationWellFormed.lean",
+      "module": "Common/PTX/MemoryModel/Relations/RelationWellFormed.lean",
       "implementation": "actual_read_source_co_endpoint_and_unique_async_slot_definitions_with_observation_endpoint_proofs",
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
@@ -1009,7 +1009,7 @@
     },
     {
       "name": "single graph assembly of implemented execution constraints",
-      "module": "Common/PTX/ComponentConsistency.lean",
+      "module": "Common/PTX/MemoryModel/ComponentConsistency.lean",
       "implementation": "component_only_shared_witness_protocol_memory_and_observer_graph_assembly_not_final_consistent",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1023,7 +1023,7 @@
     },
     {
       "name": "bidirectional proxy fence CTA endpoint restriction",
-      "module": "Common/PTX/ProxyOrdering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
       "implementation": "same_cta_non_generic_endpoint_and_middle_generic_cross_cta_communication",
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
@@ -1042,7 +1042,7 @@
     },
     {
       "name": "paired directional generic to tensormap publication",
-      "module": "Common/PTX/ProxyOrdering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
       "implementation": "partial_actual_paired_scopes_range_same_cta_base_or_generic_flag_relay_and_pre_acquire_alias_paths",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1065,7 +1065,7 @@
     },
     {
       "name": "explicit mbarrier form and resolved object owner legality",
-      "module": "Common/PTX/MBarrierMachine.lean",
+      "module": "Common/PTX/Semantics/MBarrierMachine.lean",
       "implementation": "explicit_relaxed_complete_tx_separated_from_internal_release_and_resolved_owner_token_validation",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1089,7 +1089,7 @@
     },
     {
       "name": "cp.async actual backend event and query theorems",
-      "module": "Common/PTX/AsyncCopy.lean",
+      "module": "Common/PTX/Semantics/AsyncCopy.lean",
       "implementation": "nine_generic_actual_event_builder_and_successful_nonempty_zero_source_ignore_and_oracle_independence_theorems",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1102,7 +1102,7 @@
     },
     {
       "name": "observed primary or conditional mbarrier synchronization",
-      "module": "Common/PTX/MBarrierProtocol.lean",
+      "module": "Common/PTX/MemoryModel/Protocols/MBarrierProtocol.lean",
       "implementation": "partial_lifecycle_observed_primary_phase_sw_with_primary_relation_inclusion_and_success_requirement",
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
@@ -1114,8 +1114,8 @@
     {
       "name": "launch coordinate and event point identity proofs",
       "module": [
-        "Common/PTX/Launch.lean",
-        "Common/PTX/Event.lean"
+        "Common/PTX/Execution/Launch.lean",
+        "Common/PTX/Events/Event.lean"
       ],
       "implementation": "general_coordinate_linear_and_thread_id_injection_enumeration_nodup_and_event_point_filtermap_invariant",
       "connected_to_event_graph": true,
@@ -1140,7 +1140,7 @@
     },
     {
       "name": "remote bulk completion to explicit local WGMMA proxy fence",
-      "module": "Common/PTX/WgmmaOrdering.lean",
+      "module": "Common/PTX/MemoryModel/Relations/WgmmaOrdering.lean",
       "implementation": "partial_nontransitive_copy_completion_generic_suffix_and_actual_reader_cta_proxy_bridge_with_scope_and_byte_coverage",
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
@@ -1189,9 +1189,9 @@
     {
       "name": "volatile warp special-register sampling and placement constraints",
       "module": [
-        "Common/PTX/SpecialRegisterTypes.lean",
-        "Common/PTX/SpecialRegisters.lean",
-        "Common/PTX/Machine.lean"
+        "Common/PTX/Syntax/SpecialRegisterTypes.lean",
+        "Common/PTX/Semantics/SpecialRegisters.lean",
+        "Common/PTX/Execution/Machine.lean"
       ],
       "implementation": "oracle_sampled_u32_mov_events_with_common_device_capacity_epoch_uniformity_bounds_and_cta_warp_uniqueness",
       "connected_to_step": true,
@@ -1258,7 +1258,7 @@
     },
     {
       "name": "incoming TMA actual data descriptor and complete-tx event assembly",
-      "module": "Common/PTX/Tma2D.lean",
+      "module": "Common/PTX/Semantics/Tma2D.lean",
       "implementation": "shared_actual_backend_event_builder_with_eight_identity_byte_count_completion_origin_and_inventory_theorems",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1311,8 +1311,8 @@
     {
       "name": "resolved ordinary memory-space legality correction",
       "module": [
-        "Common/PTX/Memory.lean",
-        "Common/PTX/MemorySpaceRules.lean"
+        "Common/PTX/Semantics/Memory.lean",
+        "Common/Proof/Execution/Memory/MemorySpaceRules.lean"
       ],
       "implementation": "runtime_resolved_readonly_and_semantics_space_checks_with_three_generic_actual_backend_rejection_theorems",
       "connected_to_step": true,
@@ -1408,9 +1408,9 @@
     {
       "name": "TMA data completion also completes its descriptor read",
       "module": [
-        "Common/PTX/TmaCompletion.lean",
-        "Common/PTX/CopyAwareCausality.lean",
-        "Common/PTX/WgmmaOrdering.lean"
+        "Common/PTX/MemoryModel/Protocols/TmaCompletion.lean",
+        "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean",
+        "Common/PTX/MemoryModel/Relations/WgmmaOrdering.lean"
       ],
       "implementation": "nine_generic_same_instruction_separate_agent_descriptor_pair_and_scoped_successful_mbarrier_completion_rules_integrated_as_nontransitive_byte_proxy_cause",
       "connected_to_step": true,
@@ -1438,9 +1438,9 @@
     {
       "name": "actual successful bulk and TMA interpreter event provenance",
       "module": [
-        "Common/PTX/BulkExecutionRules.lean",
-        "Common/PTX/TmaExecutionRules.lean",
-        "Common/PTX/MemoryAccessRules.lean"
+        "Common/Proof/Execution/Collectives/BulkExecutionRules.lean",
+        "Common/Proof/Execution/Collectives/TmaExecutionRules.lean",
+        "Common/Proof/Execution/Memory/MemoryAccessRules.lean"
       ],
       "implementation": "six_generic_success_inversion_and_payload_allocation_translation_alignment_facts_without_expected_output_or_completion_premises",
       "connected_to_step": true,
@@ -1456,9 +1456,9 @@
     {
       "name": "bulk byte transport and arbitrary chunk inventory",
       "module": [
-        "Common/PTX/BulkCopy.lean",
-        "Common/PTX/BulkDataRules.lean",
-        "Common/PTX/MemoryAccessRules.lean"
+        "Common/PTX/Semantics/BulkCopy.lean",
+        "Common/Proof/Execution/Collectives/BulkDataRules.lean",
+        "Common/Proof/Execution/Memory/MemoryAccessRules.lean"
       ],
       "implementation": "actual_chunk_helper_with_definitional_decomposition_five_generic_data_inventory_count_and_byte_transport_proofs_plus_oracle_and_access_constructor_facts",
       "connected_to_step": true,
@@ -1473,8 +1473,8 @@
     {
       "name": "actual async completion provenance in surrounding graphs",
       "module": [
-        "Common/PTX/TmaEventProvenance.lean",
-        "Common/PTX/AsyncCompletionProvenance.lean"
+        "Common/Proof/Execution/Collectives/TmaEventProvenance.lean",
+        "Common/Proof/Execution/Collectives/AsyncCompletionProvenance.lean"
       ],
       "implementation": "five_generic_prefix_suffix_shift_actual_TMA_descriptor_pair_and_bulk_TMA_own_complete_tx_graph_bridges",
       "connected_to_step": true,
@@ -1503,8 +1503,8 @@
     {
       "name": "actual TMA element data provenance zero fill and accounting",
       "module": [
-        "Common/PTX/Tma2D.lean",
-        "Common/PTX/TmaDataRules.lean"
+        "Common/PTX/Semantics/Tma2D.lean",
+        "Common/Proof/Execution/Collectives/TmaDataRules.lean"
       ],
       "implementation": "actual_element_step_with_definitional_loop_decomposition_and_twelve_generic_source_zero_fill_byte_transport_oracle_independence_inventory_and_exact_count_proofs",
       "connected_to_step": true,
@@ -1729,11 +1729,11 @@
     {
       "name": "generic TMA checked inputs control frame aligned data-access and uniform-overlap laws",
       "module": [
-        "Common/PTX/TmaExecutionRules.lean",
-        "Common/PTX/TmaDataRules.lean",
-        "Common/PTX/Address.lean",
-        "Common/PTX/ByteGraph.lean",
-        "Common/PTX/Unified.lean"
+        "Common/Proof/Execution/Collectives/TmaExecutionRules.lean",
+        "Common/Proof/Execution/Collectives/TmaDataRules.lean",
+        "Common/PTX/Base/Address.lean",
+        "Common/PTX/MemoryModel/ByteGraph.lean",
+        "Common/PTX/Execution/Unified.lean"
       ],
       "implementation": "actual_success_inversion_validity_format_coordinates_alignment_control_frame_actual_inbounds_and_OOB_element_loop_access_width_alignment_well_formed_facet_intervals_and_fault_absorption",
       "connected_to_step": true,
@@ -1762,7 +1762,7 @@
     },
     {
       "name": "linked actual TMA operand descriptor and data execution provenance",
-      "module": "Common/PTX/TmaExecutionRules.lean",
+      "module": "Common/Proof/Execution/Collectives/TmaExecutionRules.lean",
       "implementation": "one_generic_success_inversion_returns_the_same_map_typed_coordinates_destination_barrier_descriptor_real_element_loop_and_emitted_events_with_four_private_Except_proof_helpers",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1792,7 +1792,7 @@
     {
       "name": "general mbarrier wait inversions and early-complete phase accounting",
       "module": [
-        "Common/PTX/MBarrierLife.lean",
+        "Common/PTX/MemoryModel/Protocols/MBarrierLife.lean",
         "Tests/Execution/TmaZeroFill.lean"
       ],
       "implementation": "two_generic_wait_transition_and_result_inversions_plus_seven_concrete_first_phase_initial_arrival_early_or_late_completion_and_wait_necessity_proofs",
@@ -1809,7 +1809,7 @@
     },
     {
       "name": "actual TMA data memory forms and well-formedness",
-      "module": "Common/PTX/TmaDataRules.lean",
+      "module": "Common/Proof/Execution/Collectives/TmaDataRules.lean",
       "implementation": "three_generic_actual_element_and_loop_memory_form_and_well_formedness_proofs_recover_checked_source_or_destination_access_constructor_and_same_payload",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1841,8 +1841,8 @@
     {
       "name": "generic read-only race exclusion and observer physical uniqueness",
       "module": [
-        "Common/PTX/ByteGraph.lean",
-        "Common/PTX/Observation.lean"
+        "Common/PTX/MemoryModel/ByteGraph.lean",
+        "Common/PTX/Observation/Observation.lean"
       ],
       "implementation": "two_polymorphic_readonly_race_exclusion_lemmas_from_actual_incoming_causes_or_unwritten_reads_and_one_singleton_observer_physical_value_uniqueness_proof",
       "connected_to_event_graph": true,
@@ -1901,7 +1901,7 @@
     },
     {
       "name": "ordinary cp.async actual data and full-group completion provenance",
-      "module": "Common/PTX/CpAsyncDataRules.lean",
+      "module": "Common/Proof/Execution/Collectives/CpAsyncDataRules.lean",
       "implementation": "nine_successful_evaluator_data_inversion_zero_positive_source_contextual_issue_effect_read_write_order_and_actual_required_group_completion_theorems",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -1954,8 +1954,8 @@
     {
       "name": "ordinary cp.async exact per-byte payload transport",
       "module": [
-        "Common/PTX/MemoryAccessRules.lean",
-        "Common/PTX/CpAsyncDataRules.lean"
+        "Common/Proof/Execution/Memory/MemoryAccessRules.lean",
+        "Common/Proof/Execution/Collectives/CpAsyncDataRules.lean"
       ],
       "implementation": "one_generic_heterogeneous_payload_index_helper_and_four_actual_copy_payload_size_prefix_zero_tail_and_evaluator_assembly_theorems",
       "connected_to_step": true,
@@ -1971,8 +1971,8 @@
     {
       "name": "generic physical-byte indexing and absent-completion causality equivalence",
       "module": [
-        "Common/PTX/MemoryAccessRules.lean",
-        "Common/PTX/CausalityAbsenceRules.lean"
+        "Common/Proof/Execution/Memory/MemoryAccessRules.lean",
+        "Common/Proof/Relations/CausalityAbsenceRules.lean"
       ],
       "implementation": "one_alias_permitting_physical_access_index_characterization_and_two_derived_completion_alternative_and_full_cause_equivalence_theorems",
       "connected_to_event_graph": true,
@@ -2008,7 +2008,7 @@
     {
       "name": "ordinary cp.async actual full-wait byte visibility and stale run rejection",
       "module": [
-        "Common/PTX/CpAsyncVisibility.lean",
+        "Common/Proof/Execution/Collectives/CpAsyncVisibility.lean",
         "Tests/Execution/CpAsyncWait.lean",
         "Tests/Execution/CpAsyncWait.ptx",
         "Tests/Execution/CpAsyncWait.md",
@@ -2028,7 +2028,7 @@
     {
       "name": "ordinary cp.async mbarrier actual control provenance and same-history publication",
       "module": [
-        "Common/PTX/CopyMBarrierDataRules.lean",
+        "Common/Proof/Execution/State/CopyMBarrierDataRules.lean",
         "Tests/Execution/CpAsyncMBarrier.lean",
         "Tests/Execution/CpAsyncMBarrier.ptx",
         "Tests/Execution/CpAsyncMBarrier.md",
@@ -2049,7 +2049,7 @@
     {
       "name": "outgoing bulk exact byte provenance and read-only completion boundary",
       "module": [
-        "Common/PTX/BulkByteTransport.lean",
+        "Common/Proof/Execution/Collectives/BulkByteTransport.lean",
         "Tests/Execution/BulkGroup.lean",
         "Tests/Execution/BulkGroup.ptx",
         "Tests/Execution/BulkGroup.md",
@@ -2070,7 +2070,7 @@
     {
       "name": "ordinary cp.async synchronized same-graph joint nonvacuity and observed fresh output",
       "module": [
-        "Common/PTX/CopyWaitCausalityRules.lean",
+        "Common/Proof/Relations/CopyWaitCausalityRules.lean",
         "Tests/Execution/CpAsyncSynchronized.lean",
         "Tests/Execution/CpAsyncSynchronized.ptx",
         "Tests/Execution/CpAsyncSynchronized.md",
@@ -2092,8 +2092,8 @@
     {
       "name": "ordinary load/store actual data and state provenance plus exited-run evaluator success",
       "module": [
-        "Common/PTX/MemoryDataRules.lean",
-        "Common/PTX/RunRules.lean"
+        "Common/Proof/Execution/Memory/MemoryDataRules.lean",
+        "Common/Proof/Execution/Trace/RunRules.lean"
       ],
       "implementation": "eight_typed_value_actual_evaluator_exact_state_frame_and_contextual_byte_event_theorems_plus_three_absorbing_fault_exit_success_rules",
       "connected_to_step": true,
@@ -2150,8 +2150,8 @@
     {
       "name": "unified foundation admission and same-component consistency entry",
       "module": [
-        "Common/PTX/Admission.lean",
-        "Common/PTX/Consistency.lean",
+        "Common/PTX/Syntax/Admission.lean",
+        "Common/PTX/MemoryModel/Consistency.lean",
         "Tests/Admission/Foundation.lean"
       ],
       "implementation": "whole_program_fail_closed_admission_with_all_existing_same_graph_CandidateConstraints",
@@ -2168,7 +2168,7 @@
     },
     {
       "name": "foundation actual run event provenance prefix preservation",
-      "module": "Common/PTX/RunEventRules.lean",
+      "module": "Common/Proof/Execution/Trace/RunEventRules.lean",
       "implementation": "actual_scalar_load_store_atomic_evaluator_event_prefix_and_admitted_step_tick_finite_run_event_membership",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -2181,7 +2181,7 @@
     },
     {
       "name": "WGMMA actual data and guarded protocol bridge",
-      "module": "Common/PTX/WgmmaDataRules.lean",
+      "module": "Common/Proof/Execution/Collectives/WgmmaDataRules.lean",
       "implementation": "actual_bidirectional_operand_oracle_event_register_snapshot_and_original_guarded_result",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -2193,7 +2193,7 @@
     },
     {
       "name": "WGMMA complete-run graph bridge",
-      "module": "Common/PTX/WgmmaExecutionRules.lean",
+      "module": "Common/Proof/Execution/Collectives/WgmmaExecutionRules.lean",
       "implementation": "actual_complete_run_event_and_same_consistent_group_guarded_result",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -2205,7 +2205,7 @@
     },
     {
       "name": "single-stream sequential execution",
-      "module": "Common/PTX/Sequential.lean",
+      "module": "Common/PTX/Composition/Sequential.lean",
       "implementation": "actual_global_handoff_fresh_entry_storage_and_universal_immutable_entry_tensormap_capability_with_stage_contract_composition",
       "connected_to_step": true,
       "connected_to_event_graph": true,
@@ -2220,7 +2220,7 @@
     {
       "name": "plain integer conversion and actual placement-aware operand bridge",
       "module": [
-        "Common/PTX/IntegerConversion.lean",
+        "Common/PTX/Semantics/IntegerConversion.lean",
         "Frontend/IntegerConversion.lean",
         "Tests/Execution/IntegerConversion.lean",
         "Tests/Frontend/IntegerConversion.lean"
@@ -2239,8 +2239,8 @@
     {
       "name": "explicit mbarrier and shfl.sync uniform interpreter entry",
       "module": [
-        "Common/PTX/Admission.lean",
-        "Common/PTX/RunEventRules.lean",
+        "Common/PTX/Syntax/Admission.lean",
+        "Common/Proof/Execution/Trace/RunEventRules.lean",
         "Frontend/Shuffle.lean",
         "Tests/Admission/MBarrier.lean",
         "Tests/Frontend/Shuffle.lean"
@@ -2274,8 +2274,8 @@
     {
       "name": "incoming tiled 2D TMA uniform entry and retained component certificates",
       "module": [
-        "Common/PTX/Admission.lean",
-        "Common/PTX/RunEventRules.lean",
+        "Common/PTX/Syntax/Admission.lean",
+        "Common/Proof/Execution/Trace/RunEventRules.lean",
         "Tests/Admission/TmaIntegration.lean"
       ],
       "implementation": "same retained execution graph, matching and all22 constraints; no new async program/observer/witness",
@@ -2289,7 +2289,7 @@
     },
     {
       "name": "immutable host entry parameters",
-      "module": "Common/PTX/ParameterInput.lean",
+      "module": "Common/PTX/Base/ParameterInput.lean",
       "implementation": "direct_byte_image_decode_no_Oracle_fallback",
       "semantic_review": "full_paper_correspondence_pending",
       "connected_to_step": true,
@@ -2302,10 +2302,10 @@
     {
       "name": "ordinary vector memory scalar decomposition and selected component order",
       "module": [
-        "Common/PTX/VectorMemory.lean",
-        "Common/PTX/VectorMemoryRules.lean",
-        "Common/PTX/Unified.lean",
-        "Common/PTX/Admission.lean",
+        "Common/PTX/Semantics/VectorMemory.lean",
+        "Common/Proof/Execution/Memory/VectorMemoryRules.lean",
+        "Common/PTX/Execution/Unified.lean",
+        "Common/PTX/Syntax/Admission.lean",
         "Frontend/Memory.lean",
         "Frontend/ModuleFeatures.lean"
       ],
@@ -2325,10 +2325,10 @@
     {
       "name": "declared integer and raw scalar/vector memory register transfers",
       "module": [
-        "Common/PTX/RegisterMemory.lean",
-        "Common/PTX/RegisterMemoryRules.lean",
-        "Common/PTX/Unified.lean",
-        "Common/PTX/Admission.lean",
+        "Common/PTX/Execution/RegisterMemory.lean",
+        "Common/Proof/Execution/State/RegisterMemoryRules.lean",
+        "Common/PTX/Execution/Unified.lean",
+        "Common/PTX/Syntax/Admission.lean",
         "Frontend/Memory.lean"
       ],
       "implementation": "declared16_32_64_integer_raw_load_extension_store_low_bit_truncation_using_shared_evaluators_and_typed_writeback",
@@ -2345,9 +2345,9 @@
     {
       "name": "ordinary state-space address conversion",
       "module": [
-        "Common/PTX/AddressConversion.lean",
-        "Common/PTX/AddressConversionRules.lean",
-        "Common/PTX/Unified.lean",
+        "Common/PTX/Semantics/AddressConversion.lean",
+        "Common/Proof/Execution/State/AddressConversionRules.lean",
+        "Common/PTX/Execution/Unified.lean",
         "Frontend/AddressConversion.lean",
         "Frontend/ModuleABI.lean"
       ],
@@ -2365,7 +2365,7 @@
     {
       "name": "sequential fresh parameter storage priority",
       "module": [
-        "Common/PTX/Sequential.lean",
+        "Common/PTX/Composition/Sequential.lean",
         "Kernels/MoEPipeline/HandoffRulesProof.lean",
         "Tests/Execution/SequentialParameters.lean"
       ],
@@ -2382,10 +2382,10 @@
     {
       "name": "scalar exact-real floating format conversion",
       "module": [
-        "Common/PTX/RealConversion.lean",
-        "Common/PTX/RealConversionRules.lean",
-        "Common/PTX/Unified.lean",
-        "Common/PTX/Admission.lean",
+        "Common/PTX/Semantics/RealConversion.lean",
+        "Common/Proof/Values/RealConversionRules.lean",
+        "Common/PTX/Execution/Unified.lean",
+        "Common/PTX/Syntax/Admission.lean",
         "Frontend/RealConversion.lean"
       ],
       "implementation": "f16_f32_f64_float_only_format_retag_with_mandatory_narrowing_rounding_and_no_rounding_for_widening_plain_copies",
@@ -2418,9 +2418,9 @@
     {
       "name": "universal immutable entry tensor-map sequential capability",
       "module": [
-        "Common/PTX/SequentialEntryProtocol.lean",
-        "Common/PTX/Sequential.lean",
-        "Common/PTX/ExecutionInitialMemory.lean",
+        "Common/PTX/Composition/SequentialEntryProtocol.lean",
+        "Common/PTX/Composition/Sequential.lean",
+        "Common/Proof/Execution/State/ExecutionInitialMemory.lean",
         "Kernels/HopperMatmulParam/SequentialProtocolProof.lean"
       ],
       "implementation": "universal_all_incoming_complete_actual_trace_descriptor_entry_provenance_and_parameter_readonly_guard_proved_from_original_Hopper_Pre",
@@ -2471,8 +2471,8 @@
     {
       "name": "generic virtual aliases with explicit alias fence",
       "module": [
-        "Common/PTX/ProxyOrdering.lean",
-        "Common/PTX/MemoryLaws.lean",
+        "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
+        "Common/PTX/MemoryModel/Axioms/MemoryLaws.lean",
         "Tests/MemoryModel/GenericAlias.lean"
       ],
       "implementation": "actual_generic_alias_fence_path_with_same_physical_byte_endpoint_base_order_and_full_wgmma_aware_cause_stale_initial_source_rejection",
@@ -2510,8 +2510,8 @@
     {
       "name": "SC generator order and actual integrated-base normalization",
       "module": [
-        "Common/PTX/SCOrderRules.lean",
-        "Common/PTX/FenceSCSpecification.lean",
+        "Common/Proof/Relations/SCOrderRules.lean",
+        "Common/Proof/Correspondence/FenceSCSpecification.lean",
         "Tests/MemoryModel/SCWitnessRange.lean"
       ],
       "implementation": "strict_partial_SC_order_iff_admitted_generator_closure_with_exact_ordinary_copy_integrated_base_and_computed_byte_cause_normalization",
@@ -2554,7 +2554,7 @@
     {
       "name": "Ordinary store-buffering actual-source unified conformance",
       "module": [
-        "Common/PTX/PlainCausalityRules.lean",
+        "Common/Proof/Relations/PlainCausalityRules.lean",
         "Tests/Execution/StoreBuffering/Kernel.lean",
         "Tests/Execution/StoreBuffering/GraphProof.lean",
         "Tests/Execution/StoreBuffering/MemoryProof.lean",
@@ -2575,12 +2575,12 @@
     {
       "name": "machine-specific integer16 execution precision",
       "module": [
-        "Common/PTX/Arithmetic.lean",
-        "Common/PTX/Machine.lean",
-        "Common/PTX/Memory.lean",
-        "Common/PTX/VectorMemory.lean",
-        "Common/PTX/RegisterMemory.lean",
-        "Common/PTX/Integer16FrameRules.lean",
+        "Common/PTX/Semantics/Arithmetic.lean",
+        "Common/PTX/Execution/Machine.lean",
+        "Common/PTX/Semantics/Memory.lean",
+        "Common/PTX/Semantics/VectorMemory.lean",
+        "Common/PTX/Execution/RegisterMemory.lean",
+        "Common/Proof/Values/Integer16FrameRules.lean",
         "Tests/Execution/Integer16.lean"
       ],
       "implementation": "represented_static_PC_narrow_or_retain32_policies_logical16_physical32_backing_typed_input_boundaries_and_explicit_conversion_truncation",
@@ -2594,15 +2594,15 @@
         "Current original-Pre application proof revalidation is determined by current source-bound validation records; no full ISA coverage claim."
       ],
       "correspondence_evidence": [
-        "Common/PTX/Integer16OperationCorrespondence.lean",
-        "Common/PTX/Integer16ExecutionCorrespondence.lean",
+        "Common/Proof/Correspondence/Integer16OperationCorrespondence.lean",
+        "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
         "Tests/Execution/Integer16Operations.lean"
       ]
     },
     {
       "name": "native host parameter bytes and finite input abstraction",
       "module": [
-        "Common/PTX/NativeFloatInput.lean",
+        "Common/PTX/Base/NativeFloatInput.lean",
         "Frontend/NativeParameters.lean"
       ],
       "implementation": "same_parameter_source_entry_plus_checked_global_input_regions_and_TwoThreadAdd_original_Pre_byte_bridge",
@@ -2627,11 +2627,11 @@
     {
       "name": "actual sequential history identity and shared common graph representation",
       "module": [
-        "Common/PTX/SequentialTrace.lean",
-        "Common/PTX/SequentialTraceRules.lean",
-        "Common/PTX/SequentialTraceAPIRules.lean",
-        "Common/PTX/SequentialTraceIndexRules.lean",
-        "Common/PTX/SequentialTraceGraph.lean"
+        "Common/PTX/Composition/SequentialTrace.lean",
+        "Common/PTX/Composition/SequentialTraceRules.lean",
+        "Common/PTX/Composition/SequentialTraceAPIRules.lean",
+        "Common/PTX/Composition/SequentialTraceIndexRules.lean",
+        "Common/PTX/Composition/SequentialTraceGraph.lean"
       ],
       "implementation": "raw_actual_history_global_ids_and_original_per_event_address_contexts_in_the_same_common_graph",
       "connected_to_step": true,
@@ -2648,11 +2648,11 @@
         "PTX9.4 8.9.5 causality order"
       ],
       "correspondence_evidence": [
-        "Common/PTX/SequentialTrace.lean",
-        "Common/PTX/SequentialTraceRules.lean",
-        "Common/PTX/SequentialTraceAPIRules.lean",
-        "Common/PTX/SequentialTraceIndexRules.lean",
-        "Common/PTX/SequentialTraceGraph.lean",
+        "Common/PTX/Composition/SequentialTrace.lean",
+        "Common/PTX/Composition/SequentialTraceRules.lean",
+        "Common/PTX/Composition/SequentialTraceAPIRules.lean",
+        "Common/PTX/Composition/SequentialTraceIndexRules.lean",
+        "Common/PTX/Composition/SequentialTraceGraph.lean",
         "Docs/SEQUENTIAL_HISTORY.md",
         "References/sequential-history-reference-basis.json"
       ],
@@ -2666,15 +2666,15 @@
     {
       "name": "shared-memory-preserving launch collective protocol context",
       "module": [
-        "Common/PTX/ProtocolView.lean",
-        "Common/PTX/ProtocolViewMemoryRules.lean",
-        "Common/PTX/ProtocolViewCollectives.lean",
-        "Common/PTX/EventLaunchOriginRules.lean",
-        "Common/PTX/MemoryEventLaunchOriginRules.lean",
-        "Common/PTX/ControlEventLaunchOriginRules.lean",
-        "Common/PTX/CollectiveEventLaunchOriginRules.lean",
-        "Common/PTX/UnifiedEventLaunchOriginRules.lean",
-        "Common/PTX/ProtocolViewExecutionRules.lean"
+        "Common/PTX/Composition/ProtocolView.lean",
+        "Common/Proof/Composition/ProtocolViewMemoryRules.lean",
+        "Common/Proof/Composition/ProtocolViewCollectives.lean",
+        "Common/Proof/Execution/State/EventLaunchOriginRules.lean",
+        "Common/Proof/Execution/Memory/MemoryEventLaunchOriginRules.lean",
+        "Common/Proof/Execution/State/ControlEventLaunchOriginRules.lean",
+        "Common/Proof/Execution/Collectives/CollectiveEventLaunchOriginRules.lean",
+        "Common/Proof/Execution/State/UnifiedEventLaunchOriginRules.lean",
+        "Common/Proof/Composition/ProtocolViewExecutionRules.lean"
       ],
       "implementation": "full_shared_ByteGraph_with_launch_scoped_nonmemory_protocol_view_and_actual_all_current_opcode_provenance",
       "connected_to_step": true,
@@ -2694,15 +2694,15 @@
         "PTX9.4 8.9.4 API synchronization"
       ],
       "correspondence_evidence": [
-        "Common/PTX/ProtocolView.lean",
-        "Common/PTX/ProtocolViewMemoryRules.lean",
-        "Common/PTX/ProtocolViewCollectives.lean",
-        "Common/PTX/EventLaunchOriginRules.lean",
-        "Common/PTX/MemoryEventLaunchOriginRules.lean",
-        "Common/PTX/ControlEventLaunchOriginRules.lean",
-        "Common/PTX/CollectiveEventLaunchOriginRules.lean",
-        "Common/PTX/UnifiedEventLaunchOriginRules.lean",
-        "Common/PTX/ProtocolViewExecutionRules.lean",
+        "Common/PTX/Composition/ProtocolView.lean",
+        "Common/Proof/Composition/ProtocolViewMemoryRules.lean",
+        "Common/Proof/Composition/ProtocolViewCollectives.lean",
+        "Common/Proof/Execution/State/EventLaunchOriginRules.lean",
+        "Common/Proof/Execution/Memory/MemoryEventLaunchOriginRules.lean",
+        "Common/Proof/Execution/State/ControlEventLaunchOriginRules.lean",
+        "Common/Proof/Execution/Collectives/CollectiveEventLaunchOriginRules.lean",
+        "Common/Proof/Execution/State/UnifiedEventLaunchOriginRules.lean",
+        "Common/Proof/Composition/ProtocolViewExecutionRules.lean",
         "Docs/PROTOCOL_CONTEXT.md",
         "References/protocol-context-reference-basis.json"
       ],
@@ -2718,15 +2718,15 @@
     {
       "name": "per-event launch address contexts",
       "module": [
-        "Common/PTX/Address.lean",
-        "Common/PTX/ByteGraph.lean",
-        "Common/PTX/Event.lean",
-        "Common/PTX/ProxyOrdering.lean",
-        "Common/PTX/MBarrierProtocol.lean",
-        "Common/PTX/ObservationIntervalRules.lean",
-        "Common/PTX/CauseEndpointRules.lean",
-        "Common/PTX/SequentialTraceGraph.lean",
-        "Common/PTX/ProtocolView.lean",
+        "Common/PTX/Base/Address.lean",
+        "Common/PTX/MemoryModel/ByteGraph.lean",
+        "Common/PTX/Events/Event.lean",
+        "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
+        "Common/PTX/MemoryModel/Protocols/MBarrierProtocol.lean",
+        "Common/Proof/Observation/ObservationIntervalRules.lean",
+        "Common/Proof/Relations/CauseEndpointRules.lean",
+        "Common/PTX/Composition/SequentialTraceGraph.lean",
+        "Common/PTX/Composition/ProtocolView.lean",
         "Tests/MemoryModel/EventAddressContexts.lean"
       ],
       "implementation": "event_indexed_common_graph_layout_with_actual_sequential_event_provenance",
@@ -2748,15 +2748,15 @@
         "PTX9.4 8.9.4 API synchronization"
       ],
       "correspondence_evidence": [
-        "Common/PTX/Address.lean",
-        "Common/PTX/ByteGraph.lean",
-        "Common/PTX/Event.lean",
-        "Common/PTX/ProxyOrdering.lean",
-        "Common/PTX/MBarrierProtocol.lean",
-        "Common/PTX/ObservationIntervalRules.lean",
-        "Common/PTX/CauseEndpointRules.lean",
-        "Common/PTX/SequentialTraceGraph.lean",
-        "Common/PTX/ProtocolView.lean",
+        "Common/PTX/Base/Address.lean",
+        "Common/PTX/MemoryModel/ByteGraph.lean",
+        "Common/PTX/Events/Event.lean",
+        "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
+        "Common/PTX/MemoryModel/Protocols/MBarrierProtocol.lean",
+        "Common/Proof/Observation/ObservationIntervalRules.lean",
+        "Common/Proof/Relations/CauseEndpointRules.lean",
+        "Common/PTX/Composition/SequentialTraceGraph.lean",
+        "Common/PTX/Composition/ProtocolView.lean",
         "Tests/MemoryModel/EventAddressContexts.lean",
         "Docs/EVENT_ADDRESS_CONTEXTS.md",
         "References/event-address-context-reference-basis.json"
@@ -2774,18 +2774,18 @@
   "current_tree_revalidation_pending": false,
   "documentation": "Docs/STATUS.md",
   "requirements_audit": "References/requirements-audit.json",
-  "next_phase_plan": "Docs/NEXT_PHASE.md",
+  "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "semantic_correspondence_extension",
-  "phase_plan": "Docs/GOAL.md",
-  "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+  "development_phase": "structured_public_model_and_shared_proof_layers",
+  "phase_plan": "Docs/ROADMAP.md",
+  "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
       "source": "Kernels/TwoThreadAdd/NativeInputProof.lean",
       "checked": true,
-      "checked_at_utc": "2026-12-08T07:06:52.402332+00:00",
+      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
       "same_original_launch": true,
       "original_Pre_universal_correctness": true,
       "original_Pre_joint_nonvacuity": true,
@@ -2809,5 +2809,23 @@
       "Tests/Frontend/NativeGenericMemory.lean",
       "Kernels/TwoThreadAdd/NativeGenericInputProof.lean"
     ]
+  },
+  "repository_organization": {
+    "model_directory": "Common/PTX",
+    "shared_proof_directory": "Common/Proof",
+    "per_kernel_directory": "Kernels/<name>",
+    "public_model_modules": 95,
+    "relocated_shared_proof_modules": 225,
+    "model_imports_shared_proof_layer": false,
+    "all_original_mathematical_bodies_preserved": true,
+    "kernel_PTX_and_original_Pre_Post_preserved": true,
+    "legacy_forwarder_modules_retained": false,
+    "concrete_entries": [
+      "Common.PTX",
+      "Common.Proof",
+      "Tests"
+    ],
+    "all_original_certificates_current_source_checked": true,
+    "full_model_complete": false
   }
 }

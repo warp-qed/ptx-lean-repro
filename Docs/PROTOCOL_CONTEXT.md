@@ -6,7 +6,7 @@
 
 若把多次启动的事件直接交给某个 Kernel 的几何配置，矩阵和 shuffle 的完整参与者检查会错误地遇到其他启动。若只截取当前启动，又会丢掉可被 rf 引用的历史写入。
 
-[ProtocolView](../Common/PTX/ProtocolView.lean) 对共同图 G 和启动 L 构造协议视图 G_L：
+[ProtocolView](../Common/PTX/Composition/ProtocolView.lean) 对共同图 G 和启动 L 构造协议视图 G_L：
 
 - 所有内存事件原样保留，包括其他启动的读写和观察事件；
 - L 的控制、集体和边界事件原样保留；
@@ -29,13 +29,13 @@ memory?(G,x) = some m ∧ memory?(G,y) = some n
   ⇒ (po(G_L,x,y) ↔ po(G,x,y))
 ```
 
-[ProtocolViewMemoryRules](../Common/PTX/ProtocolViewMemoryRules.lean) 由此证明内存 morally-strong、逐字节 race、data race、noMixedSizeRace 和两类 taint 的双向对应。这里使用同一个给定 cause；视图没有重新计算一份只考虑当前启动的 cause。
+[ProtocolViewMemoryRules](../Common/Proof/Composition/ProtocolViewMemoryRules.lean) 由此证明内存 morally-strong、逐字节 race、data race、noMixedSizeRace 和两类 taint 的双向对应。这里使用同一个给定 cause；视图没有重新计算一份只考虑当前启动的 cause。
 
 这些性质是 WGMMA 检查实际需要的条件：不能因为隐藏其他启动的控制记录，就顺便丢掉其竞争写入或减弱数值结果规则的保护。
 
 ## 复用原五类检查器
 
-[LaunchProtocolChecks](../Common/PTX/ProtocolViewCollectives.lean) 将原来的五个检查器放在相同的协议视图上：
+[LaunchProtocolChecks](../Common/Proof/Composition/ProtocolViewCollectives.lean) 将原来的五个检查器放在相同的协议视图上：
 
 | 字段 | 原公共检查器 | 使用的上下文 |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ memory?(G,x) = some m ∧ memory?(G,y) = some n
 
 ## 从任意实际执行推出归属
 
-单启动复用不要求 Kernel Pre 额外承诺事件归属。[任意实际执行桥](../Common/PTX/ProtocolViewExecutionRules.lean) 的来源链为：
+单启动复用不要求 Kernel Pre 额外承诺事件归属。[任意实际执行桥](../Common/Proof/Composition/ProtocolViewExecutionRules.lean) 的来源链为：
 
 ```text
 每种当前 Opcode 的真实成功求值
@@ -60,7 +60,7 @@ memory?(G,x) = some m ∧ memory?(G,y) = some n
   → 加入原边界与观察事件的 ObservedExecution
 ```
 
-对应实现为 [标量与基础](../Common/PTX/EventLaunchOriginRules.lean)、[普通/向量/寄存器访存和 RMW](../Common/PTX/MemoryEventLaunchOriginRules.lean)、[控制操作](../Common/PTX/ControlEventLaunchOriginRules.lean)、[矩阵与异步来源](../Common/PTX/CollectiveEventLaunchOriginRules.lean)及[统一 step/run](../Common/PTX/UnifiedEventLaunchOriginRules.lean)。
+对应实现为 [标量与基础](../Common/Proof/Execution/State/EventLaunchOriginRules.lean)、[普通/向量/寄存器访存和 RMW](../Common/Proof/Execution/Memory/MemoryEventLaunchOriginRules.lean)、[控制操作](../Common/Proof/Execution/State/ControlEventLaunchOriginRules.lean)、[矩阵与异步来源](../Common/Proof/Execution/Collectives/CollectiveEventLaunchOriginRules.lean)及[统一 step/run](../Common/Proof/Execution/State/UnifiedEventLaunchOriginRules.lean)。
 
 `ObservedExecution.events_in_launch` 对任意当前程序、Oracle 和有限步数成立，覆盖 false guard 和故障前缀；不使用 Pre、Consistent 或 Complete。它只证明启动归属，不替代程序点/异步槽位唯一性、内存值或协议正确性。
 

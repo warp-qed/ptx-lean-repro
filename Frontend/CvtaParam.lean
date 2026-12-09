@@ -1,5 +1,5 @@
 import Frontend.Scalar
-import Common.PTX.CvtaParam
+import Common.PTX.Semantics.CvtaParam
 namespace PTX.Model.Source
 
 /-- Real entry-parameter cvta, including source symbols resolved as ADDRESSES.

@@ -19,7 +19,7 @@ def module_name(source: Path) -> str:
 def project_sources() -> list[Path]:
     sources = [path for directory in ("Common", "Frontend", "Kernels", "Tests")
                for path in (ROOT / directory).rglob("*.lean")]
-    sources += [ROOT / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Audit.lean")
+    sources += [ROOT / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Tests.lean", "Audit.lean")
                 if (ROOT / name).is_file()]
     return sorted(set(sources))
 
@@ -67,8 +67,8 @@ def external_lean_paths(environment: dict[str, str]) -> list[str]:
         if not value:
             continue
         path = Path(value).resolve()
-        project_marker = path / "Common/PTX/Memory.olean"
-        if path != own_cache and not project_marker.is_file():
+        project_markers = [path / "Common/PTX/Semantics/Memory.olean", path / "Common/PTX/Memory.olean"]
+        if path != own_cache and not any(marker.is_file() for marker in project_markers):
             result.append(value)
     return result
 
@@ -110,7 +110,7 @@ def main() -> None:
     if not proofs:
         raise SystemExit("No kernel proofs found")
     tests = sorted((ROOT / "Tests").rglob("*.lean"))
-    checks = ([ROOT / "Common/PTX/Verify.lean", ROOT / "Frontend/Verify.lean", *tests, *proofs]
+    checks = ([ROOT / "Tests/Integration/ModelSmoke.lean", ROOT / "Frontend/Verify.lean", *tests, *proofs]
               if not group.startswith("moe") else proofs)
 
 

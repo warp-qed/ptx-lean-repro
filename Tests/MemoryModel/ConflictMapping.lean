@@ -1,4 +1,4 @@
-import Common.PTX.ConflictSpecification
+import Common.Proof.Correspondence.ConflictSpecification
 
 namespace PTX.Model.Tests.ConflictMapping
 open PTX.Model

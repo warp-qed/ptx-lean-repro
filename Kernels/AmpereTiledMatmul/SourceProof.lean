@@ -1,6 +1,6 @@
 import Kernels.AmpereTiledMatmul.Kernel
 import Frontend.Parameters
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
 namespace AmpereTiledMatmul
 open PTX.Model
 set_option maxRecDepth 8192

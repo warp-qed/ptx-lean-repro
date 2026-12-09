@@ -1,4 +1,4 @@
-import Common.PTX.Integer16FrameRules
+import Common.Proof.Values.Integer16FrameRules
 import Frontend.Memory
 namespace PTX.Model.Tests.RealUnarySource
 open Source

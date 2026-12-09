@@ -1,5 +1,5 @@
 import Frontend.Async
-import Common.PTX.AsyncCopy
+import Common.PTX.Semantics.AsyncCopy
 
 namespace PTX.Model.Tests.AsyncSource
 open Source

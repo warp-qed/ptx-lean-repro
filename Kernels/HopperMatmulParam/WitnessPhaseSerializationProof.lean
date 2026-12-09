@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.WitnessCtaProof
-import Common.PTX.MBarrierProtocol
+import Common.PTX.MemoryModel.Protocols.MBarrierProtocol
 namespace HopperMatmulParam.Witness
 open PTX.Model
 set_option maxHeartbeats 6000000

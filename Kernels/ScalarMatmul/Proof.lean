@@ -1,7 +1,7 @@
-import Common.PTX.RealMemoryForwardRules
-import Common.PTX.OrdinaryLoadCursorRules
+import Common.Proof.Execution.Memory.RealMemoryForwardRules
+import Common.Proof.Execution.Memory.OrdinaryLoadCursorRules
 import Kernels.ScalarMatmul.DirectParameterProof
-import Common.PTX.LoadSourceRules
+import Common.Proof.Execution.Memory.LoadSourceRules
 
 namespace ScalarMatmul
 open PTX.Model

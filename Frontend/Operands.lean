@@ -1,5 +1,5 @@
 import Frontend.Lexical
-import Common.PTX.Memory
+import Common.PTX.Semantics.Memory
 
 namespace PTX.Model.Source
 

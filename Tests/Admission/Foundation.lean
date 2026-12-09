@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 
 namespace PTX.Model.Tests.Admission
 def move : Instruction := ⟨none,.scalar (.move (.unsigned .w32) 0 (.special .tidX))⟩

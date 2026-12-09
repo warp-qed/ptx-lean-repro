@@ -1,6 +1,6 @@
-import Common.PTX.EntryParameterWriteRules
+import Common.Proof.Execution.Memory.EntryParameterWriteRules
 import Kernels.HopperMatmulParam.WitnessSourceLoopProof
-import Common.PTX.RealMemoryForwardRules
+import Common.Proof.Execution.Memory.RealMemoryForwardRules
 namespace HopperMatmulParam.Witness
 open PTX.Model
 set_option maxRecDepth 32768

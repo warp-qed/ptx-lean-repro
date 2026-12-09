@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.ProgramMBarrierShapeOutputProof
-import Common.PTX.WgmmaObservedEventRules
+import Common.Proof.Execution.Collectives.WgmmaObservedEventRules
 
 namespace HopperMatmulParam
 open PTX.Model

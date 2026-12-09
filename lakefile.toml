@@ -13,6 +13,10 @@ globs = ["Kernels"]
 [[lean_lib]]
 name = "Frontend"
 
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests"]
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

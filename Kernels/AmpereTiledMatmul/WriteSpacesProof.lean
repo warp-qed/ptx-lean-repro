@@ -1,6 +1,6 @@
-import Common.PTX
+import Common.Proof
 import Kernels.AmpereTiledMatmul.DirectParameterProof
-import Common.PTX.ScalarStateRules
+import Common.Proof.Execution.State.ScalarStateRules
 
 namespace AmpereTiledMatmul
 open PTX.Model

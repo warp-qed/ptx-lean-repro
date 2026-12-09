@@ -1,4 +1,4 @@
-import Common.PTX.WgmmaRegisters
+import Common.PTX.MemoryModel.Protocols.WgmmaRegisters
 
 namespace PTX.Tests.WgmmaRegisters
 open PTX.Model

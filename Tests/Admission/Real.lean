@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 namespace PTX.Tests.RealAdmission
 open PTX.Model
 theorem ordinary_real_gate_is_separate :

@@ -1,7 +1,7 @@
-import Common.PTX.Integer16FrameRules
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Values.Integer16FrameRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
 import Kernels.HopperMatmulParam.ParameterWindowProof
-import Common.PTX.ParameterInputRules
+import Common.PTX.Base.ParameterInputRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxRecDepth 32768

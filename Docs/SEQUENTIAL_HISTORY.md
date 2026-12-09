@@ -10,7 +10,7 @@
 
 ## 实际候选与事件身份
 
-[SequentialTrace](../Common/PTX/SequentialTrace.lean) 保存原公共解释器产生的每个 `ObservedExecution`，并按原接口把 `head.observe` 交给下一次启动：
+[SequentialTrace](../Common/PTX/Composition/SequentialTrace.lean) 保存原公共解释器产生的每个 `ObservedExecution`，并按原接口把 `head.observe` 交给下一次启动：
 
 ```lean
 | cons (head : ObservedExecution (stage.launch initial))
@@ -26,13 +26,13 @@
 globalId = offset(stage) + localId
 ```
 
-[SequentialTraceIndexRules](../Common/PTX/SequentialTraceIndexRules.lean) 证明：任意实际局部事件都能在该编号下查回；任意成功的全局查询也恢复同一个编号。编号只表示身份，不产生程序顺序。
+[SequentialTraceIndexRules](../Common/PTX/Composition/SequentialTraceIndexRules.lean) 证明：任意实际局部事件都能在该编号下查回；任意成功的全局查询也恢复同一个编号。编号只表示身份，不产生程序顺序。
 
-[SequentialTraceRules](../Common/PTX/SequentialTraceRules.lean) 证明原局部读写的值、地址映射和历史写入均保留。原 `SequentialHistory` 可以擦除证书转换为实际 trace，并在提供同样局部证书与完成证明后无损恢复。现有 `SequentialExecution` 的启动编号互异、同设备及完成性质已连接到 trace。
+[SequentialTraceRules](../Common/PTX/Composition/SequentialTraceRules.lean) 证明原局部读写的值、地址映射和历史写入均保留。原 `SequentialHistory` 可以擦除证书转换为实际 trace，并在提供同样局部证书与完成证明后无损恢复。现有 `SequentialExecution` 的启动编号互异、同设备及完成性质已连接到 trace。
 
 ## 连接现有公共 ExecutionGraph
 
-[SequentialTraceGraph](../Common/PTX/SequentialTraceGraph.lean) 使用现有 `ExecutionGraph SymbolicByte` 与 `ByteGraph`，不增加另一套内存公理或接受谓词。
+[SequentialTraceGraph](../Common/PTX/Composition/SequentialTraceGraph.lean) 使用现有 `ExecutionGraph SymbolicByte` 与 `ByteGraph`，不增加另一套内存公理或接受谓词。
 
 公共图通过每个真实事件的 `layoutAt id` 解释其原启动映射，不要求所有启动共享一份 Layout。接口和适用范围见 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)。
 
@@ -51,7 +51,7 @@ globalId = offset(stage) + localId
 
 ## API 控制边与内存可见性
 
-[SequentialTraceAPIRules](../Common/PTX/SequentialTraceAPIRules.lean) 将相邻启动的实际 kernelEnd/kernelStart 事件连接起来，要求前驱实际 Complete 且属于同设备。证明包括：
+[SequentialTraceAPIRules](../Common/PTX/Composition/SequentialTraceAPIRules.lean) 将相邻启动的实际 kernelEnd/kernelStart 事件连接起来，要求前驱实际 Complete 且属于同设备。证明包括：
 
 - `completed_adjacent_apiSW`：实际相邻已完成启动具有对应边界控制边；
 - `singleton_no_apiSW`、`apiSW_irreflexive`：单启动没有跨启动边，边无自环；

@@ -1,4 +1,4 @@
-import Common.PTX.FenceSCSpecification
+import Common.Proof.Correspondence.FenceSCSpecification
 
 namespace PTX.Model.Tests.SCWitnessRange
 open PTX.Model

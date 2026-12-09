@@ -1,6 +1,6 @@
 import Frontend.Memory
 import Frontend.Shuffle
-import Common.PTX.Admission
+import Common.PTX.Syntax.Admission
 
 namespace PTX.Model.Tests.ShuffleSource
 open Source

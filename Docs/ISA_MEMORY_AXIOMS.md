@@ -11,9 +11,9 @@ rf(b, W, R)
 rf(c, S, R) ∧ co(c, S, W)
 ~~~
 
-b 与 c 可以不同；S 可以是初始化或实际写入来源。[AtomicityAxiomSpecification](../Common/PTX/AtomicityAxiomSpecification.lean)直接按这两种通信定义 ISASingleCopyForbiddenCommunications，再声明这些组合不存在。定义没有调用原 SingleCopyAtomicity。
+b 与 c 可以不同；S 可以是初始化或实际写入来源。[AtomicityAxiomSpecification](../Common/Proof/Correspondence/AtomicityAxiomSpecification.lean)直接按这两种通信定义 ISASingleCopyForbiddenCommunications，再声明这些组合不存在。定义没有调用原 SingleCopyAtomicity。
 
-[AtomicityAxiomCorrespondence](../Common/PTX/AtomicityAxiomCorrespondence.lean)证明它与当前 SingleCopyAtomicity 双向等价。比较保留同一图、同一 rf/co、两个字节及原 moral-strength 条件。读取和来源类型由既有 rfEndpoints 提供；实际读写分量与 moral-strength 的完整区间条件推导 virtual overlap，无须加入 Kernel Pre。
+[AtomicityAxiomCorrespondence](../Common/Proof/Correspondence/AtomicityAxiomCorrespondence.lean)证明它与当前 SingleCopyAtomicity 双向等价。比较保留同一图、同一 rf/co、两个字节及原 moral-strength 条件。读取和来源类型由既有 rfEndpoints 提供；实际读写分量与 moral-strength 的完整区间条件推导 virtual overlap，无须加入 Kernel Pre。
 
 ## RMW 原子性
 
@@ -32,7 +32,7 @@ PTX §8.7.2 对混合大小原子操作还有额外串行化保证；默认论�
 
 [PTX §8.10.5](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#sc-per-loc-axiom)要求在 overlapping、pairwise morally-strong 的内存操作切片内，重叠操作间的程序顺序与 morally-strong communication 不能组成循环。
 
-[SCPerLocationAxiomSpecification](../Common/PTX/SCPerLocationAxiomSpecification.lean)直接表示：
+[SCPerLocationAxiomSpecification](../Common/Proof/Correspondence/SCPerLocationAxiomSpecification.lean)直接表示：
 
 ~~~text
 slice 中均为内存操作

@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.OutputMatrixValueProof
 import Kernels.HopperMatmulParam.OutputCoverageProof
-import Common.PTX.ReadIntervalRules
+import Common.Proof.Relations.ReadIntervalRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

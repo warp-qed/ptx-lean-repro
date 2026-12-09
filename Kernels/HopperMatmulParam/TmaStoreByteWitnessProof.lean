@@ -1,4 +1,4 @@
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
 import Kernels.HopperMatmulParam.TmaCompletionIssueOrderProof
 namespace HopperMatmulParam
 open PTX.Model

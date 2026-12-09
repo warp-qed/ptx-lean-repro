@@ -4,7 +4,7 @@
 
 ## 同一 RMW 的两个分量
 
-公共运行图中，一个原子 RMW 只有一个操作身份，但同时包含读取和写入分量。为独立核对 Observation，[ObservationFacetSpecification](../Common/PTX/ObservationFacetSpecification.lean) 复用 MemoryFacetVertex，将两个分量表示为不同顶点：
+公共运行图中，一个原子 RMW 只有一个操作身份，但同时包含读取和写入分量。为独立核对 Observation，[ObservationFacetSpecification](../Common/Proof/Correspondence/ObservationFacetSpecification.lean) 复用 MemoryFacetVertex，将两个分量表示为不同顶点：
 
 ```text
 W(write) ── strong RF ──▶ A(read)

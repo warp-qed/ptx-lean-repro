@@ -1,5 +1,5 @@
-import Common.PTX.Integer16FrameRules
-import Common.PTX
+import Common.Proof.Values.Integer16FrameRules
+import Common.Proof
 
 namespace PTX.Tests.IntegerConversionExecution
 open PTX.Model

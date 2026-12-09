@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.CopyCompletionEventProof
-import Common.PTX.CopyOrdering
+import Common.PTX.MemoryModel.Protocols.CopyOrdering
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

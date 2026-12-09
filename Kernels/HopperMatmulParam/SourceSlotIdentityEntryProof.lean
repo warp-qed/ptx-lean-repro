@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.RawExecutionProof
-import Common.PTX.TmaAsyncSlotInventoryRules
-import Common.PTX.WgmmaAsyncSlotRules
+import Common.Proof.Execution.Collectives.TmaAsyncSlotInventoryRules
+import Common.Proof.Execution.Collectives.WgmmaAsyncSlotRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

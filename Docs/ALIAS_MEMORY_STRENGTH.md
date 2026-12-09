@@ -6,7 +6,7 @@
 
 ## 公共对应
 
-[AliasMemoryStrengthSpecification](../Common/PTX/AliasMemoryStrengthSpecification.lean)将三个条件分别表示：
+[AliasMemoryStrengthSpecification](../Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean)将三个条件分别表示：
 
 | 条件 | 定义 |
 | --- | --- |

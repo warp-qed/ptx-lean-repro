@@ -1,4 +1,4 @@
-import Common.PTX.SwizzleRangeRules
+import Common.Proof.Values.SwizzleRangeRules
 import Kernels.HopperMatmulParam.SourceCopyElementWitnessProof
 namespace HopperMatmulParam
 open PTX.Model

@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceWgmmaOutputProof
-import Common.PTX.RunClockRules
+import Common.Proof.Execution.Trace.RunClockRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

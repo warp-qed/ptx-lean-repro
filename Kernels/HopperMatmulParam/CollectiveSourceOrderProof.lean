@@ -1,4 +1,4 @@
-import Common.PTX.CausalityOrderingEvidence
+import Common.Proof.Relations.CausalityOrderingEvidence
 import Kernels.HopperMatmulParam.SourceWgmmaLookupProof
 import Kernels.HopperMatmulParam.CollectiveGenerationProof
 

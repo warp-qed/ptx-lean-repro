@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.LoopArithmeticProof
-import Common.PTX.WgmmaRecordRules
-import Common.PTX.WgmmaExecutionRules
+import Common.Proof.Execution.Collectives.WgmmaRecordRules
+import Common.Proof.Execution.Collectives.WgmmaExecutionRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

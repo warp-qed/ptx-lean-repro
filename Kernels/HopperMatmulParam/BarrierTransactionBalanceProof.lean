@@ -1,4 +1,4 @@
-import Common.PTX.MBarrierCountTransactionRules
+import Common.Proof.Execution.Collectives.MBarrierCountTransactionRules
 import Kernels.HopperMatmulParam.BarrierHistoryCountProof
 
 namespace HopperMatmulParam

@@ -1,6 +1,6 @@
-import Common.PTX.Unified
-import Common.PTX.Admission
-import Common.PTX.RealConversionRules
+import Common.PTX.Execution.Unified
+import Common.PTX.Syntax.Admission
+import Common.Proof.Values.RealConversionRules
 
 namespace PTX.Model.Tests.RealConversion
 theorem admitted_half_to_single_conversion_preserves_exact_real (s : MachineState)

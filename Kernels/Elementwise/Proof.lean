@@ -1,5 +1,5 @@
-import Common.PTX.Integer16FrameRules
-import Common.PTX.OrdinaryLoadCursorRules
+import Common.Proof.Values.Integer16FrameRules
+import Common.Proof.Execution.Memory.OrdinaryLoadCursorRules
 import Kernels.Elementwise.DirectParameterProof
 
 namespace Elementwise

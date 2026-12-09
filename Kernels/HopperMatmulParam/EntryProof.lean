@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.ScalarInputProof
-import Common.PTX.RunRules
+import Common.Proof.Execution.Trace.RunRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxRecDepth 32768

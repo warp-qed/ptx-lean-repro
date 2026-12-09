@@ -1,4 +1,4 @@
-import Common.PTX.Tma2D
+import Common.PTX.Semantics.Tma2D
 
 namespace PTX.Tests.Tma2D
 open PTX.Model

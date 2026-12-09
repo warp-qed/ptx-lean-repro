@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SharedWriteBaseProof
-import Common.PTX.WgmmaReadSlotRules
+import Common.Proof.Execution.Collectives.WgmmaReadSlotRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

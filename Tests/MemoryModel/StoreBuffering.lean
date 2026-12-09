@@ -1,5 +1,5 @@
-import Common.PTX.MemoryAxioms
-import Common.PTX.MemoryAccessRules
+import Common.PTX.MemoryModel.Axioms.MemoryAxioms
+import Common.Proof.Execution.Memory.MemoryAccessRules
 
 namespace PTX.Model.Tests.StoreBuffering
 open PTX.Model

@@ -1,5 +1,5 @@
 import Frontend.Module
-import Common.PTX.ParameterImageRules
+import Common.PTX.Base.ParameterImageRules
 
 namespace PTX.Model.Source
 

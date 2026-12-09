@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.SourceSlotIdentityOutputProof
-import Common.PTX.AsyncOriginGraphRules
-import Common.PTX.ComponentConsistency
+import Common.Proof.Execution.Collectives.AsyncOriginGraphRules
+import Common.PTX.MemoryModel.ComponentConsistency
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

@@ -1,5 +1,5 @@
 
-import Common.PTX
+import Common.Proof
 
 /- Local interpreter witnesses with finite allocations; not full Consistent,
 parsed-source kernel proofs, or application migrations. -/

@@ -1,4 +1,4 @@
-import Common.PTX.LdMatrixDataRules
+import Common.Proof.Execution.Collectives.LdMatrixDataRules
 namespace PTX.Model.Tests.LdMatrixUnusedRow
 open MachineState
 

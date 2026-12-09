@@ -4,7 +4,7 @@
 
 ## strong qualifier 与作用域
 
-[MemoryStrengthSpecification](../Common/PTX/MemoryStrengthSpecification.lean)直接列出当前表示的 strong 内存限定符：relaxed、acquire、release、acq_rel、volatile。依据[§8.4 Table20](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#operation-types)与[§8.4.2](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#volatile-operation)，volatile 的有效作用域为 sys，其他 strong 限定符使用显式声明的作用域。
+[MemoryStrengthSpecification](../Common/Proof/Correspondence/MemoryStrengthSpecification.lean)直接列出当前表示的 strong 内存限定符：relaxed、acquire、release、acq_rel、volatile。依据[§8.4 Table20](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#operation-types)与[§8.4.2](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#volatile-operation)，volatile 的有效作用域为 sys，其他 strong 限定符使用显式声明的作用域。
 
 ~~~text
 effectiveScope(a) = some s
@@ -27,7 +27,7 @@ po(x,y) ∨ po(y,x)
 
 ## coherence 必须联合比较
 
-[CoherenceOrderSpecification](../Common/PTX/CoherenceOrderSpecification.lean)按论文的逐物理字节表示，声明[§8.9.6](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#coherence-order)与[§8.10.1](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#coherence-axiom)的以下义务：
+[CoherenceOrderSpecification](../Common/Proof/Correspondence/CoherenceOrderSpecification.lean)按论文的逐物理字节表示，声明[§8.9.6](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#coherence-order)与[§8.10.1](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#coherence-axiom)的以下义务：
 
 | 义务 | 保留的条件 |
 | --- | --- |

@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 import Kernels.AmpereTiledMatmul.DirectParameterProof
 namespace AmpereTiledMatmul
 open PTX.Model

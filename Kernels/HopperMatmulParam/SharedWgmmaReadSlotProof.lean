@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.ReadSlotOutputProof
 import Kernels.HopperMatmulParam.MemoryRaceFoundationProof
-import Common.PTX.WgmmaReadIdentityRules
+import Common.Proof.Execution.Collectives.WgmmaReadIdentityRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

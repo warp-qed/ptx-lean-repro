@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.ComputeRegisterWaitProof
-import Common.PTX.ObservedPrefixEventRules
-import Common.PTX.AsyncGroupRankRules
+import Common.Proof.Observation.ObservedPrefixEventRules
+import Common.Proof.Witness.AsyncGroupRankRules
 namespace HopperMatmulParam
 open PTX.Model
 

@@ -1,4 +1,4 @@
-import Common.PTX.ParameterAddress
+import Common.PTX.Base.ParameterAddress
 namespace PTX.Model.Tests.ParameterAddress
 
 def widths : AddressWidths:=⟨.b64,.b64,.b64,.b32,.b32,.b64⟩

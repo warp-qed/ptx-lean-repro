@@ -1,4 +1,4 @@
-import Common.PTX.MatrixRegisterFrameRules
+import Common.Proof.Execution.State.MatrixRegisterFrameRules
 import Kernels.AmpereTiledMatmul.LoopTailProof
 
 namespace AmpereTiledMatmul

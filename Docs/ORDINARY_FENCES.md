@@ -10,7 +10,7 @@
 
 ## 如何接到同步关系
 
-[OrdinaryFenceEventRules](../Common/PTX/OrdinaryFenceEventRules.lean) 从任意成功的公共 evalOpcode 与实际事件上下文，定位追加的真实 fence 事件，再连接既有 ordinaryReleasePattern、ordinaryAcquirePattern 和 acquireReleaseSW。release fence 后必须有真实 strong write，acquire fence 前必须有真实 strong read；还需原 Observation 通信链以及原作用域/morally-strong 条件。
+[OrdinaryFenceEventRules](../Common/Proof/Execution/Memory/OrdinaryFenceEventRules.lean) 从任意成功的公共 evalOpcode 与实际事件上下文，定位追加的真实 fence 事件，再连接既有 ordinaryReleasePattern、ordinaryAcquirePattern 和 acquireReleaseSW。release fence 后必须有真实 strong write，acquire fence 前必须有真实 strong read；还需原 Observation 通信链以及原作用域/morally-strong 条件。
 
 因此，两条 fence 单独出现不会产生跨线程 SW，也不会自动成为 SC fence。这里没有加入 NTA 或 Fence-SC 公理，没有修改22项公共约束，也没有改变 proxy 或异步完成协议。
 

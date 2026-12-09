@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.OutputLayoutProof
-import Common.PTX.RealMemoryRules
+import Common.Proof.Execution.Memory.RealMemoryRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 5000000

@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.BarrierInventoryProof
-import Common.PTX.ObservedPrefixEventRules
+import Common.Proof.Observation.ObservedPrefixEventRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

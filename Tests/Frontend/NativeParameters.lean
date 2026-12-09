@@ -1,5 +1,5 @@
 import Frontend.NativeParameters
-import Common.PTX.ParameterImageRules
+import Common.PTX.Base.ParameterImageRules
 
 namespace PTX.Model.Tests.NativeParameters
 open PTX.Model.Source

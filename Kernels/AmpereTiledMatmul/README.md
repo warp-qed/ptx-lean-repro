@@ -64,7 +64,7 @@ bar.sync 0;
 | 字节偏移 | 0 | 8 | 16 | 24 | 28 | 32 |
 | 字节数 | 8 | 8 | 8 | 4 | 4 | 4 |
 
-[Kernel.lean](Kernel.lean) 用本次启动的数据构造 memory p 的固定参数映像。公共解释器 [Memory.lean](../../Common/PTX/Memory.lean) 的 readLoadValue 在 .param 分支解码这些字节；缺失或格式错误直接报错，没有 Oracle 回退。
+[Kernel.lean](Kernel.lean) 用本次启动的数据构造 memory p 的固定参数映像。公共解释器 [Memory.lean](../../Common/PTX/Semantics/Memory.lean) 的 readLoadValue 在 .param 分支解码这些字节；缺失或格式错误直接报错，没有 Oracle 回退。
 
 [DirectParameterProof.lean](DirectParameterProof.lean) 对任意 Oracle 证明实际六条 ld.param 读取上述参数。六次真实读取事件、程序计数器和指令时钟全部保留；外部查询游标保持 0。因此后续循环的第一个复制读取使用查询 0。普通内存读取、ldmatrix 和 MMA 的 Oracle 查询及其一致性约束仍按公共模型处理。
 

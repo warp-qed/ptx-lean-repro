@@ -14,11 +14,11 @@
     }
   },
   "core_sources": [
-    "Common/PTX/ByteGraph.lean",
-    "Common/PTX/Event.lean",
-    "Common/PTX/ProxyOrdering.lean",
-    "Common/PTX/MBarrierProtocol.lean",
-    "Common/PTX/SequentialTraceGraph.lean"
+    "Common/PTX/MemoryModel/ByteGraph.lean",
+    "Common/PTX/Events/Event.lean",
+    "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
+    "Common/PTX/MemoryModel/Protocols/MBarrierProtocol.lean",
+    "Common/PTX/Composition/SequentialTraceGraph.lean"
   ],
   "independent_boundary_source": "Tests/MemoryModel/EventAddressContexts.lean",
   "single_launch_representation": "eventLayouts=None;actual original layout unchanged",

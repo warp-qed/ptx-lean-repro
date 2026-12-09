@@ -1,6 +1,6 @@
-import Common.PTX.RealMemoryForwardRules
-import Common.PTX.OrdinaryLoadCursorRules
-import Common.PTX.LoadSourceRules
+import Common.Proof.Execution.Memory.RealMemoryForwardRules
+import Common.Proof.Execution.Memory.OrdinaryLoadCursorRules
+import Common.Proof.Execution.Memory.LoadSourceRules
 import Kernels.FlashAttention.InitializationProof
 namespace FlashAttention.Dot
 open PTX.Model

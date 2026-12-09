@@ -1,4 +1,4 @@
-import Common.PTX.Consistency
+import Common.PTX.MemoryModel.Consistency
 namespace PTX.Model.Tests.GenericAlias
 open ExecutionGraph
 

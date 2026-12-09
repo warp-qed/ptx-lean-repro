@@ -1,7 +1,7 @@
-import Common.PTX.CausalityOrderingEvidence
+import Common.Proof.Relations.CausalityOrderingEvidence
 import Kernels.HopperMatmulParam.SourceCtaLookupProof
 import Kernels.HopperMatmulParam.CollectiveSourceOrderProof
-import Common.PTX.BarrierGenerationRules
+import Common.Proof.Execution.Collectives.BarrierGenerationRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

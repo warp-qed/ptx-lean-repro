@@ -1,5 +1,5 @@
 import Kernels.FlashAttention.Proof
-import Common.PTX.ScalarStateRules
+import Common.Proof.Execution.State.ScalarStateRules
 namespace FlashAttention
 open PTX.Model
 

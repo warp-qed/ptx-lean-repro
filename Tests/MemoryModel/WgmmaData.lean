@@ -1,5 +1,5 @@
-import Common.PTX.RegisterAccess
-import Common.PTX.WgmmaMatrices
+import Common.PTX.Execution.RegisterAccess
+import Common.PTX.Base.Layouts.WgmmaMatrices
 
 namespace PTX.Tests.WgmmaData
 open PTX.Model

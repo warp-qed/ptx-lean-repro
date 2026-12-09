@@ -12,7 +12,7 @@
 6. 唯一 commit 及组序号从实际动态事件计算，推出 copy write 在实际 full wait 完成，并得到每个字节的完整 cause。
 7. 最终一个存在性定理同时给出同一个 e 和 w 的 Complete、全部当前组件约束、noMixedSizeRace、shared load 的实际 rf 来源、等待后的字节因果关系和输出 0；输出首字节区别于 shared 初始化的 99。
 
-Common/PTX/CopyWaitCausalityRules.lean 的公共引理只在实际没有 mbarrier 且所有实际 group wait 都属于普通 copy family 时，排除不可能的 bulk/WGMMA/mbarrier 发布分支。普通 copy wait 及其 computed completion 边完整保留在基础因果关系中。
+Common/Proof/Relations/CopyWaitCausalityRules.lean 的公共引理只在实际没有 mbarrier 且所有实际 group wait 都属于普通 copy family 时，排除不可能的 bulk/WGMMA/mbarrier 发布分支。普通 copy wait 及其 computed completion 边完整保留在基础因果关系中。
 
 本例的输入/初始化仍固定；新增 CpAsyncSynchronizedCorrectness.lean 对任意 oracle、任意有限运行步数、任意合法 Observer 域及任意共同约束见证，证明所有完成执行的输出为输入0，并证明输入区域不变。任意输入参数化尚未完成。这里的 ComponentConsistent/CandidateConstraints 仍不是已完成语义复核的论文最终 Consistent。完整 source/ABI/target 准入、UB/硬件对应、通用同步见证、顺序组合及应用迁移尚未完成；本例不计入论文应用迁移。
 

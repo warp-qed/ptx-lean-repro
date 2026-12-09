@@ -1,4 +1,4 @@
-import Common.PTX.OrderedMemoryPatternRules
+import Common.Proof.Execution.State.OrderedMemoryPatternRules
 
 namespace PTX.Tests.OrderedMemoryPatterns
 open PTX.Model

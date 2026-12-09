@@ -1,7 +1,7 @@
 import Kernels.HopperMatmulParam.BulkIssueProjectionLoopProof
 import Kernels.HopperMatmulParam.SharedWriteBaseProof
-import Common.PTX.TmaAsyncIdentityRules
-import Common.PTX.TmaWriteSlotRules
+import Common.Proof.Execution.Collectives.TmaAsyncIdentityRules
+import Common.Proof.Execution.Collectives.TmaWriteSlotRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

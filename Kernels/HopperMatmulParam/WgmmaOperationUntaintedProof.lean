@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.WgmmaInputsUntaintedProof
-import Common.PTX.WgmmaInputOwnershipRules
+import Common.Proof.Execution.Collectives.WgmmaInputOwnershipRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

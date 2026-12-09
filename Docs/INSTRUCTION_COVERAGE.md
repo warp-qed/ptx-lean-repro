@@ -1,6 +1,6 @@
 # 指令支持范围
 
-准入与实际执行采用同一个 [Admission](../Common/PTX/Admission.lean) 和 [Unified](../Common/PTX/Unified.lean)。各形式、限定符、语义抽象和代表测试见 [ISA_MAPPING](ISA_MAPPING.md)；机器可读的模块依赖见 [模型清单](../References/model-inventory.json)。这里不使用构造器数量代表论文 81 个形式的覆盖率。
+准入与实际执行采用同一个 [Admission](../Common/PTX/Syntax/Admission.lean) 和 [Unified](../Common/PTX/Execution/Unified.lean)。各形式、限定符、语义抽象和代表测试见 [ISA_MAPPING](ISA_MAPPING.md)；机器可读的模块依赖见 [模型清单](../References/model-inventory.json)。这里不使用构造器数量代表论文 81 个形式的覆盖率。
 
 | 指令族 | 当前连接范围 | 明确未完成 |
 | --- | --- | --- |

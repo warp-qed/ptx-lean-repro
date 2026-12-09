@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.BarrierPairExecutionProof
-import Common.PTX.BarrierGenerationRules
+import Common.Proof.Execution.Collectives.BarrierGenerationRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.ComponentInputCoordinatesProof
-import Common.PTX.LdMatrixValueRules
+import Common.Proof.Execution.Collectives.LdMatrixValueRules
 namespace AmpereTiledMatmul.Verification
 open PTX.Model
 set_option maxHeartbeats 4000000

@@ -1,4 +1,4 @@
-import Common.PTX.MBarrierCountFrameRules
+import Common.Proof.Execution.Collectives.MBarrierCountFrameRules
 
 namespace HopperMatmulParam
 open PTX.Model

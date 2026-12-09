@@ -4,7 +4,7 @@
 
 ## 先区分分量与操作
 
-[RMW](../Common/PTX/ByteGraph.lean)在公共图中具有一个操作编号，同时保留 read/write 两个数据分量。[CommunicationFacetSpecification](../Common/PTX/CommunicationFacetSpecification.lean)将分量顶点写成 (operation, read/write)，显式声明三种带类型的边：
+[RMW](../Common/PTX/MemoryModel/ByteGraph.lean)在公共图中具有一个操作编号，同时保留 read/write 两个数据分量。[CommunicationFacetSpecification](../Common/Proof/Correspondence/CommunicationFacetSpecification.lean)将分量顶点写成 (operation, read/write)，显式声明三种带类型的边：
 
 ~~~text
 W.write → R.read    : rf(b, W, R)，W/R 确实写/读 b
@@ -24,7 +24,7 @@ communication_iff_typed_facet_projection 在原 rf/co 端点类型约束下，�
 
 Table20 将 atom 列为 READ，而 red 不属于 READ。当前解释器保留 red 的内部读取以计算更新值，因此需要证明这些内部边不会给规范中使用的 morally-strong communication 增加额外顺序。
 
-[RMWCommunicationRules](../Common/PTX/RMWCommunicationRules.lean)从既有公共法则推导：
+[RMWCommunicationRules](../Common/Proof/Relations/RMWCommunicationRules.lean)从既有公共法则推导：
 
 | 内部通信 | 在 morally-strong 配对下的推导 |
 | --- | --- |
@@ -32,7 +32,7 @@ Table20 将 atom 列为 READ，而 red 不属于 READ。当前解释器保留 re
 | RMW A 的内部读有 FR 到 W | co 必须为 A→W；反向 co 将违反现有 RMWAtomicity |
 | A 读取某物理字节 | A 的写分量也覆盖该字节，由 RMW 完整区间及同一 layout 推导，无须 layout 单射 |
 
-[CommunicationOperationSpecification](../Common/PTX/CommunicationOperationSpecification.lean)显式排除 read 类中的 reduction，声明 ISATable20Communication。strong_communication_iff_table20 证明：在合法图、原端点类型及现有 coherence comparability、RMWAtomicity、SC-per-location 下，对 morally-strong 的一对操作，原 communication 与该 Table20 分类关系等价。red 的内部 RF/FR 可由上述 co 边表达，内部读取本身仍保留。
+[CommunicationOperationSpecification](../Common/Proof/Correspondence/CommunicationOperationSpecification.lean)显式排除 read 类中的 reduction，声明 ISATable20Communication。strong_communication_iff_table20 证明：在合法图、原端点类型及现有 coherence comparability、RMWAtomicity、SC-per-location 下，对 morally-strong 的一对操作，原 communication 与该 Table20 分类关系等价。red 的内部 RF/FR 可由上述 co 边表达，内部读取本身仍保留。
 
 CandidateConstraints.table20_communication_correspondence 从同一实际候选取得这些法则；Consistent.communication_correspondence 保留同一 witness。此项依赖原内存法则，故保留原全执行 noMixedSizeRace guard；没有加强 Kernel Pre。
 

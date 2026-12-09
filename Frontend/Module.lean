@@ -1,6 +1,6 @@
 import Frontend.ModuleFeatures
 import Frontend.MatrixContext
-import Common.PTX.Admission
+import Common.PTX.Syntax.Admission
 namespace PTX.Model.Source
 
 /-- A successful checked source entry retains source/header/ABI metadata and

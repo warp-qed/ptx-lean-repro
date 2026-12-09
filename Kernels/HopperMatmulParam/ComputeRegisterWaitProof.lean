@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.FixedWitnessGroupProof
-import Common.PTX.RegisterUseProvenance
+import Common.Proof.Execution.State.RegisterUseProvenance
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

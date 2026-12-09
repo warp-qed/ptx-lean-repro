@@ -1,6 +1,6 @@
 import Kernels.MoECombine.AddressProof
 import Kernels.MoECombine.GuardProof
-import Common.PTX.RealMemoryRules
+import Common.Proof.Execution.Memory.RealMemoryRules
 namespace MoECombine
 open PTX.Model
 set_option maxHeartbeats 3000000

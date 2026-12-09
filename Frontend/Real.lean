@@ -1,5 +1,5 @@
 import Frontend.Scalar
-import Common.PTX.Admission
+import Common.PTX.Syntax.Admission
 import Frontend.RealLiteral
 
 namespace PTX.Model.Source

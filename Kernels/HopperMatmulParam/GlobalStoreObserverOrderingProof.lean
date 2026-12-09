@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.GraphMemoryRegimeProof
-import Common.PTX.AsyncProgramPointRules
+import Common.Proof.Execution.Collectives.AsyncProgramPointRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

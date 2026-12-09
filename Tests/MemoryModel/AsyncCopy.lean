@@ -1,5 +1,5 @@
-import Common.PTX.BulkCopy
-import Common.PTX.BulkCompletion
+import Common.PTX.Semantics.BulkCopy
+import Common.PTX.MemoryModel.Protocols.BulkCompletion
 
 namespace PTX.Tests.AsyncCopy
 open PTX.Model

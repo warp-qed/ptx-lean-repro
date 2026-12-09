@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.ComputeObservedIssueProof
-import Common.PTX.WgmmaActualOperandRules
+import Common.Proof.Execution.Collectives.WgmmaActualOperandRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

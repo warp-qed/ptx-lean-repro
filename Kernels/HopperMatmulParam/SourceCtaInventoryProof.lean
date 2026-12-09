@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.GraphSourceIdentityProof
 import Kernels.HopperMatmulParam.SourceCtaLookupProof
-import Common.PTX.BarrierSourceOrdinalRules
+import Common.Proof.Witness.BarrierSourceOrdinalRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

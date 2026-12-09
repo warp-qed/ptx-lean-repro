@@ -1,6 +1,6 @@
-import Common.PTX.CpAsyncOrdinaryDataRules
-import Common.PTX.LoadSourceRules
-import Common.PTX
+import Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules
+import Common.Proof.Execution.Memory.LoadSourceRules
+import Common.Proof
 import Tests.Execution.CpAsyncSynchronized
 
 /- Universal finite-run correctness for the fixed-input synchronized copy

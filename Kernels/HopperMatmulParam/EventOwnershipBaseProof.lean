@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.RawExecutionProof
-import Common.PTX.AsyncOperandOwnershipRules
+import Common.Proof.Execution.Collectives.AsyncOperandOwnershipRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

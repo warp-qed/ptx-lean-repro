@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 
 namespace PTX.Model.Tests.CTABarrierAdmission
 def previewResource : Operand:=.immediate (.bits 32 0)

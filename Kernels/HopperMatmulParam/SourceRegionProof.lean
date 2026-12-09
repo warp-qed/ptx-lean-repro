@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.ComputeWaitRegisterUseProof
-import Common.PTX.RunPCBoundRules
+import Common.Proof.Execution.Trace.RunPCBoundRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 20000000

@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.WitnessOrdinaryBufferProof
 import Kernels.HopperMatmulParam.SharedBoundsProof
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
 namespace HopperMatmulParam.Witness
 open PTX.Model
 set_option maxRecDepth 32768

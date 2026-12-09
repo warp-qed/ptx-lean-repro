@@ -1,4 +1,4 @@
-import Common.PTX.ComponentConsistency
+import Common.PTX.MemoryModel.ComponentConsistency
 
 namespace PTX.Tests.RemoteBulkWgmma
 open PTX.Model

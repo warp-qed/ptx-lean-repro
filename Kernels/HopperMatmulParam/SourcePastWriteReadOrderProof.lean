@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.SourceThreadClockProof
 import Kernels.HopperMatmulParam.SourceCopyOwnedHistoryProof
-import Common.PTX.BulkWgmmaReadRules
+import Common.Proof.Execution.Collectives.BulkWgmmaReadRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

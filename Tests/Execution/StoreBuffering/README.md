@@ -46,4 +46,4 @@ Wx →po Ry →fr Wy →po Rx →fr Wx
 
 这是公共模型的独立符合性测试，不增加论文应用 Kernel 的计数。它证明模型允许这个规定结果，不证明实际 NVIDIA 硬件一定观测到该结果，也不单凭一个测试认证整个 PTX 模型可靠。所有公共解释器、因果与异步定义保持原有语义；无关协议的约束通过真实事件不存在相应构造的证明满足。
 
-通用顺序边界引理位于 [PlainCausalityRules](../../../Common/PTX/PlainCausalityRules.lean)，只假设实际事件为 plain、无 release 和无 SC 边，不包含这个测试的线程编号、地址、输出或事件 ID。
+通用顺序边界引理位于 [PlainCausalityRules](../../../Common/Proof/Relations/PlainCausalityRules.lean)，只假设实际事件为 plain、无 release 和无 SC 边，不包含这个测试的线程编号、地址、输出或事件 ID。

@@ -1,4 +1,4 @@
-import Common.PTX.Consistency
+import Common.PTX.MemoryModel.Consistency
 import Tests.MemoryModel.MBarrierForms
 
 namespace PTX.Tests.MBarrierUnifiedAdmission

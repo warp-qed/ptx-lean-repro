@@ -1,5 +1,5 @@
 import Tests.Execution.Integer16
-import Common.PTX.Integer16MaskingRules
+import Common.Proof.Values.Integer16MaskingRules
 
 namespace PTX.Model.Tests.Integer16Masking
 open MachineState

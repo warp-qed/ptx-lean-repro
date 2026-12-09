@@ -1,7 +1,7 @@
 import Kernels.HopperMatmulParam.CopyWriteOutputProof
 import Kernels.HopperMatmulParam.SourceCopyPhaseAcquireProof
 import Kernels.HopperMatmulParam.GraphMemoryRegimeProof
-import Common.PTX.BulkIssueMembershipRules
+import Common.Proof.Execution.Collectives.BulkIssueMembershipRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

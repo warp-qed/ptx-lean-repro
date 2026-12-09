@@ -6,11 +6,11 @@
 
 ByteUnionCause 只说“存在某个物理字节上的 cause”，不能独立解释该操作对为什么有次序。本层定义中不调用字节 cause、ByteUnionCause 或运行层的字节 *Cause 分支，而是列出真实虚拟地址、proxy、fence、scope、alias、wait 和协议匹配条件。
 
-[OperationProxyAddressSpecification](../Common/PTX/OperationProxyAddressSpecification.lean)用实际访存分量包含的虚拟地址定义 OperationAccesses。两端地址通过同一 layout 的物理别名联系；没有要求 layout 单射。源端和目的端 fence 条件直接检查实际事件与虚拟地址覆盖，再列出九类双向/alias 路径。与原字节 bridge 的双向对应使用真实运行可推导的 fence 合法性与操作合法性，未增加 Kernel Pre。
+[OperationProxyAddressSpecification](../Common/Proof/Correspondence/OperationProxyAddressSpecification.lean)用实际访存分量包含的虚拟地址定义 OperationAccesses。两端地址通过同一 layout 的物理别名联系；没有要求 layout 单射。源端和目的端 fence 条件直接检查实际事件与虚拟地址覆盖，再列出九类双向/alias 路径。与原字节 bridge 的双向对应使用真实运行可推导的 fence 合法性与操作合法性，未增加 Kernel Pre。
 
 ## 完整现有路径
 
-[OperationCausalitySpecification](../Common/PTX/OperationCausalitySpecification.lean)的 OperationPreservedRoute 包含：
+[OperationCausalitySpecification](../Common/Proof/Correspondence/OperationCausalitySpecification.lean)的 OperationPreservedRoute 包含：
 
 | 路线 | 保留的条件 |
 | --- | --- |
@@ -35,11 +35,11 @@ OperationCausalitySpecification x y =
 
 全部现有完成路线都在该表达中，没有因为只比较普通访存而省略异步路径，也没有把方向性 relay 或隐式完成加入全局 base 闭包。
 
-operation_causality_projection_iff 证明：对操作合法且实际 fence 记录合法的图，该表达与当前完整 wgmmaAwareCause 的操作投影双向等价。任意实际 ObservedExecution 自动给出这些前提，见 [ActualOperationCausalityCorrespondence](../Common/PTX/ActualOperationCausalityCorrespondence.lean) 的 graph_operation_causality_iff；不要求 Pre、Consistent、Complete、正确 Oracle 或某个指令子集。
+operation_causality_projection_iff 证明：对操作合法且实际 fence 记录合法的图，该表达与当前完整 wgmmaAwareCause 的操作投影双向等价。任意实际 ObservedExecution 自动给出这些前提，见 [ActualOperationCausalityCorrespondence](../Common/Proof/Correspondence/ActualOperationCausalityCorrespondence.lean) 的 graph_operation_causality_iff；不要求 Pre、Consistent、Complete、正确 Oracle 或某个指令子集。
 
 ## 内存约束如何连接
 
-[OperationAddressMemorySpecification](../Common/PTX/OperationAddressMemorySpecification.lean)用上述操作因果关系直接定义 race、两类 taint、读源、读值及 coherence-race 比较谓词。它们是审核用表达，不构成另一套运行 Consistent。
+[OperationAddressMemorySpecification](../Common/Proof/Correspondence/OperationAddressMemorySpecification.lean)用上述操作因果关系直接定义 race、两类 taint、读源、读值及 coherence-race 比较谓词。它们是审核用表达，不构成另一套运行 Consistent。
 
 通用事件宽度已排除统一大小冲突中的 tensor-map 端点，因此对任意实际图，统一大小 race 与两类 taint 可以双向比较。读源、读值、coherence-race 三项的联合比较保留原 noMixedSizeRace 条件，以及同一 rf/co 与协议见证。CandidateConstraints.address_operation_read_value_coherence 和 Consistent.address_operation_read_value_coherence 将结果连接同一已接受候选，不新增规约假设。
 

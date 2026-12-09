@@ -1,4 +1,4 @@
-import Common.PTX.OrdinaryLoadCursorRules
+import Common.Proof.Execution.Memory.OrdinaryLoadCursorRules
 import Kernels.MoEExperts.ConstructiveIterationProof
 namespace MoEExperts
 open PTX.Model

@@ -1,5 +1,5 @@
 import Frontend.Module
-import Common.PTX.Consistency
+import Common.PTX.MemoryModel.Consistency
 import Kernels.HopperMatmulParam.SharedLayoutProof
 import Kernels.HopperMatmulParam.Ptx
 namespace HopperMatmulParam

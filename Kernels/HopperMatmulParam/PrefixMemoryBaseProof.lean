@@ -1,7 +1,7 @@
 import Kernels.HopperMatmulParam.TmaSourceBoundsProof
 import Kernels.HopperMatmulParam.DescriptorAccessLayoutProof
 import Kernels.HopperMatmulParam.SharedWriteBaseProof
-import Common.PTX.WgmmaAccessShapeRules
+import Common.Proof.Execution.Collectives.WgmmaAccessShapeRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

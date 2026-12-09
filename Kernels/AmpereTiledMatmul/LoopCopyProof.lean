@@ -1,4 +1,4 @@
-import Common.PTX.CpAsyncOrdinaryDataRules
+import Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules
 import Kernels.AmpereTiledMatmul.LoopControlProof
 namespace AmpereTiledMatmul
 open PTX.Model

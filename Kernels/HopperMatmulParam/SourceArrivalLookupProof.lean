@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.SourceArrivalProjectionOrderProof
 import Kernels.HopperMatmulParam.SourceHistoryOrderProof
-import Common.PTX.WgmmaObservedEventRules
+import Common.Proof.Execution.Collectives.WgmmaObservedEventRules
 
 namespace HopperMatmulParam
 open PTX.Model

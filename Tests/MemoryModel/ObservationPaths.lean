@@ -1,4 +1,4 @@
-import Common.PTX.ObservationFacetSpecification
+import Common.Proof.Correspondence.ObservationFacetSpecification
 import Tests.MemoryModel.OrderedMemoryPatterns
 
 namespace PTX.Tests.ObservationPaths

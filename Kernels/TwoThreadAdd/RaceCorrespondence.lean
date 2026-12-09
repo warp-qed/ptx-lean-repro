@@ -1,4 +1,4 @@
-import Common.PTX.OrdinaryRaceCorrespondence
+import Common.Proof.Correspondence.OrdinaryRaceCorrespondence
 import Kernels.TwoThreadAdd.Proof
 
 namespace TwoThreadAdd.Unified.RaceCorrespondence

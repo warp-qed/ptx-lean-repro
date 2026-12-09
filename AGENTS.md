@@ -7,6 +7,7 @@
 - Implement the complete scope stated in paper2611.04447v1 as independently as necessary. Pin PTX ISA9.4/CUDA13.4.2 and mathematical/source dependencies.
 - Every supported instruction uses the same common step and candidate graph. No kernel-specific interpreter or separate legality predicate.
 - Common/ contains only kernel-independent model definitions and derived lemmas. Fixed sizes, layouts, launch assumptions, source positions and specialized adapters remain in Kernels/<name>/.
+- Common/PTX/ owns the public model; Common/Proof/ owns derived use-side lemmas. Common/PTX must not import Common/Proof, Automation or Kernels. Update the generated module index/navigation after source changes.
 - Each kernel owns kernel.ptx, Ptx.lean, Kernel.lean, Proof.lean and README.md plus its specialized proof modules.
 - Kernel READMEs explain actual computation, specification, launch layout and proof dependencies for readers who understand the paper. Use the11 sections specified in Docs/REQUIREMENTS.md.
 - Only represented forms are admitted. Unsupported instructions/protocols must fail explicitly; no no-op, vacuous fallback, assumed output or unproved callback.

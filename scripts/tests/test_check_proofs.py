@@ -22,8 +22,8 @@ class DependencyClosureTests(TestCase):
         self.patch = patch.object(checker, "ROOT", self.root)
         self.patch.start()
         self.addCleanup(self.patch.stop)
-        self.memory = self.write("Common/PTX/Memory.lean", "def answer : Nat := 2\n")
-        self.bridge = self.write("Common/Bridge.lean", "public import Common.PTX.Memory\n")
+        self.memory = self.write("Common/PTX/Semantics/Memory.lean", "def answer : Nat := 2\n")
+        self.bridge = self.write("Common/Bridge.lean", "public import Common.PTX.Semantics.Memory\n")
         self.proof = self.write("Kernels/Tiny/Proof.lean", "import Common.Bridge\n")
         self.unrelated = self.write("Frontend/Unrelated.lean", "import Init\n")
 
@@ -50,8 +50,8 @@ class DependencyClosureTests(TestCase):
 
     def test_old_project_lookup_root_is_removed_but_external_library_is_kept(self):
         old = self.root / "old-artifacts"
-        (old / "Common/PTX").mkdir(parents=True)
-        (old / "Common/PTX/Memory.olean").write_bytes(b"stale")
+        (old / "Common/PTX/Semantics").mkdir(parents=True)
+        (old / "Common/PTX/Semantics/Memory.olean").write_bytes(b"stale")
         external = self.root / "pinned-mathlib"
         external.mkdir()
         environment = {"LEAN_PATH": os.pathsep.join([str(old), str(external)])}

@@ -1,6 +1,6 @@
-import Common.PTX.CausalityOrderingEvidence
+import Common.Proof.Relations.CausalityOrderingEvidence
 import Kernels.HopperMatmulParam.ComputeCompletionEventsProof
-import Common.PTX.AsyncProgramPointRules
+import Common.Proof.Execution.Collectives.AsyncProgramPointRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

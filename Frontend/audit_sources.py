@@ -6,7 +6,7 @@ import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-for p in [root/"Common.lean", root/"Kernels.lean", root/"Frontend.lean",
+for p in [root/"Common.lean", root/"Kernels.lean", root/"Frontend.lean", root/"Tests.lean", root/"Audit.lean",
           *sorted((root/"Frontend").rglob("*.lean")), *sorted((root/"Common").rglob("*.lean")),
           *sorted((root/"Kernels").rglob("*.lean")), *sorted((root/"Tests").rglob("*.lean"))]:
     # A conservative source gate; #print axioms and Lean checking remain necessary.

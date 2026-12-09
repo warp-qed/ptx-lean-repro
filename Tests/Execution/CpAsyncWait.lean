@@ -1,6 +1,6 @@
-import Common.PTX
+import Common.Proof
 import Tests.Execution.CpAsyncWeak
-import Common.PTX.CpAsyncVisibility
+import Common.Proof.Execution.Collectives.CpAsyncVisibility
 
 namespace PTX.Tests.CpAsyncWaitExecution
 open PTX.Model

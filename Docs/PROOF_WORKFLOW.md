@@ -24,3 +24,7 @@
 ## 寄存器投影与完整状态目标
 
 较长的纯计算前缀可先证明寄存器等式 (prefix n).registers = registerProjection n，仅展开操作数所需的寄存器计算，再在完整状态的 evalOpcode 目标上复用该等式。随后用实际 step/run 连接定理得到真实程序轨迹。投影函数只用于证明计算；最终一致性、完成性与输出证书仍检查统一公共模型的完整执行。Ampere 的共享地址初始化使用了这种方法，原 PTX 和 Pre/Post 保持。
+
+## 当前代码入口
+
+定义和统一约束从 `Common.PTX` 或对应模型子模块导入；使用侧通用推导从 `Common.Proof` 及所需子模块导入。每个 Kernel 的专用轨迹、PC、布局和原始规约只在自己的目录内使用。`Common/Proof/Correspondence` 提供规范表达比较，不替换公共 Consistent。

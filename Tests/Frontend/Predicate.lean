@@ -1,6 +1,6 @@
 import Frontend.Memory
 import Frontend.Predicate
-import Common.PTX.Admission
+import Common.PTX.Syntax.Admission
 
 namespace PTX.Model.Tests.PredicateSource
 open Source

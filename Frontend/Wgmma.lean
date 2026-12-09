@@ -1,5 +1,5 @@
 import Frontend.Matrix
-import Common.PTX.WgmmaMachine
+import Common.PTX.Semantics.WgmmaMachine
 
 namespace PTX.Model.Source
 

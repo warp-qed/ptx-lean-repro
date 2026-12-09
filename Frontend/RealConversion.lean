@@ -1,6 +1,6 @@
 import Frontend.Real
 import Frontend.IntegerConversion
-import Common.PTX.RealConversion
+import Common.PTX.Semantics.RealConversion
 
 namespace PTX.Model.Source
 

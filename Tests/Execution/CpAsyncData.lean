@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 set_option maxHeartbeats 400000
 
 namespace PTX.Tests.CpAsyncExecution

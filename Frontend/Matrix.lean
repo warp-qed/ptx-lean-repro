@@ -1,5 +1,5 @@
 import Frontend.Scalar
-import Common.PTX.LdMatrixMachine
+import Common.PTX.Semantics.LdMatrixMachine
 namespace PTX.Model.Source
 
 /-- Exact tuple arity and declared register widths; literals and sinks are

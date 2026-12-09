@@ -1,4 +1,4 @@
-import Common.PTX.Sequential
+import Common.PTX.Composition.Sequential
 namespace PTX.Model.Tests.SequentialParameters
 
 def geometry : LaunchGeometry:=⟨⟨0,2⟩,⟨1,1,1⟩,⟨1,1,1⟩,⟨1,1,1⟩⟩

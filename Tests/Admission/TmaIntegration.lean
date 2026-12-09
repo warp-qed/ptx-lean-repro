@@ -1,4 +1,4 @@
-import Common.PTX.Consistency
+import Common.PTX.MemoryModel.Consistency
 import Tests.Execution.TmaZeroFill
 
 namespace PTX.Tests.TmaUnifiedAdmission

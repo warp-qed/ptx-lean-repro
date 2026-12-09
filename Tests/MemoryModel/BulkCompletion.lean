@@ -1,4 +1,4 @@
-import Common.PTX.WgmmaOrdering
+import Common.PTX.MemoryModel.Relations.WgmmaOrdering
 
 namespace PTX.Tests.BulkCompletion
 open PTX.Model

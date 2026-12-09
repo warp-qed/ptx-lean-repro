@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 namespace PTX.Model
 namespace Tests.MatrixAdmission
 def validSpec : Mma16816Instruction :=

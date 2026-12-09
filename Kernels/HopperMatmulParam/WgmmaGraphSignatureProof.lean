@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.WgmmaSignatureOutputProof
-import Common.PTX.WgmmaObservedEventRules
+import Common.Proof.Execution.Collectives.WgmmaObservedEventRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

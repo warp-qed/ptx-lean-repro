@@ -1,5 +1,5 @@
-import Common.PTX.AddressConversionRules
-import Common.PTX.Admission
+import Common.Proof.Execution.State.AddressConversionRules
+import Common.PTX.Syntax.Admission
 
 namespace PTX.Model.Tests.AddressConversion
 def issuer : ThreadId:=⟨⟨⟨0,0,0⟩,0⟩,0,⟨0,by decide⟩⟩

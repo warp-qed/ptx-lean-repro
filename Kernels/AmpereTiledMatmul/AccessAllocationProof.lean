@@ -1,6 +1,6 @@
-import Common.PTX.CpAsyncOrdinaryDataRules
+import Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules
 import Kernels.AmpereTiledMatmul.CopySourceLayoutProof
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

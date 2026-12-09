@@ -1,4 +1,4 @@
-import Common.PTX.RaceSpecification
+import Common.Proof.Correspondence.RaceSpecification
 
 namespace PTX.Model.Tests.RaceProjection
 open PTX.Model

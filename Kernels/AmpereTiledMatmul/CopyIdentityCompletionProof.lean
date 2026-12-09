@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.GraphSharedWriteProof
-import Common.PTX.AsyncProgramPointRules
+import Common.Proof.Execution.Collectives.AsyncProgramPointRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

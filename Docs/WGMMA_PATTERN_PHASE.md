@@ -18,7 +18,7 @@
 
 ## 完整字段的逐字节公式
 
-当前公共地址解释为：将矩阵起始地址加上 canonical byte offset，再以解码的图案原点应用 swizzle。[WgmmaPatternPhaseRules](../Common/PTX/WgmmaPatternPhaseRules.lean) 将其展开为不调用原置换函数的行/sector表达。
+当前公共地址解释为：将矩阵起始地址加上 canonical byte offset，再以解码的图案原点应用 swizzle。[WgmmaPatternPhaseRules](../Common/Proof/Execution/Collectives/WgmmaPatternPhaseRules.lean) 将其展开为不调用原置换函数的行/sector表达。
 
 令 a 为 start+offset 的64位结果，b 为3位 base，mask 依次为0、1、3、7：
 
@@ -52,7 +52,7 @@ MachineState.wgmmaSharedRead_row_phase_binding 从公共 wgmmaSharedRead 的实�
 
 ## 证明检查方式与回归
 
-证明直接使用 [BitVectorPerturbation](../Common/PTX/BitVectorPerturbation.lean) 的高位消去和低位 mask 引理。先证明低7位 XOR 引起的64位差值只依赖低7位，再消去相对图案原点引入的高位加减；有限位比较及自然数商余数负责相位对应。全部证明由 Lean 内核检查，未引入编译计算公理、SAT 证书接受假设或额外模型前提。最终公理依赖仍须由全项目 Audit 判定。
+证明直接使用 [BitVectorPerturbation](../Common/Proof/Values/BitVectorPerturbation.lean) 的高位消去和低位 mask 引理。先证明低7位 XOR 引起的64位差值只依赖低7位，再消去相对图案原点引入的高位加减；有限位比较及自然数商余数负责相位对应。全部证明由 Lean 内核检查，未引入编译计算公理、SAT 证书接受假设或额外模型前提。最终公理依赖仍须由全项目 Audit 判定。
 
 [WgmmaPatternPhase](../Tests/MemoryModel/WgmmaPatternPhase.lean) 检查后续行的非零相位、原点之前的循环相位、较小模式的高 base 位等价、边界编码例外、真实 encode/fields 解码与两种 major order，以及后续周期的完整地址函数等价。这些是描述符/地址层回归，不是 GPU 测量或完整 Kernel 候选。
 

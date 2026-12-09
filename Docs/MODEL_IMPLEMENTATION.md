@@ -1,17 +1,19 @@
 # 公共模型实现
 
+模型定义位于 `Common/PTX`，使用侧通用推导位于 `Common/Proof`。路径索引见[模型](../Common/PTX/README.md)和[证明引理](../Common/Proof/README.md)。下表链接均指当前实现；Comparison/Correspondence 不另造执行模型。
+
 | 概念 | 实际实现 |
 | --- | --- |
-| 类型、符号字节、虚实地址 | [Value](../Common/PTX/Value.lean)、[Address](../Common/PTX/Address.lean)、[Addressing](../Common/PTX/Addressing.lean) |
-| 启动 K=(P,G,I) | [Launch](../Common/PTX/Launch.lean) |
-| 状态、Oracle、局部指令 | [Machine](../Common/PTX/Machine.lean)、各指令求值器 |
-| 统一 step 与有限运行 | [Unified](../Common/PTX/Unified.lean)、[Execution](../Common/PTX/Execution.lean) |
-| 实际事件与来源 | [Event](../Common/PTX/Event.lean)、[Observation](../Common/PTX/Observation.lean) |
-| 字节关系与内存规则 | [ByteGraph](../Common/PTX/ByteGraph.lean)、[MemoryLaws](../Common/PTX/MemoryLaws.lean)、[MemoryAxioms](../Common/PTX/MemoryAxioms.lean) |
-| 同步、proxy、特殊协议 | [Ordering](../Common/PTX/Ordering.lean)、[ProxyOrdering](../Common/PTX/ProxyOrdering.lean) 及具体协议模块 |
-| 完整统一一致性 | [Consistency](../Common/PTX/Consistency.lean)、[ComponentConsistency](../Common/PTX/ComponentConsistency.lean) |
-| Complete 与最终内存 | [Completion](../Common/PTX/Completion.lean)、[Observation](../Common/PTX/Observation.lean) |
-| 多 Kernel 顺序组合 | [Sequential](../Common/PTX/Sequential.lean) |
+| 类型、符号字节、虚实地址 | [Value](../Common/PTX/Base/Value.lean)、[Address](../Common/PTX/Base/Address.lean)、[Addressing](../Common/PTX/Semantics/Addressing.lean) |
+| 启动 K=(P,G,I) | [Launch](../Common/PTX/Execution/Launch.lean) |
+| 状态、Oracle、局部指令 | [Machine](../Common/PTX/Execution/Machine.lean)、各指令求值器 |
+| 统一 step 与有限运行 | [Unified](../Common/PTX/Execution/Unified.lean)、[Execution](../Common/PTX/Execution/Execution.lean) |
+| 实际事件与来源 | [Event](../Common/PTX/Events/Event.lean)、[Observation](../Common/PTX/Observation/Observation.lean) |
+| 字节关系与内存规则 | [ByteGraph](../Common/PTX/MemoryModel/ByteGraph.lean)、[MemoryLaws](../Common/PTX/MemoryModel/Axioms/MemoryLaws.lean)、[MemoryAxioms](../Common/PTX/MemoryModel/Axioms/MemoryAxioms.lean) |
+| 同步、proxy、特殊协议 | [Ordering](../Common/PTX/MemoryModel/Relations/Ordering.lean)、[ProxyOrdering](../Common/PTX/MemoryModel/Relations/ProxyOrdering.lean) 及具体协议模块 |
+| 完整统一一致性 | [Consistency](../Common/PTX/MemoryModel/Consistency.lean)、[ComponentConsistency](../Common/PTX/MemoryModel/ComponentConsistency.lean) |
+| Complete 与最终内存 | [Completion](../Common/PTX/Observation/Completion.lean)、[Observation](../Common/PTX/Observation/Observation.lean) |
+| 多 Kernel 顺序组合 | [Sequential](../Common/PTX/Composition/Sequential.lean) |
 
 `Consistent = KernelAdmitted ∧ ComponentConsistent`。后者存在量化同一图上的关系和匹配，检查全部 22 项 CandidateConstraints；准入检查不能替代协议。`ComponentConsistent.to_consistent` 在启动准入成立时复用原见证。完整字段与导入依赖见 [模型清单](../References/model-inventory.json)。
 

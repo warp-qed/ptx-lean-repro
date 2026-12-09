@@ -1,4 +1,4 @@
-import Common.PTX.BulkCompletionCoherenceRules
+import Common.Proof.Relations.BulkCompletionCoherenceRules
 import Kernels.HopperMatmulParam.TmaAcquiringCompletionProof
 
 namespace HopperMatmulParam

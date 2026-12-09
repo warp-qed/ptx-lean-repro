@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceEventFormsUnusedProof
-import Common.PTX.BaseCausalityPathRules
+import Common.Proof.Relations.BaseCausalityPathRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 8000000

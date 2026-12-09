@@ -1,5 +1,5 @@
-import Common.PTX.RunRules
-import Common.PTX
+import Common.Proof.Execution.Trace.RunRules
+import Common.Proof
 import Kernels.AmpereTiledMatmul.DirectParameterProof
 namespace AmpereTiledMatmul
 open PTX.Model

@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.ParameterInputProof
-import Common.PTX.CvtaParamRules
+import Common.Proof.Execution.State.CvtaParamRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 import Tests.Execution.CpAsyncData
 
 namespace PTX.Tests.BulkGroupExecution

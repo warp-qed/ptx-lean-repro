@@ -1,21 +1,86 @@
 # MoE 三阶段实际 Kernel 组合
 
-依次运行 MoERouting、MoEExperts、MoECombine：根据两个分数选路，两个专家分别计算所选内积或写 0，最后逐元素合并。最终输出对应每个 token 所选专家的矩阵乘结果。
+## 1. Kernel Overview
 
-StageBindingsProof.lean 绑定三个实际 PTX 程序、几何配置、公共内存环境及各自私有参数区。每次阶段启动都使用固定 host 参数字节；普通全局内存读取保留公共 Oracle/内存约束。参数读取不消费 Oracle。
+依次运行真实的 MoERouting、MoEExperts、MoECombine：比较分数选择专家，选中专家计算内积，未选专家写零，最后逐元素合并。此目录是三个 Kernel 的组合，不计作新的独立 Kernel。
 
-实际交接为：前一阶段的 observe 作为下一阶段的全局输入，下一阶段只初始化其私有 ABI 区。三个 ABI 的有效数据分别为 28、60、32 字节，参数区与全局 arena 区分开。
+## 2. Mathematical Specification
 
-证明顺序：
+对 token i，路由由两个分数确定，相等时选专家0。最终输出为所选专家权重与输入的矩阵乘结果。实际 `InitialSpec`、`RoutedSpec`、`ExpertSpec`、`FinalSpec` 定义在 [StageSpecificationsProof.lean](StageSpecificationsProof.lean)，布局与尺寸来自 [Arena.lean](Arena.lean)。
 
-1. Arena、Configuration、StageSpecifications 定义真实共享 arena、启动条件和初始/中间/最终数学规约。
-2. StageBindings 和 HandoffRules 证明实际三阶段计划、全局地址兼容与私有参数初始化。
-3. RoutingPre/RoutingContract 从初始规约建立实际路由 Kernel 的原始 Pre，并用其 Post 与 frame 建立 RoutedSpec。
-4. ExpertsContract 从实际路由 observe 建立专家 Kernel 的原始 Pre，并由其 Post 与 frame 建立 ExpertSpec。
-5. CombineContract 从实际专家 observe 建立合并 Kernel 的原始 Pre，推出 FinalSpec。
-6. Proof.lean 将三个已检查的实际阶段契约组成 SequentialDerivation，得到全称正确性、逐 Pre 联合非空洞性和联合定理。
-7. PreSatisfiabilityProof 给出初始规约与完整三阶段执行的实例；Certificate.lean 检查核心定理的公理依赖。
+## 3. PTX Implementation
 
-[当前组合证书](../../References/moepipeline-direct-parameter-check.json)记录实际结论及传递源码哈希。该组合不计为额外 Kernel。
+[StageBindingsProof.lean](StageBindingsProof.lean)绑定三个实际阶段及其公共模型实例：
 
-公共交接优先使用本次启动的固定参数区，再继承持久 global 字节；可变 global tensor-map 的跨启动缓存历史不在当前支持范围。
+- [MoERouting/kernel.ptx](../MoERouting/kernel.ptx)
+- [MoEExperts/kernel.ptx](../MoEExperts/kernel.ptx)
+- [MoECombine/kernel.ptx](../MoECombine/kernel.ptx)
+
+本目录没有合成的第四份 PTX，也没有独立解释器。每个阶段的源码对应由各自目录的证明建立。
+
+## 4. Launch and Memory Layout
+
+三个阶段共享实际 global arena，私有参数区彼此分开；有效 host 参数字节分别为28、60、32。前一阶段的实际 `observe` 成为下一阶段的全局输入，下一阶段按自身启动初始化固定 ABI 图像。参数直接读取不消费 Oracle，普通数据仍使用公共 Oracle 与内存约束。
+
+[ConfigurationProof.lean](ConfigurationProof.lean)中的 `MoEPipeline.actual_sequential_plan` 建立单设备、全局地址兼容、独立启动及当前顺序协议能力。[HandoffRulesProof.lean](HandoffRulesProof.lean)用于实际内存交接。
+
+## 5. Preconditions
+
+输入条件是 `Config.Valid` 与 `InitialSpec`，覆盖启动/arena 合法性及原数学输入编码。这里不假设正确 Oracle、最终输出或人为选择的 rf/co 连线。每个阶段的原 Pre 由上一阶段的真实结果与 frame 推导。
+
+## 6. Postconditions
+
+最终 `FinalSpec` 描述选择专家后的矩阵乘输出，见 [StageSpecificationsProof.lean](StageSpecificationsProof.lean)。它不作为执行或 Observer 的定义。
+
+## 7. Functional Correctness Proof
+
+### 7.1 Execution Trace
+
+[Proof.lean](Proof.lean)中的 `MoEPipeline.stages` 明确列出三个实际阶段。`MoEPipeline.actual_derivation` 用三个原阶段契约组成 `SequentialDerivation`，每个阶段仍执行公共 step/run。
+
+### 7.2 Event Structure
+
+各阶段的事件来自自身的实际公共解释器和 Observer，详见对应 Kernel README。本组合保留每阶段统一 Consistent/Complete 的证明，不用中间数学断言替换事件。组合证书不是一般共享历史图的完整22项组装证书。
+
+### 7.3 Relation Reasoning
+
+[RoutingContractProof.lean](RoutingContractProof.lean)、[ExpertsContractProof.lean](ExpertsContractProof.lean)、[CombineContractProof.lean](CombineContractProof.lean)分别给出 `routing_contract`、`experts_contract`、`combine_contract`。它们复用三个 Kernel 从公共一致性约束得到的结论，再证明交接后的下一阶段原 Pre。
+
+### 7.4 Oracle Reasoning
+
+Oracle 的数值和性质由各阶段原证明从统一内存/协议约束推导；组合层只使用已证明的契约，不新增“Oracle 正确”的启动假设。
+
+### 7.5 Computational Correctness
+
+实际路由输出建立 `RoutedSpec`；专家阶段建立 `ExpertSpec`；合并阶段由两个实际专家输出推出 `FinalSpec`。这些中间断言仅用于契约组合。
+
+### 7.6 Observer Reasoning
+
+阶段间传递的是前一阶段真实 `observe`。最终 `MoEPipeline.universal_correctness` 对任意满足初始规格的 `SequentialExecution` 推出 `FinalSpec`，所用公共组合规则见 [Sequential.lean](../../Common/PTX/Composition/Sequential.lean)。
+
+## 8. Non-vacuity Proof
+
+[Proof.lean](Proof.lean)中的 `MoEPipeline.joint_nonvacuity` 对每个有效配置和满足初始规格的输入，构造存在的完整 `SequentialExecution` 及其最终规格。它组合各阶段同候选 Consistent/Complete 见证；不证明所有执行终止。
+
+## 9. Satisfiability of Preconditions
+
+[PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean)给出 `initialFor_spec`、`demo_config_valid`、`demo_pre_satisfiable`，并由 `demo_execution_exists` 得到实际三阶段执行实例。Pre 的可满足性与逐 Pre 非空洞性分别证明。
+
+## 10. Validation Results
+
+[Certificate.lean](Certificate.lean)检查以下真实结论的公理依赖：
+
+- `MoEPipeline.actual_derivation`
+- `MoEPipeline.universal_correctness`
+- `MoEPipeline.joint_nonvacuity`
+- `MoEPipeline.correctness_and_nonvacuity`
+- `MoEPipeline.demo_pre_satisfiable`
+- `MoEPipeline.demo_execution_exists`
+
+[当前组合证书](../../References/moepipeline-direct-parameter-check.json)记录源码闭包与检查范围；当前源码的 pending/通过状态见 [validation.json](../../validation.json)。
+
+## 11. Assumptions and Limitations
+
+当前是实际阶段契约和全局观察交接的组合；一般共同历史图的后继初始化、分配生命周期、完整 API/proxy cause 及共同22项见证仍待完成。可变 global tensor-map 的跨启动缓存历史仍未开放。
+
+数值沿用精确实数抽象。作者源码身份、完整论文/ISA 语义、真实 ABI、编译器和硬件行为包含关系仍未认证。所有 MoE 族特化内容留在各自目录和本组合目录，不进入 Common。

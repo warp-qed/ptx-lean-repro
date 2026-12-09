@@ -1,5 +1,5 @@
 import Frontend.NativeMemory
-import Common.PTX.FiniteRules
+import Common.Proof.Values.FiniteRules
 
 namespace PTX.Model.Source
 set_option maxRecDepth 32768

@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.PreProof
-import Common.PTX.ParameterTensorMapRules
-import Common.PTX.FixedTensorMapInput
+import Common.Proof.Execution.Memory.ParameterTensorMapRules
+import Common.PTX.Base.FixedTensorMapInput
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

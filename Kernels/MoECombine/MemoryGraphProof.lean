@@ -1,5 +1,5 @@
 import Kernels.MoECombine.MemoryOriginProof
-import Common.PTX.ScalarMemoryGraphRules
+import Common.Proof.Execution.Memory.ScalarMemoryGraphRules
 namespace MoECombine
 open PTX.Model
 set_option maxRecDepth 32768

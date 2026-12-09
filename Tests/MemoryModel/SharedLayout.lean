@@ -1,4 +1,4 @@
-import Common.PTX.WgmmaLayout
+import Common.PTX.Base.Layouts.WgmmaLayout
 
 namespace PTX.Tests.SharedLayout
 open PTX.Model

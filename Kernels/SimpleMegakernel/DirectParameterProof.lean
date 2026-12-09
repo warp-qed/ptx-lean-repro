@@ -1,6 +1,6 @@
-import Common.PTX.Integer16FrameRules
+import Common.Proof.Values.Integer16FrameRules
 import Kernels.SimpleMegakernel.SourceProof
-import Common.PTX.LoadSourceRules
+import Common.Proof.Execution.Memory.LoadSourceRules
 
 namespace SimpleMegakernel.Unified
 open PTX.Model

@@ -1,6 +1,6 @@
 import Kernels.AmpereTiledMatmul.ActualPrefixProof
 import Kernels.AmpereTiledMatmul.ParameterValueProof
-import Common.PTX.Consistency
+import Common.PTX.MemoryModel.Consistency
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

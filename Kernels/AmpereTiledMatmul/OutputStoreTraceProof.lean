@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.KLoopOutputControlProof
-import Common.PTX.MemoryDataRules
+import Common.Proof.Execution.Memory.MemoryDataRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

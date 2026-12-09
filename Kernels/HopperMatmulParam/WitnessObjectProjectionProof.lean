@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.WitnessSelectedThreadProof
-import Common.PTX.TmaBarrierEventRules
-import Common.PTX.WgmmaBarrierEventRules
+import Common.Proof.Execution.Collectives.TmaBarrierEventRules
+import Common.Proof.Execution.Collectives.WgmmaBarrierEventRules
 namespace HopperMatmulParam.Witness
 open PTX.Model
 set_option maxHeartbeats 6000000

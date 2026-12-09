@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.SharedNamespaceProof
-import Common.PTX.ReadIntervalRules
+import Common.Proof.Relations.ReadIntervalRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

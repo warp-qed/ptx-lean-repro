@@ -2,6 +2,10 @@
 
 本页区分统一模型接入、当前应用证书及语义对应。完整论文模型与完整 PTX 行为包含关系尚未认证，完成标志保持 false。当前源码的检查结果以 [validation.json](../validation.json) 为准；pending 标志为 true 时，不能把已发布版本的证据移用于开发中的源码。
 
+## 当前文件组织
+
+公共模型位于 [Common/PTX](../Common/PTX/README.md)，共享推导位于 [Common/Proof](../Common/Proof/README.md)；每个 Kernel 的源码、原规约与全部特化证明保持同目录。`Tests.lean` 是当前测试入口，`Audit.lean` 覆盖全部项目模块。架构、导航和当前职责见 [ARCHITECTURE](ARCHITECTURE.md)，后续项目计划统一见 [ROADMAP](ROADMAP.md)。文件移动不代表语义覆盖增加。
+
 ## 已完成
 
 | 项目 | 当前结果 |
@@ -41,7 +45,7 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 | 11 无占位/自定义逻辑公理 | 按当前审计判定 | 源扫描与所有项目定理的公理审计 |
 | 12 统一脚本复现 | 入口已实现 | scripts/check_all.sh 与 validation.json；脚本存在不等于完整执行通过 |
 | 13 范围/抽象/假设 | 明确记录 | LIMITATIONS、TRUSTED_COMPUTING_BASE、INTEGER16 |
-| 14 模型、引理、Kernel、自动化解耦 | 当前结构检查，自动化未完成 | 公共层不引用 Kernel；避免无实际依赖的提前扩充 |
+| 14 模型、引理、Kernel、自动化解耦 | 模型/共享证明物理分层，自动化未完成 | 模型不导入共享证明层；公共层不引用 Kernel；索引与导入边界由统一结构检查核对 |
 
 ## 收尾边界
 

@@ -1,4 +1,4 @@
-import Common.PTX.LdMatrixDeterminacyRules
+import Common.Proof.Execution.Collectives.LdMatrixDeterminacyRules
 import Kernels.AmpereTiledMatmul.WitnessObservedProof
 
 namespace AmpereTiledMatmul.Witness

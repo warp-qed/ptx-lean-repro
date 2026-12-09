@@ -1,6 +1,6 @@
 import Frontend.RealLiteral
 import Frontend.Scalar
-import Common.PTX.Admission
+import Common.PTX.Syntax.Admission
 
 namespace PTX.Model.Source
 

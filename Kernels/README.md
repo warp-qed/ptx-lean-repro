@@ -1,19 +1,54 @@
-# Kernel 目录规范
+# Kernel 目录与证明入口
 
-每个 Kernel 的 PTX、Lean 程序、规格和全部专用证明放在同一目录。当前正式集合见 [基准清单](../Benchmarks/manifest.json)；10 个独立 Kernel 均有全称正确性、逐 Pre 联合非空洞性及独立 Pre 实例。实际 MoE 顺序组合另列。
+每个独立 Kernel 的 PTX、Lean 程序、原始规约和全部专用证明放在自己的目录。读者默认已了解论文；各目录 README 直接解释实际计算与证明推导，不重复 GPU 入门知识。当前集合包含10个独立 Kernel，MoEPipeline 是实际三阶段组合，不计作第11个 Kernel。
 
-| 文件 | 职责 |
-| --- | --- |
-| kernel.ptx | 实际被证明的独立 PTX 程序 |
-| Ptx.lean | 通用 exporter 生成的源 AST 与原始字节哈希 |
-| Kernel.lean | 公共模型实例、启动配置、布局和原始 Pre/Post |
-| SourceProof.lean 等 | 源程序、准入、ABI 和启动对应 |
-| DirectParameterProof.lean 等 | 实际固定参数直接读取 |
-| Proof.lean | 本 Kernel 统一证明入口；复杂证明可在同目录多文件组织 |
-| Certificate.lean（如有） | 最终结论及公理依赖入口 |
-| README.md | 计算、规格、实际推导与验证范围，按用户要求的 11 节组织 |
-| 专用 Python 工具（如有） | 只处理本目录的适配/导出/检查 |
+## 当前集合
 
-证明流程是：源程序对应 → 实际轨迹 → 同图事件与关系 → Oracle 值 → 计算与 Observer → 全称 Post；另构造同图 Consistent/Complete 见证和独立 Pre 实例。完整说明见 [PROOF_WORKFLOW](../Docs/PROOF_WORKFLOW.md)。
+| 目录 | 实际计算 | 最终检查入口 |
+| --- | --- | --- |
+| [AmpereTiledMatmul](AmpereTiledMatmul/README.md) | cp.async / ldmatrix / mma.sync 分块矩阵乘 | [Proof.lean](AmpereTiledMatmul/Proof.lean) |
+| [Elementwise](Elementwise/README.md) | 逐元素仿射映射 | [Certificate.lean](Elementwise/Certificate.lean) |
+| [FlashAttention](FlashAttention/README.md) | 点积、在线 softmax 与 attention 输出 | [Certificate.lean](FlashAttention/Certificate.lean) |
+| [HopperMatmulParam](HopperMatmulParam/README.md) | 按值描述符、双缓冲 TMA / mbarrier / WGMMA 矩阵乘 | [Proof.lean](HopperMatmulParam/Proof.lean) |
+| [MoECombine](MoECombine/README.md) | 两个专家输出逐元素合并 | [Certificate.lean](MoECombine/Certificate.lean) |
+| [MoEExperts](MoEExperts/README.md) | 所选专家内积与未选专家零输出 | [Certificate.lean](MoEExperts/Certificate.lean) |
+| [MoERouting](MoERouting/README.md) | 两个分数的 top-1 路由 | [Certificate.lean](MoERouting/Certificate.lean) |
+| [ScalarMatmul](ScalarMatmul/README.md) | 标量循环矩阵乘 | [Proof.lean](ScalarMatmul/Proof.lean) / [CorrectnessProof.lean](ScalarMatmul/CorrectnessProof.lean) / [NonvacuityProof.lean](ScalarMatmul/NonvacuityProof.lean) |
+| [SimpleMegakernel](SimpleMegakernel/README.md) | 原子 ticket 分配与动态分支 | [Proof.lean](SimpleMegakernel/Proof.lean) |
+| [TwoThreadAdd](TwoThreadAdd/README.md) | 两个线程的32位模加法 | [Proof.lean](TwoThreadAdd/Proof.lean) |
 
-只有所有 Kernel 通用的语义与引理进入 Common；固定线程数、矩阵布局、特定 PC 和原始 Pre 均留在各目录。`MoEPipeline` 通过三个实际 Kernel 的公开契约进行组合，没有另造执行器或复制程序。
+[MoEPipeline](MoEPipeline/README.md)组合实际 MoERouting、MoEExperts、MoECombine；[基准清单](../Benchmarks/manifest.json)引用这些真实文件，没有复制程序或伪造性能数据。
+
+## 单个 Kernel 的一般结构
+
+```text
+Kernels/<name>/
+├── README.md                 计算、规格与实际证明过程，采用11节规范
+├── kernel.ptx                实际被证明的 PTX
+├── Ptx.lean                  parser/exporter 生成的源 AST 和字节哈希
+├── Kernel.lean               Program、launch、布局、原始 Pre/Post
+├── Proof.lean                统一证明入口
+├── ...Proof.lean             同一 Kernel 的专用证明分解
+├── Certificate.lean          如有，集中导出最终结论及公理依赖
+├── export_kernel.py 等       如有，仅本 Kernel 的源码适配工具
+└── NativeABI/ 等             如有，本 Kernel 专属的入口元数据和必要参考
+```
+
+复杂证明可以在本目录拆成多个文件；不会把一个 Kernel 的 PTX、规格和证明分散到仓库的不同目录。专用的参数、固定尺寸、PC、线程布局和 frame 引理均留在这里。`Common/Proof` 只接收 Kernel 无关的共享推导。
+
+MoEPipeline 是例外的组合目录：它复用三个阶段各自的实际 PTX，不生成虚假的 `kernel.ptx` 或第四个执行器。MoE 族共享的 arena 观察引理归组合目录所有，结构检查只允许三个阶段显式引用 `MoEPipeline.ArenaObservationProof` 这条族内共享边界。
+
+## 证明和证据
+
+```text
+原 PTX 与公共 Program 对应
+  → 任意完整候选的实际轨迹与事件
+  → 同一 Consistent 见证中的关系约束
+  → Oracle 性质、控制流与计算
+  → 输出写入及 Observer
+  → 对所有合法完整执行成立的 Post
+```
+
+另构造同一候选同时满足 Consistent 和 Complete 的逐 Pre 见证，并独立证明 Pre 有实例。三项义务不能相互替代，也不声称所有执行必然终止。
+
+每个 README 的第10节链接当前证书；证书绑定当前传递源码闭包。模块迁移后必须重新检查，不能只修改哈希沿用旧的通过结论。完整论文范围、原作者源码身份及硬件包含关系的限制见 [STATUS](../Docs/STATUS.md)与[证明流程](../Docs/PROOF_WORKFLOW.md)。

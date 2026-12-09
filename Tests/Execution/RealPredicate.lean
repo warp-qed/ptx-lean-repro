@@ -1,5 +1,5 @@
-import Common.PTX.Integer16FrameRules
-import Common.PTX.ScalarStateRules
+import Common.Proof.Values.Integer16FrameRules
+import Common.Proof.Execution.State.ScalarStateRules
 
 namespace PTX.Model.Tests.RealPredicateExecution
 /-- Actual primitive behavior needed for top-1 dispatch, including the tie.

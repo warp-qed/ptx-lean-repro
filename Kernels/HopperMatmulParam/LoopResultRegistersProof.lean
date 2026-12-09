@@ -1,4 +1,4 @@
-import Common.PTX.WgmmaDataRules
+import Common.Proof.Execution.Collectives.WgmmaDataRules
 import Kernels.HopperMatmulParam.OutputStoreProof
 namespace HopperMatmulParam
 open PTX.Model

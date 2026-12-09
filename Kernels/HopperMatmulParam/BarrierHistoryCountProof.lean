@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.AllBarrierGraphProof
 import Kernels.HopperMatmulParam.BarrierCountProof
-import Common.PTX.MBarrierLifeDataRules
+import Common.Proof.Execution.Collectives.MBarrierLifeDataRules
 
 namespace HopperMatmulParam
 open PTX.Model

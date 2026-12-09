@@ -1,0 +1,37 @@
+import Common.PTX
+import Common.Proof.Execution.State.Observer
+import Common.Proof.Execution.Memory.MemorySpaceRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
+import Common.Proof.Execution.Collectives.TmaExecutionRules
+import Common.Proof.Execution.Collectives.BulkExecutionRules
+import Common.Proof.Execution.Collectives.BulkDataRules
+import Common.Proof.Execution.Collectives.TmaEventProvenance
+import Common.Proof.Execution.Collectives.AsyncCompletionProvenance
+import Common.Proof.Execution.Collectives.TmaDataRules
+import Common.Proof.Execution.Collectives.CpAsyncDataRules
+import Common.Proof.Relations.CausalityAbsenceRules
+import Common.Proof.Execution.Collectives.CpAsyncVisibility
+import Common.Proof.Execution.State.CopyMBarrierDataRules
+import Common.Proof.Execution.Collectives.BulkByteTransport
+import Common.Proof.Relations.CopyWaitCausalityRules
+import Common.Proof.Execution.Memory.MemoryDataRules
+import Common.Proof.Execution.Trace.RunRules
+import Common.Proof.Execution.Trace.RunEventRules
+import Common.Proof.Execution.State.ScalarStateRules
+import Common.Proof.Execution.State.PlainEventRules
+import Common.Proof.Execution.State.AtomicDataRules
+import Common.Proof.Relations.AtomicOrderingRules
+import Common.Proof.Values.FiniteRules
+import Common.Proof.Execution.State.MatrixRegisterRules
+import Common.Proof.Execution.Collectives.MmaDataRules
+import Common.Proof.Execution.Collectives.LdMatrixDataRules
+import Common.Proof.Execution.Collectives.MmaExecutionRules
+import Common.Proof.Execution.Collectives.WgmmaDataRules
+import Common.Proof.Execution.Collectives.WgmmaExecutionRules
+import Common.Proof.Execution.Collectives.BarrierDataRules
+import Common.Proof.Execution.State.ScalarRegisterRules
+import Common.Proof.Execution.State.MatrixRegisterFrameRules
+import Common.Proof.Execution.Trace.UniformEventLookupRules
+import Common.Proof.Execution.Memory.OrdinaryInputRules
+
+/-! Shared proof entry for the public model. Kernel-specific facts belong in Kernels. -/

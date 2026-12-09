@@ -1,6 +1,6 @@
 import Kernels.HopperMatmulParam.ComputeRequiredWaitProof
-import Common.PTX.WgmmaInputShapeRules
-import Common.PTX.TmaProgramEventRules
+import Common.Proof.Execution.Collectives.WgmmaInputShapeRules
+import Common.Proof.Execution.Collectives.TmaProgramEventRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

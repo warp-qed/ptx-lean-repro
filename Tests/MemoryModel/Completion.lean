@@ -1,6 +1,6 @@
-import Common.PTX.Completion
-import Common.PTX.MemoryAxioms
-import Common.PTX.Observer
+import Common.PTX.Observation.Completion
+import Common.PTX.MemoryModel.Axioms.MemoryAxioms
+import Common.Proof.Execution.State.Observer
 
 namespace PTX.Tests.Completion
 open PTX.Model

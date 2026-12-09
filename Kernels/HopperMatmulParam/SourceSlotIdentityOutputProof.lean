@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceSlotIdentityLoopProof
-import Common.PTX.ProgramIdentityGraphRules
+import Common.Proof.Execution.Trace.ProgramIdentityGraphRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

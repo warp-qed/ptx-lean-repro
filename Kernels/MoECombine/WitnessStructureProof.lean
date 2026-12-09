@@ -1,5 +1,5 @@
 import Kernels.MoECombine.WitnessObservationProof
-import Common.PTX.IndependentWriterWitnessRules
+import Common.Proof.Witness.IndependentWriterWitnessRules
 namespace MoECombine
 open PTX.Model
 set_option maxHeartbeats 1000000

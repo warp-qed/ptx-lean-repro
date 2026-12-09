@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.WgmmaGraphOperandLayoutProof
-import Common.PTX.WgmmaGroupRecordRules
+import Common.Proof.Execution.Collectives.WgmmaGroupRecordRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

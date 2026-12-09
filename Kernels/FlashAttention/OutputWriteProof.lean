@@ -1,5 +1,5 @@
 import Kernels.FlashAttention.OnlineProof
-import Common.PTX.ScalarRegisterRules
+import Common.Proof.Execution.State.ScalarRegisterRules
 namespace FlashAttention
 open PTX.Model
 

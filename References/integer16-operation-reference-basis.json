@@ -20,8 +20,8 @@
     "Signed and unsigned comparison orders differ;bit-size setp is restricted to eq/ne by existing admission."
   ],
   "proof_sources": [
-    "Common/PTX/Integer16OperationCorrespondence.lean",
-    "Common/PTX/Integer16ExecutionCorrespondence.lean"
+    "Common/Proof/Correspondence/Integer16OperationCorrespondence.lean",
+    "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean"
   ],
   "boundary_program_source": "Tests/Execution/Integer16Operations.lean",
   "runtime_changed": false,

@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 namespace PTX.Tests.WgmmaAdmission
 open PTX.Model
 theorem wgmma_wait_gate_keeps_supported_range :

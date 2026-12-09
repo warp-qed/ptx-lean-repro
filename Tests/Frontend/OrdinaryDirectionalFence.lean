@@ -1,6 +1,6 @@
 import Frontend.Module
 import Tests.Frontend.OrdinaryDirectionalFenceSource
-import Common.PTX.Ordering
+import Common.PTX.MemoryModel.Relations.Ordering
 
 namespace PTX.Model.Tests.OrdinaryDirectionalFence
 open Source

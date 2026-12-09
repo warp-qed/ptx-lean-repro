@@ -1,6 +1,6 @@
-import Common.PTX.RegisterAccess
-import Common.PTX.WgmmaControl
-import Common.PTX.WgmmaLayout
+import Common.PTX.Execution.RegisterAccess
+import Common.PTX.MemoryModel.Protocols.WgmmaControl
+import Common.PTX.Base.Layouts.WgmmaLayout
 
 namespace PTX.Tests.Wgmma
 open PTX.Model

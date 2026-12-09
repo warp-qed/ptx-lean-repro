@@ -1,4 +1,4 @@
-import Common.PTX.RealMemoryForwardRules
+import Common.Proof.Execution.Memory.RealMemoryForwardRules
 import Kernels.Elementwise.CorrectnessProof
 namespace Elementwise
 open PTX.Model

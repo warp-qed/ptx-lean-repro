@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SnapshotControlProof
-import Common.PTX.RegisterFootprintBounds
+import Common.Proof.Execution.State.RegisterFootprintBounds
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 20000000

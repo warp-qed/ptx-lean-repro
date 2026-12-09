@@ -1,3 +1,6 @@
+# Preserve exact source bytes and pinned PTX/parser digests on every platform.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
 # Preserve exact compiler probe/tool output bytes, including final blank lines.
 References/Integer16/*.sass whitespace=-blank-at-eof
 References/Integer16/probe.ptx whitespace=-blank-at-eof

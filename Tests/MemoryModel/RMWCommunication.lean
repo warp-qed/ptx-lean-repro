@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 namespace PTX.Model.Tests.RMWCommunication
 
 def issuer : Participant := .gpuThread ⟨⟨⟨0,0,0⟩,0⟩,0,0⟩

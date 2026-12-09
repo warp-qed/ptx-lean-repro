@@ -17,11 +17,11 @@
     "paragraph": "Multi-Kernel Pipelines"
   },
   "proof_sources": [
-    "Common/PTX/SequentialTrace.lean",
-    "Common/PTX/SequentialTraceRules.lean",
-    "Common/PTX/SequentialTraceAPIRules.lean",
-    "Common/PTX/SequentialTraceIndexRules.lean",
-    "Common/PTX/SequentialTraceGraph.lean"
+    "Common/PTX/Composition/SequentialTrace.lean",
+    "Common/PTX/Composition/SequentialTraceRules.lean",
+    "Common/PTX/Composition/SequentialTraceAPIRules.lean",
+    "Common/PTX/Composition/SequentialTraceIndexRules.lean",
+    "Common/PTX/Composition/SequentialTraceGraph.lean"
   ],
   "distinctions": [
     "Raw history retains actual interpreted candidates without prior local Consistent filtering.",

@@ -1,4 +1,4 @@
-import Common.PTX.WgmmaPatternPhaseRules
+import Common.Proof.Execution.Collectives.WgmmaPatternPhaseRules
 
 namespace PTX.Tests.WgmmaPatternPhase
 open PTX.Model

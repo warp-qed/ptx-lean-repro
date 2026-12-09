@@ -1,4 +1,4 @@
-import Common.PTX.VectorMemoryRules
+import Common.Proof.Execution.Memory.VectorMemoryRules
 namespace PTX.Model.Tests.VectorMemoryExecution
 open MachineState
 set_option maxRecDepth 32768

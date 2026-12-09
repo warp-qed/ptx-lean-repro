@@ -1,4 +1,4 @@
-import Common.PTX.Completion
+import Common.PTX.Observation.Completion
 
 namespace PTX.Tests.TensorMapCompletion
 open PTX.Model

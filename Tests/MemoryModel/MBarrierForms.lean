@@ -1,5 +1,5 @@
-import Common.PTX.MBarrierMachine
-import Common.PTX.BulkCompletion
+import Common.PTX.Semantics.MBarrierMachine
+import Common.PTX.MemoryModel.Protocols.BulkCompletion
 
 namespace PTX.Tests.MBarrierForms
 open PTX.Model

@@ -6,6 +6,7 @@
 | Execution/ | 统一解释器、控制流、实际事件、复制与矩阵执行 |
 | MemoryModel/ | rf/co/因果、scope、race/taint、proxy、同步及特殊协议 |
 | Admission/ | 同一公共模型的指令与协议支持范围 |
+| Integration/ | 公共入口的基础定理/公理依赖检查 |
 
 Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Boundary 检查边界，Regression 防止已知语义错误再次出现。测试名称和实际定理决定检查范围；组件图或 placeholder rf/co 不能当作完整 Consistent 见证。
 
@@ -19,3 +20,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 
 
 [Applicability](MemoryModel/Applicability.lean)区分全执行 mixed-size 保护与逐读取 taint，检查部分重叠操作有无因果顺序时的保护边界；这是显式给定 cause 的关系级测试。
+
+[Tests.lean](../Tests.lean)是当前全部 Lean 测试的构建入口。[ModelSmoke](Integration/ModelSmoke.lean)核对公共基础声明的公理依赖；它不声称完整模型或新增 Kernel 成果。

@@ -1,4 +1,4 @@
-import Common.PTX.CausalityFacetSpecification
+import Common.Proof.Correspondence.CausalityFacetSpecification
 import Tests.MemoryModel.OrderedMemoryPatterns
 
 namespace PTX.Tests.CausalCommunication

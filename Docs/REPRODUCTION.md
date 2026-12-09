@@ -17,3 +17,23 @@ bash scripts/check_all.sh
 [validation.json](../validation.json) 是当前结果入口；[References](../References/README.md)说明可移植证据。构建成功不等于完整论文/硬件语义认证。
 
 完整检查通过或失败后，generate_report.py 自动更新 validation.json；命令失败、缺少最终审计或出现不允许公理都不能生成通过记录。
+
+## 公开构建入口
+
+在同一 hina 隔离环境中：
+
+```bash
+bash scripts/run.sh lake build Common.PTX
+bash scripts/run.sh lake build Common.Proof
+bash scripts/run.sh lake build Tests
+```
+
+这些命令分别检查相应入口及其依赖，不能代替全项目 Audit。`Common.Proof` 导出常用共享引理，其他辅助模块由实际使用者显式导入。`Tests.lean` 汇总当前测试；`Audit.lean` 覆盖所有当前项目模块与定理。
+
+模块索引及公共模型/共享证明导航由以下命令生成，结构检查以 `--check` 模式核对：
+
+```bash
+bash scripts/run.sh python -I scripts/generate_module_index.py
+```
+
+Git 禁用自动行尾转换，保留当前源码的真实字节；PTX 和 parser 保持其固定原始字节，不能让平台换行转换伪造源码差异。公开文件不保存阶段缓存；模块路径改变后，旧命名的编译产物不能用作当前证明证据。

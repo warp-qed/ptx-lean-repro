@@ -1,6 +1,6 @@
 -- Reuses the checked application layout mathematics; only the variant namespace changes.
-import Common.PTX.WgmmaLayout
-import Common.PTX.TensorMap
+import Common.PTX.Base.Layouts.WgmmaLayout
+import Common.PTX.Base.Layouts.TensorMap
 
 namespace HopperMatmulParam
 open PTX.Model

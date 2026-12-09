@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.WitnessQueryProof
-import Common.PTX.MemoryAccessRules
+import Common.Proof.Execution.Memory.MemoryAccessRules
 
 namespace AmpereTiledMatmul.Witness
 open PTX.Model

@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.AccumulationLinkProductProof
-import Common.PTX.FiniteRealSumRules
+import Common.Proof.Values.FiniteRealSumRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

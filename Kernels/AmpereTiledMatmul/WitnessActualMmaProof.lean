@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.WitnessParameterProof
-import Common.PTX.ObservedPrefixEventRules
+import Common.Proof.Observation.ObservedPrefixEventRules
 
 namespace AmpereTiledMatmul.Witness
 open PTX.Model

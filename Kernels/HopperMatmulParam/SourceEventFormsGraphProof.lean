@@ -1,8 +1,8 @@
 import Kernels.HopperMatmulParam.SourceEventFormsOutputProof
 import Kernels.HopperMatmulParam.WitnessObservedExecutionProof
-import Common.PTX.SpecialRegisters
-import Common.PTX.MmaProtocol
-import Common.PTX.LdMatrixProtocol
+import Common.PTX.Semantics.SpecialRegisters
+import Common.PTX.MemoryModel.Protocols.MmaProtocol
+import Common.PTX.MemoryModel.Protocols.LdMatrixProtocol
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 8000000

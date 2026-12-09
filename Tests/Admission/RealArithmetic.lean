@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 namespace PTX.Model.Tests.RealArithmeticAdmission
 def modeFor (op : RealBinary) : FloatMode :=
   ⟨if op==.div then some .rn else none,.precise,false,false⟩

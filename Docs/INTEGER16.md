@@ -4,13 +4,13 @@
 
 ## 表示和实际连接
 
-[Arithmetic](../Common/PTX/Arithmetic.lean) 的 MachineProfile.integer16Execution 按静态 PC 给出 Integer16Execution 记录：是否采用32位 promoted 算术、三个16位数据操作数各自是否规范化、16位算术结果是否规范化。同一次启动所有线程、同一位置的所有循环迭代使用同一策略；该参数不接收数据、Oracle 或预期结果。
+[Arithmetic](../Common/PTX/Semantics/Arithmetic.lean) 的 MachineProfile.integer16Execution 按静态 PC 给出 Integer16Execution 记录：是否采用32位 promoted 算术、三个16位数据操作数各自是否规范化、16位算术结果是否规范化。同一次启动所有线程、同一位置的所有循环迭代使用同一策略；该参数不接收数据、Oracle 或预期结果。
 
 narrow 与 retain32 是当前两种基本预设；canonicalInputs32 将算术输入规范化到声明16位后，再保留32位结果；canonicalResult32 保留输入精度，但在算术结果处建立16位边界。记录也可只规范化第0、1或2个输入。输入和结果不再被迫同时截断。
 
-[Machine](../Common/PTX/Machine.lean) 的 integer16ArithmeticWord 先按声明类型检查输入；启用输入规范化时，从实际逻辑16位值作符号/零扩展，忽略生产者额外高位。关闭时保留原 integer16Word 的物理字。integer16Result 独立控制算术写回：保留完整物理结果，或将低16位按指令 signed 标志重新扩展。逻辑寄存器仍是 bits16，物理 backing 仍是32位。
+[Machine](../Common/PTX/Execution/Machine.lean) 的 integer16ArithmeticWord 先按声明类型检查输入；启用输入规范化时，从实际逻辑16位值作符号/零扩展，忽略生产者额外高位。关闭时保留原 integer16Word 的物理字。integer16Result 独立控制算术写回：保留完整物理结果，或将低16位按指令 signed 标志重新扩展。逻辑寄存器仍是 bits16，物理 backing 仍是32位。
 
-[Machine](../Common/PTX/Machine.lean) 保留声明的 Scalar.bits 16，同时以 integer16Backing 保存额外物理位。令逻辑值为 l、物理字为 w，则写入保留结果时：
+[Machine](../Common/PTX/Execution/Machine.lean) 保留声明的 Scalar.bits 16，同时以 integer16Backing 保存额外物理位。令逻辑值为 l、物理字为 w，则写入保留结果时：
 
 ```text
 registers[dst]       = bits16(low16(w))
@@ -51,13 +51,13 @@ integer16Backing[dst] = some(w)
 
 另检查 signed16 输入规范化时符号扩展、任意 Oracle 下无查询且退出、mad.wide 的32位累加数/结果保持，以及u32移位计数不被低16位截断。这些是共享解释器的局部执行回归，没有另建 Kernel 模型。
 
-[Integer16MaskingRules](../Common/PTX/Integer16MaskingRules.lean)证明输入掩码使用名义16位值、未掩码时沿用物理读取，以及任意输出规范化都保留逻辑结果的低16位。它们是模型本身的性质，不是完整硬件对应证明。
+[Integer16MaskingRules](../Common/Proof/Values/Integer16MaskingRules.lean)证明输入掩码使用名义16位值、未掩码时沿用物理读取，以及任意输出规范化都保留逻辑结果的低16位。它们是模型本身的性质，不是完整硬件对应证明。
 
-[Integer16FrameRules](../Common/PTX/Integer16FrameRules.lean) 证明写回的控制/事件/寄存器不变性，并给出非 16 位类型的类型化写回与原普通写回的恒等式。现有 Kernel 用该恒等式适配证明，原 PTX、Pre/Post 和异步协议不因此改变。已有 TMA 轮询证明还需要保持新增的 backing 字段；[TmaRegisterBackingRules](../Common/PTX/TmaRegisterBackingRules.lean) 从真实 issue 语义证明该字段不变，供现有测试复用，没有新增异步测试或改变协议。当前应用重验结果由 [validation.json](../validation.json) 给出。
+[Integer16FrameRules](../Common/Proof/Values/Integer16FrameRules.lean) 证明写回的控制/事件/寄存器不变性，并给出非 16 位类型的类型化写回与原普通写回的恒等式。现有 Kernel 用该恒等式适配证明，原 PTX、Pre/Post 和异步协议不因此改变。已有 TMA 轮询证明还需要保持新增的 backing 字段；[TmaRegisterBackingRules](../Common/Proof/Execution/Collectives/TmaRegisterBackingRules.lean) 从真实 issue 语义证明该字段不变，供现有测试复用，没有新增异步测试或改变协议。当前应用重验结果由 [validation.json](../validation.json) 给出。
 
 ## 已证明的逐指令对应与实际解释器连接
 
-[Integer16OperationCorrespondence](../Common/PTX/Integer16OperationCorrespondence.lean) 采用独立的符号输入 a、b 和 signed/unsigned 扩展 E，证明以下三类关系。a、b 是任意16位值，count 是任意32位值。
+[Integer16OperationCorrespondence](../Common/Proof/Correspondence/Integer16OperationCorrespondence.lean) 采用独立的符号输入 a、b 和 signed/unsigned 扩展 E，证明以下三类关系。a、b 是任意16位值，count 是任意32位值。
 
 ```text
 low_destination_width(productRetained(E(a), E(b))) = product16(a, b)
@@ -73,7 +73,7 @@ compare32(E(a), E(b))                              = compare16(a, b)
 
 乘法对应保留结果宽度，不能通过统一截断16位来证明 wide。右移的证明还检查符号扩展后的高位填充；比较的证明检查扩展的单射性及 signed/unsigned 次序，而不是仅验证几个常数输入。
 
-[Integer16ExecutionCorrespondence](../Common/PTX/Integer16ExecutionCorrespondence.lean) 将这些等式连接到实际 evalScalar 的成功结果。profile 在当前静态PC选择 promoted，并规范化所需16位输入时，任意原物理 backing、任意输出规范化选择和任意 Oracle 下，目的寄存器的名义结果均满足上述关系。product 与 shift 覆盖其表示参数；setp 执行连接覆盖无额外 Boolean combine、无第二目的寄存器的六种比较形式。
+[Integer16ExecutionCorrespondence](../Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean) 将这些等式连接到实际 evalScalar 的成功结果。profile 在当前静态PC选择 promoted，并规范化所需16位输入时，任意原物理 backing、任意输出规范化选择和任意 Oracle 下，目的寄存器的名义结果均满足上述关系。product 与 shift 覆盖其表示参数；setp 执行连接覆盖无额外 Boolean combine、无第二目的寄存器的六种比较形式。
 
 这里的输入规范化条件是被量化的 profile 选择及类型化源值条件，未加入任何 Kernel Pre。它们不是宣称每台GPU或每个编译器都采用这些选择；额外精度 profile 的完整机器包含关系仍待证明。
 

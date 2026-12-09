@@ -1,7 +1,7 @@
 import Kernels.HopperMatmulParam.EntryTensorMapsLoopProof
 import Kernels.HopperMatmulParam.InputReadonlyProof
-import Common.PTX.ExecutionInitialMemory
-import Common.PTX.Sequential
+import Common.Proof.Execution.State.ExecutionInitialMemory
+import Common.PTX.Composition.Sequential
 
 namespace HopperMatmulParam
 open PTX.Model

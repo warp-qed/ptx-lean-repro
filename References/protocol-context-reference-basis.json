@@ -4,15 +4,15 @@
   "ISA_reference": "References/sequential-history-reference-basis.json",
   "paper_model_basis": "Actual per-thread execution/event generation and Multi-Kernel Pipelines;representation bridge derived from current common model",
   "proof_sources": [
-    "Common/PTX/ProtocolView.lean",
-    "Common/PTX/ProtocolViewMemoryRules.lean",
-    "Common/PTX/ProtocolViewCollectives.lean",
-    "Common/PTX/EventLaunchOriginRules.lean",
-    "Common/PTX/MemoryEventLaunchOriginRules.lean",
-    "Common/PTX/ControlEventLaunchOriginRules.lean",
-    "Common/PTX/CollectiveEventLaunchOriginRules.lean",
-    "Common/PTX/UnifiedEventLaunchOriginRules.lean",
-    "Common/PTX/ProtocolViewExecutionRules.lean"
+    "Common/PTX/Composition/ProtocolView.lean",
+    "Common/Proof/Composition/ProtocolViewMemoryRules.lean",
+    "Common/Proof/Composition/ProtocolViewCollectives.lean",
+    "Common/Proof/Execution/State/EventLaunchOriginRules.lean",
+    "Common/Proof/Execution/Memory/MemoryEventLaunchOriginRules.lean",
+    "Common/Proof/Execution/State/ControlEventLaunchOriginRules.lean",
+    "Common/Proof/Execution/Collectives/CollectiveEventLaunchOriginRules.lean",
+    "Common/Proof/Execution/State/UnifiedEventLaunchOriginRules.lean",
+    "Common/Proof/Composition/ProtocolViewExecutionRules.lean"
   ],
   "mathematical_obligations": [
     "All memory events/global IDs/rf/co/sc preserved.",

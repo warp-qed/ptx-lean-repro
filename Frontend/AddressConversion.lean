@@ -1,5 +1,5 @@
 import Frontend.CvtaParam
-import Common.PTX.AddressConversion
+import Common.PTX.Semantics.AddressConversion
 
 namespace PTX.Model.Source
 

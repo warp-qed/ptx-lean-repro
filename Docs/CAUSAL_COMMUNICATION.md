@@ -10,7 +10,7 @@ Table20 的 red 不属于普通 READ；原 acquire-pattern 排除继续保留。
 
 ## 必须把正向写入约束一起比较
 
-对同一个物理字节 b，[CausalityFacetSpecification](../Common/PTX/CausalityFacetSpecification.lean) 显式区分三种通信：
+对同一个物理字节 b，[CausalityFacetSpecification](../Common/Proof/Correspondence/CausalityFacetSpecification.lean) 显式区分三种通信：
 
 | 分量边 | 含义 |
 | --- | --- |

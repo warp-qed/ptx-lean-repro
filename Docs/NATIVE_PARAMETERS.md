@@ -7,7 +7,7 @@
 - 布局必须通过既有 validFor，包含声明顺序、对齐、范围及不重叠条件。不存在“驱动必须采用 canonical layout”的假设。
 - 参数区实际所需字节必须来自所给 buffer；短缓冲区明确报错，不能补0。缓冲区中参数区以内的 padding 保留原始字节。
 - 整数、指针及未标注浮点字段的 raw 字节保留实际位模式；指针的状态空间、作用域归属及对齐继续由原源码启动接口检查。
-- 按类型声明的有限 f16/bf16/f32/f64 输入，由 [NativeFloatInput](../Common/PTX/NativeFloatInput.lean)直接提取 sign/exponent/fraction，计算精确有理值，再用既有 realBytes 进入论文的实数抽象。包含非正规数；两种零符号都映射实数0。这里不实现浮点舍入算术。
+- 按类型声明的有限 f16/bf16/f32/f64 输入，由 [NativeFloatInput](../Common/PTX/Base/NativeFloatInput.lean)直接提取 sign/exponent/fraction，计算精确有理值，再用既有 realBytes 进入论文的实数抽象。包含非正规数；两种零符号都映射实数0。这里不实现浮点舍入算术。
 - NaN、无穷大及未选择原生主机编码的 TF32 明确拒绝。raw 字节数组内的浮点字段须提供下面的显式 ABI 字段说明；任意整数/浮点位重解释及原生 tensor-map 位编码仍未接入，不能把未标注 raw 数据猜成实数或描述符。
 
 nativeFloatParameterWrites_of_slice 绑定实际 buffer 切片、little-endian 组装及有限值解码结果；nativeParameterBytes_of_empty_writes 说明无浮点补丁时实际输入字节按原样保留。decodeNativeParameterSourceLaunch_sound 证明成功的新入口必须通过既有源启动接口的全部检查，不会绕过准入。

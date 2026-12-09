@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.AccumulatorUseProof
-import Common.PTX.WgmmaRecordExecutionRules
+import Common.Proof.Execution.Collectives.WgmmaRecordExecutionRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

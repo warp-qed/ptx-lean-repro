@@ -17,7 +17,7 @@
 
 这里的“完整虚拟区间”保留 state space、起始虚拟地址与访问宽度；在已核对的布局前提下，它对应物理位置加地址 alias-proxy 条件，见 [ALIAS_MEMORY_STRENGTH](ALIAS_MEMORY_STRENGTH.md)。
 
-[OrderedMemoryPatternRules](../Common/PTX/OrderedMemoryPatternRules.lean) 的 ordered_memory_strength_iff 从真实 g.po 推导：同线程内的 memory moral-strength 等价于 proxy 相同及全部读写分量的完整区间相同。它不再需要双方作用域相互包含的额外前提。ordinary_release_continuation_iff 和 ordinary_acquire_continuation_iff 将这一结论接回当前普通序列；它们量化任意图、事件和访问，没有增加 Kernel Pre，也不需要 Consistent 或 Complete 假设。
+[OrderedMemoryPatternRules](../Common/Proof/Execution/State/OrderedMemoryPatternRules.lean) 的 ordered_memory_strength_iff 从真实 g.po 推导：同线程内的 memory moral-strength 等价于 proxy 相同及全部读写分量的完整区间相同。它不再需要双方作用域相互包含的额外前提。ordinary_release_continuation_iff 和 ordinary_acquire_continuation_iff 将这一结论接回当前普通序列；它们量化任意图、事件和访问，没有增加 Kernel Pre，也不需要 Consistent 或 Complete 假设。
 
 这不意味着跨线程作用域检查可以省略。§8.9.4 要求：
 

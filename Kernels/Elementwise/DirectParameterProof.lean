@@ -1,6 +1,6 @@
-import Common.PTX.Integer16FrameRules
+import Common.Proof.Values.Integer16FrameRules
 import Kernels.Elementwise.SourceProof
-import Common.PTX.ParameterLoadSourceRules
+import Common.Proof.Execution.Memory.ParameterLoadSourceRules
 
 namespace Elementwise
 open PTX.Model

@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.BarrierCompleteHistoryProof
-import Common.PTX.WgmmaObservedEventRules
+import Common.Proof.Execution.Collectives.WgmmaObservedEventRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model

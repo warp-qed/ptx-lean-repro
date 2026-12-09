@@ -10,7 +10,7 @@
 
 当前模型保留统一 22 项约束、mixed-size guard、taint 例外、异步来源和 guarded 矩阵结果。普通 generic 虚拟别名经过 alias fence 的因果路径已有回归测试；[GenericAlias](../Tests/MemoryModel/GenericAlias.lean) 不能单独替代完整 proxy 审核。
 
-SC 生成关系的闭包与普通与实际集成 base-causality 表示性质由 [SCOrderRules](../Common/PTX/SCOrderRules.lean) 证明；该证明未增加论文省略的 Fence-SC 公理。固定参数读取、模块装载初始化与普通启动分开，防止启动时重置持久全局数据。
+SC 生成关系的闭包与普通与实际集成 base-causality 表示性质由 [SCOrderRules](../Common/Proof/Relations/SCOrderRules.lean) 证明；该证明未增加论文省略的 Fence-SC 公理。固定参数读取、模块装载初始化与普通启动分开，防止启动时重置持久全局数据。
 
 仍须完成逐定义的内存/proxy/访问分解对应、目标与 ABI 边界审核及论文应用范围核对。全部完成标志保持 false，具体缺口见 [STATUS](STATUS.md)。验证日期、检查范围与源码绑定见 [validation.json](../validation.json)；不得把历史成功或复用 artifact 写成重新编译。
 
@@ -22,9 +22,9 @@ SCOrderRules 的 integrated_base_unchanged_by_explicit_sc_closure 将生成边�
 
 StoreBuffering 的两个线程关系为 W(x,1);R(y,0) 与 W(y,1);R(x,0)。[符合性检查](../Tests/MemoryModel/StoreBuffering.lean)对同一 ByteGraph 构造 rf/co，证明完整 EnabledMemoryLaws 与 noMixedSizeRace，同时证明跨位置的 po∪communication 存在环。这检查 SC-per-location 没有被误写成全局 SC。该测试显式提供无同步 cause=False，是内存公理层的 Allowed/Regression 证据；没有声称已从统一 step 推出该 cause 或构造完整 Consistent/Complete 执行。
 
-[实际源码 Store Buffering](../Tests/Execution/StoreBuffering/README.md) 在同一公共模型中证明完整源码启动、Consistent、Complete、noMixedSizeRace、两次读到 0，以及跨位置 po/communication 环。它使用公共解释器和实际计算的因果关系；plain 事件顺序边界由 [PlainCausalityRules](../Common/PTX/PlainCausalityRules.lean) 的缺席证明导出。关系级测试仍单独保留，其手工 cause 不用作完整候选证据。该测试不认证其他指令/协议的语义对应。
+[实际源码 Store Buffering](../Tests/Execution/StoreBuffering/README.md) 在同一公共模型中证明完整源码启动、Consistent、Complete、noMixedSizeRace、两次读到 0，以及跨位置 po/communication 环。它使用公共解释器和实际计算的因果关系；plain 事件顺序边界由 [PlainCausalityRules](../Common/Proof/Relations/PlainCausalityRules.lean) 的缺席证明导出。关系级测试仍单独保留，其手工 cause 不用作完整候选证据。该测试不认证其他指令/协议的语义对应。
 
-[SC 见证规范对应](../Common/PTX/FenceSCSpecification.lean)直接表示固定 PTX9.4 §8.9.3 的严格偏序、真实 SC fence 端点和 morally strong 配对比较义务。specification_iff_admitted_generator_closure 证明：一个关系满足该规范，当且仅当它是某个通过公共 SCStructure 的生成见证的闭包。SCStructure 不额外要求每条生成边的两端必须 morally strong；规范要求比较所有 morally strong 配对，并不排除其他 SC fence 之间的顺序。[SCWitnessRange](../Tests/MemoryModel/SCWitnessRange.lean)用不同 CTA 的两个 CTA-scope fence 检查该范围。ordinary_base_with_closed_sc、copy_base_with_closed_sc、integrated_base_with_closed_sc 和 integrated_cause_with_closed_sc 进一步证明：在实际普通/copy/mbarrier/WGMMA 基础关系以及最终计算的字节 cause 内，将 SC 生成关系替换为其闭包，关系完全相同。没有增加 Fence-SC/NTA 公理，也没有把最终字节 cause 假设为传递。该结论只认证所列 SC 关系的数学表示，不认证整套内存模型。
+[SC 见证规范对应](../Common/Proof/Correspondence/FenceSCSpecification.lean)直接表示固定 PTX9.4 §8.9.3 的严格偏序、真实 SC fence 端点和 morally strong 配对比较义务。specification_iff_admitted_generator_closure 证明：一个关系满足该规范，当且仅当它是某个通过公共 SCStructure 的生成见证的闭包。SCStructure 不额外要求每条生成边的两端必须 morally strong；规范要求比较所有 morally strong 配对，并不排除其他 SC fence 之间的顺序。[SCWitnessRange](../Tests/MemoryModel/SCWitnessRange.lean)用不同 CTA 的两个 CTA-scope fence 检查该范围。ordinary_base_with_closed_sc、copy_base_with_closed_sc、integrated_base_with_closed_sc 和 integrated_cause_with_closed_sc 进一步证明：在实际普通/copy/mbarrier/WGMMA 基础关系以及最终计算的字节 cause 内，将 SC 生成关系替换为其闭包，关系完全相同。没有增加 Fence-SC/NTA 公理，也没有把最终字节 cause 假设为传递。该结论只认证所列 SC 关系的数学表示，不认证整套内存模型。
 
 
 ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接到实际指令：sm_75 为所有 lane 设置 checkAllLaneAddresses；sm_80 及以后目标沿用实际行地址供应者检查。实际解释器先检查全 lane 地址是否解析到本 CTA 的已分配 shared 字节，再执行原有供应者对齐、标量数据读取及集体协议。额外地址检查不产生内存事件、不读取数据、不消耗 Oracle，也不改变矩阵地址供应关系。decodeTargetedEntryBody_sm75_checked 证明任意成功的目标感知 body 解码保留该标记；evalLdMatrix_all_lane_address_provenance 证明任意成功指令在该目标规则下持有有效 shared 地址。该条件来自执行语义，不添加到 Kernel Pre。body-only 解码没有模块目标，调用方仍需证明其目标对应。
@@ -32,15 +32,15 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [LdMatrixTarget](../Tests/Frontend/LdMatrixTarget.lean)检查完整模块解码的 sm_75/sm_80、x1/x2 组合；[LdMatrixUnusedRow](../Tests/Execution/LdMatrixUnusedRow.lean)检查同一未使用 global 操作数在 sm_80+ 规则下不阻碍实际片段读取、在 sm_75 规则下被拒绝，以及 sm_75 未分配 shared 地址的拒绝。这些是前端及实际解释器边界检查，不是新增应用 Kernel、完整合法候选或硬件执行证据。
 
 
-[BidirectionalProxySpecification](../Common/PTX/BidirectionalProxySpecification.lean)将双向 proxy/alias 关系显式列为九类路径，并证明 bidirectional_proxy_paths_iff：对任意传递 base，九类路径表示与当前 genericProxyLeg 分解在两个方向上相同。integrated_bidirectional_proxy_paths_iff 使用当前普通/copy/mbarrier/WGMMA 共用的真实 base，而非手工 cause。参考是固定 NVlabs/mixedproxy 的 alloy/ptx.als 路径组合；本证明复用当前实际端点字节及 fence guard，只认证路径分解与次序，没有独立认证这些 guard、方向性 tensormap fence、隐式完成规则或硬件包含关系。没有修改 proxy 或异步运行语义。
+[BidirectionalProxySpecification](../Common/Proof/Correspondence/BidirectionalProxySpecification.lean)将双向 proxy/alias 关系显式列为九类路径，并证明 bidirectional_proxy_paths_iff：对任意传递 base，九类路径表示与当前 genericProxyLeg 分解在两个方向上相同。integrated_bidirectional_proxy_paths_iff 使用当前普通/copy/mbarrier/WGMMA 共用的真实 base，而非手工 cause。参考是固定 NVlabs/mixedproxy 的 alloy/ptx.als 路径组合；本证明复用当前实际端点字节及 fence guard，只认证路径分解与次序，没有独立认证这些 guard、方向性 tensormap fence、隐式完成规则或硬件包含关系。没有修改 proxy 或异步运行语义。
 
 
-[AsyncFenceGuardSpecification](../Common/PTX/AsyncFenceGuardSpecification.lean)从实际 asyncProxyFence 构造推导源端/目的端 bridge 的双向对应：端点 proxy 必须为 async，真实 GPU participant 与 fence 同 CTA，端点实际虚拟地址须覆盖该物理字节并属于限定状态空间，同时保留相应 base 前后顺序。状态空间条件直接按 all/global/shared::cta/shared::cluster 给出，不把 coversAddress 本身当作规范。eval_async_fence_context_guards 将这些对应绑定到任意成功 evalProxyFence 在任意事件上下文中实际追加的 fence；异步事件保留 issuer，不被改成程序顺序事件。状态空间与双向方向对应固定 PTX9.4 §9.7.15.4，CTA guard 的结构参考固定 mixedproxy；该结论不认证方向性 tensormap fence、隐式完成、完整硬件行为包含关系。没有修改运行语义或增加同步。
+[AsyncFenceGuardSpecification](../Common/Proof/Correspondence/AsyncFenceGuardSpecification.lean)从实际 asyncProxyFence 构造推导源端/目的端 bridge 的双向对应：端点 proxy 必须为 async，真实 GPU participant 与 fence 同 CTA，端点实际虚拟地址须覆盖该物理字节并属于限定状态空间，同时保留相应 base 前后顺序。状态空间条件直接按 all/global/shared::cta/shared::cluster 给出，不把 coversAddress 本身当作规范。eval_async_fence_context_guards 将这些对应绑定到任意成功 evalProxyFence 在任意事件上下文中实际追加的 fence；异步事件保留 issuer，不被改成程序顺序事件。状态空间与双向方向对应固定 PTX9.4 §9.7.15.4，CTA guard 的结构参考固定 mixedproxy；该结论不认证方向性 tensormap fence、隐式完成、完整硬件行为包含关系。没有修改运行语义或增加同步。
 
-[VectorComponentProvenance](../Common/PTX/VectorComponentProvenance.lean)从任意成功 evalVectorLoad/evalVectorStore 推导实际追加事件：每个分量恰有一个 scalar 事件，phase 来自实际读取的 EventOrder 排列，每个地址由 raw + bytes × i 单独解析，足迹宽度等于声明分量字节数且至多 8 字节。该证明不以 Consistent、Kernel Pre 或预期输出为假设；整条向量对齐/范围验证不生成额外的整向量内存事件。它核对固定 PTX9.4 §8.2.4 的已支持普通向量分解，不宣称补齐 b128、其他 packed、bulk/TMA 或全部访存形式。
+[VectorComponentProvenance](../Common/Proof/Execution/Memory/VectorComponentProvenance.lean)从任意成功 evalVectorLoad/evalVectorStore 推导实际追加事件：每个分量恰有一个 scalar 事件，phase 来自实际读取的 EventOrder 排列，每个地址由 raw + bytes × i 单独解析，足迹宽度等于声明分量字节数且至多 8 字节。该证明不以 Consistent、Kernel Pre 或预期输出为假设；整条向量对齐/范围验证不生成额外的整向量内存事件。它核对固定 PTX9.4 §8.2.4 的已支持普通向量分解，不宣称补齐 b128、其他 packed、bulk/TMA 或全部访存形式。
 
 
-[ReadValueSpecification](../Common/PTX/ReadValueSpecification.lean)把论文 §3 的“未 taint 读取逐字节具有唯一 rf 来源且得到其值”写成联立规范。read_source_value_iff_specification 证明它与当前 ReadSourceLaw ∧ ValueAgreement 对同一图、同一 rf 的双向等价；CandidateConstraints.paper_read_value 和 Consistent.paper_read_value 保留同一候选见证和实际计算的集成 cause，并保留全执行 noMixedSizeRace 前提。该结论核对读值条款的表达及接入，不单独认证 taint、cause 或整套内存模型与硬件的对应。
+[ReadValueSpecification](../Common/Proof/Correspondence/ReadValueSpecification.lean)把论文 §3 的“未 taint 读取逐字节具有唯一 rf 来源且得到其值”写成联立规范。read_source_value_iff_specification 证明它与当前 ReadSourceLaw ∧ ValueAgreement 对同一图、同一 rf 的双向等价；CandidateConstraints.paper_read_value 和 Consistent.paper_read_value 保留同一候选见证和实际计算的集成 cause，并保留全执行 noMixedSizeRace 前提。该结论核对读值条款的表达及接入，不单独认证 taint、cause 或整套内存模型与硬件的对应。
 
 [Applicability](../Tests/MemoryModel/Applicability.lean)使用两个部分重叠写入和一个不相交读取，检查同一关系级图的两个边界：无因果顺序时存在混合大小竞争，整组 MemoryAxioms 的保护条件关闭，即使不相交读取未 taint 也不再保证有 rf；给部分重叠操作因果顺序后，部分重叠本身不构成竞争，缺失读取来源仍被拒绝。测试显式提供 cause，只认证 ByteGraph/MemoryAxioms 适用条件，不是完整 Consistent/Complete 或硬件见证。
 
@@ -50,11 +50,11 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 当前模型以静态 PC 精度策略、逻辑值与额外物理 backing 区分窄计算和保留 32 位精度。类型化 load/cvt 写回与所有已表示的标量消费者已接入同一解释器；非 16 位写回恒等式供原 Kernel 证明复用。实际 run 回归检查精度可见、显式截断及覆盖失效，见 [INTEGER16](INTEGER16.md)。这不是完整逐操作机器对应或编译器行为包含证明；辅助 CUDA13.2 sm80 编译探针未进行 GPU 执行。全部当前 Kernel 的复核状态按 validation.json 判定。
 
-[冲突表示对应](CONFLICT_CORRESPONDENCE.md)证明实际物理字节 conflict 与虚拟重叠加写入条件的双向等价，一般关系图的证明显式要求被比较操作合法且字节已映射；[GraphMemoryEventInvariantRules](../Common/PTX/GraphMemoryEventInvariantRules.lean)已从全部当前 Opcode 的真实执行检查推导这些前提，并贯穿任意 run、线程拼接和既有观察事件，因此实际完整图的冲突等价无须外加这些假设。无映射关系级边界仍说明一般图不能省略该条件。该结论不认证字节 cause、race、taint 或完整语义，不修改公共运行定义及原 Kernel 规约。
+[冲突表示对应](CONFLICT_CORRESPONDENCE.md)证明实际物理字节 conflict 与虚拟重叠加写入条件的双向等价，一般关系图的证明显式要求被比较操作合法且字节已映射；[GraphMemoryEventInvariantRules](../Common/Proof/Execution/Memory/GraphMemoryEventInvariantRules.lean)已从全部当前 Opcode 的真实执行检查推导这些前提，并贯穿任意 run、线程拼接和既有观察事件，因此实际完整图的冲突等价无须外加这些假设。无映射关系级边界仍说明一般图不能省略该条件。该结论不认证字节 cause、race、taint 或完整语义，不修改公共运行定义及原 Kernel 规约。
 
 [Proxy fence 局部对应](PROXY_FENCE_CORRESPONDENCE.md)区分双向路径、实际 async guard 和实际方向性 tensormap fence guard。TensormapFenceGuardSpecification 从两条成功公共 evalProxyFence 推出真实范围及事件位置，并证明双方作用域、generic→tensormap 方向与128字节 global 范围的双向对应。通信链、alias 路径、隐式完成及完整 ISA 对应仍未认证，运行语义保持不变。
 
-[RaceSpecification](../Common/PTX/RaceSpecification.lean)仅比较实际字节 race/taint 与显式 ByteUnionCause 操作投影，证明形状/映射前提下的单向包含及需要额外 transfer 条件的 race 等价；[RaceProjection](../Tests/MemoryModel/RaceProjection.lean)说明无条件等价失败。该关系级边界显式提供 cause，不是硬件或完整候选反例，单向包含也不认证整组 coherence/memory 约束。[ProxyFenceSeparationRules](../Common/PTX/ProxyFenceSeparationRules.lean)另从真实成功 fence step 排除普通 release/acquire SW 锚点，保留代理专属通信及其他同步。
+[RaceSpecification](../Common/Proof/Correspondence/RaceSpecification.lean)仅比较实际字节 race/taint 与显式 ByteUnionCause 操作投影，证明形状/映射前提下的单向包含及需要额外 transfer 条件的 race 等价；[RaceProjection](../Tests/MemoryModel/RaceProjection.lean)说明无条件等价失败。该关系级边界显式提供 cause，不是硬件或完整候选反例，单向包含也不认证整组 coherence/memory 约束。[ProxyFenceSeparationRules](../Common/Proof/Relations/ProxyFenceSeparationRules.lean)另从真实成功 fence step 排除普通 release/acquire SW 锚点，保留代理专属通信及其他同步。
 
 [Native 参数入口](NATIVE_PARAMETERS.md)将实际 host 字节 buffer 经过既有源码 ABI 检查，转换为原不可变参数映像，并复用同一个 decodeSourceLaunch/step。TwoThreadAdd 的新 native 入口与原启动相同，保留原 Pre 下三项证书；其 kernel.ptx 在已有 CUDA13.2 ptxas/sm_80 下的独立 ELF 参数记录与0/8/16、每项8字节布局一致。该证据不认证所有驱动/编译器、完整原生内存映像或任意浮点/tensor-map 位编码；浮点运行算术仍遵循论文实数抽象。
 

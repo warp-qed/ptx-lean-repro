@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.MemoryRaceFoundationProof
-import Common.PTX.ByteGraphFacetRules
+import Common.Proof.Execution.State.ByteGraphFacetRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 6000000

@@ -1,4 +1,4 @@
-import Common.PTX
+import Common.Proof
 import Frontend.Parameters
 
 namespace ScalarMatmul

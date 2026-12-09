@@ -1,5 +1,5 @@
-import Common.PTX.CausalityOrderingEvidence
-import Common.PTX.WgmmaGenerationRules
+import Common.Proof.Relations.CausalityOrderingEvidence
+import Common.Proof.Execution.Collectives.WgmmaGenerationRules
 import Kernels.HopperMatmulParam.GeometryProof
 
 namespace HopperMatmulParam

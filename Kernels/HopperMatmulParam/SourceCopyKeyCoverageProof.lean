@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceCopyIssueUniqueProof
-import Common.PTX.BulkIssueMembershipRules
+import Common.Proof.Execution.Collectives.BulkIssueMembershipRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

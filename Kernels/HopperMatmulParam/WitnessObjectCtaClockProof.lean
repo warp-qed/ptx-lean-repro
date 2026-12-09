@@ -2,7 +2,7 @@ import Kernels.HopperMatmulParam.WitnessProxyCausalOrderProof
 import Kernels.HopperMatmulParam.WitnessCollectiveProjectionProof
 import Kernels.HopperMatmulParam.WitnessObjectIndexProof
 import Kernels.HopperMatmulParam.WitnessObjectProgramClockProof
-import Common.PTX.ObservedPrefixEventRules
+import Common.Proof.Observation.ObservedPrefixEventRules
 import Mathlib.Data.List.Sort
 namespace HopperMatmulParam.Witness
 open PTX.Model

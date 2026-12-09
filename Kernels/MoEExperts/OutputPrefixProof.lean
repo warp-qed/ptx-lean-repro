@@ -1,5 +1,5 @@
 import Kernels.MoEExperts.InitializationProof
-import Common.PTX.RealMemoryRules
+import Common.Proof.Execution.Memory.RealMemoryRules
 namespace MoEExperts
 open PTX.Model
 set_option maxHeartbeats 3000000

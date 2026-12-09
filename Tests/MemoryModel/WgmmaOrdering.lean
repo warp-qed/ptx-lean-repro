@@ -1,4 +1,4 @@
-import Common.PTX.WgmmaProtocol
+import Common.PTX.MemoryModel.Protocols.WgmmaProtocol
 
 namespace PTX.Tests.WgmmaOrdering
 open PTX.Model

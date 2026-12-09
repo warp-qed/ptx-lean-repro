@@ -1,6 +1,6 @@
-import Common.PTX.TmaRegisterBackingRules
-import Common.PTX.Integer16FrameRules
-import Common.PTX
+import Common.Proof.Execution.Collectives.TmaRegisterBackingRules
+import Common.Proof.Values.Integer16FrameRules
+import Common.Proof
 
 /- Actual finite-allocation TMA execution, object completion protocols and
 an explicit joint CandidateConstraints witness with all global observers.

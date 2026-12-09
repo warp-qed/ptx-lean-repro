@@ -1,7 +1,7 @@
-import Common.PTX.RealMemoryForwardRules
-import Common.PTX.OrdinaryLoadCursorRules
+import Common.Proof.Execution.Memory.RealMemoryForwardRules
+import Common.Proof.Execution.Memory.OrdinaryLoadCursorRules
 import Kernels.MoERouting.CorrectnessProof
-import Common.PTX.IndependentWriterWitnessRules
+import Common.Proof.Witness.IndependentWriterWitnessRules
 namespace MoERouting
 open PTX.Model
 set_option maxHeartbeats 1000000

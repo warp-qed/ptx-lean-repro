@@ -1,5 +1,5 @@
 import Frontend.Launch
-import Common.PTX.NativeFloatInput
+import Common.PTX.Base.NativeFloatInput
 
 namespace PTX.Model.Source
 

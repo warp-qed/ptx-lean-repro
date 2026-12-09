@@ -4,7 +4,7 @@
 
 ## 一个事件使用哪份映射
 
-[ByteGraph](../Common/PTX/ByteGraph.lean) 和 [ExecutionGraph](../Common/PTX/Event.lean) 使用相同接口：
+[ByteGraph](../Common/PTX/MemoryModel/ByteGraph.lean) 和 [ExecutionGraph](../Common/PTX/Events/Event.lean) 使用相同接口：
 
 ```lean
 eventLayouts : Option (Nat → Layout) := none
@@ -21,7 +21,7 @@ def layoutAt (g : ByteGraph Byte) (id : Nat) : Layout :=
 
 ## 真实历史图不要求全体启动共享 Layout
 
-[SequentialTraceGraph](../Common/PTX/SequentialTraceGraph.lean) 从每个实际历史事件保留的原 Kernel 环境产生 `eventContexts`，然后构造原公共 `ExecutionGraph`。
+[SequentialTraceGraph](../Common/PTX/Composition/SequentialTraceGraph.lean) 从每个实际历史事件保留的原 Kernel 环境产生 `eventContexts`，然后构造原公共 `ExecutionGraph`。
 
 `graph_layoutAt` 证明：
 

@@ -1,5 +1,5 @@
-import Common.PTX.SequentialEntryProtocol
-import Common.PTX.TensorMapProxyRules
+import Common.PTX.Composition.SequentialEntryProtocol
+import Common.Proof.Relations.TensorMapProxyRules
 import Kernels.HopperMatmulParam.PrefixMemoryTransferProof
 
 namespace HopperMatmulParam

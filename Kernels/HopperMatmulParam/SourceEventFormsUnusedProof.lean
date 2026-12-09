@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SourceEventFormsGraphProof
-import Common.PTX.ComponentConsistency
+import Common.PTX.MemoryModel.ComponentConsistency
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 8000000

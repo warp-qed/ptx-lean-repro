@@ -4,7 +4,7 @@
 
 ## 地址与范围
 
-[AddressIndexedCausalitySpecification](../Common/PTX/AddressIndexedCausalitySpecification.lean)直接使用虚拟访问地址和[全部现有传播路径](../Common/PTX/OperationCausalitySpecification.lean)：
+[AddressIndexedCausalitySpecification](../Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean)直接使用虚拟访问地址和[全部现有传播路径](../Common/Proof/Correspondence/OperationCausalitySpecification.lean)：
 
 ~~~text
 PreservedAt byte x y :=
@@ -24,9 +24,9 @@ cause_iff_address_indexed_specification 证明每个 byte/x/y 上的双向对应
 
 ## Race、taint 与适用保护
 
-[AddressIndexedMemorySpecification](../Common/PTX/AddressIndexedMemorySpecification.lean)在同一个指定字节上检查 conflict、双向均无 CauseAt 和非 morally strong，再以存在某个这样的字节定义 data race。mixed-size 保护仍为“每对发生 data race 的操作完全重叠”，两类 taint 保留原 uniformSize 条件。
+[AddressIndexedMemorySpecification](../Common/Proof/Correspondence/AddressIndexedMemorySpecification.lean)在同一个指定字节上检查 conflict、双向均无 CauseAt 和非 morally strong，再以存在某个这样的字节定义 data race。mixed-size 保护仍为“每对发生 data race 的操作完全重叠”，两类 taint 保留原 uniformSize 条件。
 
-[AddressIndexedMemoryCorrespondence](../Common/PTX/AddressIndexedMemoryCorrespondence.lean)证明原 raceAt、dataRace、两类 taint 和 noMixedSizeRace 与这些表达逐项双向等价。这里不要求访问统一大小、不增加指令子集、Kernel Pre、正确 Oracle 或映射单射。
+[AddressIndexedMemoryCorrespondence](../Common/Proof/Correspondence/AddressIndexedMemoryCorrespondence.lean)证明原 raceAt、dataRace、两类 taint 和 noMixedSizeRace 与这些表达逐项双向等价。这里不要求访问统一大小、不增加指令子集、Kernel Pre、正确 Oracle 或映射单射。
 
 这没有证明任意字节操作投影的 AddressNoMixedSizeRaceSpecification 与原保护双向等价。该投影的逆向仍未认证；运行模型继续使用原保护。按字节索引的 AddressIndexedNoMixedSizeRaceSpecification 则已与原保护双向对应。
 
@@ -52,7 +52,7 @@ enabled_memory_iff_address_indexed_specification 联合比较全部字段。memo
 
 ## 与统一 Consistent 的关系
 
-[ActualAddressIndexedMemoryCorrespondence](../Common/PTX/ActualAddressIndexedMemoryCorrespondence.lean)从公共解释器的实际运行推导所需 fence 合法性和访存形状，对任意实际 ObservedExecution 提供上述比较。无须额外提供这些条件，也不要求 Complete 或特定 Oracle。
+[ActualAddressIndexedMemoryCorrespondence](../Common/Proof/Correspondence/ActualAddressIndexedMemoryCorrespondence.lean)从公共解释器的实际运行推导所需 fence 合法性和访存形状，对任意实际 ObservedExecution 提供上述比较。无须额外提供这些条件，也不要求 Complete 或特定 Oracle。
 
 CandidateConstraints.address_indexed_memory 从同一已接受候选的原 memory 字段得到整组地址索引表达，适用保护包含在结果内部。Consistent.address_indexed_memory 保留同一 CandidateConstraints 见证。它们不是第二套解释器、准入或候选合法性定义。
 

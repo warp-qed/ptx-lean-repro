@@ -1,5 +1,5 @@
 import Tests.Execution.StoreBuffering.GraphProof
-import Common.PTX.PlainCausalityRules
+import Common.Proof.Relations.PlainCausalityRules
 
 namespace PTX.Model.Tests.StoreBufferingExecution
 open PTX.Model

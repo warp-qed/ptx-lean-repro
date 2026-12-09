@@ -1,4 +1,4 @@
-import Common.PTX.MBarrierPrimaryBoundaryRules
+import Common.Proof.Execution.Collectives.MBarrierPrimaryBoundaryRules
 import Kernels.HopperMatmulParam.BarrierTransactionBalanceProof
 namespace HopperMatmulParam
 open PTX.Model

@@ -1,4 +1,4 @@
-import Common.PTX.OrdinaryByteInputRules
+import Common.Proof.Execution.Memory.OrdinaryByteInputRules
 import Kernels.HopperMatmulParam.OrdinaryDataInputProof
 import Kernels.HopperMatmulParam.TmaElementValueBaseProof
 namespace HopperMatmulParam

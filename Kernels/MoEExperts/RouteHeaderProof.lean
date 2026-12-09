@@ -1,5 +1,5 @@
-import Common.PTX.OrdinaryLoadCursorRules
-import Common.PTX.LoadSourceRules
+import Common.Proof.Execution.Memory.OrdinaryLoadCursorRules
+import Common.Proof.Execution.Memory.LoadSourceRules
 import Kernels.MoEExperts.DotLoopControlProof
 namespace MoEExperts
 open PTX.Model

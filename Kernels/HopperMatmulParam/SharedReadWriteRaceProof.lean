@@ -1,5 +1,5 @@
 import Kernels.HopperMatmulParam.SharedReadWriteComparableProof
-import Common.PTX.ReadWriteRaceRules
+import Common.Proof.Relations.ReadWriteRaceRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

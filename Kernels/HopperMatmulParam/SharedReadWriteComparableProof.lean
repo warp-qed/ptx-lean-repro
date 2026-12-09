@@ -3,7 +3,7 @@ import Kernels.HopperMatmulParam.SharedPhysicalFacetProof
 import Kernels.HopperMatmulParam.SharedWriteRaceProof
 import Kernels.HopperMatmulParam.SourcePastWriteReadOrderProof
 import Kernels.HopperMatmulParam.SourceFutureReadWriteOrderProof
-import Common.PTX.WgmmaInputFacetRules
+import Common.Proof.Execution.Collectives.WgmmaInputFacetRules
 namespace HopperMatmulParam
 open PTX.Model
 set_option maxHeartbeats 4000000

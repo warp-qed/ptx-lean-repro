@@ -1,4 +1,4 @@
-import Common.PTX.Unified
+import Common.PTX.Execution.Unified
 namespace PTX.Model.Tests.Integer16
 open MachineState
 set_option maxRecDepth 32768

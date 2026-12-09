@@ -1,6 +1,6 @@
-import Common.PTX
+import Common.Proof
 import Tests.Execution.CpAsyncWeak
-import Common.PTX.CopyWaitCausalityRules
+import Common.Proof.Relations.CopyWaitCausalityRules
 
 namespace PTX.Tests.CpAsyncSynchronizedExecution
 open PTX.Model

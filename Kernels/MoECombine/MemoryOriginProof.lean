@@ -1,5 +1,5 @@
 import Kernels.MoECombine.MemoryRegimeProof
-import Common.PTX.ScalarMemoryWellFormedRules
+import Common.Proof.Execution.Memory.ScalarMemoryWellFormedRules
 namespace MoECombine
 open PTX.Model
 theorem run_memory_origins (p : Params) (profile : MachineProfile) (initial : InitialMemory)

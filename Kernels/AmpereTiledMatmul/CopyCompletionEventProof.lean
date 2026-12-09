@@ -1,5 +1,5 @@
 import Kernels.AmpereTiledMatmul.SliceBarrierSynchronizationProof
-import Common.PTX.AsyncGroupRankRules
+import Common.Proof.Witness.AsyncGroupRankRules
 
 namespace AmpereTiledMatmul.Verification
 open PTX.Model
