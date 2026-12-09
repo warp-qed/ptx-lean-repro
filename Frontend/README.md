@@ -16,7 +16,7 @@ PTX 文本 → storage_parser.py / export_source.py → Ptx.lean
 bash scripts/run.sh python -I Frontend/export_source.py Kernels/TwoThreadAdd/kernel.ptx -o Kernels/TwoThreadAdd/Ptx.lean --namespace Kernels.TwoThreadAdd.Source --check
 ```
 
-`audit_sources.py` 校验固定工具哈希、当前所有 Kernel 的 AST 与可移植证书源码闭包。`test_source_export.py` 在 hina 中检查生成文本、escaping、分块和实际 Lean 解码。外部 parser/serializer 仍属于 [信任边界](../Docs/TRUSTED_COMPUTING_BASE.md)。
+`audit_sources.py` 校验固定工具哈希、当前所有 Kernel 的 AST 与可移植证书源码闭包。`test_source_export.py` 在项目隔离环境中检查生成文本、escaping、分块和实际 Lean 解码。外部 parser/serializer 仍属于 [信任边界](../Docs/TRUSTED_COMPUTING_BASE.md)。
 
 ConstantPointers.lean 在实际 decodeSourceLaunch 中拒绝显式 .ptr.const 参数与前向 cvta.const 的不支持组合；它不是完整原生 ABI 或任意 generic 指针分类证明。
 
@@ -24,3 +24,22 @@ ConstantPointers.lean 在实际 decodeSourceLaunch 中拒绝显式 .ptr.const �
 Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指令。ldmatrix 在 sm_75 上携带全 lane shared 地址检查，在 sm_80+ 上保留行供应者地址规则；调用者提供的 half 格式解释不改变该目标条件。Entry/MatrixContext 的 body-only 解码没有模块目标，单独使用时仍需明确目标对应。
 
 原生 host 参数字节入口见 [NativeParameters](NativeParameters.lean) 与 [NATIVE_PARAMETERS](../Docs/NATIVE_PARAMETERS.md)。它沿用源码 relocation、固定参数映像和 decodeSourceLaunch，并保留所有原检查。有限浮点只在输入边界转为既有实数抽象；NaN/无穷大、结构体 raw 浮点字段、任意位重解释及 tensor-map 原生编码不是该接口已认证的范围。
+
+## 文件与目录导读
+
+| 文件或目录 | 内容与用途 |
+| --- | --- |
+| [vendor/](vendor/) | 固定上游 parser/serializer 及来源记录；不含本项目第二套执行模型。 |
+| [storage_parser.py](storage_parser.py)、[export_source.py](export_source.py) | 解析存储扩展，并把实际源 PTX 导出为 Lean 语法树。 |
+| [audit_sources.py](audit_sources.py)、[test_source_export.py](test_source_export.py)、[Verify.lean](Verify.lean) | 源码哈希/AST/证书绑定审计、生成源码回归及前端 Lean 检查入口。 |
+| [Lexical.lean](Lexical.lean)、[Operands.lean](Operands.lean)、[Predicate.lean](Predicate.lean)、[Parameters.lean](Parameters.lean)、[RealLiteral.lean](RealLiteral.lean) | 词法、操作数、谓词、参数声明与实数字面量的解析工具。 |
+| [Entry.lean](Entry.lean)、[Module.lean](Module.lean)、[ModuleHeader.lean](ModuleHeader.lean)、[ModuleFeatures.lean](ModuleFeatures.lean)、[LaunchDirectives.lean](LaunchDirectives.lean) | 解码入口函数和模块，将版本/目标/启动声明连接到实际指令检查。 |
+| [Storage.lean](Storage.lean)、[StorageInitializers.lean](StorageInitializers.lean)、[ModuleInitialization.lean](ModuleInitialization.lean)、[ModuleABI.lean](ModuleABI.lean) | 模块存储、初始化和 ABI 元数据；不自动认证任意 CUDA ABI。 |
+| [Launch.lean](Launch.lean)、[RuntimePointers.lean](RuntimePointers.lean)、[RuntimeStorage.lean](RuntimeStorage.lean)、[ConstantPointers.lean](ConstantPointers.lean) | 把已解码程序、指针/存储配置和初始映像组成实际启动。 |
+| [NativeParameters.lean](NativeParameters.lean)、[NativeLaunch.lean](NativeLaunch.lean)、[NativeMemory.lean](NativeMemory.lean)、[NativeMemoryRules.lean](NativeMemoryRules.lean)、[NativeGenericMemory.lean](NativeGenericMemory.lean)、[NativeGenericLaunch.lean](NativeGenericLaunch.lean) | 可选原生参数及设备 buffer 字节入口、generic 解析与实际启动桥接。 |
+| [Scalar.lean](Scalar.lean)、[Memory.lean](Memory.lean)、[AddressConversion.lean](AddressConversion.lean)、[CvtaParam.lean](CvtaParam.lean)、[IntegerConversion.lean](IntegerConversion.lean)、[Real.lean](Real.lean)、[RealConversion.lean](RealConversion.lean) | 标量、访存、地址和数值转换指令的源语法解码。 |
+| [Async.lean](Async.lean)、[Bulk.lean](Bulk.lean)、[MBarrier.lean](MBarrier.lean)、[CTABarrier.lean](CTABarrier.lean)、[Fence.lean](Fence.lean)、[Shuffle.lean](Shuffle.lean) | 复制、barrier/mbarrier、fence 与 shuffle 指令解码。 |
+| [Matrix.lean](Matrix.lean)、[MatrixContext.lean](MatrixContext.lean)、[Wgmma.lean](Wgmma.lean) | ldmatrix/MMA/WGMMA 及入口矩阵上下文解码。 |
+| [OperandRegisterTypes.lean](OperandRegisterTypes.lean)、[ScalarRegisterTypes.lean](ScalarRegisterTypes.lean)、[MemoryRegisterTypes.lean](MemoryRegisterTypes.lean)、[CollectiveRegisterTypes.lean](CollectiveRegisterTypes.lean)、[ProtocolRegisterTypes.lean](ProtocolRegisterTypes.lean) | 检查操作数与寄存器类型；把类型信息交给统一指令准入。 |
+
+建议阅读顺序：export_source.py → Entry/Module → 对应指令解码文件 → Launch；查看源对应的实际证明时回到各 Kernel 的 SourceProof/SourceLaunchProof。

@@ -4,7 +4,7 @@
 - [模型清单](model-inventory.json)：当前模块、物理层、导入、运行时可达性与22项统一约束；结构可达性不等于语义认证。
 - `*-direct-parameter-check.json`：10 个正式 Kernel 和实际 MoE 组合的最终定理、源码传递闭包和检查结果。
 - [verification.json](verification.json)：当前收尾检查范围、结果与 artifact 来源策略。
-- [requirements-audit.json](requirements-audit.json)：《终极要求》逐项验收结论。
+- [requirements-audit.json](requirements-audit.json)：项目要求的逐项验收结论。
 - [Ampere 来源与规格](ampere-source-and-contract.json)：独立程序与论文已知范围的对应边界。
 
 证据只绑定其列明的源码与检查范围。保留标准逻辑公理不代表已证明 parser、数学模型、编译器或硬件正确。公开树不存放开发阶段流水账或过期检查版本。
@@ -13,3 +13,27 @@
 sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLean/TensorLean 的元素级操作语义与本项目 Oracle/rf/co 的字节级公理模型有不同适用条件；当前未导入该实现。其数学布局与编码边界可作独立参考，不能作为本论文作者源码或完整 PTX9.4 对应证据。
 
 模块清单和 Common 导航由 `scripts/generate_module_index.py` 从当前源码生成。结构生成不执行 Lean；验证证据另绑定完整传递源码闭包。模块移动后必须重验受影响闭包，不能只替换哈希后沿用通过结论。
+
+## 文件与目录导读
+
+| 文件或目录 | 内容与用途 |
+| --- | --- |
+| [ampere-abi-sources.lock.json](ampere-abi-sources.lock.json) | Ampere 参数/源接口核对所用的固定资料。 |
+| [ampere-source-and-contract.json](ampere-source-and-contract.json) | Ampere 独立重建程序与论文已知规格的对应范围。 |
+| `*-direct-parameter-check.json`（11 份） | 10 个独立 Kernel 及 MoE 组合的最终定理、传递源码闭包与检查结果；到对应 Kernel README 第 10 节进入。 |
+| [author-lecture125-source.json](author-lecture125-source.json) | 作者课程/讲义相关来源记录，不等于作者 Lean 源码。 |
+| [event-address-context-reference-basis.json](event-address-context-reference-basis.json) | 按事件的地址映射专题的规范引用和核对范围。 |
+| [Integer16/](Integer16/README.md) | 16 位探针 PTX、实际 SASS 和编译器参考记录。 |
+| [integer16-operation-reference-basis.json](integer16-operation-reference-basis.json) | 16 位整数操作专题的规范引用和核对范围。 |
+| [model-inventory.json](model-inventory.json) | 全部 Lean 模块的路径、导入、层次、哈希和运行时可达性；是源码地图。 |
+| [protocol-context-reference-basis.json](protocol-context-reference-basis.json) | 按启动的协议上下文专题的规范引用和核对范围。 |
+| [ptx-causality-reference-basis.json](ptx-causality-reference-basis.json) | PTX 因果关系专题的规范引用和核对范围。 |
+| [requirements-audit.json](requirements-audit.json) | 项目要求的逐项验收状态与证据边界。 |
+| [sequential-history-reference-basis.json](sequential-history-reference-basis.json) | 顺序启动历史专题的规范引用和核对范围。 |
+| [sources.lock.json](sources.lock.json) | 论文、规范、Mathlib 和外部参考的固定版本及哈希。 |
+| [twothreadadd-native-generic-input-check.json](twothreadadd-native-generic-input-check.json) | TwoThreadAdd generic 设备字节入口的证明记录。 |
+| [twothreadadd-native-memory-check.json](twothreadadd-native-memory-check.json) | TwoThreadAdd 原生参数与设备 buffer 字节入口的证明记录。 |
+| [verification.json](verification.json) | 实际验证的范围、工具/源码绑定及产物复用策略。 |
+| [wgmma-pattern-reference-basis.json](wgmma-pattern-reference-basis.json) | WGMMA 描述符/地址图案专题的规范引用和核对范围。 |
+
+先看 verification.json 确认执行范围，再看具体 Kernel 证书；来源锁和专题 basis 说明依据，不能代替已经执行的证明检查。

@@ -1,6 +1,26 @@
-# 在 hina 复现
+# 获取源码与复核结果
 
-唯一 Lean 执行位置：`/home/zixiang/GPU_Kernel_形式化验证/PTXLean_复现`。本机只同步源码与说明，不部署 Lean。工具链位于 `.toolchain/`，Python 位于 `.venv/`，缓存与运行记录位于 `.isolation/`。
+公开仓库为 [warp-qed/ptx-lean-repro](https://github.com/warp-qed/ptx-lean-repro)。外部读者不需要访问维护服务器或开发源仓库。
+
+## 只阅读源码和现有证据
+
+```bash
+git clone https://github.com/warp-qed/ptx-lean-repro.git
+cd ptx-lean-repro
+git rev-parse HEAD
+```
+
+记录所检查的 Commit，再读 [validation.json](../validation.json) 的范围和 pending 标志，以及对应 Kernel README 第 10 节。JSON 是已发布检查的记录；完整源码、编译通过、模型内正确性和硬件语义对应是不同结论。
+
+## 检查环境与当前可移植性
+
+Lean 版本由 [lean-toolchain](../lean-toolchain) 固定，依赖由 [lake-manifest.json](../lake-manifest.json)、[toolchain.lock.json](../toolchain.lock.json) 和 [sources.lock.json](../References/sources.lock.json) 固定。当前脚本面向 Linux，Lean 工具链放在 `.toolchain/`、Python 环境放在 `.venv/`，依赖和缓存分别在 `.lake/`、`.isolation/`。不需要运行 GPU 来检查这些 Lean 证明。
+
+现有 bootstrap 脚本包含维护主机的 hostname 检查；仓库目前未提供在任意机器上一条命令安装的通用安装器。外部重建需依据固定版本配置自己的隔离 Linux 环境，并核对脚本所需路径和进程限制，不能把 clone 成功当成可直接执行全部检查。维护者现有部署见 [MAINTAINER](MAINTAINER.md)。
+
+## 统一检查入口
+
+环境准备好后，在仓库根目录执行：
 
 ```bash
 bash scripts/check_all.sh --structure-only
@@ -8,19 +28,15 @@ bash scripts/check_all.sh --source-only
 bash scripts/check_all.sh
 ```
 
-第一条检查当前结构、依赖及文档链接；第二条还核对 parser 固定哈希与 PTX/AST 对应；第三条执行完整检查，包括现有源码适配器、生成源码 fixtures、全部模型/测试/Kernel 证明及全项目定理公理审计。前两条不证明 Lean 正确性。
+| 命令 | 检查范围 |
+| --- | --- |
+| `--structure-only` | 当前目录、真实依赖、文档链接和生成索引；不执行 Lean。 |
+| `--source-only` | 结构检查，加固定 parser 哈希、PTX/AST 和证书源码闭包检查；不执行 Lean。 |
+| 无参数 | 源码工具、生成源码回归、构建、全部证明与全项目定理公理审计。 |
 
-完整证明检查的项目缓存为空，仅可使用固定外部库。日常针对性检查允许复用经过成功收据及完整传递源码哈希绑定的不可变 artifact，并必须说明范围。不可使用未经验证的项目缓存声称通过。
+完整证明检查使用空项目缓存，仅复用固定外部库。针对性检查复用项目 artifact 时，必须有成功收据和完全相同的传递源码，并在验证范围中说明。失败保留日志，不能生成成功记录。`generate_report.py` 根据实际日志更新验证结果；缺少最终审计或出现不允许公理都会拒绝通过。
 
-资源上限为所有项目任务合计 20 CPU、200 GiB；每模块 timeout 为 1800 秒。并行作业必须进入项目 user slice `ptx-lean.slice`，不得影响其他项目或修改全局环境。检查失败保留真实日志，不生成成功记录。
-
-[validation.json](../validation.json) 是当前结果入口；[References](../References/README.md)说明可移植证据。构建成功不等于完整论文/硬件语义认证。
-
-完整检查通过或失败后，generate_report.py 自动更新 validation.json；命令失败、缺少最终审计或出现不允许公理都不能生成通过记录。
-
-## 公开构建入口
-
-在同一 hina 隔离环境中：
+## 公开 Lean 入口与导航
 
 ```bash
 bash scripts/run.sh lake build Common.PTX
@@ -28,12 +44,10 @@ bash scripts/run.sh lake build Common.Proof
 bash scripts/run.sh lake build Tests
 ```
 
-这些命令分别检查相应入口及其依赖，不能代替全项目 Audit。`Common.Proof` 导出常用共享引理，其他辅助模块由实际使用者显式导入。`Tests.lean` 汇总当前测试；`Audit.lean` 覆盖所有当前项目模块与定理。
-
-模块索引及公共模型/共享证明导航由以下命令生成，结构检查以 `--check` 模式核对：
+这些命令分别构建模型、常用共享引理或测试及其依赖；不能代替全项目 `Audit.lean`。`Kernels.lean` 汇总 Kernel 模型入口，也不等于全部最终证书。
 
 ```bash
 bash scripts/run.sh python -I scripts/generate_module_index.py
 ```
 
-Git 禁用自动行尾转换，保留当前源码的真实字节；PTX 和 parser 保持其固定原始字节，不能让平台换行转换伪造源码差异。公开文件不保存阶段缓存；模块路径改变后，旧命名的编译产物不能用作当前证明证据。
+这条命令生成模块清单及 Common 两层导读；结构检查用 `--check` 核对生成结果。Git 禁用自动行尾转换，固定 PTX/parser 及证据使用真实源码字节。检查命令的用途见 [scripts 导读](../scripts/README.md)。

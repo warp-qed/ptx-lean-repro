@@ -11,6 +11,22 @@
 
 两个变量位于同一全局分配的字节区间 `[0,4)`、`[4,8)`。没有线程间同步。测试中的普通数据读取使用公共 oracle；候选值必须通过完整一致性检查。
 
+
+## 文件与目录导读
+
+| 文件或目录 | 内容与用途 |
+| --- | --- |
+| [kernel.ptx](kernel.ptx)、[Source.lean](Source.lean) | 实际双线程 PTX 及其完整源 AST。 |
+| [Kernel.lean](Kernel.lean) | 测试启动、初值、实际线程执行以及两个旧值读取。 |
+| [GraphProof.lean](GraphProof.lean) | 把实际线程事件连接为公共执行图。 |
+| [MemoryProof.lean](MemoryProof.lean) | 建立该候选的字节内存关系与约束。 |
+| [OrderingProof.lean](OrderingProof.lean) | 证明所需顺序关系，并核对跨位置全局 SC 的区别。 |
+| [ConsistencyProof.lean](ConsistencyProof.lean) | 组合完整统一 Consistent 所需的组件和准入。 |
+| [Proof.lean](Proof.lean) | 最终完整候选与公理依赖检查入口。 |
+
+按下文“文件与证明过程”阅读；它是语义回归程序，不计作论文应用中的额外 Kernel。
+
+
 ## 文件与证明过程
 
 1. [kernel.ptx](kernel.ptx) 是实际 PTX，包含线程编号、地址计算、写入、读取和退出，共 8 条指令。

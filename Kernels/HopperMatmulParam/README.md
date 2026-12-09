@@ -6,6 +6,34 @@
 
 这是按值描述符入口版本：MapA、MapB 各占 128 字节，C、T 为标量参数。[kernel.ptx](kernel.ptx) 共 68 条指令；作者的 98 条 Hopper PTX 和 Lean 源码尚未取得，本目录不声明源码相同。
 
+### 文件与目录导读
+
+| 文件或文件组 | 用途 |
+| --- | --- |
+| [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
+| [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
+| [Kernel.lean](Kernel.lean) | 定义程序、启动布局、初始输入以及原始 Pre/Post，是规格入口。 |
+| [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
+| [UniversalCorrectnessProof.lean](UniversalCorrectnessProof.lean) | 汇总任意合法完整执行的输出推导，给出全称正确性。 |
+| [NonvacuityProof.lean](NonvacuityProof.lean) | 对原 Pre 构造同一个满足 Consistent 和 Complete 的候选。 |
+| [PreProof.lean](PreProof.lean) | 证明原 Pre 有合法实例，排除前提不可满足。 |
+| [CombinedProof.lean](CombinedProof.lean) | 组合全称正确性、逐 Pre 联合非空洞性和 Pre 可满足性结论。 |
+| [SourceProof.lean](SourceProof.lean) | 建立源 PTX 解码与本目录公共 Program 的对应，具体附加结论见源码。 |
+| [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
+| Witness*.lean（182 个；如 [WitnessFullMemoryProof.lean](WitnessFullMemoryProof.lean)、[WitnessMatrixExecutionProof.lean](WitnessMatrixExecutionProof.lean)、[WitnessExecutionProof.lean](WitnessExecutionProof.lean)） | 逐 Pre 联合非空洞性：构造执行、Oracle、事件来源、关系和协议见证；这些选择不作为全称正确性的假设。 |
+| 布局、地址与坐标（26 个；如 [BarrierAddressProof.lean](BarrierAddressProof.lean)、[DescriptorAccessLayoutProof.lean](DescriptorAccessLayoutProof.lean)、[DescriptorProof.lean](DescriptorProof.lean)） | 定位线程/矩阵元素/字节，处理分配、地址范围、描述符或布局对应；采用本 Kernel 的具体配置。 |
+| 复制与 shared 数据（86 个；如 [AllSourceTmaCompletionProof.lean](AllSourceTmaCompletionProof.lean)、[BulkIssueProjectionLoopProof.lean](BulkIssueProjectionLoopProof.lean)、[CopyWriteBaseProof.lean](CopyWriteBaseProof.lean)） | 分类实际复制/shared 访问，并证明数据来源、发布和缓冲区复用所需的性质。 |
+| 参数与入口（7 个；如 [EntryFramesProof.lean](EntryFramesProof.lean)、[EntryProof.lean](EntryProof.lean)、[EntrySnapshotProof.lean](EntrySnapshotProof.lean)） | 传播固定入口值、初始化和启动条件；不创建另一套参数读取语义。 |
+| barrier 与阶段同步（65 个；如 [AllBarrierGraphProof.lean](AllBarrierGraphProof.lean)、[ArrivalWaitPhaseOrderProof.lean](ArrivalWaitPhaseOrderProof.lean)、[BarrierArrivalOrderProof.lean](BarrierArrivalOrderProof.lean)） | 分析同步事件的编号、阶段和匹配，用于原公共协议约束。 |
+| 矩阵和循环计算（36 个；如 [AccumulatorUseProof.lean](AccumulatorUseProof.lean)、[AllSourceMatrixDataProof.lean](AllSourceMatrixDataProof.lean)、[ComputeActualInputBindingProof.lean](ComputeActualInputBindingProof.lean)） | 在真实轨迹中追踪矩阵指令、循环不变量或部分和；每个文件的适用范围由其声明限定。 |
+| 输出与 Observer（21 个；如 [EventOwnershipOutputProof.lean](EventOwnershipOutputProof.lean)、[GlobalStoreObserverOrderingProof.lean](GlobalStoreObserverOrderingProof.lean)、[GlobalWriteSourceProof.lean](GlobalWriteSourceProof.lean)） | 分析写入、frame、字节覆盖及最终观察；证明结论再由正确性入口组合。 |
+| 输入与数学计算（14 个；如 [InputElementValueProof.lean](InputElementValueProof.lean)、[InputReadValueProof.lean](InputReadValueProof.lean)、[InputReadonlyProof.lean](InputReadonlyProof.lean)） | 恢复实际读取值或本 Kernel 的数学计算，所需来源条件仍来自原执行和内存模型。 |
+| 轨迹、事件与关系（64 个；如 [CollectiveGenerationProof.lean](CollectiveGenerationProof.lean)、[CollectiveSourceOrderProof.lean](CollectiveSourceOrderProof.lean)、[ConsistentGroupProof.lean](ConsistentGroupProof.lean)） | 实际控制流、事件分类、关系或辅助不变量；通过 import 接入本目录的轨迹/正确性证明。 |
+
+建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
+
+同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
+
 ## 2. Mathematical Specification
 
 令 K=16T，计算
@@ -109,7 +137,7 @@ MapA/MapB 的地址来自真实 `cvta.param`。描述符内容从实际入口字
 - `HopperMatmulParam.pre_satisfiable`
 - `HopperMatmulParam.correctness_and_nonvacuity`
 
-检查仅在 hina 隔离环境运行。允许的证明依赖仅为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。具体检查时间、源码及传递依赖哈希见[当前证书](../../References/hopperparam-direct-parameter-check.json)和根目录 validation.json；未运行或失败的范围不计为通过。
+已发布检查在项目隔离环境运行。允许的证明依赖仅为 Lean 的 `propext`、`Classical.choice`、`Quot.sound`。具体检查时间、源码及传递依赖哈希见[当前证书](../../References/hopperparam-direct-parameter-check.json)和根目录 validation.json；未运行或失败的范围不计为通过。
 
 ## 11. Assumptions and Limitations
 

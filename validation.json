@@ -187,5 +187,16 @@
     "additional_application_kernel": false,
     "hardware_observation_measured": false
   },
-  "native_device_input_certificate": "References/twothreadadd-native-memory-check.json"
+  "native_device_input_certificate": "References/twothreadadd-native-memory-check.json",
+  "public_documentation": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-09T09:27:48.493980+00:00",
+    "public_repository": "https://github.com/warp-qed/ptx-lean-repro",
+    "readmes_with_file_guides": 26,
+    "all_markdown_links_checked": true,
+    "lean_and_ptx_unchanged": true,
+    "previous_Lean_validation_commit": "a99747ebbd414b94d31e16433cc41ac019fed8a2",
+    "Lean_checks_replayed": false,
+    "scope": "README file/directory purposes,real declaration examples,reading order and public-facing documentation;host deployment and publishing kept in maintenance documentation"
+  }
 }

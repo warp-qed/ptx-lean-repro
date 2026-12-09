@@ -16,7 +16,7 @@
 | 核对论文/ISA 与可信边界 | [论文对应](Docs/PAPER_MAPPING.md)、[ISA 对应](Docs/ISA_MAPPING.md)、[语义审核](Docs/SEMANTIC_AUDIT.md)、[限制](Docs/LIMITATIONS.md) |
 | 执行检查或复核证据 | [复现方法](Docs/REPRODUCTION.md)、[来源与证据](References/README.md) |
 
-## 当前目录
+## 文件与目录导读
 
 ```text
 Common/PTX/       公共模型：基础、语法、执行、局部语义、事件、内存、观察和组合
@@ -31,11 +31,23 @@ scripts/          隔离环境、统一检查和索引生成
 .github/          个人 main 到组织公开镜像的工作流
 ```
 
+| 文件或目录 | 内容与用途 |
+| --- | --- |
+| [Common.lean](Common.lean)、[Frontend.lean](Frontend.lean)、[Kernels.lean](Kernels.lean)、[Tests.lean](Tests.lean) | 各层的 Lean 汇总入口；Kernel 汇总入口不等于全部最终证明入口。 |
+| [Audit.lean](Audit.lean) | 导入全部项目模块并审计定理的逻辑公理依赖。 |
+| [lakefile.toml](lakefile.toml)、[lake-manifest.json](lake-manifest.json) | Lake 项目配置与固定依赖解析结果。 |
+| [lean-toolchain](lean-toolchain)、[toolchain.lock.json](toolchain.lock.json) | Lean 工具链版本及工具/依赖固定信息。 |
+| [model-status.json](model-status.json) | 模型接入、Kernel 集合、已完成与未完成机制的机器可读状态。 |
+| [validation.json](validation.json) | 实际执行过的检查范围、结果及 pending 标志。 |
+| [AGENTS.md](AGENTS.md) | 自动化维护约束；不是论文模型定义，也不是外部读者的安装前提。 |
+| [.github/](.github/README.md) | 维护者的单向发布配置；不参与 Kernel 的数学证明。 |
+| [.gitignore](.gitignore)、[.gitattributes](.gitattributes) | 忽略本地环境/缓存，并保持源码和固定 PTX/parser 的真实字节。 |
+
 公开入口为 `Common.PTX`、`Common.Proof`、`Frontend`、`Kernels`、`Tests`；`Audit.lean` 覆盖全部当前项目模块与定理。模型不反向导入共享证明层；具体 Kernel 的特化内容留在自己的目录。没有空的 Historical 或 Automation 目录。
 
 ## 检查与发布
 
-Lean 仅在 SSH hina 项目隔离环境运行，本机只同步源码和文档。
+公开阅读、引用和下载入口为 [warp-qed/ptx-lean-repro](https://github.com/warp-qed/ptx-lean-repro)。版本固定、检查命令和环境限制见 [复现说明](Docs/REPRODUCTION.md)。
 
 ```bash
 bash scripts/check_all.sh --structure-only
@@ -45,4 +57,4 @@ bash scripts/check_all.sh
 
 三条命令分别用于结构、源码和完整检查，不能相互冒充。公开入口构建、测试入口和资源限制见 [复现方法](Docs/REPRODUCTION.md)。生成的模块索引由结构检查核对；Lean 检查通过不等于完整硬件行为包含关系已证明。
 
-唯一开发源是[个人仓库](https://github.com/xzx157/ptx-lean-repro)。[组织仓库](https://github.com/warp-qed/ptx-lean-repro)仅展示 main 的公开镜像；所有可达历史都会公开。日常在个人仓库提交并 `git push origin main`，镜像自动更新，配置见[镜像说明](.github/ORG_MIRROR.md)。
+维护者通过单向工作流更新此公开仓库；发布架构和凭证配置单独记录在[维护说明](Docs/MAINTAINER.md)。阅读代码、证明和验证证据不需要访问开发源仓库或维护服务器。

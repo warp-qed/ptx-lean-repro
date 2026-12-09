@@ -22,3 +22,16 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [Applicability](MemoryModel/Applicability.lean)区分全执行 mixed-size 保护与逐读取 taint，检查部分重叠操作有无因果顺序时的保护边界；这是显式给定 cause 的关系级测试。
 
 [Tests.lean](../Tests.lean)是当前全部 Lean 测试的构建入口。[ModelSmoke](Integration/ModelSmoke.lean)核对公共基础声明的公理依赖；它不声称完整模型或新增 Kernel 成果。
+
+## 文件与目录导读
+
+| 文件或目录 | 内容与用途 |
+| --- | --- |
+| [Frontend/](Frontend/) | 源 PTX 的解析、解码、目标条件与声明检查。 |
+| [Execution/](Execution/) | 实际 step/run 的控制流、访存和 GPU 指令事件测试；StoreBuffering 子目录是一份完整程序测试。 |
+| [MemoryModel/](MemoryModel/) | 关系、公理、race/taint 与协议边界测试；不都构造完整候选。 |
+| [Admission/](Admission/) | 支持形式的接受与不支持形式的明确拒绝。 |
+| [Integration/](Integration/) | 公共入口的基础集成和公理依赖检查。 |
+| [manifest.json](manifest.json) | 登记测试定理、Allowed/Forbidden/Boundary/Regression 类别及范围。 |
+
+查一个行为先看 manifest.json，打开对应定理，再确认它检查的是局部关系、实际运行还是完整 Consistent/Complete。

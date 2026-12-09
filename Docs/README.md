@@ -1,18 +1,45 @@
 # 文档导航
 
-| 主题 | 当前入口 |
+公开代码与证据入口为 [warp-qed/ptx-lean-repro](https://github.com/warp-qed/ptx-lean-repro)。本文档面向阅读论文模型、检查 Kernel 证明和复核已发布证据的读者。
+
+建议先读 ARCHITECTURE 了解数据流，再选一个 Kernel README 看实际证明；核对结论时同时读 STATUS、LIMITATIONS 和 validation.json。维护服务器及发布凭证操作单独放在 MAINTAINER 中。
+
+## 文件与目录导读
+
+| 文件 | 说明 |
 | --- | --- |
-| 完整要求与当前差距 | [REQUIREMENTS](REQUIREMENTS.md)、[STATUS](STATUS.md)、[ROADMAP](ROADMAP.md) |
-| 架构与模型定位 | [ARCHITECTURE](ARCHITECTURE.md)、[MODEL_IMPLEMENTATION](MODEL_IMPLEMENTATION.md)、[公共模型](../Common/PTX/README.md)、[共享引理](../Common/Proof/README.md) |
-| 应用与证明 | [Kernel 目录](../Kernels/README.md)、[PROOF_WORKFLOW](PROOF_WORKFLOW.md) |
-| 来源和规范审核 | [PAPER_MAPPING](PAPER_MAPPING.md)、[ISA_MAPPING](ISA_MAPPING.md)、[INSTRUCTION_COVERAGE](INSTRUCTION_COVERAGE.md)、[SEMANTIC_AUDIT](SEMANTIC_AUDIT.md) |
-| 信任、限制、复现 | [TRUSTED_COMPUTING_BASE](TRUSTED_COMPUTING_BASE.md)、[LIMITATIONS](LIMITATIONS.md)、[REPRODUCTION](REPRODUCTION.md)、[证据说明](../References/README.md) |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | 项目目标、结构原则、证明义务与最终验收标准。 |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | 层次、导入方向以及 PTX 到最终结论的验证流程。 |
+| [MODEL_IMPLEMENTATION.md](MODEL_IMPLEMENTATION.md) | 当前公共模型类型、定义和源码入口。 |
+| [PROOF_WORKFLOW.md](PROOF_WORKFLOW.md) | 从源对应、实际执行到全称正确性与非空洞性的证明步骤。 |
+| [STATUS.md](STATUS.md) | 当前已完成、未完成及逐项验收结论。 |
+| [ROADMAP.md](ROADMAP.md) | 后续必要机制的优先顺序和验收条件。 |
+| [REPRODUCTION.md](REPRODUCTION.md) | 公开源码获取、现有证据复核、检查命令和可移植性限制。 |
+| [MAINTAINER.md](MAINTAINER.md) | 现有维护环境、资源隔离及单向公开发布操作。 |
+| [PAPER_MAPPING.md](PAPER_MAPPING.md) | 论文概念、机制和应用与当前实现的对应范围。 |
+| [ISA_MAPPING.md](ISA_MAPPING.md) | 固定 PTX ISA 与当前语义之间的对应及差异。 |
+| [INSTRUCTION_COVERAGE.md](INSTRUCTION_COVERAGE.md) | 已表示指令形式、准入和仍需核对的范围。 |
+| [SEMANTIC_AUDIT.md](SEMANTIC_AUDIT.md) | 语义审核结论和尚未建立的整体忠实性。 |
+| [LIMITATIONS.md](LIMITATIONS.md) | 适用范围、抽象与未完成机制。 |
+| [TRUSTED_COMPUTING_BASE.md](TRUSTED_COMPUTING_BASE.md) | Lean、外部工具、模型、编译器和硬件之间的信任边界。 |
+| [ADDRESS_INDEXED_MEMORY.md](ADDRESS_INDEXED_MEMORY.md) | 逐字节 cause/race/taint 与整组内存表达的比较。 |
+| [ALIAS_MEMORY_STRENGTH.md](ALIAS_MEMORY_STRENGTH.md) | 虚拟区间、物理映射与 alias-proxy 条件。 |
+| [CAUSAL_COMMUNICATION.md](CAUSAL_COMMUNICATION.md) | 逐字节因果约束与通信分量的对应。 |
+| [COMMUNICATION_CORRESPONDENCE.md](COMMUNICATION_CORRESPONDENCE.md) | 通信分类、RMW 内部 FR 和操作投影。 |
+| [CONFLICT_CORRESPONDENCE.md](CONFLICT_CORRESPONDENCE.md) | 实际运行的访问映射与冲突表达之间的对应。 |
+| [EVENT_ADDRESS_CONTEXTS.md](EVENT_ADDRESS_CONTEXTS.md) | 共同历史中每个事件所属启动的地址上下文。 |
+| [INTEGER16.md](INTEGER16.md) | 16 位规范化、额外精度策略、操作对应与编译参考边界。 |
+| [ISA_MEMORY_AXIOMS.md](ISA_MEMORY_AXIOMS.md) | 原子性和 SC-per-location 等内存条款比较。 |
+| [MEMORY_STRENGTH_COHERENCE.md](MEMORY_STRENGTH_COHERENCE.md) | strong qualifier、scope 与 coherence 条件比较。 |
+| [NATIVE_PARAMETERS.md](NATIVE_PARAMETERS.md) | 原生参数/设备 buffer 字节到启动输入的桥接及限制。 |
+| [OBSERVATION_PATHS.md](OBSERVATION_PATHS.md) | Observation 中 strong RF 与 RMW 转接的路径表达。 |
+| [OPERATION_CAUSALITY.md](OPERATION_CAUSALITY.md) | 字节因果与操作地址表达之间的对应。 |
+| [ORDINARY_FENCES.md](ORDINARY_FENCES.md) | 普通 acquire/release fence 的源解码、执行及通信边界。 |
+| [ORDINARY_PATTERNS.md](ORDINARY_PATTERNS.md) | 普通 release/acquire 序列的顺序、范围和别名条件。 |
+| [PROTOCOL_CONTEXT.md](PROTOCOL_CONTEXT.md) | 共同历史图中按启动限定的集体协议视图。 |
+| [PROXY_FENCE_CORRESPONDENCE.md](PROXY_FENCE_CORRESPONDENCE.md) | 方向性 proxy/tensormap fence 的 guard 和因果路径。 |
+| [SEQUENTIAL_HISTORY.md](SEQUENTIAL_HISTORY.md) | 原始顺序启动历史、共享编号与公共图连接。 |
+| [WGMMA_CANONICAL_LAYOUT.md](WGMMA_CANONICAL_LAYOUT.md) | WGMMA 坐标、字节单位、步长与当前地址函数的比较。 |
+| [WGMMA_PATTERN_PHASE.md](WGMMA_PATTERN_PHASE.md) | WGMMA 描述符 base/offset 相位及图案周期的代数核对。 |
 
-## 专题
-
-- 字节内存与因果：[地址索引模型](ADDRESS_INDEXED_MEMORY.md)、[操作因果](OPERATION_CAUSALITY.md)、[冲突对应](CONFLICT_CORRESPONDENCE.md)、[内存公理](ISA_MEMORY_AXIOMS.md)、[强度与 coherence](MEMORY_STRENGTH_COHERENCE.md)、[别名](ALIAS_MEMORY_STRENGTH.md)。
-- 通信与同步：[通信分类](COMMUNICATION_CORRESPONDENCE.md)、[逐字节因果通信](CAUSAL_COMMUNICATION.md)、[Observation 路径](OBSERVATION_PATHS.md)、[普通 fence](ORDINARY_FENCES.md)、[release/acquire 序列](ORDINARY_PATTERNS.md)、[proxy fence](PROXY_FENCE_CORRESPONDENCE.md)。
-- 数值、布局与入口：[16位策略](INTEGER16.md)、[WGMMA 相位](WGMMA_PATTERN_PHASE.md)、[坐标与单位](WGMMA_CANONICAL_LAYOUT.md)、[原生参数](NATIVE_PARAMETERS.md)。
-- 多启动：[实际顺序历史](SEQUENTIAL_HISTORY.md)、[协议上下文](PROTOCOL_CONTEXT.md)、[事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)。
-
-所有专题描述当前定义及证据范围。目录归属、可编译、模型内定理和完整规范忠实性是不同结论；pending 或未执行不能当作通过。
+专题文件描述当前证明的量化范围和缺口；不能仅凭文件存在就视为完整规范已认证。

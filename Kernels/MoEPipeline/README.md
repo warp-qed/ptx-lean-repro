@@ -4,6 +4,28 @@
 
 依次运行真实的 MoERouting、MoEExperts、MoECombine：比较分数选择专家，选中专家计算内积，未选专家写零，最后逐元素合并。此目录是三个 Kernel 的组合，不计作新的独立 Kernel。
 
+### 文件与目录导读
+
+| 文件或文件组 | 用途 |
+| --- | --- |
+| [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
+| [Certificate.lean](Certificate.lean) | 集中导出最终结论并检查其公理依赖；阅读最终结果从这里开始。 |
+| [PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean) | 给出合法配置/输入以及前提可满足性、执行实例。 |
+| [Arena.lean](Arena.lean) | 定义三个阶段共享的 arena、配置及布局。 |
+| [StageSpecificationsProof.lean](StageSpecificationsProof.lean) | 定义初始、路由、专家和最终阶段的数学断言。 |
+| [StageBindingsProof.lean](StageBindingsProof.lean) | 将三个实际 Kernel 绑定为顺序执行的阶段。 |
+| [ConfigurationProof.lean](ConfigurationProof.lean) | 证明实际阶段组合满足当前顺序组合的配置和能力条件。 |
+| [RoutingContractProof.lean](RoutingContractProof.lean) | 从路由 Kernel 原证书得到路由阶段契约。 |
+| [ExpertsContractProof.lean](ExpertsContractProof.lean) | 从专家 Kernel 原证书得到专家阶段契约。 |
+| [CombineContractProof.lean](CombineContractProof.lean) | 从合并 Kernel 原证书得到最终阶段契约。 |
+| [RoutingPreProof.lean](RoutingPreProof.lean) | 从组合的初始规格推导路由 Kernel 的原 Pre。 |
+| [HandoffRulesProof.lean](HandoffRulesProof.lean) | 证明阶段间实际内存交接所需的性质。 |
+| [ArenaObservationProof.lean](ArenaObservationProof.lean) | MoE 族专用的 arena 观察/frame 引理；仅供实际三个阶段与组合复用。 |
+
+建议阅读顺序：`Arena.lean` → `StageSpecificationsProof.lean` → `StageBindingsProof.lean` → `ConfigurationProof.lean` → 三个阶段契约 → `Proof.lean`/`Certificate.lean`。实际 PTX 保存在三个阶段自己的目录。
+
+同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
+
 ## 2. Mathematical Specification
 
 对 token i，路由由两个分数确定，相等时选专家0。最终输出为所选专家权重与输入的矩阵乘结果。实际 `InitialSpec`、`RoutedSpec`、`ExpertSpec`、`FinalSpec` 定义在 [StageSpecificationsProof.lean](StageSpecificationsProof.lean)，布局与尺寸来自 [Arena.lean](Arena.lean)。

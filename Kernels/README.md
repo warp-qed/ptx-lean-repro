@@ -2,6 +2,17 @@
 
 每个独立 Kernel 的 PTX、Lean 程序、原始规约和全部专用证明放在自己的目录。读者默认已了解论文；各目录 README 直接解释实际计算与证明推导，不重复 GPU 入门知识。当前集合包含10个独立 Kernel，MoEPipeline 是实际三阶段组合，不计作第11个 Kernel。
 
+
+## 文件与目录导读
+
+| 文件或目录 | 内容与用途 |
+| --- | --- |
+| [各 Kernel 目录](#当前集合) | 下面的表逐一说明实际计算和最终检查入口；每个目录 README 进一步解释本目录文件。 |
+| [MoEPipeline/](MoEPipeline/README.md) | 路由、专家与合并三个实际 Kernel 的契约组合和阶段内存交接。 |
+
+先读 TwoThreadAdd 看最短证明闭环；再按矩阵/同步机制选择 AmpereTiledMatmul 或 HopperMatmulParam。通用文件结构见下文。
+
+
 ## 当前集合
 
 | 目录 | 实际计算 | 最终检查入口 |

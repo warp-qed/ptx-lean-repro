@@ -9,6 +9,8 @@
 - Common/ contains only kernel-independent model definitions and derived lemmas. Fixed sizes, layouts, launch assumptions, source positions and specialized adapters remain in Kernels/<name>/.
 - Common/PTX/ owns the public model; Common/Proof/ owns derived use-side lemmas. Common/PTX must not import Common/Proof, Automation or Kernels. Update the generated module index/navigation after source changes.
 - Each kernel owns kernel.ptx, Ptx.lean, Kernel.lean, Proof.lean and README.md plus its specialized proof modules.
+- Public reader-facing documentation uses https://github.com/warp-qed/ptx-lean-repro as the code/reference entry. Put host-specific deployment and source-to-mirror operations in Docs/MAINTAINER.md and .github/ORG_MIRROR.md; do not present private checkout access as a reader prerequisite.
+- Every README explains its actual files and subdirectories, using proof-stage groups for large directories and a suggested reading order. Generated Common navigation includes module purposes and real Lean declaration examples.
 - Kernel READMEs explain actual computation, specification, launch layout and proof dependencies for readers who understand the paper. Use the11 sections specified in Docs/REQUIREMENTS.md.
 - Only represented forms are admitted. Unsupported instructions/protocols must fail explicitly; no no-op, vacuous fallback, assumed output or unproved callback.
 - Preserve all current asynchronous semantics, proofs and tests. Expand async work only for a core error, necessary protocol or actual next-stage dependency.

@@ -1,4 +1,6 @@
-# Public organization mirror
+# Public organization mirror — maintainer configuration
+
+This page is for maintainers. Readers obtain code and evidence from [warp-qed/ptx-lean-repro](https://github.com/warp-qed/ptx-lean-repro); no access to the development source is required.
 
 `xzx157/ptx-lean-repro` is the only development source. `warp-qed/ptx-lean-repro` is a public display mirror. Develop, commit and push only in the personal repository. All commits reachable from main become public, including deleted files in earlier commits; review sensitive changes before pushing.
 

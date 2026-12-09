@@ -8,7 +8,7 @@
 
 - 原论文：https://arxiv.org/html/2611.04447
 - PTX ISA：https://docs.nvidia.com/cuda/parallel-thread-execution/
-- 当前仓库：https://github.com/xzx157/ptx-lean-repro
+- 当前仓库：https://github.com/warp-qed/ptx-lean-repro
 
 最终目标是建立一套独立、通用、可复用、语义可靠的 PTX 形式化验证框架，而不是针对每个 Kernel 单独构造能够通过 Lean 检查的简化模型。
 
@@ -1483,7 +1483,7 @@ Proof Repair
 - 汇报发现的语义风险。
 - 说明接下来的实现目标。
 
-所有构建和测试继续在 hina 的项目隔离环境中进行，遵守现有 CPU、内存、存储和进程资源限制，不影响其他用户及项目。
+所有构建和测试在项目隔离环境中进行，遵守现有 CPU、内存、存储和进程资源限制，不影响其他用户及项目。
 
 优先评价真实语义覆盖、模型接入程度、验证闭环及证明可信度，而非代码行数、文件数、提交数或定理数量。
 
