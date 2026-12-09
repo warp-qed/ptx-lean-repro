@@ -74,7 +74,7 @@ jobs:
           export GIT_ASKPASS="$askpass"
 
           git_mirror() {
-            git -c credential.helper= -c credential.interactive=false "$@"
+            git -c credential.helper= "$@"
           }
           if ! refs="$(git_mirror ls-remote --refs "$mirror_url")"; then
             echo '::error::Cannot read mirror refs. Check token permissions and organization authorization.'
