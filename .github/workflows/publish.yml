@@ -1,0 +1,110 @@
+name: Publish organization mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-warp-qed-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The same file is mirrored, but only the personal source may publish.
+    if: github.repository == 'xzx157/ptx-lean-repro' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MIRROR_REPOSITORY: warp-qed/ptx-lean-repro
+    steps:
+      - name: Check mirror credential
+        shell: bash
+        env:
+          ORG_MIRROR_TOKEN: ${{ secrets.ORG_MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$ORG_MIRROR_TOKEN" ]]; then
+            echo '::error::Missing ORG_MIRROR_TOKEN. Add it to the personal source repository under Settings > Secrets and variables > Actions, then rerun this workflow.'
+            exit 1
+          fi
+
+      - name: Check out current main with complete history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: false
+          persist-credentials: false
+
+      - name: Publish main without overwriting divergent history
+        shell: bash
+        env:
+          ORG_MIRROR_TOKEN: ${{ secrets.ORG_MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          mirror_url="https://github.com/${MIRROR_REPOSITORY}.git"
+          source_sha="$(git rev-parse HEAD)"
+
+          if ! metadata="$(GH_TOKEN="$ORG_MIRROR_TOKEN" gh api "repos/$MIRROR_REPOSITORY" --jq '[.full_name, .visibility] | @tsv')"; then
+            echo '::error::Cannot access the mirror repository. Check its name, token expiry, selected repository and organization approval.'
+            exit 1
+          fi
+          if [[ "$metadata" != "$MIRROR_REPOSITORY"$'\tpublic' ]]; then
+            echo '::error::Destination must be the expected public repository. No repository settings were changed.'
+            exit 1
+          fi
+
+          # Git receives the secret through an ephemeral askpass helper, never a URL.
+          askpass="$(mktemp "$RUNNER_TEMP/org-mirror-askpass.XXXXXX")"
+          trap 'rm -f -- "$askpass"' EXIT
+          cat > "$askpass" <<'ASKPASS'
+          #!/usr/bin/env bash
+          case "$1" in
+            *Username*) printf '%s\n' 'x-access-token' ;;
+            *Password*) printf '%s\n' "$ORG_MIRROR_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass"
+
+          git_mirror() {
+            git -c credential.helper= -c credential.interactive=false "$@"
+          }
+          if ! refs="$(git_mirror ls-remote --refs "$mirror_url")"; then
+            echo '::error::Cannot read mirror refs. Check token permissions and organization authorization.'
+            exit 1
+          fi
+          target_sha="$(awk '$2 == "refs/heads/main" { print $1 }' <<< "$refs")"
+          if [[ -n "$target_sha" ]]; then
+            git_mirror fetch --no-tags "$mirror_url" refs/heads/main:refs/remotes/org-mirror/main
+            if ! git merge-base --is-ancestor refs/remotes/org-mirror/main HEAD; then
+              echo '::error::Mirror main has divergent or newer history. Refusing to overwrite it. Inspect both repositories manually.'
+              exit 1
+            fi
+          elif [[ -n "$refs" ]]; then
+            echo '::error::Destination is not empty and has no main branch. Inspect its existing branches and tags before initializing main.'
+            exit 1
+          fi
+
+          if ! git_mirror push --no-follow-tags "$mirror_url" HEAD:refs/heads/main; then
+            echo '::error::Mirror push failed. Check Contents write, Workflows write for workflow-file updates, branch rules and concurrent destination changes. No force push was attempted.'
+            exit 1
+          fi
+          mirrored_sha="$(git_mirror ls-remote --heads "$mirror_url" refs/heads/main | awk '{print $1}')"
+          if [[ "$mirrored_sha" != "$source_sha" ]]; then
+            echo '::error::Mirror HEAD verification failed after push.'
+            exit 1
+          fi
+          {
+            printf '### Public mirror synchronized\n\n'
+            printf -- '- Source: `%s`\n' "$GITHUB_REPOSITORY"
+            printf -- '- Destination: https://github.com/%s\n' "$MIRROR_REPOSITORY"
+            printf -- '- Both main HEADs at this run: `%s`\n' "$source_sha"
+            printf -- '- Only main was pushed; no other branches or tags were changed.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
