@@ -25,7 +25,7 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 | [event-address-context-reference-basis.json](event-address-context-reference-basis.json) | 按事件的地址映射专题的规范引用和核对范围。 |
 | [Integer16/](Integer16/README.md) | 16 位探针 PTX、实际 SASS 和编译器参考记录。 |
 | [integer16-operation-reference-basis.json](integer16-operation-reference-basis.json) | 16 位整数操作专题的规范引用和核对范围。 |
-| [moe-history-admission-check.json](moe-history-admission-check.json) | 实际 MoE 的源准入、统一流 Admitted 与终端 Observer 对应及完整源码闭包；不是共同历史22项最终证书。 |
+| [moe-history-admission-check.json](moe-history-admission-check.json) | 实际 MoE 的源准入、统一流 Admitted、终端 Observer 对应、全图 noMixed 及原内存法则启用的完整源码闭包；不是共同历史22项最终证书。 |
 | [model-inventory.json](model-inventory.json) | 全部 Lean 模块的路径、导入、层次、哈希和运行时可达性；是源码地图。 |
 | [protocol-context-reference-basis.json](protocol-context-reference-basis.json) | 按启动的协议上下文专题的规范引用和核对范围。 |
 | [ptx-causality-reference-basis.json](ptx-causality-reference-basis.json) | PTX 因果关系专题的规范引用和核对范围。 |

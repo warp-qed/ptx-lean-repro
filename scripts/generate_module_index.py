@@ -128,6 +128,8 @@ def declaration_examples(path):
 
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
+ if stem=='SequentialMemoryOrderingRules':return '实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除'
+ if stem=='ScalarMemoryStartRules':return '从实际标量执行推导内存与完成晚于初始 threadStart，保留真实入口事件'
  if stem=='SequentialTraceBoundaryRules':return '实际快照来源、相邻 global 输入交接与末次 Observer 的终端对齐'
  if stem=='ExecutionContextRules':return '单启动定义保持、共同 API 基础因果与原 completion/proxy 规则连接'
  if stem=='SequentialMemoryAdmissionRules':return '资源准入推导、实际 Observer 字节导出与持久输入前缀交接'

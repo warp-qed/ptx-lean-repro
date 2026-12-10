@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "passed_actual_moe_history_admission_and_observation",
+  "status": "passed_actual_moe_shared_history_memory_applicability",
   "host": "hina",
-  "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
-  "scope": "Derived-only actual MoE history extension:complete source admission,unified context capability admission and actual Observer/terminal representation. Full current source closure and theorem axioms checked using exact successful dependency reuse;original13 entry unions,including all3 ScalarMatmul entries,unchanged. No runtime/model/Pre/Post changes,no new full shared-history correctness or nonvacuity certificate. Unchanged frontend suites retained from prior integration,not replayed in this extension.",
+  "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
+  "scope": "Derived-only actual MoE shared-memory extension:actual finite-run scalar access/clock facts;source/capability admission;actual same/earlier/later Observer ordering;global noMixed applicability and original memory laws on the SAME witness;terminal representation. Full current source closure and theorem axioms checked using exact successful dependency reuse;original13 entry unions,including all3 ScalarMatmul entries,unchanged. No runtime/model/Pre/Post changes,no new full shared-history correctness or nonvacuity certificate. Unchanged frontend suites retained from prior integration,not replayed in this extension.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1557,
-    "project_theorems_axiom_audited": 26537,
+    "project_modules": 1562,
+    "project_theorems_axiom_audited": 26609,
     "all_project_sources_in_audit": true,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
@@ -21,11 +21,10 @@
     ],
     "artifact_policy": "Only successful artifacts with identical current transitive source closures;all current project declarations audited",
     "fresh_compiled_modules": [
-      "Tests/Execution/SequentialContext.lean",
-      "Tests.lean",
+      "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1554,
+    "verified_exact_source_modules_reused": 1560,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -304,7 +303,7 @@
     ".github/ORG_MIRROR.md": "7e4c01f21d9840ec4b0c99e9fa8a436c6b63166e5e7cbc5fb5894aeec811d736",
     ".github/README.md": "f0e406f3db08b4c04fcf9ef2ec93332b6d81b5f29938b43bc415a01761b1cd35",
     "AGENTS.md": "0656cf3fef9e3d6d62b857b8e7da7b04e9acf1194a523c3e450fbc1869410c52",
-    "Audit.lean": "35d2dbd1994a8ae2f80bb87db9061404080ebd94f9dbacb4b2719f19ba0d1c80",
+    "Audit.lean": "3eb6e522b8f9be2c1b1f4aae50905f68db34ed7d2068b4d304ccbc29dfe589fd",
     "Benchmarks/README.md": "bbac8dee5dff4040729a4f1963937f101d5de9047f6cf9e9c34c1e34f7ca560b",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
@@ -601,7 +600,7 @@
     "Common/Proof/Execution/Trace/UniformEventLookupRules.lean": "46512cae672e92e969a88a935632804a225dc93d31f88b7dbec15ea8790ce80f",
     "Common/Proof/Observation/ObservationIntervalRules.lean": "1de00ce0c6d95a67b9f9915ce7fe1fda6ee3348c950b010dfa59778d5cd15bc3",
     "Common/Proof/Observation/ObservedPrefixEventRules.lean": "e485ccfc8073b65ad2e98bebf7726a505e5346435547b9a597e742cad6c24530",
-    "Common/Proof/README.md": "151b36f6ba32d56732df74ed44c3496de52e91a7b25571b60b855a0fe6ea001d",
+    "Common/Proof/README.md": "c278a5871681999c467402939055668bde508fc8f845af17d8224e1a399dd62c",
     "Common/Proof/Relations/AsyncSameProxyRules.lean": "ad0f3f585ba1fea3968b190fe83234b00a37b5c6c8028cf8bd3dd4f937961ed5",
     "Common/Proof/Relations/AtomicOrderingRules.lean": "bbac7c8d186e111b35ee4fb673790211062ea52346e6d9d364f770d565484db2",
     "Common/Proof/Relations/BaseCausalityPathRules.lean": "68fb926c41d19a9fc8c01c35f45298ed843c53fa451fd71549a4cef1a355f97b",
@@ -670,11 +669,11 @@
     "Docs/README.md": "d3430fdc8b5e83ac6791a824c0f7612bb11a2b9b7c5442722cf5e73cc871291d",
     "Docs/REPRODUCTION.md": "82143e51224a189048ed707cc73f6bfb62358d38b439aea98d5053b5a18d101c",
     "Docs/REQUIREMENTS.md": "a5118f16face06746d4de2d93e0a8fdb29308ebe850c24a441771cc4ffcf6a03",
-    "Docs/ROADMAP.md": "a01b52ef997f3e280b147a280823346e9ee75384b0bfe3eeed7d27d2c52d0d72",
+    "Docs/ROADMAP.md": "b6f0041e327fd9283c696b1609b13b16bab650f0cc8ac5c452a0683c506487d1",
     "Docs/SEMANTIC_AUDIT.md": "b003a9f11b416064e4a8e390c2358ceaa2c8732f91afe34dde65cca4f2713c2d",
-    "Docs/SEQUENTIAL_HISTORY.md": "ad29e07e08396cd07d372722527c6a7d7dd38d0a2c8abdde8d4427672766c00a",
+    "Docs/SEQUENTIAL_HISTORY.md": "e73fad6f9112e8d41b64248b055cc4bce7513dea72766acbca085b0c78f8ec7d",
     "Docs/SEQUENTIAL_INITIALIZATION.md": "9e4abd5fa540e634977388c16cd02d533c21c489922f563580aabb20e0c0b047",
-    "Docs/STATUS.md": "99bd74ea4343ab3fedc8b961937fddd370adb877a86d9a38c9253d939fc107ac",
+    "Docs/STATUS.md": "e14efb1f0abb2fc7f7023dc7d74eca4af39344ed905a414a72775ef3334a8101",
     "Docs/TRUSTED_COMPUTING_BASE.md": "3fddee9a388a51d4e9fcbd8a35027986d604f894b8621e5b4f8b29183a400a73",
     "Docs/WGMMA_CANONICAL_LAYOUT.md": "6550ba03c000a596c4bb036841259c2d79c9b4d955b9549ab5cfdf8ed785b080",
     "Docs/WGMMA_PATTERN_PHASE.md": "5ccf9f08a75a630b93cbb17cee107f8a8993bfda2781eaae84c722773d2cefa7",
@@ -1714,7 +1713,7 @@
     "Kernels/MoEPipeline/HandoffRulesProof.lean": "0df698e94e9402532b851b8a43f69fd8ad0e0d760cfcc514e93423a0e1d75bd3",
     "Kernels/MoEPipeline/PreSatisfiabilityProof.lean": "641b2962e07d910108256202deb1ced3847e681c4364276a7bd9f5a16d94fc7e",
     "Kernels/MoEPipeline/Proof.lean": "dd7a6bb066fe9b735f68296b15aad7d842388a0f57d8d75edc70dd2fb7ef581c",
-    "Kernels/MoEPipeline/README.md": "3f802fdda548cc6e5f9feb089b7ed6f011d648e6863697b5a3a560219ad5734a",
+    "Kernels/MoEPipeline/README.md": "e1a3888e284acf6b4cd6c3fd90d2e57a7f21691f04c3649c83bbafdb06096613",
     "Kernels/MoEPipeline/RoutingContractProof.lean": "504dfe07794299289602e957c674e2226dd56060f6396091bd0c4d1e939363e3",
     "Kernels/MoEPipeline/RoutingPreProof.lean": "7603b00245b4313dbc3985eb5b46dae224018473e66a0c44a404e5148699c7f0",
     "Kernels/MoEPipeline/StageBindingsProof.lean": "fc42325ef6cc2eafb1008ac1bbeeed595db9284fd54e85d3160a495163795c4f",
@@ -1797,7 +1796,7 @@
     "References/Integer16/compiler-reference.json": "e5adb653ec2afc2cb842d1298a7e1ee852c7623d6315610f73b9cec03d16aaa9",
     "References/Integer16/default.sass": "6c1a46538aa5995d4738032b2c142d499e3d7ff8f79e69d574c5ba3a28dae0ac",
     "References/Integer16/probe.ptx": "89ff16a14515bd5de9bc67ff012ca8a19f3887cd426443bd77e57c384dd1495e",
-    "References/README.md": "bc8e44b92bd23ccb09bc45827f59c8784ea59db597acf93ed4223276a2bb944c",
+    "References/README.md": "2d452a0c1cde6cef38c6b71268089c9c6aabc8f9530c6951957c72ec179b5f8e",
     "References/event-address-context-reference-basis.json": "e29172c646c8d92d53085a0e239a9bab3b7772fd344ce9f7bf5f915c9423c2d6",
     "References/integer16-operation-reference-basis.json": "5bad9cf3ba356cf976cf0e3140b57cf04223ff2ab11381fa3700c4610d735a81",
     "References/protocol-context-reference-basis.json": "de80344fd8189e11aadd9220258d658bd240e33c7c8deb12e06331d73e42819c",
@@ -1937,12 +1936,17 @@
     "scripts/README.md": "ad3ae57f6aaf152192d1df596e1fc31fe9a3c9f22065ea826084c861ba5e5bf8",
     "scripts/check_proofs.py": "073df10846d594600ac2dcec22c6b593ebc8b034072ee6b12e1b4da63a663ed5",
     "scripts/check_repository.py": "6b45afd58adf46ccb1f25228044a62039783444492190f210400970855c19b46",
-    "scripts/generate_module_index.py": "ac9bd2639dfc2d7fe4d98f40422d7dcd0b610cd6a9c8a19763a7801c57391b83",
+    "scripts/generate_module_index.py": "53088cd250312d76f2299c0872723da8acc410be4a4b02d3f3fa895339e1f69f",
     "scripts/generate_report.py": "f0a1f40cc061bcf4b431086c4e64e7463e213c45c82117b463ee8d000afb6afe",
     "Common/Proof/Composition/SequentialTraceBoundaryRules.lean": "27e59c4cade884411a468c6cef06eb36949d91423e05c942914d03becc03a9b2",
     "Kernels/MoEPipeline/HistoryObservationProof.lean": "b3bbd08e674229863ec8ac9ae76bb4b493b20aae7e98b2e5b131d8df0cc7e484",
     "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean": "b13b78b9b756229eda8c46ca24c9492e9895fdcb4a895da121cd4e587a7b6400",
-    "Kernels/MoEPipeline/HistoryResourcePlan.lean": "045d178b2c40b60764cda1642bb7fe655c6fb7c84fa2f5fad712f5d151f799c2"
+    "Kernels/MoEPipeline/HistoryResourcePlan.lean": "045d178b2c40b60764cda1642bb7fe655c6fb7c84fa2f5fad712f5d151f799c2",
+    "Common/Proof/Composition/SequentialMemoryOrderingRules.lean": "956abd1f052de89a70f3b8fb711e5fda9d716706cab53cc8324cd3163975755b",
+    "Common/Proof/Execution/Memory/ScalarMemoryStartRules.lean": "b894df3c6a82b7097f3863fa34ad7b3394f9facdee7175fb20691a6716c66ee2",
+    "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean": "939d80b21a3424808cc38403c9777574d254747de36540be3309512cb733f5f8",
+    "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean": "103b136acea9bcbf49ea4bf4baa97419000a7e1987b495f73308efb7516f5532",
+    "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean": "c4b1b89b254649891f34adfd43c7176ed71f05b7585f19f8833665daa15aafc4"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -2898,7 +2902,7 @@
   },
   "source_only_gate": {
     "status": "passed",
-    "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
+    "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
     "command": "bash scripts/check_all.sh --source-only",
     "scope": "Current source/navigation/architecture and original13 complete certificate entry unions;no Lean execution attributed to source-only gate"
   },
@@ -2944,7 +2948,7 @@
     "full_shared_history_same_witness_certified": false,
     "checked_at_utc": "2026-12-10T13:19:35.247608+00:00"
   },
-  "current_semantic_change_scope": "Only derived shared handoff lemmas and MoE-local resource/admission/Observer proofs;public runtime unchanged",
+  "current_semantic_change_scope": "Only derived shared finite-run/control lemmas and MoE-local source/Observer/global applicability proofs;public runtime unchanged",
   "unified_interpreter_step_changed_in_current_check": false,
   "per_event_address_context_integration": {
     "sources": [
@@ -2997,7 +3001,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 230
+    "shared_proof_modules": 232
   },
   "documentation": {
     "status": "passed_structure_and_link_check",
@@ -3069,11 +3073,14 @@
   },
   "actual_moe_history_admission": {
     "checked": true,
-    "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
+    "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
     "entries": [
       "Kernels/MoEPipeline/HistoryResourcePlan.lean",
       "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
-      "Kernels/MoEPipeline/HistoryObservationProof.lean"
+      "Kernels/MoEPipeline/HistoryObservationProof.lean",
+      "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean",
+      "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean",
+      "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean"
     ],
     "actual_three_stage_trace_and_nine_buffer_arena": true,
     "seven_SourceAdmitted_obligations_derived_from_actual_layouts_and_handoffs": true,
@@ -3093,6 +3100,13 @@
     "actual_arena_byte_Observer_terminal_correspondence": true,
     "original_FinalSpec_preserved_by_representation": true,
     "DirectHandoffs_scope": "Original fixed-layout stream interface only;general stream InputFraming unchanged",
+    "global_noMixedSizeRace_derived_for_every_common_witness": true,
+    "original_noMixed_guard_not_added_to_Pre": true,
+    "generic_aligned_global32_and_private_writer_exclusion_derived": true,
+    "Observer_actual_same_earlier_later_stage_cause_derived": true,
+    "nonadjacent_control_base_paths_include_empty_output_stages": true,
+    "byte_causality_not_transitively_closed": true,
+    "original_memory_laws_enabled_on_same_CandidateConstraints_witness": true,
     "native_allocator_relocation_provenance_certified": false,
     "same_witness22_correctness_nonvacuity_certificates_added": 0,
     "full_shared_history_same_witness_certified": false,

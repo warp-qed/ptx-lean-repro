@@ -25,7 +25,7 @@
 
 | 优先级 | 实际工作与验收条件 |
 | --- | --- |
-| P1 | 实际 MoEPipeline 的完整源准入和统一上下文准入已证明；优先构造同一共同历史见证，并闭环原 Pre 下输出与逐 Pre 非空洞性；保留已验单启动/阶段契约证书。cause、race/taint、proxy、完成与访问分解的剩余独立审核继续保留。 |
+| P1 | 实际 MoEPipeline 的源/上下文准入、Observer 顺序及全图原 noMixedSizeRace 已推导；优先完成跨阶段读值/taint 及同一共同历史见证，并闭环原 Pre 下输出与逐 Pre 非空洞性；保留已验单启动/阶段契约证书。cause、race/taint、proxy、完成与访问分解的剩余独立审核继续保留。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
 | P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |

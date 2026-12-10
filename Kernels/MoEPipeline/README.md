@@ -21,6 +21,9 @@
 | [RoutingPreProof.lean](RoutingPreProof.lean) | 从组合的初始规格推导路由 Kernel 的原 Pre。 |
 | [HistoryResourcePlan.lean](HistoryResourcePlan.lean) | 共同历史中九个全局缓冲区与各启动私有参数区的身份、生命周期和实际 W0 来源。 |
 | [HistoryResourceAdmissionProof.lean](HistoryResourceAdmissionProof.lean) | 从实际布局、事件和输入交接推导全部七项 SourceAdmitted，再由原 Config.Valid 推出统一流上下文 Admitted；不假定局部 Consistent。 |
+| [HistoryMemoryRegimeProof.lean](HistoryMemoryRegimeProof.lean) | 从实际解释器推导 generic proxy、对齐的 global32 访问、持久写入区域及参数区无竞争；不预设 Oracle 或内存法则。 |
+| [HistoryObserverOrderingProof.lean](HistoryObserverOrderingProof.lean) | 建立真实线程/启动控制路径及 Observer 与同一、较早和较晚阶段写入的逐字节 cause；不对 cause 取传递闭包。 |
+| [HistoryMemoryRaceProof.lean](HistoryMemoryRaceProof.lean) | 推导整个实际共享图的原 noMixedSizeRace 保护，并在同一 CandidateConstraints 见证上启用原内存法则。 |
 | [HistoryObservationProof.lean](HistoryObservationProof.lean) | 证明统一流导出的每个 arena 字节等于实际终端映像，并保持原 FinalSpec；此对应不代替共同历史正确性。 |
 | [HandoffRulesProof.lean](HandoffRulesProof.lean) | 证明阶段间实际内存交接所需的性质。 |
 | [ArenaObservationProof.lean](ArenaObservationProof.lean) | MoE 族专用的 arena 观察/frame 引理；仅供实际三个阶段与组合复用。 |
@@ -102,7 +105,7 @@ Oracle 的数值和性质由各阶段原证明从统一内存/协议约束推导
 - `MoEPipeline.demo_pre_satisfiable`
 - `MoEPipeline.demo_execution_exists`
 
-[当前组合证书](../../References/moepipeline-direct-parameter-check.json)记录阶段契约证书；[共同历史准入记录](../../References/moe-history-admission-check.json)记录新增源准入与输出表示桥的完整源码闭包。二者检查范围分别列明；当前源码的 pending/通过状态见 [validation.json](../../validation.json)。
+[当前组合证书](../../References/moepipeline-direct-parameter-check.json)记录阶段契约证书；[共同历史准入记录](../../References/moe-history-admission-check.json)记录源准入、输出表示桥和全图内存保护推导的完整源码闭包。二者检查范围分别列明；当前源码的 pending/通过状态见 [validation.json](../../validation.json)。
 
 ## 11. Assumptions and Limitations
 
@@ -110,6 +113,8 @@ Oracle 的数值和性质由各阶段原证明从统一内存/协议约束推导
 
 这里的 DirectHandoffs 是原固定布局阶段接口的真实交接条件，不是新增的 Kernel Pre，也不要求局部 Consistent、正确 Oracle、noMixed 或预设输出。通用流接口仍按 InputFraming 检查归一化交接，未被缩窄成只能使用 DirectHandoffs。
 
-仍需构造共同 rf/co/sc/匹配，证明同一候选的全部22项、Complete、原 Pre 下输出与逐 Pre 非空洞性；共同历史最终证书数为0。真实 allocator/relocation 的原生来源及可变 global tensor-map 跨启动缓存历史仍未认证。
+Observer 与任意阶段实际写入的顺序已在同一共享图上推导，覆盖非相邻阶段及无输出元素的中间阶段。由此和实际对齐 global32 访问、参数区无写入，已证明整个共享图的原 noMixedSizeRace，并从同一 CandidateConstraints 启用原内存法则；保护未加入 Pre。
+
+仍需完成跨阶段读值/taint 推导，构造共同 rf/co/sc/匹配，证明同一候选的全部22项、Complete、原 Pre 下输出与逐 Pre 非空洞性；共同历史最终证书数为0。真实 allocator/relocation 的原生来源及可变 global tensor-map 跨启动缓存历史仍未认证。
 
 数值沿用精确实数抽象。作者源码身份、完整论文/ISA 语义、真实 ABI、编译器和硬件行为包含关系仍未认证。所有 MoE 族特化内容留在各自目录和本组合目录，不进入 Common。

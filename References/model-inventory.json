@@ -30,6 +30,11 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.MoEPipeline.HistoryMemoryRaceProof",
+        "Common.Proof.Execution.Memory.ScalarMemoryStartRules",
+        "Kernels.MoEPipeline.HistoryObserverOrderingProof",
+        "Common.Proof.Composition.SequentialMemoryOrderingRules",
+        "Kernels.MoEPipeline.HistoryMemoryRegimeProof",
         "Kernels.MoEPipeline.HistoryObservationProof",
         "Kernels.MoEPipeline.HistoryResourceAdmissionProof",
         "Common.Proof.Composition.SequentialTraceBoundaryRules",
@@ -1527,7 +1532,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "35d2dbd1994a8ae2f80bb87db9061404080ebd94f9dbacb4b2719f19ba0d1c80",
+      "source_sha256": "3eb6e522b8f9be2c1b1f4aae50905f68db34ed7d2068b4d304ccbc29dfe589fd",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -2820,6 +2825,20 @@
         "Common.Proof.Composition.SequentialMemoryRules"
       ],
       "source_sha256": "70fc3b5158974cea54af49d0e14d13d3b46efff1b498353d069995889761db29",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialMemoryOrderingRules",
+      "path": "Common/Proof/Composition/SequentialMemoryOrderingRules.lean",
+      "imports": [
+        "Common.Proof.Execution.Memory.ScalarMemoryStartRules",
+        "Common.Proof.Execution.Memory.ScalarMemoryGraphRules",
+        "Common.Proof.Composition.SequentialMemoryGraphRules",
+        "Common.Proof.Composition.ExecutionContextRules",
+        "Common.Proof.Composition.SequentialTraceBoundaryRules"
+      ],
+      "source_sha256": "956abd1f052de89a70f3b8fb711e5fda9d716706cab53cc8324cd3163975755b",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -4289,6 +4308,18 @@
         "Common.Proof.Values.CodecSizeRules"
       ],
       "source_sha256": "c08984fa980a8b2d1ed2bef47424d5fba2bb201add2b1e68b4fe398fada3bf31",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.Memory.ScalarMemoryStartRules",
+      "path": "Common/Proof/Execution/Memory/ScalarMemoryStartRules.lean",
+      "imports": [
+        "Common.Proof.Execution.Memory.ScalarMemoryOriginRules",
+        "Common.Proof.Execution.Trace.RunClockRules",
+        "Common.Proof.Execution.Trace.RunEventRules"
+      ],
+      "source_sha256": "b894df3c6a82b7097f3863fa34ad7b3394f9facdee7175fb20691a6716c66ee2",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -16136,12 +16167,46 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.HistoryMemoryRaceProof",
+      "path": "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryObserverOrderingProof"
+      ],
+      "source_sha256": "939d80b21a3424808cc38403c9777574d254747de36540be3309512cb733f5f8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryMemoryRegimeProof",
+      "path": "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryResourceAdmissionProof",
+        "Common.Proof.Composition.SequentialMemoryGraphRules",
+        "Common.Proof.Execution.Memory.ScalarMemoryGraphRules"
+      ],
+      "source_sha256": "103b136acea9bcbf49ea4bf4baa97419000a7e1987b495f73308efb7516f5532",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.HistoryObservationProof",
       "path": "Kernels/MoEPipeline/HistoryObservationProof.lean",
       "imports": [
         "Kernels.MoEPipeline.HistoryResourceAdmissionProof"
       ],
       "source_sha256": "b3bbd08e674229863ec8ac9ae76bb4b493b20aae7e98b2e5b131d8df0cc7e484",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryObserverOrderingProof",
+      "path": "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean",
+      "imports": [
+        "Common.Proof.Execution.Memory.ScalarMemoryStartRules",
+        "Kernels.MoEPipeline.HistoryMemoryRegimeProof",
+        "Common.Proof.Composition.SequentialMemoryOrderingRules"
+      ],
+      "source_sha256": "c4b1b89b254649891f34adfd43c7176ed71f05b7585f19f8833665daa15aafc4",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

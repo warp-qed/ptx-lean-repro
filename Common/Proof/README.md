@@ -35,6 +35,7 @@
 | [ProtocolViewMemoryRules.lean](Composition/ProtocolViewMemoryRules.lean) | 按启动协议视图：字节内存的通用推导 | `forLaunchProtocols_memory_strong`、`forLaunchProtocols_memory_race`、`forLaunchProtocols_memory_dataRace` |
 | [SequentialMemoryAdmissionRules.lean](Composition/SequentialMemoryAdmissionRules.lean) | 资源准入推导、实际 Observer 字节导出与持久输入前缀交接 | `SourceAdmitted.covers`、`SourceAdmitted.alias_owner`、`SourceAdmitted.persistent_address` |
 | [SequentialMemoryGraphRules.lean](Composition/SequentialMemoryGraphRules.lean) | 实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导 | `operation_writes_iff`、`graph_event`、`graph_memory` |
+| [SequentialMemoryOrderingRules.lean](Composition/SequentialMemoryOrderingRules.lean) | 实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除 | `SequentialTrace.snapshot_complete`、`SequentialMemoryPlan.graph_event_at_stage`、`SequentialTrace.api_at_adjacent_snapshots` |
 | [SequentialMemoryRules.lean](Composition/SequentialMemoryRules.lean) | 初始化来源、分配非坍缩、地址重映射及单启动恒等桥接 | `initialByte_launch`、`initialByte_incoming`、`initialImage_of_resolved_origin` |
 | [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际快照来源、相邻 global 输入交接与末次 Observer 的终端对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
 
@@ -193,6 +194,7 @@
 | [ScalarMemoryGraphRules.lean](Execution/Memory/ScalarMemoryGraphRules.lean) | 标量执行：字节内存的通用推导 | `GraphContext`、`graph_memory_cases`、`raw_memory_facts` |
 | [ScalarMemoryOriginRules.lean](Execution/Memory/ScalarMemoryOriginRules.lean) | 标量执行：事件来源、字节内存的通用推导 | `retiredClock`、`MemoryOriginsBefore`、`retired_clock_le` |
 | [ScalarMemoryRegimeRules.lean](Execution/Memory/ScalarMemoryRegimeRules.lean) | 标量执行：字节内存的通用推导 | `dataProfile`、`MemoryRegime`、`StateMemoryRegime` |
+| [ScalarMemoryStartRules.lean](Execution/Memory/ScalarMemoryStartRules.lean) | 从实际标量执行推导内存与完成晚于初始 threadStart，保留真实入口事件 | `MemoryOriginsAfterStart`、`evalOpcode_preserves_memory_after_start`、`step_preserves_memory_after_start` |
 | [ScalarMemoryWellFormedRules.lean](Execution/Memory/ScalarMemoryWellFormedRules.lean) | 标量执行：良构条件、字节内存的通用推导 | `StateMemoryWellFormed`、`evalOpcode_preserves_memory_well_formed`、`step_preserves_memory_well_formed` |
 | [ScalarMemoryWidthRules.lean](Execution/Memory/ScalarMemoryWidthRules.lean) | 标量执行：访问宽度、字节内存的通用推导 | `tensorMapWidthSeparated_of_generic`、`MemoryEventsTensorMapWidthSeparated`、`memory_widths_of_fresh` |
 | [VectorComponentProvenance.lean](Execution/Memory/VectorComponentProvenance.lean) | 向量访存：基础性质的通用推导 | `component_bind_success`、`component_error_bind`、`component_pure_bind` |
