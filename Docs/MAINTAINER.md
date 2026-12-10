@@ -8,6 +8,8 @@
 
 工具链、Python、依赖及私有检查记录分别位于 `.toolchain/`、`.venv/`、`.lake/`、`.isolation/`。不修改全局环境。所有并行计算共用 `ptx-lean.slice`，合计最多20 CPU、200 GiB，每模块1800秒。`bootstrap.sh` 和 `bootstrap_mathlib.sh` 带 hostname 检查；公开自助安装的可移植性限制必须在复现说明中保留。
 
+`scripts/env.sh` 设置 LEAN_NUM_THREADS=8；lakefile.toml 的 weakLeanArgs 和 scripts/check_proofs.py 的显式编译调用使用 -j2。显式 -j2 优先于环境变量，这些 Lean 编译进程实际使用2个线程；该参数不是两个并发编译任务。已有维护调度器可在总资源上限内并行运行多个进程，正在运行的进程不受配置修改影响。
+
 ## 单向发布
 
 个人开发源 `xzx157/ptx-lean-repro` 保持唯一开发源；组织公开仓库只接收 main。维护者在开发源提交并 `git push origin main`，由 [.github/workflows/publish.yml](../.github/workflows/publish.yml) 快进同步代码和完整可达历史。不要在公开镜像另开开发历史。

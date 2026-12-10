@@ -25,7 +25,7 @@
 
 | 优先级 | 实际工作与验收条件 |
 | --- | --- |
-| P1 | 固定布局 MoEPipeline 已在同一共同图完成原始数学输出的全称证明、原全部22项共同关系见证、同一候选 Consistent/Complete、逐 Pre 联合非空洞性及独立 Pre 可满足性。共同历史、原10 Kernel、两个原生输入桥与当前公共模型的整合已通过源码闭包和项目定理公理检查，保留阶段契约证书。继续 cause、race/taint、proxy、完成与访问分解的剩余独立审核。 |
+| P1 | 固定布局 MoEPipeline 已在同一共同图完成原始数学输出的全称证明、原全部22项共同关系见证、同一候选 Consistent/Complete、逐 Pre 联合非空洞性及独立 Pre 可满足性。共同历史、原10 Kernel、四个原生输入桥与当前公共模型的整合已通过源码闭包和项目定理公理检查，保留阶段契约证书。继续 cause、race/taint、proxy、完成与访问分解的剩余独立审核。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
 | P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd、SimpleMegakernel、Elementwise 和 ScalarMatmul 已从各自实际参数/设备字节推导原 Pre 并闭环原证书；Elementwise 覆盖有限浮点 X 和 alpha/beta，ScalarMatmul 覆盖运行时 M/N/K、A/B 行主序输入和 K=0，保留空数组及其原对齐/不重叠例外。其余 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
@@ -72,3 +72,7 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)继续保留各事件的真实地址解释；原冲突/统一大小比较不增加 Kernel Pre。完整论文及硬件语义仍未认证，实际通过范围见 validation.json。
 
 [普通向量顺序](VECTOR_ORDERING.md)已从任意成功的实际 load/store 证明：任意时间先后枚举均可由排列回答实现，分量 po 恰等于所选次序，其他数据 query 及固定参数读取保持。运行语义、原 Kernel Pre/Post 和全部22项约束未改；不声称换序保持 Consistent，也不增加 sink/b128/其他 packed 形式准入。当前源码及公理检查通过范围见 validation.json，完整模型与硬件包含关系仍未完成。
+
+[普通访存源码形式](MEMORY_SOURCE_FORMS.md)已连接状态空间在前的规范示例拼写，并对任意环境/操作数证明与既有拼写的完整解码结果相同。完整模块和非法形式检查保留；该解码扩展使用同一公共指令，原 Kernel PTX/Pre/Post、22项约束及异步协议保持。mov 的当前运行规则另见下文；完整模型与 ISA 对应仍未认证。
+
+[符号字值复制](MACHINE_MOVES.md)允许 bit-sized mov 保留字宽匹配的浮点格式和值。通用实际寄存器复制、32位 shuffle 字值规则对应、错误宽度拒绝及固定 parser/PTX 源码的退出、值保持和零查询已检查；原10 Kernel 和 MoE 证书已按当前公共运行语义重验。原 Pre/Post、22项约束、参数直接读取及全部异步协议保持；任意数值位重解释和 raw 内存视图仍需单独接入，完整模型未认证。

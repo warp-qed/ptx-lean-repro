@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-10T21:33:03.131650+00:00",
+  "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel,Elementwise and ScalarMatmul.ScalarMatmul preserves all3 original entry closures and adds a native Certificate;arbitrary M/N/K,zero dimensions and K=0 are retained.Normal and K=0 native Pre examples are independent of correctness/nonvacuity.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification."
+  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations,actual common MoE SAME22 joint certificate and4 native input Kernel bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Bit-sized mov preserves width-matched symbolic floating values;generic actual-register copying,32-bit shuffle correspondence,and registered PTX value/exit/zero-query checks passed.Ordinary ld/st state-first qualifiers decode to the same original instructions for arbitrary operand environments/operands;module and rejection boundaries checked.Kernel PTX/Pre/Post,22 constraints,parameter direct reads and async protocols unchanged.Successful artifacts reused only with exact transitive source identity;no cold full replay or full paper/ISA/native/hardware certification."
 }

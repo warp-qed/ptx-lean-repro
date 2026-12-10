@@ -14,3 +14,7 @@
 | ldmatrix/MMA/WGMMA | 当前 dense half/BF16 的已表示形状及同步协议 | 其余 dtype/形状与完整 ISA 对应 |
 
 不支持的指令或协议明确拒绝；拒绝只能说明支持边界清晰，不能自动证明完整覆盖。所有具体 Kernel 的支持范围由自己的源码、Pre/Post 和最终证书约束。
+
+普通 ld/st 已表示形式接受状态空间在前的规范示例拼写，并与已有语义限定符在前的拼写使用相同指令；形式、属性保留及模块边界见 [MEMORY_SOURCE_FORMS](MEMORY_SOURCE_FORMS.md)。这不增加 sink/b128/packed 或未表示限定符的支持声明。
+
+Bit-sized mov 的宽度匹配复制保留符号浮点值的格式与数值；普通寄存器复制、32位规则对应及实际源码检查见 [MACHINE_MOVES](MACHINE_MOVES.md)。任意数值位重解释与普通 raw 内存视图仍属单独的未完成项。

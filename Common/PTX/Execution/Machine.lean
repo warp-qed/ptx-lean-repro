@@ -206,11 +206,19 @@ def real (format : FloatFormat) : Scalar → Except MachineFault ℝ
 def requireType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
   if type.accepts value then .ok value else .error .operandType
 
-/-- Raw 32-bit register moves transport bitvectors or 32-bit reals cleanly. -/
+/-- A bit-sized move copies a width-matched symbolic float without
+interpreting its bits numerically. Integer instruction types retain their
+existing checks. Packed half words follow the existing raw-value rules. -/
+def moveTypeAccepts (type : ScalarType) (value : Scalar) : Prop :=
+  match type,value with
+  | .raw width,.real format _ => width.bytes=format.bytes
+  | _,_ => type.accepts value
+
+instance (type : ScalarType) (value : Scalar) : Decidable (moveTypeAccepts type value) := by
+  cases type <;> cases value <;> simp only [moveTypeAccepts] <;> infer_instance
+
 def requireMoveType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
-  match type with
-  | .raw .w32 => if shuffleWord value then .ok value else .error .operandType
-  | _ => requireType type value
+  if moveTypeAccepts type value then .ok value else .error .operandType
 
 def chooseInteger (s : MachineState) (oracle : Oracle) {width : Nat} :
     IntegerOutcome width → Except MachineFault (BitVec width × MachineState)

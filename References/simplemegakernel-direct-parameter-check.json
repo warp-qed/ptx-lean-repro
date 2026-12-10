@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-10T21:33:03.131650+00:00",
+  "verified_at_utc": "2026-12-10T23:47:01.567346+00:00",
   "kernel": "SimpleMegakernel",
   "entry": "Kernels/SimpleMegakernel/Proof.lean",
   "conclusions": {
@@ -47,7 +47,7 @@
     "Common/PTX/Events/Event.lean": "4129b7669efa5b397c8449f7a1c43445bff009c670dad1e801bba47d270dfc01",
     "Common/PTX/Execution/Execution.lean": "ad120321287dbe0b60ebf9f0287b22bba44795c3da00b2e91bd8091b390d4f2d",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
-    "Common/PTX/Execution/Machine.lean": "544ef0732b168b39d58d443b8730e59f1117f91c6805e80485b47797e09a29a7",
+    "Common/PTX/Execution/Machine.lean": "a27354c75cbbd3e66899e8f28a068187485d2ce03e449c2a5e656a3b85d6e356",
     "Common/PTX/Execution/RegisterAccess.lean": "d8dafb59e6d67e2c266d7d244c315c2699c4f1aa8dcbb5034f91672d3234a5e9",
     "Common/PTX/Execution/RegisterMemory.lean": "d1c1505bd52c0b383c515de7fe37aae066ccb25597deb540ed2288749e706e5f",
     "Common/PTX/Execution/Unified.lean": "6151650f41df0c1529d9b4291ee2d269beea8f887fff544cff879d02b40d65a2",
@@ -165,7 +165,7 @@
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
     "Frontend/MBarrier.lean": "9732f8a8d392bc5d681a5863e010b4100b673370a9fab7afcc7320f9ba58115d",
     "Frontend/Matrix.lean": "550d3fbd92e359440dd2368969f30ea88ee391dc363bee484e7cc0b1a5dd6343",
-    "Frontend/Memory.lean": "02fce894e39769145bf548b60c00b5535ce0736567c2424fc2775756a016c266",
+    "Frontend/Memory.lean": "d129cee021c09dcb18f464cbe93f95e811a87c72f9c1963de744a3c867508bb5",
     "Frontend/Operands.lean": "3c97adeca955071ca468c7b1886ab405e81195cbdefd597f5b232e0bebbb95e7",
     "Frontend/Parameters.lean": "709f76f763a7d9fbdc7115059f5f08af5e3fd933563219a1083e56e76e9946a9",
     "Frontend/Predicate.lean": "c12e5957280ba3bffc50c94114fbf7688456e9402db58005af11f4bf6965a02d",
@@ -200,6 +200,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-10T21:33:03.131650+00:00",
-  "current_source_check": "All listed Lean entry dependency unions are included in the successful current project Audit;source identity does not certify full paper/native semantics."
+  "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
+  "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

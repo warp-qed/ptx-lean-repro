@@ -2079,7 +2079,7 @@
         "Common.PTX.Events.Event",
         "Common.Functions"
       ],
-      "source_sha256": "544ef0732b168b39d58d443b8730e59f1117f91c6805e80485b47797e09a29a7",
+      "source_sha256": "a27354c75cbbd3e66899e8f28a068187485d2ce03e449c2a5e656a3b85d6e356",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -5737,7 +5737,7 @@
         "Frontend.Predicate",
         "Frontend.AddressConversion"
       ],
-      "source_sha256": "02fce894e39769145bf548b60c00b5535ce0736567c2424fc2775756a016c266",
+      "source_sha256": "d129cee021c09dcb18f464cbe93f95e811a87c72f9c1963de744a3c867508bb5",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -17820,6 +17820,8 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.OpaqueWordMove.Proof",
+        "Tests.Frontend.MemoryQualifierOrder",
         "Tests.MemoryModel.BarrierExitCount",
         "Tests.MemoryModel.BarrierNamedCohort",
         "Tests.Execution.SequentialContext",
@@ -17945,7 +17947,7 @@
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "f846842c24df2c7768d98e76ee9e14b18b90aa0400f0dbe105473239287915f0",
+      "source_sha256": "6eb0d2df05b22c9b6dfd4add08f2cf69aeeb79e9ca2b51af7f14589c0ae40f92",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18246,6 +18248,27 @@
         "Common.Proof.Execution.Collectives.LdMatrixDataRules"
       ],
       "source_sha256": "9fd194224d656072db88ba1a596854a5a5c6117e4fc0f41518c9a7adedfa8d07",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.OpaqueWordMove.Proof",
+      "path": "Tests/Execution/OpaqueWordMove/Proof.lean",
+      "imports": [
+        "Frontend.Module",
+        "Tests.Execution.OpaqueWordMove.Source"
+      ],
+      "source_sha256": "25e4bc356f68031a9818b54bcee3d3b976faa32ffffcb252c488255de024d5a4",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.OpaqueWordMove.Source",
+      "path": "Tests/Execution/OpaqueWordMove/Source.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "38580a0ed43626f629a62eb73ec381f9aabd5f4807801f2542de50a1e06106b1",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18605,6 +18628,16 @@
         "Frontend.Memory"
       ],
       "source_sha256": "41361e8c6cdead423c9cb9a3f131896dbacba3db7c76cdc2852697e4912079b3",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.MemoryQualifierOrder",
+      "path": "Tests/Frontend/MemoryQualifierOrder.lean",
+      "imports": [
+        "Frontend"
+      ],
+      "source_sha256": "f4be8d32289fdd478ed0dd8d6e973ee880a867bc679eae3dfd341cb0af06d012",
       "layer": "test",
       "runtime_root_reachable": false
     },

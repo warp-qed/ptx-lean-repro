@@ -42,6 +42,10 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 
 [CTABarrier](Frontend/CTABarrier.lean)检查实际源码解码及整个模块的 `.cta` PTX7.7/7.8 边界，确认不可达形式也受检查、不带 `.cta` 的 sync 保留支持；另外区分逐指令能力门限与完整源码接口的现代目标下限。它不证明所有 barrier 协议或硬件行为，范围见 [CTA barrier](../Docs/CTA_BARRIERS.md)。
 
+[MemoryQualifierOrder](Frontend/MemoryQualifierOrder.lean) 对任意环境/操作数比较普通 ld/st 两种限定符顺序的完整解码结果，并检查真实模块准入、非法方向/空间/scope 与 local volatile 的版本边界；它不构造完整执行候选。文件和证明范围见 [普通访存源码](../Docs/MEMORY_SOURCE_FORMS.md)。
+
+[OpaqueWordMove](Execution/OpaqueWordMove/README.md) 从实际 PTX 及固定导出 AST 检查 f64 经 b64 寄存器复制后的值、退出与零查询；另量化任意格式/字宽的真实寄存器复制，检查32位 shuffle 对应及宽度错误拒绝。它不构造完整 Consistent 候选；范围见 [MACHINE_MOVES](../Docs/MACHINE_MOVES.md)。
+
 [BarrierExitCount](MemoryModel/BarrierExitCount.lean) 检查32线程具体协议图：一名实际到达者和31名已退出者满足全部 CTA barrier 字段；只计实际 arrival 的条件则拒绝该例。它不构造完整解释器的 Consistent/Complete 候选，范围及未认证协议见 [CTA barrier](../Docs/CTA_BARRIERS.md)。
 
 [BarrierNamedCohort](MemoryModel/BarrierNamedCohort.lean) 以实际64线程身份及固定代际的协议图，分别检查计数冲突、返回者所在 warp 未就绪和同代实际到达者超过计数。它不把某个代际匹配的拒绝解释为整个程序无合法执行；检查状态见 validation.json。

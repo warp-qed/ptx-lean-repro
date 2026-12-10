@@ -3,6 +3,42 @@
   "scope": "Representative classification of existing checked tests; not an exhaustive coverage certificate",
   "entries": [
     {
+      "kind": "Regression",
+      "source": "Tests/Execution/OpaqueWordMove/Proof.lean",
+      "theorem": "source_copy_keeps_literal",
+      "scope": "Actual registered PTX and parser AST through whole-module admission and common run;the f64 literal survives a b64 register copy;exit and zero-query proved separately;not a full Consistent candidate"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/OpaqueWordMove/Proof.lean",
+      "theorem": "different_word_width_rejected",
+      "scope": "Arbitrary modeled word width,float format and value;bit-sized move rejects mismatched byte widths rather than converting the numerical representation"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Frontend/MemoryQualifierOrder.lean",
+      "theorem": "state_first_relaxed_load",
+      "scope": "Equal complete Opcode decoding for arbitrary operand environments and operands; no new evaluator or complete execution candidate"
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Frontend/MemoryQualifierOrder.lean",
+      "theorem": "checked_module_accepts_normative_spelling",
+      "scope": "Actual checked source module with state-first relaxed global load at the connected PTX6.0/sm70 baseline"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/MemoryQualifierOrder.lean",
+      "theorem": "illegal_qualifiers_still_rejected",
+      "scope": "Decoder rejection of release loads, acquire stores, strong parameter loads, unknown scopes and unimplemented qualifiers"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/MemoryQualifierOrder.lean",
+      "theorem": "checked_module_keeps_local_volatile_version_boundary",
+      "scope": "Actual checked modules retain PTX9.0/9.1 local volatile boundary, including unreachable instructions"
+    },
+    {
       "kind": "Allowed",
       "source": "Tests/MemoryModel/OrdinarySpaces.lean",
       "theorem": "weak_constant_load_remains_allowed",
@@ -575,6 +611,11 @@
   ],
   "complete_litmus_coverage_certified": false,
   "source_fixtures": [
+    {
+      "ptx": "Tests/Execution/OpaqueWordMove/kernel.ptx",
+      "syntax": "Tests/Execution/OpaqueWordMove/Source.lean",
+      "namespace": "PTX.Tests.OpaqueWordMoveSource"
+    },
     {
       "ptx": "Tests/Execution/StoreBuffering/kernel.ptx",
       "syntax": "Tests/Execution/StoreBuffering/Source.lean",

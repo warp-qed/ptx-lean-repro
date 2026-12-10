@@ -44,3 +44,5 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 | [OperandRegisterTypes.lean](OperandRegisterTypes.lean)、[ScalarRegisterTypes.lean](ScalarRegisterTypes.lean)、[MemoryRegisterTypes.lean](MemoryRegisterTypes.lean)、[CollectiveRegisterTypes.lean](CollectiveRegisterTypes.lean)、[ProtocolRegisterTypes.lean](ProtocolRegisterTypes.lean) | 检查操作数与寄存器类型；把类型信息交给统一指令准入。 |
 
 建议阅读顺序：export_source.py → Entry/Module → 对应指令解码文件 → Launch；查看源对应的实际证明时回到各 Kernel 的 SourceProof/SourceLaunchProof。
+
+普通 ld/st 的状态空间在前与语义限定符在前的拼写共用 Memory.lean 的属性检查；例如 ld.global.relaxed.gpu.u32 与 ld.relaxed.gpu.global.u32 得到相同指令。任意环境/操作数下的解码对应、完整模块及拒绝边界见 [MEMORY_SOURCE_FORMS](../Docs/MEMORY_SOURCE_FORMS.md)。

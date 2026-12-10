@@ -1,3 +1,5 @@
+import Tests.Execution.OpaqueWordMove.Proof
+import Tests.Frontend.MemoryQualifierOrder
 import Tests.MemoryModel.BarrierExitCount
 import Tests.MemoryModel.BarrierNamedCohort
 import Tests.Execution.SequentialContext

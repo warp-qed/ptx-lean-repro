@@ -45,8 +45,20 @@ def ordinaryQualifiers (isLoad : Bool) (tokens : List String) :
     | ["volatile"] => pure (.volatile,none,.generic)
     | ["weak",space] => pure (.weak,none,← sourceAddressSpace space)
     | ["volatile",space] => pure (.volatile,none,← sourceAddressSpace space)
+    | [space,"weak"] => pure (.weak,none,← sourceAddressSpace space)
+    | [space,"volatile"] => pure (.volatile,none,← sourceAddressSpace space)
     | [space] => pure (.weak,none,← sourceAddressSpace space)
     | [sem,scope] => pure (← ordinarySemantics isLoad sem,some (← sourceScope scope),.generic)
+    -- State-first spellings occur in the normative ld/st examples. Retain
+    -- every token and apply the same semantics, scope and space checks.
+    | [space,"relaxed",scope] =>
+        pure (.relaxed,some (← sourceScope scope),← sourceAddressSpace space)
+    | [space,"acquire",scope] =>
+        pure (← ordinarySemantics isLoad "acquire",some (← sourceScope scope),
+          ← sourceAddressSpace space)
+    | [space,"release",scope] =>
+        pure (← ordinarySemantics isLoad "release",some (← sourceScope scope),
+          ← sourceAddressSpace space)
     | [sem,scope,space] =>
         pure (← ordinarySemantics isLoad sem,some (← sourceScope scope),← sourceAddressSpace space)
     | _ => throw "unsupported ordinary memory qualifiers"

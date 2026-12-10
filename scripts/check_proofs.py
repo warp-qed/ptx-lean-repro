@@ -140,7 +140,7 @@ def main() -> None:
                 previous.unlink()
             print("Checking " + str(relative), flush=True)
             check_process(
-                ["lean", "-j1", "--root=" + str(ROOT), "-o", str(output), str(relative)],
+                ["lean", "-j2", "--root=" + str(ROOT), "-o", str(output), str(relative)],
                 environment)
             if not output.is_file() or output.is_symlink():
                 raise SystemExit("Lean did not produce a fresh proof module for " + str(relative))
@@ -154,7 +154,7 @@ def main() -> None:
                 "import Lean\n" + imports + "\n" +
                 (ROOT / "scripts/axiom_audit_suffix.lean").read_text()
             )
-            check_process(["lean", "-j1", "--stdin"], environment, audit_source)
+            check_process(["lean", "-j2", "--stdin"], environment, audit_source)
 
     print(f"Model foundation audit and all {len(proofs)} kernel proof files checked by Lean.", flush=True)
 

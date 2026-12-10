@@ -4,6 +4,10 @@
 
 普通向量的未指定分量顺序与线程内 po 的对应见 [VECTOR_ORDERING](VECTOR_ORDERING.md)：任意时间先后枚举可由 rank 表示，实际 load/store 的分量 po 恰为所选 rank 次序。顺序回答可独立替换，普通数据答案及固定参数输入保持；不声称任意换序保留 Consistent。
 
+普通 ld/st 同时接入规范示例的状态空间在前拼写及已有语义限定符在前拼写；任意环境/操作数下的完整解码结果相同，全部属性和非法形式检查保持，见 [MEMORY_SOURCE_FORMS](MEMORY_SOURCE_FORMS.md)。这只补源码形式，不提高指令执行或完整 ISA 认证等级。
+
+Bit-sized mov 对宽度匹配的符号浮点值保留格式和值；实际寄存器复制、32位 shuffle 对应以及源码级退出/值保持见 [MACHINE_MOVES](MACHINE_MOVES.md)。这不提供任意浮点/整数位重解释或新的数值舍入语义。
+
 论文§5.1的目标是81个固定限定符形式，作者未公开逐项清单；本页不以构造器数量冒充一一覆盖。tcgen05与cluster级分布式共享内存等属于论文列出的未来扩展。
 
 所有指令最终使用 [Unified](../Common/PTX/Execution/Unified.lean) 的同一解释器；[Admission](../Common/PTX/Syntax/Admission.lean) 检查完整程序，包括不可达指令。组件存在、通过统一准入、满足全部协议、完成 Kernel 证书是四个不同阶段。实际检查日期见 validation.json。

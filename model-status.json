@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+      "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "ScalarMatmul_native_input_integrated",
+  "development_phase": "opaque_word_moves_and_source_forms_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T21:33:03.131650+00:00",
+  "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel,Elementwise and ScalarMatmul.ScalarMatmul preserves all3 original entry closures and adds a native Certificate;arbitrary M/N/K,zero dimensions and K=0 are retained.Normal and K=0 native Pre examples are independent of correctness/nonvacuity.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
+  "current_development_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations,actual common MoE SAME22 joint certificate and4 native input Kernel bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Bit-sized mov preserves width-matched symbolic floating values;generic actual-register copying,32-bit shuffle correspondence,and registered PTX value/exit/zero-query checks passed.Ordinary ld/st state-first qualifiers decode to the same original instructions for arbitrary operand environments/operands;module and rejection boundaries checked.Kernel PTX/Pre/Post,22 constraints,parameter direct reads and async protocols unchanged.Successful artifacts reused only with exact transitive source identity;no cold full replay or full paper/ISA/native/hardware certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3215,5 +3215,47 @@
     "native_representation_domain": "Finite binary32 input abstraction;original arbitrary real-valued matrix proof domain retained.",
     "actual_driver_allocator_abi_certified": false,
     "ieee_arithmetic_certified": false
+  },
+  "ordinary_memory_source_forms": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "implementation": "Frontend/Memory.lean",
+    "entry": "Tests/Frontend/MemoryQualifierOrder.lean",
+    "documentation": "Docs/MEMORY_SOURCE_FORMS.md",
+    "universal_decode_equalities": [
+      "state_first_relaxed_load",
+      "state_first_acquire_load",
+      "state_first_release_store",
+      "state_first_volatile",
+      "state_first_vector_load"
+    ],
+    "scope": "Arbitrary operand environments/operands for listed complete Opcode decode equalities;checked whole modules retain local volatile PTX9.0/9.1 boundary including unreachable code.Illegal direction,state space,scope and unknown qualifiers remain rejected.",
+    "public_runtime_semantics_changed": false,
+    "original_kernel_pre_post_changed": false,
+    "full_ISA_or_hardware_certification": false
+  },
+  "opaque_word_moves": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "implementation": "Common/PTX/Execution/Machine.lean",
+    "definition": "PTX.Model.MachineState.moveTypeAccepts",
+    "entry": "Tests/Execution/OpaqueWordMove/Proof.lean",
+    "ptx": "Tests/Execution/OpaqueWordMove/kernel.ptx",
+    "source_ast": "Tests/Execution/OpaqueWordMove/Source.lean",
+    "documentation": "Docs/MACHINE_MOVES.md",
+    "actual_register_copy": "scalar_word_move_copies_actual_register",
+    "word32_shuffle_equivalence": "word32_matches_shuffle_word",
+    "source_conclusions": [
+      "source_copy_reaches_exit",
+      "source_copy_keeps_literal",
+      "source_copy_uses_no_oracle"
+    ],
+    "scope": "Arbitrary modeled formats/values and matching bit-sized word widths;actual scalar copy quantified over state,geometry,thread,profile and Oracle.Registered parser AST enters checked source module and common run.Mismatched widths rejected.No integer-bit interpretation of real numbers is introduced.",
+    "public_runtime_semantics_changed": true,
+    "original_kernel_pre_post_changed": false,
+    "ordinary_data_oracle_changed": false,
+    "candidate_constraints_changed": false,
+    "asynchronous_protocols_changed": false,
+    "full_ISA_or_numeric_certification": false
   }
 }

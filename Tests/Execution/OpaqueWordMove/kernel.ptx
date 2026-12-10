@@ -1,0 +1,15 @@
+.version 7.0
+.target sm_80
+.address_size 64
+
+.visible .entry float_word_copy()
+{
+    .reg .f64 %fd0;
+    .reg .b64 %rd0;
+    .reg .f64 %fd1;
+
+    mov.f64 %fd0, 0d3FF0000000000000;
+    mov.b64 %rd0, %fd0;
+    mov.f64 %fd1, %rd0;
+    ret;
+}
