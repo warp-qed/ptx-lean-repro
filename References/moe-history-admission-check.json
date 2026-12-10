@@ -1,6 +1,6 @@
 {
   "checked": true,
-  "checked_at_utc": "2026-12-10T19:51:39.073973+00:00",
+  "checked_at_utc": "2026-12-10T21:08:41.603412+00:00",
   "entries": [
     "Kernels/MoEPipeline/HistoryResourcePlan.lean",
     "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",

@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "ordinary_vector_ordering_correspondence_integrated",
+  "development_phase": "Elementwise_native_input_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T20:25:35.391808+00:00",
+  "checked_at_utc": "2026-12-10T21:08:41.603412+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2907,7 +2907,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 248
+    "shared_proof_modules": 249
   },
   "public_documentation": {
     "status": "passed_structure_and_link_check",
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification.",
+  "current_development_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel and Elementwise;Elementwise handles arbitrary array length including zero,and derives its original Pre from actual finite binary32 bytes.Ordinary vector permutation realizability and actual po correspondence retained.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3171,5 +3171,24 @@
     "consistency_invariance_under_reordering_claimed": false,
     "new_instruction_forms_added": false,
     "hardware_inclusion_certified": false
-  }
+  },
+  "elementwise_native_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "entry": "Kernels/Elementwise/Certificate.lean",
+    "source_parameters": "Kernels/Elementwise/NativeInputProof.lean",
+    "source_device_inputs": "Kernels/Elementwise/NativeMemoryProof.lean",
+    "common_input_normalization": "Frontend/NativeFloatBufferRules.lean",
+    "original_pre_from_actual_bytes": "Elementwise.NativeMemory.original_pre_from_native_inputs",
+    "native_source_launch": "Elementwise.NativeMemory.native_source_launch",
+    "native_correctness_and_joint_nonvacuity": "Elementwise.NativeMemory.native_correctness_and_nonvacuity",
+    "native_pre_satisfiable": "Elementwise.NativeMemory.native_pre_satisfiable",
+    "scope": "Arbitrary original valid launch/layout,finite binary32 alpha/beta and arbitrary-length finite binary32 X including N=0;actual host/device bytes derive the original Pre and use the same interpreter,Consistent,Complete and Observer.Unprovided bytes retain arbitrary base.",
+    "original_kernel_pre_post_changed": false,
+    "ordinary_data_oracle_changed": false,
+    "native_representation_domain": "Finite binary32 input abstraction;original real-valued Kernel proof domain retained.",
+    "actual_driver_allocator_abi_certified": false,
+    "ieee_arithmetic_certified": false
+  },
+  "native_input_certificates_revalidation_pending": false
 }

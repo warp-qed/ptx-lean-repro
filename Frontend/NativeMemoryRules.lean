@@ -86,8 +86,8 @@ theorem nativeGlobalInputWrites_sound (memory : MemoryEnvironment) (device : Nat
   · cases success
 
 /-- Unique physical keys make every accepted supplied byte unambiguous. -/
-theorem find_native_input_write
-    (writes : List (PhysicalByte × SymbolicByte)) (byte : PhysicalByte) (value : SymbolicByte)
+theorem find_native_input_write {Key Value : Type} [BEq Key] [LawfulBEq Key]
+    (writes : List (Key × Value)) (byte : Key) (value : Value)
     (distinct : (writes.map Prod.fst).Nodup) (member : (byte,value)∈writes) :
     writes.find? (fun item=>item.1==byte)=some (byte,value) := by
   induction writes with

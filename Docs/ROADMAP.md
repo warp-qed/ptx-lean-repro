@@ -13,7 +13,7 @@
 1. **共同历史的初始化和分配生命周期。** 每个历史事件已保留所属启动的地址映射；分配生命周期、出生初始化及公共图组件见 SEQUENTIAL_INITIALIZATION。源准入已明确所有者、私有/持久生命周期、持久地址身份和真实 Observer 交接；实际 MoE 的九缓冲区 arena、各启动参数区及真实交接已推出全部源准入和统一流 Admitted；真实 allocator / relocation 的原生来源仍待建立。初始化遵循 ISA 的假想 W0，不用普通 store 代替；不能通过加强原 Kernel Pre 掩盖缺口。
 2. **共同历史整合与通用扩展。** 固定布局 MoEPipeline 已在同一共同图完成原 InitialSpec 下的全称正确性、同候选全部22项/Consistent/Complete、逐 Pre 联合非空洞性及原 Pre 可满足性。新增共同图证书、原10 Kernel 及原阶段证书已与当前公共模型整合重验；后续推进真实 allocator/relocation 和其他必要历史。保留原 mixed-size/taint 保护、原 PTX/Pre/Post 与全部异步协议；可变 global tensor-map 在完整协议完成前继续明确拒绝。
 3. **论文必要机制的独立语义审核。** 继续 cause、race/taint、范围受限发布、访问分解、指令形式、限定符和目标条件的核对。现有局部等价、16位规范化、WGMMA 坐标/相位证明不代替完整机器行为包含关系、producer 布局或真实精度认证。
-4. **原生入口和描述符。** TwoThreadAdd 与 SimpleMegakernel 已有从实际参数/设备字节推导原 Pre 的闭环；其余 Kernel、relocation、窗口元数据、constant-bank、任意位重解释、原生 tensor-map 编码及设备更新仍需接入。
+4. **原生入口和描述符。** TwoThreadAdd、SimpleMegakernel 与 Elementwise 已有从实际参数/设备字节推导原 Pre 的闭环；Elementwise 覆盖实际有限浮点参数和任意长度 X 输入，包括空数组。其余 Kernel、relocation、窗口元数据、constant-bank、任意位重解释、原生 tensor-map 编码及设备更新仍需接入。
 5. **模型可靠后推进证明自动化和成本基准。** 共享引理按实际依赖补充。保留全部异步实现、证明和测试；只因核心错误、必要协议或实际阶段依赖扩充。
 
 每一步都要给出真实源码、量化范围、相关检查和明确剩余义务。不能以新增定理或文件数量替代接入程度和端到端验证。

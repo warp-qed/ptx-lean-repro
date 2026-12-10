@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_unified_model_vector_ordering",
+  "status": "passed_current_unified_model_native_Elementwise",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-10T20:25:35.391808+00:00",
-  "checked_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification.",
+  "checked_at_utc": "2026-12-10T21:08:41.603412+00:00",
+  "checked_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel and Elementwise;Elementwise handles arbitrary array length including zero,and derives its original Pre from actual finite binary32 bytes.Ordinary vector permutation realizability and actual po correspondence retained.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification.",
+  "current_development_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel and Elementwise;Elementwise handles arbitrary array length including zero,and derives its original Pre from actual finite binary32 bytes.Ordinary vector permutation realizability and actual po correspondence retained.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -753,6 +753,7 @@
     "Common/Proof/Relations/WriteonlyRaceRules.lean": "6b82d5c4f8cfb6c60e53b84391f030b49dbc520bd6203f732576209387e69554",
     "Common/Proof/Values/BitVectorPerturbation.lean": "6e5f1e42f8a76b40b48d8889c11c48dfd1dddb91093a20c73418cd2d35258d49",
     "Common/Proof/Values/CodecSizeRules.lean": "c29b0c9058fbdbeeb0d1985f4114a794cb0f4b0477e55edc7b3ab6f74dc6aa58",
+    "Common/Proof/Values/ContiguousArrayRules.lean": "ad939bb9869bfbe5531bd136ea7d2d5346b9ad2936a27afc850f9dc9e994b805",
     "Common/Proof/Values/FiniteRealSumRules.lean": "23386dae54e333e71e7c8d95223a61f8b14eadd9d19351b8c1722ebcf97fad48",
     "Common/Proof/Values/FiniteRules.lean": "5167d578f76158a988cbec9e26cd9145dc4ee96a4289040bf6f08956b999bf96",
     "Common/Proof/Values/Integer16FrameRules.lean": "96665971317857a200a20ba4d488da01787add9e0628b8f0a14cd218bf3a8cc2",
@@ -789,11 +790,12 @@
     "Frontend/ModuleFeatures.lean": "6fa6e4f684aef705be36e56ba98f9f3809309f97105bec8cf0a91aa85f071d3c",
     "Frontend/ModuleHeader.lean": "b61386b7c3a9122d119633107cb6d5d1d73ae07d95c7dec3a3836f4f4146d21f",
     "Frontend/ModuleInitialization.lean": "5a39eecb4a9609e8618ed9c9f3e274fa60d2a57d0d7bf9049ab9d2398189a56c",
+    "Frontend/NativeFloatBufferRules.lean": "011cd94bee92c3d1a291d284c0e521a9cb8e6b2fc8541d2d51cccd69c642174b",
     "Frontend/NativeGenericLaunch.lean": "9177f23bb19382801c4b7cb69794a38915f593ec08111e30900347c7136ccc31",
     "Frontend/NativeGenericMemory.lean": "2692558a37ba54dc2b5833a89a2b08dd0911414360750f7ce420c25dc521efca",
     "Frontend/NativeLaunch.lean": "b64db5845d6669355322b9685aa8586a4d22ab86ebb91317223a108977f49116",
     "Frontend/NativeMemory.lean": "a6d5facbac0233594b6870feb1e8ecb971162692115cb0d61a070ef4df3211f1",
-    "Frontend/NativeMemoryRules.lean": "8ba53b2eed2982a421dcb4c4747d1a4f2b2ff0836b7cea2f61c76bf5c3d3d428",
+    "Frontend/NativeMemoryRules.lean": "c57c5643096c3918b644c7a872f6ac9ae93202e461bde3a6c28dbcb4d9103f70",
     "Frontend/NativeParameters.lean": "2073325af47f383cb84af8a242cd115b61c68d9705d5a093a0d307a6c0ea1afc",
     "Frontend/OperandRegisterTypes.lean": "85d044c80aaa7da3cf7502141e7073e10fb22fc04823d8c0373a94cbf09fca36",
     "Frontend/Operands.lean": "3c97adeca955071ca468c7b1886ab405e81195cbdefd597f5b232e0bebbb95e7",
@@ -1096,12 +1098,14 @@
     "Kernels/AmpereTiledMatmul/WitnessWritePhysicalProof.lean": "d9faf18cfe02050b7fe183f6eedc5abcc81fd31efbbd9667fde9f2c2b14f11b5",
     "Kernels/AmpereTiledMatmul/WitnessWriteRaceProof.lean": "93a6f41d8db9f3296a886fb5b096e78db4d71da4510d3eef506e4a4b5ef5dc36",
     "Kernels/AmpereTiledMatmul/WriteSpacesProof.lean": "9c8a1715e4f79b78c60ec165b7d81e3ba613f3e963043b1333424fba4d91f567",
-    "Kernels/Elementwise/Certificate.lean": "4d40b50a3853dd02c4f1fc27a215253b1597c8e1def71bb22ee8f1cdd967bf1e",
+    "Kernels/Elementwise/Certificate.lean": "ad0cc2a3bfab1c86d77540192b275443eb0e72f5b72d2f35d3cc55e837b41265",
     "Kernels/Elementwise/CorrectnessProof.lean": "777632d34df27afe89ac89a3564da3980d24a65aff5f7aaf1ab9759670a30224",
     "Kernels/Elementwise/DirectParameterProof.lean": "f7b8f7b6aceb286fb4a0bca84219e4179aee1bee4748dc0911e8ff410b8bb37e",
     "Kernels/Elementwise/Kernel.lean": "ebd4034ee4b5338c60e0949655148fa4a50dc89c2b8ae6c11dfcec8e1e7882ec",
     "Kernels/Elementwise/LaunchArgumentsProof.lean": "09588fe169e38a33e8a984f929c4c53137a5d2a762e633445d44e3154a444838",
     "Kernels/Elementwise/ModuleAdmissionProof.lean": "5ed63a6a26f6e4c49ecb9c173f90c1eadf07a50390f7d1f04b2e178dec56a71c",
+    "Kernels/Elementwise/NativeInputProof.lean": "f089bf93ae58f718406d82370fee8412de85c1f741edc9dd088110ed2e0635ae",
+    "Kernels/Elementwise/NativeMemoryProof.lean": "0d9e35679ff455c2a33de49c557e67652719d2270675cfed9007aaf08cf03e8c",
     "Kernels/Elementwise/NonvacuityProof.lean": "e73bd9e53518894c85fab030574b746bed55ebb6466348a61f5f61a756d3bd4a",
     "Kernels/Elementwise/Proof.lean": "aa2d2303ef04e51e987700d63bb3c82e8c20a71d70ddebd632c374465cb5c038",
     "Kernels/Elementwise/Ptx.lean": "f45d04429243dee9f5fc767c5888e91223f19fd3681825221b45726596d574fb",
@@ -2037,7 +2041,7 @@
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "d46552ce489b343a86cd563935838c4a400a18fd869c5fb29cb21c6efe943d6d",
     "Tests/MemoryModel/WgmmaRegisters.lean": "4bf35e395c1acbf9ee50709d02585d67722e24a9bf74740f5d43df05870e1290"
   },
-  "project_theorems_axiom_audited": 27205,
+  "project_theorems_axiom_audited": 27308,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2053,7 +2057,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 248
+    "shared_proof_modules": 249
   },
   "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete.",
   "cta_named_cohort_protocols": {
@@ -2104,5 +2108,24 @@
     "consistency_invariance_under_reordering_claimed": false,
     "new_instruction_forms_added": false,
     "hardware_inclusion_certified": false
-  }
+  },
+  "elementwise_native_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "entry": "Kernels/Elementwise/Certificate.lean",
+    "source_parameters": "Kernels/Elementwise/NativeInputProof.lean",
+    "source_device_inputs": "Kernels/Elementwise/NativeMemoryProof.lean",
+    "common_input_normalization": "Frontend/NativeFloatBufferRules.lean",
+    "original_pre_from_actual_bytes": "Elementwise.NativeMemory.original_pre_from_native_inputs",
+    "native_source_launch": "Elementwise.NativeMemory.native_source_launch",
+    "native_correctness_and_joint_nonvacuity": "Elementwise.NativeMemory.native_correctness_and_nonvacuity",
+    "native_pre_satisfiable": "Elementwise.NativeMemory.native_pre_satisfiable",
+    "scope": "Arbitrary original valid launch/layout,finite binary32 alpha/beta and arbitrary-length finite binary32 X including N=0;actual host/device bytes derive the original Pre and use the same interpreter,Consistent,Complete and Observer.Unprovided bytes retain arbitrary base.",
+    "original_kernel_pre_post_changed": false,
+    "ordinary_data_oracle_changed": false,
+    "native_representation_domain": "Finite binary32 input abstraction;original real-valued Kernel proof domain retained.",
+    "actual_driver_allocator_abi_certified": false,
+    "ieee_arithmetic_certified": false
+  },
+  "native_input_certificates_revalidation_pending": false
 }

@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-10T20:25:35.391808+00:00",
+  "checked_at_utc": "2026-12-10T21:08:41.603412+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification."
+  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel and Elementwise;Elementwise handles arbitrary array length including zero,and derives its original Pre from actual finite binary32 bytes.Ordinary vector permutation realizability and actual po correspondence retained.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification."
 }

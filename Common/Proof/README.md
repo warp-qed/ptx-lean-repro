@@ -321,6 +321,7 @@
 | --- | --- | --- |
 | [BitVectorPerturbation.lean](Values/BitVectorPerturbation.lean) | 向量访存：位向量扰动的通用推导 | `xor_low_seven_change`、`add_relative_xor_eq_change`、`nat_and_eq_of_same_low` |
 | [CodecSizeRules.lean](Values/CodecSizeRules.lean) | 编解码长度的通用推导 | `encodeBitScalar_size`、`encodeRawScalar_size`、`encodeMemoryValue_memoryBytes` |
+| [ContiguousArrayRules.lean](Values/ContiguousArrayRules.lean) | 基础性质的通用推导 | `finRange_values`、`finRange_flatMap_offsets`、`finRange_flatMap_uniform_length` |
 | [FiniteRealSumRules.lean](Values/FiniteRealSumRules.lean) | 实数：有限和、有限值的通用推导 | `realFinSum_eq_sum`、`realFinSum_eq_sum_range` |
 | [FiniteRules.lean](Values/FiniteRules.lean) | 有限值的通用推导 | `traverseFin_success`、`traverseFin_of_success` |
 | [Integer16FrameRules.lean](Values/Integer16FrameRules.lean) | 16 位整数：未修改部分保持的通用推导 | `input_bind_success`、`writeInputValue_frame`、`writeIntegerResult_frame` |

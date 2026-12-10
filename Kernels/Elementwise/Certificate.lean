@@ -1,6 +1,9 @@
 import Kernels.Elementwise.NonvacuityProof
+import Kernels.Elementwise.NativeMemoryProof
 
 #print axioms Elementwise.universal_correctness
 #print axioms Elementwise.joint_nonvacuity
 #print axioms Elementwise.correctness_and_nonvacuity
 #print axioms Elementwise.pre_satisfiable
+#print axioms Elementwise.NativeMemory.native_correctness_and_nonvacuity
+#print axioms Elementwise.NativeMemory.native_pre_satisfiable

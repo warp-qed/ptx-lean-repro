@@ -64,11 +64,19 @@ checkNativeGenericGlobalBuffer 检查 generic 地址宽度，并对本次启动�
 
 [NativeInputProof](../Kernels/SimpleMegakernel/NativeInputProof.lean) 将 counter/x/y 的三个64位指针的24个实际 host 字节，经同一公共参数接口接到原参数映像与源启动。[NativeMemoryProof](../Kernels/SimpleMegakernel/NativeMemoryProof.lean) 再将设备 counter 的四个初始零字节通过原 global layout 写入 I，未提供的 x/y 及其他字节保持任意 base。noWrap/aligned/disjoint 沿用原分配条件，原参数字节与 counterZero 从实际输入构造推导；没有预设 ticket、最终输出或正确 Oracle。
 
-该入口得到同一原 kernel，复用原全称正确性与同候选 Consistent/Complete，并独立给出合法布局的 Pre 实例。专项证据见 [native memory 记录](../References/simplemegakernel-native-memory-check.json)。参数加设备字节桥现覆盖 TwoThreadAdd 与 SimpleMegakernel；不认证驱动分配来源，也不把其余 Kernel 算作已迁移原生入口。整合状态仍以 validation.json 为准。
+该入口得到同一原 kernel，复用原全称正确性与同候选 Consistent/Complete，并独立给出合法布局的 Pre 实例。专项证据见 [native memory 记录](../References/simplemegakernel-native-memory-check.json)。它不认证驱动分配来源。整合状态仍以 validation.json 为准。
+
+## Elementwise 的实际浮点参数与设备输入
+
+[NativeInputProof](../Kernels/Elementwise/NativeInputProof.lean) 将原五个参数的28字节 host buffer 接到同一源码启动；X/Y/N 保持实际位模式，alpha/beta 从各自 binary32 字节解码为有限有理值，再进入既有实数抽象。[NativeMemoryProof](../Kernels/Elementwise/NativeMemoryProof.lean) 将任意 N 个实际 X 浮点字经原指针/layout 写入 I，包括 N=0 的空数组。原几何、覆盖、索引范围、对齐、地址不溢出和不重叠条件保持；原 Pre 的参数及 X 字节条件从输入构造推导。
+
+[NativeFloatBufferRules](../Frontend/NativeFloatBufferRules.lean) 给出这条输入依赖的通用证明：任意长度数组的连续切片、有限字的逐元素转换、补丁键的逐字节唯一性和完整归一化。零长度使用空字段列表，不绕过既有非空字段检查。普通数据读取仍使用原 Oracle；Y 和其他未提供字节保留任意 base。
+
+最终入口复用原全称正确性及同候选 Consistent/Complete，并提供独立原生 Pre 实例。原 Kernel 保留任意实数的原 Pre/Post；可选原生入口处理能由实际有限字节表示的输入，不增加 IEEE 计算或驱动 ABI 认证。当前源码绑定见 [Elementwise 证书](../References/elementwise-direct-parameter-check.json) 和 validation.json。
 
 ## 未完成
 
-initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd 和 SimpleMegakernel 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
+initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel 和 Elementwise 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
 
 
 原生缓冲区适配不等于完整 ABI/编译器对应。驱动提供的实际 relocation、generic 指针窗口、constant-bank 及多模块生命周期仍需对应；结构体 raw buffer 的有限浮点字段已有显式类型/布局入口；调用方字段说明与真实 host ABI 的对应、任意位重解释仍需验证。原生 tensor-map 编码、设备更新及跨启动缓存历史仍是独立未完成项。既有10个 Kernel 的逻辑输入映像和原规约没有被该可选入口替换或加强。

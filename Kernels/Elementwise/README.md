@@ -20,6 +20,8 @@
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
 | [LaunchArgumentsProof.lean](LaunchArgumentsProof.lean) | 从原 Pre 的参数字节得到实际参数解码值。 |
+| [NativeInputProof.lean](NativeInputProof.lean) | 将实际28字节 host 参数接到原参数映像；alpha/beta 从各自有限 binary32 字节解码。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | 将任意长度的实际 X 字节经原 layout 写入 I，推导原 Pre，并闭环原正确性、联合非空洞性和原生 Pre 实例。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
@@ -49,6 +51,12 @@ alpha/beta 保持任意实数。原 Pre 已规定初始参数区的这些字节�
 
 Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，以及参数和 X 的字节约束；Post 要求 Y 的每个字节是上述仿射变换结果。
 
+### 可选原生字节入口
+
+NativeInputProof 接收 X/Y 指针、N、alpha/beta 的实际 little-endian host 字节。两个浮点参数由源码声明的 f32 类型转换为原模型实数片段。NativeMemoryProof 按 X 指针及原 layout 初始化恰好 N 个实际 binary32 输入；N=0 使用空 buffer 和空字段列表。未提供的 Y 和其他字节保留任意 base，不预置输出。
+
+值由实际有限浮点字节解码确定，不作为数据 Oracle 或预期输出传入。原始证明仍量化任意实数输入，原 Pre/Post 保持；此接口建立有限原生输入到该抽象的桥接，不认证 IEEE 运算误差或 CUDA 驱动分配来源。
+
 ## 5. Preconditions
 
 采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
@@ -69,6 +77,7 @@ Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，
 4. [Proof.lean](Proof.lean) 从任意完成执行提取完整实际轨迹，覆盖越界退出及正常读入、FMA、写回路径。
 5. [CorrectnessProof.lean](CorrectnessProof.lean) 由固定映像确定参数，再用同一图上的公共内存规则确定 X 的读取值和 Y 的最终 Observer 字节，得到 universal_correctness。
 6. [NonvacuityProof.lean](NonvacuityProof.lean) 对每个原 Pre 构造真实执行。Oracle 只提供普通 X 读取；参数由固定字节读取。再证明同一图上的全部 22 项组件和完成性，得到 joint_nonvacuity。
+7. [NativeInputProof.lean](NativeInputProof.lean) 和 [NativeMemoryProof.lean](NativeMemoryProof.lean) 先归一化可选原生入口的参数和 X，从原几何/分配条件推导原 Pre，再复用步骤5–6；没有新增数据或输出 Oracle 假设。
 
 [Certificate.lean](Certificate.lean) 同时检查上述全称正确性、逐 Pre 联合非空洞性及独立 Pre 可满足性。公理依赖仅为 propext、Classical.choice、Quot.sound。源码哈希及检查范围见 [验证记录](../../References/elementwise-direct-parameter-check.json)；完整论文模型与 ISA 语义对应仍由项目总状态另行记录。
 
@@ -101,6 +110,8 @@ Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，
 `Elementwise.pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
 
 ## 10. Validation Results
+
+原生入口另有 Elementwise.NativeMemory.native_correctness_and_nonvacuity 与 native_pre_satisfiable，后者给出实际零值输入、合法布局及同候选 Consistent/Complete。一般原生入口的全称证明不局限于此实例。
 
 最终定理及证明依赖由 [当前证书](../../References/elementwise-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/Elementwise/Certificate.lean`；完整证明仍由 Lean 检查。
 

@@ -37,6 +37,7 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 | [Storage.lean](Storage.lean)、[StorageInitializers.lean](StorageInitializers.lean)、[ModuleInitialization.lean](ModuleInitialization.lean)、[ModuleABI.lean](ModuleABI.lean) | 模块存储、初始化和 ABI 元数据；不自动认证任意 CUDA ABI。 |
 | [Launch.lean](Launch.lean)、[RuntimePointers.lean](RuntimePointers.lean)、[RuntimeStorage.lean](RuntimeStorage.lean)、[ConstantPointers.lean](ConstantPointers.lean) | 把已解码程序、指针/存储配置和初始映像组成实际启动。 |
 | [NativeParameters.lean](NativeParameters.lean)、[NativeLaunch.lean](NativeLaunch.lean)、[NativeMemory.lean](NativeMemory.lean)、[NativeMemoryRules.lean](NativeMemoryRules.lean)、[NativeGenericMemory.lean](NativeGenericMemory.lean)、[NativeGenericLaunch.lean](NativeGenericLaunch.lean) | 可选原生参数及设备 buffer 字节入口、generic 解析与实际启动桥接。 |
+| [NativeFloatBufferRules.lean](NativeFloatBufferRules.lean) | 从任意长度的实际有限浮点字节数组推导逐元素切片、完整归一化及字节值；空数组不创建非空字段。 |
 | [Scalar.lean](Scalar.lean)、[Memory.lean](Memory.lean)、[AddressConversion.lean](AddressConversion.lean)、[CvtaParam.lean](CvtaParam.lean)、[IntegerConversion.lean](IntegerConversion.lean)、[Real.lean](Real.lean)、[RealConversion.lean](RealConversion.lean) | 标量、访存、地址和数值转换指令的源语法解码。 |
 | [Async.lean](Async.lean)、[Bulk.lean](Bulk.lean)、[MBarrier.lean](MBarrier.lean)、[CTABarrier.lean](CTABarrier.lean)、[Fence.lean](Fence.lean)、[Shuffle.lean](Shuffle.lean) | 复制、barrier/mbarrier、fence 与 shuffle 指令解码。 |
 | [Matrix.lean](Matrix.lean)、[MatrixContext.lean](MatrixContext.lean)、[Wgmma.lean](Wgmma.lean) | ldmatrix/MMA/WGMMA 及入口矩阵上下文解码。 |
