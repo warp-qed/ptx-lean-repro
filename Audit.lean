@@ -1,3 +1,4 @@
+import Tests.Execution.SequentialInitialization
 import Common.Proof
 import Tests
 import Tests.MemoryModel.EventAddressContexts

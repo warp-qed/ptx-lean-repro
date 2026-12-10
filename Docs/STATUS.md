@@ -70,3 +70,5 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 [按启动限定的协议上下文](PROTOCOL_CONTEXT.md)保留共同图的所有内存事件与全局编号，只有其他启动的非内存控制/集体记录被隐藏。原ByteGraph、内存端点po、race/noMixedSizeRace及两类taint保持，WGMMA继续使用共同图cause和真实寄存器前缀。全部当前Opcode/step/run及完整ObservedExecution的启动归属已建立来源桥，原五类集体证据无需新增Pre假设即可复用，历史po两端属于同一实际启动。完整跨启动初始化、API/proxy cause与共同22项组装仍未完成；原准入限制保持。
 
 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)已接入原公共图、读写/proxy/mbarrier端点和实际历史图。单启动仍是固定映射；原单映射冲突/uniform比较明确保留其表示前提，Observation物理地址转移不再静默假设异构映射相同。这些证明前提不加入Kernel Pre或22项约束。当前源码的全依赖与原证书复验以validation.json的pending/实际检查状态为准；后继初始化、物理生命周期和完整历史cause仍未完成。
+
+[共同历史初始化](SEQUENTIAL_INITIALIZATION.md)现已表示分配身份、启动粒度生命周期和实际初始化来源，并连接原公共图的读写/写源。单启动初始化/布局恒等、覆盖义务和原 ValueAgreement 的初始化读源推导已有组件实现；真实分配/状态空间所有权、global/constant 交接、API/proxy cause 和共同22项仍未闭环。当前通过范围见 validation.json，不新增 Kernel，不放宽可变 tensor-map 准入。

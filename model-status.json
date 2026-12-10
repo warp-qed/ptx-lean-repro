@@ -2767,6 +2767,42 @@
         "Physical Observation address agreement must be established for valid heterogeneous histories.",
         "Original mutable-global-tensor-map gate retained."
       ]
+    },
+    {
+      "name": "actual sequential allocation lifetime and initialization realization",
+      "module": [
+        "Common/PTX/Composition/SequentialMemory.lean",
+        "Common/PTX/Composition/SequentialMemoryGraph.lean"
+      ],
+      "implementation": "actual_birth_image_one_W0_live_allocation_mapping_in_original_common_graph",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": false,
+      "lean_build_passed": true,
+      "semantic_tests_passed": true,
+      "semantic_review": "Actual raw-candidate initialization and common-graph representation;allocator ownership and full shared-history consistency not certified.",
+      "paper_mapping": [
+        "Modeling Aspects of PTX:Multi-kernel pipelines"
+      ],
+      "isa_mapping": [
+        "PTX9.4 8.2.6 Initialization",
+        "PTX9.4 5.1 State spaces",
+        "PTX9.4 8.9.4 API synchronization"
+      ],
+      "correspondence_evidence": [
+        "Common/PTX/Composition/SequentialMemory.lean",
+        "Common/PTX/Composition/SequentialMemoryGraph.lean",
+        "Common/Proof/Composition/SequentialMemoryRules.lean",
+        "Common/Proof/Composition/SequentialMemoryGraphRules.lean",
+        "Tests/Execution/SequentialInitialization.lean",
+        "Docs/SEQUENTIAL_INITIALIZATION.md",
+        "References/sequential-initialization-reference-basis.json"
+      ],
+      "known_limitations": [
+        "Resource metadata ownership,noncollapse/coverage and persistent/private handoff not derived from actual allocator for general histories.",
+        "Complete API/proxy cause,address agreement and22 joint history obligations remain open.",
+        "Original mutable global tensor-map stream gate retained;no new end-to-end Kernel."
+      ]
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2777,9 +2813,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "structured_public_model_and_shared_proof_layers",
+  "development_phase": "shared_history_allocation_initialization_component",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+  "checked_at_utc": "2026-12-10T11:20:05.659982+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2814,8 +2850,7 @@
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
     "per_kernel_directory": "Kernels/<name>",
-    "public_model_modules": 95,
-    "relocated_shared_proof_modules": 225,
+    "public_model_modules": 97,
     "model_imports_shared_proof_layer": false,
     "all_original_mathematical_bodies_preserved": true,
     "kernel_PTX_and_original_Pre_Post_preserved": true,
@@ -2826,7 +2861,8 @@
       "Tests"
     ],
     "all_original_certificates_current_source_checked": true,
-    "full_model_complete": false
+    "full_model_complete": false,
+    "shared_proof_modules": 227
   },
   "public_documentation": {
     "status": "passed",
@@ -2838,5 +2874,27 @@
     "previous_Lean_validation_commit": "a99747ebbd414b94d31e16433cc41ac019fed8a2",
     "Lean_checks_replayed": false,
     "scope": "README file/directory purposes,real declaration examples,reading order and public-facing documentation;host deployment and publishing kept in maintenance documentation"
+  },
+  "sequential_allocation_initialization": {
+    "checked": true,
+    "checked_at_utc": "2026-12-10T11:20:05.659982+00:00",
+    "modules": [
+      "Common/PTX/Composition/SequentialMemory.lean",
+      "Common/PTX/Composition/SequentialMemoryGraph.lean",
+      "Common/Proof/Composition/SequentialMemoryRules.lean",
+      "Common/Proof/Composition/SequentialMemoryGraphRules.lean",
+      "Tests/Execution/SequentialInitialization.lean"
+    ],
+    "actual_initialization_source_and_live_allocation_resolution": true,
+    "same_common_ExecutionGraph_and_ByteGraph": true,
+    "same_original_guarded_ValueAgreement": true,
+    "original_events_and_historical_write_sources_retained": true,
+    "single_launch_initialization_and_layout_identity": true,
+    "NonCollapsing_and_Covers_admission_obligations_explicit": true,
+    "allocator_state_space_ownership_certified": false,
+    "connected_to_complete_shared_history_consistency": false,
+    "full_shared_history_22_witness": false,
+    "new_end_to_end_kernels": 0,
+    "original_kernel_Pre_and_async_semantics_changed": false
   }
 }

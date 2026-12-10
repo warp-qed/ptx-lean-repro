@@ -41,5 +41,6 @@
 | [SEQUENTIAL_HISTORY.md](SEQUENTIAL_HISTORY.md) | 原始顺序启动历史、共享编号与公共图连接。 |
 | [WGMMA_CANONICAL_LAYOUT.md](WGMMA_CANONICAL_LAYOUT.md) | WGMMA 坐标、字节单位、步长与当前地址函数的比较。 |
 | [WGMMA_PATTERN_PHASE.md](WGMMA_PATTERN_PHASE.md) | WGMMA 描述符 base/offset 相位及图案周期的代数核对。 |
+| [SEQUENTIAL_INITIALIZATION.md](SEQUENTIAL_INITIALIZATION.md) | 共同历史的分配生命周期、实际 W0 来源及访问保持；完整历史准入仍待接入。 |
 
 专题文件描述当前证明的量化范围和缺口；不能仅凭文件存在就视为完整规范已认证。

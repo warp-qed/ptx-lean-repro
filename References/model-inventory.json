@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.SequentialInitialization",
         "Common.Proof",
         "Tests",
         "Tests.MemoryModel.EventAddressContexts",
@@ -1522,7 +1523,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "b6e7db082e479af15a28c9fe480be5b7347bc6fdb374814d3aa3afb9e310888d",
+      "source_sha256": "b39c25db24ca3312b4eabbd1e41dd9e576e53d4c9fb80b7d050fe3702ef6065b",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -1860,6 +1861,27 @@
       "source_sha256": "dd475c4441c73a5decb9a97e9d50a34e3210a70c5924d75180cbe25252321c9a",
       "layer": "model",
       "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.Composition.SequentialMemory",
+      "path": "Common/PTX/Composition/SequentialMemory.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialTraceIndexRules"
+      ],
+      "source_sha256": "64d737d5054500432052def24ef958b1a77734977d27e6f70ce76d16f41fc875",
+      "layer": "model",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.PTX.Composition.SequentialMemoryGraph",
+      "path": "Common/PTX/Composition/SequentialMemoryGraph.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialMemory",
+        "Common.PTX.Composition.SequentialTraceGraph"
+      ],
+      "source_sha256": "21660a5c3d7f44b0d91bb976c30fc69d273be2d36b4795ab9907f71bfe3423c3",
+      "layer": "model",
+      "runtime_root_reachable": false
     },
     {
       "module": "Common.PTX.Composition.SequentialTrace",
@@ -2714,6 +2736,27 @@
         "Common.PTX.MemoryModel.Axioms.MemoryAxioms"
       ],
       "source_sha256": "661980d36ba953235a9a0aa93d15f6f2b34877a1ce32caf71c82d74d7ab3d52e",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialMemoryGraphRules",
+      "path": "Common/Proof/Composition/SequentialMemoryGraphRules.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialMemoryGraph",
+        "Common.Proof.Composition.SequentialMemoryRules"
+      ],
+      "source_sha256": "70fc3b5158974cea54af49d0e14d13d3b46efff1b498353d069995889761db29",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialMemoryRules",
+      "path": "Common/Proof/Composition/SequentialMemoryRules.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialMemory"
+      ],
+      "source_sha256": "7b751f85c640708dc13aa38b946b0a1eba86ef1c574fdada08b59100c63a84e9",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -16763,6 +16806,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.SequentialInitialization",
         "Tests.Admission.BulkIntegration",
         "Tests.Admission.CTABarrier",
         "Tests.Admission.Foundation",
@@ -16884,7 +16928,7 @@
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4d2d323509bb47e55f56b85455ba8c6635181e52c9a937bf66d72ba96fed5652",
+      "source_sha256": "4777cfa74155a52c49a1cc58979ea309d18c8d58dd1d5b4b53c79eb32bbf993c",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -17229,6 +17273,16 @@
         "Common.Proof.Execution.State.ScalarStateRules"
       ],
       "source_sha256": "3b79055a401a24e29908cb6b5b5ffd1daa13afee973ecfc2a9893338edf2e50c",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.SequentialInitialization",
+      "path": "Tests/Execution/SequentialInitialization.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialMemoryGraphRules"
+      ],
+      "source_sha256": "9d2a400e25ba315b7c38fdaf9d46ed4b5de32c4e671a2a9910437be0b5d3c86d",
       "layer": "test",
       "runtime_root_reachable": false
     },

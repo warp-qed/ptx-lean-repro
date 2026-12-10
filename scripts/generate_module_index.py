@@ -119,6 +119,8 @@ Admission:支持形式、目标和协议的明确准入/拒绝
 """.strip().splitlines():
  _key,_value=_line.split(':',1);CORE_ROLES[_key]=_value
 
+CORE_ROLES.update({'SequentialMemory':'共同历史的分配身份、存活区间与实际初始化来源','SequentialMemoryGraph':'把分配和初始映像接到原公共图，并显式要求实际访问覆盖'})
+
 def declaration_examples(path):
  text=path.read_text(encoding='utf-8')
  names=re.findall(r'(?m)^(?:(?:private|protected|noncomputable) +)*(?:def|abbrev|structure|inductive|theorem) +([A-Za-z_][A-Za-z0-9_.]*)',text)
@@ -126,6 +128,8 @@ def declaration_examples(path):
 
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
+ if stem=='SequentialMemoryRules':return '初始化来源、分配非坍缩、地址重映射及单启动恒等桥接'
+ if stem=='SequentialMemoryGraphRules':return '实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导'
  if directory=='Common/PTX':
   if stem in CORE_ROLES:return CORE_ROLES[stem]
   types={'AsyncTypes':'异步操作','LdMatrixTypes':'ldmatrix','MBarrierTypes':'mbarrier','MmaTypes':'MMA','ShuffleTypes':'warp shuffle','SpecialRegisterTypes':'特殊寄存器','WgmmaTypes':'WGMMA'}

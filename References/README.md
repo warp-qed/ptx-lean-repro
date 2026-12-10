@@ -35,5 +35,6 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 | [twothreadadd-native-memory-check.json](twothreadadd-native-memory-check.json) | TwoThreadAdd 原生参数与设备 buffer 字节入口的证明记录。 |
 | [verification.json](verification.json) | 实际验证的范围、工具/源码绑定及产物复用策略。 |
 | [wgmma-pattern-reference-basis.json](wgmma-pattern-reference-basis.json) | WGMMA 描述符/地址图案专题的规范引用和核对范围。 |
+| [sequential-initialization-reference-basis.json](sequential-initialization-reference-basis.json) | 共同图分配生命周期与一次 W0 的固定规范依据及未完成边界。 |
 
 先看 verification.json 确认执行范围，再看具体 Kernel 证书；来源锁和专题 basis 说明依据，不能代替已经执行的证明检查。

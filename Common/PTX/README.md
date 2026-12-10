@@ -70,6 +70,8 @@
 | [ProtocolView.lean](Composition/ProtocolView.lean) | 共同历史图的按启动协议视图 | `EventOrigin.owningLaunch`、`protocolPlaceholder`、`Event.forLaunchProtocols` |
 | [Sequential.lean](Composition/Sequential.lean) | 顺序 Kernel 的执行和契约组合结构 | `SequentialStage`、`SequentialStage.globalByte`、`SequentialStage.entryParameterByte` |
 | [SequentialEntryProtocol.lean](Composition/SequentialEntryProtocol.lean) | 顺序启动入口协议和支持条件 | `KernelLaunch.entryParameterByte`、`KernelLaunch.EntryTensorMapOperation`、`ExecutionCandidate.ImmutableEntryTensorMaps` |
+| [SequentialMemory.lean](Composition/SequentialMemory.lean) | 共同历史的分配身份、存活区间与实际初始化来源 | `SequentialInitializationSource`、`SequentialAllocationLifetime`、`SequentialAllocationLifetime.activeAt` |
+| [SequentialMemoryGraph.lean](Composition/SequentialMemoryGraph.lean) | 把分配和初始映像接到原公共图，并显式要求实际访问覆盖 | `eventContexts`、`graph`、`Covers` |
 | [SequentialTrace.lean](Composition/SequentialTrace.lean) | 未经局部一致性筛选的实际启动历史 | `SequentialSnapshot`、`SequentialSnapshot.events`、`SequentialSnapshot.launch` |
 | [SequentialTraceAPIRules.lean](Composition/SequentialTraceAPIRules.lean) | 顺序历史的 API 控制边性质 | `locate_snapshot`、`snapshots_length`、`locate_stage_bound` |
 | [SequentialTraceGraph.lean](Composition/SequentialTraceGraph.lean) | 顺序历史到公共事件图/字节图的连接 | `firstLayout`、`eventContexts`、`graph` |

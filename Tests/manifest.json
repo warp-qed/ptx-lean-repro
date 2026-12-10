@@ -475,6 +475,30 @@
       "source": "Tests/MemoryModel/EventAddressContexts.lean",
       "theorem": "equal_virtual_ranges_need_not_physically_conflict",
       "scope": "Virtual-only equivalence cannot be generalized without its fixed-layout premise;independent contextual graph counterexample."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/SequentialInitialization.lean",
+      "theorem": "private_initializations_coexist_in_common_pool",
+      "scope": "Two actual raw launch candidates with distinct host parameter images;allocation/initialization component,not a Consistent/Complete certificate"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/SequentialInitialization.lean",
+      "theorem": "stale_private_lifetime_rejected",
+      "scope": "Explicit rejection of a use beyond allocation lifetime"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/SequentialInitialization.lean",
+      "theorem": "missing_birth_snapshot_rejected",
+      "scope": "Missing actual birth snapshot has no fallback initializer"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Execution/SequentialInitialization.lean",
+      "theorem": "latest_snapshot_cannot_fake_initial_source",
+      "scope": "Original guarded ValueAgreement rejects treating a later observer value as persistent W0"
     }
   ],
   "complete_litmus_coverage_certified": false,

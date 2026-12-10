@@ -1,3 +1,4 @@
+import Tests.Execution.SequentialInitialization
 import Tests.Admission.BulkIntegration
 import Tests.Admission.CTABarrier
 import Tests.Admission.Foundation

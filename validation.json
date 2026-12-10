@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_repository_layering_and_original_certificates",
+  "status": "passed_sequential_allocation_initialization_component_and_current_certificates",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,12 +167,12 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
-  "checked_scope": "Current repository organized into public PTX model,derived shared proofs,per-Kernel implementations and concrete test entry. All original mathematical bodies preserved except import paths;Kernel PTX/generated source and original Pre/Post unchanged. All current project Lean sources freshly compiled in isolated hina cache,full-project theorem axiom audit passed,all10 original Kernel certificates,actualMoE composition and native TwoThreadAdd bridges current-source checked. Existing23 frontend execution fixtures,checker5 unit tests,Kernel source tools,reporter negative guards and source/structure gates checked. No instruction/protocol coverage or full semantic-faithfulness completion inferred. Literal cold scripts/check_all.sh workflow was not replayed.",
+  "checked_at_utc": "2026-12-10T11:20:05.659982+00:00",
+  "checked_scope": "Allocation lifetimes and actual birth initialization sources realized in the original common graph;actual event/read/write/history-source correspondence,Covers preservation,single-launch initial/layout identity and original guarded ValueAgreement verified. Initialization component regressions use two actual raw interpreter candidates;not full shared-history Consistent/Complete witnesses. Current full-project theorem axiom audit replayed,all current source modules either freshly compiled or reused from successful identical transitive source closures. All13 original application/native certificate closures unchanged and checked. No full check_all.sh replay,no new Kernel,no mutable tensor-map gate relaxation;allocator/state-space ownership,global/constant handoff,complete API/proxy cause and joint22 history assembly remain incomplete.",
   "full_project_axiom_audit_passed": true,
-  "full_project_cold_recompile": true,
+  "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
-  "whole_project_revalidation_pending_reason": "All current Lean source modules/certificates and source tools verified;literal cold scripts/check_all.sh workflow including lake build was not replayed.",
+  "whole_project_revalidation_pending_reason": "Current full source and all theorem axioms verified via exact successful closure reuse;literal cold check_all.sh including lake build not replayed.",
   "unified_store_buffering": {
     "source": "Tests/Execution/StoreBuffering/kernel.ptx",
     "entry": "Tests/Execution/StoreBuffering/Proof.lean",
@@ -198,5 +198,27 @@
     "previous_Lean_validation_commit": "a99747ebbd414b94d31e16433cc41ac019fed8a2",
     "Lean_checks_replayed": false,
     "scope": "README file/directory purposes,real declaration examples,reading order and public-facing documentation;host deployment and publishing kept in maintenance documentation"
+  },
+  "sequential_allocation_initialization": {
+    "checked": true,
+    "checked_at_utc": "2026-12-10T11:20:05.659982+00:00",
+    "modules": [
+      "Common/PTX/Composition/SequentialMemory.lean",
+      "Common/PTX/Composition/SequentialMemoryGraph.lean",
+      "Common/Proof/Composition/SequentialMemoryRules.lean",
+      "Common/Proof/Composition/SequentialMemoryGraphRules.lean",
+      "Tests/Execution/SequentialInitialization.lean"
+    ],
+    "actual_initialization_source_and_live_allocation_resolution": true,
+    "same_common_ExecutionGraph_and_ByteGraph": true,
+    "same_original_guarded_ValueAgreement": true,
+    "original_events_and_historical_write_sources_retained": true,
+    "single_launch_initialization_and_layout_identity": true,
+    "NonCollapsing_and_Covers_admission_obligations_explicit": true,
+    "allocator_state_space_ownership_certified": false,
+    "connected_to_complete_shared_history_consistency": false,
+    "full_shared_history_22_witness": false,
+    "new_end_to_end_kernels": 0,
+    "original_kernel_Pre_and_async_semantics_changed": false
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Actual sequential initialization/allocation realization on the original common graph;not complete shared-history consistency",
+  "ISA": {
+    "url": "https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html",
+    "version": "9.4",
+    "sha256": "0aa31c15735a30b5d7c0fa1fe02570dcd37fe80800afca74bcc96c9132b81fed",
+    "sections": {
+      "8.2.6": "initialization",
+      "5.1": "state-spaces",
+      "8.9.4": "memory-synchronization"
+    }
+  },
+  "paper": {
+    "url": "https://arxiv.org/html/2611.04447v1",
+    "paragraph": "Multi-kernel pipelines"
+  },
+  "proof_sources": [
+    "Common/PTX/Composition/SequentialMemory.lean",
+    "Common/PTX/Composition/SequentialMemoryGraph.lean",
+    "Common/Proof/Composition/SequentialMemoryRules.lean",
+    "Common/Proof/Composition/SequentialMemoryGraphRules.lean",
+    "Tests/Execution/SequentialInitialization.lean"
+  ],
+  "initialization_as_ordinary_store": false,
+  "kernel_Pre_strengthened": false,
+  "async_semantics_changed": false,
+  "connected_to_complete_shared_history_consistency": false,
+  "allocator_and_state_space_ownership_certified": false,
+  "full_model_complete": false
+}

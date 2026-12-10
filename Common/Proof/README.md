@@ -32,6 +32,8 @@
 | [ProtocolViewCollectives.lean](Composition/ProtocolViewCollectives.lean) | 按启动协议视图：集体协议的通用推导 | `LaunchProtocolChecks`、`launch_protocol_checks_iff`、`launch_protocol_checks` |
 | [ProtocolViewExecutionRules.lean](Composition/ProtocolViewExecutionRules.lean) | 按启动协议视图：实际执行的通用推导 | `ExecutionCandidate.events_in_launch`、`ObservedExecution.events_in_launch`、`ObservedExecution.graph_controls_in_launch` |
 | [ProtocolViewMemoryRules.lean](Composition/ProtocolViewMemoryRules.lean) | 按启动协议视图：字节内存的通用推导 | `forLaunchProtocols_memory_strong`、`forLaunchProtocols_memory_race`、`forLaunchProtocols_memory_dataRace` |
+| [SequentialMemoryGraphRules.lean](Composition/SequentialMemoryGraphRules.lean) | 实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导 | `operation_writes_iff`、`graph_event`、`graph_memory` |
+| [SequentialMemoryRules.lean](Composition/SequentialMemoryRules.lean) | 初始化来源、分配非坍缩、地址重映射及单启动恒等桥接 | `initialByte_launch`、`initialByte_incoming`、`initialImage_of_resolved_origin` |
 
 ## Correspondence
 

@@ -35,3 +35,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 | [manifest.json](manifest.json) | 登记测试定理、Allowed/Forbidden/Boundary/Regression 类别及范围。 |
 
 查一个行为先看 manifest.json，打开对应定理，再确认它检查的是局部关系、实际运行还是完整 Consistent/Complete。
+
+[SequentialInitialization](Execution/SequentialInitialization.lean)说明共同历史中私有参数 W0、持久初值和生命周期拒绝的边界；候选来自原解释器，测试不声称完整共同历史已通过22项约束。
