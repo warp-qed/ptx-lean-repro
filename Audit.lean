@@ -1,3 +1,4 @@
+import Kernels.ScalarMatmul.Certificate
 import Common.Proof.Correspondence.VectorOrderSpecification
 import Tests.MemoryModel.BarrierExitCount
 import Kernels.SimpleMegakernel.NativeMemoryProof

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-10T21:08:41.603412+00:00",
+  "checked_at_utc": "2026-12-10T21:33:03.131650+00:00",
   "entry": "Kernels/SimpleMegakernel/NativeMemoryProof.lean",
   "native_launch": "SimpleMegakernel.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "SimpleMegakernel.Unified.NativeMemory.original_pre_from_native_inputs",

@@ -14,6 +14,10 @@
 | [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
 | [CorrectnessProof.lean](CorrectnessProof.lean) | 从任意满足 Consistent/Complete 的实际执行推导 Post。 |
 | [NonvacuityProof.lean](NonvacuityProof.lean) | 对原 Pre 构造同一个满足 Consistent 和 Complete 的候选。 |
+| [Certificate.lean](Certificate.lean) | 汇集原有三份检查入口以及可选原生输入的最终结论，核对公理依赖。 |
+| [NativeInputProof.lean](NativeInputProof.lean) | 将三个指针和 M/N/K 的36字节 host 参数接到原固定参数映像和源码启动。 |
+| [NativeMatrixProof.lean](NativeMatrixProof.lean) | 将实际连续浮点数组的字节次序对应到原行主序 matrixByte 规约，覆盖零维度。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | A/B 设备输入初始化、原 Pre 推导、原正确性与联合非空洞性，以及正常/K=0 的独立原生 Pre 实例。 |
 | [SourceProof.lean](SourceProof.lean) | 建立源 PTX 解码与本目录公共 Program 的对应，具体附加结论见源码。 |
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
@@ -51,6 +55,12 @@ A、B、C 均按行存储，使用 f32 符号字节；公共模型采用实数�
 
 六条 ld.param 读取 A/B/C 三个 64 位指针和 M/N/K 三个 32 位维度，字节偏移为 0、8、16、24、28、32。参数由固定启动映像直接解码，保留实际读取事件和指令时钟，不查询或消耗 Oracle。后续第 j 轮的两个普通输入读取使用查询 2j、2j+1。
 
+### 可选原生输入
+
+NativeInputProof 从上述六个实际 little-endian 参数字构造36字节缓冲区。NativeMemoryProof 接收 A 的 M×K 个和 B 的 K×N 个实际 binary32 字，经原 layout 写入同一 I。C、参数区未使用的 padding 及其他字节保持任意 base；没有预填输出。有限浮点值由实际字节解码确定，普通矩阵读取仍使用原 Oracle。
+
+LayoutConditions 仅收集原 Pre 的非数据字段；空缓冲区原有的对齐和不重叠例外保留。NativeMatrixProof 将每个实际标量字节对应到原 matrixByte，原 Pre 的 parameterBytes/inputA/inputB 则由这些输入构造推导。一般证明不增加 M/N/K 的正数条件，K=0 的两块输入为空仍走原源码的零累加路径。
+
 ## 5. Preconditions
 
 采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
@@ -70,6 +80,7 @@ C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 `Post` 约
 3. [Proof.lean](Proof.lean) 从任意有限完成执行提取二维索引、边界分支、完整循环历史和最终写入。循环历史中的每轮数据来自实际公共解释器。
 4. [CorrectnessProof.lean](CorrectnessProof.lean) 在同一执行图上推出公共内存规则的全局 mixed-size guard，连接每次实际输入读取与原始矩阵字节。对实际累加历史归纳，得到完整 K 维部分和；输出覆盖、唯一写入和 Observer 规则进一步确定 C 的所有字节，得到 universal_correctness。
 5. [NonvacuityProof.lean](NonvacuityProof.lean) 为每个原 Pre 构造实际执行。其 Oracle 只提供普通矩阵读取，入口参数由固定字节独立读取。再验证同一图上的全部 22 项组件约束及完成性，得到 joint_nonvacuity。
+6. 可选原生入口由 NativeInputProof → NativeMatrixProof → NativeMemoryProof 连接：参数和实际矩阵字节导出同一原 Pre，随后复用步骤4–5。原实数矩阵规约及证明域不变；原生接口处理可由有限 binary32 表示的输入。
 
 ### 7.2 Event Structure
 
@@ -101,6 +112,8 @@ C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 `Post` 约
 
 ## 10. Validation Results
 
+原来的 Proof、CorrectnessProof、NonvacuityProof 三个检查入口完整保留；另加 Certificate 汇集原生结论。native_correctness_and_nonvacuity 对任意原合法布局和实际有限输入给出同一源启动、原 Pre、全称 Post 和同候选 Consistent/Complete。native_pre_satisfiable 与 native_zero_inner_pre_satisfiable 独立构造实际源码启动及原 Pre，分别覆盖正常维度和 K=0；它们不依赖正确性或非空洞性定理。
+
 最终定理及证明依赖由 [当前证书](../../References/scalarmatmul-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/ScalarMatmul/Proof.lean、Kernels/ScalarMatmul/CorrectnessProof.lean、Kernels/ScalarMatmul/NonvacuityProof.lean`；完整证明仍由 Lean 检查。
 
 - `ScalarMatmul.universal_correctness`
@@ -112,3 +125,5 @@ C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 `Post` 约
 ## 11. Assumptions and Limitations
 
 这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。
+
+可选原生输入证明不把精确实数运算改成 IEEE 运算，也不认证 CUDA 驱动提供的分配/relocation 来源。非有限字和未支持编码仍由公共输入接口拒绝；原始任意实数 Pre/Post 没有因此缩小。

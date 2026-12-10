@@ -74,9 +74,15 @@ checkNativeGenericGlobalBuffer 检查 generic 地址宽度，并对本次启动�
 
 最终入口复用原全称正确性及同候选 Consistent/Complete，并提供独立原生 Pre 实例。原 Kernel 保留任意实数的原 Pre/Post；可选原生入口处理能由实际有限字节表示的输入，不增加 IEEE 计算或驱动 ABI 认证。当前源码绑定见 [Elementwise 证书](../References/elementwise-direct-parameter-check.json) 和 validation.json。
 
-## 未完成
+## ScalarMatmul 的二维矩阵与零内维度
 
-initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel 和 Elementwise 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
+[NativeInputProof](../Kernels/ScalarMatmul/NativeInputProof.lean) 将原 A/B/C 指针和 M/N/K 的36个实际 host 字节接到原参数映像。[NativeMatrixProof](../Kernels/ScalarMatmul/NativeMatrixProof.lean) 比较连续数组字节与原行主序 matrixByte；[NativeMemoryProof](../Kernels/ScalarMatmul/NativeMemoryProof.lean) 将 M×K 和 K×N 个实际有限 binary32 输入经原 layout 写入 I，保留 C 和其他未提供字节的任意初值，再推导原 Pre。没有增加尺寸为正、正确 Oracle 或预期输出条件；空缓冲区原有的对齐/不重叠例外保持。
+
+同一源启动复用原全称正确性和同候选 Consistent/Complete。正常维度及 K=0 另有独立的实际源码启动/Pre 实例；这些实例不以正确性或非空洞性定理为前提。原来的三份检查入口继续保留，[Certificate](../Kernels/ScalarMatmul/Certificate.lean) 补充汇集原生入口；[证据记录](../References/scalarmatmul-direct-parameter-check.json) 绑定全部四个入口的依赖并集。
+
+## 尚未完成的通用对应
+
+initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel、Elementwise 和 ScalarMatmul 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
 
 
 原生缓冲区适配不等于完整 ABI/编译器对应。驱动提供的实际 relocation、generic 指针窗口、constant-bank 及多模块生命周期仍需对应；结构体 raw buffer 的有限浮点字段已有显式类型/布局入口；调用方字段说明与真实 host ABI 的对应、任意位重解释仍需验证。原生 tensor-map 编码、设备更新及跨启动缓存历史仍是独立未完成项。既有10个 Kernel 的逻辑输入映像和原规约没有被该可选入口替换或加强。

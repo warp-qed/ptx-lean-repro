@@ -1,0 +1,9 @@
+import Kernels.ScalarMatmul.NativeMemoryProof
+
+#print axioms ScalarMatmul.universal_correctness
+#print axioms ScalarMatmul.joint_nonvacuity
+#print axioms ScalarMatmul.pre_satisfiable
+#print axioms ScalarMatmul.zero_inner_pre_satisfiable
+#print axioms ScalarMatmul.NativeMemory.native_correctness_and_nonvacuity
+#print axioms ScalarMatmul.NativeMemory.native_pre_satisfiable
+#print axioms ScalarMatmul.NativeMemory.native_zero_inner_pre_satisfiable

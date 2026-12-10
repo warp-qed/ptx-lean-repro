@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_unified_model_native_Elementwise",
+  "status": "passed_current_unified_model_native_ScalarMatmul",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-10T21:08:41.603412+00:00",
-  "checked_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel and Elementwise;Elementwise handles arbitrary array length including zero,and derives its original Pre from actual finite binary32 bytes.Ordinary vector permutation realizability and actual po correspondence retained.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
+  "checked_at_utc": "2026-12-10T21:33:03.131650+00:00",
+  "checked_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel,Elementwise and ScalarMatmul.ScalarMatmul preserves all3 original entry closures and adds a native Certificate;arbitrary M/N/K,zero dimensions and K=0 are retained.Normal and K=0 native Pre examples are independent of correctness/nonvacuity.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel and Elementwise;Elementwise handles arbitrary array length including zero,and derives its original Pre from actual finite binary32 bytes.Ordinary vector permutation realizability and actual po correspondence retained.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
+  "current_development_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations and actual common MoE SAME22 joint certificate retained.Native host/device input bridges checked for TwoThreadAdd,SimpleMegakernel,Elementwise and ScalarMatmul.ScalarMatmul preserves all3 original entry closures and adds a native Certificate;arbitrary M/N/K,zero dimensions and K=0 are retained.Normal and K=0 native Pre examples are independent of correctness/nonvacuity.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -411,7 +411,7 @@
     "regression_scope": "Concrete 32-thread protocol graph,not a full raw-interpreter Consistent candidate"
   },
   "source_sha256": {
-    "Audit.lean": "48c1c2d25b64fd180ccac7db70e64120077805ef41d5e3788103885f395db634",
+    "Audit.lean": "48500d4384dae5404f5e397f192f9d8b58b75ef1077213f74a1dd6d5823e57cc",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -1884,10 +1884,14 @@
     "Kernels/MoERouting/WitnessPositionsProof.lean": "6822423c040892ddf3c007239ba4c874c9f5fec760746f47014000f890727b98",
     "Kernels/MoERouting/WitnessReadPayloadProof.lean": "2baa14da1ae5be54ffcd18d6fb3aaca4b6b564c0ca965bc970f2281bbb16146a",
     "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181",
+    "Kernels/ScalarMatmul/Certificate.lean": "94135f96ef3a052f6b559ef20391e76b12f01e62aa210cf8f7326986471d8bc5",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "fba2ace523f08cd7d5a58178c75f9a7a0a56fbe1dd4af3d365a437cca047ac5a",
     "Kernels/ScalarMatmul/DirectParameterProof.lean": "739bfea54bed141bb803e147c39b7bf46fe28f47e6b4efcf8aa51f0c7b75ca94",
     "Kernels/ScalarMatmul/Kernel.lean": "6a1ae170c384618e21a2075668a497a6565b69403f065a88a6e401bdb8af9289",
     "Kernels/ScalarMatmul/ModuleAdmissionProof.lean": "812b1a0067a793ed4f537e583e6e9e6564c829c7807ec9bb478a2c604a308204",
+    "Kernels/ScalarMatmul/NativeInputProof.lean": "909d0fe40a82232926a65fe5e0e48aa64f85eba6ab6cfa27a64853202d52157a",
+    "Kernels/ScalarMatmul/NativeMatrixProof.lean": "3d95a4eb05b6e2dce12fc852432101e41a8646605f39640a3cdc9f9e648183e8",
+    "Kernels/ScalarMatmul/NativeMemoryProof.lean": "486b5485685624dc4fd525c6cbea51f71aeb3d1c0238f3d87d67d882cd22b3aa",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "c1dca94a815c64e2a0a166762726ac600d225fa3529f7664c9a79ec0433117e5",
     "Kernels/ScalarMatmul/Proof.lean": "25a817b8af8422b76cf06e2e0530feaba8b15535e604f30da6032a0603d3bc78",
     "Kernels/ScalarMatmul/Ptx.lean": "79bb80859d7b4d47271fe145e5acdccd4335e98f62e5a93e71b88bda897a2162",
@@ -2041,7 +2045,7 @@
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "d46552ce489b343a86cd563935838c4a400a18fd869c5fb29cb21c6efe943d6d",
     "Tests/MemoryModel/WgmmaRegisters.lean": "4bf35e395c1acbf9ee50709d02585d67722e24a9bf74740f5d43df05870e1290"
   },
-  "project_theorems_axiom_audited": 27308,
+  "project_theorems_axiom_audited": 27386,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2127,5 +2131,30 @@
     "actual_driver_allocator_abi_certified": false,
     "ieee_arithmetic_certified": false
   },
-  "native_input_certificates_revalidation_pending": false
+  "native_input_certificates_revalidation_pending": false,
+  "scalarmatmul_native_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "entry": "Kernels/ScalarMatmul/Certificate.lean",
+    "original_entries_preserved": [
+      "Kernels/ScalarMatmul/Proof.lean",
+      "Kernels/ScalarMatmul/CorrectnessProof.lean",
+      "Kernels/ScalarMatmul/NonvacuityProof.lean"
+    ],
+    "source_parameters": "Kernels/ScalarMatmul/NativeInputProof.lean",
+    "matrix_correspondence": "Kernels/ScalarMatmul/NativeMatrixProof.lean",
+    "source_device_inputs": "Kernels/ScalarMatmul/NativeMemoryProof.lean",
+    "original_pre_from_actual_bytes": "ScalarMatmul.NativeMemory.original_pre_from_native_inputs",
+    "native_source_launch": "ScalarMatmul.NativeMemory.native_source_launch",
+    "native_correctness_and_joint_nonvacuity": "ScalarMatmul.NativeMemory.native_correctness_and_nonvacuity",
+    "native_pre_satisfiable": "ScalarMatmul.NativeMemory.native_pre_satisfiable",
+    "native_zero_inner_pre_satisfiable": "ScalarMatmul.NativeMemory.native_zero_inner_pre_satisfiable",
+    "native_Pre_instances_independent_of_correctness_and_nonvacuity": true,
+    "scope": "Arbitrary original valid2D launch/layout,M/N/K and finite binary32 A/B input words.Actual36-byte host parameters and two row-major input arrays derive the same original Pre.No positive-dimension assumption;empty-buffer alignment/disjointness exceptions retained.C and unprovided bytes retain arbitrary base.",
+    "original_kernel_pre_post_changed": false,
+    "ordinary_data_oracle_changed": false,
+    "native_representation_domain": "Finite binary32 input abstraction;original arbitrary real-valued matrix proof domain retained.",
+    "actual_driver_allocator_abi_certified": false,
+    "ieee_arithmetic_certified": false
+  }
 }
