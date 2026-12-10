@@ -33,9 +33,10 @@
 | [ProtocolViewCollectives.lean](Composition/ProtocolViewCollectives.lean) | 按启动协议视图：集体协议的通用推导 | `LaunchProtocolChecks`、`launch_protocol_checks_iff`、`launch_protocol_checks` |
 | [ProtocolViewExecutionRules.lean](Composition/ProtocolViewExecutionRules.lean) | 按启动协议视图：实际执行的通用推导 | `ExecutionCandidate.events_in_launch`、`ObservedExecution.events_in_launch`、`ObservedExecution.graph_controls_in_launch` |
 | [ProtocolViewMemoryRules.lean](Composition/ProtocolViewMemoryRules.lean) | 按启动协议视图：字节内存的通用推导 | `forLaunchProtocols_memory_strong`、`forLaunchProtocols_memory_race`、`forLaunchProtocols_memory_dataRace` |
-| [SequentialMemoryAdmissionRules.lean](Composition/SequentialMemoryAdmissionRules.lean) | 实际资源准入的访问覆盖、所有者不混淆和持久地址/生命周期推导 | `SourceAdmitted.covers`、`SourceAdmitted.alias_owner`、`SourceAdmitted.persistent_address` |
+| [SequentialMemoryAdmissionRules.lean](Composition/SequentialMemoryAdmissionRules.lean) | 资源准入推导、实际 Observer 字节导出与持久输入前缀交接 | `SourceAdmitted.covers`、`SourceAdmitted.alias_owner`、`SourceAdmitted.persistent_address` |
 | [SequentialMemoryGraphRules.lean](Composition/SequentialMemoryGraphRules.lean) | 实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导 | `operation_writes_iff`、`graph_event`、`graph_memory` |
 | [SequentialMemoryRules.lean](Composition/SequentialMemoryRules.lean) | 初始化来源、分配非坍缩、地址重映射及单启动恒等桥接 | `initialByte_launch`、`initialByte_incoming`、`initialImage_of_resolved_origin` |
+| [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际快照来源、相邻 global 输入交接与末次 Observer 的终端对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
 
 ## Correspondence
 

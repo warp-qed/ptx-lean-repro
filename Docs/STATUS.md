@@ -25,7 +25,7 @@
 
 | 优先级 | 实际工作与验收条件 |
 | --- | --- |
-| P1 | 优先为实际 MoEPipeline 证明源/资源准入及同一共同历史见证，并闭环原 Pre 下输出与逐 Pre 非空洞性；保留已验单启动/阶段契约证书。cause、race/taint、proxy、完成与访问分解的剩余独立审核继续保留。 |
+| P1 | 实际 MoEPipeline 的完整源准入和统一上下文准入已证明；优先构造同一共同历史见证，并闭环原 Pre 下输出与逐 Pre 非空洞性；保留已验单启动/阶段契约证书。cause、race/taint、proxy、完成与访问分解的剩余独立审核继续保留。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
 | P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
@@ -67,6 +67,6 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 
 [顺序启动历史](SEQUENTIAL_HISTORY.md)现统一到 `ExecutionContext.single/stream` 和同一 `Consistent`。单启动定义归约保持；流使用生命周期映射后的原公共图、实际 Observer 导出、源准入及全部22项约束。同一实际 API 边和论文逻辑输出 cut 进入 base；原同步/proxy 公式保留物理字节、proxy 与 tensormap 例外，避免中间 Observer 与后继写入产生表示性的 mixed-size race。按启动协议视图复用原五类检查器，WGMMA 使用共同 cause 和实际寄存器前缀。
 
-[分配与初始化](SEQUENTIAL_INITIALIZATION.md)的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。真实分配/relocation 到该表的构造证明、具体多启动历史的同一22项见证及端到端输出仍未完成。8/18→80 回归只认证原始候选的表示和交接，不计作完整历史非空洞性。原10个 Kernel 及 MoE 阶段契约证书按当前源码重验；共同历史新证书数为0。可变 global tensor-map 门限不放宽。
+[分配与初始化](SEQUENTIAL_INITIALIZATION.md)的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。实际 MoE 已由真实 arena/三阶段布局与直接交接推导七项源准入、统一流 Admitted 及终端 Observer 对应。真实 allocator/relocation 的原生来源、具体历史的同一22项见证及原 Pre 下端到端正确性/联合非空洞性仍未完成。8/18→80 回归只认证原始候选的表示和交接，不计作完整历史非空洞性。原10个 Kernel 及 MoE 阶段契约证书按当前源码重验；共同历史新证书数为0。可变 global tensor-map 门限不放宽。
 
 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)继续保留各事件的真实地址解释；原冲突/统一大小比较不增加 Kernel Pre。完整论文及硬件语义仍未认证，实际通过范围见 validation.json。

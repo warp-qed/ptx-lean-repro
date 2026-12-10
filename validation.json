@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_unified_single_stream_context_and_current_certificates",
+  "status": "passed_actual_moe_history_admission_and_observation",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
-  "checked_scope": "Unified single/stream execution context for the one public Consistent and unchanged22 CandidateConstraints;actual raw inputs,resource/source admission,lifetime-normalized common graph,actual Observer exports,API and logical output/input cut base extension with original physical-byte/proxy synchronization formula and tensormap exception checked. Single-launch semantics normalize to the original definitions. Full current project source closure and theorem axiom Audit checked;all13 original Kernel/MoE/native certificate entry unions refreshed,including all3 ScalarMatmul entries. All23 frontend executable cases and Kernel source tools replayed. No actual allocator-to-admission factory or complete same-witness multi-launch correctness/nonvacuity certificate;no new Kernel or mutable tensor-map support. No literal cold check_all.sh including lake build replay.",
+  "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
+  "checked_scope": "Derived-only actual MoE history extension:complete source admission,unified context capability admission and actual Observer/terminal representation. Full current source closure and theorem axioms checked using exact successful dependency reuse;original13 entry unions,including all3 ScalarMatmul entries,unchanged. No runtime/model/Pre/Post changes,no new full shared-history correctness or nonvacuity certificate. Unchanged frontend suites retained from prior integration,not replayed in this extension.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -256,5 +256,40 @@
     "new_end_to_end_history_certificates": 0,
     "mutable_global_tensormap_gate_relaxed": false,
     "full_model_complete": false
+  },
+  "actual_moe_history_admission": {
+    "checked": true,
+    "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
+    "entries": [
+      "Kernels/MoEPipeline/HistoryResourcePlan.lean",
+      "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
+      "Kernels/MoEPipeline/HistoryObservationProof.lean"
+    ],
+    "actual_three_stage_trace_and_nine_buffer_arena": true,
+    "seven_SourceAdmitted_obligations_derived_from_actual_layouts_and_handoffs": true,
+    "ExecutionContext_Admitted_derived_from_original_Config_Valid": true,
+    "source_proof_assumes_local_Consistent": false,
+    "source_proof_assumes_correct_Oracle_or_memory_guards_or_Post": false,
+    "original_Kernel_Pre_Post_and_PTX_unchanged": true,
+    "common_model_and_same22_guards_unchanged": true,
+    "parameter_raw_allocation": 3,
+    "common_parameter_identities_by_stage": [
+      10,
+      11,
+      12
+    ],
+    "parameter_W0_uses_actual_snapshot_entry_bytes": true,
+    "persistent_W0_uses_stream_incoming": true,
+    "actual_arena_byte_Observer_terminal_correspondence": true,
+    "original_FinalSpec_preserved_by_representation": true,
+    "DirectHandoffs_scope": "Original fixed-layout stream interface only;general stream InputFraming unchanged",
+    "native_allocator_relocation_provenance_certified": false,
+    "same_witness22_correctness_nonvacuity_certificates_added": 0,
+    "full_shared_history_same_witness_certified": false,
+    "limitations": [
+      "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+      "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+      "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+    ]
   }
 }

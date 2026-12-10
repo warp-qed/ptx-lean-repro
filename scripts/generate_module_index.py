@@ -128,8 +128,9 @@ def declaration_examples(path):
 
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
+ if stem=='SequentialTraceBoundaryRules':return '实际快照来源、相邻 global 输入交接与末次 Observer 的终端对齐'
  if stem=='ExecutionContextRules':return '单启动定义保持、共同 API 基础因果与原 completion/proxy 规则连接'
- if stem=='SequentialMemoryAdmissionRules':return '实际资源准入的访问覆盖、所有者不混淆和持久地址/生命周期推导'
+ if stem=='SequentialMemoryAdmissionRules':return '资源准入推导、实际 Observer 字节导出与持久输入前缀交接'
  if stem=='SequentialMemoryRules':return '初始化来源、分配非坍缩、地址重映射及单启动恒等桥接'
  if stem=='SequentialMemoryGraphRules':return '实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导'
  if directory=='Common/PTX':

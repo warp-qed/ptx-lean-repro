@@ -8,7 +8,7 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
-| [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
+| [Proof.lean](Proof.lean) | 将三个实际阶段契约组合，证明原 InitialSpec 下的输出与逐 Pre 联合非空洞性；不是共同历史的22项见证。 |
 | [Certificate.lean](Certificate.lean) | 集中导出最终结论并检查其公理依赖；阅读最终结果从这里开始。 |
 | [PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean) | 给出合法配置/输入以及前提可满足性、执行实例。 |
 | [Arena.lean](Arena.lean) | 定义三个阶段共享的 arena、配置及布局。 |
@@ -19,6 +19,9 @@
 | [ExpertsContractProof.lean](ExpertsContractProof.lean) | 从专家 Kernel 原证书得到专家阶段契约。 |
 | [CombineContractProof.lean](CombineContractProof.lean) | 从合并 Kernel 原证书得到最终阶段契约。 |
 | [RoutingPreProof.lean](RoutingPreProof.lean) | 从组合的初始规格推导路由 Kernel 的原 Pre。 |
+| [HistoryResourcePlan.lean](HistoryResourcePlan.lean) | 共同历史中九个全局缓冲区与各启动私有参数区的身份、生命周期和实际 W0 来源。 |
+| [HistoryResourceAdmissionProof.lean](HistoryResourceAdmissionProof.lean) | 从实际布局、事件和输入交接推导全部七项 SourceAdmitted，再由原 Config.Valid 推出统一流上下文 Admitted；不假定局部 Consistent。 |
+| [HistoryObservationProof.lean](HistoryObservationProof.lean) | 证明统一流导出的每个 arena 字节等于实际终端映像，并保持原 FinalSpec；此对应不代替共同历史正确性。 |
 | [HandoffRulesProof.lean](HandoffRulesProof.lean) | 证明阶段间实际内存交接所需的性质。 |
 | [ArenaObservationProof.lean](ArenaObservationProof.lean) | MoE 族专用的 arena 观察/frame 引理；仅供实际三个阶段与组合复用。 |
 
@@ -62,7 +65,7 @@
 
 ### 7.2 Event Structure
 
-各阶段的事件来自自身的实际公共解释器和 Observer，详见对应 Kernel README。本组合保留每阶段统一 Consistent/Complete 的证明，不用中间数学断言替换事件。组合证书不是一般共享历史图的完整22项组装证书。
+各阶段的事件来自自身的实际公共解释器和 Observer，详见对应 Kernel README。原阶段契约组合保留每阶段统一 Consistent/Complete 的证明，不用中间数学断言替换事件。新增共同历史准入直接量化原始实际轨迹，不先用局部 Consistent 筛选它。两者均不代替完整共同历史的22项组装证书。
 
 ### 7.3 Relation Reasoning
 
@@ -99,10 +102,14 @@ Oracle 的数值和性质由各阶段原证明从统一内存/协议约束推导
 - `MoEPipeline.demo_pre_satisfiable`
 - `MoEPipeline.demo_execution_exists`
 
-[当前组合证书](../../References/moepipeline-direct-parameter-check.json)记录源码闭包与检查范围；当前源码的 pending/通过状态见 [validation.json](../../validation.json)。
+[当前组合证书](../../References/moepipeline-direct-parameter-check.json)记录阶段契约证书；[共同历史准入记录](../../References/moe-history-admission-check.json)记录新增源准入与输出表示桥的完整源码闭包。二者检查范围分别列明；当前源码的 pending/通过状态见 [validation.json](../../validation.json)。
 
 ## 11. Assumptions and Limitations
 
-当前是实际阶段契约和全局观察交接的组合；一般共同历史图的后继初始化、分配生命周期、完整 API/proxy cause 及共同22项见证仍待完成。可变 global tensor-map 的跨启动缓存历史仍未开放。
+实际阶段契约证书保持。共同历史已从真实九缓冲区 arena、三个原阶段和实际交接证明完整 SourceAdmitted、ExecutionContext.Admitted 及终端 Observer 对应：持久分配使用原 arena 身份，三次启动的原参数分配3分别映射到10/11/12，只读取各次真实入口映像。
+
+这里的 DirectHandoffs 是原固定布局阶段接口的真实交接条件，不是新增的 Kernel Pre，也不要求局部 Consistent、正确 Oracle、noMixed 或预设输出。通用流接口仍按 InputFraming 检查归一化交接，未被缩窄成只能使用 DirectHandoffs。
+
+仍需构造共同 rf/co/sc/匹配，证明同一候选的全部22项、Complete、原 Pre 下输出与逐 Pre 非空洞性；共同历史最终证书数为0。真实 allocator/relocation 的原生来源及可变 global tensor-map 跨启动缓存历史仍未认证。
 
 数值沿用精确实数抽象。作者源码身份、完整论文/ISA 语义、真实 ABI、编译器和硬件行为包含关系仍未认证。所有 MoE 族特化内容留在各自目录和本组合目录，不进入 Common。

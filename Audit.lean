@@ -1,3 +1,6 @@
+import Kernels.MoEPipeline.HistoryObservationProof
+import Kernels.MoEPipeline.HistoryResourceAdmissionProof
+import Common.Proof.Composition.SequentialTraceBoundaryRules
 import Common.PTX.Composition.SequentialTrace
 import Tests.Execution.SequentialInitialization
 import Common.Proof

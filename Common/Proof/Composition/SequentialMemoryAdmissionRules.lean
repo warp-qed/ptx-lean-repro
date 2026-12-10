@@ -1,3 +1,4 @@
+import Common.Proof.Composition.SequentialMemoryRules
 import Common.PTX.Composition.SequentialMemoryAdmission
 
 namespace PTX.Model.SequentialMemoryPlan
@@ -49,6 +50,62 @@ theorem SourceAdmitted.persistent_lifetime {plan : SequentialMemoryPlan}
       lifetime.birth=0 ∧ lifetime.endExclusive=none :=
   h.2.2.2.2.1 id located address byte physical found used persistent resolved
 
+/-- Export an actual allocated global byte through an injective resource
+mapping. The value is exactly the actual Observer payload;no Post appears. -/
+theorem exportImage_allocated (plan : SequentialMemoryPlan) (noncollapsing : plan.NonCollapsing)
+    (trace : SequentialTrace stages incoming final) (stage : Nat)
+    (snapshot : SequentialSnapshot) (previous : InitialMemory)
+    (device : Nat) (offset : BitVec 64) (byte physical : PhysicalByte)
+    (allocated : snapshot.kernel.memory.layout ⟨.global device,offset⟩=some byte)
+    (normalized : plan.resolve trace stage byte=some physical) :
+    plan.exportImage trace stage snapshot previous physical=snapshot.observed.observe byte := by
+  classical
+  have covered:=snapshot.observed.domain.covers device offset byte allocated
+  obtain ⟨site,member,siteByte⟩:=List.mem_map.mp covered
+  have accepted : (plan.resolve trace stage site.physical==some physical)=true := by
+    rw [siteByte,normalized];simp
+  unfold exportImage
+  cases found : snapshot.observed.domain.sites.find?
+      (fun other=>plan.resolve trace stage other.physical==some physical) with
+  | none=>
+    exact False.elim ((List.find?_eq_none.mp found) site member accepted)
+  | some chosen=>
+    have selected : plan.resolve trace stage chosen.physical=some physical := by
+      simpa only [beq_iff_eq] using List.find?_some found
+    have same:=plan.resolve_injective noncollapsing trace stage chosen.physical byte physical selected normalized
+    exact (congrArg snapshot.observed.observed same).trans
+      (snapshot.observed.observe_allocated device offset byte allocated).symm
+
+theorem exportPrefix_append (plan : SequentialMemoryPlan)
+    (trace : SequentialTrace stages incoming final) (first : Nat)
+    (priorSnapshots suffix : List SequentialSnapshot) (image : InitialMemory) :
+    plan.exportPrefix trace first (priorSnapshots++suffix) image=
+      plan.exportPrefix trace (first+priorSnapshots.length) suffix
+        (plan.exportPrefix trace first priorSnapshots image) := by
+  induction priorSnapshots generalizing first image with
+  | nil=>simp [exportPrefix]
+  | cons head tail ih=>
+    simp only [List.cons_append,List.length_cons,exportPrefix]
+    simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using
+      ih (first+1) (plan.exportImage trace first head image)
+
+theorem imageBefore_succ (plan : SequentialMemoryPlan)
+    (trace : SequentialTrace stages incoming final) (stage : Nat) (snapshot : SequentialSnapshot)
+    (found : trace.snapshots[stage]?=some snapshot) :
+    plan.imageBefore trace (stage+1)=
+      plan.exportImage trace stage snapshot (plan.imageBefore trace stage) := by
+  have bound:=(List.getElem?_eq_some_iff.mp found).1
+  have length : (trace.snapshots.take stage).length=stage := by
+    simp [List.length_take,Nat.min_eq_left (Nat.le_of_lt bound)]
+  unfold imageBefore
+  rw [List.take_add_one,found]
+  simp only [Option.toList_some]
+  rw [exportPrefix_append]
+  simp only [exportPrefix,length,Nat.zero_add]
+
+#print axioms exportImage_allocated
+#print axioms exportPrefix_append
+#print axioms imageBefore_succ
 #print axioms SourceAdmitted.alias_owner
 #print axioms SourceAdmitted.persistent_address
 #print axioms SourceAdmitted.persistent_lifetime

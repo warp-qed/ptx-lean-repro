@@ -11,7 +11,7 @@
 | [SequentialMemoryRules](../Common/Proof/Composition/SequentialMemoryRules.lean) | 初始化定位、解析条件、非坍缩及单启动恒等性质。 |
 | [SequentialMemoryGraphRules](../Common/Proof/Composition/SequentialMemoryGraphRules.lean) | 实际访问与历史写源保持，以及原内存规则对初始化读源的限制。 |
 | [SequentialMemoryAdmission](../Common/PTX/Composition/SequentialMemoryAdmission.lean) | 源与资源准入：所有者、生命周期、持久身份及实际输入交接。 |
-| [SequentialMemoryAdmissionRules](../Common/Proof/Composition/SequentialMemoryAdmissionRules.lean) | 从准入推出访问覆盖、所有者保持及持久地址/生命周期义务。 |
+| [SequentialMemoryAdmissionRules](../Common/Proof/Composition/SequentialMemoryAdmissionRules.lean) | 从准入推出覆盖、所有者与生命周期义务，并证明真实 Observer 导出和前缀交接。 |
 | [SequentialContext](../Tests/Execution/SequentialContext.lean) | 实际输入采用不同局部分配编号时的映射与 Observer 导出回归。 |
 | [SequentialInitialization](../Tests/Execution/SequentialInitialization.lean) | 两次原公共解释器候选的初始化回归；不是完整 Consistent/Complete 见证。 |
 
@@ -44,6 +44,6 @@ PTX ISA9.4 §8.2.6 的初始化是每个字节的一次假想 W0，不是另一�
 
 `PersistentIdentities` 按同一持久虚拟地址核对共同身份，允许各次局部分配编号不同；不能因原编号相同就断言跨启动同一资源。`InputFraming` 比较本次实际持久输入与此前真实 Observer 站点经同一映射导出的共同映像。导出不读取 Post，不重写原 W0，也不把私有新生值覆盖成持久输出。
 
-这些是已经定义并接入的证明义务，尚未从通用真实 allocator / relocation 构造器推出。`SequentialContext` 只核对两个原始候选的 8/18→80 重映射及实际交接；不是完整22项/Complete见证。实际流的共同关系见证、完整源准入与输出证明仍未闭环。单启动证书按原定义保持；可变 global tensor-map 顺序准入限制保持。
+这些是已经定义并接入的证明义务，尚未从通用真实 allocator / relocation 构造器推出。`SequentialContext` 只核对两个原始候选的 8/18→80 重映射及实际交接；不是完整22项/Complete见证。实际 MoE 已由原九缓冲区 arena 与三阶段布局证明全部源准入义务及 ExecutionContext.Admitted，参数分配3在三次启动中分别对应共同身份10/11/12。DirectHandoffs 到 InputFraming 的证明使用前一阶段真实 Observer 和后一阶段真实 global 输入，不加入局部 Consistent 或 Kernel Pre。统一输出与实际终端逐 arena 字节对应也已建立；这些不认证通用原生 allocator/relocation 来源。共同关系见证及原 Pre 下的共同历史输出/联合非空洞性仍未闭环。单启动证书按原定义保持；可变 global tensor-map 顺序准入限制保持。
 
 本组件不修改指令解释器、原 Kernel PTX/Pre/Post 或异步协议。当前是否验证通过，以 [validation.json](../validation.json) 的实际范围为准；规范依据见 [固定来源](../References/sequential-initialization-reference-basis.json)。

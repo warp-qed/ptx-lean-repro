@@ -30,6 +30,9 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.MoEPipeline.HistoryObservationProof",
+        "Kernels.MoEPipeline.HistoryResourceAdmissionProof",
+        "Common.Proof.Composition.SequentialTraceBoundaryRules",
         "Common.PTX.Composition.SequentialTrace",
         "Tests.Execution.SequentialInitialization",
         "Common.Proof",
@@ -1524,7 +1527,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4a85241c489eca13bb01ee5d4b0902fee074ab8c45a2f518abcb45e7bc44ea45",
+      "source_sha256": "35d2dbd1994a8ae2f80bb87db9061404080ebd94f9dbacb4b2719f19ba0d1c80",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -2802,9 +2805,10 @@
       "module": "Common.Proof.Composition.SequentialMemoryAdmissionRules",
       "path": "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean",
       "imports": [
+        "Common.Proof.Composition.SequentialMemoryRules",
         "Common.PTX.Composition.SequentialMemoryAdmission"
       ],
-      "source_sha256": "fbf4e513a152e55243ce58061519bbdd7e21686e2bd6daeafd865dd9c99a862a",
+      "source_sha256": "21eab1ea7796b5fbe93f90cf716b69d4327727afb8061a99bf6fb4f7fcbfe2e8",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -2826,6 +2830,16 @@
         "Common.PTX.Composition.SequentialMemory"
       ],
       "source_sha256": "7b751f85c640708dc13aa38b946b0a1eba86ef1c574fdada08b59100c63a84e9",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialTraceBoundaryRules",
+      "path": "Common/Proof/Composition/SequentialTraceBoundaryRules.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialTrace"
+      ],
+      "source_sha256": "27e59c4cade884411a468c6cef06eb36949d91423e05c942914d03becc03a9b2",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -16118,6 +16132,42 @@
         "Kernels.MoEPipeline.ConfigurationProof"
       ],
       "source_sha256": "0df698e94e9402532b851b8a43f69fd8ad0e0d760cfcc514e93423a0e1d75bd3",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryObservationProof",
+      "path": "Kernels/MoEPipeline/HistoryObservationProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryResourceAdmissionProof"
+      ],
+      "source_sha256": "b3bbd08e674229863ec8ac9ae76bb4b493b20aae7e98b2e5b131d8df0cc7e484",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryResourceAdmissionProof",
+      "path": "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.ExecutionContext",
+        "Common.Proof.Composition.SequentialMemoryAdmissionRules",
+        "Kernels.MoEPipeline.Proof",
+        "Kernels.MoEPipeline.HistoryResourcePlan",
+        "Common.Proof.Composition.SequentialTraceBoundaryRules",
+        "Common.PTX.Composition.SequentialMemoryAdmission"
+      ],
+      "source_sha256": "b13b78b9b756229eda8c46ca24c9492e9895fdcb4a895da121cd4e587a7b6400",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryResourcePlan",
+      "path": "Kernels/MoEPipeline/HistoryResourcePlan.lean",
+      "imports": [
+        "Kernels.MoEPipeline.Arena",
+        "Common.Proof.Composition.SequentialMemoryRules"
+      ],
+      "source_sha256": "045d178b2c40b60764cda1642bb7fe655c6fb7c84fa2f5fad712f5d151f799c2",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

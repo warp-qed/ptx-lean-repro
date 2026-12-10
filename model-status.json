@@ -2640,7 +2640,7 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": null,
-      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission and terminal Observer correspondence derived. Native allocation provenance and full shared relation witness pending.",
       "paper_mapping": [
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
       ],
@@ -2658,9 +2658,9 @@
         "References/sequential-history-reference-basis.json"
       ],
       "known_limitations": [
-        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
-        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
-        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
       "full_history_same_witness_nonvacuity_certified": false
@@ -2686,7 +2686,7 @@
       "connected_to_full_shared_history_consistent": false,
       "lean_build_passed": true,
       "semantic_tests_passed": null,
-      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission and terminal Observer correspondence derived. Native allocation provenance and full shared relation witness pending.",
       "paper_mapping": [
         "Model:per-thread execution and event generation",
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
@@ -2709,9 +2709,9 @@
         "References/protocol-context-reference-basis.json"
       ],
       "known_limitations": [
-        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
-        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
-        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "per_event_address_contexts_preserved": true,
       "connected_to_unified_stream_constraint_assembly": true,
@@ -2739,7 +2739,7 @@
       "lean_build_passed": true,
       "semantic_tests_passed": true,
       "semantic_test_scope": "Graph-only address resolution and alias boundaries; no complete cross-launch Allowed candidate claimed",
-      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission and terminal Observer correspondence derived. Native allocation provenance and full shared relation witness pending.",
       "paper_mapping": [
         "Model:Execution event generation and byte accesses",
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
@@ -2764,9 +2764,9 @@
         "References/event-address-context-reference-basis.json"
       ],
       "known_limitations": [
-        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
-        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
-        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
       "full_history_same_witness_nonvacuity_certified": false
@@ -2783,7 +2783,7 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": true,
-      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission and terminal Observer correspondence derived. Native allocation provenance and full shared relation witness pending.",
       "paper_mapping": [
         "Modeling Aspects of PTX:Multi-kernel pipelines"
       ],
@@ -2802,9 +2802,9 @@
         "References/sequential-initialization-reference-basis.json"
       ],
       "known_limitations": [
-        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
-        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
-        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
       "full_history_same_witness_nonvacuity_certified": false
@@ -2831,11 +2831,29 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": true,
-      "semantic_review": "Definitions and original certificate preservation checked;not full paper/hardware correspondence",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission and terminal Observer correspondence derived. Native allocation provenance and full shared relation witness pending.",
       "known_limitations": [
-        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
-        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
-        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+      ]
+    },
+    {
+      "name": "actual MoE shared history resource admission and observation",
+      "module": [
+        "Kernels/MoEPipeline/HistoryResourcePlan.lean",
+        "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
+        "Kernels/MoEPipeline/HistoryObservationProof.lean"
+      ],
+      "implementation": "actual_arena_layout_trace_handoff_SourceAdmitted_ExecutionContext_Admitted_and_terminal_Observer",
+      "connected_to_event_graph": true,
+      "connected_to_consistent": "Actual source/capability admission of the unified stream;ComponentConsistent witness pending",
+      "lean_build_passed": true,
+      "semantic_review": "Derived representation/source proofs verified;no full paper/hardware correspondence",
+      "known_limitations": [
+        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ]
     }
   ],
@@ -2847,9 +2865,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "unified_single_stream_context_actual_sources_and_API_cause",
+  "development_phase": "actual_moe_source_admission_to_shared_history_witness",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+  "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2896,7 +2914,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 229
+    "shared_proof_modules": 230
   },
   "public_documentation": {
     "status": "passed_structure_and_link_check",
@@ -2963,5 +2981,40 @@
     "new_end_to_end_history_certificates": 0,
     "mutable_global_tensormap_gate_relaxed": false,
     "full_model_complete": false
+  },
+  "actual_moe_history_admission": {
+    "checked": true,
+    "checked_at_utc": "2026-12-10T14:17:22.375429+00:00",
+    "entries": [
+      "Kernels/MoEPipeline/HistoryResourcePlan.lean",
+      "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
+      "Kernels/MoEPipeline/HistoryObservationProof.lean"
+    ],
+    "actual_three_stage_trace_and_nine_buffer_arena": true,
+    "seven_SourceAdmitted_obligations_derived_from_actual_layouts_and_handoffs": true,
+    "ExecutionContext_Admitted_derived_from_original_Config_Valid": true,
+    "source_proof_assumes_local_Consistent": false,
+    "source_proof_assumes_correct_Oracle_or_memory_guards_or_Post": false,
+    "original_Kernel_Pre_Post_and_PTX_unchanged": true,
+    "common_model_and_same22_guards_unchanged": true,
+    "parameter_raw_allocation": 3,
+    "common_parameter_identities_by_stage": [
+      10,
+      11,
+      12
+    ],
+    "parameter_W0_uses_actual_snapshot_entry_bytes": true,
+    "persistent_W0_uses_stream_incoming": true,
+    "actual_arena_byte_Observer_terminal_correspondence": true,
+    "original_FinalSpec_preserved_by_representation": true,
+    "DirectHandoffs_scope": "Original fixed-layout stream interface only;general stream InputFraming unchanged",
+    "native_allocator_relocation_provenance_certified": false,
+    "same_witness22_correctness_nonvacuity_certificates_added": 0,
+    "full_shared_history_same_witness_certified": false,
+    "limitations": [
+      "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
+      "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
+      "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+    ]
   }
 }

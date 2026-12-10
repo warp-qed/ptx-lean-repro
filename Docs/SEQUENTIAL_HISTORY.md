@@ -72,8 +72,10 @@ barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视�
 仍需完成：
 
 1. 从实际 allocator / relocation / 状态空间资料生成并证明共同分配表及资源义务，不能把调用者给出的映射本身当作已认证来源。
-2. 对真实多启动程序，从原 Pre 和执行推导源准入及共同地址性质，构造同一历史 rf/co/sc/匹配，证明全部22项、Complete 与输出；多份局部证书不能代替它。
+2. 对真实多启动程序，源准入和共同地址性质应从实际程序推导；MoE 固定布局接口已完成该部分，仍需构造同一历史 rf/co/sc/匹配，证明全部22项、Complete 与输出；多份局部证书不能代替它。
 3. 保留原 noMixedSizeRace 和 taint 保护，不能从全图受保护公理直接无条件投影出局部公理，不能向原 Pre 增加保护结论。
 4. 原生可变 global tensor-map 编码/更新/缓存历史完成前继续明确拒绝；不能用一个碰巧成功的 Oracle 绕过通用协议检查。
 
-现有 MoE 仍是原阶段契约组合；完整共同历史见证新增数为 0。源码通过只认证所检查定义和证明，不等于完整论文/硬件行为包含关系。
+实际 MoE 的阶段契约组合保持。其 [HistoryResourceAdmissionProof](../Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean) 已从三个真实阶段、原 arena 和实际 DirectHandoffs 推导全部七项 SourceAdmitted，并结合原 Config.Valid 得到 ExecutionContext.Admitted；证明不使用局部 Consistent、正确 Oracle 或新增 Kernel Pre。[HistoryObservationProof](../Kernels/MoEPipeline/HistoryObservationProof.lean) 将统一流输出逐 arena 字节对应到真实终端映像，保留原 FinalSpec。
+
+这些是实际源准入和输出表示桥，尚非共同关系见证。完整共同历史见证新增数为 0。源码通过只认证所检查定义和证明，不等于完整论文/硬件行为包含关系。
