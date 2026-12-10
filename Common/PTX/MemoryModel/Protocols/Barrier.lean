@@ -21,6 +21,11 @@ def BarrierUse.validCount (use : BarrierUse) : Prop :=
   | none => True
   | some n => 0 < n ∧ n % 32 = 0
 
+/-- Omitting the count names all launched CTA threads. This permits the
+same effective full count to be written explicitly or implicitly. -/
+def BarrierUse.effectiveCount (use : BarrierUse) (ctaThreads : Nat) : Nat :=
+  use.count.getD ctaThreads
+
 namespace ExecutionGraph
 variable {Byte : Type u}
 
@@ -56,8 +61,10 @@ def PairedBarrierReturns (g : ExecutionGraph Byte)
 
 /-- CTA sync readiness with the paper's exited-thread exemption. Explicit
 counts select distinct launched participants;an exited participant must have
-no arrival at this or any later generation. Other ISA/convergence obligations
-remain separate from this component's readiness fields. -/
+no arrival at this or any later generation. All actual same-generation
+arrivals belong to that cohort and agree on the effective count;the returning
+warp's launched threads must arrive or qualify for the same exit exemption.
+Full ISA/convergence correspondence remains a separate obligation. -/
 structure FullCTABarrierRules (g : ExecutionGraph Byte)
     (geometry : LaunchGeometry) (matching : BarrierMatching) : Prop where
   resourceBounds : ∀ a p use, g.barrierArrival? a = some (p, use) → use.resource < 16
@@ -82,10 +89,18 @@ structure FullCTABarrierRules (g : ExecutionGraph Byte)
     ∃ participants : List ThreadId,
       participants.Nodup ∧
       participants.length = n ∧
-      ∀ thread ∈ participants,
+      (∀ thread ∈ participants,
         thread ∈ geometry.threads ∧
         thread.cta = p.thread.cta ∧
         ((∃ a, g.arrivalOf matching thread use.resource (matching.generation ret) a) ∨
+          g.exitedBeforeGeneration matching thread use.resource (matching.generation ret))) ∧
+      (∀ a point actual, g.barrierArrival? a = some (point,actual) →
+        point.thread.cta = p.thread.cta → actual.resource = use.resource →
+        matching.generation a = matching.generation ret →
+        actual.effectiveCount geometry.blockDim.volume = n ∧ point.thread ∈ participants) ∧
+      (∀ thread, thread ∈ geometry.threads → thread.cta = p.thread.cta →
+        thread.warp = p.thread.warp →
+        (∃ a, g.arrivalOf matching thread use.resource (matching.generation ret) a) ∨
           g.exitedBeforeGeneration matching thread use.resource (matching.generation ret))
 
   /-- A return uses its same-invocation emitted arrival generation. -/
@@ -147,7 +162,7 @@ theorem full_cta_named_count_synchronizes
     (hactive : ¬g.exitedBeforeGeneration matching thread use.resource (matching.generation ret)) :
     ∃ arr, g.arrivalOf matching thread use.resource (matching.generation ret) arr ∧
       g.barrierSW matching arr ret := by
-  obtain ⟨participants, hNodup, hLen, hMem⟩ :=
+  obtain ⟨participants, hNodup, hLen, hMem, _cohort, _warp⟩ :=
     rules.namedCountReady ret p use geometry.blockDim.volume hret hfull
   obtain ⟨coord, _, hcoord⟩ := List.mem_map.mp hlaunched
   have hsubset : participants ⊆ geometry.ctaThreads coord.block := by

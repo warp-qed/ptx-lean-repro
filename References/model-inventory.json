@@ -2215,7 +2215,7 @@
         "Common.PTX.Execution.Launch",
         "Common.PTX.MemoryModel.Relations.Ordering"
       ],
-      "source_sha256": "8860681c59f8fa88633ec0a0e09c01f4a0ef4b6cef39e74fea3a19fdd0613938",
+      "source_sha256": "1f74e152e11ed2a24725a1c563c22e824eb956e28aea590fcec2e1c3277afb75",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -17712,6 +17712,7 @@
       "path": "Tests.lean",
       "imports": [
         "Tests.MemoryModel.BarrierExitCount",
+        "Tests.MemoryModel.BarrierNamedCohort",
         "Tests.Execution.SequentialContext",
         "Tests.Execution.SequentialInitialization",
         "Tests.Admission.BulkIntegration",
@@ -17835,7 +17836,7 @@
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "8f68f0961748ad151cfdf80da60a988108fca18cbadd3071c0fdc3fd48c7eb38",
+      "source_sha256": "f846842c24df2c7768d98e76ee9e14b18b90aa0400f0dbe105473239287915f0",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18831,7 +18832,7 @@
       "imports": [
         "Common.PTX.MemoryModel.Protocols.Barrier"
       ],
-      "source_sha256": "0a10e63bc3d1318df328ee6b05284e1437b3d2597f4700e6e22ddf4053c7980e",
+      "source_sha256": "7ed01e860f92f1497bb23dd8f33e86bbd9063462b71b4e2a6e70c7d247f21e2c",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18842,6 +18843,16 @@
         "Common.Proof"
       ],
       "source_sha256": "f2667d175f3c00c576bd1480863738de40ddd3ab5cce6d3b0ab58f3ffec06d90",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.BarrierNamedCohort",
+      "path": "Tests/MemoryModel/BarrierNamedCohort.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.Barrier"
+      ],
+      "source_sha256": "beaa44456aaf35d4cf4d0ae31c80632e619ce7792bdccd23ba63f84c3f0f6395",
       "layer": "test",
       "runtime_root_reachable": false
     },

@@ -43,12 +43,18 @@ Nodup(T) ∧ |T| = n ∧
   (Arrived(t, b, g) ∨ ExitedBeforeGeneration(t, b, g))
 ```
 
+同一 CTA、资源及 generation 的实际 arrival 还必须属于 T，并使用相同的有效计数；省略计数的有效值为本 CTA 线程数，因此与显式写出的同值不冲突。返回线程所在 warp 的每个实际启动线程也须已经到达，或持有原退出豁免。参与列表不能任选其他 warp 的到达者来绕开这项义务，也不能漏掉同代的额外实际 arrival。
+
+这组补充直接进入原 `namedCountReady`，不另设一致性谓词；无显式计数的 `ready`、原全部22项字段及异步协议保持。当前新源码是否通过检查，以 validation.json 的 pending 标志为准。
+
 返回还须有自身实际 arrival、相应程序顺序和同一次调用的精确 arrival/return 配对，不能任选某个较早 arrival。每个线程同资源同代际至多有一次到达，线程内后续到达属于更晚代际。
 
 当 n 等于 CTA 总线程数时，`full_cta_named_count_synchronizes` 由参与列表无重复、实际线程子集和相同基数推出全体线程被集合覆盖；对未获退出豁免的线程，继而导出其实际 arrival 到该 return 的原 `barrierSW`。该定理使用原关系定义；它不额外定义一套 Kernel 专用同步。
 
 ## 尚未认证的范围
 
-当前统一准入仍明确拒绝 arrive、reduction 和 cluster barrier。显式计数已经接入，但 warp 到达粒度、退出线程对计数的影响、不同参与者的计数一致性、完整代际复用和 aligned 收敛条件的独立 ISA 对应尚未完成。现有就绪字段和完整 Kernel 检查不能代替这些审核，也不构成 UB-freedom 证明。完整模型与语义认证标志继续为 false。
+当前统一准入仍明确拒绝 arrive、reduction 和 cluster barrier。显式计数已表示同代计数、实际参与集合及返回者所在 warp 的就绪义务；部分末尾 warp 的计数解释、warp 到达的完整粒度、退出计数、代际复用和 aligned 收敛条件的独立 ISA 对应仍未完成。现有就绪字段和完整 Kernel 检查不能代替这些审核，也不构成 UB-freedom 证明。完整模型与语义认证标志继续为 false。
 
 [BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 用32线程 CTA 的具体协议图区分一名实际到达者和31名已退出者。回归同时检查“只计实际 arrival”的子句会拒绝该例，以及含退出豁免的全部 CTA barrier 字段可成立；这是协议图回归，不声称完整解释器候选或完整 Consistent 证书。不能替已退出线程凭空制造 arrival 或同步边。
+
+[BarrierNamedCohort](../Tests/MemoryModel/BarrierNamedCohort.lean) 分别检查同代32/64计数冲突、跨两个不完整 warp 的32个 arrival，以及32人代际包含33个不同实际到达者的拒绝；均为固定 generation 的具体协议图检查，不声称整个程序不存在其他合法代际匹配。

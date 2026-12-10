@@ -1,0 +1,4078 @@
+{
+  "schema_version": 1,
+  "scope": "Actual registered PTX syntax uses and source-AST identity;not a supported-ISA-form enumeration or semantic proof",
+  "source_ordinal_is_dynamic_event_or_Lean_PC": false,
+  "paper81_form_coverage_inferred": false,
+  "parser_identity": {
+    "upstream_revision": "399dad554150824bb6e3784d8479808ff0c10e7b",
+    "parse_ptx_sha256": "0c25a0605410140c293585446a015ae015992b6dc9026c006dd666f513bc91a2",
+    "storage_parser_sha256": "2f8b85f5d065034cbddcd501b0c02af596340f5456919660426b40f48fc78e06"
+  },
+  "kernels": [
+    {
+      "name": "AmpereTiledMatmul",
+      "ptx": "Kernels/AmpereTiledMatmul/kernel.ptx",
+      "ptx_sha256": "e7b4b67e6e6f13102ec546fdbdddc75ac84af9061c36447f45baf79ea4564524",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/AmpereTiledMatmul/Ptx.lean",
+      "source_syntax_sha256": "63c3c6984a230259ec36d2019eb23c2a2aa213f190dfa43ef5e13739a29b12df",
+      "functions": [
+        {
+          "name": "ampere_tiled_matmul",
+          "static_instructions": 109
+        }
+      ],
+      "static_instructions": 109,
+      "distinct_opcode_spellings": 28,
+      "certificate": "References/ampere-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "Elementwise",
+      "ptx": "Kernels/Elementwise/kernel.ptx",
+      "ptx_sha256": "96de88851badc4db9a13c18fbbb7aeb0e94239c087f5aed291dd2ee7258321b3",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/Elementwise/Ptx.lean",
+      "source_syntax_sha256": "f45d04429243dee9f5fc767c5888e91223f19fd3681825221b45726596d574fb",
+      "functions": [
+        {
+          "name": "elementwise",
+          "static_instructions": 18
+        }
+      ],
+      "static_instructions": 18,
+      "distinct_opcode_spellings": 13,
+      "certificate": "References/elementwise-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "FlashAttention",
+      "ptx": "Kernels/FlashAttention/kernel.ptx",
+      "ptx_sha256": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/FlashAttention/Ptx.lean",
+      "source_syntax_sha256": "9865eaae7c02d81c68d0eeb23168ee89865bb80939c5728e85b4f6291ea901cd",
+      "functions": [
+        {
+          "name": "flash_attention_scalar",
+          "static_instructions": 74
+        }
+      ],
+      "static_instructions": 74,
+      "distinct_opcode_spellings": 24,
+      "certificate": "References/flashattention-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "HopperMatmulParam",
+      "ptx": "Kernels/HopperMatmulParam/kernel.ptx",
+      "ptx_sha256": "3b435c337f44d0c80a6ff9c21d1ceca75aedb78e16ca079b20b363ff28993cea",
+      "module_directives": [
+        [
+          ".version",
+          "9.4"
+        ],
+        [
+          ".target",
+          "sm_90a"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/HopperMatmulParam/Ptx.lean",
+      "source_syntax_sha256": "86a5cf68316c6bb4385ab6358a44ac65e2c1955ae2d19c6cbf528e7836077744",
+      "functions": [
+        {
+          "name": "hopper_matmul_param",
+          "static_instructions": 68
+        }
+      ],
+      "static_instructions": 68,
+      "distinct_opcode_spellings": 29,
+      "certificate": "References/hopperparam-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "MoECombine",
+      "ptx": "Kernels/MoECombine/kernel.ptx",
+      "ptx_sha256": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/MoECombine/Ptx.lean",
+      "source_syntax_sha256": "a2e59194c062a6084957ae008d04d6fd563498620c02fb229d7256cf609287cc",
+      "functions": [
+        {
+          "name": "moe_combine",
+          "static_instructions": 29
+        }
+      ],
+      "static_instructions": 29,
+      "distinct_opcode_spellings": 14,
+      "certificate": "References/moecombine-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "MoEExperts",
+      "ptx": "Kernels/MoEExperts/kernel.ptx",
+      "ptx_sha256": "4d2ed299ff7931a7df04ca04c3ff325bfabba71d009dd1aaeae6d966b4024319",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/MoEExperts/Ptx.lean",
+      "source_syntax_sha256": "13e33519cfd44d6321657131b7f10986d85c3e49f48620de7888536afd39621f",
+      "functions": [
+        {
+          "name": "moe_experts",
+          "static_instructions": 54
+        }
+      ],
+      "static_instructions": 54,
+      "distinct_opcode_spellings": 20,
+      "certificate": "References/moeexperts-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "MoERouting",
+      "ptx": "Kernels/MoERouting/kernel.ptx",
+      "ptx_sha256": "6731d5ce39550609c1ef1e56894540b28455bfe1d86ab4e81001635596147443",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/MoERouting/Ptx.lean",
+      "source_syntax_sha256": "efb1b1a5cfbf65cab821c841f3b2f18fd428d2247d6cc8e19dc8d8867e666e84",
+      "functions": [
+        {
+          "name": "moe_route_top1",
+          "static_instructions": 20
+        }
+      ],
+      "static_instructions": 20,
+      "distinct_opcode_spellings": 13,
+      "certificate": "References/moerouting-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "ScalarMatmul",
+      "ptx": "Kernels/ScalarMatmul/kernel.ptx",
+      "ptx_sha256": "d702891cb0a49b2c583f49c9d5cc337bb9e3a0f0b3e4a9a9376d10ba1da9f19d",
+      "module_directives": [
+        [
+          ".version",
+          "8.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/ScalarMatmul/Ptx.lean",
+      "source_syntax_sha256": "79bb80859d7b4d47271fe145e5acdccd4335e98f62e5a93e71b88bda897a2162",
+      "functions": [
+        {
+          "name": "scalar_matmul",
+          "static_instructions": 42
+        }
+      ],
+      "static_instructions": 42,
+      "distinct_opcode_spellings": 16,
+      "certificate": "References/scalarmatmul-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "SimpleMegakernel",
+      "ptx": "Kernels/SimpleMegakernel/kernel.ptx",
+      "ptx_sha256": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be",
+      "module_directives": [
+        [
+          ".version",
+          "7.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/SimpleMegakernel/Ptx.lean",
+      "source_syntax_sha256": "f5136722e7bc2aff4b8410d390af01e0db0b5a2a3dffbb0aa7944515460f211c",
+      "functions": [
+        {
+          "name": "simple_megakernel",
+          "static_instructions": 15
+        }
+      ],
+      "static_instructions": 15,
+      "distinct_opcode_spellings": 7,
+      "certificate": "References/simplemegakernel-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    },
+    {
+      "name": "TwoThreadAdd",
+      "ptx": "Kernels/TwoThreadAdd/kernel.ptx",
+      "ptx_sha256": "641bf81da0d91fd620685923c02a5379dab95a43e17f15be0b37024ec071682e",
+      "module_directives": [
+        [
+          ".version",
+          "7.0"
+        ],
+        [
+          ".target",
+          "sm_80"
+        ],
+        [
+          ".address_size",
+          "64"
+        ]
+      ],
+      "source_syntax": "Kernels/TwoThreadAdd/Ptx.lean",
+      "source_syntax_sha256": "c6ec1f8a0d6b5f44c07aaf01e4e0ec287b66a5155bab2df22cb0eb71c2c761b7",
+      "functions": [
+        {
+          "name": "two_thread_add",
+          "static_instructions": 13
+        }
+      ],
+      "static_instructions": 13,
+      "distinct_opcode_spellings": 8,
+      "certificate": "References/twothreadadd-direct-parameter-check.json",
+      "author_source_identity_verified": false
+    }
+  ],
+  "totals": {
+    "registered_kernel_sources": 10,
+    "static_instructions": 442,
+    "distinct_opcode_spellings": 58,
+    "opcode_and_operand_shape_signatures": 69
+  },
+  "instruction_uses": [
+    {
+      "opcode": "add.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 26,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "add.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 52,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 68,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 88,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 48,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 69,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 29,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 31,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 43,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 51,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 45,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 34,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "add.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 48,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 50,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 53,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 58,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 61,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 62,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 67,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 69,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "add.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 86,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 87,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 46,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 47,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 36,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 38,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 43,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 32,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "add.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 28,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 33,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 35,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 38,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 43,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 45,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 92,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 98,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 99,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 101,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 103,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 24,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 27,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 32,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 33,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 67,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 68,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 62,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 21,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 22,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 23,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 26,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 33,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 35,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 44,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 49,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 51,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 22,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 24,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 33,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 38,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 39,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "and.b32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 30,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 40,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 54,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 56,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 63,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 95,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 24,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 26,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 55,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 58,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "atom.global.relaxed.gpu.add.u32",
+      "operand_shapes": [
+        "register",
+        "address(register)",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "bar.sync",
+      "operand_shapes": [
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 81,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 85,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 42,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "bra",
+      "operand_shapes": [
+        "symbol"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 76,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 89,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 21,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 36,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 42,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 49,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 53,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 63,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 70,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": true,
+          "negated_predicate": true
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": true,
+          "negated_predicate": true
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 33,
+          "predicated": true,
+          "negated_predicate": true
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 45,
+          "predicated": true,
+          "negated_predicate": true
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 46,
+          "predicated": true,
+          "negated_predicate": true
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 53,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 21,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 30,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 39,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 46,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 28,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 35,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": true,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes",
+      "operand_shapes": [
+        "address(literal)",
+        "address(register,vector(literal,literal))",
+        "address(literal)"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes",
+      "operand_shapes": [
+        "address(register)",
+        "address(register,vector(register,literal))",
+        "address(register)"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 49,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 50,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cp.async.ca.shared.global",
+      "operand_shapes": [
+        "address(register)",
+        "address(register)",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 77,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 78,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cp.async.commit_group",
+      "operand_shapes": [],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 79,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cp.async.wait_group",
+      "operand_shapes": [
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 80,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cvt.u64.u32",
+      "operand_shapes": [
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 20,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 25,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 27,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 32,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 37,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 42,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 91,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 93,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 97,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 28,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 34,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 48,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 25,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 36,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "cvta.param.u64",
+      "operand_shapes": [
+        "register",
+        "symbol"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "div.rn.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 71,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "div.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 21,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ex2.approx.f32",
+      "operand_shapes": [
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 56,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 58,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "fence.proxy.async.shared::cta",
+      "operand_shapes": [],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "fma.rn.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 45,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 59,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 61,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 42,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 31,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ld.global.f32",
+      "operand_shapes": [
+        "register",
+        "address(register)"
+      ],
+      "uses": [
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 43,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 44,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 51,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 24,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 25,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 40,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 41,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 29,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 30,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ld.global.u32",
+      "operand_shapes": [
+        "register",
+        "address(register)"
+      ],
+      "uses": [
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 27,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ld.param.f32",
+      "operand_shapes": [
+        "register",
+        "address(symbol)"
+      ],
+      "uses": [
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ld.param.u32",
+      "operand_shapes": [
+        "register",
+        "address(symbol)"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ld.param.u64",
+      "operand_shapes": [
+        "register",
+        "address(symbol)"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 0,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 1,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 2,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ldmatrix.sync.aligned.m8n8.x2.shared.b16",
+      "operand_shapes": [
+        "vector(register,register)",
+        "address(register)"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 83,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ldmatrix.sync.aligned.m8n8.x4.shared.b16",
+      "operand_shapes": [
+        "vector(register,register,register,register)",
+        "address(register)"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 82,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mad.lo.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 57,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 60,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mad.lo.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "max.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 54,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mbarrier.arrive.expect_tx.shared::cta.b64",
+      "operand_shapes": [
+        "sink",
+        "address(literal)",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mbarrier.arrive.expect_tx.shared::cta.b64",
+      "operand_shapes": [
+        "sink",
+        "address(register)",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 48,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mbarrier.init.shared::cta.b64",
+      "operand_shapes": [
+        "address(literal)",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mbarrier.try_wait.parity.shared::cta.b64",
+      "operand_shapes": [
+        "register",
+        "address(register)",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 32,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+      "operand_shapes": [
+        "vector(register,register,register,register)",
+        "vector(register,register,register,register)",
+        "vector(register,register)",
+        "vector(register,register,register,register)"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 84,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mov.f32",
+      "operand_shapes": [
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 70,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 71,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 72,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 73,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 37,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 65,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 20,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 21,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 22,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 28,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mov.f32",
+      "operand_shapes": [
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 62,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 64,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 66,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mov.u32",
+      "operand_shapes": [
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 74,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 34,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 38,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 37,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mov.u32",
+      "operand_shapes": [
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 7,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 3,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mov.u32",
+      "operand_shapes": [
+        "register",
+        "symbol"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 47,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mov.u64",
+      "operand_shapes": [
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 25,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 39,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 40,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mul.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 50,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 60,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mul.lo.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 46,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mul.lo.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 23,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 29,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 31,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 35,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 37,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 21,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 26,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mul.lo.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 29,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 39,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 94,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 37,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mul.wide.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 26,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 61,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 25,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 34,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 36,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 23,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "mul.wide.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 22,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 30,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 31,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 47,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 20,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "rem.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 22,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "ret",
+      "operand_shapes": [],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 108,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 17,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 73,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 67,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 28,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 53,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 19,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 41,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "selp.u32",
+      "operand_shapes": [
+        "register",
+        "literal",
+        "literal",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "selp.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 23,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 24,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "setp.eq.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 20,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 52,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 5,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 22,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 4,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 6,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "setp.ge.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "setp.ge.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 75,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 9,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 35,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 41,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 15,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 20,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 38,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 8,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 14,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 27,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "setp.ge.u64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "setp.lt.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 44,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 52,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "setp.ne.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 29,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "shl.b32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 31,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 41,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 49,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 51,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 55,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 57,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 60,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 64,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 66,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 96,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 27,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 28,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 30,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 47,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 59,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "shl.b64",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 23,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 24,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 34,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 44,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 100,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 102,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 20,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 32,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 50,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "shr.u32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 12,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 26,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 36,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 59,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 65,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 90,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 25,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 54,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 56,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "st.global.f32",
+      "operand_shapes": [
+        "address(offset(register,literal))",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 105,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 107,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 64,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 65,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 66,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "st.global.f32",
+      "operand_shapes": [
+        "address(register)",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 104,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "AmpereTiledMatmul",
+          "function": "ampere_tiled_matmul",
+          "source_instruction_ordinal_zero_based": 106,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "Elementwise",
+          "function": "elementwise",
+          "source_instruction_ordinal_zero_based": 16,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 72,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 63,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoECombine",
+          "function": "moe_combine",
+          "source_instruction_ordinal_zero_based": 27,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "MoEExperts",
+          "function": "moe_experts",
+          "source_instruction_ordinal_zero_based": 52,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "ScalarMatmul",
+          "function": "scalar_matmul",
+          "source_instruction_ordinal_zero_based": 40,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "st.global.u32",
+      "operand_shapes": [
+        "address(register)",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "MoERouting",
+          "function": "moe_route_top1",
+          "source_instruction_ordinal_zero_based": 18,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 10,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "SimpleMegakernel",
+          "function": "simple_megakernel",
+          "source_instruction_ordinal_zero_based": 13,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "TwoThreadAdd",
+          "function": "two_thread_add",
+          "source_instruction_ordinal_zero_based": 11,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "sub.f32",
+      "operand_shapes": [
+        "register",
+        "register",
+        "register"
+      ],
+      "uses": [
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 55,
+          "predicated": false,
+          "negated_predicate": false
+        },
+        {
+          "kernel": "FlashAttention",
+          "function": "flash_attention_scalar",
+          "source_instruction_ordinal_zero_based": 57,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "wgmma.commit_group.sync.aligned",
+      "operand_shapes": [],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 40,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "wgmma.fence.sync.aligned",
+      "operand_shapes": [],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 23,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "wgmma.mma_async.sync.aligned.m64n8k16.f32.f16.f16",
+      "operand_shapes": [
+        "vector(register,register,register,register)",
+        "register",
+        "register",
+        "literal",
+        "literal",
+        "literal",
+        "literal",
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 39,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    },
+    {
+      "opcode": "wgmma.wait_group.sync.aligned",
+      "operand_shapes": [
+        "literal"
+      ],
+      "uses": [
+        {
+          "kernel": "HopperMatmulParam",
+          "function": "hopper_matmul_param",
+          "source_instruction_ordinal_zero_based": 41,
+          "predicated": false,
+          "negated_predicate": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-10T18:56:22.169220+00:00",
+  "verified_at_utc": "2026-12-10T19:51:39.073973+00:00",
   "kernel": "HopperMatmulParam",
   "entry": "Kernels/HopperMatmulParam/Proof.lean",
   "conclusions": {
@@ -59,7 +59,7 @@
     "Common/PTX/MemoryModel/Consistency.lean": "87f0a0aca760cdc9e48c3e31075a2f7500d59c67b6c168922758db88399cb238",
     "Common/PTX/MemoryModel/ExecutionContext.lean": "564e17d7eb70e49f52e72dd7e084f5461a89c8161e5da90db4abe7621fe91dea",
     "Common/PTX/MemoryModel/Protocols/AsyncGroups.lean": "e9defb8754bfa6821779c078a194f3c1c0d681dfd449b84e047b65a7c5d9864d",
-    "Common/PTX/MemoryModel/Protocols/Barrier.lean": "8860681c59f8fa88633ec0a0e09c01f4a0ef4b6cef39e74fea3a19fdd0613938",
+    "Common/PTX/MemoryModel/Protocols/Barrier.lean": "1f74e152e11ed2a24725a1c563c22e824eb956e28aea590fcec2e1c3277afb75",
     "Common/PTX/MemoryModel/Protocols/BulkCompletion.lean": "ef5ff3f726c1de671db744a17d350dd5b6b536c6312860bcec2d165399adb68a",
     "Common/PTX/MemoryModel/Protocols/CopyMBarrierProtocol.lean": "6de9fcd04a4b100b4655bdcd7f93b78c29a324bb02da34bbacfc9c6ed525e7b8",
     "Common/PTX/MemoryModel/Protocols/CopyOrdering.lean": "d574952de2abcb4bb6c2dd4bfcc6b0542e44dbd1785738220b8f86b1bafb076d",
@@ -803,6 +803,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-10T18:56:22.169220+00:00",
+  "checked_at_utc": "2026-12-10T19:51:39.073973+00:00",
   "current_source_check": "All listed Lean entry dependency unions are included in the successful current project Audit;source identity does not certify full paper/native semantics."
 }

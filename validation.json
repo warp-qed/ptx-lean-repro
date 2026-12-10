@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_unified_model_common_MoE_joint_and_native_extensions",
+  "status": "passed_current_unified_model_named_CTA_cohorts_common_MoE_and_native_inputs",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,7 +167,7 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-10T18:56:22.169220+00:00",
+  "checked_at_utc": "2026-12-10T19:51:39.073973+00:00",
   "checked_scope": "Current public project source roots and complete theorem axiom audit;original10 Kernel and old MoE contract entries preserved,common MoE same-candidate joint certificate and SimpleMegakernel native input added. Checked artifacts reused only with successful receipts and identical transitive sources. This is not a cold full replay or a full paper/hardware semantic certificate.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges. Full paper/native semantic correspondence remains incomplete.",
+  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges;named CTA effective-count agreement,actual arrival cohort and returning-warp readiness. Full paper/native semantic correspondence remains incomplete.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -464,7 +464,7 @@
     "Common/PTX/MemoryModel/Consistency.lean": "87f0a0aca760cdc9e48c3e31075a2f7500d59c67b6c168922758db88399cb238",
     "Common/PTX/MemoryModel/ExecutionContext.lean": "564e17d7eb70e49f52e72dd7e084f5461a89c8161e5da90db4abe7621fe91dea",
     "Common/PTX/MemoryModel/Protocols/AsyncGroups.lean": "e9defb8754bfa6821779c078a194f3c1c0d681dfd449b84e047b65a7c5d9864d",
-    "Common/PTX/MemoryModel/Protocols/Barrier.lean": "8860681c59f8fa88633ec0a0e09c01f4a0ef4b6cef39e74fea3a19fdd0613938",
+    "Common/PTX/MemoryModel/Protocols/Barrier.lean": "1f74e152e11ed2a24725a1c563c22e824eb956e28aea590fcec2e1c3277afb75",
     "Common/PTX/MemoryModel/Protocols/BulkCompletion.lean": "ef5ff3f726c1de671db744a17d350dd5b6b536c6312860bcec2d165399adb68a",
     "Common/PTX/MemoryModel/Protocols/CopyMBarrierProtocol.lean": "6de9fcd04a4b100b4655bdcd7f93b78c29a324bb02da34bbacfc9c6ed525e7b8",
     "Common/PTX/MemoryModel/Protocols/CopyOrdering.lean": "d574952de2abcb4bb6c2dd4bfcc6b0542e44dbd1785738220b8f86b1bafb076d",
@@ -1910,7 +1910,7 @@
     "Kernels/TwoThreadAdd/RaceCorrespondence.lean": "cc7530cf83e9db8e263b4693b419461a48e2f2df9693c767f15557c82b6892af",
     "Kernels/TwoThreadAdd/SourceLaunchProof.lean": "8cbdb0dbbebc6d129018bf05631096081ceddb7770ce48a19650fa7221fbaf29",
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
-    "Tests.lean": "8f68f0961748ad151cfdf80da60a988108fca18cbadd3071c0fdc3fd48c7eb38",
+    "Tests.lean": "f846842c24df2c7768d98e76ee9e14b18b90aa0400f0dbe105473239287915f0",
     "Tests/Admission/BulkIntegration.lean": "79f70e23e57c3b6dabf17d0d0171b59eeea7c213da27c35fa86e81a6d6619401",
     "Tests/Admission/CTABarrier.lean": "30bbf9f1fd1abcaeb4d3457e36dc183012bf816528bcf3d53f66e7916cfa44dc",
     "Tests/Admission/Foundation.lean": "3b8af802e13a69a8f6e6b14fca127ade1630ebf8f2a0065ec71b71e2fa971511",
@@ -2004,8 +2004,9 @@
     "Tests/Integration/ModelSmoke.lean": "b0239d29fa8446713ee8420d439c6e214af7712f7b96110ffd00ea913d733b30",
     "Tests/MemoryModel/Applicability.lean": "249e72ee6e236359bd7af642ed513aa781a4deff68244850e5a51533021a5296",
     "Tests/MemoryModel/AsyncCopy.lean": "bf4ee180702423985207227dc0acd3f188ac7d5ff10b42f637661087b596eb08",
-    "Tests/MemoryModel/BarrierExitCount.lean": "0a10e63bc3d1318df328ee6b05284e1437b3d2597f4700e6e22ddf4053c7980e",
+    "Tests/MemoryModel/BarrierExitCount.lean": "7ed01e860f92f1497bb23dd8f33e86bbd9063462b71b4e2a6e70c7d247f21e2c",
     "Tests/MemoryModel/BarrierInvocation.lean": "f2667d175f3c00c576bd1480863738de40ddd3ab5cce6d3b0ab58f3ffec06d90",
+    "Tests/MemoryModel/BarrierNamedCohort.lean": "beaa44456aaf35d4cf4d0ae31c80632e619ce7792bdccd23ba63f84c3f0f6395",
     "Tests/MemoryModel/BulkCompletion.lean": "c57b3148874af1179a1a78324d5ecc65f159ad1608020e6bca1a7506442e83ec",
     "Tests/MemoryModel/CausalCommunication.lean": "6360cb3a47ffcef21bec1546dc2ec7843bfc5ce36ada29852bab1e78dec32614",
     "Tests/MemoryModel/Completion.lean": "2396e52dfab86f726386a39a422e41fc26ab93462631d03fe2addf2248176e0b",
@@ -2035,7 +2036,7 @@
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "d46552ce489b343a86cd563935838c4a400a18fd869c5fb29cb21c6efe943d6d",
     "Tests/MemoryModel/WgmmaRegisters.lean": "4bf35e395c1acbf9ee50709d02585d67722e24a9bf74740f5d43df05870e1290"
   },
-  "project_theorems_axiom_audited": 27140,
+  "project_theorems_axiom_audited": 27163,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2053,5 +2054,34 @@
     "full_model_complete": false,
     "shared_proof_modules": 247
   },
-  "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete."
+  "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete.",
+  "cta_named_cohort_protocols": {
+    "status": "passed_current_project_source_and_axiom_Audit",
+    "source": "Common/PTX/MemoryModel/Protocols/Barrier.lean",
+    "tests": "Tests/MemoryModel/BarrierNamedCohort.lean",
+    "same_generation_effective_count": true,
+    "all_actual_arrivals_in_cohort": true,
+    "returning_warp_ready_or_exited": true,
+    "no_count_ready_and_async_semantics_unchanged": true,
+    "kernel_PTX_Pre_Post_unchanged": true,
+    "full_ISA_correspondence_certified": false,
+    "remaining": "Partial final warp counting,full arrival granularity,aligned convergence and complete generation reuse remain unaudited.",
+    "checked": true,
+    "checked_at_utc": "2026-12-10T19:18:01.659925+00:00",
+    "whole_project_integration_pending": false,
+    "current_core_revalidation_pending": false
+  },
+  "source_instruction_use_index": {
+    "artifact": "References/instruction-uses.json",
+    "checker": "scripts/inventory_instruction_uses.py",
+    "source_AST_identity_checked": true,
+    "module_headers_retained": true,
+    "scope": "Registered Kernel source syntax only;not all supported forms,not the author81-form catalog,not ISA semantic certification"
+  },
+  "source_validation_assets": {
+    "Frontend/audit_sources.py": "61a689bf6e826ecb065d14bc54b906bd22b22aadd341dc2f24b4d9198604c5b8",
+    "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
+    "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94"
+  },
+  "source_validation_assets_checked_at_utc": "2026-12-10T19:56:41.535002+00:00"
 }

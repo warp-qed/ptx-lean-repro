@@ -77,21 +77,26 @@ theorem exited_other (t : Fin 32) (different : t≠0) :
   rcases arrival_cases a point actual here with ⟨rfl,rfl,rfl⟩
   exact False.elim (different (tid_injective owner.symm))
 
+theorem participant_ready (thread : ThreadId) (member : thread∈participants) :
+      thread∈geometry.threads ∧ thread.cta=(tid 0).cta ∧
+        ((∃ a,graph.arrivalOf matching thread 0 0 a) ∨
+          graph.exitedBeforeGeneration matching thread 0 0) := by
+  have whole : participants=geometry.threads:=by decide
+  obtain ⟨t,rfl⟩:=List.mem_ofFn.mp member
+  refine ⟨?_,rfl,?_⟩
+  · rw [←whole];exact List.mem_ofFn.mpr ⟨t,rfl⟩
+  · by_cases same : t=0
+    · subst t;exact Or.inl ⟨0,first,use,rfl,rfl,rfl,rfl⟩
+    · exact Or.inr (exited_other t same)
+
 theorem named_participants :
     ∃ threads : List ThreadId,threads.Nodup ∧ threads.length=32 ∧
       ∀ thread∈threads,thread∈geometry.threads ∧ thread.cta=(tid 0).cta ∧
         ((∃ a,graph.arrivalOf matching thread 0 0 a) ∨
           graph.exitedBeforeGeneration matching thread 0 0) := by
   have whole : participants=geometry.threads:=by decide
-  refine ⟨participants,?_,by decide,?_⟩
-  · rw [whole];exact geometry.threads_nodup
-  · intro thread member
-    obtain ⟨t,rfl⟩:=List.mem_ofFn.mp member
-    refine ⟨?_,rfl,?_⟩
-    · rw [←whole];exact List.mem_ofFn.mpr ⟨t,rfl⟩
-    · by_cases same : t=0
-      · subst t;exact Or.inl ⟨0,first,use,rfl,rfl,rfl,rfl⟩
-      · exact Or.inr (exited_other t same)
+  refine ⟨participants,?_,by decide,participant_ready⟩
+  rw [whole];exact geometry.threads_nodup
 
 /-- The old arrival-only count clause rejects this concrete legal-count
 protocol fixture,even without its additional membership/CTA restrictions. -/
@@ -132,7 +137,14 @@ theorem full_rules_with_exit_credit : graph.FullCTABarrierRules geometry matchin
     rcases return_cases ret point actual here with ⟨rfl,rfl,rfl⟩
     have same : 32=n:=Option.some.inj count
     subst n
-    exact named_participants
+    have whole : participants=geometry.threads:=by decide
+    refine ⟨participants,?_,by decide,participant_ready,?_,?_⟩
+    · rw [whole];exact geometry.threads_nodup
+    · intro a ap au found _ _ _
+      rcases arrival_cases a ap au found with ⟨rfl,rfl,rfl⟩
+      exact ⟨rfl,List.mem_ofFn.mpr ⟨0,rfl⟩⟩
+    · intro thread launched _ _
+      exact (participant_ready thread (by rw [whole];exact launched)).2.2
   · intro ret point actual here
     rcases return_cases ret point actual here with ⟨rfl,rfl,rfl⟩
     exact ⟨rfl,rfl,0,rfl,rfl⟩

@@ -20,7 +20,22 @@
 | §3.5 shuffle | [Shuffle](../Common/PTX/Semantics/Shuffle.lean)、[Frontend/Shuffle](../Frontend/Shuffle.lean) | shfl.sync 四模式、成员/代次/partner 输入输出约束；不增加内存 sw。 |
 | §3.5 顺序 Kernel | [Sequential](../Common/PTX/Composition/Sequential.lean)、[MoEPipeline](../Kernels/MoEPipeline/README.md) | 实际前一阶段 observe 的 global 字节交接，以及每阶段私有 ABI 初始化；跨 launch tensormap 交接仍受静态限制。 |
 
-应用职责已覆盖 7 类、9 个论文角色的独立 entry，另有 TwoThreadAdd。每个独立变体均有原 Pre 下三项最终证明，MoE 顺序组合另列。职责相同不证明作者源码身份或完整验证范围相同；Ampere 独立程序 109 条、Hopper 按值描述符程序 68 条，分别不同于论文报告的 94/98 条。
+应用职责已覆盖 7 类、9 个论文角色的独立 entry，另有 TwoThreadAdd。每个独立变体均有原 Pre 下三项最终证明，MoE 顺序组合另列。职责相同不证明作者源码身份或完整验证范围相同。
+
+下表将论文 §4 的静态指令数与当前真实源码逐项列开。当前数量由固定 parser 提取，并核对实际 Ptx.lean 导出，完整 opcode 拼写、操作数形状和源码位置见 [instruction-uses.json](../References/instruction-uses.json)。
+
+| 应用职责 | 论文报告 | 当前独立源码 |
+| --- | --- | --- |
+| Elementwise | 18 | 18 |
+| Scalar matmul | 42 | 42 |
+| Ampere tiled matmul | 94 | 109 |
+| Hopper matmul | 98 | 68 |
+| FlashAttention | 67 | 74 |
+| MoE 三阶段 | 120 | 103（Routing 20、Experts 54、Combine 29） |
+| Simple megakernel | 15 | 15 |
+| 上述 9 个 entry 合计 | 454 | 429 |
+
+额外的 TwoThreadAdd 有13条指令，不计入论文9个 entry。静态条数不同要求继续核对程序、规约和必要机制；条数相同也不能认证作者源码身份。该索引只记录本仓库程序实际使用，不能将其 opcode/操作数形状数量当作论文81个固定形式的覆盖率，也不通过添加无关指令来追平数量。源码变化后须重新生成索引并核对本表。
 
 论文 §3.2 使用实数浮点抽象；§3.3/§5.4 省略 NTA 和 Fence-SC；§3.5 的 Cluster Launch Control 未被作者形式化。终止性、UB-freedom、SASS、多 GPU、非一致性读取及 TorchLean 集成属于论文说明的边界或未来工作。
 
@@ -38,3 +53,6 @@
 [保留字节覆盖的整组内存表达](ADDRESS_INDEXED_MEMORY.md)已将当前 cause、任意大小 race、两类 taint、原 mixed-size 保护及全部11项 memory 字段与虚拟地址/协议路径双向对应，并连接同一 CandidateConstraints/Consistent 见证。这里保留指定字节的范围信息；任意字节操作投影的保护逆向仍未认证。五个不依赖 cause 的字段原样复用，基本协议/字段与完整ISA的独立对应仍需审核；没有修改运行约束或 Pre。
 
 [ISA 内存条款核对](ISA_MEMORY_AXIOMS.md)已把PTX9.4 §8.10.3的单拷贝/RMW禁止通信形式及§8.10.5的显式重叠切片循环形式，与原三项字段双向对应，并连接同一 CandidateConstraints/Consistent 见证及原 noMixedSizeRace 保护。端点类型与合法性来自既有约束/实际执行；基础 moral-strength、rf/co 和 communication 编码沿用原语，仍须分别完成其独立审核。
+
+
+显式计数 CTA sync 的 [namedCountReady](../Common/PTX/MemoryModel/Protocols/Barrier.lean) 现将同代有效计数一致、全部实际 arrival 归属同一参与集合，以及返回者所在 warp 的启动线程到达/退出义务一起检查；省略计数按 CTA 线程数解释。[BarrierNamedCohort](../Tests/MemoryModel/BarrierNamedCohort.lean) 检查三个固定代际的协议图拒绝条件，[BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 继续接受退出豁免正例。当前原 Kernel 和 MoE 证书已在该公共协议下重验；这不认证部分末尾 warp 的计数、完整代际复用、aligned 收敛或全部 ISA 行为。论文全 CTA 的原 ready、22项字段、原 Pre/Post 和全部异步语义保持。

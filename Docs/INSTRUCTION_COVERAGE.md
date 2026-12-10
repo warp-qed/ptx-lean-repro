@@ -2,6 +2,8 @@
 
 准入与实际执行采用同一个 [Admission](../Common/PTX/Syntax/Admission.lean) 和 [Unified](../Common/PTX/Execution/Unified.lean)。各形式、限定符、语义抽象和代表测试见 [ISA_MAPPING](ISA_MAPPING.md)；机器可读的模块依赖见 [模型清单](../References/model-inventory.json)。这里不使用构造器数量代表论文 81 个形式的覆盖率。
 
+[实际指令使用索引](../References/instruction-uses.json) 由固定 parser 从已登记 Kernel 的真实 PTX 提取，核对 Ptx.lean 导出，记录 opcode 完整拼写、操作数语法形状及静态源码序号。它用于定位当前程序依赖，既不枚举解释器全部支持形式，也不判断独立语义对应。生成命令为 scripts/inventory_instruction_uses.py，--check 进入统一源码审计。
+
 | 指令族 | 当前连接范围 | 明确未完成 |
 | --- | --- | --- |
 | 标量、分支、谓词、普通读写、整数原子 | 已表示的整型与精确实数形式、动态控制流、入口直接读取 | 剩余 packed/sink/b128、整数浮点互转和完整目标限制 |

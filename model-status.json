@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "common_MoE_joint_native_input_and_CTA_barrier_integrated",
+  "development_phase": "CTA_named_cohort_protocols_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T18:56:22.169220+00:00",
+  "checked_at_utc": "2026-12-10T19:51:39.073973+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges. Full paper/native semantic correspondence remains incomplete.",
+  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges;named CTA effective-count agreement,actual arrival cohort and returning-warp readiness. Full paper/native semantic correspondence remains incomplete.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3128,5 +3128,28 @@
     "whole_project_integration_pending": false,
     "regression_scope": "Concrete 32-thread protocol graph,not a full raw-interpreter Consistent candidate"
   },
-  "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete."
+  "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete.",
+  "cta_named_cohort_protocols": {
+    "status": "passed_current_project_source_and_axiom_Audit",
+    "source": "Common/PTX/MemoryModel/Protocols/Barrier.lean",
+    "tests": "Tests/MemoryModel/BarrierNamedCohort.lean",
+    "same_generation_effective_count": true,
+    "all_actual_arrivals_in_cohort": true,
+    "returning_warp_ready_or_exited": true,
+    "no_count_ready_and_async_semantics_unchanged": true,
+    "kernel_PTX_Pre_Post_unchanged": true,
+    "full_ISA_correspondence_certified": false,
+    "remaining": "Partial final warp counting,full arrival granularity,aligned convergence and complete generation reuse remain unaudited.",
+    "checked": true,
+    "checked_at_utc": "2026-12-10T19:18:01.659925+00:00",
+    "whole_project_integration_pending": false,
+    "current_core_revalidation_pending": false
+  },
+  "source_instruction_use_index": {
+    "artifact": "References/instruction-uses.json",
+    "checker": "scripts/inventory_instruction_uses.py",
+    "source_AST_identity_checked": true,
+    "module_headers_retained": true,
+    "scope": "Registered Kernel source syntax only;not all supported forms,not the author81-form catalog,not ISA semantic certification"
+  }
 }

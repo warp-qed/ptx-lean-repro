@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -49,6 +50,7 @@ for fixture in json.loads((root/"Tests/manifest.json").read_text()).get("source_
     if syntax.read_bytes() != expected:
         raise SystemExit(f"stale registered source fixture AST: {syntax}")
 print("Source audit: no placeholders/custom axioms; pinned utilities, kernel ASTs and registered test ASTs match.")
+subprocess.run([sys.executable, "-I", str(root/"scripts/inventory_instruction_uses.py"), "--check"], check=True)
 
 # Coverage is an explicit claim inventory, not an automatic semantic proof.
 coverage = json.loads((root/"model-status.json").read_text())

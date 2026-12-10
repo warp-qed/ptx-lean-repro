@@ -553,6 +553,24 @@
       "theorem": "arrival_only_count_rejects",
       "kind": "Forbidden",
       "scope": "The actual-arrivals-only count clause cannot admit this concrete explicit32-count exit-credit graph"
+    },
+    {
+      "source": "Tests/MemoryModel/BarrierNamedCohort.lean",
+      "theorem": "same_generation_count_mismatch_rejected",
+      "kind": "Forbidden",
+      "scope": "Concrete CTA64 protocol graph:32 and64 are individually valid counts but cannot share the fixed same generation;not a complete interpreter candidate"
+    },
+    {
+      "source": "Tests/MemoryModel/BarrierNamedCohort.lean",
+      "theorem": "missing_own_warp_lane_rejected",
+      "kind": "Forbidden",
+      "scope": "Concrete32-arrival protocol graph spanning two incomplete warps:the returner's launched,non-exited warp peer has not arrived;not a complete interpreter candidate"
+    },
+    {
+      "source": "Tests/MemoryModel/BarrierNamedCohort.lean",
+      "theorem": "same_generation_capacity_rejected",
+      "kind": "Forbidden",
+      "scope": "Concrete CTA64 protocol graph:33 distinct actual arrivals cannot inhabit a32-participant same generation,even with the returner's full warp present"
     }
   ],
   "complete_litmus_coverage_certified": false,
