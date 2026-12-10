@@ -1,3 +1,4 @@
+import Common.PTX.Composition.SequentialTrace
 import Tests.Execution.SequentialInitialization
 import Common.Proof
 import Tests

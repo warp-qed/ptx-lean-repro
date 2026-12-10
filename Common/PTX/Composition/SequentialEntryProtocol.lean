@@ -1,4 +1,5 @@
-import Common.PTX.MemoryModel.Consistency
+import Common.PTX.Observation.Observation
+import Common.PTX.Syntax.Admission
 
 namespace PTX.Model
 

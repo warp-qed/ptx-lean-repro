@@ -92,10 +92,12 @@ def wgmmaGroupCompletionCause (g : ExecutionGraph Byte) (base : Rel Nat)
     g.memoryProxy destination .generic ∧
     g.genericProxyLeg base waitId destination ax ay
 
-def wgmmaAwareProxyPreserved (g : ExecutionGraph Byte) (barriers : BarrierMatching)
-    (mbarriers : MBarrierMatching) (b : PhysicalByte) (x y : Nat) : Prop :=
-  let base := g.wgmmaAwareBaseCausality barriers mbarriers
-  g.proxyPreservedBaseFor base b x y ∨
+/-- The original complete proxy/completion expression,parameterized by
+its computed base and synchronization relations. Single and stream contexts reuse this one body. -/
+def wgmmaProxyPreservedForBaseAndSync (g : ExecutionGraph Byte)
+    (mbarriers : MBarrierMatching) (base synchronization : Rel Nat) (b : PhysicalByte) (x y : Nat) : Prop :=
+  (g.explicitProxyPreservedBase base b x y ∨
+    g.synchronizationProxyPreservedBase base synchronization b x y) ∨
   g.bulkCompletionCause mbarriers base b x y ∨
   g.bulkGroupCompletionCause base b x y ∨
   g.copyMBarrierCause mbarriers base b x y ∨
@@ -104,11 +106,27 @@ def wgmmaAwareProxyPreserved (g : ExecutionGraph Byte) (barriers : BarrierMatchi
   g.wgmmaGroupCompletionCause base b x y ∨
   g.tmaDescriptorCompletionCause mbarriers base b x y
 
+def wgmmaCauseForBaseAndSync (g : ExecutionGraph Byte)
+    (mbarriers : MBarrierMatching) (base synchronization : Rel Nat) (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.wgmmaProxyPreservedForBaseAndSync mbarriers base synchronization b x y ∨
+  ∃ z,g.toByteGraph.Observation g.po x z ∧ g.wgmmaProxyPreservedForBaseAndSync mbarriers base synchronization b z y
+
+/-- Original standalone synchronization is the default specialization. -/
+def wgmmaProxyPreservedForBase (g : ExecutionGraph Byte)
+    (mbarriers : MBarrierMatching) (base : Rel Nat) (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.wgmmaProxyPreservedForBaseAndSync mbarriers base g.completionSW b x y
+
+def wgmmaCauseForBase (g : ExecutionGraph Byte)
+    (mbarriers : MBarrierMatching) (base : Rel Nat) (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.wgmmaCauseForBaseAndSync mbarriers base g.completionSW b x y
+
+def wgmmaAwareProxyPreserved (g : ExecutionGraph Byte) (barriers : BarrierMatching)
+    (mbarriers : MBarrierMatching) (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.wgmmaProxyPreservedForBase mbarriers (g.wgmmaAwareBaseCausality barriers mbarriers) b x y
+
 def wgmmaAwareCause (g : ExecutionGraph Byte) (barriers : BarrierMatching)
     (mbarriers : MBarrierMatching) (b : PhysicalByte) (x y : Nat) : Prop :=
-  g.wgmmaAwareProxyPreserved barriers mbarriers b x y ∨
-  ∃ z, g.toByteGraph.Observation g.po x z ∧
-    g.wgmmaAwareProxyPreserved barriers mbarriers b z y
+  g.wgmmaCauseForBase mbarriers (g.wgmmaAwareBaseCausality barriers mbarriers) b x y
 
 theorem bulk_to_wgmma_requires_actual_acquiring_completion (g : ExecutionGraph Byte)
     (matching : MBarrierMatching) (base : Rel Nat) (b : PhysicalByte) (effect read : Nat)

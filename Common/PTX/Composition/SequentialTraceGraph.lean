@@ -1,3 +1,4 @@
+import Common.PTX.MemoryModel.Axioms.MemoryAxioms
 import Common.PTX.Composition.SequentialTraceIndexRules
 
 namespace PTX.Model.SequentialTrace

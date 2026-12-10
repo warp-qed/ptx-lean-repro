@@ -6,8 +6,17 @@ namespace PTX.Model
 /-- Unified consistency over the SAME execution/graph/witness, with every
 existing component constraint retained. Currently admission is foundational;
 this name does not certify full paper coverage or PTX/hardware correspondence. -/
-def Consistent {kernel : KernelLaunch} (e : ObservedExecution kernel) : Prop :=
-  KernelAdmitted kernel ∧ ComponentConsistent e
+def Consistent (e : ExecutionContext) : Prop :=
+  e.Admitted ∧ ComponentConsistent e
+
+theorem Consistent.context_components {e : ExecutionContext} (h : Consistent e) :
+    ComponentConsistent e := h.2
+
+theorem Consistent.context_witness {e : ExecutionContext} (h : Consistent e) :
+    ∃ w : ConsistencyWitness,CandidateConstraints e w := h.2
+
+theorem ComponentConsistent.context_to_consistent {e : ExecutionContext}
+    (h : ComponentConsistent e) (admitted : e.Admitted) : Consistent e := ⟨admitted,h⟩
 
 theorem consistent_iff_admitted_and_components {kernel : KernelLaunch}
     (e : ObservedExecution kernel) :

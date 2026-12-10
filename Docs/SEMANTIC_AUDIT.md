@@ -102,8 +102,6 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 [16位乘法、移位和比较](INTEGER16.md)已建立规范化输入下的任意值对应：三种乘法模式保留各自目的宽度，移位保留完整u32计数与当前声明宽度上限，六种比较保留signed/unsigned次序；实际evalScalar写回连接及两个真实run的精度边界检查覆盖任意物理backing/输出规范化/Oracle。此项不改变运行语义或Kernel Pre，不认证未规范化输入的全部机器行为；当前验证状态见validation.json。
 
-[顺序启动历史](SEQUENTIAL_HISTORY.md)现已保留未经局部一致性过滤的真实候选、原事件/地址上下文及可双向查回的共享编号，并证明实际相邻完成启动的API控制边。已连接原公共ExecutionGraph/ByteGraph：按每个事件的原启动映射，读写及历史来源与原启动完全对应；单启动图等于原图，历史来源继续受原ValueAgreement与mixed-size/taint保护约束。后继私有初始化、API/proxy完整cause及共同22项协议见证尚未组装，原可变global描述符准入限制保持；不新增端到端Kernel。
+[顺序启动历史](SEQUENTIAL_HISTORY.md)现以统一 ExecutionContext.single/stream 接入同一 Consistent 和全部22项约束。原始候选不经局部一致性筛选；共同图保留实际身份、每事件布局及出生初始化。API 控制边只扩展 base，逐字节 cause 使用原 completion/proxy/Observation 公式并保留 tensormap 例外。源准入检查实际资源所有者、生命周期、持久地址身份和此前实际 Observer 导出；这些条件不是 Kernel Pre 或内存公理的替代。
 
-[按启动限定的协议上下文](PROTOCOL_CONTEXT.md)保留共同图的所有内存事件与全局编号，只有其他启动的非内存控制/集体记录被隐藏。原ByteGraph、内存端点po、race/noMixedSizeRace及两类taint保持，WGMMA继续使用共同图cause和真实寄存器前缀。全部当前Opcode/step/run及完整ObservedExecution的启动归属已建立来源桥，原五类集体证据无需新增Pre假设即可复用，历史po两端属于同一实际启动。完整跨启动初始化、API/proxy cause与共同22项组装仍未完成；原准入限制保持。
-
-[事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)已接入原公共图、读写/proxy/mbarrier端点和实际历史图。单启动仍是固定映射；原单映射冲突/uniform比较明确保留其表示前提，Observation物理地址转移不再静默假设异构映射相同。这些证明前提不加入Kernel Pre或22项约束。当前源码的全依赖与原证书复验以validation.json的pending/实际检查状态为准；后继初始化、物理生命周期和完整历史cause仍未完成。
+[按启动协议上下文](PROTOCOL_CONTEXT.md)在同一共同图关系和 cause 上调用原五类检查器，保留全部内存和实际寄存器前缀。单启动定义和原证书保持不代表已有完整共同历史见证；仍需从真实 allocator/relocation 推出源准入，证明实际 Observation 地址局部性，并为多启动程序构造同一22项、Complete、输出与原 Pre 下非空洞性。可变 global tensor-map 门限保留，完整论文/硬件对应仍未认证。

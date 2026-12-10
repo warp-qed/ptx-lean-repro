@@ -45,7 +45,7 @@ memory?(G,x) = some m ∧ memory?(G,y) = some n
 | ldMatrix | LdMatrixProtocol | 实际启动 geometry 与同一 ldmatrix matching |
 | wgmma | WgmmaProtocol | 实际 ExecutionCandidate 的寄存器前缀、同一 matching/controls、共同图计算的 cause |
 
-该组件只有这些已有协议义务，不是替代原 22 项的完整 Consistent。其 WGMMA cause 来自 G，不能替换为 G_L 重新计算的 cause。跨启动 API 边和初始化接入后的完整共同 cause 仍待组装。
+该组件只有这些已有协议义务，不是替代原 22 项的完整 Consistent。其 WGMMA cause 来自 G，不能替换为 G_L 重新计算的 cause。统一流上下文现把实际 API 边接入共同 base，并由原公式计算 cause；五项证据须与其余17项由同一见证一起满足，见 [顺序历史](SEQUENTIAL_HISTORY.md)。
 
 ## 从任意实际执行推出归属
 
@@ -74,6 +74,6 @@ memory?(G,x) = some m ∧ memory?(G,y) = some n
 
 当前未改变解释器、原 CandidateConstraints 的 22 项、Kernel PTX/Pre/Post 或异步协议。本阶段没有增加异步测试程序、Observer 输出证明或存在性见证。
 
-仍需完成跨启动初始化/物理生命周期和地址映射解释、API/proxy cause 及同一历史见证的全部 22 项组装。视图保留 [历史公共图](SEQUENTIAL_HISTORY.md) 的每事件地址上下文；后继私有初始化和物理生命周期仍需组装。可变 global tensor-map 顺序启动的准入限制保持，新增端到端历史 Kernel 为 0。
+统一 [历史上下文](SEQUENTIAL_HISTORY.md) 已定义源准入、共同初始化/分配图、API base/cause 和同一22项接口；仍需从真实资源证明准入，并为具体多启动历史构造满足全部字段的同一见证。这些接口接入不等于实际见证存在。可变 global tensor-map 顺序启动的准入限制保持，新增端到端历史 Kernel 为 0。
 
 当前验证范围见 [validation.json](../validation.json)。本阶段认证的是公共表示与真实执行来源桥，不声称建立完整 PTX/硬件行为包含关系。

@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.PTX.Composition.SequentialTrace",
         "Tests.Execution.SequentialInitialization",
         "Common.Proof",
         "Tests",
@@ -1523,7 +1524,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "b39c25db24ca3312b4eabbd1e41dd9e576e53d4c9fb80b7d050fe3702ef6065b",
+      "source_sha256": "4a85241c489eca13bb01ee5d4b0902fee074ab8c45a2f518abcb45e7bc44ea45",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -1840,15 +1841,16 @@
       ],
       "source_sha256": "4f40c6f9196e034c05c530094ee23c1a85c328d6ca545a30850ba1602f6bcf96",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Composition.Sequential",
       "path": "Common/PTX/Composition/Sequential.lean",
       "imports": [
-        "Common.PTX.Composition.SequentialEntryProtocol"
+        "Common.PTX.Composition.SequentialStage",
+        "Common.PTX.MemoryModel.Consistency"
       ],
-      "source_sha256": "fc51fdb926ba62bf48ebd65bf45f77e960b95a5da4576c17fcee6d37a8fa625a",
+      "source_sha256": "6cbbff98d5f764c01ec08198ba89d7a7b97bb8ce1a17ebcba2ae7aa4b0458ee1",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -1856,9 +1858,10 @@
       "module": "Common.PTX.Composition.SequentialEntryProtocol",
       "path": "Common/PTX/Composition/SequentialEntryProtocol.lean",
       "imports": [
-        "Common.PTX.MemoryModel.Consistency"
+        "Common.PTX.Observation.Observation",
+        "Common.PTX.Syntax.Admission"
       ],
-      "source_sha256": "dd475c4441c73a5decb9a97e9d50a34e3210a70c5924d75180cbe25252321c9a",
+      "source_sha256": "35ecffd585fcbc191db66c3e64ca2a22cafda201ab32c7dcfbb93c286bd27b89",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -1870,7 +1873,17 @@
       ],
       "source_sha256": "64d737d5054500432052def24ef958b1a77734977d27e6f70ce76d16f41fc875",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.Composition.SequentialMemoryAdmission",
+      "path": "Common/PTX/Composition/SequentialMemoryAdmission.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialMemoryGraph"
+      ],
+      "source_sha256": "1db0f274d7185e3df516a868d1362542f0ae70016ca1d8010c0fb343a80bfdbb",
+      "layer": "model",
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Composition.SequentialMemoryGraph",
@@ -1881,15 +1894,26 @@
       ],
       "source_sha256": "21660a5c3d7f44b0d91bb976c30fc69d273be2d36b4795ab9907f71bfe3423c3",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.Composition.SequentialStage",
+      "path": "Common/PTX/Composition/SequentialStage.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialEntryProtocol"
+      ],
+      "source_sha256": "6b617e5d53d5da79c9bd4a075a17a10437b97ddd9fae0740cb8edf37e281f102",
+      "layer": "model",
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Composition.SequentialTrace",
       "path": "Common/PTX/Composition/SequentialTrace.lean",
       "imports": [
-        "Common.PTX.Composition.Sequential"
+        "Common.PTX.Composition.Sequential",
+        "Common.PTX.Composition.SequentialTraceRules"
       ],
-      "source_sha256": "eccbdec8eee68af5d3e87b40627ec7269e013e1cfa4d6b85ca3f059061e8745c",
+      "source_sha256": "13b5d4da3dba7b2673b31faa2095c870099f7e0ae6b1e51cd24390e18f7c57f9",
       "layer": "model",
       "runtime_root_reachable": false
     },
@@ -1899,19 +1923,30 @@
       "imports": [
         "Common.PTX.Composition.SequentialTraceRules"
       ],
-      "source_sha256": "cf68c974d52f103a8fa8215ce59e54ef5a421ae2c6480fe5b7045bceae741e5e",
+      "source_sha256": "4ec0db58ef1a97bdcdea90352d00f7f32e2e560fe3faf6a4127b5ce64b3ace7d",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.Composition.SequentialTraceCore",
+      "path": "Common/PTX/Composition/SequentialTraceCore.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialStage"
+      ],
+      "source_sha256": "9453f7f69e9fa144cdbd5bf55584a5ce9f00c0139b003991781bb76b0f2a8a34",
+      "layer": "model",
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Composition.SequentialTraceGraph",
       "path": "Common/PTX/Composition/SequentialTraceGraph.lean",
       "imports": [
+        "Common.PTX.MemoryModel.Axioms.MemoryAxioms",
         "Common.PTX.Composition.SequentialTraceIndexRules"
       ],
-      "source_sha256": "e4e54d90752c005b6375e9203a11ad4cd61f7f625ba545b911354e51ace32b26",
+      "source_sha256": "658916f821c9ea59f781548107cc0d233344f4ec3a25f2e186625b4fd5239223",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Composition.SequentialTraceIndexRules",
@@ -1919,19 +1954,19 @@
       "imports": [
         "Common.PTX.Composition.SequentialTraceAPIRules"
       ],
-      "source_sha256": "a1688314849b12087c169a29a5e7f7f03f68c71e6ede851b1f0750b426417330",
+      "source_sha256": "4c4189ac6fbb53fc54dc37a589717fb99a81f66662c19b0223fbe9144b23ee05",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Composition.SequentialTraceRules",
       "path": "Common/PTX/Composition/SequentialTraceRules.lean",
       "imports": [
-        "Common.PTX.Composition.SequentialTrace"
+        "Common.PTX.Composition.SequentialTraceCore"
       ],
-      "source_sha256": "16c914d7477874f8ae00039ea869acf1b7eb9cd0e8d3adb4d1141df98f1c9d59",
+      "source_sha256": "f04ac2688b71815edb853ef7e381f320e8cd64fcc3afa51921002e90bffbbad9",
       "layer": "model",
-      "runtime_root_reachable": false
+      "runtime_root_reachable": true
     },
     {
       "module": "Common.PTX.Events.Event",
@@ -2063,6 +2098,7 @@
       "module": "Common.PTX.MemoryModel.ComponentConsistency",
       "path": "Common/PTX/MemoryModel/ComponentConsistency.lean",
       "imports": [
+        "Common.PTX.MemoryModel.ExecutionContext",
         "Common.PTX.Semantics.SpecialRegisters",
         "Common.PTX.Observation.Completion",
         "Common.PTX.MemoryModel.Relations.RelationWellFormed",
@@ -2072,7 +2108,7 @@
         "Common.PTX.MemoryModel.Protocols.WgmmaProtocol",
         "Common.PTX.MemoryModel.Axioms.MemoryAxioms"
       ],
-      "source_sha256": "f28748f4c4ca5403ae07165c6ee50258f7ebbbc0bab79ed0e8889b47281fb3b1",
+      "source_sha256": "bf5a9410aaba5ccf582b368a5af0fda2fdc1e268df4809562bfebaa3a16653f1",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2083,7 +2119,19 @@
         "Common.PTX.Syntax.Admission",
         "Common.PTX.MemoryModel.ComponentConsistency"
       ],
-      "source_sha256": "f77b6b7cbeb2defe4c780492ed33c3d666c6586eb78281de269d567423a925ea",
+      "source_sha256": "87f0a0aca760cdc9e48c3e31075a2f7500d59c67b6c168922758db88399cb238",
+      "layer": "model",
+      "runtime_root_reachable": true
+    },
+    {
+      "module": "Common.PTX.MemoryModel.ExecutionContext",
+      "path": "Common/PTX/MemoryModel/ExecutionContext.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialMemoryAdmission",
+        "Common.PTX.Composition.ProtocolView",
+        "Common.PTX.Syntax.Admission"
+      ],
+      "source_sha256": "564e17d7eb70e49f52e72dd7e084f5461a89c8161e5da90db4abe7621fe91dea",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2292,7 +2340,7 @@
       "imports": [
         "Common.PTX.MemoryModel.Relations.Ordering"
       ],
-      "source_sha256": "8e9239149313b5c3757021f8ced851e1407409fbfde539a55cbc0bd071149138",
+      "source_sha256": "06ac7752d57db4957000c5d8be2eb5dee78b3ceab79cac490166a8f0400e55a6",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2323,7 +2371,7 @@
         "Common.PTX.MemoryModel.Relations.CopyAwareCausality",
         "Common.PTX.MemoryModel.Protocols.WgmmaProtocolCore"
       ],
-      "source_sha256": "5eaff7af4106b16157f401b801eb22bd2027193502b0ae9985821931e3523de5",
+      "source_sha256": "6f3858d32140866c0af036f7e4157e162614052abaf06be65c36aea38b8826b1",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2706,6 +2754,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Composition.ExecutionContextRules",
+      "path": "Common/Proof/Composition/ExecutionContextRules.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Consistency",
+        "Common.PTX.Observation.Completion"
+      ],
+      "source_sha256": "9137610c56cee6e40a40b5b993abace83eda3aa149fb6f37865c718b61df3395",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Composition.ProtocolViewCollectives",
       "path": "Common/Proof/Composition/ProtocolViewCollectives.lean",
       "imports": [
@@ -2736,6 +2795,16 @@
         "Common.PTX.MemoryModel.Axioms.MemoryAxioms"
       ],
       "source_sha256": "661980d36ba953235a9a0aa93d15f6f2b34877a1ce32caf71c82d74d7ab3d52e",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialMemoryAdmissionRules",
+      "path": "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean",
+      "imports": [
+        "Common.PTX.Composition.SequentialMemoryAdmission"
+      ],
+      "source_sha256": "fbf4e513a152e55243ce58061519bbdd7e21686e2bd6daeafd865dd9c99a862a",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -2952,7 +3021,7 @@
       "imports": [
         "Common.Proof.Relations.SCOrderRules"
       ],
-      "source_sha256": "e9fc31d2545ea44d62a48446262264f7ca2247b25d103548d57a987c894b85db",
+      "source_sha256": "2c289663fecaca065faad33e4f5b19c268bdd734176115834211ddd650e7adc8",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -16806,6 +16875,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.SequentialContext",
         "Tests.Execution.SequentialInitialization",
         "Tests.Admission.BulkIntegration",
         "Tests.Admission.CTABarrier",
@@ -16928,7 +16998,7 @@
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4777cfa74155a52c49a1cc58979ea309d18c8d58dd1d5b4b53c79eb32bbf993c",
+      "source_sha256": "5b5c22cf28fc22772d5f5ac5fd5724444f5d7d5c60c931f353c264880139aa75",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -17273,6 +17343,18 @@
         "Common.Proof.Execution.State.ScalarStateRules"
       ],
       "source_sha256": "3b79055a401a24e29908cb6b5b5ffd1daa13afee973ecfc2a9893338edf2e50c",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.SequentialContext",
+      "path": "Tests/Execution/SequentialContext.lean",
+      "imports": [
+        "Tests.Execution.SequentialInitialization",
+        "Common.Proof.Composition.ExecutionContextRules",
+        "Common.Proof.Composition.SequentialMemoryAdmissionRules"
+      ],
+      "source_sha256": "fb01221878e28a5bbc052d5421e20a063752ce1234912107d60182898cdda402",
       "layer": "test",
       "runtime_root_reachable": false
     },

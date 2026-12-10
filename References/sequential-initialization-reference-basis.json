@@ -20,12 +20,28 @@
     "Common/PTX/Composition/SequentialMemoryGraph.lean",
     "Common/Proof/Composition/SequentialMemoryRules.lean",
     "Common/Proof/Composition/SequentialMemoryGraphRules.lean",
-    "Tests/Execution/SequentialInitialization.lean"
+    "Tests/Execution/SequentialInitialization.lean",
+    "Common/PTX/Composition/SequentialMemoryAdmission.lean",
+    "Common/PTX/MemoryModel/ExecutionContext.lean",
+    "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean",
+    "Common/Proof/Composition/ExecutionContextRules.lean",
+    "Tests/Execution/SequentialContext.lean"
   ],
   "initialization_as_ordinary_store": false,
   "kernel_Pre_strengthened": false,
   "async_semantics_changed": false,
   "connected_to_complete_shared_history_consistency": false,
   "allocator_and_state_space_ownership_certified": false,
-  "full_model_complete": false
+  "full_model_complete": false,
+  "unified_context_interface": "single/stream share same22 CandidateConstraints and Consistent;actual stream source and common witness obligations remain",
+  "full_shared_history_witness_certified": false,
+  "logical_output_input_cut": {
+    "representation": "actual completed stage Observer sites precede the actual adjacent successor start;logical observation,not physical host/PTX loads",
+    "paper_basis": "Section3.5 Multi-kernel pipelines:successor initial global byte map equals predecessor output",
+    "same_proxy_synchronization_formula": true,
+    "physical_byte_and_proxy_guards_retained": true,
+    "tensormap_implicitly_acquired": false,
+    "original_mixed_size_guard_changed": false,
+    "concrete_full_history_witness_certified": false
+  }
 }

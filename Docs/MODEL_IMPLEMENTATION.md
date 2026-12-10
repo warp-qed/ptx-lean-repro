@@ -11,11 +11,11 @@
 | 实际事件与来源 | [Event](../Common/PTX/Events/Event.lean)、[Observation](../Common/PTX/Observation/Observation.lean) |
 | 字节关系与内存规则 | [ByteGraph](../Common/PTX/MemoryModel/ByteGraph.lean)、[MemoryLaws](../Common/PTX/MemoryModel/Axioms/MemoryLaws.lean)、[MemoryAxioms](../Common/PTX/MemoryModel/Axioms/MemoryAxioms.lean) |
 | 同步、proxy、特殊协议 | [Ordering](../Common/PTX/MemoryModel/Relations/Ordering.lean)、[ProxyOrdering](../Common/PTX/MemoryModel/Relations/ProxyOrdering.lean) 及具体协议模块 |
-| 完整统一一致性 | [Consistency](../Common/PTX/MemoryModel/Consistency.lean)、[ComponentConsistency](../Common/PTX/MemoryModel/ComponentConsistency.lean) |
+| 当前支持范围的统一一致性 | [Consistency](../Common/PTX/MemoryModel/Consistency.lean)、[ComponentConsistency](../Common/PTX/MemoryModel/ComponentConsistency.lean) |
 | Complete 与最终内存 | [Completion](../Common/PTX/Observation/Completion.lean)、[Observation](../Common/PTX/Observation/Observation.lean) |
 | 多 Kernel 顺序组合 | [Sequential](../Common/PTX/Composition/Sequential.lean) |
 
-`Consistent = KernelAdmitted ∧ ComponentConsistent`。后者存在量化同一图上的关系和匹配，检查全部 22 项 CandidateConstraints；准入检查不能替代协议。`ComponentConsistent.to_consistent` 在启动准入成立时复用原见证。完整字段与导入依赖见 [模型清单](../References/model-inventory.json)。
+`Consistent context = context.Admitted ∧ ComponentConsistent context`。`ExecutionContext.single` 按定义保持原 KernelAdmitted 和单启动语义；`stream` 要求流控制、每阶段能力、源/资源准入和终端对齐。ComponentConsistent 存在量化同一图上的关系和匹配，检查全部 22 项 CandidateConstraints；准入不能替代协议。共同 API 边与逻辑输出/输入 cut 进入 base，逐字节 cause 复用原同步/proxy 公式及 tensormap 例外。具体流的准入与共同见证仍需证明，见 [顺序历史](SEQUENTIAL_HISTORY.md)。完整字段与导入依赖见 [模型清单](../References/model-inventory.json)。
 
 入口参数是本次 launch 的固定字节映像。`ld.param`、按值描述符及已检查的参数别名直接解码，缺失或编码错误产生 fault；普通 global/shared 读取和集体结果由 Oracle 提供。两者都保留实际事件。fault 不视为退出。
 

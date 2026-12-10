@@ -140,11 +140,16 @@ def explicitProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
 
 /-- API synchronization also preserves proxy visibility, with the paper's
 tensormap exception. Both endpoints must access this same physical byte. -/
-def completionProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+def synchronizationProxyPreservedBase (g : ExecutionGraph Byte) (base synchronization : Rel Nat)
     (b : PhysicalByte) (x y : Nat) : Prop :=
   ∃ ax ay px py a c, g.accessesAddress x ax b ∧ g.accessesAddress y ay b ∧
     g.memoryProxy x px ∧ g.memoryProxy y py ∧ py ≠ .tensormap ∧
-    Rel.optional base x a ∧ g.completionSW a c ∧ Rel.optional base c y
+    Rel.optional base x a ∧ synchronization a c ∧ Rel.optional base c y
+
+/-- Standalone completion uses exactly its original synchronization relation. -/
+def completionProxyPreservedBase (g : ExecutionGraph Byte) (base : Rel Nat)
+    (b : PhysicalByte) (x y : Nat) : Prop :=
+  g.synchronizationProxyPreservedBase base g.completionSW b x y
 
 /-- Reusable proxy/observation construction for an explicitly computed base.
 The final model must supply the full base relation; this function alone is

@@ -1,4 +1,4 @@
-import Common.PTX.Composition.SequentialTrace
+import Common.PTX.Composition.SequentialTraceCore
 
 namespace PTX.Model
 set_option maxRecDepth 65536
@@ -27,10 +27,11 @@ theorem SequentialLocatedEvent.event_in_snapshot (located : SequentialLocatedEve
 
 namespace SequentialTrace
 variable {stages : List SequentialStage} {initial final : InitialMemory}
+variable {nextIncoming : InitialMemory}
 
 theorem events_cons {stage : SequentialStage} {rest : List SequentialStage}
     (head : ObservedExecution (stage.launch initial))
-    (tail : SequentialTrace rest head.observe final) :
+    (tail : SequentialTrace rest nextIncoming final) :
     (cons head tail).events=head.events++tail.events := by
   simp only [events,locations,List.map_append,List.map_map,
     SequentialLocatedEvent.afterStage_event,SequentialSnapshot.locations_events]
@@ -40,7 +41,7 @@ theorem events_nil (memory : InitialMemory) : (nil memory).events=[] := rfl
 
 theorem locate_head {stage : SequentialStage} {rest : List SequentialStage}
     (head : ObservedExecution (stage.launch initial))
-    (tail : SequentialTrace rest head.observe final)
+    (tail : SequentialTrace rest nextIncoming final)
     (id : Fin head.events.length) :
     (cons head tail).locate id.val=some ⟨0,⟨stage.launch initial,head⟩,id⟩ := by
   simp [locate,locations,SequentialSnapshot.locations,SequentialSnapshot.events,
@@ -48,7 +49,7 @@ theorem locate_head {stage : SequentialStage} {rest : List SequentialStage}
 
 theorem locate_tail {stage : SequentialStage} {rest : List SequentialStage}
     (head : ObservedExecution (stage.launch initial))
-    (tail : SequentialTrace rest head.observe final) (id : Nat) :
+    (tail : SequentialTrace rest nextIncoming final) (id : Nat) :
     (cons head tail).locate (head.events.length+id)=
       (tail.locate id).map (·.afterStage) := by
   simp [locate,locations,SequentialSnapshot.locations,SequentialSnapshot.events,
@@ -126,7 +127,7 @@ its payload as a source candidate. This is not a claim that an arbitrary
 rf/co selection is consistent. -/
 theorem historical_head_write {stage : SequentialStage} {rest : List SequentialStage}
     (head : ObservedExecution (stage.launch initial))
-    (tail : SequentialTrace rest head.observe final) (id : Fin head.events.length)
+    (tail : SequentialTrace rest nextIncoming final) (id : Fin head.events.length)
     (byte : PhysicalByte) (value : SymbolicByte)
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
@@ -137,7 +138,7 @@ theorem historical_head_write {stage : SequentialStage} {rest : List SequentialS
 
 theorem writes_tail {stage : SequentialStage} {rest : List SequentialStage}
     (head : ObservedExecution (stage.launch initial))
-    (tail : SequentialTrace rest head.observe final) (id : Nat)
+    (tail : SequentialTrace rest nextIncoming final) (id : Nat)
     (byte : PhysicalByte) (value : SymbolicByte) :
     (cons head tail).writes (head.events.length+id) byte value ↔ tail.writes id byte value := by
   simp only [writes,locate_tail]
@@ -178,58 +179,8 @@ theorem apiSW_requires_predecessor_completion (trace : SequentialTrace stages in
   obtain ⟨left,right,hl,hr,adjacent,complete,_⟩:=api
   exact ⟨left,right,hl,hr,adjacent,complete⟩
 
-/-- The per-launch certificates are erased to exactly their actual candidates,
-not reconstructed from postconditions or from newly selected Oracle values. -/
-theorem certified_roundtrip (trace : SequentialTrace stages initial final)
-    (certificates : trace.LocalCertificates) (complete : trace.Complete) :
-    (trace.toCertifiedHistory certificates complete).toTrace=trace := by
-  induction trace with
-  | nil memory=>rfl
-  | cons head tail ih=>
-    simp only [toCertifiedHistory,SequentialHistory.toTrace]
-    exact congrArg (SequentialTrace.cons head) (ih certificates.2 complete.2)
 
 end SequentialTrace
-
-theorem SequentialHistory.toTrace_complete {stages : List SequentialStage}
-    {initial final : InitialMemory} (history : SequentialHistory stages initial final) :
-    history.toTrace.Complete := by
-  induction history with
-  | nil memory=>trivial
-  | cons head consistent complete tail ih=>exact ⟨complete,ih⟩
-
-theorem SequentialHistory.toTrace_localCertificates {stages : List SequentialStage}
-    {initial final : InitialMemory} (history : SequentialHistory stages initial final) :
-    history.toTrace.LocalCertificates := by
-  induction history with
-  | nil memory=>trivial
-  | cons head consistent complete tail ih=>exact ⟨consistent,ih⟩
-
-theorem SequentialExecution.trace_complete {stages : List SequentialStage}
-    {initial final : InitialMemory} (execution : SequentialExecution stages initial final) :
-    execution.trace.Complete := execution.history.toTrace_complete
-
-theorem SequentialExecution.trace_launches_nodup {stages : List SequentialStage}
-    {initial final : InitialMemory} (execution : SequentialExecution stages initial final) :
-    (execution.trace.snapshots.map (·.launch)).Nodup := by
-  rw [SequentialTrace.snapshots_launches]
-  exact execution.plan.1
-
-theorem SequentialExecution.trace_one_device {stages : List SequentialStage}
-    {initial final : InitialMemory} (execution : SequentialExecution stages initial final)
-    (first last : SequentialSnapshot)
-    (left : first∈execution.trace.snapshots) (right : last∈execution.trace.snapshots) :
-    first.launch.device=last.launch.device := by
-  have firstMember : first.launch∈stages.map (fun stage=>stage.geometry.launch) := by
-    rw [←SequentialTrace.snapshots_launches execution.trace]
-    exact List.mem_map.mpr ⟨first,left,rfl⟩
-  have lastMember : last.launch∈stages.map (fun stage=>stage.geometry.launch) := by
-    rw [←SequentialTrace.snapshots_launches execution.trace]
-    exact List.mem_map.mpr ⟨last,right,rfl⟩
-  obtain ⟨firstStage,firstHere,firstLaunch⟩:=List.mem_map.mp firstMember
-  obtain ⟨lastStage,lastHere,lastLaunch⟩:=List.mem_map.mp lastMember
-  rw [←firstLaunch,←lastLaunch]
-  exact (execution.plan.2.2 firstStage firstHere lastStage lastHere).1
 
 #print axioms SequentialTrace.events_cons
 #print axioms SequentialTrace.reads_at_location
@@ -237,6 +188,4 @@ theorem SequentialExecution.trace_one_device {stages : List SequentialStage}
 #print axioms SequentialTrace.historical_head_write
 #print axioms SequentialTrace.writes_tail
 #print axioms SequentialTrace.apiSW_not_po
-#print axioms SequentialTrace.certified_roundtrip
-#print axioms SequentialExecution.trace_complete
 end PTX.Model

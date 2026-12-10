@@ -499,6 +499,30 @@
       "source": "Tests/Execution/SequentialInitialization.lean",
       "theorem": "latest_snapshot_cannot_fake_initial_source",
       "scope": "Original guarded ValueAgreement rejects treating a later observer value as persistent W0"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/SequentialContext.lean",
+      "theorem": "different_local_numbers_same_resource",
+      "scope": "Two actual raw interpreted candidates map local allocation8/18 to common identity80;not a full consistent history witness"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/SequentialContext.lean",
+      "theorem": "successor_uses_actual_remapped_export",
+      "scope": "Actual successor input equals prior actual Observer export after resource renumbering;not a Post or memory-law assumption"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/SequentialContext.lean",
+      "theorem": "standalone_consistency_preserved",
+      "scope": "Existing standalone consistency definition normalizes without a stronger Kernel Pre"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/SequentialContext.lean",
+      "theorem": "actual_completed_output_has_successor_cut",
+      "scope": "Actual completed stage Observer site generates the logical output/input cut to actual adjacent start;conditional representation theorem,not a full same-witness history certificate"
     }
   ],
   "complete_litmus_coverage_certified": false,

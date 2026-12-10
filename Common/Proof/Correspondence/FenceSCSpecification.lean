@@ -126,15 +126,9 @@ theorem integrated_cause_with_closed_sc (g : ExecutionGraph Byte)
     (barriers : BarrierMatching) (mbarriers : MBarrierMatching) :
     (g.withSC g.fenceSCOrder).wgmmaAwareCause barriers mbarriers=
       g.wgmmaAwareCause barriers mbarriers := by
-  have hp : (g.withSC g.fenceSCOrder).wgmmaAwareProxyPreserved barriers mbarriers=
-      g.wgmmaAwareProxyPreserved barriers mbarriers := by
-    funext byte x y
-    unfold wgmmaAwareProxyPreserved
-    rw [g.integrated_base_with_closed_sc barriers mbarriers]
-    rfl
   funext byte x y
   unfold wgmmaAwareCause
-  rw [hp]
+  rw [g.integrated_base_with_closed_sc barriers mbarriers]
   rfl
 
 #print axioms copy_base_with_closed_sc

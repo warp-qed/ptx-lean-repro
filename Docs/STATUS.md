@@ -25,7 +25,7 @@
 
 | 优先级 | 实际工作与验收条件 |
 | --- | --- |
-| P1 | 继续逐定义核对 cause、race/taint、方向性 proxy 通信/别名路径、隐式完成与其余访问分解；当前精度接入的依赖与全部应用证书已通过，保持原 PTX、Pre/Post、逐 Pre 联合见证和实际组合。 |
+| P1 | 优先为实际 MoEPipeline 证明源/资源准入及同一共同历史见证，并闭环原 Pre 下输出与逐 Pre 非空洞性；保留已验单启动/阶段契约证书。cause、race/taint、proxy、完成与访问分解的剩余独立审核继续保留。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
 | P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
@@ -65,10 +65,8 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 
 [16位乘法、移位和比较](INTEGER16.md)已建立规范化输入下的任意值对应：三种乘法模式保留各自目的宽度，移位保留完整u32计数与当前声明宽度上限，六种比较保留signed/unsigned次序；实际evalScalar写回连接及两个真实run的精度边界检查覆盖任意物理backing/输出规范化/Oracle。此项不改变运行语义或Kernel Pre，不认证未规范化输入的全部机器行为；当前验证状态见validation.json。
 
-[顺序启动历史](SEQUENTIAL_HISTORY.md)现已保留未经局部一致性过滤的真实候选、原事件/地址上下文及可双向查回的共享编号，并证明实际相邻完成启动的API控制边。已连接原公共ExecutionGraph/ByteGraph：按每个事件的原启动映射，读写及历史来源与原启动完全对应；单启动图等于原图，历史来源继续受原ValueAgreement与mixed-size/taint保护约束。后继私有初始化、API/proxy完整cause及共同22项协议见证尚未组装，原可变global描述符准入限制保持；不新增端到端Kernel。
+[顺序启动历史](SEQUENTIAL_HISTORY.md)现统一到 `ExecutionContext.single/stream` 和同一 `Consistent`。单启动定义归约保持；流使用生命周期映射后的原公共图、实际 Observer 导出、源准入及全部22项约束。同一实际 API 边和论文逻辑输出 cut 进入 base；原同步/proxy 公式保留物理字节、proxy 与 tensormap 例外，避免中间 Observer 与后继写入产生表示性的 mixed-size race。按启动协议视图复用原五类检查器，WGMMA 使用共同 cause 和实际寄存器前缀。
 
-[按启动限定的协议上下文](PROTOCOL_CONTEXT.md)保留共同图的所有内存事件与全局编号，只有其他启动的非内存控制/集体记录被隐藏。原ByteGraph、内存端点po、race/noMixedSizeRace及两类taint保持，WGMMA继续使用共同图cause和真实寄存器前缀。全部当前Opcode/step/run及完整ObservedExecution的启动归属已建立来源桥，原五类集体证据无需新增Pre假设即可复用，历史po两端属于同一实际启动。完整跨启动初始化、API/proxy cause与共同22项组装仍未完成；原准入限制保持。
+[分配与初始化](SEQUENTIAL_INITIALIZATION.md)的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。真实分配/relocation 到该表的构造证明、具体多启动历史的同一22项见证及端到端输出仍未完成。8/18→80 回归只认证原始候选的表示和交接，不计作完整历史非空洞性。原10个 Kernel 及 MoE 阶段契约证书按当前源码重验；共同历史新证书数为0。可变 global tensor-map 门限不放宽。
 
-[事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)已接入原公共图、读写/proxy/mbarrier端点和实际历史图。单启动仍是固定映射；原单映射冲突/uniform比较明确保留其表示前提，Observation物理地址转移不再静默假设异构映射相同。这些证明前提不加入Kernel Pre或22项约束。当前源码的全依赖与原证书复验以validation.json的pending/实际检查状态为准；后继初始化、物理生命周期和完整历史cause仍未完成。
-
-[共同历史初始化](SEQUENTIAL_INITIALIZATION.md)现已表示分配身份、启动粒度生命周期和实际初始化来源，并连接原公共图的读写/写源。单启动初始化/布局恒等、覆盖义务和原 ValueAgreement 的初始化读源推导已有组件实现；真实分配/状态空间所有权、global/constant 交接、API/proxy cause 和共同22项仍未闭环。当前通过范围见 validation.json，不新增 Kernel，不放宽可变 tensor-map 准入。
+[事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)继续保留各事件的真实地址解释；原冲突/统一大小比较不增加 Kernel Pre。完整论文及硬件语义仍未认证，实际通过范围见 validation.json。

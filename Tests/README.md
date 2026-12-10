@@ -37,3 +37,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 查一个行为先看 manifest.json，打开对应定理，再确认它检查的是局部关系、实际运行还是完整 Consistent/Complete。
 
 [SequentialInitialization](Execution/SequentialInitialization.lean)说明共同历史中私有参数 W0、持久初值和生命周期拒绝的边界；候选来自原解释器，测试不声称完整共同历史已通过22项约束。
+
+[SequentialContext](Execution/SequentialContext.lean)检查实际启动采用局部分配编号8/18时映射到同一资源80，并按实际 Observer 导出核对后继输入，同时检查已完成 Observer 站点到实际后继启动的逻辑交接；不声称该原始候选满足完整共同历史 Consistent/Complete。

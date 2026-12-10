@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -164,7 +164,7 @@
     "actual_predecessor_observe_handoff": true,
     "record": "References/moepipeline-direct-parameter-check.json",
     "entry": "Kernels/MoEPipeline/Certificate.lean",
-    "checked_at_utc": "2026-12-09T09:11:29.720832+00:00"
+    "checked_at_utc": "2026-12-10T13:19:35.247608+00:00"
   },
   "paper_application_progress": {
     "independent_computation_families": 7,
@@ -2627,6 +2627,7 @@
     {
       "name": "actual sequential history identity and shared common graph representation",
       "module": [
+        "Common/PTX/Composition/SequentialTraceCore.lean",
         "Common/PTX/Composition/SequentialTrace.lean",
         "Common/PTX/Composition/SequentialTraceRules.lean",
         "Common/PTX/Composition/SequentialTraceAPIRules.lean",
@@ -2636,10 +2637,10 @@
       "implementation": "raw_actual_history_global_ids_and_original_per_event_address_contexts_in_the_same_common_graph",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": null,
-      "semantic_review": "Actual per-event address/read/write/source correspondence and singleton identity checked without flat-layout premise;full history initialization/lifetimes/API/proxy/22field assembly still open.",
+      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
       "paper_mapping": [
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
       ],
@@ -2657,11 +2658,12 @@
         "References/sequential-history-reference-basis.json"
       ],
       "known_limitations": [
-        "Shared-history rf/co/sc and full22constraints not assembled.",
-        "API control edges not yet consumed by common proxy/cause.",
-        "Successor private initialization and allocation-lifetime framing remain open.",
-        "Mutable global tensor-map stream gate retained;no new end-to-end Kernel certificate."
-      ]
+        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
+        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
+        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+      ],
+      "connected_to_unified_stream_constraint_assembly": true,
+      "full_history_same_witness_nonvacuity_certified": false
     },
     {
       "name": "shared-memory-preserving launch collective protocol context",
@@ -2679,12 +2681,12 @@
       "implementation": "full_shared_ByteGraph_with_launch_scoped_nonmemory_protocol_view_and_actual_all_current_opcode_provenance",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "existing_single_launch_CandidateConstraints_five_protocol_fields_reused": true,
       "connected_to_full_shared_history_consistent": false,
       "lean_build_passed": true,
       "semantic_tests_passed": null,
-      "semantic_review": "Representation/guard equality and actual all-opcode finite-run provenance checked;single-launch certificate bridge unconditional. Complete history initialization/API/proxy/full22assembly still open.",
+      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
       "paper_mapping": [
         "Model:per-thread execution and event generation",
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
@@ -2707,13 +2709,13 @@
         "References/protocol-context-reference-basis.json"
       ],
       "known_limitations": [
-        "Full stream initialization and allocation-lifetime framing remain open.",
-        "API/proxy cause and complete22shared-history witness not assembled.",
-        "Global cause must be the same on every protocol view;view-local cause recomputation is not certified.",
-        "Actual source launch provenance does not replace program-point/async-slot uniqueness or prove values.",
-        "Original mutable-global-tensormap stream gate retained;new end-to-end historical Kernel count0."
+        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
+        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
+        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
       ],
-      "per_event_address_contexts_preserved": true
+      "per_event_address_contexts_preserved": true,
+      "connected_to_unified_stream_constraint_assembly": true,
+      "full_history_same_witness_nonvacuity_certified": false
     },
     {
       "name": "per-event launch address contexts",
@@ -2737,7 +2739,7 @@
       "lean_build_passed": true,
       "semantic_tests_passed": true,
       "semantic_test_scope": "Graph-only address resolution and alias boundaries; no complete cross-launch Allowed candidate claimed",
-      "semantic_review": "Actual per-event access/source correspondence and singleton preservation checked. Full launch lifetime/initialization/API/proxy shared-history integration remains open.",
+      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
       "paper_mapping": [
         "Model:Execution event generation and byte accesses",
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
@@ -2762,11 +2764,12 @@
         "References/event-address-context-reference-basis.json"
       ],
       "known_limitations": [
-        "Successor private initial images and allocation lifetime framing incomplete.",
-        "Full API/proxy cause and all22 shared-history witness not assembled.",
-        "Physical Observation address agreement must be established for valid heterogeneous histories.",
-        "Original mutable-global-tensor-map gate retained."
-      ]
+        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
+        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
+        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+      ],
+      "connected_to_unified_stream_constraint_assembly": true,
+      "full_history_same_witness_nonvacuity_certified": false
     },
     {
       "name": "actual sequential allocation lifetime and initialization realization",
@@ -2777,10 +2780,10 @@
       "implementation": "actual_birth_image_one_W0_live_allocation_mapping_in_original_common_graph",
       "connected_to_step": true,
       "connected_to_event_graph": true,
-      "connected_to_consistent": false,
+      "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": true,
-      "semantic_review": "Actual raw-candidate initialization and common-graph representation;allocator ownership and full shared-history consistency not certified.",
+      "semantic_review": "Current representation/source obligations and same22 context integration checked;actual resource factory and concrete full-history witness pending",
       "paper_mapping": [
         "Modeling Aspects of PTX:Multi-kernel pipelines"
       ],
@@ -2799,9 +2802,40 @@
         "References/sequential-initialization-reference-basis.json"
       ],
       "known_limitations": [
-        "Resource metadata ownership,noncollapse/coverage and persistent/private handoff not derived from actual allocator for general histories.",
-        "Complete API/proxy cause,address agreement and22 joint history obligations remain open.",
-        "Original mutable global tensor-map stream gate retained;no new end-to-end Kernel."
+        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
+        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
+        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
+      ],
+      "connected_to_unified_stream_constraint_assembly": true,
+      "full_history_same_witness_nonvacuity_certified": false
+    },
+    {
+      "name": "unified actual single and stream consistency context",
+      "module": [
+        "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
+        "Common/PTX/MemoryModel/Relations/WgmmaOrdering.lean",
+        "Common/PTX/Composition/SequentialTraceAPIRules.lean",
+        "Common/PTX/Composition/SequentialStage.lean",
+        "Common/PTX/Composition/SequentialTraceCore.lean",
+        "Common/PTX/Composition/SequentialMemoryAdmission.lean",
+        "Common/PTX/MemoryModel/ExecutionContext.lean",
+        "Common/PTX/MemoryModel/ComponentConsistency.lean",
+        "Common/PTX/MemoryModel/Consistency.lean",
+        "Common/Proof/Composition/ExecutionContextRules.lean",
+        "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean",
+        "Tests/Execution/SequentialContext.lean"
+      ],
+      "implementation": "one_Consistent_same22_actual_resource_admission_API_base_original_proxy_cause",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "semantic_tests_passed": true,
+      "semantic_review": "Definitions and original certificate preservation checked;not full paper/hardware correspondence",
+      "known_limitations": [
+        "Actual allocator/relocation provenance must establish source admission,not merely supply a plausible table.",
+        "A real multi-launch program still needs one rf/co/sc/matching witness satisfying all22 constraints,Complete and original-Pre output/nonvacuity.",
+        "Original mixed-size/taint guards and immutable-entry TMA stream gate retained;no new end-to-end historical Kernel."
       ]
     }
   ],
@@ -2813,15 +2847,15 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "shared_history_allocation_initialization_component",
+  "development_phase": "unified_single_stream_context_actual_sources_and_API_cause",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T11:20:05.659982+00:00",
+  "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
       "source": "Kernels/TwoThreadAdd/NativeInputProof.lean",
       "checked": true,
-      "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+      "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
       "same_original_launch": true,
       "original_Pre_universal_correctness": true,
       "original_Pre_joint_nonvacuity": true,
@@ -2844,15 +2878,15 @@
       "Frontend/NativeGenericLaunch.lean",
       "Tests/Frontend/NativeGenericMemory.lean",
       "Kernels/TwoThreadAdd/NativeGenericInputProof.lean"
-    ]
+    ],
+    "checked_at_utc": "2026-12-10T13:19:35.247608+00:00"
   },
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
     "per_kernel_directory": "Kernels/<name>",
-    "public_model_modules": 97,
+    "public_model_modules": 101,
     "model_imports_shared_proof_layer": false,
-    "all_original_mathematical_bodies_preserved": true,
     "kernel_PTX_and_original_Pre_Post_preserved": true,
     "legacy_forwarder_modules_retained": false,
     "concrete_entries": [
@@ -2862,18 +2896,15 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 227
+    "shared_proof_modules": 229
   },
   "public_documentation": {
-    "status": "passed",
-    "checked_at_utc": "2026-12-09T09:27:48.493980+00:00",
+    "status": "passed_structure_and_link_check",
+    "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
     "public_repository": "https://github.com/warp-qed/ptx-lean-repro",
     "readmes_with_file_guides": 26,
     "all_markdown_links_checked": true,
-    "lean_and_ptx_unchanged": true,
-    "previous_Lean_validation_commit": "a99747ebbd414b94d31e16433cc41ac019fed8a2",
-    "Lean_checks_replayed": false,
-    "scope": "README file/directory purposes,real declaration examples,reading order and public-facing documentation;host deployment and publishing kept in maintenance documentation"
+    "scope": "Current model and proof navigation,actual single/stream interface and remaining concrete source/witness boundary"
   },
   "sequential_allocation_initialization": {
     "checked": true,
@@ -2896,5 +2927,41 @@
     "full_shared_history_22_witness": false,
     "new_end_to_end_kernels": 0,
     "original_kernel_Pre_and_async_semantics_changed": false
+  },
+  "unified_execution_context": {
+    "checked": true,
+    "checked_at_utc": "2026-12-10T13:19:35.247608+00:00",
+    "sources": [
+      "Common/PTX/MemoryModel/Relations/ProxyOrdering.lean",
+      "Common/PTX/MemoryModel/Relations/WgmmaOrdering.lean",
+      "Common/PTX/Composition/SequentialTraceAPIRules.lean",
+      "Common/PTX/Composition/SequentialStage.lean",
+      "Common/PTX/Composition/SequentialTraceCore.lean",
+      "Common/PTX/Composition/SequentialMemoryAdmission.lean",
+      "Common/PTX/MemoryModel/ExecutionContext.lean",
+      "Common/PTX/MemoryModel/ComponentConsistency.lean",
+      "Common/PTX/MemoryModel/Consistency.lean",
+      "Common/Proof/Composition/ExecutionContextRules.lean",
+      "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean",
+      "Tests/Execution/SequentialContext.lean"
+    ],
+    "single_Consistent_and_same22_fields": true,
+    "single_launch_graph_base_cause_admission_definitionally_preserved": true,
+    "raw_actual_stream_not_filtered_by_local_consistency": true,
+    "actual_per_launch_inputs_and_normalized_Observer_exports": true,
+    "source_ownership_lifetime_coverage_and_persistent_identity_admission": true,
+    "actual_API_and_logical_output_cut_edges_extend_base_only": true,
+    "actual_output_cut_avoids_artificial_Observer_successor_race": true,
+    "logical_cut_uses_same_physical_byte_and_proxy_synchronization_guards": true,
+    "original_completion_proxy_and_tensormap_exception_retained": true,
+    "same_common_witness_and_guarded_memory_axioms": true,
+    "all_original_kernel_and_MoE_contract_certificates_revalidated": true,
+    "original_kernel_PTX_Pre_Post_changed": false,
+    "async_semantics_weakened": false,
+    "actual_allocator_to_source_admission_factory_certified": false,
+    "full_shared_history_same_witness_nonvacuity_certified": false,
+    "new_end_to_end_history_certificates": 0,
+    "mutable_global_tensormap_gate_relaxed": false,
+    "full_model_complete": false
   }
 }

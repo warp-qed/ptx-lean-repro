@@ -68,12 +68,15 @@
 | 文件 | 用途 | 源码声明示例 |
 | --- | --- | --- |
 | [ProtocolView.lean](Composition/ProtocolView.lean) | 共同历史图的按启动协议视图 | `EventOrigin.owningLaunch`、`protocolPlaceholder`、`Event.forLaunchProtocols` |
-| [Sequential.lean](Composition/Sequential.lean) | 顺序 Kernel 的执行和契约组合结构 | `SequentialStage`、`SequentialStage.globalByte`、`SequentialStage.entryParameterByte` |
+| [Sequential.lean](Composition/Sequential.lean) | 顺序 Kernel 的执行和契约组合结构 | `SequentialHistory`、`SequentialExecution`、`SequentialStageContract` |
 | [SequentialEntryProtocol.lean](Composition/SequentialEntryProtocol.lean) | 顺序启动入口协议和支持条件 | `KernelLaunch.entryParameterByte`、`KernelLaunch.EntryTensorMapOperation`、`ExecutionCandidate.ImmutableEntryTensorMaps` |
 | [SequentialMemory.lean](Composition/SequentialMemory.lean) | 共同历史的分配身份、存活区间与实际初始化来源 | `SequentialInitializationSource`、`SequentialAllocationLifetime`、`SequentialAllocationLifetime.activeAt` |
+| [SequentialMemoryAdmission.lean](Composition/SequentialMemoryAdmission.lean) | 资源所有权、私有/持久生命周期及实际 Observer 输入交接准入 | `StorageResourceOwner`、`MemorySpace.resourceOwner`、`StorageResourceOwner.isPrivate` |
 | [SequentialMemoryGraph.lean](Composition/SequentialMemoryGraph.lean) | 把分配和初始映像接到原公共图，并显式要求实际访问覆盖 | `eventContexts`、`graph`、`Covers` |
-| [SequentialTrace.lean](Composition/SequentialTrace.lean) | 未经局部一致性筛选的实际启动历史 | `SequentialSnapshot`、`SequentialSnapshot.events`、`SequentialSnapshot.launch` |
+| [SequentialStage.lean](Composition/SequentialStage.lean) | 单次启动输入、原契约计划和共同流控制准入 | `SequentialStage`、`SequentialStage.globalByte`、`SequentialStage.entryParameterByte` |
+| [SequentialTrace.lean](Composition/SequentialTrace.lean) | 阶段契约历史与原始 trace 的证书、完成及直接交接转换桥 | `LocalCertificates`、`toCertifiedHistory`、`SequentialHistory.toTrace` |
 | [SequentialTraceAPIRules.lean](Composition/SequentialTraceAPIRules.lean) | 顺序历史的 API 控制边性质 | `locate_snapshot`、`snapshots_length`、`locate_stage_bound` |
+| [SequentialTraceCore.lean](Composition/SequentialTraceCore.lean) | 未筛选的逐启动候选、实际输入、全局事件与 API 边 | `SequentialSnapshot`、`SequentialSnapshot.events`、`SequentialSnapshot.launch` |
 | [SequentialTraceGraph.lean](Composition/SequentialTraceGraph.lean) | 顺序历史到公共事件图/字节图的连接 | `firstLayout`、`eventContexts`、`graph` |
 | [SequentialTraceIndexRules.lean](Composition/SequentialTraceIndexRules.lean) | 历史事件的共享编号与反向查找 | `locate_eventIndex`、`locate_injective`、`locate_at_stage` |
 | [SequentialTraceRules.lean](Composition/SequentialTraceRules.lean) | 历史事件和各启动来源之间的基础性质 | `SequentialSnapshot.locations_events`、`SequentialSnapshot.locations_length`、`SequentialLocatedEvent.afterStage_event` |
@@ -107,7 +110,8 @@
 | --- | --- | --- |
 | [ByteGraph.lean](MemoryModel/ByteGraph.lean) | 把实际执行访问展开为字节级图 | `MemoryAccess`、`atAddress`、`atPhysical` |
 | [ComponentConsistency.lean](MemoryModel/ComponentConsistency.lean) | 同一候选、同一见证下的 22 项组件约束 | `ConsistencyWitness`、`graph`、`base` |
-| [Consistency.lean](MemoryModel/Consistency.lean) | 准入检查与组件约束组成的最终 Consistent | `Consistent`、`consistent_iff_admitted_and_components`、`Consistent.components` |
+| [Consistency.lean](MemoryModel/Consistency.lean) | 准入检查与组件约束组成的最终 Consistent | `Consistent`、`Consistent.context_components`、`Consistent.context_witness` |
+| [ExecutionContext.lean](MemoryModel/ExecutionContext.lean) | 单启动和原始共同历史的统一一致性输入域 | `ExecutionContext`、`graph`、`threads` |
 
 ## MemoryModel/Axioms
 

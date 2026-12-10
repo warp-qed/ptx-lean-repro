@@ -1,78 +1,79 @@
-# 顺序启动历史与公共图
+# 顺序启动历史与统一 Consistent
 
-当前实现补足跨启动关系需要的数据表示和公共图对应。它不是新的 `Consistent`，尚未放开可变 global tensor-map 的顺序启动准入。已有 10 个 Kernel 和实际 MoE 组合继续使用原来的公共 22 项约束与原规约。
+单启动与共同历史现在使用同一个 `Consistent` 和同一份 22 项 `CandidateConstraints`。这是公共接口与约束的接入；具体多启动历史的同一见证仍须构造。已有 10 个 Kernel 的单启动证书与 MoE 阶段契约组合不等于共同历史已获得非空洞性证书。当前源码检查结果见 [validation.json](../validation.json)。
 
 ## 为什么需要保留跨启动读源
 
-现有 `SequentialHistory` 已经保留各次实际启动。缺口在于每次启动的局部 `rf` 只能引用本次事件或本次初始值。后继启动若通过 tensormap proxy 读到早先版本，需要能够引用实际历史中的写入，而不能把旧值伪装成新启动的初始值，也不能免除 Value Agreement。
+后继若通过 tensormap proxy 读到较早版本，需要引用真实历史写入。不能把旧值伪装成本次初值，也不能先要求每次启动的局部 Consistent，过滤掉需要历史读源的候选。
 
-论文 “Multi-Kernel Pipelines” 将后继的初始 global 字节图连接到前驱输出，并明确保留 tensormap proxy 例外。固定 [PTX9.4 §8.9.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#memory-synchronization) 给出同 stream 相邻任务的完成→开始同步；它同时明确 generic→tensormap 在 Kernel 开始时不自动 acquire。来源版本与哈希见 [固定依据](../References/sequential-history-reference-basis.json)。
+论文 “Multi-Kernel Pipelines” 将后继 global 输入连接到前驱输出，同时保留 tensormap proxy 例外。固定 [PTX9.4 §8.9.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#memory-synchronization) 规定同 stream 相邻任务完成→开始同步；generic→tensormap 在 Kernel 开始时不自动 acquire。版本与哈希见 [固定依据](../References/sequential-history-reference-basis.json)。
 
 ## 实际候选与事件身份
 
-[SequentialTrace](../Common/PTX/Composition/SequentialTrace.lean) 保存原公共解释器产生的每个 `ObservedExecution`，并按原接口把 `head.observe` 交给下一次启动：
+| 文件 | 作用 |
+| --- | --- |
+| [SequentialStage](../Common/PTX/Composition/SequentialStage.lean) | 启动输入、原阶段契约计划和通用流的控制/能力准入。 |
+| [SequentialTraceCore](../Common/PTX/Composition/SequentialTraceCore.lean) | 原解释器候选、各次实际输入、快照、共享事件编号、完成及 API 边。模型层不依赖 Consistent。 |
+| [SequentialTraceRules](../Common/PTX/Composition/SequentialTraceRules.lean)、[IndexRules](../Common/PTX/Composition/SequentialTraceIndexRules.lean)、[APIRules](../Common/PTX/Composition/SequentialTraceAPIRules.lean) | 原访问、身份反查及实际相邻启动边的推导。 |
+| [SequentialTrace](../Common/PTX/Composition/SequentialTrace.lean) | 原阶段证书历史与原始 trace 之间的显式转换桥。 |
 
 ```lean
 | cons (head : ObservedExecution (stage.launch initial))
-    (tail : SequentialTrace rest head.observe final) :
+    {nextIncoming : InitialMemory}
+    (tail : SequentialTrace rest nextIncoming final) :
     SequentialTrace (stage :: rest) initial final
 ```
 
-这一类型不要求各次启动预先通过局部 Consistent，因此没有先过滤掉需要历史读源的候选。它也不表示候选已经合法或终止。
+`nextIncoming` 是后继的实际输入。不同 Kernel 的局部分配编号可以不同，因此不能直接要求两份原始字节函数相等。准入通过共同资源身份核对持久字节的实际交接，见 [分配与初始化](SEQUENTIAL_INITIALIZATION.md)。`TerminalAligned` 排除最后一次实际启动后的虚构终端输入；统一输出由实际 Observer 导出计算。
 
-每个历史事件保存实际 Kernel、原局部 `Fin` 编号及原地址映射。所有线程、异步、边界与观察事件均保留原内容。共享编号是各块实际长度的前缀和：
+每个历史事件保留实际 Kernel、局部 `Fin` 编号、原地址映射、线程/异步身份、proxy 和载荷。共享编号为 `offset(stage) + localId`；它只表示身份，不产生线程顺序。历史 po 来自原事件程序点，两端属于同一个实际启动。
 
-```text
-globalId = offset(stage) + localId
-```
-
-[SequentialTraceIndexRules](../Common/PTX/Composition/SequentialTraceIndexRules.lean) 证明：任意实际局部事件都能在该编号下查回；任意成功的全局查询也恢复同一个编号。编号只表示身份，不产生程序顺序。
-
-[SequentialTraceRules](../Common/PTX/Composition/SequentialTraceRules.lean) 证明原局部读写的值、地址映射和历史写入均保留。原 `SequentialHistory` 可以擦除证书转换为实际 trace，并在提供同样局部证书与完成证明后无损恢复。现有 `SequentialExecution` 的启动编号互异、同设备及完成性质已连接到 trace。
+原 `SequentialHistory` 仍保留阶段契约证明。它转换为 trace 后满足 `DirectHandoffs`；反向恢复原固定布局契约历史需显式提供此条件、局部证书及完成证明。通用重映射历史不被强制转成这个较窄的契约表示。
 
 ## 连接现有公共 ExecutionGraph
 
-[SequentialTraceGraph](../Common/PTX/Composition/SequentialTraceGraph.lean) 使用现有 `ExecutionGraph SymbolicByte` 与 `ByteGraph`，不增加另一套内存公理或接受谓词。
+[SequentialTraceGraph](../Common/PTX/Composition/SequentialTraceGraph.lean) 保存原局部地址解释，用于原事件/访问对应。[SequentialMemoryGraph](../Common/PTX/Composition/SequentialMemoryGraph.lean) 再将每个真实访问通过生命周期映射到共同身份，并用实际出生初始化构造原 `ExecutionGraph` / `ByteGraph`。
 
-公共图通过每个真实事件的 `layoutAt id` 解释其原启动映射，不要求所有启动共享一份 Layout。接口和适用范围见 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)。
-
-已证明：
-
-| 定理 | 对应内容 |
-| --- | --- |
-| `graph_layoutAt` | 每个成功查询的全局事件使用其原启动的 Layout |
-| `graph_reads` / `graph_writes` | 公共 ByteGraph 的物理读写当且仅当原历史事件的读写，无额外共同映射前提 |
-| `graph_po` | 公共图 po 等于原事件记录的线程顺序 |
-| `graph_source_at_stage` | 任意历史写入按共享编号成为同一 ByteGraph 的事件来源 |
-| `selected_history_source_value` | 在原 MemoryAxioms、noMixedSizeRace、taint 保护下，选定历史来源继续受原 ValueAgreement 约束 |
-| `graph_singleton` | 单启动历史图等于原公共图 |
-
-`selected_history_source_value` 的 cause 仍是条件定理的参数；它没有组装完整跨启动 cause 或证明关系见证存在。不同启动的物理生命周期和私有初始化仍待解释。
+前者是来源表示；最终流上下文使用后者。二者都没有第二套内存公理。有效访问必须满足 `Covers`，不能因部分映射而被静默删掉。历史写源仍是 `.event globalId`，每个共同身份的 W0 只来自实际输入或实际出生映像。
 
 ## API 控制边与内存可见性
 
-[SequentialTraceAPIRules](../Common/PTX/Composition/SequentialTraceAPIRules.lean) 将相邻启动的实际 kernelEnd/kernelStart 事件连接起来，要求前驱实际 Complete 且属于同设备。证明包括：
+[ExecutionContext](../Common/PTX/MemoryModel/ExecutionContext.lean) 有两种输入：
 
-- `completed_adjacent_apiSW`：实际相邻已完成启动具有对应边界控制边；
-- `singleton_no_apiSW`、`apiSW_irreflexive`：单启动没有跨启动边，边无自环；
-- `apiSW_not_po`：API 边界同步不是线程 po；
-- `locate_snapshot`：边使用的上下文确实来自原历史，而非另外提供的启动。
+```lean
+.single (observed : ObservedExecution kernel)
+.stream (trace : SequentialTrace stages incoming final)
+        (memory : SequentialMemoryPlan)
+```
 
-这些控制边尚未接入完整共同 cause。后续接入必须保留 alias/proxy 条件及 generic→tensormap 的显式 acquire 要求，不能把相邻 Kernel 结束→开始直接解释成所有 proxy 的刷新。
+[ComponentConsistency](../Common/PTX/MemoryModel/ComponentConsistency.lean) 在这个输入域上定义唯一的见证图、base、cause 及 22 项约束：
 
-## 初始化与尚未完成的接入
+```text
+Consistent context = context.Admitted ∧ ∃ w, CandidateConstraints context w
+B_stream = TC(B_original ∪ actual_API_edges ∪ logical_output_cut)
+Sync_stream = original_completion_SW ∪ logical_output_cut
+cause_stream = 原 proxy / synchronization / observation 公式使用 B_stream 和 Sync_stream
+```
 
-首个实际启动的初始字节图已保留；其参数覆盖和非参数 global 来源分别由 `initialImage_parameter`、`initialImage_global` 证明。当前 raw graph 只保存这一个初始图，**尚不能解释后继启动全部新的私有初始化**。
+单启动的图、base、cause、准入、完成和输出按定义归约到原表示。流把实际相邻启动的 API 边与逻辑输出交接加入 base；不对逐字节 cause 取传递闭包。
+
+[ExecutionContextRules](../Common/Proof/Composition/ExecutionContextRules.lean) 证明 API 边进入共同 base，并通过原 completion/proxy 路线连接可见性。该路线保留 `py ≠ tensormap`。API 边不能隐式刷新 tensormap proxy；原方向性 fence/范围/作用域要求继续有效。
+
+中间阶段的 Observer 是论文输出/输入边界上的逻辑读，不是与后继 Kernel 并发的真实 host load。`outputCutSW` 依据同一实际 trace，连接已完成阶段的真实 Observer 站点与相邻实际启动。它进入 base，并作为原同步可见性公式的一个明确实例：同一物理字节的实际端点、proxy 和 `py ≠ tensormap` 条件全部保留。这也覆盖 Observer 与后继通过不同虚拟别名访问同一字节的交接。
+
+只接 kernelEnd→kernelStart 而遗漏这道逻辑 cut，会使中间 b8 Observer 与后继宽 store 表面上无序，制造 mixed-size race 并关闭原内存规则。`stream_output_cut_excludes_byte_race` 在每个实际覆盖字节上排除该表示伪竞争，不假设 noMixed，不改 Kernel Pre。实际 Observer 站点到 cut 的生成和单启动无 cut 分别由 `completed_observer_output_cut`、`singleton_no_output_cut` 证明。它是论文输出/输入边界的数学表示，不宣称 CUDA API 会执行这些逻辑字节读取。
+
+barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视图：保留共同图的全部内存、关系、编号和同一匹配见证，只隐藏其他启动的非内存协议记录。WGMMA 使用真实执行寄存器前缀及共同 cause。其余约束直接检查共同图；原 mixed-size/taint 适用保护不变。
+
+## 准入与尚未完成的闭环
+
+流准入要求：启动编号互异、同设备、每阶段原能力检查、通用 immutable-entry TMA 协议、实际资源准入和终端对齐。`ComponentConsistent` 仅表示同一个关系/协议见证满足 22 项；最终 `Consistent` 还必须证明源与资源准入。
 
 仍需完成：
 
-1. 各次参数/shared/local 初始化、物理分配生命周期以及地址映射变化的共同解释；不能把后继最新 global 图重置为整个历史的初始来源。
-2. API 同步接入原公共 base/cause，保留真实 proxy、alias 与字节覆盖。
-3. 同一历史 rf/co/sc 与所有实际启动的完整同步、矩阵和异步协议共同组装；不能用多份局部证书替代同一个历史见证。
-4. 完成上述接入后证明现有单启动/稳定入口组合可迁移，再开放可变 global tensor-map 历史并验证其允许/禁止行为。
+1. 从实际 allocator / relocation / 状态空间资料生成并证明共同分配表及资源义务，不能把调用者给出的映射本身当作已认证来源。
+2. 对真实多启动程序，从原 Pre 和执行推导源准入及共同地址性质，构造同一历史 rf/co/sc/匹配，证明全部22项、Complete 与输出；多份局部证书不能代替它。
+3. 保留原 noMixedSizeRace 和 taint 保护，不能从全图受保护公理直接无条件投影出局部公理，不能向原 Pre 增加保护结论。
+4. 原生可变 global tensor-map 编码/更新/缓存历史完成前继续明确拒绝；不能用一个碰巧成功的 Oracle 绕过通用协议检查。
 
-`SequentialPlan.protocolSupported` 保持原样。可变描述符的端到端新增 Kernel 数量为 0；完整模型及硬件行为包含关系仍未认证。
-
-当前源码验证和复用范围见 [validation.json](../validation.json)。本阶段增加公共表示及条件对应证明，不新增异步测试程序、Observer 输出证明或存在性见证，不改原 Kernel PTX/Pre/Post。
-
-[按启动限定的协议上下文](PROTOCOL_CONTEXT.md)保留共同图的所有内存事件与全局编号，只有其他启动的非内存控制/集体记录被隐藏。原ByteGraph、内存端点po、race/noMixedSizeRace及两类taint保持，WGMMA继续使用共同图cause和真实寄存器前缀。全部当前Opcode/step/run及完整ObservedExecution的启动归属已建立来源桥，原五类集体证据无需新增Pre假设即可复用，历史po两端属于同一实际启动。完整跨启动初始化、API/proxy cause与共同22项组装仍未完成；原准入限制保持。
+现有 MoE 仍是原阶段契约组合；完整共同历史见证新增数为 0。源码通过只认证所检查定义和证明，不等于完整论文/硬件行为包含关系。

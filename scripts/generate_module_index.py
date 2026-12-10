@@ -73,7 +73,7 @@ WgmmaOperandMap:WGMMA 操作数坐标到地址的映射
 ProtocolView:共同历史图的按启动协议视图
 Sequential:顺序 Kernel 的执行和契约组合结构
 SequentialEntryProtocol:顺序启动入口协议和支持条件
-SequentialTrace:未经局部一致性筛选的实际启动历史
+SequentialTrace:阶段契约历史与原始 trace 的证书、完成及直接交接转换桥
 SequentialTraceAPIRules:顺序历史的 API 控制边性质
 SequentialTraceGraph:顺序历史到公共事件图/字节图的连接
 SequentialTraceIndexRules:历史事件的共享编号与反向查找
@@ -119,7 +119,7 @@ Admission:支持形式、目标和协议的明确准入/拒绝
 """.strip().splitlines():
  _key,_value=_line.split(':',1);CORE_ROLES[_key]=_value
 
-CORE_ROLES.update({'SequentialMemory':'共同历史的分配身份、存活区间与实际初始化来源','SequentialMemoryGraph':'把分配和初始映像接到原公共图，并显式要求实际访问覆盖'})
+CORE_ROLES.update({'SequentialStage':'单次启动输入、原契约计划和共同流控制准入','SequentialTraceCore':'未筛选的逐启动候选、实际输入、全局事件与 API 边','SequentialMemoryAdmission':'资源所有权、私有/持久生命周期及实际 Observer 输入交接准入','ExecutionContext':'单启动和原始共同历史的统一一致性输入域','SequentialMemory':'共同历史的分配身份、存活区间与实际初始化来源','SequentialMemoryGraph':'把分配和初始映像接到原公共图，并显式要求实际访问覆盖'})
 
 def declaration_examples(path):
  text=path.read_text(encoding='utf-8')
@@ -128,6 +128,8 @@ def declaration_examples(path):
 
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
+ if stem=='ExecutionContextRules':return '单启动定义保持、共同 API 基础因果与原 completion/proxy 规则连接'
+ if stem=='SequentialMemoryAdmissionRules':return '实际资源准入的访问覆盖、所有者不混淆和持久地址/生命周期推导'
  if stem=='SequentialMemoryRules':return '初始化来源、分配非坍缩、地址重映射及单启动恒等桥接'
  if stem=='SequentialMemoryGraphRules':return '实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导'
  if directory=='Common/PTX':

@@ -12,7 +12,7 @@ theorem locate_eventIndex (trace : SequentialTrace stages initial final)
     trace.eventIndex located=id := by
   induction trace generalizing id located with
   | nil memory=>simp [locate,locations] at found
-  | @cons stage rest incoming outgoing head tail ih=>
+  | @cons stage rest incoming outgoing head nextIncoming tail ih=>
     by_cases inHead : id < head.events.length
     · have actual:=locate_head head tail ⟨id,inHead⟩
       have same:=Option.some.inj (found.symm.trans actual)
@@ -46,7 +46,7 @@ theorem locate_at_stage (trace : SequentialTrace stages initial final)
     trace.locate (trace.offset stage+localId.val)=some ⟨stage,snapshot,localId⟩ := by
   induction trace generalizing stage snapshot with
   | nil memory=>simp [snapshots] at member
-  | @cons first rest incoming outgoing head tail ih=>
+  | @cons first rest incoming outgoing head nextIncoming tail ih=>
     cases stage with
     | zero=>
       simp only [snapshots,List.getElem?_cons_zero,Option.some.injEq] at member
