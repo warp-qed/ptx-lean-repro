@@ -65,14 +65,14 @@ cause_stream = 原 proxy / synchronization / observation 公式使用 B_stream �
 
 barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视图：保留共同图的全部内存、关系、编号和同一匹配见证，只隐藏其他启动的非内存协议记录。WGMMA 使用真实执行寄存器前缀及共同 cause。其余约束直接检查共同图；原 mixed-size/taint 适用保护不变。
 
-## 准入与尚未完成的闭环
+## 准入、已验闭环及剩余范围
 
 流准入要求：启动编号互异、同设备、每阶段原能力检查、通用 immutable-entry TMA 协议、实际资源准入和终端对齐。`ComponentConsistent` 仅表示同一个关系/协议见证满足 22 项；最终 `Consistent` 还必须证明源与资源准入。
 
 仍需完成：
 
 1. 从实际 allocator / relocation / 状态空间资料生成并证明共同分配表及资源义务，不能把调用者给出的映射本身当作已认证来源。
-2. 对真实多启动程序，源准入和共同地址性质应从实际程序推导；MoE 固定布局接口已完成该部分，仍需构造同一历史 rf/co/sc/匹配，证明全部22项、Complete 与输出；多份局部证书不能代替它。
+2. 对真实多启动程序，源准入和共同地址性质应从实际程序推导；固定布局 MoE 已从原 Pre 构造同一共同关系见证并证明全部22项、Complete 与原 FinalSpec。其他历史和真实原生来源仍须各自完成，不能从 MoE 的具体布局外推。
 3. 保留原 noMixedSizeRace 和 taint 保护，不能从全图受保护公理直接无条件投影出局部公理，不能向原 Pre 增加保护结论。
 4. 原生可变 global tensor-map 编码/更新/缓存历史完成前继续明确拒绝；不能用一个碰巧成功的 Oracle 绕过通用协议检查。
 
@@ -82,6 +82,10 @@ barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视�
 
 [HistoryWriteRegionsProof](../Kernels/MoEPipeline/HistoryWriteRegionsProof.lean) 从实际候选、直接入口参数与原 Config.Valid 证明 Routing 仅写分配2，Experts 仅写7/8，Combine 仅写9。分数0/1、token4及权重5/6因此全程无实际写入，也无 taint；同一公共候选的原来源/值法则推出这些输入的任意实际读取等于流入口真实 W0。原 Kernel 的输入内容假设没有被用于这项区域证明。
 
-[HistoryReadSourceProof](../Kernels/MoEPipeline/HistoryReadSourceProof.lean) 利用已推导的真实 Observer 顺序和同一原因果法则，排除较早 Observer 的未来写源及完成后的陈旧 W0 读源。尚需给路由和专家输出的真实生产/消费关系证明写者唯一性及 taint 性质；这些证明仍不等于共同 rf/co/sc/匹配构造或最终 Post。
+[HistoryReadSourceProof](../Kernels/MoEPipeline/HistoryReadSourceProof.lean) 利用已推导的真实 Observer 顺序和同一原因果法则，排除较早 Observer 的未来写源及完成后的陈旧 W0 读源。[HistoryWriterUniquenessProof](../Kernels/MoEPipeline/HistoryWriterUniquenessProof.lean) 已证明同一物理字节的实际写事件和载荷唯一；只投影无条件程序点身份，不假定局部 Consistent。[HistoryObserverValueProof](../Kernels/MoEPipeline/HistoryObserverValueProof.lean) 由此推出真实 Observer 无 taint，并区分写者启动前的共同初始值与写者完成后的实际写值。[HistoryRawReadOrderingProof](../Kernels/MoEPipeline/HistoryRawReadOrderingProof.lean) 已将真实退出/API/启动路径接到跨阶段普通读写的逐字节 cause。具体 load 的完整四字节范围及生产者字节对应已由 [HistoryProducedInputProof](../Kernels/MoEPipeline/HistoryProducedInputProof.lean) 连接。进一步，[HistoryRoutingValueProof](../Kernels/MoEPipeline/HistoryRoutingValueProof.lean) 从原始分数初始化恢复真实 Routing 操作数与 route store 值；[HistoryExpertRouteValueProof](../Kernels/MoEPipeline/HistoryExpertRouteValueProof.lean) 证明实际 Experts route load 消费该真实产物，得到原始专家选择。Experts 的实际 token/权重读取、循环内积、未选专家写零及各单元真实 store 已完成；Combine 的实际消费和求和已连接。[HistoryCorrectnessProof](../Kernels/MoEPipeline/HistoryCorrectnessProof.lean) 已从同一个共同见证和原 InitialSpec 推导最终真实 Observer 的 FinalSpec，得到统一流 Consistent/Complete 下的全称正确性，不假定局部 Consistent。共同 rf/co/sc/匹配及同一候选的全部22项/Complete 已由 [HistoryNonvacuityProof](../Kernels/MoEPipeline/HistoryNonvacuityProof.lean) 构造，对每个原 Pre 证明联合非空洞性。
 
-这些是实际源准入、表示及内存适用性推导，尚非共同关系见证。完整共同历史见证新增数为 0。源码通过只认证所检查定义和证明，不等于完整论文/硬件行为包含关系。
+实际固定布局 MoE 的共同图全称正确性与逐 Pre 联合非空洞性现已在同一统一模型闭环；[证书入口](../Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean) 同时检查原 Pre 可满足性。共同图证书已与当前公共模型整合重验，完整依赖与检查范围见验证记录。源码证明不等于完整论文/硬件行为包含关系。
+
+共同见证的来源构造采用 [ForwardSingleWriterSourceRules](../Common/Proof/Witness/ForwardSingleWriterSourceRules.lean)：每个实际 read 单独选择先行的唯一 store，尚未来到该 store 时保留共同 W0。它只选择 rf/co，保留原操作、地址上下文及初始映像；在调用侧证明全部真实读值、写入唯一性和 po/cause 顺序后，可以推出原内存字段，包括存在的前向 from-read、single-copy atomicity 和 SC-per-location。这个证明组件不改变统一 Consistent、原 Kernel Pre 或异步协议，也不宣称所有 PTX 执行满足全局 SC。
+
+实际构造由 [HistoryCandidateProof](../Kernels/MoEPipeline/HistoryCandidateProof.lean) 复用三个 Kernel 的真实候选；共同程序点、po/completion、API/output-cut 与完整 proxy/cause 的顺序另行证明。所有读取经实际分配图映射；[HistoryWitnessPayloadProof](../Kernels/MoEPipeline/HistoryWitnessPayloadProof.lean) 从真实 Observer 交接归纳每个前缀的根 W0/先行 store 来源，保留较早 Observer 对未来输出的初值读取。[HistoryWitnessProtocolsProof](../Kernels/MoEPipeline/HistoryWitnessProtocolsProof.lean) 组装全部原协议字段，最终同一个 trace 同时满足 Consistent 与 Complete。构造侧局部候选证据不加入原 Pre，也不筛选全称定理的任意 raw trace。

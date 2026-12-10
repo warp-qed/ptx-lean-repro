@@ -35,6 +35,9 @@ def validateProtocolRegisterTypes (classes : List DeclaredRegClass) :
       match tokens,operands with
       | ("bar"::_),[resource] | ("barrier"::_),[resource]=>
           validateProtocolCount32 classes resource
+      | ("bar"::_),[resource,count] | ("barrier"::_),[resource,count]=>do
+          validateProtocolCount32 classes resource
+          validateProtocolCount32 classes count
       | "shfl"::_,[destination,input,offset,clamp,members]=>do
           match destination with
           | .pair [word,.sink]=>validateScalarDestinationRegister classes (.raw .w32) word

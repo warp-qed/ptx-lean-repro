@@ -8,6 +8,7 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
+| [WitnessLaunchProof.lean](WitnessLaunchProof.lean) | 从本 Kernel 的实际候选事件分解证明每个事件属于该次真实启动；用于共同历史身份与顺序证明。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
 | [Kernel.lean](Kernel.lean) | 定义程序、启动布局、初始输入以及原始 Pre/Post，是规格入口。 |
@@ -17,6 +18,9 @@
 | [NonvacuityProof.lean](NonvacuityProof.lean) | 对原 Pre 构造同一个满足 Consistent 和 Complete 的候选。 |
 | [RawTraceProof.lean](RawTraceProof.lean) | 从直接入口参数和实际完成条件恢复控制轨迹与写入访问，供共同历史证明复用。 |
 | [RawWriteProof.lean](RawWriteProof.lean) | 用原 Pre 已有的静态地址条件推导实际写入区域；流水线从原 Config.Valid 提供这些条件。 |
+| [StoreUniquenessProof.lean](StoreUniquenessProof.lean) | 从原静态地址条件、实际完成轨迹与程序点唯一性证明同一物理字节的写事件唯一；不假定局部 Consistent 或预期输出。 |
+| [ProducedInputProof.lean](ProducedInputProof.lean) | 恢复真实输入事件的完整四字节访问、完成线程的活跃控制流和实际输出 store；数学输出另由组合层从共同图推导。 |
+| [ProducedThreadProof.lean](ProducedThreadProof.lean) | 仅用原几何和覆盖条件，为每个输出单元构造实际写入线程；不构造虚假的完整数据 Pre，也不假定局部 Consistent。 |
 | [PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean) | 给出合法配置/输入以及前提可满足性、执行实例。 |
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |

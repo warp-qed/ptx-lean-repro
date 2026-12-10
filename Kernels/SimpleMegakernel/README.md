@@ -14,6 +14,8 @@
 | [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
 | [SourceProof.lean](SourceProof.lean) | 建立源 PTX 解码与本目录公共 Program 的对应，具体附加结论见源码。 |
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
+| [NativeInputProof.lean](NativeInputProof.lean) | 将三个真实64位 host 指针的字节包连接原参数映像与同一源启动。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | 将设备 counter 的四个零初始化字节经原 layout 写入 I，从实际输入推出原 Pre，再复用原正确性和非空洞性；检查状态见 validation.json。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
@@ -24,7 +26,7 @@
 | [source.json](source.json) | 本目录源程序的结构化资料。 |
 | [CoherenceCorrespondence.lean](CoherenceCorrespondence.lean) | 为本 Kernel 建立当前读源、读值或 coherence 表达的对应，具体量化范围见文件。 |
 
-建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
+建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`SourceLaunchProof.lean` 看原结论，再由 `NativeMemoryProof.lean` 看原生输入桥 → 按第 7–9 节回查专用证明。
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
 
@@ -114,3 +116,5 @@ counter=2、x=1、y=2；两个合法原子顺序都被全称结论覆盖。 `Pos
 ## 11. Assumptions and Limitations
 
 这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。
+
+原生输入桥由 [NativeMemoryProof.lean](NativeMemoryProof.lean) 复用公共 native 参数/设备输入接口：三个指针来自实际 host 字节，counter 的四个初始零字节经原 global layout 写入，x/y 的其余初值保持任意 base。原 noWrap/aligned/disjoint 仍是分配条件，未用输入预设 ticket 或最终输出。原子两种执行顺序与原 Pre/Post 保持；新增原生入口的专项 Lean 检查已通过，[源码绑定记录](../../References/simplemegakernel-native-memory-check.json) 列明完整依赖；全项目整合仍以 validation.json 的范围和 pending 标志为准。

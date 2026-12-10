@@ -523,6 +523,36 @@
       "source": "Tests/Execution/SequentialContext.lean",
       "theorem": "actual_completed_output_has_successor_cut",
       "scope": "Actual completed stage Observer site generates the logical output/input cut to actual adjacent start;conditional representation theorem,not a full same-witness history certificate"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/CTABarrier.lean",
+      "theorem": "whole_module_cta_qualifier_boundary",
+      "scope": "Actual decodeSingleEntryModule PTX7.7/7.8 CTA qualifier boundary;unqualified sync at existing PTX6.0/sm70 source floor"
+    },
+    {
+      "kind": "Forbidden",
+      "source": "Tests/Frontend/CTABarrier.lean",
+      "theorem": "unreachable_cta_qualifier_still_checked",
+      "scope": "Actual checked module rejects an unsupported .cta qualifier after ret;not a runtime execution witness"
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Frontend/CTABarrier.lean",
+      "theorem": "intrinsic_target_requirements",
+      "scope": "Instruction feature check only:bar register/count sm20 and barrier spelling sm30;does not widen whole-module source support"
+    },
+    {
+      "source": "Tests/MemoryModel/BarrierExitCount.lean",
+      "theorem": "full_rules_with_exit_credit",
+      "kind": "Regression",
+      "scope": "Concrete CTA32 protocol graph:one arriving thread and31exited threads;all FullCTABarrierRules,not a complete interpreter/Consistent certificate"
+    },
+    {
+      "source": "Tests/MemoryModel/BarrierExitCount.lean",
+      "theorem": "arrival_only_count_rejects",
+      "kind": "Forbidden",
+      "scope": "The actual-arrivals-only count clause cannot admit this concrete explicit32-count exit-credit graph"
     }
   ],
   "complete_litmus_coverage_certified": false,

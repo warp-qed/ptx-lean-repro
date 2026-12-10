@@ -206,6 +206,12 @@ def real (format : FloatFormat) : Scalar → Except MachineFault ℝ
 def requireType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
   if type.accepts value then .ok value else .error .operandType
 
+/-- Raw 32-bit register moves transport bitvectors or 32-bit reals cleanly. -/
+def requireMoveType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
+  match type with
+  | .raw .w32 => if shuffleWord value then .ok value else .error .operandType
+  | _ => requireType type value
+
 def chooseInteger (s : MachineState) (oracle : Oracle) {width : Nat} :
     IntegerOutcome width → Except MachineFault (BitVec width × MachineState)
   | .value value => .ok (value, s)
@@ -257,7 +263,7 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
   match opcode with
   | .move type dst source =>
       let (value,state) ← s.readMoveOperand geometry thread oracle source
-      let value ← requireType type value
+      let value ← requireMoveType type value
       state.advance.writeInputValue source type dst value (profile.retainInteger16 s.pc)
   | .integerConvert conversion dst source =>
       let (value,state) ← s.readMoveOperand geometry thread oracle source

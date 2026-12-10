@@ -12,7 +12,7 @@
 | --- | --- |
 | [Base/](Base/) | 值、字节编解码、地址、作用域和启动参数；理解运行状态前先查这里。 |
 | [Base/Layouts/](Base/Layouts/) | 矩阵 fragment、tensor-map、WGMMA 描述符与 shared-memory 布局的数学表示。 |
-| [Composition/](Composition/) | 顺序启动及共同历史图的结构；已有阶段契约组合与尚未完成的共同历史一致性须区分。 |
+| [Composition/](Composition/) | 顺序启动、原始共同历史及统一一致性；阶段契约与共同图证书各自列明适用范围。 |
 | [Events/](Events/) | 实际事件的数据结构；后续字节图和关系都引用这些事件。 |
 | [Execution/](Execution/) | 从启动配置和线程状态出发执行指令；这里连接 step、run 和实际事件。 |
 | [MemoryModel/](MemoryModel/) | 由执行生成字节图，组合组件约束，并以准入加组件约束定义最终 Consistent。 |
@@ -63,7 +63,7 @@
 
 ## Composition
 
-顺序启动及共同历史图的结构；已有阶段契约组合与尚未完成的共同历史一致性须区分。
+顺序启动、原始共同历史及统一一致性；阶段契约与共同图证书各自列明适用范围。
 
 | 文件 | 用途 | 源码声明示例 |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ barrier、异步复制、mbarrier、TMA 和矩阵集体指令的完成及同步�
 | 文件 | 用途 | 源码声明示例 |
 | --- | --- | --- |
 | [AsyncGroups.lean](MemoryModel/Protocols/AsyncGroups.lean) | 异步提交组和等待约束 | `EventOrigin.asyncIdentity`、`asyncIssue`、`asyncWait` |
-| [Barrier.lean](MemoryModel/Protocols/Barrier.lean) | CTA barrier 的匹配与同步 | `barrierArrival`、`barrierReturn`、`arrivalOf` |
+| [Barrier.lean](MemoryModel/Protocols/Barrier.lean) | CTA barrier 的匹配与同步 | `barrierArrival`、`barrierReturn`、`BarrierUse.validCount` |
 | [BulkCompletion.lean](MemoryModel/Protocols/BulkCompletion.lean) | bulk copy 完成与读完成协议 | `bulkCompleteTxOf`、`BulkCompletionProtocol`、`observesBulkCompletion` |
 | [CopyMBarrierProtocol.lean](MemoryModel/Protocols/CopyMBarrierProtocol.lean) | 异步复制与 mbarrier 的联合协议 | `copyMBarrierArrivalOf`、`copyMBarrierReserveOf`、`CopyMBarrierProtocol` |
 | [CopyOrdering.lean](MemoryModel/Protocols/CopyOrdering.lean) | 复制动作与访问的顺序要求 | `copyIssueOrder`、`copyReadWriteOrder`、`copyGroupCompletionOrder` |

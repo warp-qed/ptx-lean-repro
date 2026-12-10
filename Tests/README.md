@@ -39,3 +39,7 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [SequentialInitialization](Execution/SequentialInitialization.lean)说明共同历史中私有参数 W0、持久初值和生命周期拒绝的边界；候选来自原解释器，测试不声称完整共同历史已通过22项约束。
 
 [SequentialContext](Execution/SequentialContext.lean)检查实际启动采用局部分配编号8/18时映射到同一资源80，并按实际 Observer 导出核对后继输入，同时检查已完成 Observer 站点到实际后继启动的逻辑交接；不声称该原始候选满足完整共同历史 Consistent/Complete。
+
+[CTABarrier](Frontend/CTABarrier.lean)检查实际源码解码及整个模块的 `.cta` PTX7.7/7.8 边界，确认不可达形式也受检查、不带 `.cta` 的 sync 保留支持；另外区分逐指令能力门限与完整源码接口的现代目标下限。它不证明所有 barrier 协议或硬件行为，范围见 [CTA barrier](../Docs/CTA_BARRIERS.md)。
+
+[BarrierExitCount](MemoryModel/BarrierExitCount.lean) 检查32线程具体协议图：一名实际到达者和31名已退出者满足全部 CTA barrier 字段；只计实际 arrival 的条件则拒绝该例。它不构造完整解释器的 Consistent/Complete 候选，范围及未认证协议见 [CTA barrier](../Docs/CTA_BARRIERS.md)。

@@ -105,3 +105,10 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [顺序启动历史](SEQUENTIAL_HISTORY.md)现以统一 ExecutionContext.single/stream 接入同一 Consistent 和全部22项约束。原始候选不经局部一致性筛选；共同图保留实际身份、每事件布局及出生初始化。API 控制边只扩展 base，逐字节 cause 使用原 completion/proxy/Observation 公式并保留 tensormap 例外。源准入检查实际资源所有者、生命周期、持久地址身份和此前实际 Observer 导出；这些条件不是 Kernel Pre 或内存公理的替代。
 
 [按启动协议上下文](PROTOCOL_CONTEXT.md)在同一共同图关系和 cause 上调用原五类检查器，保留全部内存和实际寄存器前缀。单启动定义和原证书保持不代表已有完整共同历史见证；仍需从真实 allocator/relocation 推出源准入，证明实际 Observation 地址局部性，并为多启动程序构造同一22项、Complete、输出与原 Pre 下非空洞性。可变 global tensor-map 门限保留，完整论文/硬件对应仍未认证。
+
+
+## CTA barrier 显式计数与退出线程
+
+[Barrier](../Common/PTX/MemoryModel/Protocols/Barrier.lean) 对显式计数选择无重复的本 CTA 启动线程集合，每名线程提供该 generation 的真实 arrival 或 ExitedBeforeGeneration 证据。退出证据不能制造 arrival 或同步边；全 CTA 显式计数的同步定理只为未获退出豁免的线程导出真实 barrierSW。无显式计数的既有就绪规则和全部异步协议保持。
+
+对应规范为固定 [PTX9.4 §9.7.14.7 exit](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#control-flow-instructions-exit) 与 [§9.7.15.1 bar](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#parallel-synchronization-and-communication-instructions-bar)。[BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 在32线程具体协议图中检查一名实际到达者、31名已退出者满足全部 CTA barrier 字段，并证明只计实际 arrival 的条件拒绝该例。该回归不提供完整解释器 Consistent/Complete 候选；整套 Kernel 与 MoE 重验是兼容性证据，不能替代退出计数、warp 粒度、aligned 收敛和代际复用的完整 ISA 对应。源码版本门限另由 [CTABarrier](../Tests/Frontend/CTABarrier.lean) 检查完整模块，包括不可达的显式 .cta 指令。

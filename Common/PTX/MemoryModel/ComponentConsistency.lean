@@ -79,9 +79,9 @@ structure CandidateConstraints (e : ExecutionContext) (w : ConsistencyWitness) :
   proxyFenceForms : ∀ id point fence,
     (w.graph e).proxyFence? id = some (point,fence) → fence.supportedFor point.thread
   fullBarrierArrivals : ∀ id point use,
-    (w.graph e).barrierArrival? id = some (point,use) → use.count = none
+    (w.graph e).barrierArrival? id = some (point,use) → use.validCount
   fullBarrierReturns : ∀ id point use,
-    (w.graph e).barrierReturn? id = some (point,use) → use.count = none
+    (w.graph e).barrierReturn? id = some (point,use) → use.validCount
   barriers : e.forEachProtocol (w.graph e)
     (fun snapshot graph=>graph.FullCTABarrierRules snapshot.kernel.geometry w.barriers)
   mbarriers : (w.graph e).MBarrierProtocol w.mbarriers

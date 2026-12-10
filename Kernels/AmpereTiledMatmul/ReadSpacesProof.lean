@@ -114,11 +114,10 @@ theorem evalOpcode_preserves_read_spaces (p : Params) (profile : MachineProfile)
       cases hm
   | barrier spec=>
     have hf : foundationFullCTABarrierForm spec=true:=supported
-    obtain ⟨hmode,hcount⟩:=full_cta_barrier_form_implies spec hf
+    obtain ⟨hmode,_⟩:=full_cta_barrier_form_implies spec hf
     rcases spec with ⟨mode,resource,count,aligned⟩
     cases hmode
-    cases hcount
-    obtain ⟨v,_,_,rfl⟩:=MachineState.full_cta_barrier_success s next (geometry p) thread resource aligned h
+    obtain ⟨v,countNat,_,_,rfl⟩:=MachineState.sync_barrier_success s next (geometry p) thread resource count aligned h
     intro event operation access he hm hw
     change event∈s.events++[_,_] at he
     rcases List.mem_append.mp he with old | fresh

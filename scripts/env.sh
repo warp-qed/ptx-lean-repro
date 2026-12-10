@@ -9,7 +9,7 @@ export XDG_CONFIG_HOME="$PTX_REPRO_ROOT/.isolation/config"
 export XDG_DATA_HOME="$PTX_REPRO_ROOT/.isolation/data"
 export TMPDIR="$PTX_REPRO_ROOT/.isolation/tmp"
 export PYTHONPYCACHEPREFIX="$PTX_REPRO_ROOT/.isolation/pycache"
-export LEAN_NUM_THREADS=1
+export LEAN_NUM_THREADS=8
 # Avoid eager arena commitment during Lean startup on hina.
 export MIMALLOC_ARENA_EAGER_COMMIT=0
 export MATHLIB_NO_CACHE_ON_UPDATE=1

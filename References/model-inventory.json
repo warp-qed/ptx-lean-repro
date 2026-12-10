@@ -30,6 +30,53 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.MemoryModel.BarrierExitCount",
+        "Kernels.SimpleMegakernel.NativeMemoryProof",
+        "Kernels.MoEPipeline.HistoryNonvacuityProof",
+        "Kernels.MoEPipeline.HistoryWitnessPayloadProof",
+        "Common.Proof.Composition.SequentialPersistentPayloadRules",
+        "Common.Proof.Composition.SequentialWriterIntervalRules",
+        "Common.Proof.Witness.IndependentWriterObservationRules",
+        "Common.Proof.Composition.SequentialIndexOrderRules",
+        "Common.Proof.Composition.SequentialPayloadTransferRules",
+        "Kernels.MoEPipeline.HistoryWitnessOrderProof",
+        "Common.Proof.Relations.PlainSynchronizationOrderRules",
+        "Common.Proof.Composition.SequentialCutOrderRules",
+        "Common.Proof.Composition.SequentialCompletionOrderRules",
+        "Common.Proof.Composition.SequentialHistoryOrderRules",
+        "Kernels.MoEPipeline.HistoryWitnessIdentityProof",
+        "Kernels.MoEPipeline.HistoryWitnessProtocolsProof",
+        "Kernels.MoEPipeline.HistoryCandidateProof",
+        "Common.Proof.Composition.SequentialSnapshotEvidenceRules",
+        "Kernels.MoEPipeline.HistoryWitnessRelationsProof",
+        "Common.Proof.Witness.ForwardSingleWriterSourceRules",
+        "Kernels.MoEPipeline.HistoryCorrectnessCertificate",
+        "Kernels.MoEPipeline.HistorySnapshotProof",
+        "Kernels.MoEPipeline.HistoryCorrectnessProof",
+        "Kernels.MoEPipeline.HistoryCombineProducerProof",
+        "Kernels.MoEPipeline.HistoryCombineValueProof",
+        "Kernels.MoEExperts.ProducedThreadProof",
+        "Kernels.MoECombine.ProducedThreadProof",
+        "Kernels.MoEPipeline.HistoryExpertProducerProof",
+        "Kernels.MoEPipeline.HistoryExpertOutputValueProof",
+        "Kernels.MoEPipeline.HistoryExpertInputValueProof",
+        "Kernels.MoEPipeline.HistoryExpertProductProof",
+        "Kernels.MoEPipeline.HistoryExpertRouteValueProof",
+        "Kernels.MoEPipeline.HistoryRoutingValueProof",
+        "Kernels.MoERouting.ProducedInputProof",
+        "Kernels.MoEPipeline.HistoryLocalReadProof",
+        "Kernels.MoEPipeline.HistoryProducedInputProof",
+        "Kernels.MoECombine.ProducedInputProof",
+        "Kernels.MoEExperts.ProducedInputProof",
+        "Kernels.MoEPipeline.HistoryProducerReadProof",
+        "Kernels.MoEPipeline.HistoryRawReadOrderingProof",
+        "Kernels.MoEPipeline.HistoryObserverValueProof",
+        "Kernels.MoERouting.StoreUniquenessProof",
+        "Kernels.MoECombine.StoreUniquenessProof",
+        "Kernels.MoEExperts.StoreUniquenessProof",
+        "Common.Proof.Composition.SequentialProgramPointRules",
+        "Common.Proof.Execution.Memory.ScalarMemoryThreadRules",
+        "Kernels.MoEPipeline.HistoryWriterUniquenessProof",
         "Kernels.MoEPipeline.HistoryWriteRegionsProof",
         "Kernels.MoERouting.RawWriteProof",
         "Kernels.MoEExperts.RawWriteProof",
@@ -1539,7 +1586,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "c403e61d98adf6061a5ece0fd4cfe46c1deaf456bb7731ea30cd7e6cb63e504a",
+      "source_sha256": "df6917134d0ac1819207555525dd9eff23a8c843274f5ab5acf27f6fe6aaa24f",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -2015,9 +2062,10 @@
       "path": "Common/PTX/Execution/Launch.lean",
       "imports": [
         "Common.PTX.Base.Address",
-        "Mathlib.Data.List.Nodup"
+        "Mathlib.Data.List.Nodup",
+        "Mathlib.Data.List.Perm.Subperm"
       ],
-      "source_sha256": "64dd5b39d3383e363695c54bb4299e6ae5db01da67e240a0642f7b7d6daadb63",
+      "source_sha256": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2029,7 +2077,7 @@
         "Common.PTX.Events.Event",
         "Common.Functions"
       ],
-      "source_sha256": "349a5c2d0411937581eb19bc64fb00c90055a2f9be392fca33c1980c4fd58fec",
+      "source_sha256": "544ef0732b168b39d58d443b8730e59f1117f91c6805e80485b47797e09a29a7",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2123,7 +2171,7 @@
         "Common.PTX.MemoryModel.Protocols.WgmmaProtocol",
         "Common.PTX.MemoryModel.Axioms.MemoryAxioms"
       ],
-      "source_sha256": "bf5a9410aaba5ccf582b368a5af0fda2fdc1e268df4809562bfebaa3a16653f1",
+      "source_sha256": "6fd0f6dff75310e7dadac5aa5b3cfb46f7d3739c63d95e29c6c691dc3034d718",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2167,7 +2215,7 @@
         "Common.PTX.Execution.Launch",
         "Common.PTX.MemoryModel.Relations.Ordering"
       ],
-      "source_sha256": "6bc4888533558a72d051a0f6b8ddfab8258649613786ae3c839dd594d390aab3",
+      "source_sha256": "8860681c59f8fa88633ec0a0e09c01f4a0ef4b6cef39e74fea3a19fdd0613938",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2634,7 +2682,7 @@
       "imports": [
         "Common.PTX.Execution.Execution"
       ],
-      "source_sha256": "19a29edbb1dced5e94e4cc353007ffeadbb5985763d610162118311b66b65248",
+      "source_sha256": "8c7f42e3050aa6781187dd1ff6cdf2f245d365ef1dcf7962e0bd3a6f4624ccb1",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2814,6 +2862,46 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Composition.SequentialCompletionOrderRules",
+      "path": "Common/Proof/Composition/SequentialCompletionOrderRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialHistoryOrderRules"
+      ],
+      "source_sha256": "7470061ba4cc6c2698ffde3a9e2d302a3d6ba36fe54f747c3546afa3825bb8cb",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialCutOrderRules",
+      "path": "Common/Proof/Composition/SequentialCutOrderRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialCompletionOrderRules"
+      ],
+      "source_sha256": "be76cd69c26c1b786e8b47a8557b114413ebe1d849f7d29863628513c92d7636",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialHistoryOrderRules",
+      "path": "Common/Proof/Composition/SequentialHistoryOrderRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialProgramIdentityRules"
+      ],
+      "source_sha256": "7168238f1adf77577b74ac4275388263d3c19b022639b0f2de779b5170b991e3",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialIndexOrderRules",
+      "path": "Common/Proof/Composition/SequentialIndexOrderRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialCutOrderRules"
+      ],
+      "source_sha256": "9fb364968c6475655ca56ee00f1dd7e892ee3c988c5c22be6e73a412d51b2f78",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Composition.SequentialMemoryAdmissionRules",
       "path": "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean",
       "imports": [
@@ -2860,12 +2948,90 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Composition.SequentialPayloadTransferRules",
+      "path": "Common/Proof/Composition/SequentialPayloadTransferRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialCutOrderRules"
+      ],
+      "source_sha256": "6aaf7c2643441d00951290fdfd2d6f4644606bd974c1cffffe0c3e015c998960",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialPersistentPayloadRules",
+      "path": "Common/Proof/Composition/SequentialPersistentPayloadRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialWriterIntervalRules",
+        "Common.Proof.Composition.SequentialTraceBoundaryRules",
+        "Common.Proof.Composition.SequentialMemoryAdmissionRules",
+        "Common.Proof.Witness.IndependentWriterObservationRules"
+      ],
+      "source_sha256": "c795117126479930a7d9e51706616a48d229499205decaf4647003443ce46cb4",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialPlainProtocolRules",
+      "path": "Common/Proof/Composition/SequentialPlainProtocolRules.lean",
+      "imports": [
+        "Common.Proof.Execution.State.PlainEventRules",
+        "Common.PTX.Composition.ProtocolView"
+      ],
+      "source_sha256": "117cce528bc398f70789362239620433ef48df5a92355693f0b6abafd54d95fc",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialProgramIdentityRules",
+      "path": "Common/Proof/Composition/SequentialProgramIdentityRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialSnapshotEvidenceRules",
+        "Common.PTX.Composition.ProtocolView"
+      ],
+      "source_sha256": "99a524d9369e42001221e776a8d39f292c7dfce05fcd70220e2468e932e6d435",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialProgramPointRules",
+      "path": "Common/Proof/Composition/SequentialProgramPointRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialMemoryOrderingRules"
+      ],
+      "source_sha256": "b83ddfc0828d547f8f5b928244ef84e4324560829f7a8788ae587b8a0717af11",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialSnapshotEvidenceRules",
+      "path": "Common/Proof/Composition/SequentialSnapshotEvidenceRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialMemoryGraphRules",
+        "Common.Proof.Composition.SequentialMemoryOrderingRules",
+        "Common.Proof.Witness.IndependentWriterWitnessRules"
+      ],
+      "source_sha256": "41b6bbf97e7f1dfe37fa4dbee0b222f3e72acbf15160303f743a46308f277fb4",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Composition.SequentialTraceBoundaryRules",
       "path": "Common/Proof/Composition/SequentialTraceBoundaryRules.lean",
       "imports": [
         "Common.PTX.Composition.SequentialTrace"
       ],
       "source_sha256": "6782e254a66c8e787525f57509c6dc7210e80ba79f55c096de643a9bc9ee730c",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Composition.SequentialWriterIntervalRules",
+      "path": "Common/Proof/Composition/SequentialWriterIntervalRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialPayloadTransferRules",
+        "Common.Proof.Composition.SequentialIndexOrderRules"
+      ],
+      "source_sha256": "8229629677e4c97e93c491b97920112b7b2dfcefc922a68d30cae4d113249852",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -3335,7 +3501,7 @@
       "imports": [
         "Common.PTX.Execution.Unified"
       ],
-      "source_sha256": "a1565a73efd0f2c5397c20b105090462dfa6906f12d7cfb4597c7cf6044bbced",
+      "source_sha256": "8f98231d30791e50022052e909b5164c2f9c404ff7db1e4676d3dd14fd07dd49",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -4331,6 +4497,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Execution.Memory.ScalarMemoryThreadRules",
+      "path": "Common/Proof/Execution/Memory/ScalarMemoryThreadRules.lean",
+      "imports": [
+        "Common.Proof.Execution.Memory.ScalarMemoryGraphRules"
+      ],
+      "source_sha256": "7af048fd07644c36a02ca0497aba3e270e6c9ef6f85480891d70b879f6a59d1c",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Execution.Memory.ScalarMemoryWellFormedRules",
       "path": "Common/Proof/Execution/Memory/ScalarMemoryWellFormedRules.lean",
       "imports": [
@@ -4690,7 +4866,7 @@
         "Common.Proof.Execution.Trace.RunEventRules",
         "Common.Proof.Execution.State.CvtaParamRules"
       ],
-      "source_sha256": "86b59aa9b3f8563a325b851b8ced04d4d1f25e1295cc2268efcf0a3b4741dc07",
+      "source_sha256": "80b89c4128e3bfaf4a10200a8977c660dab3bf9a0cf5cfc9399d32041f9e97fb",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -4706,7 +4882,7 @@
         "Common.Proof.Execution.Collectives.LdMatrixDataRules",
         "Common.Proof.Execution.Trace.RunEventRules"
       ],
-      "source_sha256": "421d7d1ee90e4a946c886bd4f623faaa5492561aeeb7decd8ed6083dc6cc2351",
+      "source_sha256": "3cbaf5558bf976f59167cd73954ed89b6b3661916538e965ed464ae006465892",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -4795,7 +4971,7 @@
         "Common.Proof.Execution.Collectives.WgmmaDataRules",
         "Common.Proof.Execution.Collectives.TmaExecutionRules"
       ],
-      "source_sha256": "e291ae6f6116c5afe4b47f9e9e96a0ba3457dfcd909d272879a3997d1f700d81",
+      "source_sha256": "c258e84a29b249af70e4f24576e65e87b10f202e7d0960653af4b2676401d899",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5019,6 +5195,16 @@
         "Common.Proof.Execution.State.PlainEventRules"
       ],
       "source_sha256": "b928394ad480d3bcfdff859cf286f25951281a23775854ee7e104dbf435239a3",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Relations.PlainSynchronizationOrderRules",
+      "path": "Common/Proof/Relations/PlainSynchronizationOrderRules.lean",
+      "imports": [
+        "Common.Proof.Execution.State.PlainEventRules"
+      ],
+      "source_sha256": "3337336377e5bdb82285d8e83c0e553fa05eb79e6a7a4d1d6fa3414df752272f",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5269,7 +5455,27 @@
         "Common.PTX.MemoryModel.Protocols.Barrier",
         "Common.Proof.Execution.Trace.ProgramIdentityGraphRules"
       ],
-      "source_sha256": "c02b8c6f8be9da4a6d7910cfa875922ae4d44177edd2e8ced1e2342024501923",
+      "source_sha256": "36640c2bcb88279135ee9c773f19c04bf2b30c196ab57e6170ac415713aa67b4",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Witness.ForwardSingleWriterSourceRules",
+      "path": "Common/Proof/Witness/ForwardSingleWriterSourceRules.lean",
+      "imports": [
+        "Common.Proof"
+      ],
+      "source_sha256": "eda1ff75bc2c86dad10e50d09e6d1458a4c15c088c0f56325f48773b0a0d413b",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Witness.IndependentWriterObservationRules",
+      "path": "Common/Proof/Witness/IndependentWriterObservationRules.lean",
+      "imports": [
+        "Common.Proof.Witness.IndependentWriterWitnessRules"
+      ],
+      "source_sha256": "92e43f199089387ba924f5970cb9ebf8141e1f9c01e5e2ccb2c0f883f519c10f",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5362,7 +5568,7 @@
         "Frontend.Bulk",
         "Common.PTX.Execution.Unified"
       ],
-      "source_sha256": "24ac9a6d2a526d05f83028d93478e124a54afc30c1f2783be864c705164f3d26",
+      "source_sha256": "d051788059c6ba8f37a33605cd6326dbec7618177ffb92495512d3d82a5548d0",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -5551,7 +5757,7 @@
       "imports": [
         "Frontend.ModuleABI"
       ],
-      "source_sha256": "b46ef9b88875ccf634c19a011c81e0c2f69f8f867bc09300df34f46b144ee5fe",
+      "source_sha256": "6fa6e4f684aef705be36e56ba98f9f3809309f97105bec8cf0a91aa85f071d3c",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -5687,7 +5893,7 @@
       "imports": [
         "Frontend.OperandRegisterTypes"
       ],
-      "source_sha256": "311185d79c33af954255fe7b2d912fc80de944e58ab6b1f8a57e3a254374f66d",
+      "source_sha256": "adf130c57da50a0eeb460c030bc62c3614234b4287cab2add6b89e9aa5293b20",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -6383,7 +6589,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.ActualAccessAllocationProof"
       ],
-      "source_sha256": "fcdc5d6cbc8ee66c3a64506c64ba9b48aacbe836d32320286f75f58c27f64fe8",
+      "source_sha256": "0d5c60c4013ceb58cf9cbe27f4761da77aa1853ac0d9fd2395c20fb92cd475b1",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -7112,7 +7318,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.SharedReadCompleteClassificationProof"
       ],
-      "source_sha256": "93de1e48794530448c2e9e12260e14c125ac70b92e2636f0a3d2324aa7450dfc",
+      "source_sha256": "cc8bb0fceb865ead3f5d4e186ec32fe44241dd66242f379720de3e785be0d1ee",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -7641,7 +7847,7 @@
       "imports": [
         "Kernels.AmpereTiledMatmul.WitnessBarrierWitnessProof"
       ],
-      "source_sha256": "b0397735a95452491ea025a86c38fe4965f31a09dd41c6fda19a63d826541e87",
+      "source_sha256": "4be13876de035b4c0eab09f3526adecde4f03e25ba99aedc252fbff13c80c3df",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -8733,7 +8939,7 @@
         "Kernels.AmpereTiledMatmul.DirectParameterProof",
         "Common.Proof.Execution.State.ScalarStateRules"
       ],
-      "source_sha256": "dac57f87f174f8bc57176c378f6dbf0f67785813d11d5c6c0e0c3b6f0a6c7849",
+      "source_sha256": "9c8a1715e4f79b78c60ec165b7d81e3ba613f3e963043b1333424fba4d91f567",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -10057,7 +10263,7 @@
         "Kernels.HopperMatmulParam.EventOwnershipOutputProof",
         "Kernels.HopperMatmulParam.SourceCtaInventoryProof"
       ],
-      "source_sha256": "9f1755e71a6422bc53d4537dfba7fc86e31c1fb78e04cce44978b70e99551311",
+      "source_sha256": "095c5207bd657de8db97a26d98443981aa82800b6cfc6013a927c54d3f02cc18",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -15185,6 +15391,28 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoECombine.ProducedInputProof",
+      "path": "Kernels/MoECombine/ProducedInputProof.lean",
+      "imports": [
+        "Kernels.MoECombine.OutputWriteProof",
+        "Kernels.MoECombine.RawWriteProof",
+        "Kernels.MoECombine.InputValueProof"
+      ],
+      "source_sha256": "cbf8bba4a1eb397f8bba2d1b0515c5594e0a9a3685f3c5c8c70de8e5e0607d68",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.ProducedThreadProof",
+      "path": "Kernels/MoECombine/ProducedThreadProof.lean",
+      "imports": [
+        "Kernels.MoECombine.OutputThreadProof"
+      ],
+      "source_sha256": "99188c6dbae85f67eab1fa265c16aced387a3d52fabbc2e59a72744f9b0e20bd",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoECombine.Proof",
       "path": "Kernels/MoECombine/Proof.lean",
       "imports": [
@@ -15237,6 +15465,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoECombine.StoreUniquenessProof",
+      "path": "Kernels/MoECombine/StoreUniquenessProof.lean",
+      "imports": [
+        "Kernels.MoECombine.RawWriteProof",
+        "Kernels.MoECombine.OutputThreadProof"
+      ],
+      "source_sha256": "9088dfc6bcdf2e8e8f847ab8bb73dec047ee4d3ba1bf1d56a3de4c8a8b4d9a2e",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoECombine.ThreadDataProof",
       "path": "Kernels/MoECombine/ThreadDataProof.lean",
       "imports": [
@@ -15254,6 +15493,17 @@
         "Kernels.MoECombine.ConstructiveRunProof"
       ],
       "source_sha256": "f72b1129f92626e84dab1b356889a5c2bba9fd1cdd0f3b187de58e77e6219ada",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.WitnessLaunchProof",
+      "path": "Kernels/MoECombine/WitnessLaunchProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NonvacuityProof",
+        "Common.PTX.Composition.ProtocolView"
+      ],
+      "source_sha256": "46473048a267d5cdb2571d34ac929cbcb5681387baff43a754f37aa650dcd26b",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -15875,6 +16125,28 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEExperts.ProducedInputProof",
+      "path": "Kernels/MoEExperts/ProducedInputProof.lean",
+      "imports": [
+        "Kernels.MoEExperts.OutputEventProof",
+        "Kernels.MoEExperts.RawWriteProof",
+        "Kernels.MoEExperts.RouteValueProof"
+      ],
+      "source_sha256": "f047ad571f5b6968cdb48dddf9c13de17bb469f4211cad2220537377984bf123",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEExperts.ProducedThreadProof",
+      "path": "Kernels/MoEExperts/ProducedThreadProof.lean",
+      "imports": [
+        "Kernels.MoEExperts.OutputThreadProof"
+      ],
+      "source_sha256": "d9a0750056db6a2db77cb11ca9cd046b11686a02727f7bdf87cbebbc932705d9",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEExperts.Proof",
       "path": "Kernels/MoEExperts/Proof.lean",
       "imports": [
@@ -15990,6 +16262,21 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEExperts.StoreUniquenessProof",
+      "path": "Kernels/MoEExperts/StoreUniquenessProof.lean",
+      "imports": [
+        "Kernels.MoEExperts.OutputEventProof",
+        "Kernels.MoEExperts.RawWriteProof",
+        "Kernels.MoEExperts.OutputWriteDataProof",
+        "Kernels.MoEExperts.OutputThreadProof",
+        "Kernels.MoEExperts.MemoryGraphProof",
+        "Common.Proof.Execution.Memory.ScalarMemoryThreadRules"
+      ],
+      "source_sha256": "db15a25b1a310dec5d17f1f443a96f0e5d032c76e0bcab1d58fa733540f609fa",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEExperts.ThreadDataProof",
       "path": "Kernels/MoEExperts/ThreadDataProof.lean",
       "imports": [
@@ -16059,6 +16346,17 @@
         "Kernels.MoEExperts.WitnessDefinitions"
       ],
       "source_sha256": "fbfcc53c0694c253e11da89dc32d61e4c337f06a32c2c2296a5ff9b2e7431f89",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEExperts.WitnessLaunchProof",
+      "path": "Kernels/MoEExperts/WitnessLaunchProof.lean",
+      "imports": [
+        "Kernels.MoEExperts.NonvacuityProof",
+        "Common.PTX.Composition.ProtocolView"
+      ],
+      "source_sha256": "948061e6b7a8aad02b924c497046389b4ef2e40ccbc8e2b25dd3e7b1cf4350ed",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -16153,6 +16451,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.ArenaAddressProof",
+      "path": "Kernels/MoEPipeline/ArenaAddressProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.Arena"
+      ],
+      "source_sha256": "d95b9f65be98e5e45965f836604d2eaa219adb69b48b2bab264b15346f88d37c",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.ArenaObservationProof",
       "path": "Kernels/MoEPipeline/ArenaObservationProof.lean",
       "imports": [
@@ -16216,6 +16524,133 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.HistoryCandidateProof",
+      "path": "Kernels/MoEPipeline/HistoryCandidateProof.lean",
+      "imports": [
+        "Kernels.MoERouting.WitnessLaunchProof",
+        "Kernels.MoEExperts.WitnessLaunchProof",
+        "Kernels.MoECombine.WitnessLaunchProof",
+        "Kernels.MoEPipeline.HistoryWitnessRelationsProof",
+        "Kernels.MoERouting.NonvacuityProof",
+        "Kernels.MoEExperts.NonvacuityProof",
+        "Kernels.MoECombine.NonvacuityProof"
+      ],
+      "source_sha256": "ad283b6fd019137958979914b982f9e75a8a17d83153bfed933b632bb493b9f7",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryCombineProducerProof",
+      "path": "Kernels/MoEPipeline/HistoryCombineProducerProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryCombineValueProof",
+        "Kernels.MoECombine.ProducedThreadProof"
+      ],
+      "source_sha256": "44f776d8c340e23fbbb7c2a0b10af0f0cce4f2a3b3abb5ec5783a64d85d2e2de",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryCombineValueProof",
+      "path": "Kernels/MoEPipeline/HistoryCombineValueProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryExpertProducerProof",
+        "Kernels.MoEPipeline.HistoryProducedInputProof"
+      ],
+      "source_sha256": "ff5ab7b03f6df4c19668030046d9d202d23ba5cbae7656b839408c333221d1d9",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryCorrectnessCertificate",
+      "path": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryNonvacuityProof",
+        "Kernels.MoEPipeline.PreSatisfiabilityProof"
+      ],
+      "source_sha256": "a1a63a2b057a947829a7bcb8e890eae1b9025df7c3fca7a69b774ffda77ae844",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryCorrectnessProof",
+      "path": "Kernels/MoEPipeline/HistoryCorrectnessProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistorySnapshotProof"
+      ],
+      "source_sha256": "336d378e0c7d2b015cb04778741e4ac121b5b357db0a078487e4407118b2d21a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryExpertInputValueProof",
+      "path": "Kernels/MoEPipeline/HistoryExpertInputValueProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryLocalReadProof",
+        "Kernels.MoEExperts.ProducedInputProof",
+        "Kernels.MoEExperts.HistoryProductProof"
+      ],
+      "source_sha256": "b74fa5b07e2205175532ad6f3e4ffd1b61663fd4fd11fa0e6753d01c77900d27",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryExpertOutputValueProof",
+      "path": "Kernels/MoEPipeline/HistoryExpertOutputValueProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryExpertProductProof",
+        "Kernels.MoEPipeline.HistoryExpertRouteValueProof",
+        "Kernels.MoEExperts.OutputDataProof"
+      ],
+      "source_sha256": "a561caa871e39746e87d71e057549311919f4fb082a9db259ed64799448a38cc",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryExpertProducerProof",
+      "path": "Kernels/MoEPipeline/HistoryExpertProducerProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryExpertOutputValueProof",
+        "Kernels.MoEExperts.ProducedThreadProof"
+      ],
+      "source_sha256": "fe2f7335aeba473d2564f44274c951ba2488dd54baa7ae39c513cf1287060d4d",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryExpertProductProof",
+      "path": "Kernels/MoEPipeline/HistoryExpertProductProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryExpertInputValueProof",
+        "Kernels.MoEExperts.ProducedInputProof",
+        "Kernels.MoEExperts.HistoryProductProof"
+      ],
+      "source_sha256": "4b934ee251b79930e8ed608776eac7bfa2da22e38c0a1628b56bf9e0257b3e37",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryExpertRouteValueProof",
+      "path": "Kernels/MoEPipeline/HistoryExpertRouteValueProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryRoutingValueProof",
+        "Kernels.MoEPipeline.HistoryProducedInputProof"
+      ],
+      "source_sha256": "509357aaa17ef56da42de04b43cc34cbe5acea23d1a8987bf6596679a598d14c",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryLocalReadProof",
+      "path": "Kernels/MoEPipeline/HistoryLocalReadProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWriteRegionsProof"
+      ],
+      "source_sha256": "d59f041d6a2fc2091fe95257ff1792d90a9e0e8fa074cbc6d8b820d3dcb542a1",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.HistoryMemoryRaceProof",
       "path": "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
       "imports": [
@@ -16238,6 +16673,18 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.HistoryNonvacuityProof",
+      "path": "Kernels/MoEPipeline/HistoryNonvacuityProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWitnessPayloadProof",
+        "Kernels.MoEPipeline.HistoryCandidateProof",
+        "Kernels.MoEPipeline.HistoryCorrectnessProof"
+      ],
+      "source_sha256": "1657649d2abf46e00c96faf11a847aebd541c39efe0b0078b6addab1a08eb377",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.HistoryObservationProof",
       "path": "Kernels/MoEPipeline/HistoryObservationProof.lean",
       "imports": [
@@ -16256,6 +16703,48 @@
         "Common.Proof.Composition.SequentialMemoryOrderingRules"
       ],
       "source_sha256": "c4b1b89b254649891f34adfd43c7176ed71f05b7585f19f8833665daa15aafc4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryObserverValueProof",
+      "path": "Kernels/MoEPipeline/HistoryObserverValueProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWriterUniquenessProof"
+      ],
+      "source_sha256": "0ef83f4bf7bb18b2f4010d688f9a92666561a7126129af4ee4e33ac4ea18a8c5",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryProducedInputProof",
+      "path": "Kernels/MoEPipeline/HistoryProducedInputProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryProducerReadProof",
+        "Kernels.MoEExperts.ProducedInputProof",
+        "Kernels.MoECombine.ProducedInputProof"
+      ],
+      "source_sha256": "bc0f1468c3a09761df1ee47239b483bc9de6794c8fdaf6e9eb1a0858b2303d7a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryProducerReadProof",
+      "path": "Kernels/MoEPipeline/HistoryProducerReadProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryRawReadOrderingProof"
+      ],
+      "source_sha256": "ea875635a28e4a05fcc64c7a8622c524e704d056150f4809c061498e38c3b013",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryRawReadOrderingProof",
+      "path": "Kernels/MoEPipeline/HistoryRawReadOrderingProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryObserverValueProof"
+      ],
+      "source_sha256": "0ba50bbc6ed430316e0c2ce935759a84a0284421b0306552695c9eddee9899b3",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -16296,6 +16785,84 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.HistoryRoutingValueProof",
+      "path": "Kernels/MoEPipeline/HistoryRoutingValueProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryLocalReadProof",
+        "Kernels.MoERouting.ProducedInputProof"
+      ],
+      "source_sha256": "e624b19075ff8b5fc76c49e8d716b1243142136a474ae70252353c2d004515b7",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistorySnapshotProof",
+      "path": "Kernels/MoEPipeline/HistorySnapshotProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryCombineProducerProof"
+      ],
+      "source_sha256": "40ea207b3e9634d6b3d6466d1331167917bf4d82b08d58b07b1f6b1b33ddf508",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryWitnessIdentityProof",
+      "path": "Kernels/MoEPipeline/HistoryWitnessIdentityProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWitnessProtocolsProof",
+        "Common.Proof.Composition.SequentialProgramIdentityRules"
+      ],
+      "source_sha256": "b7146fadcf72b3518a86eac078a2e5bd0a51e06042f9ad51a004e8ea0cb4b720",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryWitnessOrderProof",
+      "path": "Kernels/MoEPipeline/HistoryWitnessOrderProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWitnessIdentityProof",
+        "Common.Proof.Composition.SequentialCutOrderRules",
+        "Common.Proof.Relations.PlainSynchronizationOrderRules"
+      ],
+      "source_sha256": "72eb375c48c980f3f2f25800af48f66c4368ed9dfa560d4ffed071d3b79a300a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryWitnessPayloadProof",
+      "path": "Kernels/MoEPipeline/HistoryWitnessPayloadProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWitnessOrderProof",
+        "Common.Proof.Composition.SequentialPersistentPayloadRules"
+      ],
+      "source_sha256": "cbd5d7e0af7e40822972bd83b2ca90d1952d5e6ab6ad21334d0fd63a5fa8245f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryWitnessProtocolsProof",
+      "path": "Kernels/MoEPipeline/HistoryWitnessProtocolsProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWitnessRelationsProof",
+        "Common.Proof.Composition.SequentialSnapshotEvidenceRules",
+        "Common.Proof.Composition.SequentialPlainProtocolRules"
+      ],
+      "source_sha256": "c4ec9d825f68fbc37278dc2aed03ea9128dbb37dcd89d09c25a5a1ef491a4b6f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryWitnessRelationsProof",
+      "path": "Kernels/MoEPipeline/HistoryWitnessRelationsProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.HistoryWriterUniquenessProof",
+        "Common.Proof.Witness.ForwardSingleWriterSourceRules"
+      ],
+      "source_sha256": "1db8249cf24d4708365ac01440969357476ccdad3499854b75fbc7da16a6bd96",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.HistoryWriteRegionsProof",
       "path": "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean",
       "imports": [
@@ -16305,6 +16872,21 @@
         "Kernels.MoECombine.RawWriteProof"
       ],
       "source_sha256": "5d680811cec4563d0233920dbb600257c5b2c6db177d29ba2a12013a3e3b64ef",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEPipeline.HistoryWriterUniquenessProof",
+      "path": "Kernels/MoEPipeline/HistoryWriterUniquenessProof.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialProgramPointRules",
+        "Kernels.MoERouting.StoreUniquenessProof",
+        "Kernels.MoEExperts.StoreUniquenessProof",
+        "Kernels.MoECombine.StoreUniquenessProof",
+        "Kernels.MoEPipeline.HistoryWriteRegionsProof",
+        "Kernels.MoEPipeline.ArenaAddressProof"
+      ],
+      "source_sha256": "fcdcf2498f42b8e2149991fec77d1ecfd6db644d0dd55ff1f6e0f4817248a0f9",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -16604,6 +17186,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoERouting.ProducedInputProof",
+      "path": "Kernels/MoERouting/ProducedInputProof.lean",
+      "imports": [
+        "Kernels.MoERouting.RawWriteProof",
+        "Kernels.MoERouting.InputValueProof"
+      ],
+      "source_sha256": "38bc7780e516f5ebbee9d18d06b8824fe743eb5c5205113baf1af6bd3c1f701e",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoERouting.Proof",
       "path": "Kernels/MoERouting/Proof.lean",
       "imports": [
@@ -16679,6 +17272,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoERouting.StoreUniquenessProof",
+      "path": "Kernels/MoERouting/StoreUniquenessProof.lean",
+      "imports": [
+        "Kernels.MoERouting.RawWriteProof",
+        "Kernels.MoERouting.DispatchProof"
+      ],
+      "source_sha256": "28193cd5e65eba344cbd92fe7552e25173a0bf1fc79d964f36d677b4efde9391",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoERouting.ThreadDataProof",
       "path": "Kernels/MoERouting/ThreadDataProof.lean",
       "imports": [
@@ -16695,6 +17299,17 @@
         "Kernels.MoERouting.ConstructiveRunProof"
       ],
       "source_sha256": "ceb539734b5517f73af79c7d40f3e4e8f4c4164780f99fa4f48cc0ae2adf296e",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoERouting.WitnessLaunchProof",
+      "path": "Kernels/MoERouting/WitnessLaunchProof.lean",
+      "imports": [
+        "Kernels.MoERouting.NonvacuityProof",
+        "Common.PTX.Composition.ProtocolView"
+      ],
+      "source_sha256": "9d070a06176e64e13642117dbb0d2531f6d41790162da02f1d431a0eb84d446f",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -16895,6 +17510,29 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.SimpleMegakernel.NativeInputProof",
+      "path": "Kernels/SimpleMegakernel/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Kernels.SimpleMegakernel.SourceLaunchProof"
+      ],
+      "source_sha256": "91e91be60b55df63ad2f7c3d92566d5b2d65721073dfc4a5afee69c4539c1c08",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.SimpleMegakernel.NativeMemoryProof",
+      "path": "Kernels/SimpleMegakernel/NativeMemoryProof.lean",
+      "imports": [
+        "Frontend.NativeMemoryRules",
+        "Frontend.NativeLaunch",
+        "Kernels.SimpleMegakernel.NativeInputProof"
+      ],
+      "source_sha256": "a43d1aca3a48f2958ffe1f0b7ba6272c3d6340d4fb27a1c99971245aa5c345b4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.SimpleMegakernel.Proof",
       "path": "Kernels/SimpleMegakernel/Proof.lean",
       "imports": [
@@ -17073,6 +17711,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.MemoryModel.BarrierExitCount",
         "Tests.Execution.SequentialContext",
         "Tests.Execution.SequentialInitialization",
         "Tests.Admission.BulkIntegration",
@@ -17196,7 +17835,7 @@
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "5b5c22cf28fc22772d5f5ac5fd5724444f5d7d5c60c931f353c264880139aa75",
+      "source_sha256": "8f68f0961748ad151cfdf80da60a988108fca18cbadd3071c0fdc3fd48c7eb38",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -17218,7 +17857,7 @@
       "imports": [
         "Common.Proof"
       ],
-      "source_sha256": "402b67fe4ae2c30e39a71b42f5a0c383ce0105aa17e1c600662ac54f09d00625",
+      "source_sha256": "30bbf9f1fd1abcaeb4d3457e36dc183012bf816528bcf3d53f66e7916cfa44dc",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -17732,7 +18371,7 @@
       "imports": [
         "Frontend"
       ],
-      "source_sha256": "2f8ec1380ad9c961351fa384c088ef27dd5d68a4f8234f5ce92272c0fc773930",
+      "source_sha256": "684a41fe62ec963a9da8af55e31e4b9abdfa62afe582a363c0138fa6b5a8c70f",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18187,12 +18826,22 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.MemoryModel.BarrierExitCount",
+      "path": "Tests/MemoryModel/BarrierExitCount.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.Barrier"
+      ],
+      "source_sha256": "0a10e63bc3d1318df328ee6b05284e1437b3d2597f4700e6e22ddf4053c7980e",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.MemoryModel.BarrierInvocation",
       "path": "Tests/MemoryModel/BarrierInvocation.lean",
       "imports": [
         "Common.Proof"
       ],
-      "source_sha256": "bdb341b188ce088c37656af2a3182f9dac2795912dee9fc290a60f3fa63a6985",
+      "source_sha256": "f2667d175f3c00c576bd1480863738de40ddd3ab5cce6d3b0ab58f3ffec06d90",
       "layer": "test",
       "runtime_root_reachable": false
     },

@@ -13,7 +13,7 @@
 | 统一执行主线 | Program/Oracle/State/step/run、字节事件、统一 Consistent/Complete/observe 已用于全部当前 Kernel。Consistent 保留共同的 22 项约束与适用保护。 |
 | 基础与应用证明 | 当前已验集合含 10 个独立 Kernel：原 Pre 下全称正确性、同一候选的逐 Pre 联合非空洞性、独立 Pre 实例；实际 MoE 三阶段另有证书。公共语义修改后须按当前源码重验。 |
 | GPU 机制 | 当前已表示的 barrier/shuffle/proxy/cp.async/bulk/mbarrier/TMA/ldmatrix/MMA/WGMMA 接入统一执行图和协议；不代表所有指令形式及语义已认证。 |
-| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节，转换 typed 有限浮点及显式 ABI 标注的 raw 结构体浮点字段，所给设备输入区域经原 layout 写入 I，未提供字节保留 base；可选generic设备入口按实际窗口检查每个线程/字节，拒绝遮蔽、歧义和参数别名，再复用原初始化/源码启动；TwoThreadAdd 从实际 host 参数及任意两组32位设备输入字节推导原 Pre，并与原启动和三项原规约证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
+| 入口与源码 | 固定入口字节直接读取，保留实际读取事件；PTX/AST、解码与启动配置有专项证明。可选 native buffer 入口保留整数/指针字节，转换 typed 有限浮点及显式 ABI 标注的 raw 结构体浮点字段，所给设备输入区域经原 layout 写入 I，未提供字节保留 base；可选generic设备入口按实际窗口检查每个线程/字节，拒绝遮蔽、歧义和参数别名，再复用原初始化/源码启动；TwoThreadAdd 从实际 host 参数及任意两组32位设备输入字节、SimpleMegakernel 从实际24字节 host 参数及四字节 counter 输入推导各自原 Pre，并与原启动、全称正确性、同候选逐 Pre 联合非空洞性和 Pre 可满足性证书对应，见 [NATIVE_PARAMETERS](NATIVE_PARAMETERS.md)。 |
 | 内存对应 | SC 闭包表示与严格偏序见证范围、九类双向 proxy 路径、实际 async fence 的方向/CTA/空间 guard、普通向量分量来源、论文读源/读值条款的双向表达对应均已有局部证明。虚拟/物理冲突表示的形状与映射前提已由全部当前 Opcode 的真实检查推导，并贯穿任意 step/run、线程拼接和既有观察事件；实际完整图的冲突等价不再需要外加这些前提，见 [CONFLICT_CORRESPONDENCE](CONFLICT_CORRESPONDENCE.md)。Observation 链的完整区间/proxy/实际地址映射保持，以及最终实际 cause 两端确实访问所索引字节均已证明。race/taint 与操作投影已有一般单向比较；在实际无 proxyFence/mbarrier/asyncWait 的 generic 访存范围，统一大小 race 及两类 taint 已双向对应，并覆盖任意完成的 TwoThreadAdd 图。保留全部完成协议时，非 tensormap 统一大小因果转移/race 已对应；全部实际 Opcode/step/run 的事件宽度已推导统一冲突避开 tensormap，贯穿线程拼接和原观察事件；实际统一大小 race、两类 taint 及读源/读值/coherence-race 联合比较不再需要外部形状假设，仍保留原 noMixedSizeRace guard。全部现有因果路线的无字节参数操作地址表达已双向对应，并连接实际 race/taint 与同一候选的三项联合约束，见[操作因果表达](OPERATION_CAUSALITY.md)。保留指定字节覆盖的 cause、任意大小 race/taint、原 mixed-size 保护及全部11项 memory 字段已[整组双向对应](ADDRESS_INDEXED_MEMORY.md)。单拷贝/RMW原子性及SC-per-location三条规范表达已有[双向条款比较](ISA_MEMORY_AXIOMS.md)，相对于既有端点/moral-strength/communication原语成立。strong qualifier/作用域及逐字节coherence四字段已有[联合比较](MEMORY_STRENGTH_COHERENCE.md)，保留实际候选、来源端点与原保护；通信分量投影/RMW内部FR及原法则下的red/Table20分类已[对应](COMMUNICATION_CORRESPONDENCE.md)，未替换SC约束。完整虚拟区间与物理起始位置/宽度、地址alias-proxy条件已有[联立比较](ALIAS_MEMORY_STRENGTH.md)，映射由实际运行推导；完整硬件布局与跨proxy协议仍待核对。任意字节投影的保护逆向、其余公理/基础原语和协议的独立 ISA 对应、范围受限发布及其他访问分解仍待审核。实际方向性 tensormap fence 的作用域/128字节范围 guard 已双向对应，并已证明全部实际运行的 proxy fence 来源/合法记录以及最终 generic→tensormap cause 必须经方向性路径、实际128字节 acquire 覆盖已证明；实际 proxy fence 不直接充当普通 acquire/release SW 锚点，见 [PROXY_FENCE_CORRESPONDENCE](PROXY_FENCE_CORRESPONDENCE.md)。 |
 | 独立回归 | 实际源码 Store Buffering 已有统一 Consistent/Complete 同一候选；模型允许两次读取 0，同时不强加全局 SC。mixed-size 全局保护与局部 taint 边界另有关系级检查。 |
 | 目标与精度 | ldmatrix 已区分 sm_75 全 lane 与 sm_80+ 地址供应者义务。16位静态精度策略、物理backing与类型化写回已接入；promoted算术的三个输入掩码及16位结果规范化可独立选择，wide32累加/结果和u32计数保持；真实 run 回归通过，完整机器对应仍未认证，见 [INTEGER16](INTEGER16.md)。 |
@@ -25,9 +25,9 @@
 
 | 优先级 | 实际工作与验收条件 |
 | --- | --- |
-| P1 | 实际 MoEPipeline 的源/上下文准入、Observer 顺序及全图原 noMixedSizeRace 已推导；只读输入跨阶段 W0 值与实际写入区域也已证明；优先完成生产区读值、写者唯一性/taint 及同一共同历史见证，并闭环原 Pre 下输出与逐 Pre 非空洞性；保留已验单启动/阶段契约证书。cause、race/taint、proxy、完成与访问分解的剩余独立审核继续保留。 |
+| P1 | 固定布局 MoEPipeline 已在同一共同图完成原始数学输出的全称证明、原全部22项共同关系见证、同一候选 Consistent/Complete、逐 Pre 联合非空洞性及独立 Pre 可满足性。共同历史、原10 Kernel、两个原生输入桥与当前公共模型的整合已通过源码闭包和项目定理公理检查，保留阶段契约证书。继续 cause、race/taint、proxy、完成与访问分解的剩余独立审核。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
-| P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入推导原 Pre 并闭环原证书，其他 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
+| P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd 已从两类实际字节输入、SimpleMegakernel 已从实际参数及 counter 字节推导各自原 Pre 并闭环原证书，其余 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
 | P5 | 可靠接口稳定后再推进证明自动化、独立基准和真实证明成本测量；共享引理按具体依赖开发。 |
 
@@ -67,6 +67,6 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 
 [顺序启动历史](SEQUENTIAL_HISTORY.md)现统一到 `ExecutionContext.single/stream` 和同一 `Consistent`。单启动定义归约保持；流使用生命周期映射后的原公共图、实际 Observer 导出、源准入及全部22项约束。同一实际 API 边和论文逻辑输出 cut 进入 base；原同步/proxy 公式保留物理字节、proxy 与 tensormap 例外，避免中间 Observer 与后继写入产生表示性的 mixed-size race。按启动协议视图复用原五类检查器，WGMMA 使用共同 cause 和实际寄存器前缀。
 
-[分配与初始化](SEQUENTIAL_INITIALIZATION.md)的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。实际 MoE 已由真实 arena/三阶段布局与直接交接推导七项源准入、统一流 Admitted 及终端 Observer 对应。真实 allocator/relocation 的原生来源、具体历史的同一22项见证及原 Pre 下端到端正确性/联合非空洞性仍未完成。8/18→80 回归只认证原始候选的表示和交接，不计作完整历史非空洞性。原10个 Kernel 及 MoE 阶段契约证书按当前源码重验；共同历史新证书数为0。可变 global tensor-map 门限不放宽。
+[分配与初始化](SEQUENTIAL_INITIALIZATION.md) 的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。固定布局 MoE 已从真实 arena/三阶段布局与直接交接推导七项源准入、统一流 Admitted、终端 Observer，以及同一共同图的原 Pre 下全称正确性和逐 Pre 联合非空洞性；原 Pre 可满足性独立证明。来源按每个 read 选择真实先行唯一 store，否则保留根/私有出生 W0，不把后继最新输入作为新初始化。上述证书已在当前公共模型下整合重验，依赖复用仅限有成功记录且传递源码完全相同的产物；真实 allocator/relocation 原生来源及可变 global tensor-map 协议仍未认证。8/18→80 回归仍只表示初始化映射及交接，不能替代完整证书。
 
 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)继续保留各事件的真实地址解释；原冲突/统一大小比较不增加 Kernel Pre。完整论文及硬件语义仍未认证，实际通过范围见 validation.json。

@@ -416,14 +416,14 @@
     },
     {
       "name": "barrier and shuffle matching",
-      "implementation": "full_CTA_sync_and_four_mode_shfl_sync_source_step_matching_connected",
+      "implementation": "CTA_sync_with_optional_named_count_readiness_and_four_mode_shfl_sync_connected",
       "semantic_review": "pending",
       "module": [
         "Common/PTX/MemoryModel/Protocols/Barrier.lean",
         "Common/PTX/Semantics/Shuffle.lean"
       ],
       "known_limitations": [
-        "named-count, arrive and reduction barriers explicitly rejected",
+        "arrive/reduction explicitly rejected;named-count sync has readiness fields,full warp/exit/convergence correspondence pending",
         "whole-target and UB correspondence not certified"
       ],
       "connected_to_step": true,
@@ -1017,7 +1017,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "async strong-flag directional patterns and full proxy correspondence pending",
-        "named-count/reduction barriers explicitly rejected here",
+        "arrive/reduction explicitly rejected;named-count sync has readiness fields,full warp/exit/convergence correspondence pending",
         "full final Consistent and source/ISA correspondence pending"
       ]
     },
@@ -2640,7 +2640,7 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": null,
-      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission,terminal Observer and global original noMixed/EnabledMemoryLaws derived. Native allocation provenance and full shared relation witness pending.",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE admission,terminal Observer and original applicability derived. Common universal correctness and SAME22/Consistent/Complete joint witness checked;native allocation provenance remains open.",
       "paper_mapping": [
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
       ],
@@ -2658,8 +2658,6 @@
         "References/sequential-history-reference-basis.json"
       ],
       "known_limitations": [
-        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
         "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
@@ -2686,7 +2684,7 @@
       "connected_to_full_shared_history_consistent": false,
       "lean_build_passed": true,
       "semantic_tests_passed": null,
-      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission,terminal Observer and global original noMixed/EnabledMemoryLaws derived. Native allocation provenance and full shared relation witness pending.",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE admission,terminal Observer and original applicability derived. Common universal correctness and SAME22/Consistent/Complete joint witness checked;native allocation provenance remains open.",
       "paper_mapping": [
         "Model:per-thread execution and event generation",
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
@@ -2709,8 +2707,6 @@
         "References/protocol-context-reference-basis.json"
       ],
       "known_limitations": [
-        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
         "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "per_event_address_contexts_preserved": true,
@@ -2739,7 +2735,7 @@
       "lean_build_passed": true,
       "semantic_tests_passed": true,
       "semantic_test_scope": "Graph-only address resolution and alias boundaries; no complete cross-launch Allowed candidate claimed",
-      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission,terminal Observer and global original noMixed/EnabledMemoryLaws derived. Native allocation provenance and full shared relation witness pending.",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE admission,terminal Observer and original applicability derived. Common universal correctness and SAME22/Consistent/Complete joint witness checked;native allocation provenance remains open.",
       "paper_mapping": [
         "Model:Execution event generation and byte accesses",
         "Modeling Aspects of PTX:Multi-Kernel Pipelines"
@@ -2764,8 +2760,6 @@
         "References/event-address-context-reference-basis.json"
       ],
       "known_limitations": [
-        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
         "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
@@ -2783,7 +2777,7 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": true,
-      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission,terminal Observer and global original noMixed/EnabledMemoryLaws derived. Native allocation provenance and full shared relation witness pending.",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE admission,terminal Observer and original applicability derived. Common universal correctness and SAME22/Consistent/Complete joint witness checked;native allocation provenance remains open.",
       "paper_mapping": [
         "Modeling Aspects of PTX:Multi-kernel pipelines"
       ],
@@ -2802,8 +2796,6 @@
         "References/sequential-initialization-reference-basis.json"
       ],
       "known_limitations": [
-        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
         "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
@@ -2831,10 +2823,8 @@
       "connected_to_consistent": true,
       "lean_build_passed": true,
       "semantic_tests_passed": true,
-      "semantic_review": "Common representation and same22 interface checked;actual MoE source/capability admission,terminal Observer and global original noMixed/EnabledMemoryLaws derived. Native allocation provenance and full shared relation witness pending.",
+      "semantic_review": "Common representation and same22 interface checked;actual MoE admission,terminal Observer and original applicability derived. Common universal correctness and SAME22/Consistent/Complete joint witness checked;native allocation provenance remains open.",
       "known_limitations": [
-        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
         "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ]
     },
@@ -2856,23 +2846,21 @@
       "lean_build_passed": true,
       "semantic_review": "Actual source and global memory applicability derivations verified;no full paper/hardware correspondence",
       "known_limitations": [
-        "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-        "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
         "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
       ]
     }
   ],
   "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": true,
+  "whole_project_revalidation_pending": false,
   "current_tree_revalidation_pending": false,
   "documentation": "Docs/STATUS.md",
   "requirements_audit": "References/requirements-audit.json",
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "actual_moe_produced_values_unique_writers_and_common_witness",
+  "development_phase": "common_MoE_joint_native_input_and_CTA_barrier_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T15:20:27.138022+00:00",
+  "checked_at_utc": "2026-12-10T18:56:22.169220+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2919,7 +2907,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 232
+    "shared_proof_modules": 247
   },
   "public_documentation": {
     "status": "passed_structure_and_link_check",
@@ -3051,12 +3039,94 @@
     "byte_causality_not_transitively_closed": true,
     "original_memory_laws_enabled_on_same_CandidateConstraints_witness": true,
     "native_allocator_relocation_provenance_certified": false,
-    "same_witness22_correctness_nonvacuity_certificates_added": 0,
-    "full_shared_history_same_witness_certified": false,
+    "same_witness22_correctness_nonvacuity_certificates_added": 1,
+    "full_shared_history_same_witness_certified": true,
     "limitations": [
-      "One common rf/co/sc/matching witness and all22 obligations are not yet proved for this MoE history.",
-      "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
       "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
-    ]
-  }
+    ],
+    "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
+  },
+  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges. Full paper/native semantic correspondence remains incomplete.",
+  "actual_moe_shared_history_universal_correctness": {
+    "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
+    "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
+    "local_Consistent_assumed": false,
+    "same_common22_witness": true,
+    "original_InitialSpec_and_FinalSpec_unchanged": true,
+    "joint_nonvacuity_proved": true,
+    "integration_status": "passed_current_project_source_and_axiom_audit",
+    "common_read_dependent_source_memory_component": "Common/Proof/Witness/ForwardSingleWriterSourceRules.lean",
+    "actual_common_witness_instantiated": true,
+    "shared_joint_certificate": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
+    "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked",
+    "checked_at_utc": "2026-12-10T17:20:23.356257+00:00",
+    "actual_common_CandidateConstraints_proved": true,
+    "scope": "Current unified public project sources",
+    "current_source_record": "References/moe-shared-history-check.json",
+    "current_core_revalidation_pending": false
+  },
+  "actual_moe_shared_history_joint_certificate": {
+    "scope": "Current unified public project sources",
+    "certificate": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
+    "universal_correctness": "MoEPipeline.actual_history_universal_correctness",
+    "joint_nonvacuity": "MoEPipeline.actual_history_joint_nonvacuity",
+    "combined": "MoEPipeline.actual_history_correctness_and_nonvacuity",
+    "pre_satisfiability": "MoEPipeline.demo_pre_satisfiable",
+    "same_candidate_all_22_constraints_and_complete": true,
+    "original_Pre_Post_unchanged": true,
+    "universal_raw_trace_requires_local_Consistent": false,
+    "per_Pre_actual_candidate_constructed": true,
+    "candidate_local_evidence_used_only_constructively": true,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "integration_status": "passed_current_project_source_and_axiom_audit",
+    "current_core_revalidation_pending": false,
+    "current_source_record": "References/moe-shared-history-check.json",
+    "joint_nonvacuity_proved": true
+  },
+  "cta_barrier_source_features": {
+    "status": "passed_targeted_whole_module_version_boundary_and_unreachable_form_checks",
+    "reference": "PTX ISA9.4 section9.7.15.1",
+    "documentation": "Docs/CTA_BARRIERS.md",
+    "source": "Frontend/ModuleFeatures.lean",
+    "tests": "Tests/Frontend/CTABarrier.lean",
+    "source_floor_unchanged": "PTX6.0/sm70",
+    "explicit_cta_minimum_version": "7.8",
+    "execution_and_protocol_unchanged_by_this_feature_batch": true,
+    "full_ISA_behavior_inclusion_certified": false,
+    "checked": true,
+    "checked_at_utc": "2026-12-10T17:56:24.595323+00:00",
+    "whole_project_integration_pending": false,
+    "current_core_revalidation_pending": false
+  },
+  "simple_megakernel_native_input": {
+    "status": "passed_targeted_original_Pre_bridge_and_original_certificate_reuse",
+    "entry": "Kernels/SimpleMegakernel/NativeMemoryProof.lean",
+    "actual_host_pointer_packet": true,
+    "actual_device_counter_zero_buffer": true,
+    "original_Pre_derived_theorem": "SimpleMegakernel.Unified.NativeMemory.original_pre_from_native_inputs",
+    "correctness_and_nonvacuity_theorem": "SimpleMegakernel.Unified.NativeMemory.native_correctness_and_nonvacuity",
+    "original_Pre_Post_unchanged": true,
+    "checked": true,
+    "native_driver_allocation_provenance_certified": false,
+    "record": "References/simplemegakernel-native-memory-check.json",
+    "checked_at_utc": "2026-12-10T17:56:24.595323+00:00",
+    "whole_project_integration_pending": false,
+    "current_core_revalidation_pending": false
+  },
+  "cta_barrier_exit_credit": {
+    "status": "passed_protocol_graph_regression_and_current_project_Audit",
+    "source": "Common/PTX/MemoryModel/Protocols/Barrier.lean",
+    "regression": "Tests/MemoryModel/BarrierExitCount.lean",
+    "explicit_count_retains_exited_before_generation": true,
+    "full_count_sync_requires_nonexempt_participant": true,
+    "ordinary_no_count_and_async_semantics_unchanged": true,
+    "reference": "PTX ISA9.4 sections9.7.14.7 and9.7.15.1",
+    "regression_checked": true,
+    "regression_checked_at_utc": "2026-12-10T18:28:53.672223+00:00",
+    "current_core_revalidation_pending": false,
+    "whole_project_integration_pending": false,
+    "regression_scope": "Concrete 32-thread protocol graph,not a full raw-interpreter Consistent candidate"
+  },
+  "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete."
 }

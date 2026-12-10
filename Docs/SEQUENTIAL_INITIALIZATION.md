@@ -44,6 +44,6 @@ PTX ISA9.4 §8.2.6 的初始化是每个字节的一次假想 W0，不是另一�
 
 `PersistentIdentities` 按同一持久虚拟地址核对共同身份，允许各次局部分配编号不同；不能因原编号相同就断言跨启动同一资源。`InputFraming` 比较本次实际持久输入与此前真实 Observer 站点经同一映射导出的共同映像。导出不读取 Post，不重写原 W0，也不把私有新生值覆盖成持久输出。
 
-这些是已经定义并接入的证明义务，尚未从通用真实 allocator / relocation 构造器推出。`SequentialContext` 只核对两个原始候选的 8/18→80 重映射及实际交接；不是完整22项/Complete见证。实际 MoE 已由原九缓冲区 arena 与三阶段布局证明全部源准入义务及 ExecutionContext.Admitted，参数分配3在三次启动中分别对应共同身份10/11/12。DirectHandoffs 到 InputFraming 的证明使用前一阶段真实 Observer 和后一阶段真实 global 输入，不加入局部 Consistent 或 Kernel Pre。统一输出与实际终端逐 arena 字节对应也已建立；这些不认证通用原生 allocator/relocation 来源。共同关系见证及原 Pre 下的共同历史输出/联合非空洞性仍未闭环。单启动证书按原定义保持；可变 global tensor-map 顺序准入限制保持。
+这些是已经定义并接入的证明义务，尚未从通用真实 allocator / relocation 构造器推出。`SequentialContext` 只核对两个原始候选的 8/18→80 重映射及实际交接；不是完整22项/Complete见证。实际 MoE 已由原九缓冲区 arena 与三阶段布局证明全部源准入义务及 ExecutionContext.Admitted，参数分配3在三次启动中分别对应共同身份10/11/12。DirectHandoffs 到 InputFraming 的证明使用前一阶段真实 Observer 和后一阶段真实 global 输入，不加入局部 Consistent 或 Kernel Pre。统一输出与实际终端逐 arena 字节对应也已建立；这些不认证通用原生 allocator/relocation 来源。共同关系见证、原 Pre 下的共同历史全称输出及逐 Pre 联合非空洞性已在同一实际候选闭环，见 [HistoryCorrectnessCertificate](../Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean)。前缀输出的根 W0/先行 store 来源由实际 Observer 载荷和原交接归纳，未用后继初始映像替换根 W0；共同图与当前公共模型的整合检查已通过，完整依赖与实际检查方式见验证记录。单启动证书按原定义保持；可变 global tensor-map 顺序准入限制保持。
 
 本组件不修改指令解释器、原 Kernel PTX/Pre/Post 或异步协议。当前是否验证通过，以 [validation.json](../validation.json) 的实际范围为准；规范依据见 [固定来源](../References/sequential-initialization-reference-basis.json)。

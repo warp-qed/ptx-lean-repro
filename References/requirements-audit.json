@@ -72,7 +72,9 @@
       "status": "passed_current_repository_check",
       "evidence": [
         "Docs/STATUS.md",
-        "References/verification.json"
+        "References/verification.json",
+        "References/moe-shared-history-check.json",
+        "References/simplemegakernel-native-memory-check.json"
       ]
     },
     {
@@ -80,7 +82,9 @@
       "status": "passed_current_repository_check",
       "evidence": [
         "Docs/STATUS.md",
-        "References/verification.json"
+        "References/verification.json",
+        "References/moe-shared-history-check.json",
+        "References/simplemegakernel-native-memory-check.json"
       ]
     },
     {
@@ -93,7 +97,7 @@
     },
     {
       "id": 12,
-      "status": "passed_current_repository_check",
+      "status": "unified_entry_available_current_integration_Audit_passed_cold_workflow_not_replayed",
       "evidence": [
         "Docs/STATUS.md",
         "References/verification.json"
@@ -125,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-09T09:11:29.720832+00:00",
+  "checked_at_utc": "2026-12-10T18:56:24.431492+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -175,14 +179,16 @@
       "id": 7,
       "status": "all10current kernels and actual pipeline have universal correctness",
       "evidence": [
-        "Benchmarks/manifest.json"
+        "Benchmarks/manifest.json",
+        "References/moe-shared-history-check.json"
       ]
     },
     {
       "id": 8,
       "status": "all10current kernels and actual pipeline have per-Pre joint nonvacuity and Pre satisfiability",
       "evidence": [
-        "model-status.json"
+        "model-status.json",
+        "References/moe-shared-history-check.json"
       ]
     },
     {
@@ -256,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current repository organized into public PTX model,derived shared proofs,per-Kernel implementations and concrete test entry. All original mathematical bodies preserved except import paths;Kernel PTX/generated source and original Pre/Post unchanged. All current project Lean sources freshly compiled in isolated hina cache,full-project theorem axiom audit passed,all10 original Kernel certificates,actualMoE composition and native TwoThreadAdd bridges current-source checked. Existing23 frontend execution fixtures,checker5 unit tests,Kernel source tools,reporter negative guards and source/structure gates checked. No instruction/protocol coverage or full semantic-faithfulness completion inferred. Literal cold scripts/check_all.sh workflow was not replayed."
+  "current_verification_scope": "Current unified project Audit and every project theorem axiom dependency passed,with only successful exact-transitive-source artifacts reused. All original10 Kernel certificates and original MoE stage-contract entries retained;actual common-history MoE universal correctness,per-original-Pre SAME22/Consistent/Complete joint nonvacuity,and independent Pre satisfiability checked. TwoThreadAdd and SimpleMegakernel actual native input bridges checked. CTA source feature and exit-credit protocol regressions checked. Python executable frontend suites and a literal cold check_all.sh were not replayed in this integration. Full paper/ISA/native/hardware semantics remain incomplete."
 }

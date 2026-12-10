@@ -98,7 +98,7 @@ theorem fullCTA (unique : g.uniqueProgramPoints) :
     · rw [normalized];exact arrivalHere
     · exact (source.arrival_generation arrival t i arrivalHere).trans
         (source.return_generation ret point t i _ found normalized).symm
-  refine ⟨?_,?_,?_,?_,?_,paired⟩
+  refine ⟨?_,?_,?_,?_,?_,?_,paired⟩
   · intro id point use found
     obtain ⟨t,i,pointEq,useEq⟩:=source.arrivals id point use found
     rw [useEq];decide
@@ -155,6 +155,9 @@ theorem fullCTA (unique : g.uniqueProgramPoints) :
     · exact (source.owner coord i).trans coordEq
     · exact (source.arrival_generation arrival coord i arrivalHere).trans
         (source.return_generation ret point t i _ found normalized).symm
+  · intro ret point use n found countEq
+    obtain ⟨t,i,normalized,slot,phase,rfl⟩:=source.returns ret point use found
+    cases countEq
 
 #print axioms ordinal_at
 #print axioms fullCTA

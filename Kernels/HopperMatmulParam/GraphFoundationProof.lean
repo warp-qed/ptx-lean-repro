@@ -34,10 +34,11 @@ theorem graph_full_barrier_arrivals
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
     (complete : e.execution.Complete)
     (id : Nat) (point : ProgramPoint) (use : BarrierUse)
-    (found : (w.graph e).barrierArrival? id=some (point,use)) : use.count=none := by
+    (found : (w.graph e).barrierArrival? id=some (point,use)) : use.validCount := by
   obtain ⟨inventory⟩:=source_cta_inventory p profile initial a b pre e w complete
   obtain ⟨t,i,pointEq,useEq⟩:=inventory.arrivals id point use found
   rw [useEq]
+  trivial
 
 theorem graph_full_barrier_returns
     (p : Params) (profile : MachineProfile) (initial : InitialMemory)
@@ -45,10 +46,11 @@ theorem graph_full_barrier_returns
     (e : ObservedExecution (kernel p profile initial)) (w : ConsistencyWitness)
     (complete : e.execution.Complete)
     (id : Nat) (point : ProgramPoint) (use : BarrierUse)
-    (found : (w.graph e).barrierReturn? id=some (point,use)) : use.count=none := by
+    (found : (w.graph e).barrierReturn? id=some (point,use)) : use.validCount := by
   obtain ⟨inventory⟩:=source_cta_inventory p profile initial a b pre e w complete
   obtain ⟨t,i,pointEq,slot,phase,useEq⟩:=inventory.returns id point use found
   rw [useEq]
+  trivial
 
 #print axioms graph_event_ownership
 #print axioms graph_full_barrier_arrivals

@@ -48,6 +48,19 @@ def validateSourceInstructionFeatures (header : PTXModuleHeader) (opcode : Strin
   | "mma"::_=>requireSourceFeature header 70 80 "supported m16n8k16 MMA"
   | "ldmatrix"::_=>requireSourceFeature header 65 75 "supported m8n8.b16 ldmatrix"
   | "shfl"::_=>requireSourceFeature header 60 30 "shfl.sync"
+  | "bar"::rest=>
+      requireSourceFeature header 10 10 "bar.sync"
+      if rest.contains "cta" then
+        requireSourceFeature header 78 10 "CTA barrier .cta qualifier"
+      if decide (operands.length≥2) ||
+          (match operands.head? with
+            | some (.register _) | some (.symbol _)=>true
+            | _=>false) then
+        requireSourceFeature header 20 20 "CTA barrier register/count operands"
+  | "barrier"::rest=>
+      requireSourceFeature header 60 30 "barrier instruction"
+      if rest.contains "cta" then
+        requireSourceFeature header 78 30 "CTA barrier .cta qualifier"
   | "cp"::"async"::"bulk"::rest=>
       requireSourceFeature header 80 90 "bulk asynchronous copies"
       if rest.head?=some "tensor" then

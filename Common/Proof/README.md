@@ -33,11 +33,22 @@
 | [ProtocolViewCollectives.lean](Composition/ProtocolViewCollectives.lean) | 按启动协议视图：集体协议的通用推导 | `LaunchProtocolChecks`、`launch_protocol_checks_iff`、`launch_protocol_checks` |
 | [ProtocolViewExecutionRules.lean](Composition/ProtocolViewExecutionRules.lean) | 按启动协议视图：实际执行的通用推导 | `ExecutionCandidate.events_in_launch`、`ObservedExecution.events_in_launch`、`ObservedExecution.graph_controls_in_launch` |
 | [ProtocolViewMemoryRules.lean](Composition/ProtocolViewMemoryRules.lean) | 按启动协议视图：字节内存的通用推导 | `forLaunchProtocols_memory_strong`、`forLaunchProtocols_memory_race`、`forLaunchProtocols_memory_dataRace` |
+| [SequentialCompletionOrderRules.lean](Composition/SequentialCompletionOrderRules.lean) | 保留实际同启动完成边的两端与严格顺序 | `completion_same_launch`、`completion_of_same_events`、`graph_completion_forward` |
+| [SequentialCutOrderRules.lean](Composition/SequentialCutOrderRules.lean) | 为原实际相邻 API 和输出切面边证明严格递增索引度量 | `offset_next`、`adjacent_indices_forward`、`api_forward` |
+| [SequentialHistoryOrderRules.lean](Composition/SequentialHistoryOrderRules.lean) | 将实际局部程序顺序通过共同索引提升，不从列表先后创造因果边 | `same_stage_of_launch`、`located_of_graph_event`、`graph_po_forward` |
+| [SequentialIndexOrderRules.lean](Composition/SequentialIndexOrderRules.lean) | 实际快照偏移与事件所属阶段的索引界；不是新增因果规则 | `offset_monotone`、`located_index_bounds`、`index_lt_of_stage_lt` |
 | [SequentialMemoryAdmissionRules.lean](Composition/SequentialMemoryAdmissionRules.lean) | 资源准入推导、实际 Observer 字节导出与持久输入前缀交接 | `SourceAdmitted.covers`、`SourceAdmitted.alias_owner`、`SourceAdmitted.persistent_address` |
 | [SequentialMemoryGraphRules.lean](Composition/SequentialMemoryGraphRules.lean) | 实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导 | `operation_writes_iff`、`graph_event`、`graph_memory` |
 | [SequentialMemoryOrderingRules.lean](Composition/SequentialMemoryOrderingRules.lean) | 实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除 | `SequentialTrace.snapshot_complete`、`SequentialMemoryPlan.graph_event_at_stage`、`SequentialTrace.api_at_adjacent_snapshots` |
 | [SequentialMemoryRules.lean](Composition/SequentialMemoryRules.lean) | 初始化来源、分配非坍缩、地址重映射及单启动恒等桥接 | `initialByte_launch`、`initialByte_incoming`、`initialImage_of_resolved_origin` |
+| [SequentialPayloadTransferRules.lean](Composition/SequentialPayloadTransferRules.lean) | 把每个共同读取还原到实际快照，提升真实本阶段先行写源，保留初始映像待证分支 | `graph_read_from_snapshot`、`graph_payload_from_snapshot` |
+| [SequentialPersistentPayloadRules.lean](Composition/SequentialPersistentPayloadRules.lean) | 从实际 Observer 导出与输入交接归纳前缀的根 W0 或先行 store 载荷 | `BytePrefixSource`、`fixed_global_input`、`graph_local_write_before_next` |
+| [SequentialPlainProtocolRules.lean](Composition/SequentialPlainProtocolRules.lean) | 保持全部实际内存记录的逐启动协议视图与普通事件性质 | `plain_event_for_launch_protocols`、`ExecutionGraph.plain_for_launch_protocols` |
+| [SequentialProgramIdentityRules.lean](Composition/SequentialProgramIdentityRules.lean) | 由真实快照程序点和互异启动归属证明共同程序点唯一性 | `program_point_owning_launch`、`graph_point_at_location`、`graph_points_of_local_evidence` |
+| [SequentialProgramPointRules.lean](Composition/SequentialProgramPointRules.lean) | 把同一共同图的无条件程序点唯一性投影到实际子执行；不投影受保护内存法则或假定局部 Consistent | `graph_program_point_at_stage`、`graph_program_points_at_snapshot` |
+| [SequentialSnapshotEvidenceRules.lean](Composition/SequentialSnapshotEvidenceRules.lean) | 从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则 | `graph_event_property`、`graph_plain_of_local_evidence`、`graph_ownership_of_local_evidence` |
 | [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际索引到完整启动/候选的来源、相邻 global 输入交接与终端 Observer 对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
+| [SequentialWriterIntervalRules.lean](Composition/SequentialWriterIntervalRules.lean) | 共同事件区间内的真实 store 与快照 store 及分配映射对应 | `graph_write_from_snapshot`、`graph_write_in_snapshot`、`no_writes_in_snapshot` |
 
 ## Correspondence
 
@@ -96,7 +107,7 @@
 | [AsyncOriginSlotRules.lean](Execution/Collectives/AsyncOriginSlotRules.lean) | 异步操作：事件来源、槽位的通用推导 | `Event.asyncOrigin`、`asyncOrigins`、`asyncOrigins_append` |
 | [AsyncProgramPointRules.lean](Execution/Collectives/AsyncProgramPointRules.lean) | 异步操作：基础性质的通用推导 | `program_point_of_event`、`async_issue_program_point`、`async_wait_program_point` |
 | [AsyncWeakMemoryRules.lean](Execution/Collectives/AsyncWeakMemoryRules.lean) | 异步操作：字节内存的通用推导 | `Observation.first_strong`、`async_weak_not_strong`、`async_weak_no_observation` |
-| [BarrierDataRules.lean](Execution/Collectives/BarrierDataRules.lean) | barrier：数据值的通用推导 | `full_cta_barrier_success`、`full_cta_barrier_event_pair` |
+| [BarrierDataRules.lean](Execution/Collectives/BarrierDataRules.lean) | barrier：数据值的通用推导 | `full_cta_barrier_success`、`full_cta_barrier_event_pair`、`sync_barrier_success` |
 | [BarrierGenerationRules.lean](Execution/Collectives/BarrierGenerationRules.lean) | barrier：轮次/代次的通用推导 | `barrier_generation_lists_equal` |
 | [BulkByteTransport.lean](Execution/Collectives/BulkByteTransport.lean) | bulk copy：基础性质的通用推导 | `bulkCopyChunk_data_provenance`、`bulkCopyChunks_event_data_provenance`、`evalBulkCopy_outgoing_effects_in_context` |
 | [BulkCompletionReuseRules.lean](Execution/Collectives/BulkCompletionReuseRules.lean) | bulk copy：基础性质的通用推导 | `bulk_completion_generic_iff`、`bulk_buffer_reuse_after_acquire` |
@@ -195,6 +206,7 @@
 | [ScalarMemoryOriginRules.lean](Execution/Memory/ScalarMemoryOriginRules.lean) | 标量执行：事件来源、字节内存的通用推导 | `retiredClock`、`MemoryOriginsBefore`、`retired_clock_le` |
 | [ScalarMemoryRegimeRules.lean](Execution/Memory/ScalarMemoryRegimeRules.lean) | 标量执行：字节内存的通用推导 | `dataProfile`、`MemoryRegime`、`StateMemoryRegime` |
 | [ScalarMemoryStartRules.lean](Execution/Memory/ScalarMemoryStartRules.lean) | 从实际标量执行推导内存与完成晚于初始 threadStart，保留真实入口事件 | `MemoryOriginsAfterStart`、`evalOpcode_preserves_memory_after_start`、`step_preserves_memory_after_start` |
+| [ScalarMemoryThreadRules.lean](Execution/Memory/ScalarMemoryThreadRules.lean) | 从实际事件记录与程序点线程身份恢复写事件所在的真实线程事件列表 | `store_event_thread_member` |
 | [ScalarMemoryWellFormedRules.lean](Execution/Memory/ScalarMemoryWellFormedRules.lean) | 标量执行：良构条件、字节内存的通用推导 | `StateMemoryWellFormed`、`evalOpcode_preserves_memory_well_formed`、`step_preserves_memory_well_formed` |
 | [ScalarMemoryWidthRules.lean](Execution/Memory/ScalarMemoryWidthRules.lean) | 标量执行：访问宽度、字节内存的通用推导 | `tensorMapWidthSeparated_of_generic`、`MemoryEventsTensorMapWidthSeparated`、`memory_widths_of_fresh` |
 | [VectorComponentProvenance.lean](Execution/Memory/VectorComponentProvenance.lean) | 向量访存：基础性质的通用推导 | `component_bind_success`、`component_error_bind`、`component_pure_bind` |
@@ -284,6 +296,7 @@
 | [DataProxyEventRules.lean](Relations/DataProxyEventRules.lean) | proxy：数据值、实际事件的通用推导 | `bind_success`、`error_bind`、`throw_fault` |
 | [GraphProxyEventRules.lean](Relations/GraphProxyEventRules.lean) | proxy：实际事件、proxy 条件的通用推导 | `events_proxy_fence_validity`、`graph_proxy_fence_metadata` |
 | [PlainCausalityRules.lean](Relations/PlainCausalityRules.lean) | 因果关系、普通事件的通用推导 | `PlainEvents.copy_order_is_completion`、`PlainEvents.base_into`、`PlainEvents.proxy_base_into` |
+| [PlainSynchronizationOrderRules.lean](Relations/PlainSynchronizationOrderRules.lean) | 在实际普通事件范围对完整 base/synchronization/proxy/cause 公式证明递增，不删除未证缺席的完成分支 | `PlainEvents.proxy_sync_forward`、`PlainEvents.cause_sync_forward` |
 | [ProxyBasePathRules.lean](Relations/ProxyBasePathRules.lean) | proxy：关系路径、proxy 条件的通用推导 | `genericProxyLeg_base`、`bidirectionalProxyPreservedBase_base`、`proxyPreservedBaseFor_base_of_not_generic` |
 | [ProxyFenceSeparationRules.lean](Relations/ProxyFenceSeparationRules.lean) | proxy：proxy 条件的通用推导 | `proxyFence_event`、`proxy_fence_not_ordinary_release`、`proxy_fence_not_ordinary_acquire` |
 | [ProxyFenceUnifiedFrameRules.lean](Relations/ProxyFenceUnifiedFrameRules.lean) | proxy：未修改部分保持、proxy 条件的通用推导 | `proxyFence_bind_success`、`evalProxyFence_data_provenance`、`evalProxyFence_control_frame` |
@@ -322,5 +335,7 @@
 | --- | --- | --- |
 | [AsyncGroupRankRules.lean](Witness/AsyncGroupRankRules.lean) | 异步操作：见证次序、提交组的通用推导 | `commits_before_strict`、`first_commit_before_wait`、`required_group_zero_of_commit` |
 | [BarrierSourceOrdinalRules.lean](Witness/BarrierSourceOrdinalRules.lean) | barrier：来源身份、来源序号的通用推导 | `FullCTASourceInventory`、`ordinal`、`ordinal_at` |
+| [ForwardSingleWriterSourceRules.lean](Witness/ForwardSingleWriterSourceRules.lean) | 按实际读取身份选择已先行的唯一写源或 W0，保留全部访问/映像，并由实际载荷与顺序证据证明原内存字段；不是最终 Consistent 证书 | `selectedSource`、`rf`、`co` |
+| [IndependentWriterObservationRules.lean](Witness/IndependentWriterObservationRules.lean) | 从实际候选的逐读证据推出真实 Observer 的初值或实际 store 来源 | `observed_payload`、`allocated_observed_payload` |
 | [IndependentWriterWitnessRules.lean](Witness/IndependentWriterWitnessRules.lean) | 写入、独立写入者的通用推导 | `baseGraph`、`Evidence`、`selectedSource` |
 | [WgmmaSourceOrdinalRules.lean](Witness/WgmmaSourceOrdinalRules.lean) | WGMMA：来源身份、来源序号的通用推导 | `WgmmaSourceSequence`、`generation_strictMono`、`generation_range` |

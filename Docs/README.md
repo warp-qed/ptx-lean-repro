@@ -18,6 +18,7 @@
 | [MAINTAINER.md](MAINTAINER.md) | 现有维护环境、资源隔离及单向公开发布操作。 |
 | [PAPER_MAPPING.md](PAPER_MAPPING.md) | 论文概念、机制和应用与当前实现的对应范围。 |
 | [ISA_MAPPING.md](ISA_MAPPING.md) | 固定 PTX ISA 与当前语义之间的对应及差异。 |
+| [CTA_BARRIERS.md](CTA_BARRIERS.md) | CTA sync 的实际形式、计数就绪、源码目标条件及规范对应边界。 |
 | [INSTRUCTION_COVERAGE.md](INSTRUCTION_COVERAGE.md) | 已表示指令形式、准入和仍需核对的范围。 |
 | [SEMANTIC_AUDIT.md](SEMANTIC_AUDIT.md) | 语义审核结论和尚未建立的整体忠实性。 |
 | [LIMITATIONS.md](LIMITATIONS.md) | 适用范围、抽象与未完成机制。 |
@@ -41,6 +42,6 @@
 | [SEQUENTIAL_HISTORY.md](SEQUENTIAL_HISTORY.md) | 原始顺序启动历史、共享编号与公共图连接。 |
 | [WGMMA_CANONICAL_LAYOUT.md](WGMMA_CANONICAL_LAYOUT.md) | WGMMA 坐标、字节单位、步长与当前地址函数的比较。 |
 | [WGMMA_PATTERN_PHASE.md](WGMMA_PATTERN_PHASE.md) | WGMMA 描述符 base/offset 相位及图案周期的代数核对。 |
-| [SEQUENTIAL_INITIALIZATION.md](SEQUENTIAL_INITIALIZATION.md) | 共同历史的分配生命周期、实际 W0、资源准入与 Observer 交接；实际 allocator 和共同见证仍待证明。 |
+| [SEQUENTIAL_INITIALIZATION.md](SEQUENTIAL_INITIALIZATION.md) | 共同历史的分配生命周期、实际 W0、资源准入与 Observer 交接；固定布局 MoE 的共同见证已闭环，通用原生 allocator 来源仍待证明。 |
 
 专题文件描述当前证明的量化范围和缺口；不能仅凭文件存在就视为完整规范已认证。

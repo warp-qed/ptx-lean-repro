@@ -144,8 +144,14 @@ def foundationWgmmaForm (spec : WgmmaInstruction) : Bool :=
 def foundationWgmmaWaitForm (wait : AsyncWait) : Bool :=
   wait.family==.wgmma && wait.completion==.full && decide (wait.pending<8)
 
+def foundationBarrierCountForm : Option Operand → Bool
+  | none => true
+  | some (.register _) => true
+  | some (.immediate (.bits 32 value)) => decide (0 < value.toNat ∧ value.toNat % 32 = 0)
+  | some _ => false
+
 def foundationFullCTABarrierForm (spec : BarrierInstruction) : Bool :=
-  spec.mode==.sync && spec.count.isNone &&
+  spec.mode==.sync && foundationBarrierCountForm spec.count &&
     (match spec.resource with
       | .register _=>true
       | .immediate (.bits 32 value)=>decide (value.toNat<16)
@@ -153,9 +159,9 @@ def foundationFullCTABarrierForm (spec : BarrierInstruction) : Bool :=
 
 theorem full_cta_barrier_form_implies (spec : BarrierInstruction)
     (h : foundationFullCTABarrierForm spec=true) :
-    spec.mode=.sync ∧ spec.count=none := by
+    spec.mode=.sync ∧ foundationBarrierCountForm spec.count=true := by
   rcases spec with ⟨mode,resource,count,aligned⟩
-  cases mode <;> cases count <;> simp_all [foundationFullCTABarrierForm]
+  cases mode <;> simp_all [foundationFullCTABarrierForm]
 
 def foundationOrdinaryCopyForm (spec : CpAsyncInstruction) : Bool :=
   !(spec.cache==.global && spec.size != .b16)

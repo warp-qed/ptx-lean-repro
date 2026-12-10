@@ -8,11 +8,14 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
+| [WitnessLaunchProof.lean](WitnessLaunchProof.lean) | 从本 Kernel 的实际候选事件分解证明每个事件属于该次真实启动；用于共同历史身份与顺序证明。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
 | [Kernel.lean](Kernel.lean) | 定义程序、启动布局、初始输入以及原始 Pre/Post，是规格入口。 |
 | [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
 | [RawWriteProof.lean](RawWriteProof.lean) | 用原 Pre 已有的静态地址条件推导实际写入区域；流水线从原 Config.Valid 提供这些条件。 |
+| [StoreUniquenessProof.lean](StoreUniquenessProof.lean) | 从原静态地址条件、实际完成轨迹与程序点唯一性证明同一物理字节的写事件唯一；不假定局部 Consistent 或预期输出。 |
+| [ProducedInputProof.lean](ProducedInputProof.lean) | 证明实际输入事件的全部四字节范围与载荷；从原静态地址事实恢复完成线程的活跃分支和真实输出事件；不假定局部 Consistent。 |
 | [Certificate.lean](Certificate.lean) | 集中导出最终结论并检查其公理依赖；阅读最终结果从这里开始。 |
 | [CorrectnessProof.lean](CorrectnessProof.lean) | 从任意满足 Consistent/Complete 的实际执行推导 Post。 |
 | [NonvacuityProof.lean](NonvacuityProof.lean) | 对原 Pre 构造同一个满足 Consistent 和 Complete 的候选。 |

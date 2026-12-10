@@ -26,12 +26,14 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 | [Integer16/](Integer16/README.md) | 16 位探针 PTX、实际 SASS 和编译器参考记录。 |
 | [integer16-operation-reference-basis.json](integer16-operation-reference-basis.json) | 16 位整数操作专题的规范引用和核对范围。 |
 | [moe-history-admission-check.json](moe-history-admission-check.json) | 实际 MoE 的源准入、统一流 Admitted、终端 Observer 对应、全图 noMixed、原内存法则启用、写入区域、只读输入 W0 和 Observer 读源排除的完整源码闭包；不是共同历史22项最终证书。 |
+| [moe-shared-history-check.json](moe-shared-history-check.json) | 同一实际共同图的原 Pre 下全称正确性、全部22项与 Complete 的逐 Pre 联合见证及独立 Pre 实例；检查范围及源码闭包由记录列明。 |
 | [model-inventory.json](model-inventory.json) | 全部 Lean 模块的路径、导入、层次、哈希和运行时可达性；是源码地图。 |
 | [protocol-context-reference-basis.json](protocol-context-reference-basis.json) | 按启动的协议上下文专题的规范引用和核对范围。 |
 | [ptx-causality-reference-basis.json](ptx-causality-reference-basis.json) | PTX 因果关系专题的规范引用和核对范围。 |
 | [requirements-audit.json](requirements-audit.json) | 项目要求的逐项验收状态与证据边界。 |
 | [sequential-history-reference-basis.json](sequential-history-reference-basis.json) | 顺序启动历史专题的规范引用和核对范围。 |
 | [sources.lock.json](sources.lock.json) | 论文、规范、Mathlib 和外部参考的固定版本及哈希。 |
+| [simplemegakernel-native-memory-check.json](simplemegakernel-native-memory-check.json) | SimpleMegakernel 的实际 host 参数/设备 counter 字节到原 Pre、同一源启动及原三项证明的完整依赖记录。 |
 | [twothreadadd-native-generic-input-check.json](twothreadadd-native-generic-input-check.json) | TwoThreadAdd generic 设备字节入口的证明记录。 |
 | [twothreadadd-native-memory-check.json](twothreadadd-native-memory-check.json) | TwoThreadAdd 原生参数与设备 buffer 字节入口的证明记录。 |
 | [verification.json](verification.json) | 实际验证的范围、工具/源码绑定及产物复用策略。 |

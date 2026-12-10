@@ -74,11 +74,10 @@ theorem evalOpcode_instruction (s next : MachineState) (geometry : LaunchGeometr
   | barrier spec=>
     have form : foundationFullCTABarrierForm spec=true := by
       simpa [foundationOpcodeReason] using supported
-    obtain ⟨mode,count⟩:=full_cta_barrier_form_implies spec form
+    obtain ⟨mode,_⟩:=full_cta_barrier_form_implies spec form
     rcases spec with ⟨modeValue,resource,countValue,aligned⟩
     cases mode
-    cases count
-    obtain ⟨resourceValue,hr,hbound,nextState⟩:=full_cta_barrier_success s next geometry thread resource aligned h
+    obtain ⟨resourceValue,countNat,hr,hbound,nextState⟩:=sync_barrier_success s next geometry thread resource countValue aligned h
     rw [nextState]
     rfl
   | proxyFence spec=>

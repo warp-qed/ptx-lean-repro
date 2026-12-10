@@ -116,7 +116,8 @@ theorem good_matching_full_rules : graph.FullCTABarrierRules geometry goodMatchi
     rcases return_cases ret p u h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
     · exact Or.inl ⟨0,first,use,rfl,rfl,rfl,rfl⟩
     · exact Or.inl ⟨2,last,use,rfl,rfl,rfl,rfl⟩
-
+  · intro ret p u n h hc
+    rcases return_cases ret p u h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;> cases hc
   · exact good_matching_pairs_returns
 
 theorem old_matching_rejected : ¬graph.FullCTABarrierRules geometry matching := by

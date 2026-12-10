@@ -1,5 +1,6 @@
 import Common.PTX.Base.Address
 import Mathlib.Data.List.Nodup
+import Mathlib.Data.List.Perm.Subperm
 
 namespace PTX.Model
 
@@ -74,6 +75,14 @@ theorem linear_injective {d : Dim3} : Function.Injective (@linear d) := by
   have hyf : a.y = b.y := Fin.ext hy
   have hzf : a.z = b.z := Fin.ext hz
   cases a; cases b; cases hxf; cases hyf; cases hzf; rfl
+
+private theorem sum_replicate_nat (n a : Nat) : (List.replicate n a).sum = n * a := by
+  induction n <;> simp [List.replicate, Nat.succ_mul, Nat.add_comm, *]
+
+theorem enumerate_length (d : Dim3) : (enumerate d).length = d.volume := by
+  simp only [enumerate, List.length_flatMap, List.length_map, List.length_finRange,
+    List.map_const', sum_replicate_nat, Dim3.volume]
+  exact Nat.mul_comm d.z (d.y * d.x) |>.trans (congrArg (· * d.z) (Nat.mul_comm d.y d.x))
 
 theorem enumerate_nodup (d : Dim3) : (enumerate d).Nodup := by
   let pairs := (List.finRange d.z).product ((List.finRange d.y).product (List.finRange d.x))
@@ -187,6 +196,34 @@ theorem threadCoords_nodup (g : LaunchGeometry) : g.threadCoords.Nodup := by
 theorem threads_nodup (g : LaunchGeometry) : g.threads.Nodup :=
   g.threadCoords_nodup.map g.threadId_injective
 
+def ctaThreads (g : LaunchGeometry) (block : Coord3 g.gridDim) : List ThreadId :=
+  (Coord3.enumerate g.blockDim).map fun localThread => g.threadId ⟨block, localThread⟩
+
+theorem ctaThreads_length (g : LaunchGeometry) (block : Coord3 g.gridDim) :
+    (g.ctaThreads block).length = g.blockDim.volume := by
+  simp [ctaThreads, Coord3.enumerate_length]
+
+theorem ctaThreads_nodup (g : LaunchGeometry) (block : Coord3 g.gridDim) :
+    (g.ctaThreads block).Nodup := by
+  apply (Coord3.enumerate_nodup g.blockDim).map
+  intro a b h
+  have hinj : ThreadCoord.mk block a = ThreadCoord.mk block b := g.threadId_injective h
+  cases hinj
+  rfl
+
+theorem mem_ctaThreads_of_cta {g : LaunchGeometry} (coord : ThreadCoord g)
+    {thread : ThreadId} (hthread : thread ∈ g.threads)
+    (hcta : thread.cta = (g.threadId coord).cta) :
+    thread ∈ g.ctaThreads coord.block := by
+  obtain ⟨c, _, rfl⟩ := List.mem_map.mp hthread
+  have hlin : c.block.linear = coord.block.linear :=
+    congrArg (fun t : CTAId => t.block) hcta
+  have hblock : c.block = coord.block := Coord3.linear_injective hlin
+  simp only [ctaThreads, List.mem_map]
+  refine ⟨c.localThread, Coord3.mem_enumerate _, ?_⟩
+  rcases c with ⟨cb, cl⟩
+  cases hblock
+  rfl
 
 end LaunchGeometry
 end PTX.Model

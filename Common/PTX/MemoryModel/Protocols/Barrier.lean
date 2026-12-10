@@ -16,6 +16,11 @@ def barrierReturn? (e : Event Byte) : Option (ProgramPoint × BarrierUse) :=
   | _, _ => none
 end Event
 
+def BarrierUse.validCount (use : BarrierUse) : Prop :=
+  match use.count with
+  | none => True
+  | some n => 0 < n ∧ n % 32 = 0
+
 namespace ExecutionGraph
 variable {Byte : Type u}
 
@@ -49,9 +54,10 @@ def PairedBarrierReturns (g : ExecutionGraph Byte)
       ∃ arrival,g.barrierArrival? arrival=some (⟨point.thread,point.instruction,0,0⟩,use) ∧
         matching.generation arrival=matching.generation ret
 
-/-- Rules for the full-CTA case described in §3.5. Named-count and reduction
-barriers need additional readiness rules. This component by itself is not
-an acceptance predicate for either named-count or reduction barriers. -/
+/-- CTA sync readiness with the paper's exited-thread exemption. Explicit
+counts select distinct launched participants;an exited participant must have
+no arrival at this or any later generation. Other ISA/convergence obligations
+remain separate from this component's readiness fields. -/
 structure FullCTABarrierRules (g : ExecutionGraph Byte)
     (geometry : LaunchGeometry) (matching : BarrierMatching) : Prop where
   resourceBounds : ∀ a p use, g.barrierArrival? a = some (p, use) → use.resource < 16
@@ -72,6 +78,15 @@ structure FullCTABarrierRules (g : ExecutionGraph Byte)
     ∀ thread, thread ∈ geometry.threads → thread.cta = p.thread.cta →
       (∃ a, g.arrivalOf matching thread use.resource (matching.generation ret) a) ∨
       g.exitedBeforeGeneration matching thread use.resource (matching.generation ret)
+  namedCountReady : ∀ ret p use n, g.barrierReturn? ret = some (p, use) → use.count = some n →
+    ∃ participants : List ThreadId,
+      participants.Nodup ∧
+      participants.length = n ∧
+      ∀ thread ∈ participants,
+        thread ∈ geometry.threads ∧
+        thread.cta = p.thread.cta ∧
+        ((∃ a, g.arrivalOf matching thread use.resource (matching.generation ret) a) ∨
+          g.exitedBeforeGeneration matching thread use.resource (matching.generation ret))
 
   /-- A return uses its same-invocation emitted arrival generation. -/
   pairedReturn : g.PairedBarrierReturns matching
@@ -121,6 +136,48 @@ theorem nonexempt_thread_synchronizes
       by simpa [hthread] using hcta, hresource, hgeneration⟩
   · exact False.elim (hactive hexit)
 
+theorem full_cta_named_count_synchronizes
+    (g : ExecutionGraph Byte) (geometry : LaunchGeometry) (matching : BarrierMatching)
+    (rules : g.FullCTABarrierRules geometry matching)
+    (ret : Nat) (p : ProgramPoint) (use : BarrierUse)
+    (hret : g.barrierReturn? ret = some (p, use))
+    (hfull : use.count = some geometry.blockDim.volume)
+    (thread : ThreadId) (hlaunched : thread ∈ geometry.threads)
+    (hcta : thread.cta = p.thread.cta)
+    (hactive : ¬g.exitedBeforeGeneration matching thread use.resource (matching.generation ret)) :
+    ∃ arr, g.arrivalOf matching thread use.resource (matching.generation ret) arr ∧
+      g.barrierSW matching arr ret := by
+  obtain ⟨participants, hNodup, hLen, hMem⟩ :=
+    rules.namedCountReady ret p use geometry.blockDim.volume hret hfull
+  obtain ⟨coord, _, hcoord⟩ := List.mem_map.mp hlaunched
+  have hsubset : participants ⊆ geometry.ctaThreads coord.block := by
+    intro u hu
+    obtain ⟨huThr, huCta, _⟩ := hMem u hu
+    apply geometry.mem_ctaThreads_of_cta coord huThr
+    rw [huCta, ← hcta, ← hcoord]
+  obtain ⟨permuted, hperm, hsub⟩ := List.subperm_iff.mp (hNodup.subperm hsubset)
+  have hEqLen : participants.length = permuted.length := by
+    rw [hperm.length_eq, hLen, geometry.ctaThreads_length]
+  have hEq : participants = permuted := hsub.eq_of_length hEqLen
+  have hWhole : participants.Perm (geometry.ctaThreads coord.block) := by
+    rw [hEq]
+    exact hperm
+  have hThreadInCta : thread ∈ geometry.ctaThreads coord.block := by
+    rw [← hcoord]
+    exact List.mem_map.mpr ⟨coord.localThread, Coord3.mem_enumerate _, by cases coord; rfl⟩
+  have hThreadPart : thread ∈ participants := hWhole.mem_iff.mpr hThreadInCta
+  have participating := (hMem thread hThreadPart).2.2
+  rcases participating with ⟨arr,harrival⟩ | exempt
+  swap
+  · exact False.elim (hactive exempt)
+  obtain ⟨ap, au, hinfo, hthread, hresource, hgeneration⟩ := harrival
+  obtain ⟨ae, hae, haorigin, hakind⟩ := g.arrival_info arr ap au hinfo
+  obtain ⟨re, hre, hrorigin, hrkind⟩ := g.return_info ret p use hret
+  exact ⟨arr, ⟨ap, au, hinfo, hthread, hresource, hgeneration⟩,
+    ae, re, ap, p, au, use, hae, hre, haorigin, hrorigin, hakind, hrkind,
+    by simpa [hthread] using hcta, hresource, hgeneration⟩
+
 #print axioms nonexempt_thread_synchronizes
+#print axioms full_cta_named_count_synchronizes
 end ExecutionGraph
 end PTX.Model

@@ -33,7 +33,7 @@ CATEGORY_GUIDES = {
   'MemoryModel/Axioms':'值一致、coherence、atomicity 等内存约束；具体保护条件由源码给出。',
   'MemoryModel/Protocols':'barrier、异步复制、mbarrier、TMA 和矩阵集体指令的完成及同步协议。',
   'Observation':'线程完成、API 完成同步与最终内存读取；Post 检查这里得到的结果。',
-  'Composition':'顺序启动及共同历史图的结构；已有阶段契约组合与尚未完成的共同历史一致性须区分。'},
+  'Composition':'顺序启动、原始共同历史及统一一致性；阶段契约与共同图证书各自列明适用范围。'},
  'Common/Proof': {
   'Composition':'按启动投影协议视图、复用集体约束，并保持共同图的执行和内存性质。',
   'Correspondence':'用独立表达比较当前模型和规范条款；Specification 给出比较对象，Correspondence 给出适用范围内的推导。',
@@ -126,9 +126,15 @@ def declaration_examples(path):
  names=re.findall(r'(?m)^(?:(?:private|protected|noncomputable) +)*(?:def|abbrev|structure|inductive|theorem) +([A-Za-z_][A-Za-z0-9_.]*)',text)
  return '、'.join('`'+n+'`' for n in list(dict.fromkeys(names))[:3]) or '见文件中的命名空间与实例'
 
+PROOF_ROLES = {'SequentialSnapshotEvidenceRules': '从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则', 'SequentialPlainProtocolRules': '保持全部实际内存记录的逐启动协议视图与普通事件性质', 'SequentialProgramIdentityRules': '由真实快照程序点和互异启动归属证明共同程序点唯一性', 'SequentialHistoryOrderRules': '将实际局部程序顺序通过共同索引提升，不从列表先后创造因果边', 'SequentialCompletionOrderRules': '保留实际同启动完成边的两端与严格顺序', 'SequentialCutOrderRules': '为原实际相邻 API 和输出切面边证明严格递增索引度量', 'SequentialIndexOrderRules': '实际快照偏移与事件所属阶段的索引界；不是新增因果规则', 'SequentialPayloadTransferRules': '把每个共同读取还原到实际快照，提升真实本阶段先行写源，保留初始映像待证分支', 'SequentialWriterIntervalRules': '共同事件区间内的真实 store 与快照 store 及分配映射对应', 'SequentialPersistentPayloadRules': '从实际 Observer 导出与输入交接归纳前缀的根 W0 或先行 store 载荷', 'IndependentWriterObservationRules': '从实际候选的逐读证据推出真实 Observer 的初值或实际 store 来源', 'PlainSynchronizationOrderRules': '在实际普通事件范围对完整 base/synchronization/proxy/cause 公式证明递增，不删除未证缺席的完成分支'}
+
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
+ if stem in PROOF_ROLES:return PROOF_ROLES[stem]
  if stem=='SequentialMemoryOrderingRules':return '实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除'
+ if stem=='ForwardSingleWriterSourceRules':return '按实际读取身份选择已先行的唯一写源或 W0，保留全部访问/映像，并由实际载荷与顺序证据证明原内存字段；不是最终 Consistent 证书'
+ if stem=='SequentialProgramPointRules':return '把同一共同图的无条件程序点唯一性投影到实际子执行；不投影受保护内存法则或假定局部 Consistent'
+ if stem=='ScalarMemoryThreadRules':return '从实际事件记录与程序点线程身份恢复写事件所在的真实线程事件列表'
  if stem=='ScalarMemoryStartRules':return '从实际标量执行推导内存与完成晚于初始 threadStart，保留真实入口事件'
  if stem=='SequentialTraceBoundaryRules':return '实际索引到完整启动/候选的来源、相邻 global 输入交接与终端 Observer 对齐'
  if stem=='ExecutionContextRules':return '单启动定义保持、共同 API 基础因果与原 completion/proxy 规则连接'

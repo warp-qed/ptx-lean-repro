@@ -1,3 +1,4 @@
+import Tests.MemoryModel.BarrierExitCount
 import Tests.Execution.SequentialContext
 import Tests.Execution.SequentialInitialization
 import Tests.Admission.BulkIntegration

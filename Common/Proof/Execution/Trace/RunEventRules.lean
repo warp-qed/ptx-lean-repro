@@ -251,11 +251,10 @@ theorem evalBarrier_events_extend (s next : MachineState) (geometry : LaunchGeom
     (thread : ThreadCoord geometry) (spec : BarrierInstruction)
     (supported : foundationFullCTABarrierForm spec=true)
     (h : s.evalBarrier geometry thread spec=.ok next) : EventsExtend s next := by
-  obtain ⟨hmode,hcount⟩:=full_cta_barrier_form_implies spec supported
+  obtain ⟨hmode,_⟩:=full_cta_barrier_form_implies spec supported
   rcases spec with ⟨mode,resource,count,aligned⟩
   cases hmode
-  cases hcount
-  obtain ⟨resourceValue,hr,hbound,rfl⟩:=full_cta_barrier_success s next geometry thread resource aligned h
+  obtain ⟨resourceValue,countNat,hr,hbound,rfl⟩:=sync_barrier_success s next geometry thread resource count aligned h
   exact ⟨_,rfl⟩
 
 theorem ordinary_copy_events_extend (s next : MachineState) (geometry : LaunchGeometry)

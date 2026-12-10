@@ -13,10 +13,11 @@ theorem graph_full_barrier_count (returning : Bool) (p : Params) (profile : Mach
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (id : Nat) (point : ProgramPoint) (use : BarrierUse)
     (found : barrierLookup ((observed p profile initial a b pre).toGraph rf co sc)
-      returning id=some (point,use)) : use.count=none := by
+      returning id=some (point,use)) : use.validCount := by
   obtain ⟨_,_,_,_,_,useEq⟩:=
     graph_barrier_source returning p profile initial a b pre rf co sc id point use found
   rw [useEq]
+  trivial
 
 /-- All SIX original full-CTA protocol fields on this actual complete graph.
 Inactive threads use the actual ret exemption; active threads supply actual
@@ -73,6 +74,12 @@ theorem observed_barrier_protocol (p : Params) (profile : MachineProfile) (initi
         source_barrier_found false p profile peerInput slice side rf co sc,rfl,rfl,?_⟩
       exact (source_barrier_id_generation false p profile peerInput slice side rf co sc).trans
         (source_barrier_id_generation true p profile c slice side rf co sc).symm
+  namedCountReady:=by
+    intro id point use n found countEq
+    obtain ⟨_,_,_,_,_,useEq,_⟩:=
+      graph_barrier_source_identity true p profile initial a b pre rf co sc id point use found
+    rw [useEq] at countEq
+    cases countEq
   pairedReturn:=by
     intro id point use found
     obtain ⟨thread,active,slice,side,pointEq,useEq,idEq⟩:=
