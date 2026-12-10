@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.VectorOrderSpecification",
         "Tests.MemoryModel.BarrierExitCount",
         "Kernels.SimpleMegakernel.NativeMemoryProof",
         "Kernels.MoEPipeline.HistoryNonvacuityProof",
@@ -1586,7 +1587,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "df6917134d0ac1819207555525dd9eff23a8c843274f5ab5acf27f6fe6aaa24f",
+      "source_sha256": "48c1c2d25b64fd180ccac7db70e64120077805ef41d5e3788103885f395db634",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3374,6 +3375,18 @@
         "Common.Proof.Relations.UniformCauseTransferRules"
       ],
       "source_sha256": "12bd338626037c0ab2e55669877ca62d9cceccf96db33509dd729919c94d9e2f",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.VectorOrderSpecification",
+      "path": "Common/Proof/Correspondence/VectorOrderSpecification.lean",
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Tactic.FailIfNoProgress",
+        "Common.Proof.Execution.Memory.VectorMemoryRules"
+      ],
+      "source_sha256": "c0b8ea9b31ac283f91a386a67e98cfeefdec393b1e5812d75fa57ac1e239a838",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-10T19:51:41.417557+00:00",
+  "checked_at_utc": "2026-12-10T20:25:35.391808+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current project source/axiom Audit passed including named CTA effective-count agreement,actual arrival cohort coverage,returning-warp readiness and preserved exit-credit regression.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness and TwoThreadAdd/SimpleMegakernel native input bridges retained.Only successful exact-transitive-source artifacts reused.Cold check_all.sh and executable Python frontend suites not replayed.Full paper/ISA/native/hardware correspondence remains incomplete."
+  "current_verification_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification."
 }

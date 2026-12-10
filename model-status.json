@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "CTA_named_cohort_protocols_integrated",
+  "development_phase": "ordinary_vector_ordering_correspondence_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T19:51:39.073973+00:00",
+  "checked_at_utc": "2026-12-10T20:25:35.391808+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2907,7 +2907,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 247
+    "shared_proof_modules": 248
   },
   "public_documentation": {
     "status": "passed_structure_and_link_check",
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges;named CTA effective-count agreement,actual arrival cohort and returning-warp readiness. Full paper/native semantic correspondence remains incomplete.",
+  "current_development_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3151,5 +3151,25 @@
     "source_AST_identity_checked": true,
     "module_headers_retained": true,
     "scope": "Registered Kernel source syntax only;not all supported forms,not the author81-form catalog,not ISA semantic certification"
+  },
+  "ordinary_vector_ordering": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "source": "Common/Proof/Correspondence/VectorOrderSpecification.lean",
+    "documentation": "Docs/VECTOR_ORDERING.md",
+    "reference": "PTX ISA9.4 §§8.2.4,8.9.1",
+    "theorems": [
+      "PTX.Model.EventOrder.rank_bijective",
+      "PTX.Model.EventOrder.every_sequence_represented",
+      "PTX.Model.MachineState.readLoadValue_withEventOrder_component",
+      "PTX.Model.MachineState.evalVectorLoad_every_sequence",
+      "PTX.Model.MachineState.evalVectorStore_every_sequence"
+    ],
+    "scope": "Arbitrary chronological component enumerations are representable and realizable from any already successful ordinary vector load/store;other Oracle data queries and direct immutable input reading are preserved;actual local result graph po equals the chosen rank order.",
+    "runtime_semantics_changed": false,
+    "kernel_pre_post_changed": false,
+    "consistency_invariance_under_reordering_claimed": false,
+    "new_instruction_forms_added": false,
+    "hardware_inclusion_certified": false
   }
 }

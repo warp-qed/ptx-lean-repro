@@ -89,6 +89,7 @@
 | [TensorMapConflictShape.lean](Correspondence/TensorMapConflictShape.lean) | tensor-map：访问冲突、访问形状的规范表达与对应推导 | `TensorMapWidthSeparated`、`tensorMapWidthSeparated_of_not_tensormap`、`uniform_conflicts_avoid_tensormap_of_separated_widths` |
 | [TensormapFenceGuardSpecification.lean](Correspondence/TensormapFenceGuardSpecification.lean) | tensormap fence：基础性质的规范表达与对应推导 | `TensormapFenceGuardSpecification`、`global_domain_iff`、`tensormap_fence_guard_iff` |
 | [UniformRaceCoherenceCorrespondence.lean](Correspondence/UniformRaceCoherenceCorrespondence.lean) | race 条件、coherence的规范表达与对应推导 | `uniformSize_reversed`、`conflictAt_reversed`、`OperationCoherenceRaceSpecification` |
+| [VectorOrderSpecification.lean](Correspondence/VectorOrderSpecification.lean) | 向量访存：顺序关系的规范表达与对应推导 | `ComponentSequence`、`rank_bijective`、`chronological` |
 | [WgmmaCanonicalSpecification.lean](Correspondence/WgmmaCanonicalSpecification.lean) | WGMMA：标准坐标/布局的规范表达与对应推导 | `WgmmaCuTeAxis`、`WgmmaCuTeAxis.eval`、`wgmmaISACanonicalAxes` |
 
 ## Execution/Collectives

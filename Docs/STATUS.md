@@ -70,3 +70,5 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 [分配与初始化](SEQUENTIAL_INITIALIZATION.md) 的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。固定布局 MoE 已从真实 arena/三阶段布局与直接交接推导七项源准入、统一流 Admitted、终端 Observer，以及同一共同图的原 Pre 下全称正确性和逐 Pre 联合非空洞性；原 Pre 可满足性独立证明。来源按每个 read 选择真实先行唯一 store，否则保留根/私有出生 W0，不把后继最新输入作为新初始化。上述证书已在当前公共模型下整合重验，依赖复用仅限有成功记录且传递源码完全相同的产物；真实 allocator/relocation 原生来源及可变 global tensor-map 协议仍未认证。8/18→80 回归仍只表示初始化映射及交接，不能替代完整证书。
 
 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)继续保留各事件的真实地址解释；原冲突/统一大小比较不增加 Kernel Pre。完整论文及硬件语义仍未认证，实际通过范围见 validation.json。
+
+[普通向量顺序](VECTOR_ORDERING.md)已从任意成功的实际 load/store 证明：任意时间先后枚举均可由排列回答实现，分量 po 恰等于所选次序，其他数据 query 及固定参数读取保持。运行语义、原 Kernel Pre/Post 和全部22项约束未改；不声称换序保持 Consistent，也不增加 sink/b128/其他 packed 形式准入。当前源码及公理检查通过范围见 validation.json，完整模型与硬件包含关系仍未完成。

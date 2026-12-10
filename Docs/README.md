@@ -19,6 +19,7 @@
 | [PAPER_MAPPING.md](PAPER_MAPPING.md) | 论文概念、机制和应用与当前实现的对应范围。 |
 | [ISA_MAPPING.md](ISA_MAPPING.md) | 固定 PTX ISA 与当前语义之间的对应及差异。 |
 | [CTA_BARRIERS.md](CTA_BARRIERS.md) | CTA sync 的实际形式、计数就绪、源码目标条件及规范对应边界。 |
+| [VECTOR_ORDERING.md](VECTOR_ORDERING.md) | 普通向量的分量身份、任意排列、数据答案保持及实际事件 po 对应。 |
 | [INSTRUCTION_COVERAGE.md](INSTRUCTION_COVERAGE.md) | 已表示指令形式、准入和仍需核对的范围。 |
 | [SEMANTIC_AUDIT.md](SEMANTIC_AUDIT.md) | 语义审核结论和尚未建立的整体忠实性。 |
 | [LIMITATIONS.md](LIMITATIONS.md) | 适用范围、抽象与未完成机制。 |

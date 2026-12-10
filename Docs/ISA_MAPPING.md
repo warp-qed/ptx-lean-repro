@@ -2,6 +2,8 @@
 
 规范基准固定为 [PTX ISA 9.4 / CUDA 13.4.2](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)，来源哈希见 [sources.lock.json](../References/sources.lock.json)。本页列出当前明确表示或拒绝的形式；不是“整个 ISA 已完成”的清单。通过 Lean 检查与证明模型包含真实 PTX 行为分别记录。
 
+普通向量的未指定分量顺序与线程内 po 的对应见 [VECTOR_ORDERING](VECTOR_ORDERING.md)：任意时间先后枚举可由 rank 表示，实际 load/store 的分量 po 恰为所选 rank 次序。顺序回答可独立替换，普通数据答案及固定参数输入保持；不声称任意换序保留 Consistent。
+
 论文§5.1的目标是81个固定限定符形式，作者未公开逐项清单；本页不以构造器数量冒充一一覆盖。tcgen05与cluster级分布式共享内存等属于论文列出的未来扩展。
 
 所有指令最终使用 [Unified](../Common/PTX/Execution/Unified.lean) 的同一解释器；[Admission](../Common/PTX/Syntax/Admission.lean) 检查完整程序，包括不可达指令。组件存在、通过统一准入、满足全部协议、完成 Kernel 证书是四个不同阶段。实际检查日期见 validation.json。

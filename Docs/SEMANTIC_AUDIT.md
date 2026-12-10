@@ -14,6 +14,8 @@ SC 生成关系的闭包与普通与实际集成 base-causality 表示性质由 
 
 仍须完成逐定义的内存/proxy/访问分解对应、目标与 ABI 边界审核及论文应用范围核对。全部完成标志保持 false，具体缺口见 [STATUS](STATUS.md)。验证日期、检查范围与源码绑定见 [validation.json](../validation.json)；不得把历史成功或复用 artifact 写成重新编译。
 
+[普通向量排序](VECTOR_ORDERING.md)以独立的时间先后枚举核对 EventOrder 的表示范围，并从实际成功的 load/store 推导分量 po。任意替代排列保持解释器可执行，其他 query 的数据答案保持；固定参数仍直接读取。它不假设改变 po 后的候选仍然 Consistent，也不新增或削弱公共约束。分量来源、分解与排序的局部对应不代替完整硬件行为包含关系；当前通过范围见 validation.json。
+
 源码启动入口调用 [ConstantPointers](../Frontend/ConstantPointers.lean)，依据固定 PTX9.4 §5.1.6.1：显式 .ptr.const 参数与创建 generic 常量指针的 cvta.const 组合被拒绝。检查整条程序，包括带谓词的指令；常量参数本身、其他指针空间和反向 cvta.to.const 不因此一概拒绝。该检查只覆盖显式源码组合，未认证任意 generic 输入指针、constant bank 编码或原生 ABI。
 
 [实际 PTX fixture](../Tests/Frontend/fixtures/ConstantPointers.ptx)与[启动拒绝证明](../Tests/Frontend/ConstantPointers.lean)连接真实源码及任意启动输入；检查结果见 validation.json。

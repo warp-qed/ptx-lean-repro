@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_unified_model_named_CTA_cohorts_common_MoE_and_native_inputs",
+  "status": "passed_current_unified_model_vector_ordering",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-10T19:51:39.073973+00:00",
-  "checked_scope": "Current public project source roots and complete theorem axiom audit;original10 Kernel and old MoE contract entries preserved,common MoE same-candidate joint certificate and SimpleMegakernel native input added. Checked artifacts reused only with successful receipts and identical transitive sources. This is not a cold full replay or a full paper/hardware semantic certificate.",
+  "checked_at_utc": "2026-12-10T20:25:35.391808+00:00",
+  "checked_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current public project source roots checked:unified PTX model,10 original Kernel certificates,actual common MoE universal correctness and per-original-Pre SAME22/Consistent/Complete joint nonvacuity;TwoThreadAdd and SimpleMegakernel native input bridges;named CTA effective-count agreement,actual arrival cohort and returning-warp readiness. Full paper/native semantic correspondence remains incomplete.",
+  "current_development_scope": "Current project source/axiom Audit passed with ordinary vector ordering correspondence.All original10 Kernel certificates,actual common MoE universal correctness/per-Pre SAME22/Consistent/Complete joint witness,and TwoThreadAdd/SimpleMegakernel native input bridges retained.The runtime model and original Kernel PTX/Pre/Post are unchanged.Only successful exact-transitive-source artifacts reused;no cold full replay or full paper/native/hardware semantic certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -411,7 +411,7 @@
     "regression_scope": "Concrete 32-thread protocol graph,not a full raw-interpreter Consistent candidate"
   },
   "source_sha256": {
-    "Audit.lean": "df6917134d0ac1819207555525dd9eff23a8c843274f5ab5acf27f6fe6aaa24f",
+    "Audit.lean": "48c1c2d25b64fd180ccac7db70e64120077805ef41d5e3788103885f395db634",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -570,6 +570,7 @@
     "Common/Proof/Correspondence/TensorMapConflictShape.lean": "e75c81c6710f676a62316737019f4fa4adf1ec8e0cfc5866850f8bfa02abe01f",
     "Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean": "7188412b1aeed08b2440025d98facabb0381dfc5731db28adab9f48307b1cd9b",
     "Common/Proof/Correspondence/UniformRaceCoherenceCorrespondence.lean": "12bd338626037c0ab2e55669877ca62d9cceccf96db33509dd729919c94d9e2f",
+    "Common/Proof/Correspondence/VectorOrderSpecification.lean": "c0b8ea9b31ac283f91a386a67e98cfeefdec393b1e5812d75fa57ac1e239a838",
     "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
     "Common/Proof/Execution/Collectives/AsyncCompletionProvenance.lean": "26484625c78ac47ac8c3eb9fc04293aa2b88ac517c4520e5f01314b4816533aa",
     "Common/Proof/Execution/Collectives/AsyncEffectIdentityRules.lean": "850e6049ad5912f8386d4aa922fc6ffb520d669de3fd54279f32173df0ef5bd2",
@@ -2036,7 +2037,7 @@
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "d46552ce489b343a86cd563935838c4a400a18fd869c5fb29cb21c6efe943d6d",
     "Tests/MemoryModel/WgmmaRegisters.lean": "4bf35e395c1acbf9ee50709d02585d67722e24a9bf74740f5d43df05870e1290"
   },
-  "project_theorems_axiom_audited": 27163,
+  "project_theorems_axiom_audited": 27205,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2052,7 +2053,7 @@
     ],
     "all_original_certificates_current_source_checked": true,
     "full_model_complete": false,
-    "shared_proof_modules": 247
+    "shared_proof_modules": 248
   },
   "common_history_validation_scope": "Current common MoE graph and same-candidate joint certificate are checked;full paper/native semantic faithfulness remains incomplete.",
   "cta_named_cohort_protocols": {
@@ -2083,5 +2084,25 @@
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-10T19:56:41.535002+00:00"
+  "source_validation_assets_checked_at_utc": "2026-12-10T19:56:41.535002+00:00",
+  "ordinary_vector_ordering": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "source": "Common/Proof/Correspondence/VectorOrderSpecification.lean",
+    "documentation": "Docs/VECTOR_ORDERING.md",
+    "reference": "PTX ISA9.4 §§8.2.4,8.9.1",
+    "theorems": [
+      "PTX.Model.EventOrder.rank_bijective",
+      "PTX.Model.EventOrder.every_sequence_represented",
+      "PTX.Model.MachineState.readLoadValue_withEventOrder_component",
+      "PTX.Model.MachineState.evalVectorLoad_every_sequence",
+      "PTX.Model.MachineState.evalVectorStore_every_sequence"
+    ],
+    "scope": "Arbitrary chronological component enumerations are representable and realizable from any already successful ordinary vector load/store;other Oracle data queries and direct immutable input reading are preserved;actual local result graph po equals the chosen rank order.",
+    "runtime_semantics_changed": false,
+    "kernel_pre_post_changed": false,
+    "consistency_invariance_under_reordering_claimed": false,
+    "new_instruction_forms_added": false,
+    "hardware_inclusion_certified": false
+  }
 }
