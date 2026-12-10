@@ -123,6 +123,29 @@ theorem SequentialTrace.last_observe_of_terminalAligned
         simpa only [SequentialTrace.snapshots,List.length_cons,Nat.add_right_cancel_iff] using lastIndex
       exact ih index snapshot tailFound tailLast aligned.2
 
+/-- Recover the actual stage,its actual incoming image and its literal
+interpreted candidate from a snapshot index. This preserves profile and
+initialization as well as static code/layout;no reconstruction callback. -/
+theorem SequentialTrace.snapshot_at_stage
+    {stages : List SequentialStage} {initial final : InitialMemory}
+    (trace : SequentialTrace stages initial final) (index : Nat) (snapshot : SequentialSnapshot)
+    (found : trace.snapshots[index]?=some snapshot) :
+    ∃ stage,stages[index]?=some stage ∧ ∃ incoming,
+      ∃ observed : ObservedExecution (stage.launch incoming),snapshot=⟨stage.launch incoming,observed⟩ := by
+  induction trace generalizing index snapshot with
+  | nil memory=>simp [SequentialTrace.snapshots] at found
+  | @cons stage rest incoming outgoing head nextIncoming tail previous=>
+    cases index with
+    | zero=>
+      simp only [SequentialTrace.snapshots,List.getElem?_cons_zero,Option.some.injEq] at found
+      exact ⟨stage,rfl,incoming,head,found.symm⟩
+    | succ index=>
+      have tailFound : tail.snapshots[index]?=some snapshot := by
+        simpa only [SequentialTrace.snapshots,List.getElem?_cons_succ] using found
+      obtain ⟨sourceStage,sourceFound,image,observed,same⟩:=previous index snapshot tailFound
+      exact ⟨sourceStage,by simpa only [List.getElem?_cons_succ] using sourceFound,image,observed,same⟩
+
+#print axioms SequentialTrace.snapshot_at_stage
 #print axioms SequentialTrace.last_observe_of_terminalAligned
 #print axioms SequentialTrace.first_global_input
 #print axioms SequentialTrace.adjacent_global_input

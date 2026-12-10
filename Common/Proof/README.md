@@ -37,7 +37,7 @@
 | [SequentialMemoryGraphRules.lean](Composition/SequentialMemoryGraphRules.lean) | 实际历史访问/写源保持、访问覆盖和原 ValueAgreement 的初始化读源推导 | `operation_writes_iff`、`graph_event`、`graph_memory` |
 | [SequentialMemoryOrderingRules.lean](Composition/SequentialMemoryOrderingRules.lean) | 实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除 | `SequentialTrace.snapshot_complete`、`SequentialMemoryPlan.graph_event_at_stage`、`SequentialTrace.api_at_adjacent_snapshots` |
 | [SequentialMemoryRules.lean](Composition/SequentialMemoryRules.lean) | 初始化来源、分配非坍缩、地址重映射及单启动恒等桥接 | `initialByte_launch`、`initialByte_incoming`、`initialImage_of_resolved_origin` |
-| [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际快照来源、相邻 global 输入交接与末次 Observer 的终端对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
+| [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际索引到完整启动/候选的来源、相邻 global 输入交接与终端 Observer 对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
 
 ## Correspondence
 

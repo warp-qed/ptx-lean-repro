@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_actual_moe_shared_history_memory_applicability",
+  "status": "passed_actual_moe_history_readonly_values_and_source_cuts",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
-  "checked_scope": "Derived-only actual MoE shared-memory extension:actual finite-run scalar access/clock facts;source/capability admission;actual same/earlier/later Observer ordering;global noMixed applicability and original memory laws on the SAME witness;terminal representation. Full current source closure and theorem axioms checked using exact successful dependency reuse;original13 entry unions,including all3 ScalarMatmul entries,unchanged. No runtime/model/Pre/Post changes,no new full shared-history correctness or nonvacuity certificate. Unchanged frontend suites retained from prior integration,not replayed in this extension.",
+  "checked_at_utc": "2026-12-10T15:20:27.138022+00:00",
+  "checked_scope": "Derived-only actual MoE shared-memory extension:actual finite-run/control/entry provenance;source/capability admission;actual Observer ordering and global original applicability;actual per-stage write regions and readonly input incoming-W0 values;future/stale Observer source exclusion on the SAME witness;terminal representation. Full current source closure and theorem axioms checked using exact successful dependency reuse;original13 entry unions,including all3 ScalarMatmul entries,unchanged. No runtime/model/Pre/Post changes,no new full shared-history correctness or nonvacuity certificate. Unchanged frontend suites retained from prior integration,not replayed in this extension.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -259,14 +259,16 @@
   },
   "actual_moe_history_admission": {
     "checked": true,
-    "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
+    "checked_at_utc": "2026-12-10T15:20:27.138022+00:00",
     "entries": [
       "Kernels/MoEPipeline/HistoryResourcePlan.lean",
       "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
       "Kernels/MoEPipeline/HistoryObservationProof.lean",
       "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean",
       "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean",
-      "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean"
+      "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
+      "Kernels/MoEPipeline/HistoryReadSourceProof.lean",
+      "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean"
     ],
     "actual_three_stage_trace_and_nine_buffer_arena": true,
     "seven_SourceAdmitted_obligations_derived_from_actual_layouts_and_handoffs": true,
@@ -286,6 +288,31 @@
     "actual_arena_byte_Observer_terminal_correspondence": true,
     "original_FinalSpec_preserved_by_representation": true,
     "DirectHandoffs_scope": "Original fixed-layout stream interface only;general stream InputFraming unchanged",
+    "raw_control_and_write_access_recovered_without_local_Consistent_or_data_Pre": true,
+    "static_address_facts_are_original_Pre_fields_derived_from_Config_Valid": true,
+    "actual_per_stage_write_regions_derived": {
+      "routing": [
+        2
+      ],
+      "experts": [
+        7,
+        8
+      ],
+      "combine": [
+        9
+      ]
+    },
+    "readonly_input_allocations": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "readonly_input_unwritten_and_untainted_derived": true,
+    "readonly_input_value_equals_actual_incoming_W0_for_any_stage": true,
+    "prior_Observer_future_source_and_completed_Observer_stale_W0_rejected_by_original_laws": true,
+    "complete_actual_snapshot_incoming_profile_and_candidate_provenance": true,
     "global_noMixedSizeRace_derived_for_every_common_witness": true,
     "original_noMixed_guard_not_added_to_Pre": true,
     "generic_aligned_global32_and_private_writer_exclusion_derived": true,

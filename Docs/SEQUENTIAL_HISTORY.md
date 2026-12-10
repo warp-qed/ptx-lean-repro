@@ -80,4 +80,8 @@ barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视�
 
 [HistoryMemoryRaceProof](../Kernels/MoEPipeline/HistoryMemoryRaceProof.lean) 还从真实 generic/global32 访问、参数区无写入及同一/较早/较晚阶段 Observer 顺序，推导任意共同见证下整个 MoE 图的原 noMixedSizeRace。非相邻实际阶段只在 base 中拼接控制路径；逐字节 cause 仍使用一次原同步/proxy 公式。由此可在同一 CandidateConstraints 上启用原内存法则，没有加强 Kernel Pre 或修改保护。
 
+[HistoryWriteRegionsProof](../Kernels/MoEPipeline/HistoryWriteRegionsProof.lean) 从实际候选、直接入口参数与原 Config.Valid 证明 Routing 仅写分配2，Experts 仅写7/8，Combine 仅写9。分数0/1、token4及权重5/6因此全程无实际写入，也无 taint；同一公共候选的原来源/值法则推出这些输入的任意实际读取等于流入口真实 W0。原 Kernel 的输入内容假设没有被用于这项区域证明。
+
+[HistoryReadSourceProof](../Kernels/MoEPipeline/HistoryReadSourceProof.lean) 利用已推导的真实 Observer 顺序和同一原因果法则，排除较早 Observer 的未来写源及完成后的陈旧 W0 读源。尚需给路由和专家输出的真实生产/消费关系证明写者唯一性及 taint 性质；这些证明仍不等于共同 rf/co/sc/匹配构造或最终 Post。
+
 这些是实际源准入、表示及内存适用性推导，尚非共同关系见证。完整共同历史见证新增数为 0。源码通过只认证所检查定义和证明，不等于完整论文/硬件行为包含关系。

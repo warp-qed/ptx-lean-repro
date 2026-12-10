@@ -1,3 +1,10 @@
+import Kernels.MoEPipeline.HistoryWriteRegionsProof
+import Kernels.MoERouting.RawWriteProof
+import Kernels.MoEExperts.RawWriteProof
+import Kernels.MoECombine.RawWriteProof
+import Kernels.MoEExperts.RawTraceProof
+import Kernels.MoECombine.RawTraceProof
+import Kernels.MoEPipeline.HistoryReadSourceProof
 import Kernels.MoEPipeline.HistoryMemoryRaceProof
 import Common.Proof.Execution.Memory.ScalarMemoryStartRules
 import Kernels.MoEPipeline.HistoryObserverOrderingProof

@@ -1,13 +1,15 @@
 {
   "checked": true,
-  "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
+  "checked_at_utc": "2026-12-10T15:20:27.138022+00:00",
   "entries": [
     "Kernels/MoEPipeline/HistoryResourcePlan.lean",
     "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
     "Kernels/MoEPipeline/HistoryObservationProof.lean",
     "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean",
     "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean",
-    "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean"
+    "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
+    "Kernels/MoEPipeline/HistoryReadSourceProof.lean",
+    "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean"
   ],
   "actual_three_stage_trace_and_nine_buffer_arena": true,
   "seven_SourceAdmitted_obligations_derived_from_actual_layouts_and_handoffs": true,
@@ -27,6 +29,31 @@
   "actual_arena_byte_Observer_terminal_correspondence": true,
   "original_FinalSpec_preserved_by_representation": true,
   "DirectHandoffs_scope": "Original fixed-layout stream interface only;general stream InputFraming unchanged",
+  "raw_control_and_write_access_recovered_without_local_Consistent_or_data_Pre": true,
+  "static_address_facts_are_original_Pre_fields_derived_from_Config_Valid": true,
+  "actual_per_stage_write_regions_derived": {
+    "routing": [
+      2
+    ],
+    "experts": [
+      7,
+      8
+    ],
+    "combine": [
+      9
+    ]
+  },
+  "readonly_input_allocations": [
+    0,
+    1,
+    4,
+    5,
+    6
+  ],
+  "readonly_input_unwritten_and_untainted_derived": true,
+  "readonly_input_value_equals_actual_incoming_W0_for_any_stage": true,
+  "prior_Observer_future_source_and_completed_Observer_stale_W0_rejected_by_original_laws": true,
+  "complete_actual_snapshot_incoming_profile_and_candidate_provenance": true,
   "global_noMixedSizeRace_derived_for_every_common_witness": true,
   "original_noMixed_guard_not_added_to_Pre": true,
   "generic_aligned_global32_and_private_writer_exclusion_derived": true,
@@ -42,7 +69,7 @@
     "Universal original-Pre output and per-Pre joint Consistent/Complete existence for the shared graph remain pending.",
     "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
   ],
-  "scope": "Actual MoE source/capability admission,terminal representation and full shared-graph original noMixed guard/EnabledMemoryLaws proofs;not a complete historical kernel certificate",
+  "scope": "Actual MoE source/capability admission,terminal representation and full shared-graph original noMixed/EnabledMemoryLaws,actual write regions and readonly input W0/source-cut proofs;not a complete historical kernel certificate",
   "source_sha256": {
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -152,7 +179,7 @@
     "Common/Proof/Composition/SequentialMemoryGraphRules.lean": "70fc3b5158974cea54af49d0e14d13d3b46efff1b498353d069995889761db29",
     "Common/Proof/Composition/SequentialMemoryOrderingRules.lean": "956abd1f052de89a70f3b8fb711e5fda9d716706cab53cc8324cd3163975755b",
     "Common/Proof/Composition/SequentialMemoryRules.lean": "7b751f85c640708dc13aa38b946b0a1eba86ef1c574fdada08b59100c63a84e9",
-    "Common/Proof/Composition/SequentialTraceBoundaryRules.lean": "27e59c4cade884411a468c6cef06eb36949d91423e05c942914d03becc03a9b2",
+    "Common/Proof/Composition/SequentialTraceBoundaryRules.lean": "6782e254a66c8e787525f57509c6dc7210e80ba79f55c096de643a9bc9ee730c",
     "Common/Proof/Execution/Collectives/AsyncCompletionProvenance.lean": "26484625c78ac47ac8c3eb9fc04293aa2b88ac517c4520e5f01314b4816533aa",
     "Common/Proof/Execution/Collectives/BarrierDataRules.lean": "a1565a73efd0f2c5397c20b105090462dfa6906f12d7cfb4597c7cf6044bbced",
     "Common/Proof/Execution/Collectives/BulkByteTransport.lean": "9bb5b8932adb191e19d1e7cf4ab23ea9da231abc0ce4cb87d8b46e361dfcdbcd",
@@ -267,6 +294,8 @@
     "Kernels/MoECombine/PreSatisfiabilityProof.lean": "cb6e7f0feb15b3a8db15bd84d21c2f9cc437c178240be46c3267099afaea3b2f",
     "Kernels/MoECombine/Proof.lean": "250b31863c2169b228174e67ef7fe654af85fce5ab6aebe1314a324e5545d1c8",
     "Kernels/MoECombine/Ptx.lean": "a2e59194c062a6084957ae008d04d6fd563498620c02fb229d7256cf609287cc",
+    "Kernels/MoECombine/RawTraceProof.lean": "0dba223f154a8e7907e15d4a79bdd07688715d577780ba5eccb11bc5f66a8831",
+    "Kernels/MoECombine/RawWriteProof.lean": "507419ac7611ebbbdced6b5649e71c0127b49e6f7ed41c0a67798faf1acc5541",
     "Kernels/MoECombine/ThreadDataProof.lean": "c9e400b356e8b4648748b4c15e2c88554af78772b57680731f783ded28b656a1",
     "Kernels/MoECombine/WitnessExecutionProof.lean": "f72b1129f92626e84dab1b356889a5c2bba9fd1cdd0f3b187de58e77e6219ada",
     "Kernels/MoECombine/WitnessMemoryProof.lean": "00f4891014473fa6b901725cdeedacece922289d7c0b271992966907853b1d63",
@@ -328,6 +357,8 @@
     "Kernels/MoEExperts/PreSatisfiabilityProof.lean": "0cb7d0e3f082d7b5142120af6b4cc20fca369f7ae64fce182da28669fbb39856",
     "Kernels/MoEExperts/Proof.lean": "d25dd7e77e1ae658ad8b76e7d8f97fb37ce7e4ef52c56cd71a9c0f461b7e310f",
     "Kernels/MoEExperts/Ptx.lean": "13e33519cfd44d6321657131b7f10986d85c3e49f48620de7888536afd39621f",
+    "Kernels/MoEExperts/RawTraceProof.lean": "9498e943fdb4494d1dd4223fc2b59c05f5972f16025390cdd6c57f952e778390",
+    "Kernels/MoEExperts/RawWriteProof.lean": "19c799522591290f9f81d9e66b88269ac3db4ca94db9f92a99a2e39a7be9c39e",
     "Kernels/MoEExperts/RouteChoiceProof.lean": "9820273bce69318eb5084e669754afafe9d74ce15eb6c33a2bd90682cb3d5119",
     "Kernels/MoEExperts/RouteDispatchProof.lean": "65d484f5c2f4992b8c7a22af7d4e8c3ebe278feba028baee9591e6df11e157b9",
     "Kernels/MoEExperts/RouteHeaderProof.lean": "a6e704b9ebf699149e6776897283286b6a268e027b5c57bd851e273081b5d16b",
@@ -359,8 +390,10 @@
     "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean": "103b136acea9bcbf49ea4bf4baa97419000a7e1987b495f73308efb7516f5532",
     "Kernels/MoEPipeline/HistoryObservationProof.lean": "b3bbd08e674229863ec8ac9ae76bb4b493b20aae7e98b2e5b131d8df0cc7e484",
     "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean": "c4b1b89b254649891f34adfd43c7176ed71f05b7585f19f8833665daa15aafc4",
+    "Kernels/MoEPipeline/HistoryReadSourceProof.lean": "16664524474839cbc6798a2fee2896b2050e64a7afd5bd73b18ce0d8778da415",
     "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean": "b13b78b9b756229eda8c46ca24c9492e9895fdcb4a895da121cd4e587a7b6400",
     "Kernels/MoEPipeline/HistoryResourcePlan.lean": "045d178b2c40b60764cda1642bb7fe655c6fb7c84fa2f5fad712f5d151f799c2",
+    "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean": "5d680811cec4563d0233920dbb600257c5b2c6db177d29ba2a12013a3e3b64ef",
     "Kernels/MoEPipeline/Proof.lean": "dd7a6bb066fe9b735f68296b15aad7d842388a0f57d8d75edc70dd2fb7ef581c",
     "Kernels/MoEPipeline/RoutingContractProof.lean": "504dfe07794299289602e957c674e2226dd56060f6396091bd0c4d1e939363e3",
     "Kernels/MoEPipeline/RoutingPreProof.lean": "7603b00245b4313dbc3985eb5b46dae224018473e66a0c44a404e5148699c7f0",
@@ -388,6 +421,7 @@
     "Kernels/MoERouting/ParameterValueProof.lean": "784590d89a45df3c9b1ff314d13fa72d7eb52f8a394104812ceb460a42b75866",
     "Kernels/MoERouting/Proof.lean": "4dc7e9cb926636af3fab76178d85ec2343dbf46118ee6d1d46b239d6b54995e7",
     "Kernels/MoERouting/Ptx.lean": "efb1b1a5cfbf65cab821c841f3b2f18fd428d2247d6cc8e19dc8d8867e666e84",
+    "Kernels/MoERouting/RawWriteProof.lean": "9eb1eb0a2ee125ae73555c0f0e58d9e57529da52e2f7b076b59fe131bc17a481",
     "Kernels/MoERouting/RunProof.lean": "a9ed44f207186988faf577429203f5176b6656882e59aaad5d2aa57dbd382e5f",
     "Kernels/MoERouting/SecondScoreProof.lean": "02eac893a9edb3078bef46e024b59bf4ddae7b35363bceb1011ce9bd1067e443",
     "Kernels/MoERouting/StoreProof.lean": "5d280c7c0be552b68a2ab621ebcea60f8ee52dd84d5742c0096c514f1e5f6773",
@@ -400,7 +434,7 @@
     "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181"
   },
   "all_project_sources_checked": true,
-  "project_modules": 1562,
+  "project_modules": 1569,
   "project_theorem_axiom_audit_passed": true,
   "allowed_axioms": [
     "propext",

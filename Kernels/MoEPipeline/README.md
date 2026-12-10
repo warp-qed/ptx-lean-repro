@@ -23,6 +23,8 @@
 | [HistoryResourceAdmissionProof.lean](HistoryResourceAdmissionProof.lean) | 从实际布局、事件和输入交接推导全部七项 SourceAdmitted，再由原 Config.Valid 推出统一流上下文 Admitted；不假定局部 Consistent。 |
 | [HistoryMemoryRegimeProof.lean](HistoryMemoryRegimeProof.lean) | 从实际解释器推导 generic proxy、对齐的 global32 访问、持久写入区域及参数区无竞争；不预设 Oracle 或内存法则。 |
 | [HistoryObserverOrderingProof.lean](HistoryObserverOrderingProof.lean) | 建立真实线程/启动控制路径及 Observer 与同一、较早和较晚阶段写入的逐字节 cause；不对 cause 取传递闭包。 |
+| [HistoryReadSourceProof.lean](HistoryReadSourceProof.lean) | 同一公共候选上的实际 Observer 读取、未来写源排除及完成后陈旧 W0 读源排除。 |
+| [HistoryWriteRegionsProof.lean](HistoryWriteRegionsProof.lean) | 从原配置推导三个实际阶段的写入区域，证明只读输入无写入、无 taint，且任意阶段的实际读值等于流入口 W0。 |
 | [HistoryMemoryRaceProof.lean](HistoryMemoryRaceProof.lean) | 推导整个实际共享图的原 noMixedSizeRace 保护，并在同一 CandidateConstraints 见证上启用原内存法则。 |
 | [HistoryObservationProof.lean](HistoryObservationProof.lean) | 证明统一流导出的每个 arena 字节等于实际终端映像，并保持原 FinalSpec；此对应不代替共同历史正确性。 |
 | [HandoffRulesProof.lean](HandoffRulesProof.lean) | 证明阶段间实际内存交接所需的性质。 |
@@ -115,6 +117,8 @@ Oracle 的数值和性质由各阶段原证明从统一内存/协议约束推导
 
 Observer 与任意阶段实际写入的顺序已在同一共享图上推导，覆盖非相邻阶段及无输出元素的中间阶段。由此和实际对齐 global32 访问、参数区无写入，已证明整个共享图的原 noMixedSizeRace，并从同一 CandidateConstraints 启用原内存法则；保护未加入 Pre。
 
-仍需完成跨阶段读值/taint 推导，构造共同 rf/co/sc/匹配，证明同一候选的全部22项、Complete、原 Pre 下输出与逐 Pre 非空洞性；共同历史最终证书数为0。真实 allocator/relocation 的原生来源及可变 global tensor-map 跨启动缓存历史仍未认证。
+分数、token 和权重区已由实际写入区域证明为只读；同一共同见证上的原来源/值法则因而推出它们在任意阶段的实际读值等于流入口真实 W0。较早 Observer 不能选择未来写入为读源，写入完成后的 Observer 也不能选择陈旧 W0。
+
+仍需完成路由区和专家输出区的跨阶段读值、写者唯一性及相应 taint 推导，构造共同 rf/co/sc/匹配，证明同一候选的全部22项、Complete、原 Pre 下输出与逐 Pre 非空洞性；共同历史最终证书数为0。真实 allocator/relocation 的原生来源及可变 global tensor-map 跨启动缓存历史仍未认证。
 
 数值沿用精确实数抽象。作者源码身份、完整论文/ISA 语义、真实 ABI、编译器和硬件行为包含关系仍未认证。所有 MoE 族特化内容留在各自目录和本组合目录，不进入 Common。

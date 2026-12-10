@@ -2846,11 +2846,13 @@
         "Kernels/MoEPipeline/HistoryObservationProof.lean",
         "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean",
         "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean",
-        "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean"
+        "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
+        "Kernels/MoEPipeline/HistoryReadSourceProof.lean",
+        "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean"
       ],
-      "implementation": "actual_arena_SourceAdmitted_context_admission_terminal_Observer_and_global_noMixed_enabled_laws",
+      "implementation": "actual_SourceAdmitted_Observer_global_noMixed_enabled_laws_write_regions_and_readonly_W0",
       "connected_to_event_graph": true,
-      "connected_to_consistent": "Actual stream source/capability admission and original guarded memory laws enabled on SAME existing candidate witness;construction of a global witness pending",
+      "connected_to_consistent": "Actual stream admission,original guarded memory laws and readonly incoming-W0 values on SAME candidate witness;construction of a global witness and produced-value/unique-writer reasoning pending",
       "lean_build_passed": true,
       "semantic_review": "Actual source and global memory applicability derivations verified;no full paper/hardware correspondence",
       "known_limitations": [
@@ -2868,9 +2870,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "actual_moe_shared_memory_guard_to_values_and_witness",
+  "development_phase": "actual_moe_produced_values_unique_writers_and_common_witness",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
+  "checked_at_utc": "2026-12-10T15:20:27.138022+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -2987,14 +2989,16 @@
   },
   "actual_moe_history_admission": {
     "checked": true,
-    "checked_at_utc": "2026-12-10T14:53:57.807474+00:00",
+    "checked_at_utc": "2026-12-10T15:20:27.138022+00:00",
     "entries": [
       "Kernels/MoEPipeline/HistoryResourcePlan.lean",
       "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean",
       "Kernels/MoEPipeline/HistoryObservationProof.lean",
       "Kernels/MoEPipeline/HistoryMemoryRegimeProof.lean",
       "Kernels/MoEPipeline/HistoryObserverOrderingProof.lean",
-      "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean"
+      "Kernels/MoEPipeline/HistoryMemoryRaceProof.lean",
+      "Kernels/MoEPipeline/HistoryReadSourceProof.lean",
+      "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean"
     ],
     "actual_three_stage_trace_and_nine_buffer_arena": true,
     "seven_SourceAdmitted_obligations_derived_from_actual_layouts_and_handoffs": true,
@@ -3014,6 +3018,31 @@
     "actual_arena_byte_Observer_terminal_correspondence": true,
     "original_FinalSpec_preserved_by_representation": true,
     "DirectHandoffs_scope": "Original fixed-layout stream interface only;general stream InputFraming unchanged",
+    "raw_control_and_write_access_recovered_without_local_Consistent_or_data_Pre": true,
+    "static_address_facts_are_original_Pre_fields_derived_from_Config_Valid": true,
+    "actual_per_stage_write_regions_derived": {
+      "routing": [
+        2
+      ],
+      "experts": [
+        7,
+        8
+      ],
+      "combine": [
+        9
+      ]
+    },
+    "readonly_input_allocations": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "readonly_input_unwritten_and_untainted_derived": true,
+    "readonly_input_value_equals_actual_incoming_W0_for_any_stage": true,
+    "prior_Observer_future_source_and_completed_Observer_stale_W0_rejected_by_original_laws": true,
+    "complete_actual_snapshot_incoming_profile_and_candidate_provenance": true,
     "global_noMixedSizeRace_derived_for_every_common_witness": true,
     "original_noMixed_guard_not_added_to_Pre": true,
     "generic_aligned_global32_and_private_writer_exclusion_derived": true,
