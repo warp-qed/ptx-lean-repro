@@ -33,6 +33,7 @@
         "Common.Proof.Execution.State.TensorMapReplaceEventRules",
         "Tests.Frontend.TensorMapReplace",
         "Common.Proof.Correspondence.ShuffleProtocolCorrespondence",
+        "Common.Proof.Correspondence.ShuffleRendezvousRules",
         "Common.Proof.Correspondence.FullCTABarrierCorrespondence",
         "Common.Proof.Correspondence.BulkElementSpecification",
         "Kernels.TwoThreadAdd.NativeAllocationProof",
@@ -1677,7 +1678,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "941cfa5d01f1c199a96b080dd4a5c4ac8053191a1de03449340d86731ca6bc4b",
+      "source_sha256": "524c16814a04384923f1d950683b2330a470d9d1f3c3542cacddc7f9d0c36da8",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3577,6 +3578,16 @@
         "Common.Proof.Correspondence.ShuffleSpecification"
       ],
       "source_sha256": "bc7e6d1ff8836d98eed9f4920cfd3f33aa4cfabca8afd66dfe65ceaa6a7efbfe",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.ShuffleRendezvousRules",
+      "path": "Common/Proof/Correspondence/ShuffleRendezvousRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.ShuffleProtocolCorrespondence"
+      ],
+      "source_sha256": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

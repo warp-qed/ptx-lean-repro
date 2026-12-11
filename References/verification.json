@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_split_weak_descriptor_update",
-  "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
-  "scope": "Current1811-module full project axiom Audit plus24 actual source-export/Lean decoder fixtures and checker diagnostics freshly replayed at2954 and reused only after complete current import-closure and source-input identity checks. The common runtime is byte-identical to verified2954;new BUG0001 and aggregate source changes receive current affected compilation and full project axiom Audit. Common weak tensor-map replacement emits distinct full128B weak load/store events with source phases0/1,one Oracle query and no atomic guarantee. Actual producer/consumer operational source proofs,real publication,all existing protocols and SAME22/source/resource/input Consistent+Complete joint nonvacuity migrated. Actual original10 Kernel universal correctness,per-Pre SAME-candidate joint nonvacuity,PreSAT,MoE and native entry certificates checked under this changed common runtime;their PTX/Pre/Post unchanged. Actual old-object read rejects the later write source under original CandidateConstraints and original noMixed applicability;arbitrary-candidate noMixed/untaint/budget/freshness NOT established. Merged current main CUTLASS BUG0001/BUG0007/BUG0024/BUG0065 preserved. Positive artifact reuse requires exact transitive source identity. Not current whole-entry cold replay,native opaque encoding,full paper/ISA or hardware certification.",
+  "status": "passed_current_source_verification",
+  "checked_at_utc": "2026-12-11T18:03:19.313403+00:00",
+  "scope": "Current1812-module project axiom Audit with exact-source positive artifact reuse. New shuffle proof leaf checked at2957 and loaded into complete Audit2958. All other Lean source bytes,common runtime,Frontend,original10 Kernel PTX/Pre/Post,MoE,native certificates,CUTLASS,22 consistency fields and asynchronous semantics remain unchanged from published c6d29b0. Derived actual unique qualified member peer,exclusive earlier-generation exit exemption,and independently selected source input from existing rules. SAME unified witness in single and stream protocol views;no extra Oracle/output assumptions. Does not establish legacy SM convergence,active-mask scheduling,full paper/ISA inclusion or complete model certification. Actual24 source fixtures and17 checker diagnostics reuse is justified by identical complete198-module backend closure and full fixture/checker/source input identity. Not current whole-entry cold replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1811,
-    "project_theorems_axiom_audited": 34320,
+    "project_modules": 1812,
+    "project_theorems_axiom_audited": 34328,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,24 +18,9 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "cutlass/Bug0001CpAsyncScale/BuggyPtx.lean",
-      "cutlass/Bug0001CpAsyncScale/FixedPtx.lean",
-      "cutlass/Bug0001CpAsyncScale/Kernel.lean",
-      "cutlass/Bug0001CpAsyncScale/SourceProof.lean",
-      "cutlass/Bug0001CpAsyncScale/StepRules.lean",
-      "cutlass/Bug0001CpAsyncScale/TraceProof.lean",
-      "cutlass/Bug0001CpAsyncScale/CorrectnessProof.lean",
-      "cutlass/Bug0001CpAsyncScale/WitnessBase.lean",
-      "cutlass/Bug0001CpAsyncScale/WitnessSetup.lean",
-      "cutlass/Bug0001CpAsyncScale/WitnessOrder.lean",
-      "cutlass/Bug0001CpAsyncScale/WitnessMemory.lean",
-      "cutlass/Bug0001CpAsyncScale/WitnessProof.lean",
-      "cutlass/Bug0001CpAsyncScale/Proof.lean",
-      "cutlass/Bug0001CpAsyncScale/Certificate.lean",
-      "cutlass.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1795,
+    "verified_exact_source_modules_reused": 1811,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -52,7 +37,7 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "Actual17 checker/report and23 source-export/decode fixtures passed in the cold baseline. Current checker/parser/fixture sources identical;no additional suite replay in this metadata-only phase. Navigation-purpose-only generator checked separately.",
+    "scope": "24 actual source-export/decode fixtures and17 checker diagnostics freshly passed at2954 after the current runtime change. Reused here only after complete198-module backend closure and full actual test/exporter/checker/PTX source identity comparison;no executable suite replay in this proof-only phase.",
     "checker_and_report_regressions": 17,
     "baseline_full_executable_suites_passed": true
   },
@@ -92,7 +77,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
-    "Audit.lean": "941cfa5d01f1c199a96b080dd4a5c4ac8053191a1de03449340d86731ca6bc4b",
+    "Audit.lean": "524c16814a04384923f1d950683b2330a470d9d1f3c3542cacddc7f9d0c36da8",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1568,6 +1553,7 @@
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
     "Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean": "2b13616d3af80b45cf3c22f44b9da5611af174c2be80a5cb52fe0aaad3b38d55",
     "Common/Proof/Correspondence/CommunicationOperationSpecification.lean": "8266acbe9516e508923fcf80a98f2abae9d52e769f0243fac0a4286429a80acf",
+    "Common/Proof/Correspondence/ShuffleRendezvousRules.lean": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
     "Common/Proof/Correspondence/AtomicityAxiomSpecification.lean": "fa07227a0263b06f6ae2e2b6d1a16b49d5d30fc8a339f5188bea317a5854166a",
     "Common/Proof/Correspondence/AtomicityAxiomCorrespondence.lean": "9fef9f16bd7a2cda88f4956a6dac05dbde7f2bf3a9e4c4406d33dac0dfdb3b64",
     "Common/Proof/Correspondence/LdMatrixSpecification.lean": "d98ecc9b48110bb5aebb2e6f9da51049ed020f12e4373f100b63312ff467ee0c",
@@ -2374,7 +2360,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "568b4cc3fd66a4265fea90d367338817bbe41f35ad64ff983326f3c6fb3dcdd0",
+  "check_log_sha256": "7a3673feea3daba7406e5f3de684b4d30ebb88ae31db4597cddfda70079020ad",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2544,7 +2530,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2955,
+    "current_Audit_stage": 2958,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -2561,5 +2547,14 @@
     "freshly_replayed_after_Audit2954": true,
     "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
     "no_old_backend_reuse_after_runtime_change": true
+  },
+  "shuffle_member_communication": {
+    "record": "References/shuffle-protocol-check.json",
+    "member_peer_existence_and_uniqueness": true,
+    "peer_and_exit_exemption_exclusive": true,
+    "selected_source_actual_input": true,
+    "same_unified_single_stream_witness": true,
+    "legacy_architecture_convergence_certified": false,
+    "runtime_or_consistency_fields_changed": false
   }
 }

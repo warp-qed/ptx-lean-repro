@@ -3,16 +3,22 @@
   "checked": true,
   "entries": [
     "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean",
-    "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean"
+    "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
+    "Common/Proof/Correspondence/ShuffleRendezvousRules.lean"
   ],
-  "scope": "Directactualshuffle events,bitmask membership,samewarp,strict earlier-generation actualexit exemption,and sixretained matching fields. SourceLane uses independent checkedPTX integer selection;rules_iff fullbidirectional for everymode/lane/32bitcontrol. Onlymode/membermask uniformity;offset/clamp/input remainlane-local. SAME22 single/stream actualgraph/protocolview witness bridge. Not architecture convergence,samestaticinstruction/scheduling,UBfreedom or fullISA/hardware certification. Runtime/PTX/Pre/Post/22/async unchanged.",
+  "scope": "Actual shuffle event/ISA selection correspondence and derived quantified member communication: readiness constructs a unique actual same-thread/generation peer with matching mode/membermask when not logically exit-exempt. Real same-generation peer and strict earlier-generation exemption are exclusive. Independently selected member source yields equality to that constructed actual event input without assuming a peer or correct Oracle answer. All four modes,lanes and32-bit controls. SAME22 single/stream witness. No runtime,Pre/Post or async change. Legacy SM convergence/active-mask/static-instruction scheduling and full ISA/hardware inclusion remain uncertified.",
   "conclusions": {
     "actual_event": "PTX.Model.PaperShuffle.event_view",
     "independent_ISA_source": "PTX.Model.PaperShuffle.source_iff",
     "actual_exit_exemption": "PTX.Model.PaperShuffle.exemption_iff",
     "all_six_matching_fields_iff": "PTX.Model.PaperShuffle.rules_iff",
     "SAME22_candidate": "PTX.Model.CandidateConstraints.paper_shuffle",
-    "SAME_consistent_witness": "PTX.Model.Consistent.paper_shuffle"
+    "SAME_consistent_witness": "PTX.Model.Consistent.paper_shuffle",
+    "unique_actual_member_peer": "PTX.Model.PaperShuffle.FullRules.member_peer",
+    "exclusive_peer_or_exit": "PTX.Model.PaperShuffle.FullRules.member_rendezvous",
+    "selected_actual_source_input": "PTX.Model.PaperShuffle.FullRules.selected_member_input",
+    "SAME22_member_communication": "PTX.Model.CandidateConstraints.shuffle_member_communication",
+    "SAME_consistent_member_communication": "PTX.Model.Consistent.shuffle_member_communication"
   },
   "all_modes_and_32bit_controls": true,
   "cross_lane_offset_or_clamp_equality_required": false,
@@ -127,8 +133,18 @@
     "Common/PTX/Syntax/WgmmaTypes.lean": "71c48bfee92d44ea264c2470e5dbefce42d2843224faeab658c607cbe6d20b3d",
     "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean": "592be135949b73d91ca032004da2d17f8804023d2cc33ae5bed4dd85333ca53c",
     "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean": "bc7e6d1ff8836d98eed9f4920cfd3f33aa4cfabca8afd66dfe65ceaa6a7efbfe",
+    "Common/Proof/Correspondence/ShuffleRendezvousRules.lean": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
     "Common/Proof/Correspondence/ShuffleSpecification.lean": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd"
   },
-  "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
-  "current_source_check": "Current1811-module full project axiom Audit plus24 actual source-export/Lean decoder fixtures and checker diagnostics freshly replayed at2954 and reused only after complete current import-closure and source-input identity checks. The common runtime is byte-identical to verified2954;new BUG0001 and aggregate source changes receive current affected compilation and full project axiom Audit. Common weak tensor-map replacement emits distinct full128B weak load/store events with source phases0/1,one Oracle query and no atomic guarantee. Actual producer/consumer operational source proofs,real publication,all existing protocols and SAME22/source/resource/input Consistent+Complete joint nonvacuity migrated. Actual original10 Kernel universal correctness,per-Pre SAME-candidate joint nonvacuity,PreSAT,MoE and native entry certificates checked under this changed common runtime;their PTX/Pre/Post unchanged. Actual old-object read rejects the later write source under original CandidateConstraints and original noMixed applicability;arbitrary-candidate noMixed/untaint/budget/freshness NOT established. Merged current main CUTLASS BUG0001/BUG0007/BUG0024/BUG0065 preserved. Positive artifact reuse requires exact transitive source identity. Not current whole-entry cold replay,native opaque encoding,full paper/ISA or hardware certification."
+  "checked_at_utc": "2026-12-11T18:03:19.313403+00:00",
+  "current_source_check": "Current1812-module project axiom Audit with exact-source positive artifact reuse. New shuffle proof leaf checked at2957 and loaded into complete Audit2958. All other Lean source bytes,common runtime,Frontend,original10 Kernel PTX/Pre/Post,MoE,native certificates,CUTLASS,22 consistency fields and asynchronous semantics remain unchanged from published c6d29b0. Derived actual unique qualified member peer,exclusive earlier-generation exit exemption,and independently selected source input from existing rules. SAME unified witness in single and stream protocol views;no extra Oracle/output assumptions. Does not establish legacy SM convergence,active-mask scheduling,full paper/ISA inclusion or complete model certification. Actual24 source fixtures and17 checker diagnostics reuse is justified by identical complete198-module backend closure and full fixture/checker/source input identity. Not current whole-entry cold replay.",
+  "member_communication": {
+    "record": "References/shuffle-protocol-check.json",
+    "member_peer_existence_and_uniqueness": true,
+    "peer_and_exit_exemption_exclusive": true,
+    "selected_source_actual_input": true,
+    "same_unified_single_stream_witness": true,
+    "legacy_architecture_convergence_certified": false,
+    "runtime_or_consistency_fields_changed": false
+  }
 }

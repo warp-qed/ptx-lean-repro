@@ -11,6 +11,7 @@
 | [ShuffleSpecification](../Common/Proof/Correspondence/ShuffleSpecification.lean) | 按规范另写不限宽整数候选lane与谓词，证明原有限lane检查等价，并连接实际谓词写入及同一CandidateConstraints见证。 |
 | [ShuffleProtocolSpecification](../Common/Proof/Correspondence/ShuffleProtocolSpecification.lean) | 直接实际事件、mask/warp、退出豁免、完整匹配字段和独立 ISA 源 lane 的表达。 |
 | [ShuffleProtocolCorrespondence](../Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean) | 双向核对所有原匹配字段，并连接 single/stream 同一个 CandidateConstraints 见证。 |
+| [ShuffleRendezvousRules](../Common/Proof/Correspondence/ShuffleRendezvousRules.lean) | 从成员就绪、限定符一致及唯一性构造真实 peer，证明它与退出豁免互斥，并连接所选源 lane 的实际输入。 |
 | [shuffle-protocol-check.json](../References/shuffle-protocol-check.json) | 上述协议比较、源码闭包与量化/认证边界的检查记录。 |
 | [Audit](../Audit.lean) | 将以上派生证明纳入当前项目源码及公理检查。 |
 
@@ -37,4 +38,20 @@ shfl.sync不因此增加内存SW或proxy顺序。非成员或不活动来源没�
 
 `CandidateConstraints.paper_shuffle` 和 `Consistent.paper_shuffle` 保留原全部22项、同一个 witness.shuffles generation map 和实际公共图。single 使用本次启动图，stream 使用同一共同图的每启动协议投影，没有为各阶段另选候选。当前源码及公理检查范围见 validation.json。
 
-这是当前已表示 shuffle 匹配模型与直接事件/ISA 选值表达的比较。完整目标架构收敛、同一静态指令/调度的 ISA 对应和 UB-freedom 仍未认证；本比较不增加 memory SW，不改变执行、Pre/PTX/Post 或异步协议。
+这是当前已表示 shuffle 匹配模型与直接事件/ISA 选值表达的比较。完整目标架构收敛及调度的 ISA 对应和 UB-freedom 仍未认证；本比较不增加 memory SW，不改变执行、Pre/PTX/Post 或异步协议。
+
+## 从参与条件到真实来源
+
+只知道“若两个事件已经匹配，输出等于来源输入”还不够：需要先证明要求参与的线程确实有对应事件。`FullRules.member_peer` 将现有三项规则串起来：ready 给出成员的同代事件或退出豁免，qualifiers 给出 mode/member mask 一致，uniqueLane 排除同一线程在这一代有第二个事件。结论量化任意真实接收事件和任意已启动、同 warp、在掩码内且未获退出豁免的成员，不预先指定来源事件编号。
+
+`QualifiedPeer` 只是证明侧对这个真实来源的描述：它必须出现在图中，线程和 generation 必须正确，mode/member mask 必须与接收事件相同。它不固定 offset、clamp、输入值或 Oracle 答案。`member_rendezvous` 进一步证明“唯一真实 peer”与“退出豁免且无 peer”互斥。原因是退出豁免要求该线程的全部 shuffle 严格早于当前代；不能仅凭完整执行最终含有 threadExit，就把一个同代参与者当成已退出。
+
+若这个成员的 lane 等于独立 ISA 公式的 `SourceLane`，`selected_member_input` 在已构造的实际 peer 上使用值规则，得到接收事件的 output 等于 peer 的 input。这里不再把 peer 存在或输出正确作为额外前提。对获退出豁免、非成员或未提供真实来源的情况，不推出该值等式。
+
+`CandidateConstraints.shuffle_member_communication` 和 `Consistent.shuffle_member_communication` 将这个推导接入同一个统一见证；单启动使用原图，顺序启动使用原共同图的逐启动协议视图。它们没有增加第23项约束，也没有修改执行器或 Kernel 规约。
+
+## 尚未覆盖的架构收敛条件
+
+固定 PTX 规范对 sm_6x 及以下另外要求掩码内线程在同一条 shfl.sync 上收敛执行，并限制执行时的活动线程。现有 generation、真实事件和退出豁免不构成活动掩码或 SIMT 调度证明；上面的唯一 peer 结论不能填补这一缺口。源前端目前检查 PTX 版本与最小 SM，但没有完整的旧架构收敛准入或语义对应证明。
+
+这项待完成义务不能改写成所有目标都要求相同静态 PC，也不能用收紧 Kernel Pre 或固定 Oracle 绕过。当前验证只证明已表示协议的参与和值关系；完整架构对应仍保持未认证。

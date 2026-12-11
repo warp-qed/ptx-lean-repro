@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1811,
-  "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "Current complete import closure includes actual split weak descriptor update,SAME22 joint history,the original10 Kernel/MoE/native certificates,and merged CUTLASS BUG0001/BUG0024",
-  "executable_source_changes": "This phase changes the actual common replacement evaluator to distinct full128B weak read/write events and migrates the SAME22 shared history;source phases0/1 supply internal po. Stream admission,22fields,original Kernel PTX/Pre/Post and all prior async operation semantics remain unchanged. The earlier descriptor updater remains part of the runtime;current tree differs from frozen cold baseline.",
+  "current_project_modules": 1812,
+  "existing_lean_sources_unchanged_except_Audit_imports": true,
+  "Audit_change": "Added derived shuffle member/actual-source proof leaf;existing model,Kernel,CUTLASS,source/native certificates remain in full axiom Audit",
+  "executable_source_changes": "No executable Lean source changed in this phase. Existing runtime still differs from1676-module frozen cold baseline;new proof does not change that boundary.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34320,
-  "current_Audit_log_sha256": "568b4cc3fd66a4265fea90d367338817bbe41f35ad64ff983326f3c6fb3dcdd0",
+  "current_theorem_declarations_axiom_audited": 34328,
+  "current_Audit_log_sha256": "7a3673feea3daba7406e5f3de684b4d30ebb88ae31db4597cddfda70079020ad",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1811-module full project axiom Audit plus24 actual source-export/Lean decoder fixtures and checker diagnostics freshly replayed at2954 and reused only after complete current import-closure and source-input identity checks. The common runtime is byte-identical to verified2954;new BUG0001 and aggregate source changes receive current affected compilation and full project axiom Audit. Common weak tensor-map replacement emits distinct full128B weak load/store events with source phases0/1,one Oracle query and no atomic guarantee. Actual producer/consumer operational source proofs,real publication,all existing protocols and SAME22/source/resource/input Consistent+Complete joint nonvacuity migrated. Actual original10 Kernel universal correctness,per-Pre SAME-candidate joint nonvacuity,PreSAT,MoE and native entry certificates checked under this changed common runtime;their PTX/Pre/Post unchanged. Actual old-object read rejects the later write source under original CandidateConstraints and original noMixed applicability;arbitrary-candidate noMixed/untaint/budget/freshness NOT established. Merged current main CUTLASS BUG0001/BUG0007/BUG0024/BUG0065 preserved. Positive artifact reuse requires exact transitive source identity. Not current whole-entry cold replay,native opaque encoding,full paper/ISA or hardware certification.",
-  "current_comparison_base_commit": "91607f9618a042de126b3bdfb86a936f39ed08bf",
+  "scope": "Current1812-module project axiom Audit with exact-source positive artifact reuse. New shuffle proof leaf checked at2957 and loaded into complete Audit2958. All other Lean source bytes,common runtime,Frontend,original10 Kernel PTX/Pre/Post,MoE,native certificates,CUTLASS,22 consistency fields and asynchronous semantics remain unchanged from published c6d29b0. Derived actual unique qualified member peer,exclusive earlier-generation exit exemption,and independently selected source input from existing rules. SAME unified witness in single and stream protocol views;no extra Oracle/output assumptions. Does not establish legacy SM convergence,active-mask scheduling,full paper/ISA inclusion or complete model certification. Actual24 source fixtures and17 checker diagnostics reuse is justified by identical complete198-module backend closure and full fixture/checker/source input identity. Not current whole-entry cold replay.",
+  "current_comparison_base_commit": "c6d29b065fa51c1b3decb1de670e1b982d7be952",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "509ecf10282601efff7c407511e46614278cc6d6cb9742023069c4183be81fe8",
+  "current_source_manifest_sha256": "2da585854b5588f7e08005e919d0f1d7979b17baf1742e887afd38ff7376583e",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2955,
+    "current_Audit_stage": 2958,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -95,5 +95,14 @@
     "freshly_replayed_after_Audit2954": true,
     "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
     "no_old_backend_reuse_after_runtime_change": true
+  },
+  "shuffle_member_communication": {
+    "record": "References/shuffle-protocol-check.json",
+    "member_peer_existence_and_uniqueness": true,
+    "peer_and_exit_exemption_exclusive": true,
+    "selected_source_actual_input": true,
+    "same_unified_single_stream_witness": true,
+    "legacy_architecture_convergence_certified": false,
+    "runtime_or_consistency_fields_changed": false
   }
 }
