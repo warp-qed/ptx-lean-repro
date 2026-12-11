@@ -1,12 +1,12 @@
 {
   "schema_version": 7,
   "host": "hina",
-  "status": "development_split_weak_update_merged_bug0001_pending_integration",
+  "status": "passed_current_split_weak_descriptor_update",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "current_kernel_certificates_pending": true,
-  "whole_project_revalidation_pending": true,
-  "current_tree_revalidation_pending": true,
+  "current_kernel_certificates_pending": false,
+  "whole_project_revalidation_pending": false,
+  "current_tree_revalidation_pending": false,
   "unified_kernel_certificates": {
     "TwoThreadAdd": {
       "model": "Kernels/TwoThreadAdd/Kernel.lean",
@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
-  "checked_scope": "Current1797-module full project axiom Audit plus24 actual source-export/Lean decoder fixtures and checker diagnostics FRESHLY replayed after the SAME source-exact Audit. Common weak tensor-map replacement emits distinct full128B weak load/store events with source phases0/1,one Oracle query and no atomic guarantee. Actual producer/consumer operational source proofs,real publication,all existing protocols and SAME22/source/resource/input Consistent+Complete joint nonvacuity migrated. Actual original10 Kernel universal correctness,per-Pre SAME-candidate joint nonvacuity,PreSAT,MoE and native entry certificates checked under this changed common runtime;their PTX/Pre/Post unchanged. Actual old-object read rejects the later write source under original CandidateConstraints and original noMixed applicability;arbitrary-candidate noMixed/untaint/budget/freshness NOT established. Merged CUTLASS BUG0024 preserved. Positive artifact reuse requires exact transitive source identity. Not current whole-entry cold replay,native opaque encoding,full paper/ISA or hardware certification.",
+  "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
+  "checked_scope": "Current1811-module full project axiom Audit plus24 actual source-export/Lean decoder fixtures and checker diagnostics freshly replayed at2954 and reused only after complete current import-closure and source-input identity checks. The common runtime is byte-identical to verified2954;new BUG0001 and aggregate source changes receive current affected compilation and full project axiom Audit. Common weak tensor-map replacement emits distinct full128B weak load/store events with source phases0/1,one Oracle query and no atomic guarantee. Actual producer/consumer operational source proofs,real publication,all existing protocols and SAME22/source/resource/input Consistent+Complete joint nonvacuity migrated. Actual original10 Kernel universal correctness,per-Pre SAME-candidate joint nonvacuity,PreSAT,MoE and native entry certificates checked under this changed common runtime;their PTX/Pre/Post unchanged. Actual old-object read rejects the later write source under original CandidateConstraints and original noMixed applicability;arbitrary-candidate noMixed/untaint/budget/freshness NOT established. Merged current main CUTLASS BUG0001/BUG0007/BUG0024/BUG0065 preserved. Positive artifact reuse requires exact transitive source identity. Not current whole-entry cold replay,native opaque encoding,full paper/ISA or hardware certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -412,8 +412,8 @@
   },
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
-    "cutlass.lean": "18dd7998a7b319e783e3f3090f89fef4890fd78c79886791d957816c1776a44e",
-    "Audit.lean": "8d59d6245d2dd9e1a8c5601841accbb8335a1b9b4a1a2cd60e160420d5ff7d2a",
+    "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
+    "Audit.lean": "941cfa5d01f1c199a96b080dd4a5c4ac8053191a1de03449340d86731ca6bc4b",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -449,6 +449,20 @@
     "cutlass/Bug0007CtaReduce/SourceProof.lean": "63c62fa51a0318116bb632e710243fa5ebba120a3afe563a07345d55063f40cf",
     "cutlass/Bug0007CtaReduce/BuggyTraceProof.lean": "c10c000be67ef5dba2f4eb99cb4ffbba781a5a569561bd4522745ac02e473418",
     "cutlass/Bug0007CtaReduce/Kernel.lean": "84bce1b7e0efe8bbb58c863d335d72d1d6bf56fa3b067ba896cc303500c5fbe6",
+    "cutlass/Bug0001CpAsyncScale/Certificate.lean": "98e8f3eb3988109d907cadef7563893aa61705a71a35f1c38c9acb74d643178e",
+    "cutlass/Bug0001CpAsyncScale/WitnessBase.lean": "87e17f3f6f0df7c7d2eed8ffa518dd3250494a0829dad40f25e6c8a56abef577",
+    "cutlass/Bug0001CpAsyncScale/FixedPtx.lean": "cb72d355635f17d8f49c723e0bde955981f7a19386cc494b6eafc527fdc804a5",
+    "cutlass/Bug0001CpAsyncScale/BuggyPtx.lean": "0f30dd6dd19353f0ca5df6a3d1252ae7bc3821599e751a8e2e5d5a9c07a19151",
+    "cutlass/Bug0001CpAsyncScale/Proof.lean": "d43c0359aadb7a63b3e3e03f4eca84e4c28a0df5b3bbf9a042388bb3d3b89532",
+    "cutlass/Bug0001CpAsyncScale/CorrectnessProof.lean": "0426f7ad28461d81d6fbec6fb71ea45d1eb634621651c7e4a57c3a8f54827fc2",
+    "cutlass/Bug0001CpAsyncScale/WitnessMemory.lean": "dca81ae5675ae1453c0a6ede93ae5ec21dd5a10fe6aa861eeb12d182a78d002c",
+    "cutlass/Bug0001CpAsyncScale/WitnessProof.lean": "86b0dd8b6f97df87067e19caa905f6ba48e665b74d29a41a7a6aa4231c5bebd7",
+    "cutlass/Bug0001CpAsyncScale/WitnessOrder.lean": "496f1efab8c2df0fb76e13a80037c32e07a022444c89bdfe7aad1d8f7396f98e",
+    "cutlass/Bug0001CpAsyncScale/TraceProof.lean": "ebae61316e1876d15450981c62086c779af609657969aa10c13ff67418f05f2a",
+    "cutlass/Bug0001CpAsyncScale/StepRules.lean": "eb71a31b5b4de78cb1b520312cfbb5327c050163193e7ebdfa9120b9d2a89dd8",
+    "cutlass/Bug0001CpAsyncScale/SourceProof.lean": "2b0340d19d5d0a452227ef5440882408753d9f12ff36acae96a1ed3b51db628a",
+    "cutlass/Bug0001CpAsyncScale/WitnessSetup.lean": "ed08e88c73e194e2049b8be22f571f571a4fb8be5f52c80ea2e12e5cf6f80b6d",
+    "cutlass/Bug0001CpAsyncScale/Kernel.lean": "824a55791c3ba4ee574bbc89cb2b4585639c23727b58d386da89b854dc3d82bb",
     "cutlass/Bug0024RmsNormOffset/Certificate.lean": "64186e11dfcdf58404bbbe25069c1cf4ec014671937093c33b476cea85191380",
     "cutlass/Bug0024RmsNormOffset/WitnessBase.lean": "4130ca5f01c7000d3346e70db8d6cd6c5d34ca024197c10eddac8e837a63bf57",
     "cutlass/Bug0024RmsNormOffset/FixedPtx.lean": "323ff9ac591c76a1386bc15b5d5f644a3fab80aa127e5799cbbdf1f9fb8241c4",
@@ -2209,7 +2223,7 @@
     "Common/PTX/MemoryModel/Relations/Communication.lean": "962dd2eeb03f165cedfea9bce3410fdd778bcc1c220cb67ce2aba8dfae9af310",
     "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean": "ac74f2d748b00b5b659d73627c7ad4cfe3e64f5aeca170151827811e2dd995cb"
   },
-  "project_theorems_axiom_audited": 33324,
+  "project_theorems_axiom_audited": 34320,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2269,7 +2283,7 @@
     "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TensorMapHistory/consumer.ptx": "c44a122653f6644d135a9cfa4cbfe3f45d21ac3f5eefc01fe54a5323182bf0b7"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2308,7 +2322,7 @@
     "actual_driver_allocator_abi_certified": false,
     "ieee_arithmetic_certified": false
   },
-  "native_input_certificates_revalidation_pending": true,
+  "native_input_certificates_revalidation_pending": false,
   "scalarmatmul_native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2689,7 +2703,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "258423daf3a536fa287669770b75a973dbd761ecec6ec255d966ee4f6687c55d",
+  "check_log_sha256": "568b4cc3fd66a4265fea90d367338817bbe41f35ad64ff983326f3c6fb3dcdd0",
   "errors": [],
   "cold_unified_workflow": {
     "status": "passed_actual_complete_public_entry_on_verified_baseline",
@@ -2893,7 +2907,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2954,
+    "current_Audit_stage": 2955,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -2906,8 +2920,9 @@
       "Tests.Execution.TmaZeroFill",
       "Tests.Frontend.OrdinaryDirectionalFence"
     ],
-    "not_replayed_in_current_Audit_stage": false,
-    "freshly_replayed_after_current_full_Audit": true,
-    "project_artifacts_only_from_this_verified_Audit": true
+    "not_replayed_in_current_Audit_stage": true,
+    "freshly_replayed_after_Audit2954": true,
+    "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
+    "no_old_backend_reuse_after_runtime_change": true
   }
 }

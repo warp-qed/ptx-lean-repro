@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+      "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -2873,9 +2873,9 @@
       "record": "References/tensor-map-history-check.json"
     }
   ],
-  "current_kernel_certificates_pending": true,
-  "whole_project_revalidation_pending": true,
-  "current_tree_revalidation_pending": true,
+  "current_kernel_certificates_pending": false,
+  "whole_project_revalidation_pending": false,
+  "current_tree_revalidation_pending": false,
   "documentation": "Docs/STATUS.md",
   "requirements_audit": "References/requirements-audit.json",
   "next_phase_plan": "Docs/ROADMAP.md",
@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+  "checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3213,7 +3213,7 @@
     "actual_driver_allocator_abi_certified": false,
     "ieee_arithmetic_certified": false
   },
-  "native_input_certificates_revalidation_pending": true,
+  "native_input_certificates_revalidation_pending": false,
   "scalarmatmul_native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -3751,7 +3751,7 @@
     "actual_later_write_RF_excluded_under_original_guard": true
   },
   "current_validation_record": "References/tensor-map-history-check.json",
-  "status": "development_split_weak_update_merged_bug0001_pending_integration",
+  "status": "passed_current_split_weak_descriptor_update",
   "tensor_map_history": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -3799,7 +3799,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2954,
+    "current_Audit_stage": 2955,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3812,8 +3812,9 @@
       "Tests.Execution.TmaZeroFill",
       "Tests.Frontend.OrdinaryDirectionalFence"
     ],
-    "not_replayed_in_current_Audit_stage": false,
-    "freshly_replayed_after_current_full_Audit": true,
-    "project_artifacts_only_from_this_verified_Audit": true
+    "not_replayed_in_current_Audit_stage": true,
+    "freshly_replayed_after_Audit2954": true,
+    "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
+    "no_old_backend_reuse_after_runtime_change": true
   }
 }
