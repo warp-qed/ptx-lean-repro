@@ -51,3 +51,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 [hopper-tensormap-arguments-check.json](hopper-tensormap-arguments-check.json) 绑定类型化 CUDA tiled2D 参数检查及 Hopper 原 Pre 下 A/B map 对应和设备参数别名对齐的源码闭包；不属于原生128字节描述符证书。
 
 [stream-tensormap-publication-check.json](stream-tensormap-publication-check.json) 记录不同启动环境的 fence guard、实际共同历史 API 发布与必要 acquire 范围，以及同候选原内存法则下旧 rf 来源排除；不等于可变描述符流的完整准入或存在性证书。
+
+[native-allocation-check.json](native-allocation-check.json) 绑定有限分配视图规则、实际拒绝边界和 TwoThreadAdd/Elementwise 的原生启动证明；含独立 Pre 可满足性，不认证驱动 allocator/relocation 来源。

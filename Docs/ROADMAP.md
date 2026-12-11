@@ -31,3 +31,5 @@
 Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，见 [TENSOR_MAP_ARGUMENTS](TENSOR_MAP_ARGUMENTS.md)。其原生 opaque 编码和跨启动可变描述符对应仍属于第4项待完成范围，不能以参数接口替代。
 
 共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。下一步仍需真实更新/读取程序的源准入和同候选22项证据，完成前不解除 entry-only 门限。
+
+[有限分配视图](NATIVE_ALLOCATIONS.md) 已连接 TwoThreadAdd 和 Elementwise 的原生入口：从原 Pre 推导范围/位宽/重叠检查并构造原布局，不再要求调用者直接提供这两个入口的 Layout 函数。其余 Kernel、任意分配表的 frame/重定位传递、真实驱动元数据与跨启动生命周期仍需完成；此项不等于完整原生接口认证。

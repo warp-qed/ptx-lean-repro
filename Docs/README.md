@@ -54,3 +54,5 @@
 专题文件描述当前证明的量化范围和缺口；不能仅凭文件存在就视为完整规范已认证。
 
 [TENSOR_MAP_ARGUMENTS.md](TENSOR_MAP_ARGUMENTS.md) 说明 CUDA tiled2D 的类型化参数、Driver 枚举和单位，以及 Hopper 原 Pre 到原描述符的证明；与 opaque 编码和驱动执行明确分开。
+
+[NATIVE_ALLOCATIONS.md](NATIVE_ALLOCATIONS.md) 解释有限原生分配视图、范围/位宽/重叠检查、实际布局对应，以及 TwoThreadAdd 和 Elementwise 的原生入口连接与尚未认证的 allocator/relocation 边界。

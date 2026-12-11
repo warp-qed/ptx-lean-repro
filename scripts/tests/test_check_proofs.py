@@ -124,3 +124,48 @@ class ParallelDependencyTests(TestCase):
             checker.schedule_checks(["a"], {"a": {"missing"}}, lambda _: None, 2)
         with self.assertRaisesRegex(ValueError, "cycle"):
             checker.schedule_checks(["a", "b"], {"a": {"b"}, "b": {"a"}}, lambda _: None, 2)
+
+
+class CompilerFailureDiagnosticsTests(TestCase):
+    def run_failure(self, arguments):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        output = StringIO()
+        with redirect_stdout(output), self.assertRaises(SystemExit) as failure:
+            checker.check_process(arguments, os.environ.copy(), label="Kernels/Example/Proof.lean")
+        self.assertEqual(failure.exception.code, 1)
+        self.assertIn("Kernels/Example/Proof.lean", output.getvalue())
+        return output.getvalue()
+
+    def test_real_child_signal_keeps_name_and_source(self):
+        import shutil, sys
+        if os.name != "posix" or not shutil.which("prlimit"):
+            self.skipTest("requires POSIX prlimit and process signals")
+        output = self.run_failure([sys.executable, "-c", "import os,signal;os.kill(os.getpid(),signal.SIGTERM)"])
+        self.assertIn("SIGTERM (15)", output)
+        self.assertIn("child returncode=-15", output)
+
+    def test_real_child_exit_keeps_source_and_partial_output(self):
+        import shutil, sys
+        if os.name != "posix" or not shutil.which("prlimit"):
+            self.skipTest("requires POSIX prlimit")
+        output = self.run_failure([sys.executable, "-c", "import sys;print('compiler context');sys.exit(7)"])
+        self.assertIn("compiler context", output)
+        self.assertIn("compiler exit code=7", output)
+
+    def test_timeout_retains_partial_output_and_names_module(self):
+        import subprocess
+        with patch.object(checker.subprocess, "run", side_effect=
+                          subprocess.TimeoutExpired(["lean"], 1800, output=b"last diagnostic")):
+            output = self.run_failure(["lean", "-j2", "Example.lean"])
+        self.assertIn("last diagnostic", output)
+        self.assertIn("timeout1800s", output)
+
+    def test_success_status_cannot_hide_sorry_axiom(self):
+        import subprocess
+        result = subprocess.CompletedProcess(["lean"], 0, "proof depends on sorryAx\n")
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with redirect_stdout(StringIO()), patch.object(checker.subprocess, "run", return_value=result), \
+                self.assertRaisesRegex(SystemExit, "Kernels/Example/Proof.lean depends on sorryAx"):
+            checker.check_process(["lean"], os.environ.copy(), label="Kernels/Example/Proof.lean")

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T08:35:05.043298+00:00",
+  "verified_at_utc": "2026-12-11T09:20:13.592628+00:00",
   "kernel": "MoEExperts",
   "entry": "Kernels/MoEExperts/Certificate.lean",
   "conclusions": {
@@ -282,6 +282,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
-  "current_source_check": "Listed entry dependency unions are covered by the successful current1671-module full project source/axiom Audit with exact successful transitive-source artifact reuse. Not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "current_source_check": "Actual current1676-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

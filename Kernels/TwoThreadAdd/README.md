@@ -19,6 +19,7 @@
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 | [NativeInputProof.lean](NativeInputProof.lean) | 把实际 host 参数字节连接到同一 Kernel 启动及原规约。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 把实际 A/B buffer 字节连接到原初始内存及三项证明义务。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 由本 Kernel 的有限分配视图构造并检查公共内存布局，证明等于原布局；连接实际 host/device 字节，保持原 Pre 下全称正确性、联合非空洞性及独立 Pre 可满足性。 |
 | [NativeGenericInputProof.lean](NativeGenericInputProof.lean) | 为本 Kernel 的 generic 指针输入建立解析、原 Pre 和原证书连接。 |
 | [RaceCorrespondence.lean](RaceCorrespondence.lean) | 从本 Kernel 的实际轨迹建立当前 race/taint 表达的比较。 |
 | [CoherenceCorrespondence.lean](CoherenceCorrespondence.lean) | 为本 Kernel 建立当前读源、读值或 coherence 表达的对应，具体量化范围见文件。 |
@@ -60,6 +61,8 @@ Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定�
 [NativeGenericInputProof.lean](NativeGenericInputProof.lean)将同一 A/B buffer 的地址明确作为 generic 指针，调用公共 NativeGenericLaunch。对任意原 noWrap/aligned/disjoint，先证明所有已启动线程与输入字节均解析为原 global 地址且不是参数别名，再得到原 kernel 与原 Pre。generic_correctness_and_nonvacuity 保留原全称正确性及同候选 Consistent/Complete；generic_pre_satisfiable 保证任意输入存在合法启动。本 Kernel 的窗口表为空，驱动如何提供实际窗口及分配仍未认证。
 
 [NativeABI](NativeABI/README.md)保存当前 PTX 在已有 CUDA13.2 ptxas/sm_80 下的参数元数据：每项8字节，偏移0/8/16，总长24。只做编译与 ELF 检查，无 GPU 执行；不宣称所有驱动/编译器布局相同。
+
+[NativeAllocationProof.lean](NativeAllocationProof.lean) 的 `checkedMemory` 不要求调用者直接传入布局函数，而是检查本目录的输入、输出与参数分配视图。`layout_matches` 对任意原始合法指针证明查表布局等于原布局，`correctness_and_nonvacuity` 复用同一公共模型的原结论，`pre_satisfiable` 单独构造合法入口，不调用最终正确性或非空洞性定理。 真实驱动如何产生 allocation 身份、指针与地址窗口仍是未认证边界；具体字段和拒绝条件见 [NATIVE_ALLOCATIONS](../../Docs/NATIVE_ALLOCATIONS.md)。
 
 ## 5. Preconditions
 

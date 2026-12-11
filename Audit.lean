@@ -1,3 +1,5 @@
+import Kernels.TwoThreadAdd.NativeAllocationProof
+import Kernels.Elementwise.NativeAllocationProof
 import Common.Proof.Correspondence.ObserverDomainSpecification
 import Common.Proof.Composition.SequentialTensorMapPublicationRules
 import Kernels.HopperMatmulParam.TensorMapArgumentsProof

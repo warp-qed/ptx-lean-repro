@@ -255,7 +255,7 @@
     "Kernels/FlashAttention/kernel.ptx": "ca56f82912ba3bf9e890451b5e81434a992f028c7cb91c3751395f6641b71b18"
   },
   "scope": "Actual48bytehost ABI andfinitebinary32 Q/K/V/Scale→original Pre andsame source launch;original alpha=decodedScale*log2. Originaluniversal/samecandidate ConsistentComplete reused;independent nativePreSAT. Originalconditionalnonemptykey andzero-size exceptions preserved.No common/runtime/PTX/Pre/Post/async changes;no IEEEerror/driver/hardware certification.",
-  "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
-  "verified_at_utc": "2026-12-11T08:35:05.043298+00:00",
-  "current_source_check": "Listed entry dependency unions are covered by the successful current1671-module full project source/axiom Audit with exact successful transitive-source artifact reuse. Not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "verified_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "current_source_check": "Actual current1676-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

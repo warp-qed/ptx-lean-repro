@@ -97,7 +97,7 @@
     },
     {
       "id": 12,
-      "status": "all_cold_check_phases_and_reporter_recheck_passed_current_proof_leaf_full_Audit_passed_full_entry_replay_pending",
+      "status": "current_full_Audit_and_checker_diagnostics_passed_complete_cold_entry_pending",
       "evidence": [
         "Docs/STATUS.md",
         "References/verification.json"
@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
+  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1671-module full project Audit passed after independent Observer-domain correspondence:allocated global physical image,unique representative,actual appended read coverage/payload,event nonduplication,and output framing under arbitrary aliases. All10original Kernel and actual MoE SAME22/nine native bridges retained. Proof-side leaf addition only;runtime,PTX,Pre/Post,22constraints and asynchronous semantics unchanged. New proof freshly checked,Audit freshly checked,and remaining exact transitive-source successful artifacts reused. Current full cold workflow not replayed for this leaf addition;parent1670-module cold proof phases and corrected reporter recheck remain separately scoped evidence;full command replay is pending. Full paper/ISA/hardware and remaining native/descriptor obligations incomplete."
+  "current_verification_scope": "Current1676-module unified source/full axiom Audit with exact successful transitive-source artifact reuse;original10Kernel and actualMoE SAME22 certificates preserved,native9unchanged;checked allocation views now connect TwoThreadAdd/Elementwise native inputs under originalPre with independentPreSAT. Actual17 checker/report regressions passed,including realchild failure diagnostics. Complete cold public entry remains pending after a failed prior attempt;no full paper/ISA/hardware certification."
 }

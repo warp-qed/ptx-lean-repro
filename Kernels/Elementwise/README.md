@@ -22,6 +22,7 @@
 | [LaunchArgumentsProof.lean](LaunchArgumentsProof.lean) | 从原 Pre 的参数字节得到实际参数解码值。 |
 | [NativeInputProof.lean](NativeInputProof.lean) | 将实际28字节 host 参数接到原参数映像；alpha/beta 从各自有限 binary32 字节解码。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 将任意长度的实际 X 字节经原 layout 写入 I，推导原 Pre，并闭环原正确性、联合非空洞性和原生 Pre 实例。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 由本 Kernel 的有限分配视图构造并检查公共内存布局，证明等于原布局；连接实际 host/device 字节，保持原 Pre 下全称正确性、联合非空洞性及独立 Pre 可满足性。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
@@ -56,6 +57,8 @@ Pre/Post 原样保留：覆盖和索引不溢出、对齐/不溢出/不重叠，
 NativeInputProof 接收 X/Y 指针、N、alpha/beta 的实际 little-endian host 字节。两个浮点参数由源码声明的 f32 类型转换为原模型实数片段。NativeMemoryProof 按 X 指针及原 layout 初始化恰好 N 个实际 binary32 输入；N=0 使用空 buffer 和空字段列表。未提供的 Y 和其他字节保留任意 base，不预置输出。
 
 值由实际有限浮点字节解码确定，不作为数据 Oracle 或预期输出传入。原始证明仍量化任意实数输入，原 Pre/Post 保持；此接口建立有限原生输入到该抽象的桥接，不认证 IEEE 运算误差或 CUDA 驱动分配来源。
+
+[NativeAllocationProof.lean](NativeAllocationProof.lean) 的 `checkedMemory` 不要求调用者直接传入布局函数，而是检查本目录的输入、输出与参数分配视图。`layout_matches` 对任意原始合法指针证明查表布局等于原布局，`correctness_and_nonvacuity` 复用同一公共模型的原结论，`pre_satisfiable` 单独构造合法入口，不调用最终正确性或非空洞性定理。 N=0 仍使用空视图，未增加正尺寸条件。 真实驱动如何产生 allocation 身份、指针与地址窗口仍是未认证边界；具体字段和拒绝条件见 [NATIVE_ALLOCATIONS](../../Docs/NATIVE_ALLOCATIONS.md)。
 
 ## 5. Preconditions
 

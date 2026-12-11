@@ -1,0 +1,41 @@
+# 原生分配视图到公共内存布局
+
+原生 host/device 字节入口需要公共 `MemoryEnvironment.layout`，才能把虚拟地址的每个字节映射到初始内存的物理身份。本接口从有限分配视图构造并检查该函数，然后复用现有原生输入解码与同一 PTX 执行模型。
+
+## 输入、检查和真实查表
+
+[NativeAllocations.lean](../Frontend/NativeAllocations.lean) 的 `NativeAllocation` 保存状态空间、64位虚拟基址、字节长度、逻辑 allocation 身份和 allocation 内偏移。它描述一个视图，允许同一 allocation 的子视图或不同虚拟地址别名。物理身份是本模型的逻辑字节身份，不是 CUDA 驱动物理地址编码。
+
+对于视图 r 和地址 a，实际映射为：
+
+```text
+contains(r,a) := a.space = r.space ∧ r.base ≤ a.offset < r.base + r.size
+physicalAt(r,a) := (r.allocation, r.allocationOffset + a.offset - r.base)
+```
+
+构造器先检查每个范围不超过2^64；构造 MemoryEnvironment 时另按 AddressModel 配置检查实际 global/constant/shared/local/param 位宽。两个视图若共享虚拟字节，必须具有相同 allocation 身份及相同虚拟到物理平移量；没有共享字节时允许不同映射。空视图不覆盖字节，不产生重叠约束。地址回绕、超出实际位宽或互相矛盾的映射返回明确错误。
+
+```lean
+def checkedMemory (p : Params) : Except String MemoryEnvironment :=
+  Source.checkedNativeAllocationMemory
+    (memory p).addressing (memory p).entryParameters (regions p)
+```
+
+该片段是 TwoThreadAdd 的实际调用形式；Elementwise 还显式传入构造固定参数映像所需的 initial。地址窗口和固定参数映像仍由已有接口提供。构造器不生成 Oracle 答案或预期输出，不修改原始 Pre。
+
+## 证明与 Kernel 接入
+
+[NativeAllocationRules.lean](../Frontend/NativeAllocationRules.lean) 证明：成功查表当且仅当存在声明视图覆盖该地址并映射到该物理字节；兼容重叠下查表次序不会隐藏另一个声明。成功构造 MemoryEnvironment 蕴含实际位宽检查、全表有效性及准确布局，且原地址窗口和入口参数映像保持。
+
+| 文件 | 内容 |
+| --- | --- |
+| [TwoThreadAdd/NativeAllocationProof.lean](../Kernels/TwoThreadAdd/NativeAllocationProof.lean) | 三个各8字节的 global 缓冲区、24字节参数视图；任意原 noWrap/aligned/disjoint 下推导原布局并接入真实输入字节。 |
+| [Elementwise/NativeAllocationProof.lean](../Kernels/Elementwise/NativeAllocationProof.lean) | 两个各4N字节的 global 视图、原32字节参数布局；真实 host ABI 仍为28字节。覆盖 N=0，未增添正尺寸条件。 |
+| [Tests/Frontend/NativeAllocations.lean](../Tests/Frontend/NativeAllocations.lean) | 检查子分配偏移、兼容重叠、虚拟别名、冲突拒绝、空视图及32/64位越界拒绝。 |
+| [native-allocation-check.json](../References/native-allocation-check.json) | 绑定两 Kernel 入口、通用规则和回归的实际源码闭包及检查范围。 |
+
+每个 Kernel 的 `layout_matches` 证明新查表函数与原模型布局逐地址相等；`checked_memory_matches` 证明实际构造成功。`decode` 把构造后的环境交给现有 `decodeNativeInputSourceLaunch`，再组合原 Pre 下的全称正确性与同一个候选的 Consistent/Complete 存在性。独立 `pre_satisfiable` 只使用输入初始化、源启动及合法参数实例，不调用最终正确性或非空洞性结论。
+
+## 范围与剩余义务
+
+这两个入口不再把布局函数作为外部自由输入，而使用与原布局相等的有限视图。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、任意更大分配表的 frame/重定位传递、跨启动释放与重新分配生命周期。其他 Kernel 的布局表接入尚未完成。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。

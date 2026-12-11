@@ -11,6 +11,7 @@ import tempfile
 import re
 import hashlib
 import threading
+import signal
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,18 +112,40 @@ def schedule_checks(ordered, dependencies, action, jobs):
                 succeeded.add(node)
 
 
-def check_process(arguments: list[str], environment: dict[str, str], source: str | None = None) -> None:
-    result = subprocess.run(
-        ["prlimit", "--as=" + str(32 * 1024**3), "--", *arguments], cwd=ROOT, env=environment,
-        input=source, stdin=None if source is not None else subprocess.DEVNULL,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        text=True, timeout=1800)
+def check_process(arguments: list[str], environment: dict[str, str], source: str | None = None,
+                  *, label: str = "Lean check") -> None:
+    try:
+        result = subprocess.run(
+            ["prlimit", "--as=" + str(32 * 1024**3), "--", *arguments], cwd=ROOT, env=environment,
+            input=source, stdin=None if source is not None else subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, timeout=1800)
+    except subprocess.TimeoutExpired as error:
+        output = error.stdout or ""
+        if isinstance(output, bytes):
+            output = output.decode("utf-8", errors="replace")
+        with OUTPUT_LOCK:
+            print(output, end="" if output.endswith("\n") or not output else "\n", flush=True)
+            print(f"Lean check failed: {label}; exceeded module timeout1800s.", flush=True)
+        raise SystemExit(1) from None
     with OUTPUT_LOCK:
-        print(result.stdout, end="", flush=True)
+        print(result.stdout, end="" if result.stdout.endswith("\n") or not result.stdout else "\n", flush=True)
+        if result.returncode:
+            if result.returncode < 0:
+                number = -result.returncode
+                try:
+                    name = signal.Signals(number).name
+                except ValueError:
+                    name = "unknown signal"
+                reason = f"terminated by {name} ({number}); child returncode={result.returncode}"
+            else:
+                reason = f"compiler exit code={result.returncode}"
+            print(f"Lean check failed: {label}; {reason}.", flush=True)
     if result.returncode:
-        raise SystemExit(result.returncode)
+        # Do not wrap a negative signal status into an unexplained shell code.
+        raise SystemExit(1)
     if "sorryAx" in result.stdout:
-        raise SystemExit("Rejected: proof depends on sorryAx")
+        raise SystemExit(f"Rejected: {label} depends on sorryAx")
 
 
 def main() -> None:
@@ -188,9 +211,11 @@ def main() -> None:
                 print("Checking " + str(relative), flush=True)
             check_process(
                 ["lean", "-j2", "--root=" + str(ROOT), "-o", str(output), str(relative)],
-                environment)
+                environment, label=relative.as_posix())
             if not output.is_file() or output.is_symlink():
                 raise SystemExit("Lean did not produce a fresh proof module for " + str(relative))
+            with OUTPUT_LOCK:
+                print("Checked " + relative.as_posix(), flush=True)
 
         schedule_checks(ordered, dependencies, compile_source, jobs)
         if lean_source_digest(ordered) != source_digest:
@@ -205,7 +230,7 @@ def main() -> None:
                 "import Lean\n" + imports + "\n" +
                 (ROOT / "scripts/axiom_audit_suffix.lean").read_text()
             )
-            check_process(["lean", "-j2", "--stdin"], environment, audit_source)
+            check_process(["lean", "-j2", "--stdin"], environment, audit_source, label="selected-group axiom audit")
 
     print(f"Cold project modules checked: {len(ordered)}; source SHA256: {source_digest}", flush=True)
     print(f"Model foundation audit and all {len(proofs)} kernel proof files checked by Lean.", flush=True)

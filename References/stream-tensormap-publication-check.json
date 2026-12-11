@@ -193,7 +193,7 @@
     "Common/Proof/Values/Integer16FrameRules.lean": "96665971317857a200a20ba4d488da01787add9e0628b8f0a14cd218bf3a8cc2",
     "Common/Proof/Values/RealConversionRules.lean": "1fc27e5718f95c29be81294f6935f851b9a405714b65d92e9943727da4f819a4"
   },
-  "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
-  "verified_at_utc": "2026-12-11T08:35:05.043298+00:00",
-  "current_source_check": "Listed entry dependency unions are covered by the successful current1671-module full project source/axiom Audit with exact successful transitive-source artifact reuse. Not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "verified_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "current_source_check": "Actual current1676-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

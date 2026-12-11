@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.NativeAllocationProof",
+        "Kernels.Elementwise.NativeAllocationProof",
         "Common.Proof.Correspondence.ObserverDomainSpecification",
         "Common.Proof.Composition.SequentialTensorMapPublicationRules",
         "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
@@ -1600,7 +1602,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "0b212a8e58908a0b2e0e5b00ab0315392e7195174314707a14ca5cdf8d8718b7",
+      "source_sha256": "d045a324bae0e1f3df63fb48944a9cb2a141cf7c35f744854c85a4bd8e75eab0",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -5873,6 +5875,26 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Frontend.NativeAllocationRules",
+      "path": "Frontend/NativeAllocationRules.lean",
+      "imports": [
+        "Frontend.NativeAllocations"
+      ],
+      "source_sha256": "97040bfad6a8d1bd8b3c7a5aae0fde2824b577936eb1e07b7dc1cb7ac5266290",
+      "layer": "frontend",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Frontend.NativeAllocations",
+      "path": "Frontend/NativeAllocations.lean",
+      "imports": [
+        "Common.PTX.Semantics.Memory"
+      ],
+      "source_sha256": "18138e149b33ee6a2390ac4e0c3d4ef7a38b0066dfee1afbdf1f19fd98897e68",
+      "layer": "frontend",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Frontend.NativeFloatBufferRules",
       "path": "Frontend/NativeFloatBufferRules.lean",
       "imports": [
@@ -9166,6 +9188,17 @@
         "Kernels.Elementwise.SourceProof"
       ],
       "source_sha256": "5ed63a6a26f6e4c49ecb9c173f90c1eadf07a50390f7d1f04b2e178dec56a71c",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.Elementwise.NativeAllocationProof",
+      "path": "Kernels/Elementwise/NativeAllocationProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.Elementwise.NativeMemoryProof"
+      ],
+      "source_sha256": "041da5a7fdd1d0d4da04d60bb9c3842ab35fa7c848ae65f7bd8272843608f2e3",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -18064,6 +18097,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.TwoThreadAdd.NativeAllocationProof",
+      "path": "Kernels/TwoThreadAdd/NativeAllocationProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.TwoThreadAdd.NativeMemoryProof"
+      ],
+      "source_sha256": "6bebcfb8bafcc7d5ba999ccd5f13f93b9f76b99464a351ee32e0f8025f37edb0",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.TwoThreadAdd.NativeGenericInputProof",
       "path": "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
       "imports": [
@@ -18154,6 +18198,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Frontend.NativeAllocations",
         "Tests.MemoryModel.AccessCoalescing",
         "Tests.Execution.OpaqueWordMove.Proof",
         "Tests.Frontend.MemoryQualifierOrder",
@@ -18285,7 +18330,7 @@
         "Tests.Execution.TypedSelection.Proof",
         "Tests.Execution.RawFloatMemory.Proof"
       ],
-      "source_sha256": "c0b4c7c1c8361044c51115632b1b4c2978c648e15fab56b56e2dffb0e7277828",
+      "source_sha256": "0887a35c9d4bce94fcbc76f7c1995fa4cdb9aa3709342ea4e7d27cbc6f1b0e53",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19077,6 +19122,16 @@
         "Frontend.ModuleInitialization"
       ],
       "source_sha256": "d998bcd76835ea63839fb4765ab50a6d4d9e892c786eaa929821775d312270cc",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Frontend.NativeAllocations",
+      "path": "Tests/Frontend/NativeAllocations.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules"
+      ],
+      "source_sha256": "531b9408d449c2947dc7a6467765d4d0ed34076b3dd76672001c1b815ef89b23",
       "layer": "test",
       "runtime_root_reachable": false
     },
