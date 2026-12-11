@@ -1,3 +1,4 @@
+import Kernels.TwoThreadAdd.NativeRunFrameProof
 import Frontend.NativeAllocationFrameRules
 import Frontend.NativeInputFrameRules
 import Frontend.NativeExecutionFrameRules

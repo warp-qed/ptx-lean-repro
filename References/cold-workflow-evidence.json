@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1835,
-  "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added checked arbitrary native allocation extension,input-image and successful scalar-memory frame rules plus originalPre TwoThreadAdd input specialization;all existing certificates retained in full Audit",
-  "executable_source_changes": "No existing Lean/runtime/frontend/Kernel source changes except Audit imports. New frontend use-side proof leaves and TwoThreadAdd-owned input-frame specialization only. Runtime still differs from1676-module frozen cold baseline.",
+  "current_project_modules": 1836,
+  "existing_lean_sources_unchanged_except_Audit_imports": false,
+  "Audit_change": "Added TwoThreadAdd arbitrary-Oracle full execution frame, candidate/Complete/event correspondence and original observation/Post restriction; two derived generic frontend physical/image lemmas. All existing certificates retained in full Audit.",
+  "executable_source_changes": "One new TwoThreadAdd-owned proof module; NativeExecutionFrameRules gains two derived proof lemmas; Audit import added. All runtime/model and original kernel PTX/Pre/Post are unchanged from75ac653. Runtime still differs from1676-module frozen cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34738,
-  "current_Audit_log_sha256": "7fc6c500a707ada9a8a9ca321da76db7cd1943603b3b2b4ec8448cb86e0ade5d",
+  "current_theorem_declarations_axiom_audited": 34756,
+  "current_Audit_log_sha256": "00d8b4ae68b442b9a6f8cca688accf52b9759c1b397372534348e2d364447520",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1835-module full project axiom Audit with exact-source positive artifact reuse. Checked arbitrary compatible native allocation-table inclusion/reordering/append preserves all previous successful layout mappings,range/width/alias checks,actual addressing and immutable parameter image. Entire real native input byte normalization/physical-write list/total initialized image preserved,including arbitrary unprovided bytes. Original successful makeMemoryAccess and scalar load/store full states preserve forward;fixed parameter/Oracle reads,failures,queries and writeprotection retain exact equality. TwoThreadAdd real arbitrary host/device inputs instantiate actual checked extension and originalPre without using finalPost/nonvacuity. This is NOT full Kernel execution equivalence or framedKernel universal correctness/nonvacuity;new allocations may enable formerly failing accesses,so actual no-new-access domain and SAME22graph/Observer transfer remain necessary. Only four new use-side frontend/Kernel-owned proof leaves and Audit imports change from61b29ca;all existing Lean/runtime/Frontend model/original10KernelPTXPrePost/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not driverallocator/relocation/lifetimes/fullISA/hardware/model certification or current whole-entry cold replay.",
-  "current_comparison_base_commit": "61b29caeb93d1ef24b788ec74443400486e5f36b",
+  "scope": "Current1836-module full project axiom Audit with exact-source positive artifact reuse. TwoThreadAdd original Pre now derives a reachable-prefix invariant and equality of the entire actual interpreted MachineState for every Oracle and finite step count across NativeMemoryExtends, including wrong-answer faults. Same Oracle/steps candidates preserve Complete both ways and program events exactly. Restriction to original allocated global observations preserves original Post expressions. Generic old successful checked access physical-byte/value relation is equivalent and updating the same immutable parameter image preserves extension. Full Observer graph equality and Consistent/SAME22 transfer are NOT proved; framed Kernel universal Post and joint nonvacuity remain pending. Only one new Kernel-owned proof leaf, two derived frontend proof lemmas and Audit imports change from75ac653; all runtime/model/original10KernelPTXPrePost/MoE/CUTLASS/22fields/async semantics remain byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure and full fixture/test/exporter/checker/PTX inputs. Not a full current whole-entry cold replay, driver allocator/lifetimes/full ISA/hardware or full model certification.",
+  "current_comparison_base_commit": "75ac653f6bf7f8feece5e34e693ead9aedd41b8f",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "01be21535bc6f0b82adf1a9470002155e38d0c848846cdfe7120298f7f5549ef",
+  "current_source_manifest_sha256": "186a61e5ac44abc2381f23bb488bff7cbf846f6e4ed77c40973a6cbdb8e51948",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3010,
+    "current_Audit_stage": 3018,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -165,7 +165,9 @@
     "full_async_and_mbarrier_pattern_correspondence_certified": false,
     "full_model_complete": false
   },
-  "current_changed_existing_proof_sources": [],
+  "current_changed_existing_proof_sources": [
+    "Frontend/NativeExecutionFrameRules.lean"
+  ],
   "unified_proxy_causality_correspondence": {
     "checked": true,
     "source_record": "References/unified-proxy-causality-check.json",
@@ -237,5 +239,26 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T20:25:34.032245+00:00"
+  },
+  "native_allocation_run_frame": {
+    "checked": true,
+    "source_record": "References/native-run-frame-check.json",
+    "original_Pre_unchanged": true,
+    "arbitrary_Oracle_and_step_count": true,
+    "whole_MachineState_equality": true,
+    "wrong_Oracle_failures_included": true,
+    "Complete_bidirectional": true,
+    "program_events_equal": true,
+    "original_allocated_global_observations_equal": true,
+    "original_Post_expressions_equivalent": true,
+    "actual_checked_access_physical_relation_bidirectional": true,
+    "same_immutable_parameter_image_update_preserves_extension": true,
+    "Consistent_witness_transfer_certified": false,
+    "framed_Kernel_universal_Post_certified": false,
+    "framed_Kernel_joint_nonvacuity_certified": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T20:49:39.792605+00:00"
   }
 }

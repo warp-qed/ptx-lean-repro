@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.NativeRunFrameProof",
         "Frontend.NativeAllocationFrameRules",
         "Frontend.NativeInputFrameRules",
         "Frontend.NativeExecutionFrameRules",
@@ -1697,7 +1698,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "d169b45ffec008ab1594452f6891ce833492aa8322f655485b64709276005e60",
+      "source_sha256": "d80a989e09401fce9bff35849753984d6c818cbc7d2700f64a5b75d2e106a71b",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -6248,7 +6249,7 @@
         "Frontend.NativeAllocationFrameRules",
         "Common.Proof.Execution.Memory.MemoryDataRules"
       ],
-      "source_sha256": "f1a4fbd47b0ce1e3945d6ccb2a49ef8ba5d39fc93085a4d6b522986a908bfb87",
+      "source_sha256": "4921fd64c7284d76abdd5ce8c5fca3a1a0daf6649bd8957e2daecdbb9f65a954",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -18663,6 +18664,17 @@
         "Kernels.TwoThreadAdd.NativeInputProof"
       ],
       "source_sha256": "5bf8ab0208e654796d1dbd1d6371d35f6ddba2e161948c4499826cfe5dd6b260",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.TwoThreadAdd.NativeRunFrameProof",
+      "path": "Kernels/TwoThreadAdd/NativeRunFrameProof.lean",
+      "imports": [
+        "Frontend.NativeExecutionFrameRules",
+        "Kernels.TwoThreadAdd.Proof"
+      ],
+      "source_sha256": "67d5a6ff03256ce11efe0cb243d6811c45a29ec5e47ee6b46f0515ce1b2642ac",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

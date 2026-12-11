@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-11T20:25:34.032245+00:00",
-  "scope": "Current1835-module full project axiom Audit with exact-source positive artifact reuse. Checked arbitrary compatible native allocation-table inclusion/reordering/append preserves all previous successful layout mappings,range/width/alias checks,actual addressing and immutable parameter image. Entire real native input byte normalization/physical-write list/total initialized image preserved,including arbitrary unprovided bytes. Original successful makeMemoryAccess and scalar load/store full states preserve forward;fixed parameter/Oracle reads,failures,queries and writeprotection retain exact equality. TwoThreadAdd real arbitrary host/device inputs instantiate actual checked extension and originalPre without using finalPost/nonvacuity. This is NOT full Kernel execution equivalence or framedKernel universal correctness/nonvacuity;new allocations may enable formerly failing accesses,so actual no-new-access domain and SAME22graph/Observer transfer remain necessary. Only four new use-side frontend/Kernel-owned proof leaves and Audit imports change from61b29ca;all existing Lean/runtime/Frontend model/original10KernelPTXPrePost/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not driverallocator/relocation/lifetimes/fullISA/hardware/model certification or current whole-entry cold replay.",
+  "checked_at_utc": "2026-12-11T20:49:39.792605+00:00",
+  "scope": "Current1836-module full project axiom Audit with exact-source positive artifact reuse. TwoThreadAdd original Pre now derives a reachable-prefix invariant and equality of the entire actual interpreted MachineState for every Oracle and finite step count across NativeMemoryExtends, including wrong-answer faults. Same Oracle/steps candidates preserve Complete both ways and program events exactly. Restriction to original allocated global observations preserves original Post expressions. Generic old successful checked access physical-byte/value relation is equivalent and updating the same immutable parameter image preserves extension. Full Observer graph equality and Consistent/SAME22 transfer are NOT proved; framed Kernel universal Post and joint nonvacuity remain pending. Only one new Kernel-owned proof leaf, two derived frontend proof lemmas and Audit imports change from75ac653; all runtime/model/original10KernelPTXPrePost/MoE/CUTLASS/22fields/async semantics remain byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure and full fixture/test/exporter/checker/PTX inputs. Not a full current whole-entry cold replay, driver allocator/lifetimes/full ISA/hardware or full model certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1835,
-    "project_theorems_axiom_audited": 34738,
+    "project_modules": 1836,
+    "project_theorems_axiom_audited": 34756,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1834,
+    "verified_exact_source_modules_reused": 1835,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -64,6 +64,7 @@
     "moerouting-native-memory-check.json",
     "native-allocation-check.json",
     "native-allocation-frame-check.json",
+    "native-run-frame-check.json",
     "observer-domain-check.json",
     "ordinary-acquire-release-check.json",
     "scalarmatmul-direct-parameter-check.json",
@@ -82,7 +83,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
-    "Audit.lean": "d169b45ffec008ab1594452f6891ce833492aa8322f655485b64709276005e60",
+    "Audit.lean": "d80a989e09401fce9bff35849753984d6c818cbc7d2700f64a5b75d2e106a71b",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -185,7 +186,7 @@
     "Frontend/RealLiteral.lean": "925d781f9957f2483a1acc1e769dd149486cc54b22c930f482b686ff2cab10ba",
     "Frontend/Predicate.lean": "c12e5957280ba3bffc50c94114fbf7688456e9402db58005af11f4bf6965a02d",
     "Frontend/RuntimeStorage.lean": "3abc928e0be72abd5c2c8f20eb84dbfced9d9b1f8d20fb2a601c7421240e4eaa",
-    "Frontend/NativeExecutionFrameRules.lean": "f1a4fbd47b0ce1e3945d6ccb2a49ef8ba5d39fc93085a4d6b522986a908bfb87",
+    "Frontend/NativeExecutionFrameRules.lean": "4921fd64c7284d76abdd5ce8c5fca3a1a0daf6649bd8957e2daecdbb9f65a954",
     "Frontend/Lexical.lean": "1396f39a7a13bbcfc17b4084168613a51e543fd687986ea559cb3ed3504bcc35",
     "Frontend/NativeLaunch.lean": "b64db5845d6669355322b9685aa8586a4d22ab86ebb91317223a108977f49116",
     "Frontend/Entry.lean": "50c96e47b96ea7e2c6a33f2c99ce42aaed14c81e0a75909c1501af09e46e2f05",
@@ -1336,6 +1337,7 @@
     "Kernels/TwoThreadAdd/NativeAllocationFrameProof.lean": "a86530d789683e3763ed4679ef36716673f99d2e3505260498c7d511c1630776",
     "Kernels/TwoThreadAdd/DirectParameterProof.lean": "6d7212a9f0d05f5a88f95c76b1e32c33f3cce28ff9c51fc04f7bfacfda49bd49",
     "Kernels/TwoThreadAdd/RaceCorrespondence.lean": "cc7530cf83e9db8e263b4693b419461a48e2f2df9693c767f15557c82b6892af",
+    "Kernels/TwoThreadAdd/NativeRunFrameProof.lean": "67d5a6ff03256ce11efe0cb243d6811c45a29ec5e47ee6b46f0515ce1b2642ac",
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
     "Kernels/TwoThreadAdd/Kernel.lean": "317c4ad0f1f2e8a1184635717579d48ded269caafc57390ee3271e72a2eda469",
     "Tests/Admission/RealArithmetic.lean": "6b63ccd700a8d2a3331a4314c6c691b16e6a10ce2d46fbedae05a7bda2f7eb06",
@@ -1947,7 +1949,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "f0d0de52b4712d57866934bdc4a811d71ef4434eed4e64abb7bbe1d6d7dbb37d",
+    "References/cold-workflow-evidence.json": "11869a4f21bdaedd92869ce7226e4b14dcce28cd0b3a46b3e3eb3e8de15a8233",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -1964,7 +1966,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T20:25:34.032245+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T20:49:39.792605+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2389,7 +2391,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "7fc6c500a707ada9a8a9ca321da76db7cd1943603b3b2b4ec8448cb86e0ade5d",
+  "check_log_sha256": "00d8b4ae68b442b9a6f8cca688accf52b9759c1b397372534348e2d364447520",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2582,7 +2584,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3010,
+    "current_Audit_stage": 3018,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -2699,5 +2701,26 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T20:25:34.032245+00:00"
+  },
+  "native_allocation_run_frame": {
+    "checked": true,
+    "source_record": "References/native-run-frame-check.json",
+    "original_Pre_unchanged": true,
+    "arbitrary_Oracle_and_step_count": true,
+    "whole_MachineState_equality": true,
+    "wrong_Oracle_failures_included": true,
+    "Complete_bidirectional": true,
+    "program_events_equal": true,
+    "original_allocated_global_observations_equal": true,
+    "original_Post_expressions_equivalent": true,
+    "actual_checked_access_physical_relation_bidirectional": true,
+    "same_immutable_parameter_image_update_preserves_extension": true,
+    "Consistent_witness_transfer_certified": false,
+    "framed_Kernel_universal_Post_certified": false,
+    "framed_Kernel_joint_nonvacuity_certified": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T20:49:39.792605+00:00"
   }
 }

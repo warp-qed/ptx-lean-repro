@@ -60,7 +60,7 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；完整Kernel执行和最终证书的扩表迁移仍未完成。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；通用Kernel执行和最终证书的扩表迁移仍未完成；TwoThreadAdd的实际运行状态对应见下节。
 
 | 文件 | 范围 |
 | --- | --- |
@@ -91,4 +91,25 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 同一扩表关系还保持原来成功的makeMemoryAccess、evalLoad和evalStore：完整payload、事件、寄存器/16位backing、PC、指令时钟及query状态保持；固定参数读取与普通Oracle读取的答案/失败分类也保持。此处是成功求值的正向保持，不是所有执行的双向等价。
 
-不能仅凭这些结论迁移全称正确性：额外分配可能让原先未分配地址的访问成功。后续需要从实际程序和原Pre证明不会新增此类可接受行为，并处理共同图、Observer和全部22项约束的传递。当前十个基础Kernel与MoE原证书保留，扩表下完整Kernel证书尚未认证；没有新增分配成功即可正确的接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
+不能仅凭这些结论迁移全称正确性：额外分配可能让原先未分配地址的访问成功。TwoThreadAdd已从实际程序和原Pre排除新增执行行为；其余Kernel还需证明这一点，共同图和全部22项约束的传递仍需继续。当前十个基础Kernel与MoE原证书保留，扩表下完整Kernel证书尚未认证；没有新增分配成功即可正确的接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
+
+## TwoThreadAdd 的任意 Oracle 运行对应
+
+[NativeRunFrameProof](../Kernels/TwoThreadAdd/NativeRunFrameProof.lean) 继续将上述部分映射扩展连接到实际公共解释器。原Pre不变，larger可以是任意满足已验证扩表关系的环境：
+
+```text
+原 Pre ∧ NativeMemoryExtends(memory p, larger)
+  ⇒ ∀ thread Oracle steps,
+       run(program, memory p, Oracle, steps)
+         = run(program, larger, Oracle, steps)
+```
+
+等式比较完整MachineState，包括PC、寄存器、16位backing、query、指令时钟、状态和事件。不限于成功或完整执行，不要求正确Oracle值，也不额外假定访存落在原分配内。
+
+证明中的 `Prefix` 是现有应用状态的证明侧分类：三个固定参数读取、线程/指针运算、两个数据读取、加法、store、exit和错误停机。`prefix_tick` 从原程序和原Pre证明每个可达状态在两个环境中具有同一下一步；`run_eq` 归纳任意步数。数据读取直接分类实际readLoadValue结果：错误答案在两边同样失败，任何合法32位值都由原分配检查支持；没有把期望输入值当成Oracle前提。该分类不解释新指令、不筛选候选，也不是第二套PTX执行器。
+
+`originalCandidate` 保留同一个实际Oracle和步数，`finalState_eq`、`complete_iff` 和 `program_events_eq` 推出原候选与扩表候选的最终状态、Complete和程序事件对应。`originalObserved` 使用原合法观察域和同一observed函数；`observe_original_allocated` 对原有global物理字节证明观察值相同，`post_iff` 比较原Post所涉及的全部输出字节。
+
+扩表可能增加global观察字节或改变虚拟别名代表，因此**没有声称完整观察事件图相同，也没有据此直接迁移Consistent**。原全局mixed-size保护、rf/co、因果关系及全部22项约束的共同见证仍需逐项处理；扩表下全称正确性和联合非空洞性仍未认证。现有十个Kernel基础证书保持，不能将运行状态对应计作新的最终正确性证书。
+
+[NativeExecutionFrameRules](../Frontend/NativeExecutionFrameRules.lean) 还从实际成功的原makeMemoryAccess推出整个footprint的物理字节/值关系双向保持，并保留安装同一原生参数映像后的扩展关系。这些规则服务于下一步实际事件图迁移，不放宽任何运行或一致性检查。当前源码记录见 [native-run-frame-check.json](../References/native-run-frame-check.json)。

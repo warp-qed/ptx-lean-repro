@@ -102,6 +102,42 @@ theorem NativeMemoryExtends.evalStore {before after : MemoryEnvironment}
     ite_eq_left typed, encoding, made, newMade, extension.parameterWriteCheck,
     bind, Except.bind, pure, Except.pure] using success
 
+/-- For an actual original checked access, extension preserves its complete
+physical-byte/value relation in BOTH directions. Newly allocated holes are
+irrelevant because every byte of this footprint was already allocated. -/
+theorem NativeMemoryExtends.memoryAccess_physical_iff {before after : MemoryEnvironment}
+    (extension : NativeMemoryExtends before after) (thread : ThreadId)
+    (space : AddressSpace) (raw : BitVec 64) (payload : EncodedScalar)
+    (alignment : Nat) (access : MemoryAccess SymbolicByte)
+    (success : MachineState.makeMemoryAccess before thread space raw payload alignment = .ok access)
+    (physical : PhysicalByte) (value : SymbolicByte) :
+    access.atPhysical before.layout physical value ↔ access.atPhysical after.layout physical value := by
+  obtain ⟨address, resolved, sameSpace, sameBase, sameSize, samePayload, positive,
+      rawAligned, aligned, matched, allocated⟩ :=
+    MachineState.makeMemoryAccess_sound before thread space raw payload alignment access success
+  rw [MemoryAccess.atPhysical_iff_index, MemoryAccess.atPhysical_iff_index]
+  constructor
+  · rintro ⟨index, mapped, bytes⟩
+    exact ⟨index, extension.layout _ _ mapped, bytes⟩
+  · rintro ⟨index, mapped, bytes⟩
+    cases old : before.layout (access.footprint.byteAt index) with
+    | none =>
+        have invalid := allocated index
+        simp only [old, Option.isSome_none, Bool.false_eq_true] at invalid
+    | some original =>
+        have fixed := extension.layout _ _ old
+        have same : original = physical := Option.some.inj (fixed.symm.trans mapped)
+        exact ⟨index, by simpa only [same] using old, bytes⟩
+
+/-- Actual native parameter decoding installs the same decoded immutable
+image in both environments; the allocation extension remains valid. -/
+theorem NativeMemoryExtends.withParameters {before after : MemoryEnvironment}
+    (extension : NativeMemoryExtends before after) (image : EntryParameterImage) :
+    NativeMemoryExtends {before with entryParameters := image} {after with entryParameters := image} :=
+  ⟨extension.addressing, rfl, extension.layout⟩
+
+#print axioms NativeMemoryExtends.memoryAccess_physical_iff
+#print axioms NativeMemoryExtends.withParameters
 #print axioms NativeMemoryExtends.loadNextQuery
 #print axioms NativeMemoryExtends.evalLoad
 #print axioms NativeMemoryExtends.evalStore
