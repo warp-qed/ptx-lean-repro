@@ -120,3 +120,6 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [矩阵片段与实际来源](MATRIX_FRAGMENTS.md)已核对当前ldmatrix x1/x2/x4及两种transpose的每元素唯一接收lane/half、真实行地址供应者和成功evalLdMatrix读地址；MMA的A/B/C分段坐标已同原代数坐标比较并连接原乘加表达及真实匹配协议。复用既有覆盖/逆映射和执行证明，未改运行语义、访问分解、22项约束或原Kernel规约；完整dtype/粒度/收敛及硬件对应仍未认证，当前源码检查范围见validation.json。
 
 [访问粒度](ACCESS_GRANULARITY.md)登记了已验证的关系级边界：相同字节载荷的弱访问合并，仍可能改变全局mixed-size保护与MemoryAxioms接受性。该例不构造完整PTX执行或否定原Kernel证书。规范明确区分weak bulk与relaxed.b128元素原子性；cp.async/weak bulk/TMA/矩阵的完整分解对应仍待逐指令核对，未据此修改运行语义或弱化已有协议。
+
+
+[论文 full-CTA 协议对应](CTA_BARRIERS.md#论文-full-cta-规则的可检查对应) 使用直接实际事件表达，核对 arrival/return、严格早代退出豁免、SW 和公共规则；省略计数 return 的范围内双向等价。原资源界限与同次调用表示条件明确保留。实际 single/stream 的结论来自同一个 CandidateConstraints 见证，未另外选择匹配，也未省略其他21项。该比较不是 aligned/warp 级 ISA 或 UB-freedom 证明，原 named-count 额外协议保持。

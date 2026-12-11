@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.FullCTABarrierCorrespondence",
         "Common.Proof.Correspondence.BulkElementSpecification",
         "Kernels.TwoThreadAdd.NativeAllocationProof",
         "Kernels.Elementwise.NativeAllocationProof",
@@ -1603,7 +1604,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4b273ff6aa0825d9e14d7e548410755b94032032c742d0f21bd84d7b3ccdea4f",
+      "source_sha256": "6142c01dd16ed3faff2b9283c1d7d6d7d739954f1a1098d380412953dd61827d",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3269,6 +3270,27 @@
         "Common.Proof.Relations.SCOrderRules"
       ],
       "source_sha256": "2c289663fecaca065faad33e4f5b19c268bdd734176115834211ddd650e7adc8",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.FullCTABarrierCorrespondence",
+      "path": "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.FullCTABarrierSpecification",
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "2389992af9537bba7a6924b0e520fdca9ea0c554f9b92f12f620aee6d5273d82",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.FullCTABarrierSpecification",
+      "path": "Common/Proof/Correspondence/FullCTABarrierSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.Barrier"
+      ],
+      "source_sha256": "72e9a6890b6d29df8148185b02258188b0ab29a4ce107f107c7859de5e06def0",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

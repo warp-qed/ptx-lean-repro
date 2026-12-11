@@ -69,7 +69,7 @@
 | [AtomicityAxiomCorrespondence.lean](Correspondence/AtomicityAxiomCorrespondence.lean) | 原子性的规范表达与对应推导 | `strong_read_write_virtual_overlap`、`single_copy_atomicity_iff_isa_specification`、`rmw_atomicity_iff_isa_specification` |
 | [AtomicityAxiomSpecification.lean](Correspondence/AtomicityAxiomSpecification.lean) | 原子性的规范表达与对应推导 | `ISASingleCopyForbiddenCommunications`、`ISASingleCopyAtomicitySpecification`、`ISARMWForbiddenCommunications` |
 | [BidirectionalProxySpecification.lean](Correspondence/BidirectionalProxySpecification.lean) | proxy：proxy 条件的规范表达与对应推导 | `BidirectionalProxyPath`、`BidirectionalProxyPathSpecification`、`bidirectional_proxy_paths_iff` |
-| [BulkElementSpecification.lean](Correspondence/BulkElementSpecification.lean) | bulk copy：基础性质的规范表达与对应推导 | `ISARelaxedBulkElement`、`MachineState.relaxed_bulk_events_are_b128_elements`、`ISARelaxedBulkElement.strong_scope` |
+| [BulkElementSpecification.lean](Correspondence/BulkElementSpecification.lean) | 实际 relaxed.b128 chunk 的16字节自然对齐、scope/async proxy及公共强读写分类 | `ISARelaxedBulkElement`、`MachineState.relaxed_bulk_events_are_b128_elements`、`ISARelaxedBulkElement.strong_scope` |
 | [BulkMemoryCorrespondence.lean](Correspondence/BulkMemoryCorrespondence.lean) | bulk copy：字节内存的规范表达与对应推导 | `bulkCopyChunk_memory_shape_and_mapping`、`evalBulkCopy_fresh_memory_shape_and_mapping` |
 | [CausalityFacetSpecification.lean](Correspondence/CausalityFacetSpecification.lean) | 因果关系的规范表达与对应推导 | `ByteFacetCommunication`、`CausalWriteComparability`、`FacetCausalCompatibility` |
 | [CoherenceOrderSpecification.lean](Correspondence/CoherenceOrderSpecification.lean) | coherence、顺序关系的规范表达与对应推导 | `ExplicitScopedMemoryStrength`、`strong_iff_explicit_scoped_memory_strength`、`ISAPerByteCoherenceSpecification` |
@@ -77,6 +77,8 @@
 | [CommunicationOperationSpecification.lean](Correspondence/CommunicationOperationSpecification.lean) | 通信关系的规范表达与对应推导 | `ISATable20ReadOperation`、`ISATable20Communication`、`strong_communication_iff_table20` |
 | [ConflictSpecification.lean](Correspondence/ConflictSpecification.lean) | 访问冲突的规范表达与对应推导 | `allocated_of_index`、`contains_of_complete`、`value_of_contains` |
 | [FenceSCSpecification.lean](Correspondence/FenceSCSpecification.lean) | 基础性质的规范表达与对应推导 | `FenceSCSpecification`、`fenceSCOrder_meets_specification`、`withSC` |
+| [FullCTABarrierCorrespondence.lean](Correspondence/FullCTABarrierCorrespondence.lean) | 省略计数范围的双向 barrier 规则对应，并连接同一 single/stream 候选见证 | `arrival_view`、`return_view`、`arrived_iff` |
+| [FullCTABarrierSpecification.lean](Correspondence/FullCTABarrierSpecification.lean) | 论文 full-CTA 的直接实际事件、代际、退出豁免、SW 与完整核心规则表达 | `Arrival`、`Return`、`Arrived` |
 | [Integer16ExecutionCorrespondence.lean](Correspondence/Integer16ExecutionCorrespondence.lean) | 16 位整数：实际执行的规范表达与对应推导 | `evalScalar_canonical16_product`、`evalScalar_canonical16_shift`、`evalScalar_canonical16_compare` |
 | [Integer16OperationCorrespondence.lean](Correspondence/Integer16OperationCorrespondence.lean) | 16 位整数：基础性质的规范表达与对应推导 | `extend`、`extend_low`、`ofInt64_low32` |
 | [LdMatrixSpecification.lean](Correspondence/LdMatrixSpecification.lean) | ldmatrix：基础性质的规范表达与对应推导 | `consumerLane`、`consumerHalf`、`cell_selected` |

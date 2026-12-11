@@ -55,3 +55,6 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 [native-allocation-check.json](native-allocation-check.json) 绑定有限分配视图规则、实际拒绝边界和 TwoThreadAdd/Elementwise 的原生启动证明；含独立 Pre 可满足性，不认证驱动 allocator/relocation 来源。
 
 [bulk-element-check.json](bulk-element-check.json) 绑定任意成功 relaxed.b128 bulk 元素的实际事件、16字节自然对齐及原公共强读写分类证明；不认证 weak 复制分解或整个 bulk 原子性。
+
+
+[full-cta-barrier-check.json](full-cta-barrier-check.json) 绑定论文 full-CTA 的直接实际事件规则、无显式计数 return 范围的双向协议对应和 single/stream 同候选见证连接；未认证 aligned/warp 级 ISA 条件。

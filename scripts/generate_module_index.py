@@ -132,6 +132,9 @@ def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
  if stem in PROOF_ROLES:return PROOF_ROLES[stem]
  if stem=='SequentialMemoryOrderingRules':return '实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除'
+ if stem=='FullCTABarrierSpecification':return '论文 full-CTA 的直接实际事件、代际、退出豁免、SW 与完整核心规则表达'
+ if stem=='FullCTABarrierCorrespondence':return '省略计数范围的双向 barrier 规则对应，并连接同一 single/stream 候选见证'
+ if stem=='BulkElementSpecification':return '实际 relaxed.b128 chunk 的16字节自然对齐、scope/async proxy及公共强读写分类'
  if stem=='ForwardSingleWriterSourceRules':return '按实际读取身份选择已先行的唯一写源或 W0，保留全部访问/映像，并由实际载荷与顺序证据证明原内存字段；不是最终 Consistent 证书'
  if stem=='SequentialProgramPointRules':return '把同一共同图的无条件程序点唯一性投影到实际子执行；不投影受保护内存法则或假定局部 Consistent'
  if stem=='ScalarMemoryThreadRules':return '从实际事件记录与程序点线程身份恢复写事件所在的真实线程事件列表'

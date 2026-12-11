@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T09:34:48.992283+00:00",
+  "verified_at_utc": "2026-12-11T09:51:45.454965+00:00",
   "kernel": "Elementwise",
   "entry": "Kernels/Elementwise/Certificate.lean",
   "conclusions": {
@@ -234,8 +234,8 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
-  "current_source_check": "Actual current1677-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification.",
+  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
+  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification.",
   "native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,

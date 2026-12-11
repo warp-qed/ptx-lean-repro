@@ -1,7 +1,7 @@
 {
   "schema_version": 7,
   "host": "hina",
-  "status": "passed_current_unified_model_relaxed_bulk_element_correspondence",
+  "status": "passed_current_unified_model_full_cta_correspondence",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+      "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
-  "checked_scope": "Current1677-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Actual relaxed.b128 chunk events correspond to aligned16byte strong elements with originalscope/asyncproxy. Original10Kernel,actualMoE SAME22,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async or executable-tool change;complete current cold workflow and fullpaper/ISA/hardware certification remain pending.",
+  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
+  "checked_scope": "Current1679-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. FullCTA directactualevent,exit/SW and omitted-count reverse protocol correspondence connected to same single/stream SAME22 witness. Original10Kernel,actualMoE,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async changes. Navigation generator descriptions checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current1677-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Actual relaxed.b128 chunk events correspond to aligned16byte strong elements with originalscope/asyncproxy. Original10Kernel,actualMoE SAME22,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async or executable-tool change;complete current cold workflow and fullpaper/ISA/hardware certification remain pending.",
+  "current_development_scope": "Current1679-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. FullCTA directactualevent,exit/SW and omitted-count reverse protocol correspondence connected to same single/stream SAME22 witness. Original10Kernel,actualMoE,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async changes. Navigation generator descriptions checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -411,7 +411,7 @@
     "regression_scope": "Concrete 32-thread protocol graph,not a full raw-interpreter Consistent candidate"
   },
   "source_sha256": {
-    "Audit.lean": "4b273ff6aa0825d9e14d7e548410755b94032032c742d0f21bd84d7b3ccdea4f",
+    "Audit.lean": "6142c01dd16ed3faff2b9283c1d7d6d7d739954f1a1098d380412953dd61827d",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -558,6 +558,8 @@
     "Common/Proof/Correspondence/CommunicationOperationSpecification.lean": "172e2c3fc399293e883aa273017830b1fdf087aa2c25b539de9fe5e47f134066",
     "Common/Proof/Correspondence/ConflictSpecification.lean": "24e4e4ea1ff05f869645d184fe8d52994a501cbe0a91a77f1804f3f5eb97f92c",
     "Common/Proof/Correspondence/FenceSCSpecification.lean": "2c289663fecaca065faad33e4f5b19c268bdd734176115834211ddd650e7adc8",
+    "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean": "2389992af9537bba7a6924b0e520fdca9ea0c554f9b92f12f620aee6d5273d82",
+    "Common/Proof/Correspondence/FullCTABarrierSpecification.lean": "72e9a6890b6d29df8148185b02258188b0ab29a4ce107f107c7859de5e06def0",
     "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean": "577cb65e4e20eeedbd649e37cf7f6debb4aaf54e10922b9f3ac33897ce7359f0",
     "Common/Proof/Correspondence/Integer16OperationCorrespondence.lean": "12b78a134a84117520be6b14e7734e9c06d973061acef340fa3d1fd08cafc3ee",
     "Common/Proof/Correspondence/LdMatrixSpecification.lean": "d98ecc9b48110bb5aebb2e6f9da51049ed020f12e4373f100b63312ff467ee0c",
@@ -2089,7 +2091,7 @@
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "d46552ce489b343a86cd563935838c4a400a18fd869c5fb29cb21c6efe943d6d",
     "Tests/MemoryModel/WgmmaRegisters.lean": "4bf35e395c1acbf9ee50709d02585d67722e24a9bf74740f5d43df05870e1290"
   },
-  "project_theorems_axiom_audited": 28671,
+  "project_theorems_axiom_audited": 28704,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2567,7 +2569,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "870177b6d161d64e798cbd0ecbbb04522da8cff2dfdd9d12ce5cf13c128cafcd",
+  "check_log_sha256": "e8c047789f18e60fb2fecc0985df9ed1f3c5653df82b9eccec34ce601d1f0d14",
   "errors": [],
   "cold_unified_workflow": {
     "status": "all_check_phases_passed_corrected_reporter_rechecked_full_entry_replay_pending",
@@ -2590,7 +2592,7 @@
     "aggregate_memory_GiB": 200,
     "checked_source_commit": "5af20af42a0152fe4055f24941929b38eb6f8a82",
     "current_full_tree_replayed": false,
-    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1677-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
+    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1679-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
     "latest_full_entry_attempt": {
       "source_commit": "c5c2394f18a82224ee3a3228a75c772fd66dd77d",
       "exit_code": 241,
@@ -2657,5 +2659,19 @@
     "runtime_or_Pre_changed": false,
     "source_record": "References/bulk-element-check.json",
     "checked_at_utc": "2026-12-11T09:34:48.992283+00:00"
+  },
+  "full_cta_barrier_correspondence": {
+    "checked": true,
+    "entry": "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
+    "direct_actual_event_views": true,
+    "strict_earlier_generation_exit_exemption": true,
+    "actual_SW_iff": true,
+    "full_rules_iff_when_all_actual_returns_omit_count": true,
+    "original_resource_bounds_and_exact_call_metadata_retained": true,
+    "single_and_stream_SAME22_witness": true,
+    "named_count_ISA_or_aligned_convergence_certified": false,
+    "runtime_or_Pre_changed": false,
+    "source_record": "References/full-cta-barrier-check.json",
+    "checked_at_utc": "2026-12-11T09:51:45.454965+00:00"
   }
 }

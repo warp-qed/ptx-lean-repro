@@ -48,7 +48,9 @@
       "status": "partial_semantic_correspondence",
       "evidence": [
         "Docs/STATUS.md",
-        "References/verification.json"
+        "References/verification.json",
+        "Docs/CTA_BARRIERS.md",
+        "References/full-cta-barrier-check.json"
       ]
     },
     {
@@ -129,7 +131,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +264,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1677-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Actual relaxed.b128 chunk events correspond to aligned16byte strong elements with originalscope/asyncproxy. Original10Kernel,actualMoE SAME22,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async or executable-tool change;complete current cold workflow and fullpaper/ISA/hardware certification remain pending."
+  "current_verification_scope": "Current1679-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. FullCTA directactualevent,exit/SW and omitted-count reverse protocol correspondence connected to same single/stream SAME22 witness. Original10Kernel,actualMoE,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async changes. Navigation generator descriptions checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending."
 }
