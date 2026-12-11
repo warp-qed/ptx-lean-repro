@@ -1,3 +1,4 @@
+import Kernels.FlashAttention.NativeCertificate
 import Kernels.MoEPipeline.NativeCertificate
 import Kernels.MoEExperts.NativeCertificate
 import Kernels.MoECombine.NativeCertificate

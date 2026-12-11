@@ -112,9 +112,17 @@ checkNativeGenericGlobalBuffer 检查 generic 地址宽度，并对本次启动�
 
 [NativeCertificate](../Kernels/MoEPipeline/NativeCertificate.lean)把这些构造连接到原统一流Consistent的全称正确性和同一候选Consistent/Complete存在性，保留全部22项约束；独立native_pre_satisfiable只使用输入构造、源码启动和配置实例。当前这是原生**输入与host源码到论文实数模型共同历史**的证书，不认证实际驱动传参、IEEE逐步舍入、输出物理位编码或硬件执行。中间值无需重新转成有限binary32。源码绑定见[记录](../References/moepipeline-native-input-check.json)，当前整合状态见validation.json。
 
+## FlashAttention 的实际 Scale 与三块输入矩阵
+
+[NativeInputProof](../Kernels/FlashAttention/NativeInputProof.lean)将Q/K/V/O四个指针、M/N/D及Scale共48个host字节，经原源码ABI归一化。程序使用ex2，而原parameterByte存储alpha/log(2)；因此实际有限binary32 Scale解码为s后，原数学系数为alpha=s×log(2)。desired_alpha_div_log对任意s证明这两种参数表达一致；没有把某个有限log2e近似量当作理想无理数，也没有要求任意给定alpha都能作为有限Scale直接存储。
+
+[NativeMatrixProof](../Kernels/FlashAttention/NativeMatrixProof.lean)连接行主序数组与原matrixByte；[NativeMemoryProof](../Kernels/FlashAttention/NativeMemoryProof.lean)将M×D个Q、各N×D个K/V实际有限binary32输入经原布局写入I，再推出原Pre。原几何、覆盖、索引范围、条件性非空key、对齐、不溢出及不重叠条件逐项保持；不额外要求维度为正，空缓冲区例外保留，O与未提供字节保持任意base。
+
+[NativeCertificate](../Kernels/FlashAttention/NativeCertificate.lean)复用原全称正确性及同候选Consistent/Complete，独立构造实际源码启动和Pre实例。原内积、在线softmax、任意实数Pre/Post和公共约束不变；原生输入只选出可由实际有限字表示的输入与上述系数。它不认证IEEE逐步误差、驱动/relocation或硬件。源码闭包见[记录](../References/flashattention-native-memory-check.json)，当前整合状态见validation.json。
+
 ## 尚未完成的通用对应
 
-initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul、MoECombine 与 MoEExperts 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
+initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul、MoECombine、MoEExperts 与 FlashAttention 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
 
 
 原生缓冲区适配不等于完整 ABI/编译器对应。驱动提供的实际 relocation、generic 指针窗口、constant-bank 及多模块生命周期仍需对应；结构体 raw buffer 的有限浮点字段已有显式类型/布局入口；调用方字段说明与真实 host ABI 的对应、任意位重解释仍需验证。原生 tensor-map 编码、设备更新及跨启动缓存历史仍是独立未完成项。既有10个 Kernel 的逻辑输入映像和原规约没有被该可选入口替换或加强。

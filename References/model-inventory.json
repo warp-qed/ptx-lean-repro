@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.FlashAttention.NativeCertificate",
         "Kernels.MoEPipeline.NativeCertificate",
         "Kernels.MoEExperts.NativeCertificate",
         "Kernels.MoECombine.NativeCertificate",
@@ -1596,7 +1597,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "4d0b582e2d430276e79677684465be51a2b0445305751286d82599188f7eada3",
+      "source_sha256": "470cb14c65d13e3d7b397743b2709342203df834b07e2bfa40586463dc6bdeba",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -9409,6 +9410,52 @@
         "Kernels.FlashAttention.SourceProof"
       ],
       "source_sha256": "3de68a70bdf5288230d89f31c3164fa438b3408f974dca38e071073e419a5347",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.FlashAttention.NativeCertificate",
+      "path": "Kernels/FlashAttention/NativeCertificate.lean",
+      "imports": [
+        "Kernels.FlashAttention.NativeMemoryProof",
+        "Kernels.FlashAttention.WitnessClosureProof"
+      ],
+      "source_sha256": "7393ef0ee7711037583dfee002c20d75655c406d2ced68f274b2e2f0450c7663",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.FlashAttention.NativeInputProof",
+      "path": "Kernels/FlashAttention/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Frontend.NativeMemoryRules",
+        "Kernels.FlashAttention.SourceLaunchProof"
+      ],
+      "source_sha256": "e285c598110ea81f216a2fecb038214a9fdda4e46c23a2cbeb6263e6a874f5a9",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.FlashAttention.NativeMatrixProof",
+      "path": "Kernels/FlashAttention/NativeMatrixProof.lean",
+      "imports": [
+        "Frontend.NativeFloatBufferRules",
+        "Kernels.FlashAttention.InputValueProof"
+      ],
+      "source_sha256": "3f02491d7bcda87597456784ce720850c8136ceb052e922470e41263d89247d1",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.FlashAttention.NativeMemoryProof",
+      "path": "Kernels/FlashAttention/NativeMemoryProof.lean",
+      "imports": [
+        "Frontend.NativeLaunch",
+        "Kernels.FlashAttention.NativeInputProof",
+        "Kernels.FlashAttention.NativeMatrixProof"
+      ],
+      "source_sha256": "f06ca4f876cc935d57cd21bd37bac482eea3f22bfc8fab117bbc782f178b676b",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

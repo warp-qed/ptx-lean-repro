@@ -8,6 +8,10 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
+| [NativeInputProof.lean](NativeInputProof.lean) | 检查48字节host参数及实际有限Scale；证明原数学alpha=Scale×log(2)，连接同一源码启动。 |
+| [NativeMatrixProof.lean](NativeMatrixProof.lean) | 连续有限binary32数组与原行主序matrixByte逐字节对应。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | Q/K/V经原指针/布局写入I并推导原Pre；保留空输出、条件性非空key及原分配条件。 |
+| [NativeCertificate.lean](NativeCertificate.lean) | 连接原全称正确性和同候选Consistent/Complete，独立构造原生Pre实例。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
 | [Kernel.lean](Kernel.lean) | 定义程序、启动布局、初始输入以及原始 Pre/Post，是规格入口。 |
@@ -49,6 +53,8 @@
 计算 Q、K 的逐行点积，并用在线 softmax 累积 V，输出 attention 结果。每个有效线程负责一个输出元素；循环遍历全部 key 与点积维度。目录中的 kernel.ptx 是独立重建的 74 条 PTX；Lean 直接检查其源 AST 到公共指令模型的对应关系。实数运算沿用论文的数学抽象。
 
 对于目标系数 alpha，入口 Scale 的固定字节表示 alpha / log 2，使 PTX ex2 对应目标自然指数。Kernel 的 memory 从本次 initial 的参数分配区 4 固定 48 字节。8 次 ld.param 直接解码这些字节，保留实际读取事件、PC 和指令时钟，Oracle 查询编号保持 0。之后 Q/K/V 的全局读取从 Oracle 查询 0 开始，并受公共内存规则约束。
+
+可选原生入口以48字节host参数和Q/K/V三块行主序有限binary32数组构造原Pre；O及未提供内存保持任意base。源码传入的Scale对应数学alpha=Scale×log(2)，由NativeInputProof核对实际Scale字节和原alpha/log(2)参数约定，不假设任意理想log2e系数可精确表示。原任意实数Pre/Post不变，空输出的key条件及零大小缓冲区例外保持；具体原生入口见上述四份文件。
 
 ## 5. Preconditions
 

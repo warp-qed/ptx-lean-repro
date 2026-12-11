@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+      "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "moepipeline_native_history_input_integrated",
+  "development_phase": "flashattention_native_input_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+  "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current1663-source project and axiomAudit passed. Fivefinitebinary32 external MoEarrays initialize original InitialSpec through originalarena;actual28/60/32bytehost decoders equal original3stages for arbitrary incoming images. Route/E0/E1/Y initial images preserved;no deviceinputreinitialization betweenstages. OriginalactualSAME22 commonstream universal andsamecandidate ConsistentComplete reused,withindependentnativePreSAT. Original10Kernel/8nativebridges preserved. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exactsuccessfulsourceartifacts only. Fullpaper/ISA/native-driver/IEEEoutputbit/hardware certification incomplete.",
+  "current_development_scope": "Current1667-source project and axiomAudit passed. FlashAttention actual48bytehost ABI andfinitebinary32 Q/K/V/Scale derive unchanged originalPre/same source kernel;mathematicalalpha=decodedScale*log2 matches originalalpha/log2 parameter convention. Originaluniversal/samecandidate ConsistentComplete reused,independentnativePreSAT. Originalconditionalnonemptykeys/zero-size allocationexceptions anduntouchedoutput retained. Original10Kernel/commonMoE SAME22,nativeMoEinputhistory,andprevious8nativebridges retained.No common/runtime/PTX/Pre/Post/22constraint/async changes.Exactsuccessfulsourceartifacts only.Fullpaper/ISA/native-driver/IEEEerror/hardware certification incomplete.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3375,7 +3375,8 @@
     "MoERouting",
     "AmpereTiledMatmul",
     "MoECombine",
-    "MoEExperts"
+    "MoEExperts",
+    "FlashAttention"
   ],
   "ampere_native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
@@ -3516,5 +3517,29 @@
     ],
     "full_native_driver_IEEE_or_hardware_certification": false,
     "checked_at_utc": "2026-12-11T05:34:32.162717+00:00"
+  },
+  "flashattention_native_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "whole_project_source_checked": true,
+    "source_kernel_and_original_Pre_checked": true,
+    "actual_native_universal_and_joint_nonvacuity_checked": true,
+    "independent_native_Pre_satisfiability_checked": true,
+    "host_parameter_bytes": 48,
+    "device_format": "finite binary32",
+    "matrix_layouts": {
+      "Q": "row-major",
+      "K": "row-major",
+      "V": "row-major"
+    },
+    "mathematical_alpha": "decoded finite Scale * log(2)",
+    "actual_Scale_original_alpha_conversion_checked": true,
+    "conditional_nonempty_keys_and_zero_size_exceptions_preserved": true,
+    "runtime_or_constraints_changed": false,
+    "targeted_successful_stages": [
+      2768
+    ],
+    "full_native_driver_or_hardware_certification": false,
+    "checked_at_utc": "2026-12-11T05:50:19.503145+00:00"
   }
 }

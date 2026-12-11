@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_moepipeline_native_history_input",
-  "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
-  "scope": "Current1663-source project and axiomAudit passed. Fivefinitebinary32 external MoEarrays initialize original InitialSpec through originalarena;actual28/60/32bytehost decoders equal original3stages for arbitrary incoming images. Route/E0/E1/Y initial images preserved;no deviceinputreinitialization betweenstages. OriginalactualSAME22 commonstream universal andsamecandidate ConsistentComplete reused,withindependentnativePreSAT. Original10Kernel/8nativebridges preserved. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exactsuccessfulsourceartifacts only. Fullpaper/ISA/native-driver/IEEEoutputbit/hardware certification incomplete.",
+  "status": "passed_current_unified_model_flashattention_native_input",
+  "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
+  "scope": "Current1667-source project and axiomAudit passed. FlashAttention actual48bytehost ABI andfinitebinary32 Q/K/V/Scale derive unchanged originalPre/same source kernel;mathematicalalpha=decodedScale*log2 matches originalalpha/log2 parameter convention. Originaluniversal/samecandidate ConsistentComplete reused,independentnativePreSAT. Originalconditionalnonemptykeys/zero-size allocationexceptions anduntouchedoutput retained. Original10Kernel/commonMoE SAME22,nativeMoEinputhistory,andprevious8nativebridges retained.No common/runtime/PTX/Pre/Post/22constraint/async changes.Exactsuccessfulsourceartifacts only.Fullpaper/ISA/native-driver/IEEEerror/hardware certification incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1663,
-    "project_theorems_axiom_audited": 28401,
+    "project_modules": 1667,
+    "project_theorems_axiom_audited": 28530,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1662,
+    "verified_exact_source_modules_reused": 1666,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,13 +35,14 @@
   "frontend": {
     "status": "current_Lean_entry_checks_and_source_AST_audit_only",
     "python_executable_suites_replayed": false,
-    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained.Actual3host decoders equal original commonstages and5nativeexternalarray normalization derivesoriginalInitialSpec.Pythonexecutablefrontendsuitesnotreplayed.No full driver/IEEEoutputbit/hardware certification."
+    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained.Flash actual48bytehost,finiteScale*log2 alpha andQKV inputnormalization derive originalPre/same kernel.Pythonexecutablefrontendsuitesnotreplayed.No full driver/IEEEarithmetic/hardware certification."
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
     "ampere-native-memory-check.json",
     "elementwise-direct-parameter-check.json",
     "flashattention-direct-parameter-check.json",
+    "flashattention-native-memory-check.json",
     "hopperparam-direct-parameter-check.json",
     "moe-history-admission-check.json",
     "moe-shared-history-check.json",
@@ -61,7 +62,7 @@
     "twothreadadd-native-memory-check.json"
   ],
   "source_sha256": {
-    "Audit.lean": "4d0b582e2d430276e79677684465be51a2b0445305751286d82599188f7eada3",
+    "Audit.lean": "470cb14c65d13e3d7b397743b2709342203df834b07e2bfa40586463dc6bdeba",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -787,6 +788,10 @@
     "Kernels/FlashAttention/MemoryRegimeProof.lean": "02eeaba4cfadd97090c1a78cf678c7c4d9c79434b1ece41325efdfa5ef096504",
     "Kernels/FlashAttention/MemoryWellFormedProof.lean": "05764ae43ee323b862863072a0104a699d1021dd4c85ede7e30b61369f4d35ce",
     "Kernels/FlashAttention/ModuleAdmissionProof.lean": "3de68a70bdf5288230d89f31c3164fa438b3408f974dca38e071073e419a5347",
+    "Kernels/FlashAttention/NativeCertificate.lean": "7393ef0ee7711037583dfee002c20d75655c406d2ced68f274b2e2f0450c7663",
+    "Kernels/FlashAttention/NativeInputProof.lean": "e285c598110ea81f216a2fecb038214a9fdda4e46c23a2cbeb6263e6a874f5a9",
+    "Kernels/FlashAttention/NativeMatrixProof.lean": "3f02491d7bcda87597456784ce720850c8136ceb052e922470e41263d89247d1",
+    "Kernels/FlashAttention/NativeMemoryProof.lean": "f06ca4f876cc935d57cd21bd37bac482eea3f22bfc8fab117bbc782f178b676b",
     "Kernels/FlashAttention/OnlineProof.lean": "2f230dcf8775506dc88367a27e88d9cdb0ba6689df61796e0bf115e9071bb4b4",
     "Kernels/FlashAttention/OuterHistoryProof.lean": "fc23c1de2ef0961aed9b40158090db93c2474bad4bed806eb8e0854bf2d3daaa",
     "Kernels/FlashAttention/OuterLoopProof.lean": "eb684da067ace134ab7f5ff07fba4762c42a301c31c3fd4ca1f4b4c785fe3be1",
@@ -1763,7 +1768,7 @@
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -1960,7 +1965,8 @@
     "MoERouting",
     "AmpereTiledMatmul",
     "MoECombine",
-    "MoEExperts"
+    "MoEExperts",
+    "FlashAttention"
   ],
   "ampere_native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
@@ -2101,5 +2107,29 @@
     ],
     "full_native_driver_IEEE_or_hardware_certification": false,
     "checked_at_utc": "2026-12-11T05:34:32.162717+00:00"
+  },
+  "flashattention_native_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "whole_project_source_checked": true,
+    "source_kernel_and_original_Pre_checked": true,
+    "actual_native_universal_and_joint_nonvacuity_checked": true,
+    "independent_native_Pre_satisfiability_checked": true,
+    "host_parameter_bytes": 48,
+    "device_format": "finite binary32",
+    "matrix_layouts": {
+      "Q": "row-major",
+      "K": "row-major",
+      "V": "row-major"
+    },
+    "mathematical_alpha": "decoded finite Scale * log(2)",
+    "actual_Scale_original_alpha_conversion_checked": true,
+    "conditional_nonempty_keys_and_zero_size_exceptions_preserved": true,
+    "runtime_or_constraints_changed": false,
+    "targeted_successful_stages": [
+      2768
+    ],
+    "full_native_driver_or_hardware_certification": false,
+    "checked_at_utc": "2026-12-11T05:50:19.503145+00:00"
   }
 }

@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+  "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1663-source project and axiomAudit passed. Fivefinitebinary32 external MoEarrays initialize original InitialSpec through originalarena;actual28/60/32bytehost decoders equal original3stages for arbitrary incoming images. Route/E0/E1/Y initial images preserved;no deviceinputreinitialization betweenstages. OriginalactualSAME22 commonstream universal andsamecandidate ConsistentComplete reused,withindependentnativePreSAT. Original10Kernel/8nativebridges preserved. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exactsuccessfulsourceartifacts only. Fullpaper/ISA/native-driver/IEEEoutputbit/hardware certification incomplete."
+  "current_verification_scope": "Current1667-source project and axiomAudit passed. FlashAttention actual48bytehost ABI andfinitebinary32 Q/K/V/Scale derive unchanged originalPre/same source kernel;mathematicalalpha=decodedScale*log2 matches originalalpha/log2 parameter convention. Originaluniversal/samecandidate ConsistentComplete reused,independentnativePreSAT. Originalconditionalnonemptykeys/zero-size allocationexceptions anduntouchedoutput retained. Original10Kernel/commonMoE SAME22,nativeMoEinputhistory,andprevious8nativebridges retained.No common/runtime/PTX/Pre/Post/22constraint/async changes.Exactsuccessfulsourceartifacts only.Fullpaper/ISA/native-driver/IEEEerror/hardware certification incomplete."
 }
