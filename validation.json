@@ -1,12 +1,12 @@
 {
   "schema_version": 7,
   "host": "hina",
-  "status": "passed_current_split_weak_descriptor_update",
+  "status": "development_split_weak_update_merged_bug0001_pending_integration",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": false,
-  "current_tree_revalidation_pending": false,
+  "current_kernel_certificates_pending": true,
+  "whole_project_revalidation_pending": true,
+  "current_tree_revalidation_pending": true,
   "unified_kernel_certificates": {
     "TwoThreadAdd": {
       "model": "Kernels/TwoThreadAdd/Kernel.lean",
@@ -2308,7 +2308,7 @@
     "actual_driver_allocator_abi_certified": false,
     "ieee_arithmetic_certified": false
   },
-  "native_input_certificates_revalidation_pending": false,
+  "native_input_certificates_revalidation_pending": true,
   "scalarmatmul_native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,

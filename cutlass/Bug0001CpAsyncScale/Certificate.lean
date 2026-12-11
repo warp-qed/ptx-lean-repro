@@ -1,0 +1,8 @@
+import cutlass.Bug0001CpAsyncScale.Proof
+
+#print axioms Cutlass.Bug0001CpAsyncScale.buggy_counterexample
+#print axioms Cutlass.Bug0001CpAsyncScale.fixed_universal_correctness
+#print axioms Cutlass.Bug0001CpAsyncScale.fixed_joint_nonvacuity
+#print axioms Cutlass.Bug0001CpAsyncScale.pre_satisfiable
+#print axioms Cutlass.Bug0001CpAsyncScale.source_buggy_counterexample
+#print axioms Cutlass.Bug0001CpAsyncScale.source_fixed_certificate

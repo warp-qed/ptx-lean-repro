@@ -2873,9 +2873,9 @@
       "record": "References/tensor-map-history-check.json"
     }
   ],
-  "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": false,
-  "current_tree_revalidation_pending": false,
+  "current_kernel_certificates_pending": true,
+  "whole_project_revalidation_pending": true,
+  "current_tree_revalidation_pending": true,
   "documentation": "Docs/STATUS.md",
   "requirements_audit": "References/requirements-audit.json",
   "next_phase_plan": "Docs/ROADMAP.md",
@@ -3213,7 +3213,7 @@
     "actual_driver_allocator_abi_certified": false,
     "ieee_arithmetic_certified": false
   },
-  "native_input_certificates_revalidation_pending": false,
+  "native_input_certificates_revalidation_pending": true,
   "scalarmatmul_native_input": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -3751,7 +3751,7 @@
     "actual_later_write_RF_excluded_under_original_guard": true
   },
   "current_validation_record": "References/tensor-map-history-check.json",
-  "status": "passed_current_split_weak_descriptor_update",
+  "status": "development_split_weak_update_merged_bug0001_pending_integration",
   "tensor_map_history": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
