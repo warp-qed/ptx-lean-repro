@@ -162,6 +162,8 @@
 | [MBarrierPrimaryBoundaryRules.lean](Execution/Collectives/MBarrierPrimaryBoundaryRules.lean) | mbarrier：边界的通用推导 | `MBarrierCounts.update_primary_cases` |
 | [MBarrierProjectionIdentityRules.lean](Execution/Collectives/MBarrierProjectionIdentityRules.lean) | mbarrier：投影、身份保持的通用推导 | `mem_mbarrierEvents`、`mbarrier_event_unique_of_projection_nodup` |
 | [MBarrierProjectionRules.lean](Execution/Collectives/MBarrierProjectionRules.lean) | mbarrier：投影的通用推导 | `Event.mbarrierOnly`、`mbarrierEvents`、`mbarrierEvents_append` |
+| [MBarrierSingleTransferRules.lean](Execution/Collectives/MBarrierSingleTransferRules.lean) | mbarrier：基础性质的通用推导 | `MBarrierCounts.arrive_positive_primary_frame`、`MBarrierCounts.single_transfer_budget` |
+| [MBarrierTraceStutterRules.lean](Execution/Collectives/MBarrierTraceStutterRules.lean) | mbarrier：基础性质的通用推导 | `MBarrierProtocol.position_index_unique`、`MBarrierProtocol.wait_interval_state` |
 | [MmaDataRules.lean](Execution/Collectives/MmaDataRules.lean) | MMA：数据值的通用推导 | `mmaData_bind_success`、`MmaData`、`MmaData.record` |
 | [MmaExecutionRules.lean](Execution/Collectives/MmaExecutionRules.lean) | MMA：实际执行的通用推导 | `completed_run_mma_event`、`consistent_completed_run_mma_result` |
 | [TmaAsyncIdentityRules.lean](Execution/Collectives/TmaAsyncIdentityRules.lean) | TMA：身份保持的通用推导 | `tmaElementStep_async_identity`、`tma2DElements_async_identity`、`tma2DEvents_async_provenance` |

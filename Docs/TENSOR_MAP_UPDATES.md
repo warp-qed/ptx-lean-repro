@@ -79,14 +79,17 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 
 [ReplacementSelfSourceProof](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean) 保留必要的表示边界：若将准备形状的两个分量压到同一弱操作编号，11项内存法则和 noMixed 仍可能允许自身写源。此压缩字节图不是解释器生成的执行，也不是完整 Consistent 反例；它说明不能以该投影代替真实双事件。
 
-任意完整候选的两次描述符读取已证明未 taint，并在原 noMixed 保护内恢复旧/新对象；全局 noMixed、TMA 数据值/传输预算及完整输出仍需推导。现有条件定理没有把这些义务加入原 Pre，也不把选定合法见证外推为任意候选正确性。原生位编码及完整 ISA 对应仍未认证。
+任意完整候选的两次描述符读取已证明未 taint，并在原 noMixed 保护内恢复旧/新对象；实际传输预算16B已推出；全局noMixed、TMA数据值/可见性及完整输出仍需推导。现有条件定理没有把这些义务加入原 Pre，也不把选定合法见证外推为任意候选正确性。原生位编码及完整 ISA 对应仍未认证。
 
 ## 任意候选的实际写入来源
 
 [ArbitraryWriteSourceProof](../Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean)已连接任意完整生产者/消费者到同一真实 stream 图：所有 global 写入来自生产者固定128B对象更新，实际历史索引为5；消费者只产生本CTA的shared TMA写入。固定位置来自公共run和原programPoints唯一性，未选定rf/co、Oracle描述符或Observer输出。此项为后续任意候选新鲜度的来源依据；后续已推出两次描述符未taint，并在原noMixed保护内恢复旧/新对象；全局保护及完整数据/输出仍待推导，不能外推无条件全称发布正确性。证明、适用条件和逐文件作用见[该目录说明](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)。
 
 
-[任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)已从真实布局、唯一物理写入、内部po和完整128B定向发布，分别推出两次描述符读取未taint；在原noMixed保护内恢复生产者旧对象及消费者更新对象。同一Consistent见证覆盖全部字节和事件，不固定Oracle/等待次数/Observer输出。全局noMixed本身、TMA数据值/预算与端到端输出仍未证明，不能把该有条件结论当成完整全称正确性。
+[任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)已从真实布局、唯一物理写入、内部po和完整128B定向发布，分别推出两次描述符读取未taint；在原noMixed保护内恢复生产者旧对象及消费者更新对象。同一Consistent见证覆盖全部字节和事件，不固定Oracle/等待次数/Observer输出。实际传输预算16B已推出；全局noMixed、TMA数据值/可见性与端到端输出仍未证明，不能把该有条件结论当成完整全称正确性。
 
 
-[任意历史的控制匹配来源](../Tests/Execution/TensorMapHistory/README.md#任意候选的控制匹配来源)已连接原run的全部初始化/到达/未知字节数complete-tx/任意有限失败轮询/成功wait/失效事件，与同一原Consistent见证的实际对象历史和apply状态转移。对象仅为真实shared6:128，匹配历史是源控制投影的排列，其他对象历史为空；没有固定异步完成位置或phase。map.transferBytes=16、全局noMixed及完整输出仍待推导，未新增程序、Observer输出/存在性证明或修改原协议。
+[任意历史的控制匹配来源](../Tests/Execution/TensorMapHistory/README.md#任意候选的控制匹配来源)已连接原run的全部初始化/到达/未知字节数complete-tx/任意有限失败轮询/成功wait/失效事件，与同一原Consistent见证的实际对象历史和apply状态转移。对象仅为真实shared6:128，匹配历史是源控制投影的排列，其他对象历史为空；没有固定异步完成位置或phase。实际map.transferBytes=16及完成先于成功等待已由原协议推出；数据可见性、全局noMixed及完整输出仍待推导，未新增程序、Observer输出/存在性证明或修改原协议。
+
+
+[实际控制预算](../Tests/Execution/TensorMapHistory/README.md#从实际协议推出完成预算)已从同一原匹配见证、programOrder、真实等待区间和有符号计数转移，推出所有实际complete-tx及其中map的传输量为16B，且完成先于成功等待。完成先于或后于arrive两种顺序均保留，不新增Pre/期望Oracle/noMixed条件，不改变原协议。仍需连接acquiring completion的phase/lifetime/数据可见性，再完成全局noMixed和端到端输出；完整论文模型仍未认证。

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked": true,
   "entry": "Tests/Execution/TensorMapHistory/ArbitraryControlSerializationProof.lean",
-  "scope": "Actual arbitrary complete two-stage control inventory and original matching serialization: arbitrary valid unknown descriptor and finite polling; actual control events unique; sole physical shared object6:128; matching history is permutation of full source projection,rounds+5 entries,foreign histories empty,original apply transitions retained. SAME Consistent22 witness. Source enumeration is NOT serialization order;completion bytes stay map.transferBytes,not assumed16. Budget equality,completion phase/order,global noMixed and full output remain unproved.",
+  "scope": "Actual arbitrary complete control inventory/identity/object and original matching serialization,unknown valid descriptor and arbitrary finite polls. Matching is permutation of source projection,rounds+5 entries;foreign histories empty,original apply transitions retained under SAME Consistent22. Enumeration is not serialization;this entry keeps symbolic completion bytes. Actual16B budget and completion-before-wait are certified separately in tensor-history-control-budget-check.json;full acquiring visibility,global noMixed and full output remain unproved.",
   "arbitrary_complete_histories": true,
   "arbitrary_valid_map_and_finite_polling": true,
   "all_actual_controls_accounted_for": true,
@@ -17,7 +17,6 @@
   "original_apply_transitions_retained": true,
   "same_Consistent_witness": true,
   "completion_count_fixed_or_assumed": false,
-  "transfer_budget_16_proved": false,
   "global_noMixed_derived": false,
   "full_end_to_end_output_proved": false,
   "runtime_or_existing_semantics_changed": false,
@@ -300,6 +299,8 @@
     "Tests/Execution/TensorMapHistory/ResourceLayoutProof.lean": "2b5ada1a95fcb18da6b745b0836e953aa55bf3cd9cbe5d82f17b8ecae97b553c",
     "Tests/Execution/TensorMapHistory/SourceProof.lean": "8b87f778b6e4fed95a3169def5f00f521b0fcb9db196af9df0951d7daf215257"
   },
-  "checked_at_utc": "2026-12-11T23:02:38.157218+00:00",
-  "current_source_check": "Current1912-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete two-stage control inventory and original matching serialization,unknown valid descriptor and arbitrary finite polls. All actual mbarrier records identified,full event identities unique,sole actual event-local physical sharedobject6:128. SAME original CandidateConstraints/Consistent witness retains all actual lifecycle apply transitions;its matching history is PERMUTATION of full source projection,rounds+5 entries,all foreign-object histories empty. Enumeration is NOT imposed as atomic serialization or memoryorder;completeTx keeps map.transferBytes,not assumed16. Completion budget/phase/order,globalnoMixed and unconditional end-to-end output remain UNPROVED. Existing descriptor both-read untaint and conditional old/newmap proof retained. Five new specialized use-side proof leaves+Auditimportonly;all existingLean exceptAudit byteidentical tob546fa0,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT full ISA/hardware/model certification or wholecurrentpublicentrycold replay."
+  "checked_at_utc": "2026-12-11T23:25:52.404665+00:00",
+  "current_source_check": "Current1919-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete two-stage control history: SAME original CandidateConstraints/Consistent witness and signed lifecycle transitions derive complete-tx BEFORE true wait and16B transfer budget. BOTH complete-before-arrive and arrive-before-complete retained;only actual waits erased and full lifecycle states preserved. ALL actual complete-tx records and their actual maps covered,not just an existential source map. NO noMixed/fresh-map/expectedOracle/Observer/additional Pre assumptions. Full acquiring-completion phase/lifetime/data visibility,globalnoMixed and unconditional end-to-end output remain UNPROVED. Existing descriptor both-read untaint and conditional old/newmap proof retained. Two generic protocol lemmas and five specialized use-side leaves+Auditimportonly;all existingLean exceptAudit byteidentical to9e7c693,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT full ISA/hardware/model certification or wholecurrentpublicentrycold replay.",
+  "this_entry_derives_transfer_budget_16": false,
+  "related_budget_record": "References/tensor-history-control-budget-check.json"
 }

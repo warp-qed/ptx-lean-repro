@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlBudgetProof",
         "Tests.Execution.TensorMapHistory.ArbitraryControlSerializationProof",
         "Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof",
         "Tests.Execution.TensorMapHistory.ArbitraryWriteSourceProof",
@@ -1739,7 +1740,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "def50604b2a06e9d732d036801e63e4d45b81639a4a8d0165b645a2c9971c8d6",
+      "source_sha256": "a64e4f1f8e26034b995d054bb7fb2e4dee300584d83e294583184592e954ed80",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -4273,6 +4274,28 @@
         "Common.Proof.Execution.Collectives.WgmmaBarrierEventRules"
       ],
       "source_sha256": "6c374205843aef5b0c704881829c42292e3e75ccaf3de114c74d44e92038e1d1",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.Collectives.MBarrierSingleTransferRules",
+      "path": "Common/Proof/Execution/Collectives/MBarrierSingleTransferRules.lean",
+      "imports": [
+        "Common.Proof.Execution.Collectives.MBarrierCountTransactionRules",
+        "Common.Proof.Execution.Collectives.MBarrierPrimaryBoundaryRules"
+      ],
+      "source_sha256": "204087a35eb433200190521f3e91a28778c5c0bc51aadd2c875379354123c983",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.Collectives.MBarrierTraceStutterRules",
+      "path": "Common/Proof/Execution/Collectives/MBarrierTraceStutterRules.lean",
+      "imports": [
+        "Common.Proof.Execution.Collectives.MBarrierLifeDataRules",
+        "Common.PTX.MemoryModel.Protocols.MBarrierProtocol"
+      ],
+      "source_sha256": "1f6c194b0080a7034df048e309d6a22014fc7192f548c1e7c623529561f7d4d1",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -19721,6 +19744,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryCompletionOrderProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryCompletionOrderProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlIntervalProof"
+      ],
+      "source_sha256": "7845597312d9a5112b278ec1b5e18f1cacb3e9a9b4d555820ae4904d57846661",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Execution.TensorMapHistory.ArbitraryConsumerEventProof",
       "path": "Tests/Execution/TensorMapHistory/ArbitraryConsumerEventProof.lean",
       "imports": [
@@ -19733,12 +19766,44 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlAnchorsProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlAnchorsProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlSerializationProof",
+        "Common.Proof.Execution.Collectives.MBarrierTraceStutterRules"
+      ],
+      "source_sha256": "b5d20bbfb814470be3290aeea508a998a19455e8ab313fe9a8000f1553909807",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlBudgetProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlBudgetProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryCompletionOrderProof"
+      ],
+      "source_sha256": "f3f195d208a627b644ee39a46a9561cdbc525e6d38587b72ac7501bc71fcc8fe",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Execution.TensorMapHistory.ArbitraryControlIdentityProof",
       "path": "Tests/Execution/TensorMapHistory/ArbitraryControlIdentityProof.lean",
       "imports": [
         "Tests.Execution.TensorMapHistory.ArbitraryControlSourceProof"
       ],
       "source_sha256": "2d85dbfd77769726e3a4d803c63648bd5a4b2c3c4d300164a9dfd2344c4e6e9a",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlIntervalProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlIntervalProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlStepSourceProof",
+        "Common.Proof.Execution.Collectives.MBarrierSingleTransferRules"
+      ],
+      "source_sha256": "bd8e124403f8b1a6abe1784ab9bee469f9ddcc6ae1e6f17aad9149c8f8ac7c61",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19780,6 +19845,16 @@
         "Common.Proof.Execution.Collectives.MBarrierProjectionIdentityRules"
       ],
       "source_sha256": "0f0a2b01f0da28e30b88fc8c712752dff399ee6c01af7c41d1f730bc3413c8cc",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlStepSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlStepSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlAnchorsProof"
+      ],
+      "source_sha256": "3aaec2d0c32d3276f44b32ca30205b54e8d3a7f1521cead0e5c867aaeb488fb9",
       "layer": "test",
       "runtime_root_reachable": false
     },
