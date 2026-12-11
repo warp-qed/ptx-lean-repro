@@ -92,7 +92,7 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 `ReplacementSelfSource.actual_initial_image_boundary` 说明不能将弱读写的准备形状压成一个执行编号。公共解释器生成两个完整128B弱访问，slot/phase 分别为0/0和1/1，保持同一指令及一次 query；不增加原子性。实际共同历史保留160个全局观察字节/启动，完整 mbarrier 协议、定向发布和全部22项约束均使用同一双事件执行。
 
-`PublicationProof.actual_update_rejects_later_write` 从实际事件、实际地址和原 CandidateConstraints 推导逐字节读源排除，保留原 noMixed 适用保护。描述符两次读取现已在任意完整候选中证明未 taint；新鲜度已在原全局 noMixed 保护内推出。全局 noMixed、实际传输预算16B已推出；TMA数据值/可见性、全局noMixed和端到端输出仍待推导，没有加入期望 Oracle 或加强原 Kernel Pre。
+`PublicationProof.actual_update_rejects_later_write` 从实际事件、实际地址和原 CandidateConstraints 推导逐字节读源排除，保留原 noMixed 适用保护。描述符两次读取现已在任意完整候选中证明未 taint；新鲜度已在原全局 noMixed 保护内推出。实际传输预算16B已推出；全局noMixed、TMA数据值及端到端输出仍待推导，没有加入期望 Oracle 或加强原 Kernel Pre。
 
 ## 任意完整历史的写入来源
 
@@ -123,3 +123,27 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 完成必在成功等待之前；它可以在 arrive/expect_tx 前或后。两种情况下均使用原有符号 transactions 转移，保留 complete_tx 先发生时允许的负余额。成功 primary wait 要求 phase 已前进，而原 finish 只能在预算清零时前进，因此实际 map.transferBytes=16。`accepted_actual_complete_tx_bytes` 覆盖每个真实完成记录，`accepted_actual_tma_map_bytes` 覆盖真实完成事件中的任意 map；不是只对某个展示用存在量 map 得出结论。所有结论都不依赖 noMixed、期望 Oracle、Observer 输出或预设的新描述符。
 
 通用引理位于 Common/Proof/Execution/Collectives/MBarrierTraceStutterRules.lean 和 MBarrierSingleTransferRules.lean：前者只处理原匹配索引与实际等待区间，后者量化正预算 B 和完成量 C，支持两种原更新顺序。固定16B、v0单次到达与源码控制位置保留在本目录。当前仍需连接同 phase/lifetime 的真实 acquiring completion 和数据 cause，再推导全局 noMixed 及完整输出。记录见 [tensor-history-control-budget-check.json](../../../References/tensor-history-control-budget-check.json)。
+
+## 任意候选的完成观察与 shared 竞争
+
+这里处理任意完整的两阶段实际执行，使用原 Consistent 的同一个匹配见证；不选择预期 Oracle、描述符或轮询次数。
+
+1. 从实际计数转移推出完成所在 primary 为0、成功 wait 选择 phase0；从原程序顺序推出 invalidation 在成功等待之后，因此两者 epoch 相同。
+2. 原完成协议提供真实 issue 与 complete-tx 的来源关系。将上面的事实接入 `observesBulkCompletion`、release.cluster/本 CTA 作用域和 acquire wait，得到原 `bulkAcquiringCompletion`。
+3. 所有实际 shared 写入均属于该 issue 的数据效果；所有实际 shared 读取均来自成功等待后的两条 load。真实布局保证同一物理 shared 字节具有相同的本 CTA 虚拟地址。
+4. 通过原 bulk-completion cause 分支逐字节得到写入先于读取，排除这两类读写竞争。该完成前缀不加入 base 的传递闭包，字节 cause 也不取传递闭包。
+5. 任意两个实际 shared 写入使用同一次真实描述符读取确定的元素宽度，并保持自然对齐；发生重叠时足迹完全相同。因此 shared 分配上的所有实际 race 均为 uniform size。
+
+| 文件 | 用途 |
+| --- | --- |
+| `ArbitraryControlPhaseProof.lean` | 从原匹配历史推导完成 primary、wait 的 selectedPhase 和等待前的生命周期；连接原完成观察谓词。 |
+| `ArbitraryControlAcquireProof.lean` | 从原完成协议恢复实际 issue、作用域和 acquire，并保留实际异步 identity。 |
+| `ArbitrarySharedWriteAcquireProof.lean` | 覆盖所有实际 shared 写入的 TMA 来源、async proxy 和完成 acquire。 |
+| `ArbitrarySharedReadSourceProof.lean` | 排除参数、描述符、全局 TMA 读和 Observer，保留实际成功等待与其后的两条 shared load。 |
+| `ArbitrarySharedReadOrderProof.lean` | 将任意有限轮询的实际读取连接到同一个成功等待的原 po。 |
+| `ArbitrarySharedVisibilityProof.lean` | 核对本 CTA 的事件局部物理映射，推出同字节写读 cause 和双向无 race。 |
+| `ArbitrarySharedRaceRegimeProof.lean` | 从同一次实际 map 推导全部 shared 写入的共同宽度/对齐，证明 shared race 的 uniform-size 义务。 |
+
+公共 `Common/Proof/Execution/State/ObservedReadSourceRules.lean` 仅说明任意 Kernel 的非全局读取不能来自全局 Observer；本目录的程序、地址、phase0/预算16等结论均留在本目录。
+
+以上完成了原全局 `noMixedSizeRace` 保护中的 **shared 分配部分**。global 读写、API/Observer 的全部竞争情况及整体保护尚待接入，未知 map 尚未无条件恢复为新对象，端到端输出也尚未完成。

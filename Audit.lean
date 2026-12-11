@@ -1,3 +1,4 @@
+import Tests.Execution.TensorMapHistory.ArbitrarySharedRaceRegimeProof
 import Tests.Execution.TensorMapHistory.ArbitraryControlBudgetProof
 import Tests.Execution.TensorMapHistory.ArbitraryControlSerializationProof
 import Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof

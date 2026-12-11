@@ -97,7 +97,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已覆盖十个现有独立 Kernel 的原布局及MoE顺序入口，其中九个连接实际host/device字节入口，Hopper连接原类型化描述符/参数映像。检查范围、地址位宽与重叠兼容性均由原条件推出；Ampere保留任意原grid的逐CTA shared视图，FlashAttention保留原Scale及空尺寸保护，Hopper保留参数global别名和原shared区域。原全称正确性、同候选联合非空洞性和独立Pre实例保持。真实驱动allocator/relocation、窗口来源、任意分配表的frame与跨启动生命周期、Hopper原生opaque编码仍未认证。
 
-当前1919模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
+当前1927模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
 
 [访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
@@ -110,7 +110,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
 
-当前1919模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
+当前1927模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
 
 弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的两次描述符读取已证明未 taint，并在原全局 noMixed 保护内恢复旧/新 map；实际传输预算16B已推出；全局保护、TMA数据值/可见性及完整输出仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。
 
@@ -143,4 +143,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [任意历史的控制匹配来源](../Tests/Execution/TensorMapHistory/README.md#任意候选的控制匹配来源)已连接原run的全部初始化/到达/未知字节数complete-tx/任意有限失败轮询/成功wait/失效事件，与同一原Consistent见证的实际对象历史和apply状态转移。对象仅为真实shared6:128，匹配历史是源控制投影的排列，其他对象历史为空；没有固定异步完成位置或phase。实际map.transferBytes=16及完成先于成功等待已由原协议推出；数据可见性、全局noMixed及完整输出仍待推导，未新增程序、Observer输出/存在性证明或修改原协议。
 
 
-[实际控制预算](../Tests/Execution/TensorMapHistory/README.md#从实际协议推出完成预算)已从同一原匹配见证、programOrder、真实等待区间和有符号计数转移，推出所有实际complete-tx及其中map的传输量为16B，且完成先于成功等待。完成先于或后于arrive两种顺序均保留，不新增Pre/期望Oracle/noMixed条件，不改变原协议。仍需连接acquiring completion的phase/lifetime/数据可见性，再完成全局noMixed和端到端输出；完整论文模型仍未认证。
+[实际控制预算](../Tests/Execution/TensorMapHistory/README.md#从实际协议推出完成预算)已从同一原匹配见证、programOrder、真实等待区间和有符号计数转移，推出所有实际complete-tx及其中map的传输量为16B，且完成先于成功等待。完成先于或后于arrive两种顺序均保留，不新增Pre/期望Oracle/noMixed条件，不改变原协议。实际完成观察、共同生命周期和shared读写cause已接入；仍需完成global竞争情况、整体noMixed和端到端输出；完整论文模型仍未认证。
+
+
+[实际完成观察与 shared 竞争](../Tests/Execution/TensorMapHistory/README.md#任意候选的完成观察与-shared-竞争)已在任意完整候选、同一原22项见证下接入：完成 primary/成功 wait phase及共同生命周期、真实 issue 来源、release.cluster/acquire 作用域、全部 shared 写入的完成 acquire、全部 shared load 的后继 po，以及同物理字节的非传递 bulk-completion cause。实际 shared 读写无 race；写写由同一次实际 map 的宽度/自然对齐推出 uniform size。因此 shared 分配的 race 适用义务已完成。global/API/Observer 全部竞争情况和整体 noMixed、TMA 输入值及最终输出仍待完成。没有新增程序、Observer/存在性见证、Pre 或模型约束。
