@@ -8,6 +8,9 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
+| [NativeBuffersProof.lean](NativeBuffersProof.lean) | 五块外部有限binary32输入经原arena初始化流入口，推导原InitialSpec，证明Route/E0/E1/Y保持任意base。 |
+| [NativeSourceProof.lean](NativeSourceProof.lean) | 三份实际host参数缓冲区对任意阶段输入解码为原共同历史使用的相同启动；内部不重跑设备输入初始化。 |
+| [NativeCertificate.lean](NativeCertificate.lean) | 将原生流入口/host参数连接原共同图全称正确性、同候选Consistent/Complete和独立Pre可满足性。 |
 | [Proof.lean](Proof.lean) | 将三个实际阶段契约组合，证明原 InitialSpec 下的输出与逐 Pre 联合非空洞性；不是共同历史的22项见证。 |
 | [Certificate.lean](Certificate.lean) | 集中导出最终结论并检查其公理依赖；阅读最终结果从这里开始。 |
 | [PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean) | 给出合法配置/输入以及前提可满足性、执行实例。 |
@@ -80,6 +83,8 @@
 三个阶段共享实际 global arena，私有参数区彼此分开；有效 host 参数字节分别为28、60、32。前一阶段的实际 `observe` 成为下一阶段的全局输入，下一阶段按自身启动初始化固定 ABI 图像。参数直接读取不消费 Oracle，普通数据仍使用公共 Oracle 与内存约束。
 
 [ConfigurationProof.lean](ConfigurationProof.lean)中的 `MoEPipeline.actual_sequential_plan` 建立单设备、全局地址兼容、独立启动及当前顺序协议能力。[HandoffRulesProof.lean](HandoffRulesProof.lean)用于实际内存交接。
+
+流入口可由NativeBuffersProof接收Score0/Score1、X、W0/W1五块实际有限binary32数组，经原arena写入；不提交Route/E0/E1/Y作为外部输入。NativeSourceProof把28/60/32字节host参数接到原三个实际启动。内部交接仍使用原SequentialTrace与同一共同图，不重新调用设备输入初始化；因此不要求把数学中间结果重新编码为有限浮点输入。NativeCertificate检查这一入口到原共同历史证书的连接；IEEE算术、驱动和硬件仍为另行记录的边界。
 
 ## 5. Preconditions
 

@@ -96,13 +96,21 @@ checkNativeGenericGlobalBuffer 检查 generic 地址宽度，并对本次启动�
 
 [NativeInputProof](../Kernels/MoECombine/NativeInputProof.lean)按偏移0/8/16/24/28，将E0、E1、Y、N、H共32个host字节接到原固定参数映像和同一源码启动。[NativeMemoryProof](../Kernels/MoECombine/NativeMemoryProof.lean)将两块行主序N×H有限binary32输入，经原arena映射写入I；Y及其余未提供字节保留任意base。由实际字节推导原Pre的参数和两项输入条件，原arena.Valid、同设备、几何、行列覆盖及不溢出条件逐项保持。
 
-[NativeCertificate](../Kernels/MoECombine/NativeCertificate.lean)复用原任意一致完成执行的Post证明及同候选Consistent/Complete，另独立构造原生源码启动与Pre实例。一般定理量化任意N/H及其实际有限输入，包括空输出；不添加尺寸正性、正确Oracle或结果条件。该入口尚未证明与前一原生MoE阶段的字节缓冲区交接，也不认证完整驱动/relocation、IEEE算术或硬件。源码闭包见[记录](../References/moecombine-native-memory-check.json)，整合状态以validation.json为准。
+[NativeCertificate](../Kernels/MoECombine/NativeCertificate.lean)复用原任意一致完成执行的Post证明及同候选Consistent/Complete，另独立构造原生源码启动与Pre实例。一般定理量化任意N/H及其实际有限输入，包括空输出；不添加尺寸正性、正确Oracle或结果条件。该独立输入适配器不在内部边界重放；三阶段共同历史入口见下文。完整驱动/relocation、IEEE算术或硬件仍未认证。源码闭包见[记录](../References/moecombine-native-memory-check.json)，整合状态以validation.json为准。
 
 ## MoEExperts 的整数路由与三块矩阵
 
 [NativeInputProof](../Kernels/MoEExperts/NativeInputProof.lean)按原源码ABI编码Route、X、W0、W1、E0、E1六个指针与N/D/H，共60个实际host字节。[NativeBuffersProof](../Kernels/MoEExperts/NativeBuffersProof.lean)分别保留路由u32位模式与有限binary32解码，将N个路由、N×D个token和两块D×H权重经原arena写入I，并证明四组写入不会覆盖同一物理字节。路由输入必须对应原Pre的0/1选择；浮点转换条件只约束输入编码，不约束普通读取或计算输出。
 
-[NativeMemoryProof](../Kernels/MoEExperts/NativeMemoryProof.lean)从实际输入推导未修改的原Pre，保留原arena.Valid、同设备、两专家网格、行列覆盖及索引不溢出条件；E0/E1和其余未提供字节保持任意base。没有增加N/D/H正性，空数组及D=0按原Pre处理。[NativeCertificate](../Kernels/MoEExperts/NativeCertificate.lean)连接原全称正确性及同候选Consistent/Complete，并独立构造实际输入/源码启动的Pre实例。该独立入口尚不等于完整原生MoE跨启动交接，也不认证驱动/IEEE计算/硬件。源码闭包与当前状态见[记录](../References/moeexperts-native-memory-check.json)及validation.json。
+[NativeMemoryProof](../Kernels/MoEExperts/NativeMemoryProof.lean)从实际输入推导未修改的原Pre，保留原arena.Valid、同设备、两专家网格、行列覆盖及索引不溢出条件；E0/E1和其余未提供字节保持任意base。没有增加N/D/H正性，空数组及D=0按原Pre处理。[NativeCertificate](../Kernels/MoEExperts/NativeCertificate.lean)连接原全称正确性及同候选Consistent/Complete，并独立构造实际输入/源码启动的Pre实例。该独立输入适配器不在内部边界重放，三阶段共同历史入口见下文；驱动/IEEE计算/硬件仍未认证。源码闭包与当前状态见[记录](../References/moeexperts-native-memory-check.json)及validation.json。
+
+## MoE 原生流入口与同一共同历史
+
+[NativeBuffersProof](../Kernels/MoEPipeline/NativeBuffersProof.lean)只接收五块外部输入：Score0/Score1各N个、X为N×D个、W0/W1各D×H个有限binary32字。公共归一化和原arena映射产生流入口字节，推出未修改的原InitialSpec；Route、E0/E1、Y及其他未提交分配保留任意base，另有显式frame证明。空数组不增加正性条件。
+
+[NativeSourceProof](../Kernels/MoEPipeline/NativeSourceProof.lean)复用各子Kernel已经检查的28/60/32字节host参数桥，对任意三个incoming映像证明解码出的启动恰为原共同历史的三个启动。只有流入口初始化外部设备输入；内部边界只绑定host参数，继续使用前一阶段实际Observer/共同历史的原始交接，不重放Route/E0/E1输入适配器。
+
+[NativeCertificate](../Kernels/MoEPipeline/NativeCertificate.lean)把这些构造连接到原统一流Consistent的全称正确性和同一候选Consistent/Complete存在性，保留全部22项约束；独立native_pre_satisfiable只使用输入构造、源码启动和配置实例。当前这是原生**输入与host源码到论文实数模型共同历史**的证书，不认证实际驱动传参、IEEE逐步舍入、输出物理位编码或硬件执行。中间值无需重新转成有限binary32。源码绑定见[记录](../References/moepipeline-native-input-check.json)，当前整合状态见validation.json。
 
 ## 尚未完成的通用对应
 

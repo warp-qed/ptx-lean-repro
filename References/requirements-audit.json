@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T05:24:34.074144+00:00",
+  "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current 1660-source project and axiom Audit passed. MoEExperts actual60bytehost parameters,u32route0/1 andthree finitebinary32 row-major input buffers derive original Pre and same source kernel. Original universal correctness/same-candidate ConsistentComplete reused;nativePreSAT independent. Original allocation/geometry metadata,arbitrary untouched base andemptyinput/zero-inner scope retained. Original10Kernel/commonMoE SAME22 andprevious7native bridges retained. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exact successful source artifacts only. Full paper/ISA/native-driver/native-MoE-crosslaunch/hardware correspondence remains incomplete."
+  "current_verification_scope": "Current1663-source project and axiomAudit passed. Fivefinitebinary32 external MoEarrays initialize original InitialSpec through originalarena;actual28/60/32bytehost decoders equal original3stages for arbitrary incoming images. Route/E0/E1/Y initial images preserved;no deviceinputreinitialization betweenstages. OriginalactualSAME22 commonstream universal andsamecandidate ConsistentComplete reused,withindependentnativePreSAT. Original10Kernel/8nativebridges preserved. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exactsuccessfulsourceartifacts only. Fullpaper/ISA/native-driver/IEEEoutputbit/hardware certification incomplete."
 }

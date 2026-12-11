@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_moeexperts_native_input",
-  "checked_at_utc": "2026-12-11T05:24:34.074144+00:00",
-  "scope": "Current 1660-source project and axiom Audit passed. MoEExperts actual60bytehost parameters,u32route0/1 andthree finitebinary32 row-major input buffers derive original Pre and same source kernel. Original universal correctness/same-candidate ConsistentComplete reused;nativePreSAT independent. Original allocation/geometry metadata,arbitrary untouched base andemptyinput/zero-inner scope retained. Original10Kernel/commonMoE SAME22 andprevious7native bridges retained. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exact successful source artifacts only. Full paper/ISA/native-driver/native-MoE-crosslaunch/hardware correspondence remains incomplete.",
+  "status": "passed_current_unified_model_moepipeline_native_history_input",
+  "checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
+  "scope": "Current1663-source project and axiomAudit passed. Fivefinitebinary32 external MoEarrays initialize original InitialSpec through originalarena;actual28/60/32bytehost decoders equal original3stages for arbitrary incoming images. Route/E0/E1/Y initial images preserved;no deviceinputreinitialization betweenstages. OriginalactualSAME22 commonstream universal andsamecandidate ConsistentComplete reused,withindependentnativePreSAT. Original10Kernel/8nativebridges preserved. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exactsuccessfulsourceartifacts only. Fullpaper/ISA/native-driver/IEEEoutputbit/hardware certification incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1660,
-    "project_theorems_axiom_audited": 28321,
+    "project_modules": 1663,
+    "project_theorems_axiom_audited": 28401,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1659,
+    "verified_exact_source_modules_reused": 1662,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,7 +35,7 @@
   "frontend": {
     "status": "current_Lean_entry_checks_and_source_AST_audit_only",
     "python_executable_suites_replayed": false,
-    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained.MoEExperts actual60bytehost ABI,u32routes andthreefinitef32arrays derive original Pre/same kernel.Python executable frontend suites not replayed.No full driver/native-pipeline/hardware certification."
+    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained.Actual3host decoders equal original commonstages and5nativeexternalarray normalization derivesoriginalInitialSpec.Pythonexecutablefrontendsuitesnotreplayed.No full driver/IEEEoutputbit/hardware certification."
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -50,6 +50,7 @@
     "moeexperts-direct-parameter-check.json",
     "moeexperts-native-memory-check.json",
     "moepipeline-direct-parameter-check.json",
+    "moepipeline-native-input-check.json",
     "moerouting-direct-parameter-check.json",
     "moerouting-native-memory-check.json",
     "scalarmatmul-direct-parameter-check.json",
@@ -60,7 +61,7 @@
     "twothreadadd-native-memory-check.json"
   ],
   "source_sha256": {
-    "Audit.lean": "c8a78b08558fbc709b56f4d80aadeb530b207687d2e5c872f637f7afb566e02a",
+    "Audit.lean": "4d0b582e2d430276e79677684465be51a2b0445305751286d82599188f7eada3",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -1502,6 +1503,9 @@
     "Kernels/MoEPipeline/HistoryWitnessRelationsProof.lean": "1db8249cf24d4708365ac01440969357476ccdad3499854b75fbc7da16a6bd96",
     "Kernels/MoEPipeline/HistoryWriteRegionsProof.lean": "5d680811cec4563d0233920dbb600257c5b2c6db177d29ba2a12013a3e3b64ef",
     "Kernels/MoEPipeline/HistoryWriterUniquenessProof.lean": "fcdcf2498f42b8e2149991fec77d1ecfd6db644d0dd55ff1f6e0f4817248a0f9",
+    "Kernels/MoEPipeline/NativeBuffersProof.lean": "404470e3bf35a3fecea608c69e6735dd3bfbc7c7859ff99970b09c9cd6d57e9c",
+    "Kernels/MoEPipeline/NativeCertificate.lean": "b88d3d921a814dbcc3fe282894e1b64c9d251f221d9bc5824f57420c2d911350",
+    "Kernels/MoEPipeline/NativeSourceProof.lean": "164a33a8c7f2675b35d3154077eae45c7bc5fe8d3af1e5d01c2858c7c22524fb",
     "Kernels/MoEPipeline/PreSatisfiabilityProof.lean": "641b2962e07d910108256202deb1ced3847e681c4364276a7bd9f5a16d94fc7e",
     "Kernels/MoEPipeline/Proof.lean": "dd7a6bb066fe9b735f68296b15aad7d842388a0f57d8d75edc70dd2fb7ef581c",
     "Kernels/MoEPipeline/RoutingContractProof.lean": "504dfe07794299289602e957c674e2226dd56060f6396091bd0c4d1e939363e3",
@@ -1759,7 +1763,7 @@
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T05:24:34.074144+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T05:34:32.162717+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2074,5 +2078,28 @@
     "full_native_driver_or_hardware_certification": false,
     "full_native_MoE_pipeline_certified": false,
     "checked_at_utc": "2026-12-11T05:24:34.074144+00:00"
+  },
+  "moepipeline_native_history_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "whole_project_source_checked": true,
+    "original_InitialSpec_checked": true,
+    "five_external_finite_binary32_arrays_checked": true,
+    "actual_three_host_decoders_equal_original_stages_checked": true,
+    "host_parameter_bytes": [
+      28,
+      60,
+      32
+    ],
+    "actual_common_history_universal_and_joint_nonvacuity_checked": true,
+    "independent_native_Pre_satisfiability_checked": true,
+    "intermediate_initial_images_preserved_checked": true,
+    "internal_device_input_reinitialization": false,
+    "runtime_or_constraints_changed": false,
+    "targeted_successful_stages": [
+      2764
+    ],
+    "full_native_driver_IEEE_or_hardware_certification": false,
+    "checked_at_utc": "2026-12-11T05:34:32.162717+00:00"
   }
 }

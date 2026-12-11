@@ -25,7 +25,7 @@
 
 | 优先级 | 实际工作与验收条件 |
 | --- | --- |
-| P1 | 固定布局 MoEPipeline 已在同一共同图完成原始数学输出的全称证明、原全部22项共同关系见证、同一候选 Consistent/Complete、逐 Pre 联合非空洞性及独立 Pre 可满足性。共同历史、原10 Kernel、八个原生输入桥与当前公共模型的整合已通过源码闭包和项目定理公理检查，保留阶段契约证书。继续 cause、race/taint、proxy、完成与访问分解的剩余独立审核。 |
+| P1 | 固定布局 MoEPipeline 已在同一共同图完成原始数学输出的全称证明、原全部22项共同关系见证、同一候选 Consistent/Complete、逐 Pre 联合非空洞性及独立 Pre 可满足性。共同历史、原10 Kernel、八个原生输入桥与当前公共模型的整合已通过源码闭包和项目定理公理检查，保留阶段契约证书。MoE的五块外部原生输入与三次实际host参数也已连接同一原共同历史，显式保留Route/E0/E1/Y任意初值，不在内部重新初始化设备输入；IEEE/驱动及物理输出位编码未认证。继续cause、race/taint、proxy、完成与访问分解的剩余独立审核。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
 | P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul、MoECombine 和 MoEExperts 已从各自实际参数/设备字节推导原 Pre 并闭环原证书；Elementwise 覆盖有限浮点 X 和 alpha/beta，ScalarMatmul 覆盖运行时 M/N/K、A/B 行主序输入和 K=0，保留空数组及其原对齐/不重叠例外。其余 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
 | P4 | 原生 tensor-map 位编码、设备端描述符更新及可变 global 描述符的跨启动缓存历史。 |
