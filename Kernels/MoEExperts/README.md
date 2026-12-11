@@ -8,6 +8,10 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
+| [NativeInputProof.lean](NativeInputProof.lean) | 六个指针与N/D/H的60字节host参数，经原源码ABI接到同一启动。 |
+| [NativeBuffersProof.lean](NativeBuffersProof.lean) | 实际路由整数和X/W0/W1数组的输入结构、有限解码、原arena映射及四缓冲区写入键唯一性。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | 从实际字节初始化推导原Pre，保留未提供内存；连接原源码启动。 |
+| [NativeCertificate.lean](NativeCertificate.lean) | 复用原全称正确性和同候选Consistent/Complete，独立构造原生Pre实例。 |
 | [WitnessLaunchProof.lean](WitnessLaunchProof.lean) | 从本 Kernel 的实际候选事件分解证明每个事件属于该次真实启动；用于共同历史身份与顺序证明。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
@@ -54,6 +58,8 @@ E0/E1 对应所选专家的矩阵乘或零；保留 D=0 和空输出范围。 �
 每个 token 根据 route 选择两个专家中的一个。有效线程按专家、token 和输出列定位输出：选中专家计算完整内积，未选中专家写入 0。每个输出为 X 的一行与对应专家权重的一列之积；支持原始 Pre 中任意 N、D、H，包含 D=0。
 
 实际 PTX、源 AST、公共模型实例、原始 Pre/Post 及全部专用证明保存在本目录。入口参数为 Route、X、W0、W1、E0、E1 六个指针及 N、D、H 三个维度，共 60 字节。ld.param 从固定 host 映像直接解码，保留实际事件与时钟，不消费 Oracle；路由读取使用数据查询 0，第 k 轮输入与权重读取使用 1+2*k、2+2*k。
+
+可选原生入口见NativeInput/NativeBuffers/NativeMemory/NativeCertificate四步：实际host参数共60字节；Route为N个u32的0/1输入，X为N×D、W0/W1各为D×H个有限binary32字，均按原行主序布局。Inputs.Valid只检查输入路由与有限格式解码，原几何和arena条件保持；E0/E1及其他未提供字节保持任意base。一般定理没有增加尺寸正性，空输入和D=0仍由原Pre决定。
 
 ## 5. Preconditions
 

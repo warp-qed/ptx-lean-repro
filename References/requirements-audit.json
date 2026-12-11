@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T05:13:07.372411+00:00",
+  "checked_at_utc": "2026-12-11T05:24:34.074144+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current 1656-source project and axiom Audit passed. MoECombine actual32bytehost parameters and two finitebinary32 row-major NxH input buffers derive the unchanged original Pre and same source kernel;original universal correctness and same-candidate Consistent/Complete reused. Native Pre satisfiability is independent;arbitrary untouched base and empty outputs retained. Original10 kernels,actual common MoE SAME22,previous6native bridges retained. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exact successful source artifacts only. Full paper/ISA/native-driver/native-MoE-crosslaunch/hardware correspondence remains incomplete."
+  "current_verification_scope": "Current 1660-source project and axiom Audit passed. MoEExperts actual60bytehost parameters,u32route0/1 andthree finitebinary32 row-major input buffers derive original Pre and same source kernel. Original universal correctness/same-candidate ConsistentComplete reused;nativePreSAT independent. Original allocation/geometry metadata,arbitrary untouched base andemptyinput/zero-inner scope retained. Original10Kernel/commonMoE SAME22 andprevious7native bridges retained. No common/runtime/PTX/Pre/Post/22constraint/async changes. Exact successful source artifacts only. Full paper/ISA/native-driver/native-MoE-crosslaunch/hardware correspondence remains incomplete."
 }

@@ -246,7 +246,7 @@
   "native_input_scope": "Actual28-bytehostABI+twoarbitrary-lengthfinitebinary32scorearraysincludingN0;arbitraryprofileanduntouchedbase.Originalgeometry/coverage/indexNoWrap/arena.Validonly;no expectedOracle/output premise.",
   "full_ISA_native_driver_or_hardware_certification": false,
   "Pre_satisfiability_independent_of_correctness_and_nonvacuity": true,
-  "checked_at_utc": "2026-12-11T05:13:07.372411+00:00",
-  "verified_at_utc": "2026-12-11T05:13:07.372411+00:00",
+  "checked_at_utc": "2026-12-11T05:24:34.074144+00:00",
+  "verified_at_utc": "2026-12-11T05:24:34.074144+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

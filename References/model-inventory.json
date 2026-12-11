@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.MoEExperts.NativeCertificate",
         "Kernels.MoECombine.NativeCertificate",
         "Common.Proof.Correspondence.LdMatrixSpecification",
         "Common.Proof.Correspondence.MmaFragmentSpecification",
@@ -1594,7 +1595,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "e1144e2bbc0babee9fdfc777b1c81efd7cadd80f21e9d174650cbed711f40dd4",
+      "source_sha256": "c8a78b08558fbc709b56f4d80aadeb530b207687d2e5c872f637f7afb566e02a",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -16171,6 +16172,52 @@
         "Kernels.MoEExperts.Ptx"
       ],
       "source_sha256": "4c0fea1d194645a03662fdb4ffb25aea6de28af02aac822201513e547d469cd1",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEExperts.NativeBuffersProof",
+      "path": "Kernels/MoEExperts/NativeBuffersProof.lean",
+      "imports": [
+        "Frontend.NativeFloatBufferRules",
+        "Kernels.MoEExperts.Kernel"
+      ],
+      "source_sha256": "efc64bef07739e4982e4c2fd9ca13c8a5791d49916a69ac050a4a03748970d86",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEExperts.NativeCertificate",
+      "path": "Kernels/MoEExperts/NativeCertificate.lean",
+      "imports": [
+        "Kernels.MoEExperts.NativeMemoryProof",
+        "Kernels.MoEExperts.NonvacuityProof",
+        "Kernels.MoEExperts.PreSatisfiabilityProof"
+      ],
+      "source_sha256": "add2b7d4c6454445f561b771d1cf2cd35b09ddf6a8975b5f40aea238b79c6906",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEExperts.NativeInputProof",
+      "path": "Kernels/MoEExperts/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Kernels.MoEExperts.SourceLaunchProof"
+      ],
+      "source_sha256": "e602acb67123a7bf292f8a5ef813da0f96250f0c89e065d078b6f5e259d85506",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoEExperts.NativeMemoryProof",
+      "path": "Kernels/MoEExperts/NativeMemoryProof.lean",
+      "imports": [
+        "Frontend.NativeLaunch",
+        "Kernels.MoEExperts.NativeInputProof",
+        "Kernels.MoEExperts.NativeBuffersProof"
+      ],
+      "source_sha256": "fb12a11b13a5f6b31d375f83c8bcd46a9e3fa65de0f3b7ae19e5391330e05fdc",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
