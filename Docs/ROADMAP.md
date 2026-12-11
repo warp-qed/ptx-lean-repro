@@ -33,3 +33,5 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。下一步仍需真实更新/读取程序的源准入和同候选22项证据，完成前不解除 entry-only 门限。
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已连接 TwoThreadAdd 和 Elementwise 的原生入口：从原 Pre 推导范围/位宽/重叠检查并构造原布局，不再要求调用者直接提供这两个入口的 Layout 函数。其余 Kernel、任意分配表的 frame/重定位传递、真实驱动元数据与跨启动生命周期仍需完成；此项不等于完整原生接口认证。
+
+统一公开入口已在1676模块冻结基线完整返回0，当前1681树的5个公共证明扩展另经定向检查和完整公理审计。解释器/Kernel/前端/检查器源码相同，导航说明差异已核对。后续继续必要语义与原生/描述符缺口；不因冷检查通过提高完整模型认证标志。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。

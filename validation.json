@@ -1,7 +1,7 @@
 {
   "schema_version": 7,
   "host": "hina",
-  "status": "passed_current_unified_model_shuffle_protocol_correspondence",
+  "status": "passed_current_audit_with_successful_cold_baseline",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
-  "checked_scope": "Current1681-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Allsixshuffle matching fields are compared bidirectionally overactualevents and independentcheckedISA source selection;arbitrary lane-localcontrol and originalinactive/nonmember guards preserved. SAME22 single/stream witness bridge. Original10Kernel/MoE/native9/2allocationentry certificates and fullCTA comparison retained. No runtime/PTX/Pre/Post/22/async change;navigation generator checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending.",
+  "checked_at_utc": "2026-12-11T10:20:49.497638+00:00",
+  "checked_scope": "Successful actual1676-module full cold public entry plus current1681-module full source/axiom Audit and five verified proof-only extensions. Existing interpreter,Kernel,frontend and checker sources unchanged;navigation-only descriptions checked. No current1681 entire cold replay or fullpaper/ISA/hardware certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current1681-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Allsixshuffle matching fields are compared bidirectionally overactualevents and independentcheckedISA source selection;arbitrary lane-localcontrol and originalinactive/nonmember guards preserved. SAME22 single/stream witness bridge. Original10Kernel/MoE/native9/2allocationentry certificates and fullCTA comparison retained. No runtime/PTX/Pre/Post/22/async change;navigation generator checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending.",
+  "current_development_scope": "Successful actual1676-module full cold public entry plus current1681-module full source/axiom Audit and five verified proof-only extensions. Existing interpreter,Kernel,frontend and checker sources unchanged;navigation-only descriptions checked. No current1681 entire cold replay or fullpaper/ISA/hardware certification.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -2574,17 +2574,29 @@
   "check_log_sha256": "dbec5500b1672f084c40e69a6284787bc37240f4a737152246a56cd62fe2d1b1",
   "errors": [],
   "cold_unified_workflow": {
-    "status": "all_check_phases_passed_corrected_reporter_rechecked_full_entry_replay_pending",
+    "status": "passed_actual_complete_public_entry_on_verified_baseline",
     "checked": true,
-    "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
-    "command": "bash scripts/check_all.sh (check phases); corrected generate_report.py replay on the same real log",
-    "project_modules": 1670,
+    "checked_at_utc": "2026-12-11T10:13:37.894454+00:00",
+    "command": "bash scripts/check_all.sh",
+    "full_entry_exit_code": 0,
+    "project_modules": 1676,
     "project_artifact_reuse": false,
-    "checker_regressions": 13,
-    "original_full_entry_exit_code": 1,
-    "original_check_phases_exit_code": 0,
-    "corrected_reporter_exit_code": 0,
-    "full_entry_replayed_after_reporter_fix": false,
+    "checker_regressions": 17,
+    "frontend_export_decode_fixtures": 23,
+    "full_entry_replayed_after_reporter_fix": true,
+    "checked_source_commit": "c3ba3595a694a8d8210e67746419c465bcb46cc2",
+    "current_full_tree_replayed": false,
+    "current_project_modules": 1681,
+    "additional_current_proof_modules": [
+      "Common/Proof/Correspondence/BulkElementSpecification.lean",
+      "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
+      "Common/Proof/Correspondence/FullCTABarrierSpecification.lean",
+      "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
+      "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean"
+    ],
+    "existing_interpreter_Kernel_frontend_checker_sources_unchanged": true,
+    "navigation_generator_change_is_descriptions_only": true,
+    "evidence": "References/cold-workflow-evidence.json",
     "LEAN_NUM_THREADS": 8,
     "lean_process_threads": 2,
     "max_parallel_lean_processes": 10,
@@ -2592,16 +2604,7 @@
     "per_process_vm_GiB": 32,
     "aggregate_CPU": 20,
     "aggregate_memory_GiB": 200,
-    "checked_source_commit": "5af20af42a0152fe4055f24941929b38eb6f8a82",
-    "current_full_tree_replayed": false,
-    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1681-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
-    "latest_full_entry_attempt": {
-      "source_commit": "c5c2394f18a82224ee3a3228a75c772fd66dd77d",
-      "exit_code": 241,
-      "finished_at_utc": "2026-12-11T09:01:19.470413+00:00",
-      "whole_command_passed": false,
-      "cause_identified": false
-    }
+    "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
   "observer_domain_correspondence": {
     "checked": true,
@@ -2689,5 +2692,6 @@
     "runtime_or_Pre_changed": false,
     "source_record": "References/shuffle-protocol-check.json",
     "checked_at_utc": "2026-12-11T10:02:03.084265+00:00"
-  }
+  },
+  "baseline_full_project_cold_recompile": true
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_shuffle_protocol_correspondence",
-  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
-  "scope": "Current1681-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Allsixshuffle matching fields are compared bidirectionally overactualevents and independentcheckedISA source selection;arbitrary lane-localcontrol and originalinactive/nonmember guards preserved. SAME22 single/stream witness bridge. Original10Kernel/MoE/native9/2allocationentry certificates and fullCTA comparison retained. No runtime/PTX/Pre/Post/22/async change;navigation generator checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending.",
+  "status": "passed_current_audit_with_successful_cold_baseline",
+  "checked_at_utc": "2026-12-11T10:20:49.497638+00:00",
+  "scope": "Successful actual1676-module full cold public entry plus current1681-module full source/axiom Audit and five verified proof-only extensions. Existing interpreter,Kernel,frontend and checker sources unchanged;navigation-only descriptions checked. No current1681 entire cold replay or fullpaper/ISA/hardware certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
@@ -30,13 +30,16 @@
       "slice": "ptx-lean.slice",
       "user_authorized_at_utc": "2026-12-07T04:57:43.015688+00:00",
       "scope": "shared project-only slice, aggregate20CPU/200GiB; default10workers with2Lean threads; high-memory certificate route replaced with direct proofs"
-    }
+    },
+    "baseline_full_project_cold_recompile": true,
+    "baseline_cold_modules": 1676
   },
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "Only navigation purpose descriptions changed and actualgenerator/check_repository sourcechecks replayed. Parser/runtime/checker/23exportfixture and17checker-regression sources unchanged;prior successful executable evidence reused,not new replay.",
-    "checker_and_report_regressions": 17
+    "scope": "Actual17 checker/report and23 source-export/decode fixtures passed in the cold baseline. Current checker/parser/fixture sources identical;no additional suite replay in this metadata-only phase. Navigation-purpose-only generator checked separately.",
+    "checker_and_report_regressions": 17,
+    "baseline_full_executable_suites_passed": true
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -1794,9 +1797,10 @@
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
     "Frontend/test_source_export.py": "4afd36b4e745da816fe4f062656ee79b722d6a8f0c52adc050c1bf4e4828ca54",
-    "scripts/generate_module_index.py": "b692335d49a51b1a1cea9af2dae19d7ec6e6de0611101e766459ea9b3baacf67"
+    "scripts/generate_module_index.py": "b692335d49a51b1a1cea9af2dae19d7ec6e6de0611101e766459ea9b3baacf67",
+    "References/cold-workflow-evidence.json": "c00231700679e220e190b1e2ceeb4c1c10a30beb3104a889460b93184aabfd49"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T10:20:49.497638+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2189,17 +2193,29 @@
     "runtime_or_constraints_changed": false
   },
   "cold_unified_workflow": {
-    "status": "all_check_phases_passed_corrected_reporter_rechecked_full_entry_replay_pending",
+    "status": "passed_actual_complete_public_entry_on_verified_baseline",
     "checked": true,
-    "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
-    "command": "bash scripts/check_all.sh (check phases); corrected generate_report.py replay on the same real log",
-    "project_modules": 1670,
+    "checked_at_utc": "2026-12-11T10:13:37.894454+00:00",
+    "command": "bash scripts/check_all.sh",
+    "full_entry_exit_code": 0,
+    "project_modules": 1676,
     "project_artifact_reuse": false,
-    "checker_regressions": 13,
-    "original_full_entry_exit_code": 1,
-    "original_check_phases_exit_code": 0,
-    "corrected_reporter_exit_code": 0,
-    "full_entry_replayed_after_reporter_fix": false,
+    "checker_regressions": 17,
+    "frontend_export_decode_fixtures": 23,
+    "full_entry_replayed_after_reporter_fix": true,
+    "checked_source_commit": "c3ba3595a694a8d8210e67746419c465bcb46cc2",
+    "current_full_tree_replayed": false,
+    "current_project_modules": 1681,
+    "additional_current_proof_modules": [
+      "Common/Proof/Correspondence/BulkElementSpecification.lean",
+      "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
+      "Common/Proof/Correspondence/FullCTABarrierSpecification.lean",
+      "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
+      "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean"
+    ],
+    "existing_interpreter_Kernel_frontend_checker_sources_unchanged": true,
+    "navigation_generator_change_is_descriptions_only": true,
+    "evidence": "References/cold-workflow-evidence.json",
     "LEAN_NUM_THREADS": 8,
     "lean_process_threads": 2,
     "max_parallel_lean_processes": 10,
@@ -2207,16 +2223,7 @@
     "per_process_vm_GiB": 32,
     "aggregate_CPU": 20,
     "aggregate_memory_GiB": 200,
-    "checked_source_commit": "5af20af42a0152fe4055f24941929b38eb6f8a82",
-    "current_full_tree_replayed": false,
-    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1681-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
-    "latest_full_entry_attempt": {
-      "source_commit": "c5c2394f18a82224ee3a3228a75c772fd66dd77d",
-      "exit_code": 241,
-      "finished_at_utc": "2026-12-11T09:01:19.470413+00:00",
-      "whole_command_passed": false,
-      "cause_identified": false
-    }
+    "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
   "check_log_sha256": "dbec5500b1672f084c40e69a6284787bc37240f4a737152246a56cd62fe2d1b1",
   "observer_domain_correspondence": {

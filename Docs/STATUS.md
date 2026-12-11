@@ -97,10 +97,17 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已从原 Pre 连接 TwoThreadAdd 和 Elementwise 的实际原生入口，检查范围、状态空间位宽和重叠兼容性，并证明与原布局逐地址相等。原全称正确性和同候选联合非空洞性保持；新增 Pre 实例独立于两类最终证明。空输入保留。真实驱动 allocator/relocation、窗口来源、任意分配表及其余 Kernel 接入仍待完成。
 
-当前1681模块完整公理审计及源码绑定已通过；新入口、回归和 Audit 实际检查，其他产物仅复用成功记录且完整传递源码一致的结果。17项检查器/报告器回归通过，包含真实子进程终止和非零退出。完整冷检查命令尚未成功整轮完成，当前证据不能表述为完整命令返回0；失败会明确报告模块、退出码/信号或1800秒超时。完整模型和硬件语义认证仍未完成。具体通过与待验范围见 validation.json。
+当前1681模块完整公理审计及源码绑定已通过；新入口、回归和 Audit 实际检查，其他产物仅复用成功记录且完整传递源码一致的结果。17项检查器/报告器回归通过，包含真实子进程终止和非零退出。统一入口已在下述冻结基线实际返回0；当前证明扩展树未整轮冷重放，失败会明确报告模块、退出码/信号或1800秒超时。完整模型和硬件语义认证仍未完成。具体通过与待验范围见 validation.json。
 
-[访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。当前完整冷检查命令仍待成功整轮完成。
+[访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
-[论文 full-CTA 对应](CTA_BARRIERS.md#论文-full-cta-规则的可检查对应) 已双向核对实际 arrival/return、代际和严格早代退出豁免，以及原 barrierSW。省略计数 return 的范围内，直接事件协议与原 FullCTABarrierRules 双向等价；资源界限与同次调用表示条件明确保留。single/stream 结论使用同一个统一 CandidateConstraints 见证。显式计数额外协议保持，aligned/warp 级 ISA 和 UB-freedom 仍未认证。新模块与完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用，完整冷命令仍待成功整轮完成。
+[论文 full-CTA 对应](CTA_BARRIERS.md#论文-full-cta-规则的可检查对应) 已双向核对实际 arrival/return、代际和严格早代退出豁免，以及原 barrierSW。省略计数 return 的范围内，直接事件协议与原 FullCTABarrierRules 双向等价；资源界限与同次调用表示条件明确保留。single/stream 结论使用同一个统一 CandidateConstraints 见证。显式计数额外协议保持，aligned/warp 级 ISA 和 UB-freedom 仍未认证。新模块与完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用，完整冷验证与当前扩展的范围见下文。
 
-[Shuffle 匹配协议对应](SHUFFLE_SELECTION.md#匹配协议的实际事件对应) 已将全部六项原匹配字段与直接实际事件表达双向比较，连接独立ISA源lane计算；每lane的offset/clamp和输入值保持独立，退出/非成员来源的原保护保留。single/stream使用同一个原CandidateConstraints见证。目标架构收敛、同一静态指令/调度及UB-freedom仍未认证。新模块及完整公理Audit已通过，其他产物仅按成功且传递源码一致的记录复用；完整冷命令仍待成功整轮完成。运行语义、原Pre/PTX/Post、22项约束和异步协议保持。
+[Shuffle 匹配协议对应](SHUFFLE_SELECTION.md#匹配协议的实际事件对应) 已将全部六项原匹配字段与直接实际事件表达双向比较，连接独立ISA源lane计算；每lane的offset/clamp和输入值保持独立，退出/非成员来源的原保护保留。single/stream使用同一个原CandidateConstraints见证。目标架构收敛、同一静态指令/调度及UB-freedom仍未认证。新模块及完整公理Audit已通过，其他产物仅按成功且传递源码一致的记录复用；完整冷验证与当前扩展的范围见下文。运行语义、原Pre/PTX/Post、22项约束和异步协议保持。
+
+
+## 统一检查的实际通过范围
+
+公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
+
+当前1681模块树增加5个已检查的公共证明模块及 Audit imports。所有既有解释器、Kernel、前端和检查器源码与冷检查基线逐字节相同；导航生成器仅新增用途说明，AST差异已核对。当前完整公理审计和源码绑定通过，5个证明扩展使用成功且传递源码一致的检查结果；当前1681树未再整轮冷重放。完整论文/ISA/硬件语义仍未认证。实际命令、源码摘要、日志摘要和比较范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
