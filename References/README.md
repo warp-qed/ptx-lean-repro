@@ -42,3 +42,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 | [sequential-initialization-reference-basis.json](sequential-initialization-reference-basis.json) | 共同图分配生命周期与一次 W0 的固定规范依据及未完成边界。 |
 
 先看 verification.json 确认执行范围，再看具体 Kernel 证书；来源锁和专题 basis 说明依据，不能代替已经执行的证明检查。
+
+[MoERouting 原生输入记录](moerouting-native-memory-check.json) 绑定三个实际 host 指针、N 与两块设备分数数组，连接原 Pre、全称 Post、同候选 Consistent/Complete，以及不依赖正确性或非空洞性定理的独立原生 Pre 实例；全部源布局、PTX 与专用证明位于 MoERouting 目录。当前公开源码检查状态见 verification.json。

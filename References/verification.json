@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_raw_float_memory",
-  "checked_at_utc": "2026-12-11T03:44:42.956888+00:00",
-  "scope": "Current complete public project source/axiomAudit passed;alloriginal10Kerneluniversalcorrectness,per-original-Pre same-candidatejointConsistent/CompletenonvacuityandindependentPreSATretained;actualcommonMoESAME22and4nativeinputbridgesretained.ScalarMatmulall4entrydependencyunionspreserved.Equal-widthrawmemoryviewsnowtransportcomplete symbolicreals incommonordinaryload/store,vectorcomponents,equal-widthregisterhelpersandimmutablehostdecoder.ActualcheckedPTXdoesnonzeroF32/F64roundtrips,exits,returnsbothmath1values,anduses2queries.Rawordinaryreadcopydomainisexplicitlyextended;numeric/atomicrequireType remainsstrict.OriginalKerneldefinitions/PTX/Pre/Post,22constraints,allocation/readonly/alignmentguards,andallasyncprotocolsemanticsunchanged.LimitedproofunfoldingandnumericSlotenumadapterschecked.Successfulartifactreuseonlywithidenticaltransitivesourcebytes.Generalnumericbitinterpretation,widersymbolictruncation,fullpaper/ISA/native/hardwarecertificationremainincomplete.",
+  "status": "passed_current_unified_model_moerouting_native_input",
+  "checked_at_utc": "2026-12-11T03:56:40.609110+00:00",
+  "scope": "Current1645-sourceprojectandaxiomAuditpassed.NewMoERoutingnativebridgeusesactual28-bytehostABIandtwoarbitrary-lengthfinitebinary32devicearrays,includingN0;unchangedarena/layoutandoriginalgeometry/coverage/indexboundsderiveunmodifiedPre.Arbitraryprofileanduntouchedbase.NativegeneralfullPost/samecandidateConsistentCompletecertificateandindependentnativePreSATchecked;PreSATinvokesonlybyte-to-Pre/sourceconstruction.Concretedemocertificatealsoretained.All10originalKerneluniversalcorrectness/per-Prejointnonvacuity/PreSAT,actualcommonMoESAME22,previous4nativebridgesandScalarMatmul4entriesretained.Commonruntime,oldKernel/PTX/Pre/Post,22constraintsandasyncsemanticsunchanged.Successfulartifactreuseonlywithidenticaltransitivesourcebytes.Fullpaper/ISA/native-driver/hardwarecorrespondenceremainsincomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1642,
-    "project_theorems_axiom_audited": 27785,
+    "project_modules": 1645,
+    "project_theorems_axiom_audited": 27872,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,56 +18,9 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "Kernels/Elementwise/DirectParameterProof.lean",
-      "Kernels/Elementwise/LaunchArgumentsProof.lean",
-      "Kernels/Elementwise/Proof.lean",
-      "Kernels/Elementwise/CorrectnessProof.lean",
-      "Kernels/Elementwise/NonvacuityProof.lean",
-      "Kernels/Elementwise/NativeMemoryProof.lean",
-      "Kernels/Elementwise/Certificate.lean",
-      "Kernels/FlashAttention/DirectParameterProof.lean",
-      "Kernels/FlashAttention/Proof.lean",
-      "Kernels/FlashAttention/MemoryRegimeProof.lean",
-      "Kernels/FlashAttention/MemoryOriginProof.lean",
-      "Kernels/FlashAttention/MemoryWellFormedProof.lean",
-      "Kernels/FlashAttention/MemoryGraphProof.lean",
-      "Kernels/FlashAttention/LaunchArgumentsProof.lean",
-      "Kernels/FlashAttention/ParameterValueProof.lean",
-      "Kernels/FlashAttention/CoordinateProof.lean",
-      "Kernels/FlashAttention/DispatchProof.lean",
-      "Kernels/FlashAttention/InitializationProof.lean",
-      "Kernels/FlashAttention/DotLoopProof.lean",
-      "Kernels/FlashAttention/OuterLoopProof.lean",
-      "Kernels/FlashAttention/OnlineProof.lean",
-      "Kernels/FlashAttention/OutputWriteProof.lean",
-      "Kernels/FlashAttention/BufferLayoutProof.lean",
-      "Kernels/FlashAttention/InputValueProof.lean",
-      "Kernels/FlashAttention/DotValueProof.lean",
-      "Kernels/FlashAttention/KeyValueProof.lean",
-      "Kernels/FlashAttention/OuterValueProof.lean",
-      "Kernels/FlashAttention/OuterHistoryProof.lean",
-      "Kernels/FlashAttention/WholeLoopProof.lean",
-      "Kernels/FlashAttention/FinalWriteProof.lean",
-      "Kernels/FlashAttention/StoreUniquenessProof.lean",
-      "Kernels/FlashAttention/CorrectnessProof.lean",
-      "Kernels/FlashAttention/WitnessOracleProof.lean",
-      "Kernels/FlashAttention/WitnessPrefixProof.lean",
-      "Kernels/FlashAttention/WitnessDotProof.lean",
-      "Kernels/FlashAttention/WitnessIterationProof.lean",
-      "Kernels/FlashAttention/WitnessLoopProof.lean",
-      "Kernels/FlashAttention/WitnessObservationProof.lean",
-      "Kernels/FlashAttention/WitnessTraceProof.lean",
-      "Kernels/FlashAttention/WitnessEventProof.lean",
-      "Kernels/FlashAttention/WitnessReadProof.lean",
-      "Kernels/FlashAttention/WitnessOrderProof.lean",
-      "Kernels/FlashAttention/WitnessWriteProof.lean",
-      "Kernels/FlashAttention/WitnessSourceProof.lean",
-      "Kernels/FlashAttention/WitnessPositionProof.lean",
-      "Kernels/FlashAttention/WitnessClosureProof.lean",
-      "Kernels/FlashAttention/Certificate.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1594,
+    "verified_exact_source_modules_reused": 1644,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -82,7 +35,7 @@
   "frontend": {
     "status": "current_Lean_entry_checks_and_source_AST_audit_only",
     "python_executable_suites_replayed": false,
-    "scope": "Parser/exporter unchanged;currentregisteredKernel/testAST audit andLeanmoduleadmissionchecked.ActualrawfloatPTXfullrun usescurrentpublicmodel.Pythonexecutablefrontendsuitesnotreplayed."
+    "scope": "Parser/exporterunchanged;allregisteredPTX/ASTauditretained.NativeRoutingactualhost28byteABI,devicearraynormalizationandunmodifiedPre/sourceKernelcheckedagainstcurrentmodel.No driver/relocation/IEEEarithmeticcertification.Pythonexecutablefrontendsuitesnotreplayed."
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -95,6 +48,7 @@
     "moeexperts-direct-parameter-check.json",
     "moepipeline-direct-parameter-check.json",
     "moerouting-direct-parameter-check.json",
+    "moerouting-native-memory-check.json",
     "scalarmatmul-direct-parameter-check.json",
     "simplemegakernel-direct-parameter-check.json",
     "simplemegakernel-native-memory-check.json",
@@ -103,7 +57,7 @@
     "twothreadadd-native-memory-check.json"
   ],
   "source_sha256": {
-    "Audit.lean": "48500d4384dae5404f5e397f192f9d8b58b75ef1077213f74a1dd6d5823e57cc",
+    "Audit.lean": "dcef1044a87fcf7ef669d976fd9fd82cd633b410c6ff58015b05aade3dda782c",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -1554,6 +1508,9 @@
     "Kernels/MoERouting/MemoryEventsProof.lean": "ff033176a670a06f95539cbf9b37dee819982ad5a0921243d43b9a0e457c6b04",
     "Kernels/MoERouting/MemoryRegimeProof.lean": "17d8e8a68232f5bb8c91fcb5f17910b644126f0848aaab4f97d5fb296d045cec",
     "Kernels/MoERouting/ModuleAdmissionProof.lean": "fff4f3cc45dc33e9245125a64c02d830e63261189e3000d3a691980b878c97d5",
+    "Kernels/MoERouting/NativeCertificate.lean": "378fca14159db51c2f680f5c1d7f587d23283e3e9393f7858a1c9968616579d8",
+    "Kernels/MoERouting/NativeInputProof.lean": "ca40c632d7a6b2f417ab808fdea879e0be488ab162ec23bceb5b0febfb749c7b",
+    "Kernels/MoERouting/NativeMemoryProof.lean": "f8571387ccb62b743fcbd23671f6f7ab730dd5850ad7e85edb2fe33589f31bf2",
     "Kernels/MoERouting/NonvacuityProof.lean": "590e254fb9232b09f99e1e4d1df943dd5c8bcb11cfe0ede3495535d144755d06",
     "Kernels/MoERouting/ParameterFoundationProof.lean": "1582f46f9df352c752c38cd47164a7b4f7470389d2142699862c77af4ab2c42d",
     "Kernels/MoERouting/ParameterGraphProof.lean": "56c06032f84a87cb4a549cd68c8768caa1788182043ea54ecdcadaa920c72e2f",
@@ -1784,7 +1741,7 @@
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T03:44:42.956888+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T03:56:40.609110+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -1949,5 +1906,35 @@
       "actual_raw_load",
       "actual_raw_store"
     ]
-  }
+  },
+  "moerouting_native_input": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "targeted_checked": true,
+    "whole_project_source_checked": true,
+    "entry": "Kernels/MoERouting/NativeCertificate.lean",
+    "documentation": "Docs/NATIVE_PARAMETERS.md",
+    "record": "References/moerouting-native-memory-check.json",
+    "independent_Pre_satisfiable": "MoERouting.NativeMemory.native_pre_satisfiable",
+    "universal_and_per_input_joint_nonvacuity": "MoERouting.NativeMemory.native_correctness_and_nonvacuity",
+    "actual_host_parameter_bytes": 28,
+    "arbitrary_score_array_length_including_zero": true,
+    "original_kernel_pre_post_changed": false,
+    "public_model_runtime_changed": false,
+    "ordinary_data_oracle_changed": false,
+    "candidate_constraints_changed": false,
+    "asynchronous_protocols_changed": false,
+    "full_native_driver_or_hardware_certification": false,
+    "checked": true,
+    "source_kernel_and_original_Pre_checked": true,
+    "actual_native_universal_and_joint_nonvacuity_checked": true,
+    "independent_native_Pre_satisfiability_checked": true,
+    "checked_at_utc": "2026-12-11T03:56:40.609110+00:00"
+  },
+  "native_input_kernels": [
+    "TwoThreadAdd",
+    "SimpleMegakernel",
+    "Elementwise",
+    "ScalarMatmul",
+    "MoERouting"
+  ]
 }

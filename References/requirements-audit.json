@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T03:44:42.956888+00:00",
+  "checked_at_utc": "2026-12-11T03:56:40.609110+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current complete public project source/axiomAudit passed;alloriginal10Kerneluniversalcorrectness,per-original-Pre same-candidatejointConsistent/CompletenonvacuityandindependentPreSATretained;actualcommonMoESAME22and4nativeinputbridgesretained.ScalarMatmulall4entrydependencyunionspreserved.Equal-widthrawmemoryviewsnowtransportcomplete symbolicreals incommonordinaryload/store,vectorcomponents,equal-widthregisterhelpersandimmutablehostdecoder.ActualcheckedPTXdoesnonzeroF32/F64roundtrips,exits,returnsbothmath1values,anduses2queries.Rawordinaryreadcopydomainisexplicitlyextended;numeric/atomicrequireType remainsstrict.OriginalKerneldefinitions/PTX/Pre/Post,22constraints,allocation/readonly/alignmentguards,andallasyncprotocolsemanticsunchanged.LimitedproofunfoldingandnumericSlotenumadapterschecked.Successfulartifactreuseonlywithidenticaltransitivesourcebytes.Generalnumericbitinterpretation,widersymbolictruncation,fullpaper/ISA/native/hardwarecertificationremainincomplete."
+  "current_verification_scope": "Current1645-sourceprojectandaxiomAuditpassed.NewMoERoutingnativebridgeusesactual28-bytehostABIandtwoarbitrary-lengthfinitebinary32devicearrays,includingN0;unchangedarena/layoutandoriginalgeometry/coverage/indexboundsderiveunmodifiedPre.Arbitraryprofileanduntouchedbase.NativegeneralfullPost/samecandidateConsistentCompletecertificateandindependentnativePreSATchecked;PreSATinvokesonlybyte-to-Pre/sourceconstruction.Concretedemocertificatealsoretained.All10originalKerneluniversalcorrectness/per-Prejointnonvacuity/PreSAT,actualcommonMoESAME22,previous4nativebridgesandScalarMatmul4entriesretained.Commonruntime,oldKernel/PTX/Pre/Post,22constraintsandasyncsemanticsunchanged.Successfulartifactreuseonlywithidenticaltransitivesourcebytes.Fullpaper/ISA/native-driver/hardwarecorrespondenceremainsincomplete."
 }

@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.MoERouting.NativeCertificate",
         "Kernels.ScalarMatmul.Certificate",
         "Common.Proof.Correspondence.VectorOrderSpecification",
         "Tests.MemoryModel.BarrierExitCount",
@@ -1588,7 +1589,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "48500d4384dae5404f5e397f192f9d8b58b75ef1077213f74a1dd6d5823e57cc",
+      "source_sha256": "dcef1044a87fcf7ef669d976fd9fd82cd633b410c6ff58015b05aade3dda782c",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -17197,6 +17198,40 @@
         "Kernels.MoERouting.Ptx"
       ],
       "source_sha256": "fff4f3cc45dc33e9245125a64c02d830e63261189e3000d3a691980b878c97d5",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoERouting.NativeCertificate",
+      "path": "Kernels/MoERouting/NativeCertificate.lean",
+      "imports": [
+        "Kernels.MoERouting.NativeMemoryProof",
+        "Kernels.MoERouting.NonvacuityProof"
+      ],
+      "source_sha256": "378fca14159db51c2f680f5c1d7f587d23283e3e9393f7858a1c9968616579d8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoERouting.NativeInputProof",
+      "path": "Kernels/MoERouting/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Kernels.MoERouting.SourceLaunchProof"
+      ],
+      "source_sha256": "ca40c632d7a6b2f417ab808fdea879e0be488ab162ec23bceb5b0febfb749c7b",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoERouting.NativeMemoryProof",
+      "path": "Kernels/MoERouting/NativeMemoryProof.lean",
+      "imports": [
+        "Frontend.NativeFloatBufferRules",
+        "Frontend.NativeLaunch",
+        "Kernels.MoERouting.NativeInputProof"
+      ],
+      "source_sha256": "f8571387ccb62b743fcbd23671f6f7ab730dd5850ad7e85edb2fe33589f31bf2",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

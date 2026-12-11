@@ -22,6 +22,9 @@
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
+| [NativeInputProof.lean](NativeInputProof.lean) | 将三个指针与 N 的实际 host 字节按本源码 ABI 解码，得到原固定参数映像与同一启动。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | 解码两块任意长度有限 binary32 分数数组，经原 arena/layout 初始化 I，再推出未修改的原 Pre；包括 N=0。 |
+| [NativeCertificate.lean](NativeCertificate.lean) | 将实际 host/device 输入接到原全称正确性、同候选 Consistent/Complete 和独立原生 Pre 实例。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 | Witness*.lean（6 个；如 [WitnessExecutionProof.lean](WitnessExecutionProof.lean)、[WitnessMemoryProof.lean](WitnessMemoryProof.lean)、[WitnessObservationProof.lean](WitnessObservationProof.lean)） | 逐 Pre 联合非空洞性：构造执行、Oracle、事件来源、关系和协议见证；这些选择不作为全称正确性的假设。 |
 | 参数与入口（4 个；如 [ParameterFoundationProof.lean](ParameterFoundationProof.lean)、[ParameterGraphProof.lean](ParameterGraphProof.lean)、[ParameterProof.lean](ParameterProof.lean)） | 传播固定入口值、初始化和启动条件；不创建另一套参数读取语义。 |
@@ -50,9 +53,13 @@
 
 Kernel.lean 使用公共 PTX 指令和内存模型。三个指针及 N 由固定 28 字节 host 参数映像提供，ld.param 直接读取；保留实际参数读取事件，Oracle 查询保持 0。随后两个分数读取分别使用普通数据查询 0、1。
 
+可选原生入口按偏移 0/8/16/24 接收三个64位指针及32位 N；ABI 有效字节数为28。设备输入是两块各含 N 个 binary32 字的实际 buffer。每个字由公共有限浮点解码器得到有理值，再进入论文的精确实数抽象；N=0 时数组为空。实际地址经原 arena 的映射定位物理字节，其他初值保留任意 base。
+
 ## 5. Preconditions
 
 采用 [Kernel.lean](Kernel.lean) 中的原始 `Pre`：布局、地址范围、对齐、输入初始化及本 Kernel 需要的尺寸条件。参数由本次启动的固定映像直接读取；普通数据由 Oracle 提供。正确 Oracle、noMixed、untainted 均不作为额外输入假设。
+
+`NativeMemory.original_pre_from_native_inputs` 从上述字节构造推出原 Pre 的参数及两块输入数据条件。保留原几何、覆盖、索引不回绕与 arena.Valid；对齐、地址界及互不重叠从原 arena 条件推导，不额外要求正确 Oracle 或预期 route。原来的任意实数 Pre/Post 仍保留，原生入口仅处理实际有限输入字的可表示子集。
 
 ## 6. Postconditions
 
@@ -95,9 +102,13 @@ Kernel.lean 使用公共 PTX 指令和内存模型。三个指针及 N 由固定
 
 `MoERouting.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
 
+`MoERouting.NativeMemory.native_correctness_and_nonvacuity` 对满足原几何/分配条件、实际可解码的每组原生输入，将源启动、原 Pre、全称 Post 及同一候选的 Consistent∧Complete 联合提供。其非空洞性复用原公共模型证书，不给普通读取预设答案。
+
 ## 9. Satisfiability of Preconditions
 
 `MoERouting.demo_pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
+
+`MoERouting.NativeMemory.native_pre_satisfiable` 用具体 host 参数与两块实际零字数组构造原生实例；未提供的全局字节仍可任意。它不以正确性或非空洞性为前提来假设 Pre。
 
 ## 10. Validation Results
 
@@ -108,6 +119,10 @@ Kernel.lean 使用公共 PTX 指令和内存模型。三个指针及 N 由固定
 - `MoERouting.demo_pre_satisfiable`
 - `MoERouting.correctness_and_nonvacuity`
 
+原生输入入口另外由 [原生输入证据](../../References/moerouting-native-memory-check.json) 绑定 `NativeCertificate.lean` 的完整依赖及同一 PTX 资产。检查结论包括 `native_correctness_and_nonvacuity` 与 `native_pre_satisfiable`，当前公共源码整合状态以 validation.json 为准。
+
 ## 11. Assumptions and Limitations
 
 这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。
+
+原生桥不证明驱动分配、真实 relocation 或所有编译器的 ABI；这里的槽偏移由本 PTX 源布局检查。输入有限格式解码也不引入 IEEE 运行算术、NaN/Inf 行为或任意位重解释。
