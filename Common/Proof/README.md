@@ -67,6 +67,10 @@
 | [AddressIndexedMemorySpecification.lean](Correspondence/AddressIndexedMemorySpecification.lean) | 地址索引、字节内存的规范表达与对应推导 | `AddressIndexedRaceAtSpecification`、`AddressIndexedDataRaceSpecification`、`AddressIndexedNoMixedSizeRaceSpecification` |
 | [AliasMemoryStrengthSpecification.lean](Correspondence/AliasMemoryStrengthSpecification.lean) | 强度/作用域、字节内存的规范表达与对应推导 | `startAddress`、`start_address_contained`、`ISAPhysicalLocationIdentical` |
 | [AsyncFenceGuardSpecification.lean](Correspondence/AsyncFenceGuardSpecification.lean) | 异步操作：基础性质的规范表达与对应推导 | `AsyncFenceAddressSpecification`、`ParticipantInCTA`、`AsyncFenceEndpointSpecification` |
+| [AsyncGroupOrderingCorrespondence.lean](Correspondence/AsyncGroupOrderingCorrespondence.lean) | 异步操作：提交组、顺序关系的规范表达与对应推导 | `async_wait_iff_raw`、`async_commit_iff_raw`、`finite_commits_count` |
+| [AsyncMemoryOrderingCorrespondence.lean](Correspondence/AsyncMemoryOrderingCorrespondence.lean) | 异步操作：字节内存、顺序关系的规范表达与对应推导 | `async_issue_iff_raw`、`async_data_iff_raw`、`async_issue_data_iff_specification` |
+| [AsyncMemoryOrderingSpecification.lean](Correspondence/AsyncMemoryOrderingSpecification.lean) | 异步操作：字节内存、顺序关系的规范表达与对应推导 | `ISAAsyncIssueAt`、`ISAAsyncDataAt`、`ISAAsyncIssueDataOrder` |
+| [AsyncOrderingContextRules.lean](Correspondence/AsyncOrderingContextRules.lean) | 异步操作：顺序关系的规范表达与对应推导 | `ISAAsyncBaseGenerators`、`ISAAsyncBase`、`retainedCopySynchronization` |
 | [AtomicMemoryCorrespondence.lean](Correspondence/AtomicMemoryCorrespondence.lean) | 字节内存的规范表达与对应推导 | `evalAtomic_fresh_memory_shape_and_mapping` |
 | [AtomicityAxiomCorrespondence.lean](Correspondence/AtomicityAxiomCorrespondence.lean) | 原子性的规范表达与对应推导 | `strong_read_write_virtual_overlap`、`single_copy_atomicity_iff_isa_specification`、`rmw_atomicity_iff_isa_specification` |
 | [AtomicityAxiomSpecification.lean](Correspondence/AtomicityAxiomSpecification.lean) | 原子性的规范表达与对应推导 | `ISASingleCopyForbiddenCommunications`、`ISASingleCopyAtomicitySpecification`、`ISARMWForbiddenCommunications` |

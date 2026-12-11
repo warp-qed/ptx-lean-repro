@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.AsyncOrderingContextRules",
         "Kernels.SimpleMegakernel.NativeAllocationCertificate",
         "Kernels.TwoThreadAdd.NativeAllocationCertificate",
         "Kernels.TwoThreadAdd.NativeRunFrameProof",
@@ -1735,7 +1736,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "b04f26a78a94639b6eda249e06e98b5376af4eda2e5b10634900b5f2a37f7851",
+      "source_sha256": "8895c147860cbfedd48461f395c2005c3601918e2067c43bb000e2916fab8abe",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3319,6 +3320,49 @@
         "Common.PTX.MemoryModel.Relations.ProxyOrdering"
       ],
       "source_sha256": "74a6f6d9ec101bf0fd614e693c8bfd48618f32ce27cae95aa5a0a531b486ecf6",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.AsyncGroupOrderingCorrespondence",
+      "path": "Common/Proof/Correspondence/AsyncGroupOrderingCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.AsyncMemoryOrderingCorrespondence"
+      ],
+      "source_sha256": "0e2a5b39cbdf6a3ad280d927534607d7d00731d071d864279c19dace6863fd46",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.AsyncMemoryOrderingCorrespondence",
+      "path": "Common/Proof/Correspondence/AsyncMemoryOrderingCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.AsyncMemoryOrderingSpecification",
+        "Common.Proof.Execution.Collectives.AsyncIssueIncomingRules"
+      ],
+      "source_sha256": "519cd32498f579ead22013ef35aca52d82e141a653fa89adf00ebd7b74e66bdb",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.AsyncMemoryOrderingSpecification",
+      "path": "Common/Proof/Correspondence/AsyncMemoryOrderingSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.CopyOrdering",
+        "Mathlib.Data.Finset.Card"
+      ],
+      "source_sha256": "6b293f02d4fcffaed2a2c662f1dc961b1e46717d5a2e21bf5260ee6f4bf0f858",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.AsyncOrderingContextRules",
+      "path": "Common/Proof/Correspondence/AsyncOrderingContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.AsyncGroupOrderingCorrespondence",
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "253d24dc42f5709dfc5cab5078e4f70972231a55ee2b549f7db72204c132a12b",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

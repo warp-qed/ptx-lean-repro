@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T21:42:11.884475+00:00",
+  "checked_at_utc": "2026-12-11T22:02:37.469339+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3054,
+    "current_Audit_stage": 3060,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -4006,5 +4006,25 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:42:11.884475+00:00"
+  },
+  "async_memory_ordering_correspondence": {
+    "checked": true,
+    "source_record": "References/async-ordering-check.json",
+    "independent_raw_event_clauses": true,
+    "finite_set_group_count_equals_actual_list_count": true,
+    "first_commit_and_actual_po_preserved": true,
+    "full_read_only_and_pending_guard_preserved": true,
+    "same_witness_all_event_pairs": true,
+    "single_stream_base_correspondence": true,
+    "existing_API_outputcut_WGMMA_fence_generators_retained": true,
+    "byte_cause_not_transitively_closed": true,
+    "only_intrinsic_different_copy_edge_excluded": true,
+    "nonmemory_control_not_issue_data": true,
+    "new_async_tests_Observer_or_existence_witnesses_added": false,
+    "runtime_or_existing_semantics_changed": false,
+    "access_partition_refinement_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T22:02:37.469339+00:00"
   }
 }
