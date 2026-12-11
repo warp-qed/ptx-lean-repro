@@ -61,3 +61,23 @@ generic_tensormap_cause_iff 进一步覆盖最终 cause 的 Observation 前缀�
 固定 NVlabs/mixedproxy 的九路径参考不包含 tensormap release/acquire，不能把该参考对双向路径的覆盖移用于方向性规则。本批对应依据固定 PTX9.4 的指令语义及公共解释器实际记录；未声称作者原始实现同一。
 
 本批未改变运行定义、22项约束、Kernel PTX/Pre/Post 或已验证异步协议；没有新增 Observer、非空洞见证或异步边界测试项目。当前验证范围见 [verification.json](../References/verification.json)。
+
+## 不同启动和实际共同历史
+
+`eval_tensormap_fences_context_guards` 的生产者和消费者现分别量化自己的 LaunchGeometry、ThreadCoord 和 MemoryEnvironment，允许不同 launch、不同参数区和不同布局。它仍从两个真实成功的公共 evaluator 结果提取 fence，不要求把两次启动改成相同上下文。
+
+[SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean) 把这些条件接到实际 `ConsistencyWitness` 的共同图、base 和 cause：
+
+```text
+实际 generic 写入 → release → 前一启动结束
+                                  ↓ 真实 trace.apiSW
+后继启动开始 → acquire[128字节范围] → 实际 tensormap 读取
+```
+
+`stream_tensormap_publication` 使用同一 trace 的实际 API 边连接 release/acquire；并保留同物理字节、双方 scope、消费者 CTA、真实 alias 路径及各端 base 顺序。它没有把单条 API 边直接当作 descriptor 刷新。
+
+`TensormapCauseRules` 的完整分支分类已推广到任意实际 base/synchronization；单启动结论为这一通用证明的特例。`stream_tensormap_cause_requires_acquire_range` 从真实运行事件的来源推导共同图中每条 generic→tensormap cause 必须含有覆盖目标真实字节的128字节 acquire，包含 Observation 前缀。这个必要条件不假设该流已通过 Consistent，不依赖 entry-only 准入来排除反例；API、逻辑输出 cut 和隐式完成都不能绕过它。
+
+同一候选的 `CandidateConstraints` 与原 noMixedSizeRace 条件成立时，`stream_published_tensormap_excludes_earlier_source` 排除任何 coherence 早于已发布写入的 rf 来源；`stream_published_tensormap_excludes_initial` 从同一内存法则取得 W0 的顺序并排除初值。结论由原 Causality 得到，没有预设正确 descriptor、重置初始化或先行过滤 cached Oracle 回答。
+
+这些是实际共同模型上的传播和来源排除定理；尚未构造可变 global tensor-map 两阶段程序的完整准入与同候选22项见证。当前 universal entry-only 门限保持，未据此宣称已经支持可变描述符流。原运行定义、指令准入、原 Kernel Pre/Post 和异步协议保持。

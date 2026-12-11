@@ -83,46 +83,48 @@ theorem evalProxyFence_event_in_context (g : ExecutionGraph SymbolicByte)
   simp only [Nat.sub_self,List.getElem?_cons_zero,event,point]
 
 /-- The guard correspondence for two actual successful source-form fences.
-The acquire start and128-byte allocation come from its real generic pointer
+The launches may have different geometries and memory layouts. The acquire
+start and128-byte allocation come from its real generic pointer
 operand. No Oracle, Observer or expected output is introduced. -/
 theorem eval_tensormap_fences_context_guards
     (g : ExecutionGraph SymbolicByte) (releaseState releaseNext acquireState acquireNext : MachineState)
-    (geometry : LaunchGeometry) (releaser acquirer : ThreadCoord geometry)
-    (environment : MemoryEnvironment) (rs acs : Scope) (address : MemoryOperand)
+    (releaseGeometry acquireGeometry : LaunchGeometry)
+    (releaser : ThreadCoord releaseGeometry) (acquirer : ThreadCoord acquireGeometry)
+    (releaseEnvironment acquireEnvironment : MemoryEnvironment) (rs acs : Scope) (address : MemoryOperand)
     (beforeRelease afterRelease beforeAcquire afterAcquire : List (Event SymbolicByte))
-    (releaseSuccess : releaseState.evalProxyFence geometry releaser environment
+    (releaseSuccess : releaseState.evalProxyFence releaseGeometry releaser releaseEnvironment
       (.tensormapRelease rs)=.ok releaseNext)
-    (acquireSuccess : acquireState.evalProxyFence geometry acquirer environment
+    (acquireSuccess : acquireState.evalProxyFence acquireGeometry acquirer acquireEnvironment
       (.tensormapAcquire acs address)=.ok acquireNext)
     (releaseEvents : g.events=beforeRelease++releaseNext.events++afterRelease)
     (acquireEvents : g.events=beforeAcquire++acquireNext.events++afterAcquire) :
     ∃ raw access,
-      acquireState.memoryPointer geometry acquirer address=.ok raw ∧
-      MachineState.makeMemoryAccess environment (geometry.threadId acquirer) .generic raw
+      acquireState.memoryPointer acquireGeometry acquirer address=.ok raw ∧
+      MachineState.makeMemoryAccess acquireEnvironment (acquireGeometry.threadId acquirer) .generic raw
         ⟨128,by decide,fun _=>.bits 0⟩ 1=.ok access ∧
       access.footprint.size=128 ∧
-      access.footprint.space=.global (geometry.threadId acquirer).cta.cluster.device ∧
+      access.footprint.space=.global (acquireGeometry.threadId acquirer).cta.cluster.device ∧
       ∀ source destination,
         g.directionalProxyFences
           (beforeRelease.length+releaseState.events.length)
           (beforeAcquire.length+acquireState.events.length) source destination ↔
         TensormapFenceGuardSpecification
-          ⟨geometry.threadId releaser,releaseState.instruction,0,0⟩
-          ⟨geometry.threadId acquirer,acquireState.instruction,0,0⟩
+          ⟨releaseGeometry.threadId releaser,releaseState.instruction,0,0⟩
+          ⟨acquireGeometry.threadId acquirer,acquireState.instruction,0,0⟩
           rs acs access.footprint.base source destination := by
   obtain ⟨releaseFence,releaseRecord,releaseActual⟩ :=
-    evalProxyFence_event_in_context g releaseState releaseNext geometry releaser
-      environment (.tensormapRelease rs) beforeRelease afterRelease releaseSuccess releaseEvents
+    evalProxyFence_event_in_context g releaseState releaseNext releaseGeometry releaser
+      releaseEnvironment (.tensormapRelease rs) beforeRelease afterRelease releaseSuccess releaseEvents
   obtain ⟨acquireFence,acquireRecord,acquireActual⟩ :=
-    evalProxyFence_event_in_context g acquireState acquireNext geometry acquirer
-      environment (.tensormapAcquire acs address) beforeAcquire afterAcquire acquireSuccess acquireEvents
+    evalProxyFence_event_in_context g acquireState acquireNext acquireGeometry acquirer
+      acquireEnvironment (.tensormapAcquire acs address) beforeAcquire afterAcquire acquireSuccess acquireEvents
   change Except.ok _=Except.ok releaseFence at releaseRecord
   have releaseEq:=Except.ok.inj releaseRecord
   obtain ⟨raw,access,pointer,memory,space,acquireEq⟩ :=
-    MachineState.tensormapAcquire_record_provenance acquireState geometry acquirer
-      environment acs address acquireFence acquireRecord
+    MachineState.tensormapAcquire_record_provenance acquireState acquireGeometry acquirer
+      acquireEnvironment acs address acquireFence acquireRecord
   obtain ⟨_,_,_,_,size,_⟩ :=
-    MachineState.makeMemoryAccess_sound environment (geometry.threadId acquirer) .generic raw
+    MachineState.makeMemoryAccess_sound acquireEnvironment (acquireGeometry.threadId acquirer) .generic raw
       ⟨128,by decide,fun _=>.bits 0⟩ 1 access memory
   refine ⟨raw,access,pointer,memory,size,space,?_⟩
   intro source destination

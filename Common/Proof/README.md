@@ -47,6 +47,7 @@
 | [SequentialProgramIdentityRules.lean](Composition/SequentialProgramIdentityRules.lean) | 由真实快照程序点和互异启动归属证明共同程序点唯一性 | `program_point_owning_launch`、`graph_point_at_location`、`graph_points_of_local_evidence` |
 | [SequentialProgramPointRules.lean](Composition/SequentialProgramPointRules.lean) | 把同一共同图的无条件程序点唯一性投影到实际子执行；不投影受保护内存法则或假定局部 Consistent | `graph_program_point_at_stage`、`graph_program_points_at_snapshot` |
 | [SequentialSnapshotEvidenceRules.lean](Composition/SequentialSnapshotEvidenceRules.lean) | 从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则 | `graph_event_property`、`graph_plain_of_local_evidence`、`graph_ownership_of_local_evidence` |
+| [SequentialTensorMapPublicationRules.lean](Composition/SequentialTensorMapPublicationRules.lean) | tensor-map：基础性质的通用推导 | `events_proxy_fence_validity`、`stream_tensormap_publication`、`stream_published_tensormap_excludes_earlier_source` |
 | [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际索引到完整启动/候选的来源、相邻 global 输入交接与终端 Observer 对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
 | [SequentialWriterIntervalRules.lean](Composition/SequentialWriterIntervalRules.lean) | 共同事件区间内的真实 store 与快照 store 及分配映射对应 | `graph_write_from_snapshot`、`graph_write_in_snapshot`、`no_writes_in_snapshot` |
 

@@ -90,3 +90,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [访问粒度](ACCESS_GRANULARITY.md)登记了已验证的关系级边界：相同字节载荷的弱访问合并，仍可能改变全局mixed-size保护与MemoryAxioms接受性。该例不构造完整PTX执行或否定原Kernel证书。规范明确区分weak bulk与relaxed.b128元素原子性；cp.async/weak bulk/TMA/矩阵的完整分解对应仍待逐指令核对，未据此修改运行语义或弱化已有协议。
 
 [Tensor-map 类型化 API 参数](TENSOR_MAP_ARGUMENTS.md) 已连接 Hopper 原 Pre 到 A/B 的原语义描述符，并检查无符号字段、Driver 枚举、布局及设备参数别名对齐。运行语义和原 Pre 保持；opaque 原生编码、实际驱动调用及可变 tensor-map 跨启动发布未认证，原生输入证书数量保持九个。实际源码检查范围见 validation.json。
+
+[跨启动 tensor-map 发布对应](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已覆盖不同启动几何/布局、真实 API 边进入方向性发布路径、共同 cause 的必要 acquire 范围和原内存法则下的旧来源排除。此项不开放可变 global 描述符流准入，不改变公共运行语义或现有证书。完整两阶段程序的端到端验证仍待完成，当前检查范围见 validation.json。

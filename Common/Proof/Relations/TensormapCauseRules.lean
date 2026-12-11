@@ -58,15 +58,15 @@ theorem bidirectional_generic_tensormap_impossible
 /-- Complete classification of ALL current integrated preservation branches
 for generic-to-tensormap endpoints. API/bulk/copy/WGMMA/read-completion paths
 cannot silently refresh descriptor input. No protocol is removed or weakened. -/
-theorem generic_tensormap_preserved_iff
+theorem generic_tensormap_preservedForBaseAndSync_iff
     (graph : ExecutionGraph SymbolicByte)
     (valid : MachineState.ProxyFenceEventsValid graph.events)
-    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (mbarriers : MBarrierMatching) (base synchronization : Rel Nat)
     (byte : PhysicalByte) (x y : Nat)
     (generic : graph.memoryProxy x .generic) (tensormap : graph.memoryProxy y .tensormap) :
-    graph.wgmmaAwareProxyPreserved barriers mbarriers byte x y ↔
+    graph.wgmmaProxyPreservedForBaseAndSync mbarriers base synchronization byte x y ↔
       graph.directionalProxyPreservedBase
-        (graph.wgmmaAwareBaseCausality barriers mbarriers) byte x y := by
+        base byte x y := by
   constructor
   · intro preserved
     rcases preserved with ordinary | bulk | group | copy | bulkWgmma | copyWgmma | wgmma | descriptor
@@ -103,21 +103,21 @@ theorem generic_tensormap_preserved_iff
 /-- The final actual cause,including its Observation prefix,has only the
 directional publication route for these endpoints. This is not an assertion
 that the publication/alias protocol is already equivalent to the whole ISA. -/
-theorem generic_tensormap_cause_iff
+theorem generic_tensormap_causeForBaseAndSync_iff
     (graph : ExecutionGraph SymbolicByte)
     (valid : MachineState.ProxyFenceEventsValid graph.events)
-    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (mbarriers : MBarrierMatching) (base synchronization : Rel Nat)
     (byte : PhysicalByte) (x y : Nat)
     (generic : graph.memoryProxy x .generic) (tensormap : graph.memoryProxy y .tensormap) :
-    graph.wgmmaAwareCause barriers mbarriers byte x y ↔
+    graph.wgmmaCauseForBaseAndSync mbarriers base synchronization byte x y ↔
       graph.directionalProxyPreservedBase
-        (graph.wgmmaAwareBaseCausality barriers mbarriers) byte x y ∨
+        base byte x y ∨
       ∃ middle,graph.toByteGraph.Observation graph.po x middle ∧
         graph.directionalProxyPreservedBase
-          (graph.wgmmaAwareBaseCausality barriers mbarriers) byte middle y := by
+          base byte middle y := by
   constructor
   · rintro (preserved | ⟨middle,observation,preserved⟩)
-    · exact Or.inl ((graph.generic_tensormap_preserved_iff valid barriers mbarriers
+    · exact Or.inl ((graph.generic_tensormap_preservedForBaseAndSync_iff valid mbarriers base synchronization
         byte x y generic tensormap).mp preserved)
     · obtain ⟨first,firstFound⟩:=observation.endpoints.1
       obtain ⟨last,lastFound⟩:=observation.endpoints.2
@@ -126,8 +126,8 @@ theorem generic_tensormap_cause_iff
       subst actual
       have middleProxy : graph.memoryProxy middle .generic :=
         ⟨last,lastFound,(observation.same_proxy first last firstFound lastFound).symm.trans actualProxy⟩
-      exact Or.inr ⟨middle,observation,(graph.generic_tensormap_preserved_iff valid
-        barriers mbarriers byte middle y middleProxy tensormap).mp preserved⟩
+      exact Or.inr ⟨middle,observation,(graph.generic_tensormap_preservedForBaseAndSync_iff valid
+        mbarriers base synchronization byte middle y middleProxy tensormap).mp preserved⟩
   · rintro (directional | ⟨middle,observation,directional⟩)
     · exact Or.inl (Or.inl (Or.inl (Or.inr directional)))
     · exact Or.inr ⟨middle,observation,Or.inl (Or.inl (Or.inr directional))⟩
@@ -135,22 +135,22 @@ theorem generic_tensormap_cause_iff
 /-- Even in the FINAL integrated cause,descriptor publication requires an
 actual128-byte acquire covering the destination's real virtual byte. The
 ordinary/API/implicit completion alternatives cannot bypass this range. -/
-theorem generic_tensormap_cause_requires_acquire_range
+theorem generic_tensormap_causeForBaseAndSync_requires_acquire_range
     (graph : ExecutionGraph SymbolicByte)
     (valid : MachineState.ProxyFenceEventsValid graph.events)
-    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (mbarriers : MBarrierMatching) (base synchronization : Rel Nat)
     (byte : PhysicalByte) (x y : Nat)
     (generic : graph.memoryProxy x .generic) (tensormap : graph.memoryProxy y .tensormap)
-    (cause : graph.wgmmaAwareCause barriers mbarriers byte x y) :
+    (cause : graph.wgmmaCauseForBaseAndSync mbarriers base synchronization byte x y) :
     ∃ acquire point fence range address,
       graph.proxyFence? acquire=some (point,fence) ∧ fence.mode=.acquire ∧
       fence.range=some range ∧ range.size=128 ∧ range.contains address ∧
       graph.accessesAddress y address byte ∧ graph.sameCTA acquire y := by
-  have directional:= (graph.generic_tensormap_cause_iff valid barriers mbarriers
+  have directional:= (graph.generic_tensormap_causeForBaseAndSync_iff valid mbarriers base synchronization
     byte x y generic tensormap).mp cause
   have extract (source : Nat)
       (path : graph.directionalProxyPreservedBase
-        (graph.wgmmaAwareBaseCausality barriers mbarriers) byte source y) :
+        base byte source y) :
       ∃ acquire point fence range address,
         graph.proxyFence? acquire=some (point,fence) ∧ fence.mode=.acquire ∧
         fence.range=some range ∧ range.size=128 ∧ range.contains address ∧
@@ -163,6 +163,51 @@ theorem generic_tensormap_cause_requires_acquire_range
   rcases directional with path | ⟨middle,_,path⟩
   · exact extract x path
   · exact extract middle path
+
+/-- Standalone specialization of the common base/synchronization theorem. -/
+theorem generic_tensormap_preserved_iff
+    (graph : ExecutionGraph SymbolicByte)
+    (valid : MachineState.ProxyFenceEventsValid graph.events)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (generic : graph.memoryProxy x .generic) (tensormap : graph.memoryProxy y .tensormap) :
+    graph.wgmmaAwareProxyPreserved barriers mbarriers byte x y ↔
+      graph.directionalProxyPreservedBase
+        (graph.wgmmaAwareBaseCausality barriers mbarriers) byte x y  := by
+  exact graph.generic_tensormap_preservedForBaseAndSync_iff valid mbarriers
+    (graph.wgmmaAwareBaseCausality barriers mbarriers) graph.completionSW
+    byte x y generic tensormap
+
+theorem generic_tensormap_cause_iff
+    (graph : ExecutionGraph SymbolicByte)
+    (valid : MachineState.ProxyFenceEventsValid graph.events)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (generic : graph.memoryProxy x .generic) (tensormap : graph.memoryProxy y .tensormap) :
+    graph.wgmmaAwareCause barriers mbarriers byte x y ↔
+      graph.directionalProxyPreservedBase
+        (graph.wgmmaAwareBaseCausality barriers mbarriers) byte x y ∨
+      ∃ middle,graph.toByteGraph.Observation graph.po x middle ∧
+        graph.directionalProxyPreservedBase
+          (graph.wgmmaAwareBaseCausality barriers mbarriers) byte middle y  := by
+  exact graph.generic_tensormap_causeForBaseAndSync_iff valid mbarriers
+    (graph.wgmmaAwareBaseCausality barriers mbarriers) graph.completionSW
+    byte x y generic tensormap
+
+theorem generic_tensormap_cause_requires_acquire_range
+    (graph : ExecutionGraph SymbolicByte)
+    (valid : MachineState.ProxyFenceEventsValid graph.events)
+    (barriers : BarrierMatching) (mbarriers : MBarrierMatching)
+    (byte : PhysicalByte) (x y : Nat)
+    (generic : graph.memoryProxy x .generic) (tensormap : graph.memoryProxy y .tensormap)
+    (cause : graph.wgmmaAwareCause barriers mbarriers byte x y) :
+    ∃ acquire point fence range address,
+      graph.proxyFence? acquire=some (point,fence) ∧ fence.mode=.acquire ∧
+      fence.range=some range ∧ range.size=128 ∧ range.contains address ∧
+      graph.accessesAddress y address byte ∧ graph.sameCTA acquire y  := by
+  exact graph.generic_tensormap_causeForBaseAndSync_requires_acquire_range valid mbarriers
+    (graph.wgmmaAwareBaseCausality barriers mbarriers) graph.completionSW
+    byte x y generic tensormap cause
 
 #print axioms generic_tensormap_preserved_iff
 #print axioms generic_tensormap_cause_iff

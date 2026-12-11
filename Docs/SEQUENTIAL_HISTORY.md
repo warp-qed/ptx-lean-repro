@@ -89,3 +89,5 @@ barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视�
 共同见证的来源构造采用 [ForwardSingleWriterSourceRules](../Common/Proof/Witness/ForwardSingleWriterSourceRules.lean)：每个实际 read 单独选择先行的唯一 store，尚未来到该 store 时保留共同 W0。它只选择 rf/co，保留原操作、地址上下文及初始映像；在调用侧证明全部真实读值、写入唯一性和 po/cause 顺序后，可以推出原内存字段，包括存在的前向 from-read、single-copy atomicity 和 SC-per-location。这个证明组件不改变统一 Consistent、原 Kernel Pre 或异步协议，也不宣称所有 PTX 执行满足全局 SC。
 
 实际构造由 [HistoryCandidateProof](../Kernels/MoEPipeline/HistoryCandidateProof.lean) 复用三个 Kernel 的真实候选；共同程序点、po/completion、API/output-cut 与完整 proxy/cause 的顺序另行证明。所有读取经实际分配图映射；[HistoryWitnessPayloadProof](../Kernels/MoEPipeline/HistoryWitnessPayloadProof.lean) 从真实 Observer 交接归纳每个前缀的根 W0/先行 store 来源，保留较早 Observer 对未来输出的初值读取。[HistoryWitnessProtocolsProof](../Kernels/MoEPipeline/HistoryWitnessProtocolsProof.lean) 组装全部原协议字段，最终同一个 trace 同时满足 Consistent 与 Complete。构造侧局部候选证据不加入原 Pre，也不筛选全称定理的任意 raw trace。
+
+[跨启动 tensor-map 发布](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已接入实际 trace.apiSW、共同 base/cause、独立启动环境和原有 guard；同一候选内存法则排除已发布写入以前的来源。完整 cause 的必要 acquire 范围由实际运行来源推出，不依赖 entry-only 准入。可变 global 描述符流的实际两阶段准入和联合见证仍待完成，现有限制保持。

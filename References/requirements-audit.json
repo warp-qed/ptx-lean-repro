@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T06:16:31.892687+00:00",
+  "checked_at_utc": "2026-12-11T06:45:21.229325+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1669-source project and axiom Audit passed. Typed CUDA13.4.2 rank2 tiled API argument contract explicitly checks supported fields and layouts;original Hopper Pre derives A/B lowering to unchanged aMap/bMap and device ABI alias64B alignment. Not opaque128B encoding,CUDA driver execution,host output allocation or Hopper native certificate. Original10 Kernel and actual commonMoE SAME22 plus nine native input bridges preserved. No runtime,PTX,Pre/Post,22constraint or async changes. Exact successful transitive source artifacts only. Fullpaper/ISA/native-driver/hardware semantic certification remains incomplete."
+  "current_verification_scope": "Current1670-source project and axiom Audit passed. Independent launch geometry/layouts in actual fence evaluator correspondence. Existing full generic-to-tensormap preservation/cause branch classification generalized to actual base/synchronization,including real stream API/output-cut edges and Observation prefix. Actual shared run provenance derives required128B acquire range;actual API edge plus explicit release/acquire preserves same-byte publication;original guarded memory laws exclude earlier/initial sources in same CandidateConstraints witness. Mutable-global-stream admission and complete two-stage witness remain unimplemented;entry-only gate retained. Original runtime,PTX,Pre/Post,22constraints,async semantics,10Kernel/commonMoE SAME22 and nine native bridges unchanged. Fullpaper/ISA/hardware semantic certification remains incomplete."
 }

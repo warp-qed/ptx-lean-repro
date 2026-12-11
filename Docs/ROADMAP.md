@@ -29,3 +29,5 @@
 完整模型、完整 PTX/硬件行为包含关系及作者源码身份仍未认证。实际缺口见 [STATUS](STATUS.md)，逐项验收见 [requirements-audit.json](../References/requirements-audit.json)。公开访问入口为 warp-qed/ptx-lean-repro；发布操作见维护说明，开发检查点不进入当前公开文件树。
 
 Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，见 [TENSOR_MAP_ARGUMENTS](TENSOR_MAP_ARGUMENTS.md)。其原生 opaque 编码和跨启动可变描述符对应仍属于第4项待完成范围，不能以参数接口替代。
+
+共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。下一步仍需真实更新/读取程序的源准入和同候选22项证据，完成前不解除 entry-only 门限。

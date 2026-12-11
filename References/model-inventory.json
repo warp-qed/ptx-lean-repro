@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Composition.SequentialTensorMapPublicationRules",
         "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
         "Kernels.FlashAttention.NativeCertificate",
         "Kernels.MoEPipeline.NativeCertificate",
@@ -1598,7 +1599,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "848be5dd537f48453555fcfc50886632994fd76c62aebc1b3a161ab6d3ef3a25",
+      "source_sha256": "172ce6af0df4c7f4c30af78653235fb42207fb318c2a8def7dc5e5e67a1d5d0c",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3027,6 +3028,18 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Composition.SequentialTensorMapPublicationRules",
+      "path": "Common/Proof/Composition/SequentialTensorMapPublicationRules.lean",
+      "imports": [
+        "Common.Proof.Composition.SequentialMemoryOrderingRules",
+        "Common.Proof.Correspondence.TensormapFenceGuardSpecification",
+        "Common.Proof.Relations.TensormapCauseRules"
+      ],
+      "source_sha256": "36cfb7b6a54ae24a8acae442439dfc61b9a2587a2850cdb91f36a98b9aa72f20",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Composition.SequentialTraceBoundaryRules",
       "path": "Common/Proof/Composition/SequentialTraceBoundaryRules.lean",
       "imports": [
@@ -3406,7 +3419,7 @@
         "Common.Proof.Relations.ProxyFenceUnifiedFrameRules",
         "Common.PTX.MemoryModel.Relations.ProxyOrdering"
       ],
-      "source_sha256": "7188412b1aeed08b2440025d98facabb0381dfc5731db28adab9f48307b1cd9b",
+      "source_sha256": "0c74f1ab2a26657c3655c1085e7610dde8cbd377a553a3ae94f90a886ea037a5",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5363,7 +5376,7 @@
         "Common.Proof.Relations.GraphProxyEventRules",
         "Common.Proof.Relations.CauseEndpointRules"
       ],
-      "source_sha256": "2545f8fae6b0ebb1c94f4c22ed48e8a0b1eb203022028f780e3cc20a7ce1f688",
+      "source_sha256": "aaeaced5ad0fa0113718d726e8f37a995d681a82b40e97c3de2fdc440fd3f041",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
