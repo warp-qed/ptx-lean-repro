@@ -55,3 +55,5 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 [NativeAllocationFrameRules.lean](NativeAllocationFrameRules.lean) 从真实成功的分配表检查推导扩表保持关系，允许兼容别名与任意合法附加视图；所有范围、位宽和交叉兼容检查仍执行。[NativeInputFrameRules.lean](NativeInputFrameRules.lean) 保持实际输入字节解码、物理写入列表及整个初始化映像。[NativeExecutionFrameRules.lean](NativeExecutionFrameRules.lean) 保持固定参数/普通Oracle读取、query和成功的scalar load/store；不声称新增分配后所有执行与原环境等价。完整Kernel执行迁移边界见 [NATIVE_ALLOCATIONS](../Docs/NATIVE_ALLOCATIONS.md#合法扩表与输入保持)。
 
 NativeExecutionFrameRules还证明已检查footprint的物理字节/值关系在扩表下双向保持，并保留安装同一不可变参数映像后的关系。TwoThreadAdd的任意Oracle/步数运行对应保存在其自己的 [NativeRunFrameProof](../Kernels/TwoThreadAdd/NativeRunFrameProof.lean)，未将特化控制流放入公共前端。
+
+[NativeObservationDomain.lean](NativeObservationDomain.lean) 从实际检查通过的有限分配表枚举全部global字节，再调用公共 [ObserverDomainConstruction](../Common/Proof/Correspondence/ObserverDomainConstruction.lean) 按物理字节选择唯一虚拟代表。它覆盖全部设备的global视图、子分配偏移与别名；不加入输出或Oracle假设，已接入TwoThreadAdd扩表证书。

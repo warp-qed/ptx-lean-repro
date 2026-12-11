@@ -97,7 +97,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已覆盖十个现有独立 Kernel 的原布局及MoE顺序入口，其中九个连接实际host/device字节入口，Hopper连接原类型化描述符/参数映像。检查范围、地址位宽与重叠兼容性均由原条件推出；Ampere保留任意原grid的逐CTA shared视图，FlashAttention保留原Scale及空尺寸保护，Hopper保留参数global别名和原shared区域。原全称正确性、同候选联合非空洞性和独立Pre实例保持。真实驱动allocator/relocation、窗口来源、任意分配表的frame与跨启动生命周期、Hopper原生opaque编码仍未认证。
 
-当前1836模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
+当前1843模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
 
 [访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
@@ -110,7 +110,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
 
-当前1836模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
+当前1843模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
 
 弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的全局 noMixed、untaint、预算和新鲜度仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。
 
@@ -124,6 +124,6 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [TMA生产者与WGMMA读取的布局桥接](WGMMA_CANONICAL_LAYOUT.md#与实际-tma-生产者的匹配)已比较绝对/相对swizzle完整地址函数的相位条件，并对三种swizzled K-major满行布局连接实际TMA写入（含OOB）和同CTA实际half读取的完整footprint。Hopper原Pre下的真实issue已复用公共桥接核对两套A/B描述符。未增加Pre/约束、固定读取Oracle或从地址一致推出可见性；其他producer布局、原始描述符合法性及完整访问分解仍待核对。
 
-[合法分配扩表基础](NATIVE_ALLOCATIONS.md#合法扩表与输入保持)已从真实分配表检查推导保留已有映射、整个实际输入初始化映像，以及成功标量load/store的完整状态；TwoThreadAdd实际host/device输入已恢复原Pre。额外视图仍做范围/位宽/兼容检查，不修改原Pre或22项约束。扩表可能启用原来失败的访问，完整Kernel执行、全称Post及统一候选的frame迁移仍待证明，未据正向成功保持宣称等价。
+[合法分配扩表基础](NATIVE_ALLOCATIONS.md#合法扩表与输入保持)已从真实分配表检查推导保留已有映射、整个实际输入初始化映像，以及成功标量load/store的完整状态；TwoThreadAdd实际host/device输入已恢复原Pre。额外视图仍做范围/位宽/兼容检查，不修改原Pre或22项约束。扩表可能启用原来失败的访问，除TwoThreadAdd外的完整Kernel执行、全称Post及统一候选frame迁移仍待证明，未据正向成功保持宣称等价。
 
-[TwoThreadAdd扩表运行对应](NATIVE_ALLOCATIONS.md#twothreadadd-的任意-oracle-运行对应)已从原Pre和实际程序推导任意Oracle/步数的完整MachineState等价，包含错误停机；同Oracle/步数的原候选保持Complete和程序事件，原输出Observer字节及Post表达对应。扩表可能新增Observer或改变其别名代表，完整事件图/Consistent共同见证、扩表全称正确性和联合非空洞性仍待迁移；没有把运行等价当作最终证书。
+[TwoThreadAdd完整扩表证书](NATIVE_ALLOCATIONS.md#twothreadadd-的扩表完整证书)已从实际有限分配表和原生输入，保留整个初始化及原Pre，证明扩表统一Consistent/Complete下的全称原Post，并构造同一满足全部22项约束且Complete的候选。完整Observer域从实际检查结果生成，保留额外global字节和物理别名；原noMixed与读值来源均从实际程序推出。其他Kernel的任意扩表、通用重定位、驱动allocator和生命周期仍待完成；此项不提高完整模型/ISA/硬件认证等级。
