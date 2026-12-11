@@ -20,8 +20,21 @@ sys.path.insert(0, str(ROOT / "Frontend"))
 from export_source import export
 
 class SourceExport(unittest.TestCase):
+    built_modules = set()
+
     def check_lean(self, source, assertions, namespace="ExportFixture.Test", imports=""):
         generated = export(source, namespace)
+        # Default Lake targets do not include every fixture support module.
+        # Build the actual imports before compiling generated files directly;
+        # Lake checks their transitive dependencies against the current source.
+        modules = set(re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$",
+                                 generated + "\n" + imports, re.MULTILINE))
+        pending = sorted(modules - self.built_modules)
+        if pending:
+            built = subprocess.run(["lake", "build", *["+" + name + ":olean" for name in pending]],
+                cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=1800)
+            self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+            self.built_modules.update(pending)
         with tempfile.TemporaryDirectory(prefix="source-export-", dir=ROOT/".isolation") as directory:
             path = Path(directory)/"Source.lean"
             env = os.environ.copy()
@@ -29,7 +42,7 @@ class SourceExport(unittest.TestCase):
                 # Keep the generated module unchanged. Compile it first, then
                 # check the common interpreter imports in a separate proof file.
                 path.write_text(generated,encoding="utf-8")
-                built = subprocess.run(["lean","-j1","--root="+directory,"-o",
+                built = subprocess.run(["lean","-j2","--root="+directory,"-o",
                     str(Path(directory)/"Source.olean"),str(path)],cwd=ROOT,env=env,
                     stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=1800)
                 self.assertEqual(built.returncode,0,built.stdout+built.stderr)
@@ -39,7 +52,7 @@ class SourceExport(unittest.TestCase):
                 env["LEAN_PATH"] = directory+os.pathsep+env.get("LEAN_PATH","")
             else:
                 path.write_text(generated+"\nset_option maxRecDepth 4096\n"+assertions+"\n",encoding="utf-8")
-            result = subprocess.run(["lean","-j1",str(path)],cwd=ROOT,env=env,
+            result = subprocess.run(["lean","-j2",str(path)],cwd=ROOT,env=env,
                 stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=1800)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             self.assertNotIn("sorryAx",result.stdout+result.stderr)

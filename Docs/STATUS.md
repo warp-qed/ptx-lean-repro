@@ -92,3 +92,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [Tensor-map 类型化 API 参数](TENSOR_MAP_ARGUMENTS.md) 已连接 Hopper 原 Pre 到 A/B 的原语义描述符，并检查无符号字段、Driver 枚举、布局及设备参数别名对齐。运行语义和原 Pre 保持；opaque 原生编码、实际驱动调用及可变 tensor-map 跨启动发布未认证，原生输入证书数量保持九个。实际源码检查范围见 validation.json。
 
 [跨启动 tensor-map 发布对应](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已覆盖不同启动几何/布局、真实 API 边进入方向性发布路径、共同 cause 的必要 acquire 范围和原内存法则下的旧来源排除。此项不开放可变 global 描述符流准入，不改变公共运行语义或现有证书。完整两阶段程序的端到端验证仍待完成，当前检查范围见 validation.json。
+
+当前统一检查的全部检查阶段已实际通过：结构、源码工具、Kernel 辅助审计、Lake 构建、23项前端可执行回归、全部1670个项目 Lean 模块冷编译及完整公理审计。报告器的路径排序已统一，并用该次未改变的真实冷检查日志复核通过；13项检查器回归通过。此次证据为完整检查阶段加报告器单独复核，修正后完整命令尚未整轮重放；原始退出结果保留，不能将其表述为该命令已返回0。当前 Lean 源码均有真实冷检查证据，没有复用项目 artifact。完整模型和硬件语义认证仍未完成；具体范围见 validation.json。

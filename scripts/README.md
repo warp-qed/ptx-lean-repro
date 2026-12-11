@@ -31,3 +31,11 @@
 | [tests/](tests/) | 检查器与缓存准入的 Python 回归测试。 |
 
 外部复现先看 [REPRODUCTION](../Docs/REPRODUCTION.md)；维护环境的部署约束见 [MAINTAINER](../Docs/MAINTAINER.md)。通常只需选择 check_all.sh 的检查范围。
+
+## 冷缓存证明检查的并行执行
+
+`check_proofs.py` 默认同时运行最多10个依赖已通过的 Lean 模块，每个进程显式使用 `-j2`，每模块1800秒、32GiB虚拟内存上限。并发子进程通过 Linux `prlimit` 设置内存限制，不在 Python 多线程父进程中使用 preexec_fn。维护环境还由共享 `ptx-lean.slice` 限制合计20 CPU、200GiB；进程上限不代替总资源限制。
+
+`--jobs 1` 到 `--jobs 10` 可降低并行度；它不改变证明或准入。完整检查仍使用空项目缓存，仅复用固定外部依赖。某模块失败后不会启动其依赖者；最终 Audit 必须等待所有项目导入通过。
+
+检查前后核对 Lean 源码摘要，完整日志必须包含与当前源码匹配的模块数/摘要和最终审计标记。报告保留已有功能覆盖和未完成边界，不能仅凭退出码0报告冷检查成功。`tests/test_check_proofs.py` 检查依赖与并发/失败传播，`tests/test_generate_report.py` 检查证据缺失、源码变化和状态字段保留。

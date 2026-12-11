@@ -60,3 +60,67 @@ class DependencyClosureTests(TestCase):
     def test_full_audit_closure_can_be_checked_against_owned_sources(self):
         audit = self.write("Audit.lean", "import Kernels.Tiny.Proof\nimport Frontend.Unrelated\n")
         self.assertEqual(set(checker.dependency_order([audit])), set(checker.project_sources()))
+
+
+class ParallelDependencyTests(TestCase):
+    def test_independent_roots_overlap_but_join_waits_for_both_branches(self):
+        from threading import Event, Lock, Thread
+        roots_ready, release = Event(), Event()
+        lock, started, done, active, peak, failures = Lock(), set(), set(), [0], [0], []
+        dependencies = {"a": set(), "b": set(), "c": {"a"}, "d": {"b"}, "join": {"c", "d"}}
+
+        def action(node):
+            with lock:
+                self.assertTrue(dependencies[node] <= done)
+                started.add(node)
+                active[0] += 1
+                peak[0] = max(peak[0], active[0])
+                if {"a", "b"} <= started:
+                    roots_ready.set()
+            if node in {"a", "b"} and not release.wait(5):
+                raise RuntimeError("root release timed out")
+            with lock:
+                done.add(node)
+                active[0] -= 1
+
+        def run():
+            try:
+                checker.schedule_checks(list(dependencies), dependencies, action, 2)
+            except BaseException as error:
+                failures.append(error)
+
+        worker = Thread(target=run)
+        worker.start()
+        try:
+            self.assertTrue(roots_ready.wait(3), "independent roots did not run concurrently")
+            with lock:
+                self.assertEqual(started, {"a", "b"})
+        finally:
+            release.set()
+            worker.join(5)
+        self.assertFalse(worker.is_alive())
+        self.assertEqual(failures, [])
+        self.assertEqual(done, set(dependencies))
+        self.assertEqual(peak[0], 2)
+
+    def test_failure_never_releases_descendants(self):
+        from threading import Lock
+        started, lock = set(), Lock()
+        dependencies = {"bad": set(), "independent": set(), "child": {"bad"}, "audit": {"child", "independent"}}
+
+        def action(node):
+            with lock:
+                started.add(node)
+            if node == "bad":
+                raise RuntimeError("compiler failed")
+
+        with self.assertRaisesRegex(RuntimeError, "compiler failed"):
+            checker.schedule_checks(list(dependencies), dependencies, action, 2)
+        self.assertNotIn("child", started)
+        self.assertNotIn("audit", started)
+
+    def test_unknown_dependencies_and_cycles_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "outside the checked closure"):
+            checker.schedule_checks(["a"], {"a": {"missing"}}, lambda _: None, 2)
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            checker.schedule_checks(["a", "b"], {"a": {"b"}, "b": {"a"}}, lambda _: None, 2)

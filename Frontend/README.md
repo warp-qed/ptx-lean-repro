@@ -16,7 +16,7 @@ PTX 文本 → storage_parser.py / export_source.py → Ptx.lean
 bash scripts/run.sh python -I Frontend/export_source.py Kernels/TwoThreadAdd/kernel.ptx -o Kernels/TwoThreadAdd/Ptx.lean --namespace Kernels.TwoThreadAdd.Source --check
 ```
 
-`audit_sources.py` 校验固定工具哈希、当前所有 Kernel 的 AST 与可移植证书源码闭包。`test_source_export.py` 在项目隔离环境中检查生成文本、escaping、分块和实际 Lean 解码。外部 parser/serializer 仍属于 [信任边界](../Docs/TRUSTED_COMPUTING_BASE.md)。
+`audit_sources.py` 校验固定工具哈希、当前所有 Kernel 的 AST 与可移植证书源码闭包。`test_source_export.py` 在项目隔离环境中检查生成文本、escaping、分块和实际 Lean 解码；它先通过 Lake 构建生成文件与证明断言实际导入的模块及其依赖，再以 `lean -j2` 检查，支持未构建测试模块的环境。外部 parser/serializer 仍属于 [信任边界](../Docs/TRUSTED_COMPUTING_BASE.md)。
 
 ConstantPointers.lean 在实际 decodeSourceLaunch 中拒绝显式 .ptr.const 参数与前向 cvta.const 的不支持组合；它不是完整原生 ABI 或任意 generic 指针分类证明。
 

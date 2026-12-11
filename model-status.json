@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "stream_tensormap_publication_integrated",
+  "development_phase": "cold_proofs_and_reporter_recheck_verified",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T06:45:21.229325+00:00",
+  "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current1670-source project and axiom Audit passed. Independent launch geometry/layouts in actual fence evaluator correspondence. Existing full generic-to-tensormap preservation/cause branch classification generalized to actual base/synchronization,including real stream API/output-cut edges and Observation prefix. Actual shared run provenance derives required128B acquire range;actual API edge plus explicit release/acquire preserves same-byte publication;original guarded memory laws exclude earlier/initial sources in same CandidateConstraints witness. Mutable-global-stream admission and complete two-stage witness remain unimplemented;entry-only gate retained. Original runtime,PTX,Pre/Post,22constraints,async semantics,10Kernel/commonMoE SAME22 and nine native bridges unchanged. Fullpaper/ISA/hardware semantic certification remains incomplete.",
+  "current_development_scope": "All complete public check phases passed:structure/source tools,actual kernel helpers,Lake build,all23frontend executable fixtures,all1670project Lean modules freshly compiled and full axiom Audit. The final reporter had a Path-versus-string ordering mismatch;the corrected reporter passed against the unchanged actual cold log,with13checker regressions passed. Original full-entry exit1 retained;full command after reporter-only correction not replayed. Current cold Lean source identity unchanged,no project artifact reuse. Original10Kernel/commonMoE SAME22/nine native bridges preserved. Full paper/ISA/native/hardware certification incomplete.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3569,5 +3569,26 @@
     "mutable_global_stream_admission_complete": false,
     "mutable_global_stream_joint_witness_complete": false,
     "runtime_or_constraints_changed": false
-  }
+  },
+  "cold_unified_workflow": {
+    "status": "all_check_phases_passed_corrected_reporter_rechecked_full_entry_replay_pending",
+    "checked": true,
+    "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
+    "command": "bash scripts/check_all.sh (check phases); corrected generate_report.py replay on the same real log",
+    "project_modules": 1670,
+    "project_artifact_reuse": false,
+    "checker_regressions": 13,
+    "original_full_entry_exit_code": 1,
+    "original_check_phases_exit_code": 0,
+    "corrected_reporter_exit_code": 0,
+    "full_entry_replayed_after_reporter_fix": false,
+    "LEAN_NUM_THREADS": 8,
+    "lean_process_threads": 2,
+    "max_parallel_lean_processes": 10,
+    "per_module_timeout_seconds": 1800,
+    "per_process_vm_GiB": 32,
+    "aggregate_CPU": 20,
+    "aggregate_memory_GiB": 200
+  },
+  "full_project_cold_recompile": true
 }

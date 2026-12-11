@@ -97,7 +97,7 @@
     },
     {
       "id": 12,
-      "status": "unified_entry_available_current_integration_Audit_passed_cold_workflow_not_replayed",
+      "status": "all_cold_check_phases_passed_reporter_rechecked_full_entry_replay_pending",
       "evidence": [
         "Docs/STATUS.md",
         "References/verification.json"
@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T06:45:21.229325+00:00",
+  "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -217,7 +217,7 @@
     },
     {
       "id": 12,
-      "status": "unified entry includes structure/source/proof checks and result generation; current integration used verified closure reuse",
+      "status": "actual structure/source/tool/Lake/23frontend/cold-proof/full-Audit phases passed;corrected reporter real-log replay passed;full entry after reporter-only correction pending",
       "evidence": [
         "scripts/check_all.sh",
         "scripts/check.sh",
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1670-source project and axiom Audit passed. Independent launch geometry/layouts in actual fence evaluator correspondence. Existing full generic-to-tensormap preservation/cause branch classification generalized to actual base/synchronization,including real stream API/output-cut edges and Observation prefix. Actual shared run provenance derives required128B acquire range;actual API edge plus explicit release/acquire preserves same-byte publication;original guarded memory laws exclude earlier/initial sources in same CandidateConstraints witness. Mutable-global-stream admission and complete two-stage witness remain unimplemented;entry-only gate retained. Original runtime,PTX,Pre/Post,22constraints,async semantics,10Kernel/commonMoE SAME22 and nine native bridges unchanged. Fullpaper/ISA/hardware semantic certification remains incomplete."
+  "current_verification_scope": "All complete public check phases passed:structure/source tools,actual kernel helpers,Lake build,all23frontend executable fixtures,all1670project Lean modules freshly compiled and full axiom Audit. The final reporter had a Path-versus-string ordering mismatch;the corrected reporter passed against the unchanged actual cold log,with13checker regressions passed. Original full-entry exit1 retained;full command after reporter-only correction not replayed. Current cold Lean source identity unchanged,no project artifact reuse. Original10Kernel/commonMoE SAME22/nine native bridges preserved. Full paper/ISA/native/hardware certification incomplete."
 }

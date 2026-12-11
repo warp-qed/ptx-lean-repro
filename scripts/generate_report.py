@@ -37,14 +37,31 @@ def build_report(exit_code, log):
     sources = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted(files) if p.is_file()}
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    lean_sources = {name: digest for name, digest in sources.items()
+                    if name.endswith(".lean") and not name.startswith("scripts/")}
+    # Match the checker's Path ordering: Common/... precedes Common.lean.
+    # Plain string ordering reverses that prefix pair and changes the digest.
+    digest_rows = [name + ":" + lean_sources[name]
+                   for name in sorted(lean_sources, key=Path)]
+    source_digest = hashlib.sha256(("\n".join(digest_rows) + "\n").encode()).hexdigest()
+    cold_checks = re.findall(r"Cold project modules checked: (\d+); source SHA256: ([0-9a-f]{64})", text)
+    if not cold_checks or cold_checks[-1] != (str(len(lean_sources)), source_digest):
+        errors.append("missing or mismatched cold project source manifest")
+    prior_path = ROOT / "validation.json"
+    prior = json.loads(prior_path.read_text(encoding="utf-8")) if prior_path.is_file() else {}
     return {
-        "schema_version": 6, "host": "hina",
+        **prior,
+        "schema_version": 7, "host": "hina",
         "status": "failed_full_project_checks" if errors else "passed_full_project_checks",
         "checked_at_utc": now, "full_model_complete": status["full_model_complete"],
         "semantic_faithfulness_certified": status["semantic_faithfulness_certified"],
         "current_tree_revalidation_pending": bool(errors),
         "whole_project_revalidation_pending": bool(errors),
         "checked_scope": "cold full project check; no project artifact reuse",
+        "full_project_cold_recompile": not errors,
+        "full_project_axiom_audit_passed": not errors,
+        "cold_project_modules": len(lean_sources),
+        "cold_project_source_digest": source_digest,
         "source_sha256": sources,
         "check_log_sha256": hashlib.sha256(text.encode()).hexdigest(),
         "project_theorems_axiom_audited": int(audits[-1]) if audits else None,

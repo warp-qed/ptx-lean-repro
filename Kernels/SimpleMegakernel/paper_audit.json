@@ -9,7 +9,7 @@
   "source_sha256": {
     "kernel.ptx": "559f9903d2e30d5aa07aa1251870d3f119e9ddc665e6eb5a422c5da4d17636be",
     "Kernel.lean": "6c821c9e1ae1bcf74af3e51a1b0178a3d9c93457aa6d343b17d1e52e5f8e3a8b",
-    "Proof.lean": "f4b51e6ad4a61bf2d3c6e8facf7e5f3c2a772ea585dfdb7c6b6f639458b31f35",
+    "Proof.lean": "f232976e2664b06ef0a09aea86a1d12b39d07237527272fcece5ea54a55cf027",
     "audit.py": "54d7049a609db3c1709feb5e5f980b4e74b881b31074288e46fd9242e77e38b6",
     "paper_reference.json": "228f0e63cf3e3005764b5c23f2eb08a40097afdb1178f442b317023803bb521c"
   },

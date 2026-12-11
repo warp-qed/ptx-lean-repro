@@ -51,3 +51,5 @@ bash scripts/run.sh python -I scripts/generate_module_index.py
 ```
 
 这条命令生成模块清单及 Common 两层导读；结构检查用 `--check` 核对生成结果。Git 禁用自动行尾转换，固定 PTX/parser 及证据使用真实源码字节。检查命令的用途见 [scripts 导读](../scripts/README.md)。
+
+冷缓存证明阶段默认10个进程、每进程 `-j2`，按已通过的依赖调度，需 Linux `prlimit`。可单独运行 `bash scripts/run.sh lake env python -I scripts/check_proofs.py --jobs 2` 降低并行度；该命令只检查证明闭包，不能代替完整统一入口的源码工具回归。完整日志中的冷编译模块数与源码摘要由报告生成器核对；退出码0而证据不匹配仍判失败。
