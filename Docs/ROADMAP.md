@@ -11,7 +11,7 @@
 ## 实施顺序与验收条件
 
 1. **共同历史的初始化和分配生命周期。** 每个历史事件已保留所属启动的地址映射；分配生命周期、出生初始化及公共图组件见 SEQUENTIAL_INITIALIZATION。源准入已明确所有者、私有/持久生命周期、持久地址身份和真实 Observer 交接；实际 MoE 的九缓冲区 arena、各启动参数区及真实交接已推出全部源准入和统一流 Admitted；真实 allocator / relocation 的原生来源仍待建立。初始化遵循 ISA 的假想 W0，不用普通 store 代替；不能通过加强原 Kernel Pre 掩盖缺口。
-2. **共同历史整合与通用扩展。** 固定布局 MoEPipeline 已在同一共同图完成原 InitialSpec 下的全称正确性、同候选全部22项/Consistent/Complete、逐 Pre 联合非空洞性及原 Pre 可满足性。新增共同图证书、原10 Kernel 及原阶段证书已与当前公共模型整合重验；后续推进真实 allocator/relocation 和其他必要历史。保留原 mixed-size/taint 保护、原 PTX/Pre/Post 与全部异步协议；可变 global-address tensor-map 历史已有实际源/资源准入和同一 Consistent/Complete 联合见证；任意候选新鲜度及其他字段仍待审核。
+2. **共同历史整合与通用扩展。** 固定布局 MoEPipeline 已在同一共同图完成原 InitialSpec 下的全称正确性、同候选全部22项/Consistent/Complete、逐 Pre 联合非空洞性及原 Pre 可满足性。新增共同图证书、原10 Kernel 及原阶段证书已与当前公共模型整合重验；后续推进真实 allocator/relocation 和其他必要历史。保留原 mixed-size/taint 保护、原 PTX/Pre/Post 与全部异步协议；可变 global-address tensor-map 历史已有实际源/资源准入和同一 Consistent/Complete 联合见证；任意完整候选已具备描述符未taint和原noMixed保护内的新鲜度；全局保护、完整输出及其他字段仍待审核。
 3. **论文必要机制的独立语义审核。** mov/store 与 selp 的原始字传递共用复制兼容性检查，按当前源码完成整合验收；保留数据 Oracle 的独立严格检查。继续 cause、race/taint、范围受限发布、访问分解、指令形式、限定符和目标条件的核对。现有局部等价、16位规范化、WGMMA 坐标/相位证明不代替完整机器行为包含关系、producer 布局或真实精度认证。
 4. **原生入口和描述符。** TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul、MoECombine、MoEExperts 与 FlashAttention 已有从实际参数/设备字节推导原 Pre 的闭环；Elementwise 覆盖有限浮点参数和任意长度 X，ScalarMatmul 覆盖运行时 M/N/K、两块行主序输入及 K=0，均保留空数组；MoERouting处理两块分数数组，Ampere处理A行主序/B列主序binary16及K=0；MoECombine处理两块N×H行主序binary32矩阵，MoEExperts处理0/1整数路由与X/W0/W1行主序矩阵，FlashAttention处理实际Scale和Q/K/V并保持原alpha=Scale×log(2)约定。MoE五块外部原生输入和三次host参数已连接原共同SAME22历史，内部不重跑设备输入初始化；其余Kernel、relocation、窗口元数据、constant-bank、任意位重解释、原生tensor-map编码及设备更新的其余字段/完整发布消费协议仍需接入。
 5. **模型可靠后推进证明自动化和成本基准。** 共享引理按实际依赖补充。保留全部异步实现、证明和测试；只因核心错误、必要协议或实际阶段依赖扩充。
@@ -34,14 +34,17 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。TwoThreadAdd和SimpleMegakernel已在原Pre下完成任意合法兼容扩表的实际初始化、全称Post和同候选联合非空洞性；下一步推进其他Kernel的任意扩表及通用重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
 
-统一公开入口已在1676模块冻结基线完整返回0。当前1901模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
+统一公开入口已在1676模块冻结基线完整返回0。当前1907模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
-[global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。任意候选新鲜度仍待证明，不额外限定期望Oracle或改变内存保护。
+[global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。任意完整候选已具备描述符未taint及原noMixed保护内的新鲜度结论；全局保护与端到端输出仍待证明，不限定期望Oracle或改变内存保护。
 
-弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的全局 noMixed、untaint、预算和新鲜度仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。
+弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的两次描述符读取已证明未 taint，并在原全局 noMixed 保护内恢复旧/新 map；全局保护、TMA 数据值/预算及完整输出仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。
 
 
 异步三个基础排序分支已有独立原始事件/有限组计数表达，并连接同一single/stream见证及原base闭包，见[ASYNC_ORDERING](ASYNC_ORDERING.md)。后续继续逐指令访问分解、其他必要同步/协议和完整论文对应，保留原mixed-size/proxy保护；不将这项排序比较计作完整async/硬件认证。
 
 
-[可变描述符历史的任意写入来源](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)已量化任意完整两阶段历史、Oracle、有限轮询和Observer输出：实际消费者只写本CTA shared，global写入均为生产者真实128B更新，且由原programPoints唯一性确定为事件5。同一统一图/见证使用原22项约束，没有新增Pre或期望Oracle。原noMixed、untaint、预算和最终新鲜度仍待推导；此项不把已有联合非空洞性升级为全称新鲜度。
+[可变描述符历史的任意写入来源](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)已量化任意完整两阶段历史、Oracle、有限轮询和Observer输出：实际消费者只写本CTA shared，global写入均为生产者真实128B更新，且由原programPoints唯一性确定为事件5。同一统一图/见证使用原22项约束，没有新增Pre或期望Oracle。描述符未taint已推出，旧/新map在原noMixed保护内已恢复；全局noMixed、TMA数据值/预算和完整输出仍待推导；此项不把已有联合非空洞性升级为全称新鲜度。
+
+
+[任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)已从真实布局、唯一物理写入、内部po和完整128B定向发布，分别推出两次描述符读取未taint；在原noMixed保护内恢复生产者旧对象及消费者更新对象。同一Consistent见证覆盖全部字节和事件，不固定Oracle/等待次数/Observer输出。全局noMixed本身、TMA数据值/预算与端到端输出仍未证明，不能把该有条件结论当成完整全称正确性。

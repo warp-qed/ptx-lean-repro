@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof",
         "Tests.Execution.TensorMapHistory.ArbitraryWriteSourceProof",
         "Common.Proof.Correspondence.AsyncOrderingContextRules",
         "Kernels.SimpleMegakernel.NativeAllocationCertificate",
@@ -1737,7 +1738,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "4c89590bfdf273a6dff7c2c70a16d2c2dead26bcc350f6dac51c43f6cf55a8e0",
+      "source_sha256": "da0b17b81132ccd4785236d8a8d8ba4a4e6850c112abb3fe05d8691b92eac8a9",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -19715,6 +19716,73 @@
         "Tests.Execution.TensorMapHistory.ParameterProof"
       ],
       "source_sha256": "c5c96af7acdce6ab2c00713afefa5affc47c3d5f179210e3c824914a886ad42e",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryConsumerEventProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryConsumerEventProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryProducerEventProof",
+        "Tests.Execution.TensorMapHistory.PublicationEventProof",
+        "Common.Proof.Composition.SequentialMemoryOrderingRules"
+      ],
+      "source_sha256": "ef5d5e6c1d4bc2f179596c8c48da53b7689466d6a939e990bfe2229c8a3c4e31",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryDescriptorReadProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryProducerReadProof",
+        "Tests.Execution.TensorMapHistory.ArbitraryPublicationProof"
+      ],
+      "source_sha256": "7821f0d4191c1d37e97005ca9ad2763570e7eed0f8ef757bd8450c188b966e5f",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryLayoutSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryLayoutSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryWriteSourceProof",
+        "Tests.Execution.TensorMapHistory.ResourceLayoutProof"
+      ],
+      "source_sha256": "5a1c85bbc6382f8664915deca7e84b020c89d2e6f3542b763e7d2b4d33063117",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryProducerEventProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryProducerEventProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryLayoutSourceProof",
+        "Common.Proof.Execution.State.TensorMapReplaceFacetRules",
+        "Tests.Execution.TensorMapHistory.PublicationEventProof"
+      ],
+      "source_sha256": "9a7bbea2abe54ea97973a8314499e456d4a7a7a558cae9eec591d9646f0221d7",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryProducerReadProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryProducerReadProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryProducerEventProof"
+      ],
+      "source_sha256": "b67b911b175254da207e6a8cacaee698ab3a553dc997de2b242926a367ba365c",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryPublicationProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryPublicationProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryConsumerEventProof",
+        "Common.Proof.Composition.SequentialTensorMapPublicationRules"
+      ],
+      "source_sha256": "c64eeb52a7e6983b75afe6aca87e836a8ae4941894acd7b9cfa925534c972576",
       "layer": "test",
       "runtime_root_reachable": false
     },

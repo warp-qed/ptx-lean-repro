@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-11T22:21:16.704231+00:00",
-  "scope": "Current1901-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete producer/consumer write source inventories,including unknown descriptor,arbitrary finite polling,arbitrary initial maps and Observer outputs. Consumer writes only actual local CTA shared TMA data; all global writes are the real128B producer update at event5,derived with the SAME accepted stream witness and original program-point uniqueness. No noMixed/untaint/expectedOracle/observed-output conditions or new admission,Pre,Post,22fields,runtime/frontend/async semantics. All existing Lean except Audit import byte-identical to eb001a3; original10Kernel/MoE/CUTLASS/native certificates retained. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. This does NOT yet prove arbitrary-candidate noMixed,untaint,budget,descriptor freshness,access partition refinement,full ISA/hardware/fullmodel correctness;NOT wholecurrentpublicentrycoldreplay.",
+  "checked_at_utc": "2026-12-11T22:44:16.115736+00:00",
+  "scope": "Current1907-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete stream descriptor reads: event-local layouts/allocation identity and incoming persistent W0; descriptor physical writer fixedat actualevent5; producer internal morally-strong128B facets; actual full128B release/API/rangedacquire/descriptorissue publication with arbitrary Observer-domain offsets. Both descriptor reads UNCONDITIONALLY untainted for original CandidateConstraints; ORIGINAL global noMixed remains necessary to derive W0 oldMap and published newMap. ONE unified Consistent witness handles allbytes and actual read/write events. Arbitrary Oracle,finite fuel,polling,Observer outputs remainfree. Global noMixed,TMA data/transaction budget and unconditional end-to-end output remain UNPROVED. Six new specialized proof leaves andAudit import only;all existingLean exceptAudit byteidentical to bbbd450,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async programs,Observer output or existence witnesses,Pre or constraints. Not full ISA/hardware/model certification and NOT wholecurrentpublicentrycold replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1901,
-    "project_theorems_axiom_audited": 38155,
+    "project_modules": 1907,
+    "project_theorems_axiom_audited": 38204,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,10 +18,10 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean",
+      "Tests/Execution/TensorMapHistory/ArbitraryDescriptorReadProof.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1899,
+    "verified_exact_source_modules_reused": 1905,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -76,6 +76,7 @@
     "simplemegakernel-direct-parameter-check.json",
     "simplemegakernel-native-memory-check.json",
     "stream-tensormap-publication-check.json",
+    "tensor-history-descriptor-read-check.json",
     "tensor-history-write-source-check.json",
     "tensor-map-history-check.json",
     "tensor-map-update-check.json",
@@ -88,7 +89,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "4c89590bfdf273a6dff7c2c70a16d2c2dead26bcc350f6dac51c43f6cf55a8e0",
+    "Audit.lean": "da0b17b81132ccd4785236d8a8d8ba4a4e6850c112abb3fe05d8691b92eac8a9",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1513,8 +1514,10 @@
     "Tests/Execution/TensorMapHistory/ParameterProof.lean": "f0a185ea56063fd2a24d858320d2e0ed73dfc04a7e7e6fabc79064e448366f8e",
     "Tests/Execution/TensorMapHistory/ReadAddressProof.lean": "77c21b0c62f8b18f677fcd0383def96cb94d5f7365bdc4dfad3e4b988fe2573d",
     "Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean": "2346f7498f36a9e49301d223d72f621be56267a91214f05979f0e39cb2f83af7",
+    "Tests/Execution/TensorMapHistory/ArbitraryDescriptorReadProof.lean": "7821f0d4191c1d37e97005ca9ad2763570e7eed0f8ef757bd8450c188b966e5f",
     "Tests/Execution/TensorMapHistory/ConsumerPollingSourceProof.lean": "00b1f512fb5f879d6d12937bd92eaaa4ad5b9e3930336dbcf0fdfbda25c77046",
     "Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean": "6a3f26fc5966bf67335cd7f674e0411dbdad21809f3fb0334888b8220482960e",
+    "Tests/Execution/TensorMapHistory/ArbitraryPublicationProof.lean": "c64eeb52a7e6983b75afe6aca87e836a8ae4941894acd7b9cfa925534c972576",
     "Tests/Execution/TensorMapHistory/AsyncIssueProof.lean": "4d33112151731c370839134d931287029178b39ae669c3d8cbf524edf1c8a05c",
     "Tests/Execution/TensorMapHistory/ResourceAdmissionProof.lean": "09ff4bd5f3e5e3b1f345aa3d272d63250cac809f380a2cf94202d27d16917d56",
     "Tests/Execution/TensorMapHistory/EventProof.lean": "d4edf0b25d78fcbe78dba22612e4ac6eabdc72a966e781a21f0658c5ad4b8fc2",
@@ -1534,16 +1537,19 @@
     "Tests/Execution/TensorMapHistory/Model.lean": "3c142ef4716c12bc934a7e6433cb42884a48003c47678ccfaa1e2512394912aa",
     "Tests/Execution/TensorMapHistory/TensorMapInputSourceProof.lean": "e7ef2e1342c2664498aaf78a80dc74085c8a24882b69f0dc9142eaebb62249bb",
     "Tests/Execution/TensorMapHistory/WitnessProof.lean": "6f26ecb2644a4966ae70691042133238c10db99a520ee2c51df4cf6adf0e260b",
+    "Tests/Execution/TensorMapHistory/ArbitraryProducerEventProof.lean": "9a7bbea2abe54ea97973a8314499e456d4a7a7a558cae9eec591d9646f0221d7",
     "Tests/Execution/TensorMapHistory/ControlProtocolProof.lean": "ccb7c8295bd5b3e4cddb8050eca51d877eb4cc74d10fe46bbaf64fa9d72b2b8d",
     "Tests/Execution/TensorMapHistory/ConsumerFinishProof.lean": "543856d5a451144b92753b435827d3b700ab4413983d7143daa93006dee4106b",
     "Tests/Execution/TensorMapHistory/ReadInventoryProof.lean": "78925f6290113073aab0e52a5c7847d44cff4e82cf6708e7671c24026821c4d1",
     "Tests/Execution/TensorMapHistory/ConsumerCandidateSourceProof.lean": "43b091bdf8be1c0ed4eec0b935c9e8c14a47f6dfaa06976df60cc3c7b676e060",
     "Tests/Execution/TensorMapHistory/WriteBytesProof.lean": "79c4aad9b883d38391461a826571a184edef5536c21bb7f80c4c8d826a516ce1",
     "Tests/Execution/TensorMapHistory/HistoryDomainProof.lean": "b52df1296c52f48ae86cd1404e4cd16cf6f46d0f366540afb13565c57991675d",
+    "Tests/Execution/TensorMapHistory/ArbitraryProducerReadProof.lean": "b67b911b175254da207e6a8cacaee698ab3a553dc997de2b242926a367ba365c",
     "Tests/Execution/TensorMapHistory/WriteInventoryProof.lean": "35c79a3bbe3aa1aaa78f457e420d3fcf8405afa6e9f67fd7a0c7919c4f073cfa",
     "Tests/Execution/TensorMapHistory/ReadPayloadProof.lean": "3872898038c7bfa84be3e963029a8b644aafaee75172aaced98add79106cd664",
     "Tests/Execution/TensorMapHistory/ExecutionProof.lean": "a064c59c37f978a03279a24701ff9422012e34676ca44216d6edac03a0b85eb3",
     "Tests/Execution/TensorMapHistory/PublicationEventProof.lean": "57daccd48651f6f55b741fa9bef32730dc9d4335f099d3b0bd8364e7faf0f3d2",
+    "Tests/Execution/TensorMapHistory/ArbitraryConsumerEventProof.lean": "ef5d5e6c1d4bc2f179596c8c48da53b7689466d6a939e990bfe2229c8a3c4e31",
     "Tests/Execution/TensorMapHistory/ConsumerSource.lean": "4cd6261d5c576a575b59100b3a3c2a7d5f52afc883e213fc24d518a370d7593f",
     "Tests/Execution/TensorMapHistory/OrderInventoryProof.lean": "2e6a6ef8178f8a6c389e87a14b5245d1b5926a0182f8bab55b6b6f023558aab5",
     "Tests/Execution/TensorMapHistory/ProjectionProof.lean": "5587d5e09afd0bb24cd74022054a941da2bb3d602e421f300ad290270d825ae2",
@@ -1561,6 +1567,7 @@
     "Tests/Execution/TensorMapHistory/LayoutProof.lean": "0aa4cc76cc23f0e5d9448b03afdebca26b625f17c2fcf253850a31a0318771b2",
     "Tests/Execution/TensorMapHistory/IdentityProof.lean": "35fc8d007b2a677605f06a9258db87c451036df857ff4c510c08e8cb60297620",
     "Tests/Execution/TensorMapHistory/AssemblyProof.lean": "c1c7d61665349f0ed518e5361bf0c28f0cd00f52dd5f5a1a23b33618273242ec",
+    "Tests/Execution/TensorMapHistory/ArbitraryLayoutSourceProof.lean": "5a1c85bbc6382f8664915deca7e84b020c89d2e6f3542b763e7d2b4d33063117",
     "Tests/Execution/TensorMapHistory/HistoryProof.lean": "82f2a8370aa1a83cf1d10ae6808b93840e5b15db49d348b5dcbd6b9e79dd3cde",
     "Tests/Execution/TensorMapHistory/MemoryPlanProof.lean": "d864878e65654089a268b404d31c6d622d8b2bde46e9b35e3d9027dcfb918ce2",
     "Tests/Execution/TensorMapHistory/ComponentProof.lean": "0355cf9f2cd3b44f51fedb09cb2a64ca6df37e8b6daa0e31fad301bb31ee1717",
@@ -2019,7 +2026,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "3836f18c11c8b12d63c3d15bbc29cf5cedf5c2c7063d2f862e70f1ff95d3e0a0",
+    "References/cold-workflow-evidence.json": "877f3112fa300fc7e0e3a49e7246efbc56a47e27c4580b5cee2e41cfb2fd245c",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2036,7 +2043,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T22:21:16.704231+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T22:44:16.115736+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2461,7 +2468,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "15363df2aa42ddd00f765bec737002324cad742d51e7a3733431c07d6ae4aa7a",
+  "check_log_sha256": "02ea51605a88707a3ed16aa6a1c53540ab4b8b7b18b9e7a42a4219fc8c104b1c",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2654,7 +2661,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3069,
+    "current_Audit_stage": 3079,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -2876,5 +2883,23 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T22:21:16.704231+00:00"
+  },
+  "tensor_history_arbitrary_descriptor_reads": {
+    "checked": true,
+    "source_record": "References/tensor-history-descriptor-read-check.json",
+    "arbitrary_complete_histories": true,
+    "actual_layout_and_allocation_sources": true,
+    "unknown_Oracle_fuel_polling_Observer_values_preserved": true,
+    "descriptor_reads_untainted_without_noMixed": true,
+    "full_128_byte_publication_without_Consistent_noMixed_or_expected_map": true,
+    "old_new_maps_proved_under_original_noMixed": true,
+    "same_Consistent_witness_all_bytes": true,
+    "global_noMixed_derived": false,
+    "full_end_to_end_universal_output_proved": false,
+    "runtime_or_existing_semantics_changed": false,
+    "new_Pre_Oracle_or_memory_constraint": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T22:44:16.115736+00:00"
   }
 }

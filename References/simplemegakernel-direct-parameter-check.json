@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T22:21:16.704231+00:00",
+  "verified_at_utc": "2026-12-11T22:44:16.115736+00:00",
   "kernel": "SimpleMegakernel",
   "entry": "Kernels/SimpleMegakernel/Proof.lean",
   "conclusions": {
@@ -213,7 +213,7 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T22:21:16.704231+00:00",
-  "current_source_check": "Current1901-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete producer/consumer write source inventories,including unknown descriptor,arbitrary finite polling,arbitrary initial maps and Observer outputs. Consumer writes only actual local CTA shared TMA data; all global writes are the real128B producer update at event5,derived with the SAME accepted stream witness and original program-point uniqueness. No noMixed/untaint/expectedOracle/observed-output conditions or new admission,Pre,Post,22fields,runtime/frontend/async semantics. All existing Lean except Audit import byte-identical to eb001a3; original10Kernel/MoE/CUTLASS/native certificates retained. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. This does NOT yet prove arbitrary-candidate noMixed,untaint,budget,descriptor freshness,access partition refinement,full ISA/hardware/fullmodel correctness;NOT wholecurrentpublicentrycoldreplay.",
+  "checked_at_utc": "2026-12-11T22:44:16.115736+00:00",
+  "current_source_check": "Current1907-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete stream descriptor reads: event-local layouts/allocation identity and incoming persistent W0; descriptor physical writer fixedat actualevent5; producer internal morally-strong128B facets; actual full128B release/API/rangedacquire/descriptorissue publication with arbitrary Observer-domain offsets. Both descriptor reads UNCONDITIONALLY untainted for original CandidateConstraints; ORIGINAL global noMixed remains necessary to derive W0 oldMap and published newMap. ONE unified Consistent witness handles allbytes and actual read/write events. Arbitrary Oracle,finite fuel,polling,Observer outputs remainfree. Global noMixed,TMA data/transaction budget and unconditional end-to-end output remain UNPROVED. Six new specialized proof leaves andAudit import only;all existingLean exceptAudit byteidentical to bbbd450,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async programs,Observer output or existence witnesses,Pre or constraints. Not full ISA/hardware/model certification and NOT wholecurrentpublicentrycold replay.",
   "checked": true
 }

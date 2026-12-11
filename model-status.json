@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T22:21:16.704231+00:00",
+  "checked_at_utc": "2026-12-11T22:44:16.115736+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3069,
+    "current_Audit_stage": 3079,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -4044,5 +4044,23 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T22:21:16.704231+00:00"
+  },
+  "tensor_history_arbitrary_descriptor_reads": {
+    "checked": true,
+    "source_record": "References/tensor-history-descriptor-read-check.json",
+    "arbitrary_complete_histories": true,
+    "actual_layout_and_allocation_sources": true,
+    "unknown_Oracle_fuel_polling_Observer_values_preserved": true,
+    "descriptor_reads_untainted_without_noMixed": true,
+    "full_128_byte_publication_without_Consistent_noMixed_or_expected_map": true,
+    "old_new_maps_proved_under_original_noMixed": true,
+    "same_Consistent_witness_all_bytes": true,
+    "global_noMixed_derived": false,
+    "full_end_to_end_universal_output_proved": false,
+    "runtime_or_existing_semantics_changed": false,
+    "new_Pre_Oracle_or_memory_constraint": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T22:44:16.115736+00:00"
   }
 }

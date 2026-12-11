@@ -63,7 +63,7 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 
 当前源桥接显式支持 PTX8.3及以后、`sm_90a` 的 global-address 字段。generic、global、shared::cta 三种地址形式接入同一后端；其他字段、rank、ordinal、enum、目标架构及未知限定符明确报错。此边界不表示规范只支持这些形式。
 
-128B符号载荷承载完整类型化 `TensorMap2D`，没有声称重建 CUDA Driver 的原生 opaque 位编码。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 已从两份真实 PTX 和公共 run 构造更新/发布/消费的同一共同历史，并证明一个共同见证满足全部22项 CandidateConstraints 及同一历史 Complete。所有读字节均有实际 W0 或先行写源；mixed-size/taint 保护和非传递 cause 保持。源/资源准入、真实输入交接、终端对齐和通用源能力已连接为同一 Consistent/Complete 联合非空洞性。任意候选新鲜度、其他描述符字段/模式和原生编码仍待完成。顺序流的 StreamControlPlan 采用任意成功公共TMA调用的源协议能力，允许已表示的参数/constant/global来源；该能力由同一解释器的真实 guard 和事件构造推导，不能由一个选定Oracle代替。单启动沿用原 [KernelAdmitted](../Common/PTX/Syntax/Admission.lean) 的几何、指令形式与地址窗口检查，以及公共22项约束；它没有单独的 entry-only 门限。该例已通过最终 Consistent/Complete；它仍不是任意候选新鲜度或硬件证书。
+128B符号载荷承载完整类型化 `TensorMap2D`，没有声称重建 CUDA Driver 的原生 opaque 位编码。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 已从两份真实 PTX 和公共 run 构造更新/发布/消费的同一共同历史，并证明一个共同见证满足全部22项 CandidateConstraints 及同一历史 Complete。所有读字节均有实际 W0 或先行写源；mixed-size/taint 保护和非传递 cause 保持。源/资源准入、真实输入交接、终端对齐和通用源能力已连接为同一 Consistent/Complete 联合非空洞性。任意完整候选的描述符未taint及原noMixed保护内新鲜度已证明；全局保护、完整输出、其他字段/模式和原生编码仍待完成。顺序流的 StreamControlPlan 采用任意成功公共TMA调用的源协议能力，允许已表示的参数/constant/global来源；该能力由同一解释器的真实 guard 和事件构造推导，不能由一个选定Oracle代替。单启动沿用原 [KernelAdmitted](../Common/PTX/Syntax/Admission.lean) 的几何、指令形式与地址窗口检查，以及公共22项约束；它没有单独的 entry-only 门限。该例已通过最终 Consistent/Complete；任意完整候选的无条件新鲜度/完整输出和硬件证书仍未完成。
 
 检查范围以 [validation.json](../validation.json) 和源码绑定证据为准。全称 Kernel 证书、组件定理和严格源准入各自说明其范围，不能替代完整论文模型验收。
 
@@ -79,8 +79,11 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 
 [ReplacementSelfSourceProof](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean) 保留必要的表示边界：若将准备形状的两个分量压到同一弱操作编号，11项内存法则和 noMixed 仍可能允许自身写源。此压缩字节图不是解释器生成的执行，也不是完整 Consistent 反例；它说明不能以该投影代替真实双事件。
 
-任意完整候选的全局 noMixed、描述符 untaint、传输预算及新鲜度仍需从真实来源和协议推导。现有条件定理没有把这些义务加入原 Pre，也不把选定合法见证外推为任意候选正确性。原生位编码及完整 ISA 对应仍未认证。
+任意完整候选的两次描述符读取已证明未 taint，并在原 noMixed 保护内恢复旧/新对象；全局 noMixed、TMA 数据值/传输预算及完整输出仍需推导。现有条件定理没有把这些义务加入原 Pre，也不把选定合法见证外推为任意候选正确性。原生位编码及完整 ISA 对应仍未认证。
 
 ## 任意候选的实际写入来源
 
-[ArbitraryWriteSourceProof](../Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean)已连接任意完整生产者/消费者到同一真实 stream 图：所有 global 写入来自生产者固定128B对象更新，实际历史索引为5；消费者只产生本CTA的shared TMA写入。固定位置来自公共run和原programPoints唯一性，未选定rf/co、Oracle描述符或Observer输出。此项为后续任意候选新鲜度的来源依据；尚未推出全局noMixed、untaint、预算或最终描述符值，不能外推全称发布正确性。证明、适用条件和逐文件作用见[该目录说明](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)。
+[ArbitraryWriteSourceProof](../Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean)已连接任意完整生产者/消费者到同一真实 stream 图：所有 global 写入来自生产者固定128B对象更新，实际历史索引为5；消费者只产生本CTA的shared TMA写入。固定位置来自公共run和原programPoints唯一性，未选定rf/co、Oracle描述符或Observer输出。此项为后续任意候选新鲜度的来源依据；后续已推出两次描述符未taint，并在原noMixed保护内恢复旧/新对象；全局保护及完整数据/输出仍待推导，不能外推无条件全称发布正确性。证明、适用条件和逐文件作用见[该目录说明](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)。
+
+
+[任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)已从真实布局、唯一物理写入、内部po和完整128B定向发布，分别推出两次描述符读取未taint；在原noMixed保护内恢复生产者旧对象及消费者更新对象。同一Consistent见证覆盖全部字节和事件，不固定Oracle/等待次数/Observer输出。全局noMixed本身、TMA数据值/预算与端到端输出仍未证明，不能把该有条件结论当成完整全称正确性。
