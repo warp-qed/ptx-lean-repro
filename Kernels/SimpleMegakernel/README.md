@@ -27,6 +27,20 @@
 | [source.json](source.json) | 本目录源程序的结构化资料。 |
 | [CoherenceCorrespondence.lean](CoherenceCorrespondence.lean) | 为本 Kernel 建立当前读源、读值或 coherence 表达的对应，具体量化范围见文件。 |
 
+### 任意合法兼容扩表的证明文件
+
+| 文件或文件组 | 用途 |
+| --- | --- |
+| [NativeRunFrameStates](NativeRunFrameStates.lean)、[NativeRunFrameProof](NativeRunFrameProof.lean) | 对实际程序的可达状态分类，包括任意ticket、两个job、no-job分支及错误停机；从原Pre证明任意Oracle/有限步数下的完整MachineState等价。 |
+| [NativeCandidateFrameProof](NativeCandidateFrameProof.lean) | 保留同Oracle/步数的候选、Complete与程序事件；连接实际cell/参数访存的物理字节关系和完成轨迹。 |
+| [NativeGraphFrameProof](NativeGraphFrameProof.lean) | 保留全部额外Observer，从实际写入/退出/API完成推出Observer因果边、参数未写及原mixed-size保护；允许额外global视图别名到参数物理区。 |
+| [NativeCounterFrameProof](NativeCounterFrameProof.lean)、[NativeCounterOrderFrameProof](NativeCounterOrderFrameProof.lean) | 在扩表图的同一统一见证下恢复counter RMW，使用原coherence/atomicity等法则推导ticket为0/1及最终counter=2。 |
+| [NativeCorrectnessFrameProof](NativeCorrectnessFrameProof.lean) | 由实际ticket和分支写入证明两个job各执行一次，再由公共Observer规则得到原Post。 |
+| [NativeWitnessFrameProof](NativeWitnessFrameProof.lean)、[NativeWitnessPayloadFrameProof](NativeWitnessPayloadFrameProof.lean) | 原可执行Oracle/步数在扩表后的真实事件、程序点及写入分类；每个新增Observer字节由实际最终写入或未写W0支持，超出三个4B单元的物理偏移仍保留初值。 |
+| [NativeWitnessMemoryFrameProof](NativeWitnessMemoryFrameProof.lean)、[NativeWitnessOrderFrameProof](NativeWitnessOrderFrameProof.lean)、[NativeWitnessAtomicityFrameProof](NativeWitnessAtomicityFrameProof.lean) | 对counter的两次真实RMW构造逐字节rank/co与实际读源，证明通信/因果、SingleCopy和RMWAtomicity；没有将counter当作单写者。 |
+| [NativeNonvacuityFrameProof](NativeNonvacuityFrameProof.lean) | 在同一个扩表候选中验证原全部22项CandidateConstraints和Complete，组合全称正确性与逐原Pre联合非空洞性。 |
+| [NativeAllocationCertificate](NativeAllocationCertificate.lean) | 从实际检查通过的有限表生成完整Observer域，连接任意合法兼容额外视图、实际host/counter初始化、独立原Pre、全称Post和同候选合法完成见证。 |
+
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`SourceLaunchProof.lean` 看原结论，再由 `NativeMemoryProof.lean` 看原生输入桥、`NativeAllocationProof.lean` 看分配表如何构造该入口的布局 → 按第 7–9 节回查专用证明。
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
@@ -121,3 +135,5 @@ counter=2、x=1、y=2；两个合法原子顺序都被全称结论覆盖。 `Pos
 这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。
 
 原生输入桥由 [NativeMemoryProof.lean](NativeMemoryProof.lean) 复用公共 native 参数/设备输入接口：三个指针来自实际 host 字节，counter 的四个初始零字节经原 global layout 写入，x/y 的其余初值保持任意 base。原 noWrap/aligned/disjoint 仍是分配条件，未用输入预设 ticket 或最终输出。原子两种执行顺序与原 Pre/Post 保持；新增原生入口的专项 Lean 检查已通过，[源码绑定记录](../../References/simplemegakernel-native-memory-check.json) 列明完整依赖；全项目整合仍以 validation.json 的范围和 pending 标志为准。
+
+扩表最终入口为 `NativeAllocation.extra_allocations_certified_native_inputs`：额外视图通过范围、位宽和原/新交叉兼容检查；初始化仍只读取实际24字节参数和counter输入，其他初值任意保留。该定理不增添原Pre字段，不预设正确ticket、noMixed或期望Oracle。完整有限Observer域由实际表生成，物理别名去重而不排除；驱动allocator、通用指针重定位和跨启动释放重用仍未认证。来源与检查范围见 [NATIVE_ALLOCATIONS](../../Docs/NATIVE_ALLOCATIONS.md#simplemegakernel-的扩表完整证书)。

@@ -1,3 +1,4 @@
+import Kernels.SimpleMegakernel.NativeAllocationCertificate
 import Kernels.TwoThreadAdd.NativeAllocationCertificate
 import Kernels.TwoThreadAdd.NativeRunFrameProof
 import Frontend.NativeAllocationFrameRules

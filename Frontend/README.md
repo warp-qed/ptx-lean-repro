@@ -57,3 +57,5 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 NativeExecutionFrameRules还证明已检查footprint的物理字节/值关系在扩表下双向保持，并保留安装同一不可变参数映像后的关系。TwoThreadAdd的任意Oracle/步数运行对应保存在其自己的 [NativeRunFrameProof](../Kernels/TwoThreadAdd/NativeRunFrameProof.lean)，未将特化控制流放入公共前端。
 
 [NativeObservationDomain.lean](NativeObservationDomain.lean) 从实际检查通过的有限分配表枚举全部global字节，再调用公共 [ObserverDomainConstruction](../Common/Proof/Correspondence/ObserverDomainConstruction.lean) 按物理字节选择唯一虚拟代表。它覆盖全部设备的global视图、子分配偏移与别名；不加入输出或Oracle假设，已接入TwoThreadAdd扩表证书。
+
+[NativeAtomicFrameRules.lean](NativeAtomicFrameRules.lean) 从实际AtomicData来源证明成功scalar RMW在合法扩表后保持原Oracle答案、操作数、读写载荷、参数写保护和完整下一状态，并证明两个真实facet的物理字节关系双向保持。它不添加原子性公理或直接断言任意执行等价；SimpleMegakernel在自身目录从原程序/Pre推导完整执行与最终证书。

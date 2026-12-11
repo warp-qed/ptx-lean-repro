@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
+  "checked_at_utc": "2026-12-11T21:35:14.621789+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3032,
+    "current_Audit_stage": 3053,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3981,5 +3981,30 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:06:34.512981+00:00"
+  },
+  "SimpleMegakernel_native_allocation_extension_certificates": {
+    "checked": true,
+    "source_record": "References/megakernel-native-allocation-certificate-check.json",
+    "SimpleMegakernel_actual_checked_finite_extension_certified": true,
+    "original_Pre_Post_PTX_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "original_Pre_independently_derived": true,
+    "arbitrary_Oracle_finite_count_fullstate": true,
+    "bad_Oracle_faults_and_no_job_paths_retained": true,
+    "actual_atomic_read_write_facets_retained": true,
+    "tickets_derived_from_unified_constraints": true,
+    "counter_RMW_byte_local_rank_witness": true,
+    "single_writer_counter_assumption_used": false,
+    "all_extra_Observer_bytes_supported": true,
+    "extra_offsets_beyond_actual_cells_choose_W0": true,
+    "actual_checked_complete_finite_domain_generated": true,
+    "universal_original_Post_certified": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "expanded_certificate_Kernel_count": 2,
+    "other8Kernel_expanded_certificates_claimed": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T21:35:14.621789+00:00"
   }
 }

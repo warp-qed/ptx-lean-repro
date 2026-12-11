@@ -56,11 +56,11 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 范围与剩余义务
 
-上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、其他Kernel在任意更大分配表下的完整执行frame及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、除TwoThreadAdd/SimpleMegakernel外的Kernel在任意更大分配表下的完整执行frame及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd已接通实际扩表的完整执行与最终证书；其他Kernel和通用重定位迁移仍未完成。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd和SimpleMegakernel已接通实际扩表的完整执行与最终证书；其余八个Kernel和通用重定位迁移仍未完成。
 
 | 文件 | 范围 |
 | --- | --- |
@@ -136,3 +136,15 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 公共 `ObserverDomainConstruction.ofCandidates` 对有限实际站点按物理字节去重。前端 `NativeObservationDomain` 枚举实际有限分配表的global字节，保留所有设备、偏移和兼容别名，证明覆盖后生成合法完整观察域。`NativeAllocationCertificate.checked_extension_certificates` 直接接受实际成功构造结果并生成该域；`extra_allocations_certified_native_inputs` 再连接任意原生输入和合法兼容额外视图，不要求调用者提供一个假定存在的观察域。原Pre由实际初始化独立推出，未使用最终Post或非空洞性结论。
 
 此证书仅覆盖TwoThreadAdd的任意合法兼容扩表，不是其余Kernel的迁移、任意指针重定位、驱动allocator/窗口来源或跨启动释放重用的证明。源码闭包和实际检查范围见 [native-allocation-certificate-check.json](../References/native-allocation-certificate-check.json)。
+
+## SimpleMegakernel 的扩表完整证书
+
+[NativeAllocationCertificate](../Kernels/SimpleMegakernel/NativeAllocationCertificate.lean) 将同一有限表检查和完整Observer域构造连接到原双CTA ticket调度程序。任意合法兼容额外视图下，实际24字节host参数和counter输入保持整个初始化I，并独立推出原Pre。`checked_extension_certificates` 在任意满足原Pre的I下，证明扩表统一Consistent/Complete的全称原Post，并构造同一个合法完成候选；完整观察域由成功构造结果生成，不需调用者假定存在。运行器、PTX、原Pre/Post及原22项约束均不修改。
+
+证明分三步。首先，`NativeRunFrameStates/Proof` 从实际程序分类任意Oracle ticket及全部分支：合法32位值走相同counter RMW，错误类型在两边同样停机；ticket既非0也非1时的no-job路径也保留。由原范围/对齐/不重叠条件证明任意有限步数的完整MachineState相同，没有额外的正确Oracle或访存域假设。通用 `NativeAtomicFrameRules` 只提供实际成功RMW的完整状态及两个facet保持，完整运行对应仍由本Kernel实际控制流推出。
+
+其次，扩表图保留全部额外Observer及其物理别名。实际程序写入来源、参数未写、退出/API完成cause和原noMixed均由事件推出。`NativeCounterFrameProof/NativeCounterOrderFrameProof` 使用同一CandidateConstraints见证的原coherence、RMWAtomicity、SC-per-location与ValueAgreement，推导两个ticket为0/1及counter最终值2；再由真实分支推出x=1、y=2，公共Observer读源/因果法则给出原Post。ticket结论不是Pre，也不是Oracle筛选条件。
+
+最后，存在性候选保留原实际Oracle/步数，counter的两个RMW分别读0/1并写1/2，原两个job分别写1/2。`NativeWitness*FrameProof` 对每个物理字节构造局部rank/co与真实读源，验证原SingleCopy/RMWAtomicity及全部其他内存法则；没有误用“每字节单写者”的见证。全部新增Observer字节来自实际最终写入或未写W0：即使allocation身份是0/1/2，三个4B单元范围之外的额外偏移也选择初始源。`NativeNonvacuityFrameProof` 验证原全部22项约束和同一候选的Complete。
+
+当前任意合法兼容有限扩表证书共覆盖两个独立Kernel；其他八个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
