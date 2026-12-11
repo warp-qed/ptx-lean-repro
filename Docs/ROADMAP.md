@@ -34,8 +34,8 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已连接 TwoThreadAdd 和 Elementwise 的原生入口：从原 Pre 推导范围/位宽/重叠检查并构造原布局，不再要求调用者直接提供这两个入口的 Layout 函数。其余 Kernel、任意分配表的 frame/重定位传递、真实驱动元数据与跨启动生命周期仍需完成；此项不等于完整原生接口认证。
 
-统一公开入口已在1676模块冻结基线完整返回0。当前1796模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
+统一公开入口已在1676模块冻结基线完整返回0。当前1797模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
 [global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。任意候选新鲜度仍待证明，不额外限定期望Oracle或改变内存保护。
 
-任意完成消费者的整个事件来源已连接真实任意有限轮询、共享读和退出。当前下一项实际依赖是弱描述符更新的读写分量表示：已有单事件字节图诊断显示，启用全部11项内存法则及 noMixed 仍允许自身写源。先核对并连接内部读写表示，避免把局部执行来源误当作任意候选新鲜度；该诊断不声称完整 Consistent 反例，亦不影响已验原 Kernel 证书。
+弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的全局 noMixed、untaint、预算和新鲜度仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。

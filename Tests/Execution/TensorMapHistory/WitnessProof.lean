@@ -19,7 +19,7 @@ def barrierLife : Nat → MBarrierLife
 alternative scheduler. Their actual event provenance and all protocol fields
 must still be proved in the single CandidateConstraints assembly. -/
 def barrierMatching : MBarrierMatching :=
-  ⟨fun object=>if object=barrierObject then [172,174,182,183,186] else [],
+  ⟨fun object=>if object=barrierObject then [173,175,183,184,187] else [],
    fun object index=>if object=barrierObject then barrierLife index else MBarrierLife.initial,
    fun _=>0⟩
 

@@ -13,11 +13,11 @@ def GraphReleaseInventory (graph : ExecutionGraph SymbolicByte) : Prop :=
 
 theorem producer_core_release_inventory (event : Event SymbolicByte) (member : event∈producerCore) :
     ReleaseInventory event := by
-  simp only [producerCore,producerEvents,producerReleased,producerUpdated,producerParameters,
+  simp only [producerCore,producerEvents,producerReleased,MachineState.TensorMapReplaceData.events,MachineState.TensorMapReplaceData.readOperation,MachineState.TensorMapReplaceData.writeOperation,producerUpdated,producerParameters,
     producerFirst,producerStart,parameterResult,MachineState.initial,MachineState.advance,
     MachineState.emitMemory,MachineState.write,List.mem_append,List.mem_cons,List.not_mem_nil,or_false,
     or_assoc] at member
-  rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+  rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [ReleaseInventory,Event.memory?,Event.releaseFence,Event.scFence,Event.hasRelease,
       MachineState.TensorMapReplaceData.operation]
 

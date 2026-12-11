@@ -16,7 +16,7 @@ S 可以是显式初始化来源。这里没有假设 payload 相等；取值保
 
 投影回操作编号时，WR 与 WW 边全部保留，包括自 RF、自 co。只去掉同一操作内部的 RW 边；否则一个从初始化读取并更新内存的正常 RMW，就会因内部 read→write 被误判为操作顺序自环。
 
-communication_iff_typed_facet_projection 在原 rf/co 端点类型约束下，证明该带类型投影与当前 communication 双向等价。communication_projection_omits_only_internal_read_write 进一步使用访存合法性，证明被隐藏的边属于原子/归约 RMW 或显式 tensorMapReplace 弱更新；malformed load/store 不能借此隐藏错误边。弱更新保留完整读写分量，但不获得 RMWAtomicity 或 Observation 的原子中转规则；满足相应 moral-strength 条件的 RMW 读取自己的写入仍由原 SC-per-location 排除。
+communication_iff_typed_facet_projection 在原 rf/co 端点类型约束下，证明该带类型投影与当前 communication 双向等价。communication_projection_omits_only_internal_read_write 进一步使用访存合法性，证明被隐藏的边属于原子/归约 RMW 或显式 tensorMapReplace 弱更新；malformed load/store 不能借此隐藏错误边。其中 tensorMapReplace 复合记录仅用于准备形状检查。解释器实际生成具有不同编号、phase 0/1 的完整128B弱 load/store；它们的 FR 边保留，不获得 RMWAtomicity 或 Observation 的原子中转规则；满足相应 moral-strength 条件的 RMW 读取自己的写入仍由原 SC-per-location 排除。
 
 实际访存合法性来自任意成功公共执行；CandidateConstraints.communication_facet_correspondence 直接用于同一已接受候选，无须 noMixedSizeRace、Kernel Pre 或新增协议假设。
 
@@ -38,7 +38,7 @@ CandidateConstraints.table20_communication_correspondence 从同一实际候选�
 
 ## 能说明什么
 
-本次检查说明分量到操作身份的投影只隐藏合法双分量操作内部 FR，并明确区分原子 RMW 与弱描述符更新，并说明在原法则成立的 morally-strong 范围内，red 的内部读取不会产生 Table20 分类之外的额外通信边。
+分量投影定理说明只隐藏合法双分量记录内部 FR；真实描述符更新使用两个独立操作编号，其源程序内部顺序和 FR 均保留。它与原子 RMW 分开处理，并说明在原法则成立的 morally-strong 范围内，red 的内部读取不会产生 Table20 分类之外的额外通信边。
 
 Table20 比较使用现有 SC 和 RMW 原子性，不能据此把原 SC 约束替换成更弱的 Table20-only 约束，也不是独立证明完整内存模型等价。对任意不满足这些法则的原始图，不声称可删除 red 内部通信。内存 moral-strength 中完整区间与物理位置/地址 proxy 联立条件已有[实际图比较](ALIAS_MEMORY_STRENGTH.md)；真实硬件布局、非 morally-strong 通信及跨 proxy/完整同步完成协议仍待审核。
 

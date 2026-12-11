@@ -10,10 +10,10 @@ def writeFacet (event : Event SymbolicByte) : Option (MemoryAccess SymbolicByte)
 
 theorem producer_write_facet (id : Nat) (access : MemoryAccess SymbolicByte)
     (selected : projectionAt writeFacet producerCore id=some access) :
-    id=4 ∧ access=descriptorAccess newMap := by
-  rcases id with  _ | ( _ | ( _ | ( _ | ( _ | ( _ | ( _ | ( _ | (restIndex)))))))) <;>
-    simp_all [projectionAt,writeFacet,Event.memory?,MachineState.TensorMapReplaceData.operation,
-      replacement,producerCore,producerEvents,producerReleased,producerUpdated,producerParameters,
+    id=5 ∧ access=descriptorAccess newMap := by
+  rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (restIndex))))))))) <;>
+    simp_all [projectionAt,writeFacet,Event.memory?,MachineState.TensorMapReplaceData.writeOperation,
+      replacement,producerCore,producerEvents,producerReleased,MachineState.TensorMapReplaceData.events,MachineState.TensorMapReplaceData.readOperation,MachineState.TensorMapReplaceData.writeOperation,producerUpdated,producerParameters,
     producerFirst,producerStart,parameterResult,MachineState.initial,MachineState.advance,
     MachineState.emitMemory,MachineState.write]
   exact selected.symm
@@ -34,9 +34,9 @@ theorem actual_write_facet (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (id : Nat) (access : MemoryAccess SymbolicByte)
     (selected : ((w.graph (.stream (history profile first second) memoryPlan)).memory? id).bind
       (fun operation=>operation.write)=some access) :
-    (id=4 ∧ access=descriptorAccess newMap) ∨
-      (id=179 ∧ access=sharedAccess ⟨0,by decide⟩ first) ∨
-      (id=181 ∧ access=sharedAccess ⟨1,by decide⟩ second) := by
+    (id=5 ∧ access=descriptorAccess newMap) ∨
+      (id=180 ∧ access=sharedAccess ⟨0,by decide⟩ first) ∨
+      (id=182 ∧ access=sharedAccess ⟨1,by decide⟩ second) := by
   have projected : projectionAt writeFacet
       (w.graph (.stream (history profile first second) memoryPlan)).events id=some access := by
     change ((w.graph (.stream (history profile first second) memoryPlan)).events[id]?.bind

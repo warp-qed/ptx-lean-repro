@@ -8,8 +8,8 @@ attribute [local irreducible] history
 theorem barrier_history_positions (object : PhysicalByte) (index id : Nat)
     (position : ExecutionGraph.mbarrierPosition barrierMatching object index id) :
     object=barrierObject ∧
-      ((index=0 ∧ id=172) ∨ (index=1 ∧ id=174) ∨ (index=2 ∧ id=182) ∨
-        (index=3 ∧ id=183) ∨ (index=4 ∧ id=186)) := by
+      ((index=0 ∧ id=173) ∨ (index=1 ∧ id=175) ∨ (index=2 ∧ id=183) ∨
+        (index=3 ∧ id=184) ∨ (index=4 ∧ id=187)) := by
   by_cases same : object=barrierObject
   · subst object
     rcases index with _ | (_ | (_ | (_ | (_ | index)))) <;>
@@ -109,7 +109,7 @@ theorem actual_control_protocol (w : ConsistencyWitness) (profile : MachineProfi
     rcases actual_control_inventory w profile first second id record actual with
         ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
       simp [initRecord,arriveRecord,completeRecord,waitRecord,invalidRecord] at operation
-    obtain ⟨rfl,positions⟩:=barrier_history_positions object index 174 position
+    obtain ⟨rfl,positions⟩:=barrier_history_positions object index 175 position
     have only : index=1 := by
       rcases positions with ⟨_,bad⟩ | ⟨same,_⟩ | ⟨_,bad⟩ | ⟨_,bad⟩ | ⟨_,bad⟩ <;> omega
     subst index

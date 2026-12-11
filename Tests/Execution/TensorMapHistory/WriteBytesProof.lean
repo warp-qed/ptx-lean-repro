@@ -51,32 +51,32 @@ theorem shared_physical_iff (profile : MachineProfile) (first second : BitVec 64
 theorem actual_write_bytes (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (id : Nat) (byte : PhysicalByte) (value : SymbolicByte)
     (written : (w.graph (.stream (history profile first second) memoryPlan)).toByteGraph.writes id byte value) :
-    (id=4 ∧ ∃ i : Fin 128,byte=⟨0,i.val⟩ ∧ value=.tensorMapFragment newMap i) ∨
-      (id=179 ∧ ∃ i : Fin 8,byte=⟨6,i.val⟩ ∧ value=integerBytes 8 first i) ∨
-      (id=181 ∧ ∃ i : Fin 8,byte=⟨6,8+i.val⟩ ∧ value=integerBytes 8 second i) := by
+    (id=5 ∧ ∃ i : Fin 128,byte=⟨0,i.val⟩ ∧ value=.tensorMapFragment newMap i) ∨
+      (id=180 ∧ ∃ i : Fin 8,byte=⟨6,i.val⟩ ∧ value=integerBytes 8 first i) ∨
+      (id=182 ∧ ∃ i : Fin 8,byte=⟨6,8+i.val⟩ ∧ value=integerBytes 8 second i) := by
   obtain ⟨op,selected,access,facet,physical⟩:=written
   change (w.graph (.stream (history profile first second) memoryPlan)).memory? id=some op at selected
   have inventory : ((w.graph (.stream (history profile first second) memoryPlan)).memory? id).bind
       (fun operation=>operation.write)=some access:=by rw [selected];exact facet
   rcases actual_write_facet w profile first second id access inventory with
     ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-  · have layout:=graph_producer_layout w profile first second ⟨4,by decide⟩
-    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 4=_ at layout
+  · have layout:=graph_producer_layout w profile first second ⟨5,by decide⟩
+    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 5=_ at layout
     change (descriptorAccess newMap).atPhysical
-      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 4) byte value at physical
+      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 5) byte value at physical
     rw [layout] at physical
     exact Or.inl ⟨rfl,(descriptor_physical_iff profile first second 0 0 newMap byte value).mp physical⟩
   · have layout:=graph_consumer_layout w profile first second ⟨11,by decide⟩
-    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 179=_ at layout
+    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 180=_ at layout
     change (sharedAccess ⟨0,by decide⟩ first).atPhysical
-      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 179) byte value at physical
+      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 180) byte value at physical
     rw [layout] at physical
     obtain ⟨i,located,payload⟩:=(shared_physical_iff profile first second ⟨0,by decide⟩ first byte value).mp physical
     exact Or.inr (Or.inl ⟨rfl,i,by simpa only [Fin.val_zero,Nat.mul_zero,Nat.zero_add] using located,payload⟩)
   · have layout:=graph_consumer_layout w profile first second ⟨13,by decide⟩
-    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 181=_ at layout
+    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 182=_ at layout
     change (sharedAccess ⟨1,by decide⟩ second).atPhysical
-      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 181) byte value at physical
+      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 182) byte value at physical
     rw [layout] at physical
     obtain ⟨i,located,payload⟩:=(shared_physical_iff profile first second ⟨1,by decide⟩ second byte value).mp physical
     exact Or.inr (Or.inr ⟨rfl,i,located,payload⟩)

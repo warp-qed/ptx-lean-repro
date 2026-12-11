@@ -112,7 +112,7 @@
     "Common/PTX/Semantics/RealConversion.lean": "1f84b22f818f9f2358b698128e6ea05f6aa2d2054edd55c97bc403ddca058908",
     "Common/PTX/Semantics/Shuffle.lean": "8dc308bc69311ae3792d749bff64e1939a4bf566030b14bcfdd2cd3c5cc17d0b",
     "Common/PTX/Semantics/SpecialRegisters.lean": "d46a5775b190874710e6d5d862100925bd0643f557c64074d1306851309f93ae",
-    "Common/PTX/Semantics/TensorMapReplace.lean": "0053ad88216e658620a62e257dbdef608d4a7fb4d504957dc162676644769202",
+    "Common/PTX/Semantics/TensorMapReplace.lean": "a2574c3a6a78ea0875986f8bb825f1fb3d4e8c0a88e5d41c746fdd45cca06a18",
     "Common/PTX/Semantics/Tma2D.lean": "deb893148c52264e4f35836afb3f68f87147f66bc8274f686849b6c700e51a1d",
     "Common/PTX/Semantics/VectorMemory.lean": "2b5074dccae3cd0eb5d5c6ae31dc6f69e73e65f874d6d094b34763aef86ecce4",
     "Common/PTX/Semantics/WgmmaMachine.lean": "2ce7b9234917b9a4d141a4e74f8b41e87743319bc8b6fb12b12f67aa2e57895a",
@@ -129,6 +129,6 @@
     "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean": "bc7e6d1ff8836d98eed9f4920cfd3f33aa4cfabca8afd66dfe65ceaa6a7efbfe",
     "Common/Proof/Correspondence/ShuffleSpecification.lean": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd"
   },
-  "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
-  "current_source_check": "Current1796-module full project axiom Audit,exact-source reuse plus affected compilation;24 actual parser/export/Lean fixtures and17 checker diagnostics reused only after checking their full project import closure and unchanged fixture/exporter sources. Original10 Kernel PTX/Pre/Post and MoE preserved;merged CUTLASS BUG0024 retained. ANY complete actual consumer has an ENTIRE operational source-event normal form,including arbitrary finite failed polling and first success. A single-event byte-graph diagnostic using actual weak descriptor replacement and actual input image satisfies all11 enabled memory laws plus noMixed while selecting own-write RF and differing from initialization. This is NOT a full Consistent counterexample. Internal non-atomic read/write representation requires review before arbitrary-candidate freshness. No runtime,22fields,original Pre/Post or async semantics changed in this phase. Current whole-entry cold replay,native opaque encoding,full paper/ISA and hardware certification NOT established."
+  "checked_at_utc": "2026-12-11T17:15:12.967945+00:00",
+  "current_source_check": "Current1797-module full project axiom Audit plus24 actual source-export/Lean decoder fixtures and checker diagnostics FRESHLY replayed after the SAME source-exact Audit. Common weak tensor-map replacement emits distinct full128B weak load/store events with source phases0/1,one Oracle query and no atomic guarantee. Actual producer/consumer operational source proofs,real publication,all existing protocols and SAME22/source/resource/input Consistent+Complete joint nonvacuity migrated. Actual original10 Kernel universal correctness,per-Pre SAME-candidate joint nonvacuity,PreSAT,MoE and native entry certificates checked under this changed common runtime;their PTX/Pre/Post unchanged. Actual old-object read rejects the later write source under original CandidateConstraints and original noMixed applicability;arbitrary-candidate noMixed/untaint/budget/freshness NOT established. Merged CUTLASS BUG0024 preserved. Positive artifact reuse requires exact transitive source identity. Not current whole-entry cold replay,native opaque encoding,full paper/ISA or hardware certification."
 }

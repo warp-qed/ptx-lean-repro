@@ -8,13 +8,13 @@ attribute [local irreducible] history
 theorem actual_descriptor_writes (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (i : Fin 128) :
     (w.graph (.stream (history profile first second) memoryPlan)).toByteGraph.writes
-      4 ⟨0,i.val⟩ (.tensorMapFragment newMap i) := by
-  refine ⟨(replacement oldMap).operation (thread 0),?_,descriptorAccess newMap,rfl,?_⟩
-  · change (w.graph (.stream (history profile first second) memoryPlan)).memory? 4=_
+      5 ⟨0,i.val⟩ (.tensorMapFragment newMap i) := by
+  refine ⟨(replacement oldMap).writeOperation (thread 0),?_,descriptorAccess newMap,rfl,?_⟩
+  · change (w.graph (.stream (history profile first second) memoryPlan)).memory? 5=_
     simp only [ExecutionGraph.memory?,actual_update_event,updateEvent,Event.memory?,Option.bind_some]
   · change (descriptorAccess newMap).atPhysical
-      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 4) _ _
-    rw [graph_producer_layout w profile first second ⟨4,by decide⟩]
+      ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 5) _ _
+    rw [graph_producer_layout w profile first second ⟨5,by decide⟩]
     exact (descriptor_physical_iff profile first second 0 0 newMap _ _).mpr ⟨i,rfl,rfl⟩
 
 def wordAt (first second : BitVec 64) (slot : Fin 2) : BitVec 64 :=
@@ -23,9 +23,9 @@ def wordAt (first second : BitVec 64) (slot : Fin 2) : BitVec 64 :=
 theorem actual_shared_writes (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (slot : Fin 2) (i : Fin 8) :
     (w.graph (.stream (history profile first second) memoryPlan)).toByteGraph.writes
-      (179+2*slot.val) ⟨6,8*slot.val+i.val⟩ (integerBytes 8 (wordAt first second slot) i) := by
+      (180+2*slot.val) ⟨6,8*slot.val+i.val⟩ (integerBytes 8 (wordAt first second slot) i) := by
   fin_cases slot
-  · have found : (w.graph (.stream (history profile first second) memoryPlan)).event? 179=
+  · have found : (w.graph (.stream (history profile first second) memoryPlan)).event? 180=
         some ⟨.asynchronous (thread 1) 6 0 2,
           .memory ⟨.gpuThread (thread 1),.store,⟨.weak,none,.async⟩,none,
             some (sharedAccess ⟨0,by decide⟩ first)⟩⟩:=by
@@ -34,15 +34,15 @@ theorem actual_shared_writes (w : ConsistencyWitness) (profile : MachineProfile)
       rfl
     refine ⟨⟨.gpuThread (thread 1),.store,⟨.weak,none,.async⟩,none,
       some (sharedAccess ⟨0,by decide⟩ first)⟩,?_,sharedAccess ⟨0,by decide⟩ first,rfl,?_⟩
-    · change (w.graph (.stream (history profile first second) memoryPlan)).memory? 179=_
+    · change (w.graph (.stream (history profile first second) memoryPlan)).memory? 180=_
       simp only [ExecutionGraph.memory?,found,Event.memory?,Option.bind_some]
     · have layout:=graph_consumer_layout w profile first second ⟨11,by decide⟩
-      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 179=_ at layout
+      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 180=_ at layout
       change (sharedAccess ⟨0,by decide⟩ first).atPhysical
-        ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 179) _ _
+        ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 180) _ _
       rw [layout]
       exact (shared_physical_iff profile first second ⟨0,by decide⟩ first _ _).mpr ⟨i,rfl,rfl⟩
-  · have found : (w.graph (.stream (history profile first second) memoryPlan)).event? 181=
+  · have found : (w.graph (.stream (history profile first second) memoryPlan)).event? 182=
         some ⟨.asynchronous (thread 1) 6 0 4,
           .memory ⟨.gpuThread (thread 1),.store,⟨.weak,none,.async⟩,none,
             some (sharedAccess ⟨1,by decide⟩ second)⟩⟩:=by
@@ -51,12 +51,12 @@ theorem actual_shared_writes (w : ConsistencyWitness) (profile : MachineProfile)
       rfl
     refine ⟨⟨.gpuThread (thread 1),.store,⟨.weak,none,.async⟩,none,
       some (sharedAccess ⟨1,by decide⟩ second)⟩,?_,sharedAccess ⟨1,by decide⟩ second,rfl,?_⟩
-    · change (w.graph (.stream (history profile first second) memoryPlan)).memory? 181=_
+    · change (w.graph (.stream (history profile first second) memoryPlan)).memory? 182=_
       simp only [ExecutionGraph.memory?,found,Event.memory?,Option.bind_some]
     · have layout:=graph_consumer_layout w profile first second ⟨13,by decide⟩
-      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 181=_ at layout
+      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 182=_ at layout
       change (sharedAccess ⟨1,by decide⟩ second).atPhysical
-        ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 181) _ _
+        ((w.graph (.stream (history profile first second) memoryPlan)).layoutAt 182) _ _
       rw [layout]
       exact (shared_physical_iff profile first second ⟨1,by decide⟩ second _ _).mpr ⟨i,rfl,rfl⟩
 

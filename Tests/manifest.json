@@ -9,6 +9,12 @@
       "scope": "Actual two-source common producer/consumer history;the SAME full22 witness,SourceAdmitted sevenfields,actual input framing,terminal alignment,universal guarded TMA source capability and Consistent+Complete for arbitrary two64bit inputs. Ordinary descriptor reads retain Oracle/rf/co/proxy constraints. Does not prove arbitrarycandidate freshness,hardware/native opaque encoding or complete papercoverage."
     },
     {
+      "kind": "Forbidden",
+      "source": "Tests/Execution/TensorMapHistory/PublicationProof.lean",
+      "theorem": "actual_update_rejects_later_write",
+      "scope": "Actual source update read4/write5 in SAME generated common history:original CandidateConstraints and original noMixed memory-law applicability imply rejection of the later write as old-object RF source for EVERY descriptor byte. All source/address/payload endpoints derived. Does not assert arbitrary complete candidates are noMixed or prove descriptor freshness."
+    },
+    {
       "kind": "Regression",
       "source": "Tests/Execution/TensorMapHistory/ConsumerCandidateSourceProof.lean",
       "theorem": "completed_consumer_candidate_source",
@@ -18,7 +24,7 @@
       "kind": "Boundary",
       "source": "Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean",
       "theorem": "actual_initial_image_boundary",
-      "scope": "Single-operation byte projection of actual weak replacement and fixture input image. All11 enabled memory laws and noMixed permit own-write RF with an actual read fragment different from initialization. NOT a full CandidateConstraints or Consistent execution counterexample;diagnoses an obligation in the internal non-atomic read/write representation."
+      "scope": "Collapsed preparation-shape byte projection and actual fixture input image:all11 enabled memory laws plus noMixed permit self-source and a read fragment different from initialization. NOT the interpreter-generated distinct read/write events or a full Consistent counterexample. Retained representation boundary."
     },
     {
       "kind": "Regression",

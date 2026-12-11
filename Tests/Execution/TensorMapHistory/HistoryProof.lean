@@ -70,20 +70,20 @@ theorem history_actual_handoffs (profile : MachineProfile) (first second : BitVe
     (history profile first second).DirectHandoffs := ⟨rfl,rfl,True.intro⟩
 
 theorem producer_candidate_event_count (profile : MachineProfile) (initial : InitialMemory)
-    (old : TensorMap2D) : (producerCandidate profile initial old).events.length=6 := by
+    (old : TensorMap2D) : (producerCandidate profile initial old).events.length=7 := by
   change ((geometry 0).threadCoords.flatMap (fun t : ThreadCoord (geometry 0)=>
-    (MachineState.run producerProgram (geometry 0) t profile (memory 0) (producerOracle old) 5).events)).length=6
+    (MachineState.run producerProgram (geometry 0) t profile (memory 0) (producerOracle old) 5).events)).length=7
   rw [show (geometry 0).threadCoords=[coord 0] from rfl]
   simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil]
-  change (MachineState.run producerProgram (geometry 0) (coord 0) profile (memory 0) (producerOracle old) 5).events.length=6
+  change (MachineState.run producerProgram (geometry 0) (coord 0) profile (memory 0) (producerOracle old) 5).events.length=7
   rw [MachineState.run,producer_run_released]
   rfl
 
 theorem producer_observed_event_count (profile : MachineProfile) (first second : BitVec 64) :
-    (producerObserved profile first second).events.length=168 := by
+    (producerObserved profile first second).events.length=169 := by
   simp only [ObservedExecution.events,ObservedExecution.observerEvents,List.length_append,
     List.length_cons,List.length_nil,List.length_map]
-  change 1+(producerCandidate profile ((producerStage profile).input (inputImage first second)) oldMap).events.length+1+globalSites.length=168
+  change 1+(producerCandidate profile ((producerStage profile).input (inputImage first second)) oldMap).events.length+1+globalSites.length=169
   rw [producer_candidate_event_count]
   rfl
 
@@ -91,7 +91,7 @@ theorem producer_observed_event_count (profile : MachineProfile) (first second :
 provides control synchronization only;it does not assert a proxy refresh or
 accept the as-yet unchecked stream candidate. -/
 theorem history_actual_api (profile : MachineProfile) (first second : BitVec 64) :
-    (history profile first second).apiSW 7 168 := by
+    (history profile first second).apiSW 8 169 := by
   have edge:=SequentialTrace.api_at_adjacent_snapshots (history profile first second) 0
     ⟨(producerStage profile).launch (inputImage first second),producerObserved profile first second⟩
     ⟨(consumerStage profile).launch (producerObserved profile first second).observe,

@@ -11,7 +11,7 @@ theorem consumer_observed_event_count (profile : MachineProfile) (first second :
 attribute [local irreducible] history
 
 theorem graph_producer_layout (w : ConsistencyWitness) (profile : MachineProfile)
-    (first second : BitVec 64) (id : Fin 168) :
+    (first second : BitVec 64) (id : Fin 169) :
     (w.graph (.stream (history profile first second) memoryPlan)).layoutAt id.val=
       memoryPlan.layout (history profile first second) 0 (memory 0).layout := by
   let snapshot : SequentialSnapshot:=
@@ -28,7 +28,7 @@ theorem graph_producer_layout (w : ConsistencyWitness) (profile : MachineProfile
 
 theorem graph_consumer_layout (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (id : Fin 181) :
-    (w.graph (.stream (history profile first second) memoryPlan)).layoutAt (168+id.val)=
+    (w.graph (.stream (history profile first second) memoryPlan)).layoutAt (169+id.val)=
       memoryPlan.layout (history profile first second) 1 (memory 1).layout := by
   let snapshot : SequentialSnapshot:=
     ⟨(consumerStage profile).launch (producerObserved profile first second).observe,
@@ -41,7 +41,7 @@ theorem graph_consumer_layout (w : ConsistencyWitness) (profile : MachineProfile
   change (history profile first second).locate
     ((history profile first second).offset 1+id.val)=some located at found
   rw [history_second_offset] at found
-  exact memoryPlan.graph_layoutAt (history profile first second) w.rf w.co w.sc (168+id.val) located found
+  exact memoryPlan.graph_layoutAt (history profile first second) w.rf w.co w.sc (169+id.val) located found
 
 theorem descriptor_address_preserved (profile : MachineProfile) (first second : BitVec 64)
     (stage grid : Nat) (i : Fin 128) :

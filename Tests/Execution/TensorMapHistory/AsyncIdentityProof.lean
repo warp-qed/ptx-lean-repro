@@ -14,7 +14,7 @@ theorem actual_async_origins (w : ConsistencyWitness) (profile : MachineProfile)
 
 theorem actual_descriptor_issue_record (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) :
-    (w.graph (.stream (history profile first second) memoryPlan)).asyncIssue? 176=
+    (w.graph (.stream (history profile first second) memoryPlan)).asyncIssue? 177=
       some (⟨thread 1,6,1,0⟩,descriptorIssueRecord) := by
   simp only [ExecutionGraph.asyncIssue?,actual_descriptor_issue_event,descriptorIssueEvent]
 
@@ -40,9 +40,9 @@ theorem actual_async_identity_rules (w : ConsistencyWitness) (profile : MachineP
     rw [actual_async_origins] at projected
     simp only [consumerAsyncOrigins,List.mem_cons,List.not_mem_nil,or_false] at projected
     rcases projected with located | located | located | located | located | located
-    · exact ⟨176,⟨⟨thread 1,6,1,0⟩,descriptorIssueRecord,event,
+    · exact ⟨177,⟨⟨thread 1,6,1,0⟩,descriptorIssueRecord,event,
         actual_descriptor_issue_record w profile first second,selected,by rw [located];rfl⟩⟩
-    all_goals exact ⟨175,⟨⟨thread 1,6,0,0⟩,dataIssueRecord,event,
+    all_goals exact ⟨176,⟨⟨thread 1,6,0,0⟩,dataIssueRecord,event,
       actual_data_issue_record w profile first second,selected,by rw [located];rfl⟩⟩
 
 #print axioms actual_async_identity_rules

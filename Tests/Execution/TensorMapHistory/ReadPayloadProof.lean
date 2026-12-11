@@ -6,7 +6,7 @@ attribute [local irreducible] history
 
 theorem actual_history_length (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) :
-    (w.graph (.stream (history profile first second) memoryPlan)).events.length=349 := by
+    (w.graph (.stream (history profile first second) memoryPlan)).events.length=350 := by
   rw [actual_history_events]
   simp only [List.length_append,producer_core_length,consumer_core_length,
     producer_observers_length,consumer_observers_length]
@@ -21,12 +21,12 @@ theorem actual_observer_physical (w : ConsistencyWitness) (profile : MachineProf
     byte=site.physical ∧ value=proposedOutput first second site.physical := by
   have bound:=(List.getElem?_eq_some_iff.mp found).1
   rw [actual_history_length] at bound
-  by_cases producer : id<168
+  by_cases producer : id<169
   · rw [graph_producer_layout w profile first second ⟨id,producer⟩] at physical
     exact (observer_physical_iff profile first second 0 0 site member _ byte value).mp physical
-  · have layout:=graph_consumer_layout w profile first second ⟨id-168,by omega⟩
-    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt (168+(id-168))=_ at layout
-    have index : 168+(id-168)=id:=by omega
+  · have layout:=graph_consumer_layout w profile first second ⟨id-169,by omega⟩
+    change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt (169+(id-169))=_ at layout
+    have index : 169+(id-169)=id:=by omega
     rw [index] at layout
     rw [layout] at physical
     exact (observer_physical_iff profile first second 1 1 site member _ byte value).mp physical
@@ -60,35 +60,35 @@ theorem history_read_payload (profile : MachineProfile) (first second : BitVec 6
       obtain ⟨i,rfl,rfl⟩:=(descriptor_physical_iff profile first second 0 0 oldMap byte value).mp physical
       exact old_descriptor_source_fact profile first second i
     · have layout:=graph_consumer_layout w profile first second ⟨2,by decide⟩
-      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 170=_ at layout
+      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 171=_ at layout
       rw [layout] at physical
       obtain ⟨i,rfl,rfl⟩:=(parameter_physical_iff profile first second ⟨1,by decide⟩ ⟨0,by decide⟩ byte value).mp physical
-      exact parameter_source_fact profile first second 170 ⟨1,by decide⟩ ⟨0,by decide⟩ i
+      exact parameter_source_fact profile first second 171 ⟨1,by decide⟩ ⟨0,by decide⟩ i
     · have layout:=graph_consumer_layout w profile first second ⟨9,by decide⟩
-      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 177=_ at layout
-      rw [layout] at physical
-      obtain ⟨i,rfl,rfl⟩:=(descriptor_physical_iff profile first second 1 1 newMap byte value).mp physical
-      exact new_descriptor_source_fact profile first second 177 (by decide) i
-    · have layout:=graph_consumer_layout w profile first second ⟨10,by decide⟩
       change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 178=_ at layout
       rw [layout] at physical
+      obtain ⟨i,rfl,rfl⟩:=(descriptor_physical_iff profile first second 1 1 newMap byte value).mp physical
+      exact new_descriptor_source_fact profile first second 178 (by decide) i
+    · have layout:=graph_consumer_layout w profile first second ⟨10,by decide⟩
+      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 179=_ at layout
+      rw [layout] at physical
       obtain ⟨i,rfl,rfl⟩:=(source_physical_iff profile first second ⟨0,by decide⟩ first byte value).mp physical
-      exact tensor_source_fact profile first second 178 ⟨0,by decide⟩ i
+      exact tensor_source_fact profile first second 179 ⟨0,by decide⟩ i
     · have layout:=graph_consumer_layout w profile first second ⟨12,by decide⟩
-      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 180=_ at layout
+      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 181=_ at layout
       rw [layout] at physical
       obtain ⟨i,rfl,rfl⟩:=(source_physical_iff profile first second ⟨1,by decide⟩ second byte value).mp physical
-      exact tensor_source_fact profile first second 180 ⟨1,by decide⟩ i
+      exact tensor_source_fact profile first second 181 ⟨1,by decide⟩ i
     · have layout:=graph_consumer_layout w profile first second ⟨16,by decide⟩
-      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 184=_ at layout
-      rw [layout] at physical
-      obtain ⟨i,rfl,rfl⟩:=(shared_physical_iff profile first second ⟨0,by decide⟩ first byte value).mp physical
-      exact shared_source_fact profile first second 184 ⟨0,by decide⟩ (by decide) i
-    · have layout:=graph_consumer_layout w profile first second ⟨17,by decide⟩
       change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 185=_ at layout
       rw [layout] at physical
+      obtain ⟨i,rfl,rfl⟩:=(shared_physical_iff profile first second ⟨0,by decide⟩ first byte value).mp physical
+      exact shared_source_fact profile first second 185 ⟨0,by decide⟩ (by decide) i
+    · have layout:=graph_consumer_layout w profile first second ⟨17,by decide⟩
+      change (w.graph (.stream (history profile first second) memoryPlan)).layoutAt 186=_ at layout
+      rw [layout] at physical
       obtain ⟨i,rfl,rfl⟩:=(shared_physical_iff profile first second ⟨1,by decide⟩ second byte value).mp physical
-      exact shared_source_fact profile first second 185 ⟨1,by decide⟩ (by decide) i
+      exact shared_source_fact profile first second 186 ⟨1,by decide⟩ (by decide) i
   · obtain ⟨site,member,lower,rfl⟩:=observed
     cases found : (w.graph (.stream (history profile first second) memoryPlan)).event? read with
     | none=>simp [ExecutionGraph.memory?,found] at selected

@@ -86,7 +86,7 @@ theorem evalTensorMapReplace_data_provenance (s next : MachineState) (geometry :
     (spec : TensorMapReplaceInstruction)
     (success : s.evalTensorMapReplace geometry thread environment oracle spec=.ok next) :
     ∃ data : TensorMapReplaceData, data.Valid s geometry thread environment oracle spec ∧
-      next={ (s.emitMemory geometry thread (data.operation (geometry.threadId thread))).advance
+      next={ ({s with events:=s.events++data.events (geometry.threadId thread) s.instruction}).advance
         with query:=s.query+1 } := by
   unfold evalTensorMapReplace at success
   obtain ⟨data,prepared,success⟩:=replace_bind_success _ _ _ success
@@ -143,7 +143,7 @@ theorem TensorMapReplaceData.Valid.payloads (data : TensorMapReplaceData) (s : M
       (data.operation (geometry.threadId thread)) valid.wellFormed data.read data.write rfl rfl
 
 /-- Fixed state is preserved; exactly one ordinary-memory query and one
-dynamic instruction are consumed, and one real memory event is appended. -/
+dynamic instruction are consumed, and two ordered weak memory facets are appended. -/
 theorem evalTensorMapReplace_frame (s next : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
     (spec : TensorMapReplaceInstruction)
@@ -152,8 +152,7 @@ theorem evalTensorMapReplace_frame (s next : MachineState) (geometry : LaunchGeo
     next.registers=s.registers ∧ next.integer16Backing=s.integer16Backing ∧
     next.status=s.status ∧ ∃ data : TensorMapReplaceData,
       data.Valid s geometry thread environment oracle spec ∧
-      next.events=s.events++[⟨.program ⟨geometry.threadId thread,s.instruction,0,0⟩,
-        .memory (data.operation (geometry.threadId thread))⟩] := by
+      next.events=s.events++data.events (geometry.threadId thread) s.instruction := by
   obtain ⟨data,valid,rfl⟩:=evalTensorMapReplace_data_provenance s next geometry thread
     environment oracle spec success
   exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,data,valid,rfl⟩

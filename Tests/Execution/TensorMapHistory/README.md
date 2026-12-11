@@ -14,14 +14,14 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 | `SourceProof.lean` | 完整模块解码结果与实际公共程序相等，及公共指令接纳。 |
 | `ParameterProof.lean` | 参数原始字节、解码结果、地址有效性和零 Oracle 查询。 |
 | `AccessProof.lean` | 描述符、共享字及 mbarrier 的完整足迹、分配与不同对齐要求。 |
-| `ProducerProof.lean` | 两次实际参数加载、128B非原子更新、实际 release 和退出。 |
+| `ProducerProof.lean` | 两次实际参数加载、完整128B弱读、后续完整128B弱写、实际 release 和退出。 |
 | `ProducerUnknownMapSourceProof.lean`、`ProducerCandidateSourceProof.lean` | 对任意 Oracle 和任意完整生产者候选，提取真实未知旧描述符，并把全部线程最终状态和事件归约到该描述符的实际五步运行；不先假定旧描述符等于初始化值。 |
 | `ConsumerControlProof.lean` | 参数加载、范围 acquire、barrier 初始化、async fence 和16B期待计数。 |
 | `ConsumerUnknownMapSourceProof.lean` | 对任意 Oracle 和任意已退出有限运行，证明实际描述符读取出现在完整线程事件中，并从公共 guard 推导未知描述符有效性；不预先固定 map、元素数、数据值或等待轮数，不据此宣称新鲜度。 |
 | `ConsumerUnknownMapDataSourceProof.lean` | 从任意成功 TMA 调用推出源码中的零坐标、共享基址和 barrier，保留未知 map/数据/元素数；对任意完成运行，将真实描述符读取与真实 complete-tx 的字节数绑定到同一个未知 map。 |
 | `ConsumerPollingStepSourceProof.lean`、`ConsumerPollingSourceProof.lean` | 从真实 wait/分支求值提取任意有限次失败轮询和第一次成功；完成性用于排除永远留在循环的有限候选，没有假定第一轮成功或给等待设定上限。 |
 | `ConsumerCandidatePollingSourceProof.lean`、`ConsumerTailSourceProof.lean`、`ConsumerCandidateSourceProof.lean` | 同一个任意完整候选的 TMA 前缀、真实轮询、两次共享加载、失效和退出连接为整个事件列表；未知 map、TMA 数据效果、读值及轮询次数均保留，未预设传输16B或新鲜度。 |
-| `ReplacementSelfSourceProof.lean` | 使用实际弱更新操作及原输入映像的单事件字节图，证明全部11项内存法则和 noMixed 仍允许自身写入作为读源，且读字节可不同于初始化。它是读取分量表示的边界诊断，不是完整 CandidateConstraints/Consistent 执行反例。 |
+| `ReplacementSelfSourceProof.lean` | 使用整对象准备形状及原输入映像的压缩单事件字节图，证明全部11项内存法则和 noMixed 仍允许自身写入作为读源，且读字节可不同于初始化。它是读取分量表示的边界诊断，不是解释器生成的双事件执行，也不是完整 CandidateConstraints/Consistent 执行反例。 |
 | `ConsumerDataProof.lean` | TMA 的独立描述符读取与两个数据读取/共享写入事件。 |
 | `ConsumerFinishProof.lean` | 实际等待、共享加载与 barrier 失效。 |
 | `ExecutionProof.lean` | 从实际公共 run 逐步连接到退出、两个结果寄存器和查询计数。 |
@@ -34,7 +34,7 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 | `LayoutProof.lean` | 每个历史事件的原启动地址图及其公共分配映射；描述符128字节保持物理身份。 |
 | `PublicationEventProof.lean` | 更新、release/acquire、实际启动边界与异步描述符代理的真实身份。 |
 | `PublicationBaseProof.lean` | 从原始公共 base 规则连接 release→API→acquire→实际异步读取。 |
-| `PublicationProof.lean` | 在公共最终 cause 中逐字节连接128B描述符的实际发布路径；不把该路径直接冒充完整一致性或无条件新鲜度证明。 |
+| `PublicationProof.lean` | 在公共最终 cause 中逐字节连接128B描述符的实际发布路径；将旧对象读取逐字节连接原因果读源排除定理，明确保留原 noMixed 适用条件，不冒充无条件新鲜度证明。 |
 | `HistoryProof.lean` | 提出两个实际执行的共同历史候选，连接真实观察交接、Complete 与相邻启动 API 边；22项总证明见 ComponentProof，最终接纳见 ConsistencyProof。 |
 | `HistoryDomainProof.lean` | 后续共同历史所需的160个实际全局观察站点，证明覆盖全部已分配全局字节且不重复；不是新的 Observer 语义或一致性见证。 |
 | `CandidateProof.lean` | 公共 ExecutionCandidate 的每个已启动线程均已退出；完整 Consistent 由后续 ConsistencyProof 组装。 |
@@ -71,6 +71,6 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 `completed_consumer_candidate_source` 已覆盖同一任意完整消费者的整个事件列表，包含任意有限次失败等待；它只证明执行来源，不选择 `rf/co`，也不证明未知描述符与初始化或生产者结果相同。
 
-`ReplacementSelfSource.actual_initial_image_boundary` 进一步表明：把弱描述符更新的读取和写入压在同一个事件编号下时，仅靠当前11项内存法则不能推出旧描述符来自 W0。该单事件图满足 noMixed，选择 `rf(byte, event 0, 0)`，且至少一个实际描述符读字节不同于原初始化。现有 SC-per-location 自身读源排除定理要求 `strong(0,0)`；弱操作没有作用域，严格程序序也不含 `(0,0)`，因而不能直接应用。
+`ReplacementSelfSource.actual_initial_image_boundary` 说明不能将弱读写的准备形状压成一个执行编号。公共解释器生成两个完整128B弱访问，slot/phase 分别为0/0和1/1，保持同一指令及一次 query；不增加原子性。实际共同历史保留160个全局观察字节/启动，完整 mbarrier 协议、定向发布和全部22项约束均使用同一双事件执行。
 
-此结论没有构造完整共同历史的反例，也不推翻已验的联合非空洞性或原10个 Kernel 证书。下一步须核对非原子读写分量的内部表示与规范，再接入公共执行及已有证明；不得通过加入期望 Oracle、加强 Pre、添加原子保证或取消 mixed-size/taint 保护来绕过这一义务。完成该核对前，不应宣称任意候选的新鲜度已成立。
+`PublicationProof.actual_update_rejects_later_write` 从实际事件、实际地址和原 CandidateConstraints 推导逐字节读源排除，保留原 noMixed 适用保护。任意候选的全局 noMixed、untaint、传输预算及描述符新鲜度仍待从源执行和协议推导；没有加入期望 Oracle 或加强原 Kernel Pre。

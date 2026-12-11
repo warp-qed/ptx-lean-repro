@@ -7,7 +7,7 @@ attribute [local irreducible] history
 
 def point (grid instruction slot : Nat) : ProgramPoint := ⟨thread grid,instruction,slot,0⟩
 def producerPoints : List ProgramPoint :=
-  [point 0 0 0,point 0 1 0,point 0 2 0,point 0 3 0,point 0 4 0,point 0 5 0]
+  [point 0 0 0,point 0 1 0,point 0 2 0,point 0 3 0,⟨thread 0,3,1,1⟩,point 0 4 0,point 0 5 0]
 def consumerPoints : List ProgramPoint :=
   [point 1 0 0,point 1 1 0,point 1 2 0,point 1 3 0,point 1 4 0,point 1 5 0,
    point 1 6 0,point 1 6 1,point 1 7 0,point 1 9 0,point 1 10 0,point 1 11 0,point 1 12 0]

@@ -11,7 +11,7 @@ def consumerCore (first second : BitVec 64) : List (Event SymbolicByte) :=
   [⟨.boundary (geometry 1).launch,.boundary .kernelStart⟩]++consumerEvents first second++
     [⟨.boundary (geometry 1).launch,.boundary .kernelEnd⟩]
 
-theorem producer_core_length : producerCore.length=8 := rfl
+theorem producer_core_length : producerCore.length=9 := rfl
 theorem consumer_core_length (first second : BitVec 64) : (consumerCore first second).length=21 := rfl
 
 theorem actual_history_events (w : ConsistencyWitness) (profile : MachineProfile)
@@ -61,9 +61,9 @@ theorem consumer_observers_length (profile : MachineProfile) (first second : Bit
 theorem actual_control_lookup (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (index : Nat) :
     (w.graph (.stream (history profile first second) memoryPlan)).mbarrier? index=
-      if index<8 then controlAt producerCore index
-      else if index-8<160 then none
-      else if index-8-160<21 then controlAt (consumerCore first second) (index-8-160)
+      if index<9 then controlAt producerCore index
+      else if index-9<160 then none
+      else if index-9-160<21 then controlAt (consumerCore first second) (index-9-160)
       else none := by
   have projected : (w.graph (.stream (history profile first second) memoryPlan)).mbarrier? index=
       controlAt (w.graph (.stream (history profile first second) memoryPlan)).events index := by
@@ -84,8 +84,8 @@ def waitRecord : MBarrierRecord := ⟨barrierAddress,.acquire,.cta,.wait ⟨.pri
 def invalidRecord : MBarrierRecord := ⟨barrierAddress,.relaxed,.cta,.invalidate⟩
 
 theorem producer_controls_absent (index : Nat) : controlAt producerCore index=none := by
-  rcases index with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (restIndex)))))))) <;>
-    simp [controlAt,controlOf,producerCore,producerEvents,producerReleased,producerUpdated,
+  rcases index with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (restIndex))))))))) <;>
+    simp [MachineState.TensorMapReplaceData.events,MachineState.TensorMapReplaceData.readOperation,MachineState.TensorMapReplaceData.writeOperation,controlAt,controlOf,producerCore,producerEvents,producerReleased,producerUpdated,
       producerParameters,producerFirst,producerStart,parameterResult,MachineState.initial,
       MachineState.advance,MachineState.emitMemory,MachineState.write]
 
@@ -108,9 +108,9 @@ including the asynchronous complete-tx and the explicit invalidation. -/
 theorem actual_control_inventory (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (index : Nat) (record : MBarrierRecord)
     (actual : (w.graph (.stream (history profile first second) memoryPlan)).mbarrier? index=some record) :
-    (index=172 ∧ record=initRecord) ∨ (index=174 ∧ record=arriveRecord) ∨
-      (index=182 ∧ record=completeRecord) ∨ (index=183 ∧ record=waitRecord) ∨
-      (index=186 ∧ record=invalidRecord) := by
+    (index=173 ∧ record=initRecord) ∨ (index=175 ∧ record=arriveRecord) ∨
+      (index=183 ∧ record=completeRecord) ∨ (index=184 ∧ record=waitRecord) ∨
+      (index=187 ∧ record=invalidRecord) := by
   rw [actual_control_lookup] at actual
   split at actual
   · rw [producer_controls_absent] at actual

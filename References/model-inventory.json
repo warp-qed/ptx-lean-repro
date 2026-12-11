@@ -2736,7 +2736,7 @@
       "imports": [
         "Common.PTX.Base.FixedTensorMapInput"
       ],
-      "source_sha256": "0053ad88216e658620a62e257dbdef608d4a7fb4d504957dc162676644769202",
+      "source_sha256": "a2574c3a6a78ea0875986f8bb825f1fb3d4e8c0a88e5d41c746fdd45cca06a18",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2875,6 +2875,7 @@
       "module": "Common.Proof",
       "path": "Common/Proof.lean",
       "imports": [
+        "Common.Proof.Execution.State.TensorMapReplaceFacetRules",
         "Common.PTX",
         "Common.Proof.Execution.State.Observer",
         "Common.Proof.Execution.Memory.MemorySpaceRules",
@@ -2911,7 +2912,7 @@
         "Common.Proof.Execution.Trace.UniformEventLookupRules",
         "Common.Proof.Execution.Memory.OrdinaryInputRules"
       ],
-      "source_sha256": "9547773f2977030d55ed9be14666023dd038a9299b4fd1804d48cb3811f24b4f",
+      "source_sha256": "c50d5f0fbb27daa35e88a59a40906b4db73c22f60ec6ae33ef7fbf1b0c8207f3",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5044,7 +5045,7 @@
         "Common.PTX.Semantics.TensorMapReplace",
         "Common.Proof.Execution.Memory.MemoryAccessRules"
       ],
-      "source_sha256": "b0857a1c0cb9ef11862c29bdb865840070ef523cdbd10df0ce157e9836b001c1",
+      "source_sha256": "5c70af662c0980abcb2264810b599d5cb39249590d39cee016eb99d4a5b33562",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5057,7 +5058,18 @@
         "Common.Proof.Execution.State.EventLaunchOriginRules",
         "Common.Proof.Relations.ScalarProxyEventRules"
       ],
-      "source_sha256": "ccf5a0a9fcb0fe77def6da25d3068fbc0fb3170184c9886155f810a3e580ba25",
+      "source_sha256": "a3bf26525df1f062b1b4859ae3861f9a89a8fffc468dd7c4231de1d3b0dc39c8",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.State.TensorMapReplaceFacetRules",
+      "path": "Common/Proof/Execution/State/TensorMapReplaceFacetRules.lean",
+      "imports": [
+        "Common.Proof.Execution.State.TensorMapReplaceEventRules",
+        "Common.PTX.MemoryModel.ComponentConsistency"
+      ],
+      "source_sha256": "4a550678fa3325aac67832e5a23ede7e6fd54cb5fd62d06c9e2205f93d7e5abd",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -19089,7 +19101,7 @@
         "Tests.Execution.TensorMapHistory.AsyncIssueProof",
         "Tests.Execution.TensorMapHistory.IdentityProof"
       ],
-      "source_sha256": "fde8751e0e3b5bf3bc983415b675089cf56b0e27bf1cb124659c39fc36e75c05",
+      "source_sha256": "c30bf1393a849497c305d63108f86d35a14b2e70d70c97a9aaf01681fa28aba1",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19100,7 +19112,7 @@
         "Tests.Execution.TensorMapHistory.ProjectionProof",
         "Tests.Execution.TensorMapHistory.PublicationEventProof"
       ],
-      "source_sha256": "4f74c379de3a808a83e9ef69e24236d16d1147e0c9ff693225231041b9605265",
+      "source_sha256": "4d33112151731c370839134d931287029178b39ae669c3d8cbf524edf1c8a05c",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19124,7 +19136,7 @@
         "Tests.Execution.TensorMapHistory.AsyncIssueProof",
         "Tests.Execution.TensorMapHistory.ControlProtocolProof"
       ],
-      "source_sha256": "f74ec42d1f018d0f5f347e6c524a4677bf96d68220ae8b19d3412b353500d809",
+      "source_sha256": "32a0fc13831a312bf436ecf02859aa87bbffe261ed55fab8f8c23c5c289d1e82",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19147,7 +19159,7 @@
         "Tests.Execution.TensorMapHistory.CopyMBarrierProof",
         "Common.Proof.Relations.ProxyMeasureRules"
       ],
-      "source_sha256": "2c96402a986efccc8b57d95bee0012c0ba5e0addad8263e03f4ca8cb7235d20b",
+      "source_sha256": "dd809f439d4cc2c5ed228318550f59cf60abd5642df3e38d54f7a10b7cfccb1d",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19299,7 +19311,7 @@
         "Tests.Execution.TensorMapHistory.ControlInventoryProof",
         "Tests.Execution.TensorMapHistory.LayoutProof"
       ],
-      "source_sha256": "0a1a1114362cfa546f2aed79457ce8489dba2ccc5e9f72db6cbc1a615154fb3c",
+      "source_sha256": "e0d74eaf9b1cb14f58fd2e362d3b257e9e8347b6745b4ddf00e1cc2fecaeadff",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19309,7 +19321,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.EventProof"
       ],
-      "source_sha256": "8031bad319ce1156de5ff7eea9896c1d4cfa52afe40aff2eb6584cd29cdc3fe4",
+      "source_sha256": "85c1ea4e3ab63d9c4d9a4b1ea1710400857fa050aac35803c2907299e14deac2",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19320,7 +19332,7 @@
         "Tests.Execution.TensorMapHistory.ControlEventProof",
         "Tests.Execution.TensorMapHistory.WitnessProof"
       ],
-      "source_sha256": "f96df8dfe86de038a00307b1f906632f0002eb7c550c30d49a4629c82c0f5f28",
+      "source_sha256": "ccb7c8295bd5b3e4cddb8050eca51d877eb4cc74d10fe46bbaf64fa9d72b2b8d",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19342,7 +19354,7 @@
         "Tests.Execution.TensorMapHistory.OrderInventoryProof",
         "Tests.Execution.TensorMapHistory.AsyncIdentityProof"
       ],
-      "source_sha256": "cc3172069be7afbda7474caee311d4769ac9e4e3b3a697f9ae1e1f6307eb13d6",
+      "source_sha256": "5dc14dad8ee14305fe89dcbff21617bdb864215a19160169e0f2f3be01d4b535",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19352,7 +19364,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.MemoryPlanProof"
       ],
-      "source_sha256": "27b4a3a5d43cebc38d9cd01beb11ccb46ccb0cbf54b9cc1b600ea7bd5528edd8",
+      "source_sha256": "d4edf0b25d78fcbe78dba22612e4ac6eabdc72a966e781a21f0658c5ad4b8fc2",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19386,7 +19398,7 @@
         "Tests.Execution.TensorMapHistory.HistoryDomainProof",
         "Common.Proof.Composition.SequentialMemoryOrderingRules"
       ],
-      "source_sha256": "05c17e1eef6cb5fe94aef622b5259bf0232d0d614c5431f86f94dd23a92bfdf7",
+      "source_sha256": "82f2a8370aa1a83cf1d10ae6808b93840e5b15db49d348b5dcbd6b9e79dd3cde",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19397,7 +19409,7 @@
         "Tests.Execution.TensorMapHistory.ControlInventoryProof",
         "Common.Proof.Execution.Collectives.AsyncOriginGraphRules"
       ],
-      "source_sha256": "1f8402a48c2cf4e12080d52e6eefffa663ef0e1ada07cdbce15af51e1fa03e7e",
+      "source_sha256": "35fc8d007b2a677605f06a9258db87c451036df857ff4c510c08e8cb60297620",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19418,7 +19430,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.EventProof"
       ],
-      "source_sha256": "9cd8adfd4430f8f9d77bb29076d91792739d42aaf60c27bd0656776bf9449bc1",
+      "source_sha256": "0aa4cc76cc23f0e5d9448b03afdebca26b625f17c2fcf253850a31a0318771b2",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19452,7 +19464,7 @@
         "Tests.Execution.TensorMapHistory.ProjectionProof",
         "Tests.Execution.TensorMapHistory.IdentityProof"
       ],
-      "source_sha256": "2ef4009d596a73d4c1e2af0b301c115651ee00b5cf5d39409d6874e69c61841c",
+      "source_sha256": "2e6a6ef8178f8a6c389e87a14b5245d1b5926a0182f8bab55b6b6f023558aab5",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19462,7 +19474,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.ControlInventoryProof"
       ],
-      "source_sha256": "92a1aebce9f2bbd45fe5f0a50c9f13ec89f8ee02d42b33058d0b5797942799b5",
+      "source_sha256": "dc68d22a512978050455897002f2f228ce5e9ea3da2520095a6496c2f6bde189",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19487,7 +19499,7 @@
         "Tests.Execution.TensorMapHistory.ReadAddressProof",
         "Tests.Execution.TensorMapHistory.PublicationProof"
       ],
-      "source_sha256": "eced13c17ac6764e3c111d8246ac23451e4ee65025a9ddc2e834da04153b4f10",
+      "source_sha256": "bb3b6504a43cfbc1330c3f9aaecaf4012b775d25cb432f0fcb64bcb1db8e2961",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19509,7 +19521,7 @@
         "Tests.Execution.TensorMapHistory.AccessProof",
         "Common.Proof.Execution.Memory.OrdinaryInputRules"
       ],
-      "source_sha256": "2ef3e70db8fe7e96d8b66b5bb3d7fb1ffb4da42eaf5cdd3e013457f08f9a58f4",
+      "source_sha256": "d890fcdc4a44c2673347989355fea130471ebe801e88742d8721fbcf0278b94d",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19542,7 +19554,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.ControlInventoryProof"
       ],
-      "source_sha256": "82e18b5bfdb34e26ea1ffb6fe56a6e1a2e1d6f6facdb3671d3b05e6ddbf8fb43",
+      "source_sha256": "5587d5e09afd0bb24cd74022054a941da2bb3d602e421f300ad290270d825ae2",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19552,7 +19564,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.PublicationEventProof"
       ],
-      "source_sha256": "392121ed4c8a4d05df45363b5e90a4eaabc4cc3d806807e3622151f8ce18a3d2",
+      "source_sha256": "6fde15b6f95ed92188cc7ecd944b31e5eeffb746e0aeed414e03d88ee8d4de21",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19560,9 +19572,10 @@
       "module": "Tests.Execution.TensorMapHistory.PublicationEventProof",
       "path": "Tests/Execution/TensorMapHistory/PublicationEventProof.lean",
       "imports": [
+        "Common.Proof.Execution.State.TensorMapReplaceFacetRules",
         "Tests.Execution.TensorMapHistory.EventProof"
       ],
-      "source_sha256": "d089f3008b4884a5f989a07d64007348a53e75872e0ba57f836036000bfcf06e",
+      "source_sha256": "57daccd48651f6f55b741fa9bef32730dc9d4335f099d3b0bd8364e7faf0f3d2",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19574,7 +19587,7 @@
         "Tests.Execution.TensorMapHistory.PublicationBaseProof",
         "Common.Proof.Composition.SequentialTensorMapPublicationRules"
       ],
-      "source_sha256": "bed359359bd1b2f3d3e16af1573d824e24786f8bc35215965c158532960626d1",
+      "source_sha256": "2a21c5652a54533ecac0e6f52c069bdcc2bb7cc12361d3d5a4f024ec2c1025c4",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19596,7 +19609,7 @@
         "Tests.Execution.TensorMapHistory.EventOrdinalProof",
         "Tests.Execution.TensorMapHistory.WriteBytesProof"
       ],
-      "source_sha256": "d6fad57271ccce797f253974f7787129468bc853272826de5a133be40c429e55",
+      "source_sha256": "78925f6290113073aab0e52a5c7847d44cff4e82cf6708e7671c24026821c4d1",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19606,7 +19619,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.ReadSourceFactProof"
       ],
-      "source_sha256": "e4f9efc5bb9278126b26d12df2bd402c3f5a047f98c5f21f238fe288b7a2c75f",
+      "source_sha256": "3872898038c7bfa84be3e963029a8b644aafaee75172aaced98add79106cd664",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19616,7 +19629,7 @@
       "imports": [
         "Tests.Execution.TensorMapHistory.PayloadSourceProof"
       ],
-      "source_sha256": "cf017b57f8a343760bd906b8a5a25b6c89a1ec4abd4145d2acf9652660af83a0",
+      "source_sha256": "45669d7a499966dce0459478eba365127605e53979cb0bd790d863ae0cc85c00",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19627,7 +19640,7 @@
         "Tests.Execution.TensorMapHistory.InactiveProtocolProof",
         "Tests.Execution.TensorMapHistory.WitnessProof"
       ],
-      "source_sha256": "903787a6fa211b2190c39b3cb1a7fb5c8285684ee90ca163f0a3d3db8200d639",
+      "source_sha256": "16894074a755989ac98365bc193aeb3e52a0fcbb5f1e63648e1880fd47c7397f",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19639,7 +19652,7 @@
         "Tests.Execution.TensorMapHistory.HistoryProof",
         "Common.PTX.MemoryModel.Axioms.MemoryAxioms"
       ],
-      "source_sha256": "876fe0821d2eada1f2f7ba412f11adf0206605e88705d809e4838489c9b28d6d",
+      "source_sha256": "6a3f26fc5966bf67335cd7f674e0411dbdad21809f3fb0334888b8220482960e",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19704,7 +19717,7 @@
         "Tests.Execution.TensorMapHistory.OwnershipProof",
         "Common.Proof.Execution.State.PlainEventRules"
       ],
-      "source_sha256": "c112e2f39cfb733c84d71c9676b8e67fc50840b958624eb2d71a78eade10dafb",
+      "source_sha256": "958953d1113fe1898f3777c51b26ab8773a5a477b5f5315b4810f7a16f8b0040",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19715,7 +19728,7 @@
         "Tests.Execution.TensorMapHistory.MemoryPlanProof",
         "Common.Proof.Witness.ForwardSingleWriterSourceRules"
       ],
-      "source_sha256": "b7f8ad247ebf5f716b23dfa2a924023b84cae0b353bcd155aaa446711d398928",
+      "source_sha256": "6f26ecb2644a4966ae70691042133238c10db99a520ee2c51df4cf6adf0e260b",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19726,7 +19739,7 @@
         "Tests.Execution.TensorMapHistory.WriteInventoryProof",
         "Tests.Execution.TensorMapHistory.LayoutProof"
       ],
-      "source_sha256": "dcb1068ff1b1ccaeec2191d0ed6d4dbcb8daddc19d20176831420385eb929f4c",
+      "source_sha256": "79c4aad9b883d38391461a826571a184edef5536c21bb7f80c4c8d826a516ce1",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19737,7 +19750,7 @@
         "Tests.Execution.TensorMapHistory.CauseOrderProof",
         "Common.Proof.Execution.Memory.MemoryAccessRules"
       ],
-      "source_sha256": "28d32e585960989fafe0db0b7c7ac362c4c49400d5173f66a0b36e10df17c0b2",
+      "source_sha256": "35c79a3bbe3aa1aaa78f457e420d3fcf8405afa6e9f67fd7a0c7919c4f073cfa",
       "layer": "test",
       "runtime_root_reachable": false
     },

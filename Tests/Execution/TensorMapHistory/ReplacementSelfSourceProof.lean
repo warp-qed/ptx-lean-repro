@@ -5,8 +5,8 @@ import Common.PTX.MemoryModel.Axioms.MemoryAxioms
 namespace PTX.Model.Tests.TensorMapHistory
 namespace ReplacementSelfSource
 
-/-- Diagnostic projection of the actual weak replacement operation. This is
-only a byte graph, not a complete accepted PTX execution. Initialization is
+/-- Diagnostic collapsed projection of the preparation-shape record. This is
+only a byte graph, NOT the two separate facets emitted by the interpreter. Initialization is
 arbitrary; the selected read comes from the operation's own unchanged write. -/
 def operation : MemoryOperation SymbolicByte := (replacement newMap).operation (thread 0)
 
@@ -78,9 +78,10 @@ theorem no_mixed (initial : InitialMemory) :
   intro x y race
   exact False.elim (no_race initial x y race)
 
-/-- All eleven enabled memory fields permit the self-source in this byte
+/-- All eleven enabled memory fields permit the self-source in this collapsed byte
 projection. No global mixed-size guard is disabled. This does NOT assert
-CandidateConstraints or Consistent for an actual whole execution. -/
+CandidateConstraints or Consistent for an actual whole execution; the
+interpreter emits distinct read/write identities with internal source order. -/
 theorem enabled_laws (initial : InitialMemory) :
     (graph initial).EnabledMemoryLaws (fun _ _=>False) (fun _ _ _=>False) := by
   constructor

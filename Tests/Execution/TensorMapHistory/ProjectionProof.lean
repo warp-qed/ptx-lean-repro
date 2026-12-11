@@ -31,9 +31,9 @@ theorem actual_history_projection {α : Type} (projection : Event SymbolicByte �
     (absent : ∀ launch site value,projection (observerEvent launch site value)=none)
     (w : ConsistencyWitness) (profile : MachineProfile) (first second : BitVec 64) (index : Nat) :
     projectionAt projection (w.graph (.stream (history profile first second) memoryPlan)).events index=
-      if index<8 then projectionAt projection producerCore index
-      else if index-8<160 then none
-      else if index-8-160<21 then projectionAt projection (consumerCore first second) (index-8-160)
+      if index<9 then projectionAt projection producerCore index
+      else if index-9<160 then none
+      else if index-9-160<21 then projectionAt projection (consumerCore first second) (index-9-160)
       else none := by
   rw [actual_history_events]
   simp only [projection_at_append,producer_core_length,consumer_core_length,

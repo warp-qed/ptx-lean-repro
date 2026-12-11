@@ -9,7 +9,7 @@ attribute [local irreducible] history
 theorem actual_wait_identity (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (id : Nat) (record : MBarrierRecord) (wait : MBarrierWaitRecord)
     (selected : (w.graph (.stream (history profile first second) memoryPlan)).mbarrier? id=some record)
-    (operation : record.operation=.wait wait) : id=183 := by
+    (operation : record.operation=.wait wait) : id=184 := by
   rcases actual_control_inventory w profile first second id record selected with
     ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
     simp_all [initRecord,arriveRecord,completeRecord,waitRecord,invalidRecord]

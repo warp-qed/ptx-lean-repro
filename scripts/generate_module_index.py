@@ -49,6 +49,7 @@ CATEGORY_GUIDES = {
 }
 CORE_ROLES = {}
 for _line in """
+TensorMapReplaceFacetRules:完整128B弱读写事件的来源、内部程序序及原法则下的后续写源排除
 Address:地址空间、分配身份、字节位置与地址映射
 Codec:标量与符号字节之间的编码和解码
 Finite:有限字节/位向量的基础表示

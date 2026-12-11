@@ -7,7 +7,7 @@ attribute [local irreducible] history
 
 theorem actual_bulk_complete (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) :
-    (w.graph (.stream (history profile first second) memoryPlan)).bulkCompleteTxOf 175 182 := by
+    (w.graph (.stream (history profile first second) memoryPlan)).bulkCompleteTxOf 176 183 := by
   exact ⟨⟨thread 1,6,0,0⟩,dataIssueRecord,barrierAddress,16,completeRecord,
     actual_data_issue_record w profile first second,rfl,
     ⟨⟨thread 1,6,0,0⟩,dataIssueRecord,completeEvent,
@@ -16,7 +16,7 @@ theorem actual_bulk_complete (w : ConsistencyWitness) (profile : MachineProfile)
 
 theorem actual_bulk_complete_identity (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (issue id : Nat)
-    (actual : (w.graph (.stream (history profile first second) memoryPlan)).bulkCompleteTxOf issue id) : id=182 := by
+    (actual : (w.graph (.stream (history profile first second) memoryPlan)).bulkCompleteTxOf issue id) : id=183 := by
   obtain ⟨_,_,_,_,control,_,_,_,selected,_,operation,_⟩:=actual
   rcases actual_control_inventory w profile first second id control selected with
       ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
@@ -33,7 +33,7 @@ theorem actual_bulk_completion_protocol (w : ConsistencyWitness) (profile : Mach
   · intro issue point record address bytes selected completion
     rcases actual_issue_inventory w profile first second issue point record selected with
       ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact ⟨182,actual_bulk_complete w profile first second⟩
+    · exact ⟨183,actual_bulk_complete w profile first second⟩
     · simp [descriptorIssueRecord] at completion
   · intro issue a b left right
     exact (actual_bulk_complete_identity w profile first second issue a left).trans
@@ -44,19 +44,19 @@ theorem actual_bulk_completion_protocol (w : ConsistencyWitness) (profile : Mach
     rcases actual_control_inventory w profile first second id record control with
         ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
       simp [initRecord,arriveRecord,completeRecord,waitRecord,invalidRecord] at operation
-    exact ⟨175,actual_bulk_complete w profile first second⟩
+    exact ⟨176,actual_bulk_complete w profile first second⟩
 
 theorem actual_wait_observes_bulk_completion (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) :
-    (w.graph (.stream (history profile first second) memoryPlan)).observesBulkCompletion barrierMatching 175 183 := by
-  exact ⟨182,barrierObject,2,3,completeRecord,waitRecord,⟨.primary,.parity 0,true,none⟩,
+    (w.graph (.stream (history profile first second) memoryPlan)).observesBulkCompletion barrierMatching 176 184 := by
+  exact ⟨183,barrierObject,2,3,completeRecord,waitRecord,⟨.primary,.parity 0,true,none⟩,
     ⟨.v0,0,0,1,0,16,false,0⟩,actual_bulk_complete w profile first second,rfl,rfl,by decide,
     actual_complete_record w profile first second,actual_wait_record w profile first second,
     rfl,rfl,rfl,rfl,Or.inl ⟨rfl,rfl⟩⟩
 
 theorem actual_completion_in_wait_scope (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) :
-    (w.graph (.stream (history profile first second) memoryPlan)).strong 182 183 := by
+    (w.graph (.stream (history profile first second) memoryPlan)).strong 183 184 := by
   exact ⟨completeEvent,waitEvent,actual_complete_control_event w profile first second,
     actual_wait_control_event w profile first second,
     ⟨Or.inr (Or.inr ⟨.cluster,.cta,rfl,rfl,rfl,rfl⟩),rfl⟩⟩
@@ -65,11 +65,11 @@ theorem actual_completion_in_wait_scope (w : ConsistencyWitness) (profile : Mach
 specific visibility. No issue→complete-tx edge is added to transitive base. -/
 theorem actual_bulk_data_acquired (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (effect : Nat)
-    (actual : (w.graph (.stream (history profile first second) memoryPlan)).asyncEffectOf 175 effect)
+    (actual : (w.graph (.stream (history profile first second) memoryPlan)).asyncEffectOf 176 effect)
     (memory : ((w.graph (.stream (history profile first second) memoryPlan)).memory? effect).isSome) :
-    (w.graph (.stream (history profile first second) memoryPlan)).bulkAcquiringCompletion barrierMatching effect 183 := by
-  exact ⟨175,waitRecord,actual,memory,actual_wait_observes_bulk_completion w profile first second,
-    ⟨182,actual_bulk_complete w profile first second,actual_completion_in_wait_scope w profile first second⟩,
+    (w.graph (.stream (history profile first second) memoryPlan)).bulkAcquiringCompletion barrierMatching effect 184 := by
+  exact ⟨176,waitRecord,actual,memory,actual_wait_observes_bulk_completion w profile first second,
+    ⟨183,actual_bulk_complete w profile first second,actual_completion_in_wait_scope w profile first second⟩,
     actual_wait_record w profile first second,rfl⟩
 
 #print axioms actual_bulk_completion_protocol

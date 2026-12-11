@@ -12,7 +12,7 @@ def producerParameters : MachineState := parameterResult producerFirst 0 ⟨1,by
 def replacement (old : TensorMap2D) : TensorMapReplaceData :=
   ⟨256,old,1024,descriptorAccess old,descriptorAccess {old with base:=1024}⟩
 def producerUpdated (old : TensorMap2D) : MachineState :=
-  {(producerParameters.emitMemory (geometry 0) (coord 0) ((replacement old).operation (thread 0))).advance
+  {({producerParameters with events:=producerParameters.events++(replacement old).events (thread 0) producerParameters.instruction}).advance
     with query:=1}
 def producerReleased (old : TensorMap2D) : MachineState :=
   {producerUpdated old with events:=(producerUpdated old).events++

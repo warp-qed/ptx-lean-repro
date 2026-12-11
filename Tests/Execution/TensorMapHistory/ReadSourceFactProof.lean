@@ -49,9 +49,9 @@ theorem old_descriptor_source_fact (profile : MachineProfile) (first second : Bi
   · have impossible:=congrArg PhysicalByte.allocation equal;cases impossible
 
 theorem new_descriptor_source_fact (profile : MachineProfile) (first second : BitVec 64)
-    (read : Nat) (afterUpdate : 4<read) (i : Fin 128) :
+    (read : Nat) (afterUpdate : 5<read) (i : Fin 128) :
     SourceFact profile first second read ⟨0,i.val⟩ (.tensorMapFragment newMap i) :=
-  Or.inr ⟨4,afterUpdate,actual_descriptor_writes (rawWitness profile first second) profile first second i⟩
+  Or.inr ⟨5,afterUpdate,actual_descriptor_writes (rawWitness profile first second) profile first second i⟩
 
 theorem tensor_source_fact (profile : MachineProfile) (first second : BitVec 64)
     (read : Nat) (slot : Fin 2) (i : Fin 8) :
@@ -63,14 +63,14 @@ theorem tensor_source_fact (profile : MachineProfile) (first second : BitVec 64)
   exact False.elim (no_writer_for_allocation profile first second _ (by norm_num [oldTensorSite,newTensorSite]) (by norm_num [oldTensorSite,newTensorSite]) write value written)
 
 theorem shared_source_fact (profile : MachineProfile) (first second : BitVec 64)
-    (read : Nat) (slot : Fin 2) (afterWrite : 179+2*slot.val<read) (i : Fin 8) :
+    (read : Nat) (slot : Fin 2) (afterWrite : 180+2*slot.val<read) (i : Fin 8) :
     SourceFact profile first second read ⟨6,8*slot.val+i.val⟩
       (integerBytes 8 (wordAt first second slot) i) :=
-  Or.inr ⟨179+2*slot.val,afterWrite,
+  Or.inr ⟨180+2*slot.val,afterWrite,
     actual_shared_writes (rawWitness profile first second) profile first second slot i⟩
 
 theorem observer_source_fact (profile : MachineProfile) (first second : BitVec 64)
-    (read : Nat) (afterUpdate : 4<read) (site : GlobalObservationSite) (member : site∈globalSites) :
+    (read : Nat) (afterUpdate : 5<read) (site : GlobalObservationSite) (member : site∈globalSites) :
     SourceFact profile first second read site.physical (proposedOutput first second site.physical) := by
   simp only [globalSites,List.mem_append,List.mem_ofFn] at member
   rcases member with (⟨i,rfl⟩ | ⟨i,rfl⟩) | ⟨i,rfl⟩

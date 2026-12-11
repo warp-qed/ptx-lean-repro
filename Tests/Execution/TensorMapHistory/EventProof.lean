@@ -46,8 +46,8 @@ theorem consumer_observed_events (profile : MachineProfile) (first second : BitV
   rfl
 
 theorem history_second_offset (profile : MachineProfile) (first second : BitVec 64) :
-    (history profile first second).offset 1=168 := by
-  change (producerObserved profile first second).events.length+0=168
+    (history profile first second).offset 1=169 := by
+  change (producerObserved profile first second).events.length+0=169
   rw [producer_observed_event_count]
 
 theorem history_first_offset (profile : MachineProfile) (first second : BitVec 64) :
@@ -71,7 +71,7 @@ theorem graph_producer_lookup (w : ConsistencyWitness) (profile : MachineProfile
 theorem graph_consumer_lookup (w : ConsistencyWitness) (profile : MachineProfile)
     (first second : BitVec 64) (id : Nat) (event : Event SymbolicByte)
     (actual : (consumerObserved profile first second).events[id]?=some event) :
-    (w.graph (.stream (history profile first second) memoryPlan)).event? (168+id)=some event := by
+    (w.graph (.stream (history profile first second) memoryPlan)).event? (169+id)=some event := by
   obtain ⟨bound,value⟩:=List.getElem?_eq_some_iff.mp actual
   let index : Fin (consumerObserved profile first second).events.length:=⟨id,bound⟩
   have found:=memoryPlan.graph_event_at_stage (history profile first second) w.rf w.co w.sc 1

@@ -38,9 +38,32 @@ structure TensorMapReplaceData where
 def TensorMapReplaceData.updated (data : TensorMapReplaceData) : TensorMap2D :=
   { data.old with base := data.newBase }
 
+/-- Whole-object shape used only by preparation validation. This composite
+record is not an emitted operation; actual execution uses readOperation and
+writeOperation with different identities. -/
 def TensorMapReplaceData.operation (data : TensorMapReplaceData) (thread : ThreadId) :
     MemoryOperation SymbolicByte :=
   ⟨.gpuThread thread,.tensorMapReplace,⟨.weak,none,.generic⟩,some data.read,some data.write⟩
+
+/-- Separate weak facets retain the full opaque object without claiming
+atomicity. The composite `operation` above is only the preparation-shape
+check; the execution graph uses these two distinct operation identities. -/
+def TensorMapReplaceData.readOperation (data : TensorMapReplaceData) (thread : ThreadId) :
+    MemoryOperation SymbolicByte :=
+  ⟨.gpuThread thread,.load,⟨.weak,none,.generic⟩,some data.read,none⟩
+
+def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : ThreadId) :
+    MemoryOperation SymbolicByte :=
+  ⟨.gpuThread thread,.store,⟨.weak,none,.generic⟩,none,some data.write⟩
+
+/-- The instruction reads the old object before writing the updated object.
+Phases express this internal dependency; slot numbers are identities only.
+Both facets remain whole128B weak accesses and can interleave with other
+threads. No RMW atomicity, release/acquire or proxy publication is added. -/
+def TensorMapReplaceData.events (data : TensorMapReplaceData) (thread : ThreadId)
+    (instruction : Nat) : List (Event SymbolicByte) :=
+  [⟨.program ⟨thread,instruction,0,0⟩,.memory (data.readOperation thread)⟩,
+   ⟨.program ⟨thread,instruction,1,1⟩,.memory (data.writeOperation thread)⟩]
 
 /-- Only mutable global or own-CTA shared storage can be updated. The old
 opaque object is a candidate Oracle read, later constrained by the SAME
@@ -69,14 +92,14 @@ noncomputable def prepareTensorMapReplace (s : MachineState) (geometry : LaunchG
       return data
     else throw (.memory "malformed whole-object tensor-map replacement")
 
-/-- One weak generic-proxy whole-object update; no RMW atomicity or implicit
+/-- A weak generic-proxy whole-object read followed by its write; no RMW atomicity or implicit
 proxy publication is inferred. The immutable entry-parameter reader is
 unchanged. A failure emits no event and consumes no committed query. -/
 noncomputable def evalTensorMapReplace (s : MachineState) (geometry : LaunchGeometry)
     (thread : ThreadCoord geometry) (environment : MemoryEnvironment) (oracle : Oracle)
     (spec : TensorMapReplaceInstruction) : Except MachineFault MachineState := do
   let data ← s.prepareTensorMapReplace geometry thread environment oracle spec
-  return { (s.emitMemory geometry thread (data.operation (geometry.threadId thread))).advance
+  return { ({s with events:=s.events++data.events (geometry.threadId thread) s.instruction}).advance
     with query:=s.query+1 }
 
 end MachineState

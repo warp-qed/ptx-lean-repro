@@ -13,9 +13,9 @@ theorem producer_read_facet (id : Nat) (access : MemoryAccess SymbolicByte)
     (id=2 ∧ access=parameterAccess 0 ⟨0,by decide⟩) ∨
       (id=3 ∧ access=parameterAccess 0 ⟨1,by decide⟩) ∨
       (id=4 ∧ access=descriptorAccess oldMap) := by
-  rcases id with  _ | ( _ | ( _ | ( _ | ( _ | ( _ | ( _ | ( _ | (restIndex)))))))) <;>
-    simp_all [projectionAt,readFacet,Event.memory?,MachineState.TensorMapReplaceData.operation,
-      replacement,producerCore,producerEvents,producerReleased,producerUpdated,producerParameters,
+  rcases id with _ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (_ | (restIndex))))))))) <;>
+    simp_all [projectionAt,readFacet,Event.memory?,MachineState.TensorMapReplaceData.readOperation,
+      replacement,producerCore,producerEvents,producerReleased,MachineState.TensorMapReplaceData.events,MachineState.TensorMapReplaceData.readOperation,MachineState.TensorMapReplaceData.writeOperation,producerUpdated,producerParameters,
     producerFirst,producerStart,parameterResult,MachineState.initial,MachineState.advance,
     MachineState.emitMemory,MachineState.write]
 
@@ -39,12 +39,12 @@ def CoreRead (id : Nat) (first second : BitVec 64) (access : MemoryAccess Symbol
   (id=2 ∧ access=parameterAccess 0 ⟨0,by decide⟩) ∨
   (id=3 ∧ access=parameterAccess 0 ⟨1,by decide⟩) ∨
   (id=4 ∧ access=descriptorAccess oldMap) ∨
-  (id=170 ∧ access=parameterAccess 1 ⟨0,by decide⟩) ∨
-  (id=177 ∧ access=descriptorAccess newMap) ∨
-  (id=178 ∧ access=sourceAccess ⟨0,by decide⟩ first) ∨
-  (id=180 ∧ access=sourceAccess ⟨1,by decide⟩ second) ∨
-  (id=184 ∧ access=sharedAccess ⟨0,by decide⟩ first) ∨
-  (id=185 ∧ access=sharedAccess ⟨1,by decide⟩ second)
+  (id=171 ∧ access=parameterAccess 1 ⟨0,by decide⟩) ∨
+  (id=178 ∧ access=descriptorAccess newMap) ∨
+  (id=179 ∧ access=sourceAccess ⟨0,by decide⟩ first) ∨
+  (id=181 ∧ access=sourceAccess ⟨1,by decide⟩ second) ∨
+  (id=185 ∧ access=sharedAccess ⟨0,by decide⟩ first) ∨
+  (id=186 ∧ access=sharedAccess ⟨1,by decide⟩ second)
 
 /-- Every read of the common history is either one of the real source
 instruction facets or a real synchronized Observer, with its actual bytes. -/
@@ -53,7 +53,7 @@ theorem actual_read_facet (w : ConsistencyWitness) (profile : MachineProfile)
     (selected : ((w.graph (.stream (history profile first second) memoryPlan)).memory? id).bind
       (fun operation=>operation.read)=some access) :
     CoreRead id first second access ∨
-      ∃ site∈globalSites,8 ≤ id ∧ access=⟨singletonFootprint site.address,
+      ∃ site∈globalSites,9 ≤ id ∧ access=⟨singletonFootprint site.address,
         fun _=>proposedOutput first second site.physical⟩ := by
   cases found : (w.graph (.stream (history profile first second) memoryPlan)).event? id with
   | none=>simp [ExecutionGraph.memory?,found] at selected
@@ -73,26 +73,26 @@ theorem actual_read_facet (w : ConsistencyWitness) (profile : MachineProfile)
       have accessEqual : access=⟨singletonFootprint site.address,fun _=>proposedOutput first second site.physical⟩:=by
         simpa only [readFacet,observerEvent,Event.memory?,Option.bind_some,Option.some.injEq,producerObserved,consumerObserved] using facet.symm
       exact Or.inr ⟨site,member,lower,accessEqual⟩
-    · have actual : projectionAt readFacet (consumerCore first second) (id-168)=some access:=by
+    · have actual : projectionAt readFacet (consumerCore first second) (id-169)=some access:=by
         simp only [projectionAt,core,Option.bind_some,facet]
       rcases consumer_read_facet first second _ access actual with ⟨index,value⟩ | ⟨index,value⟩ |
         ⟨index,value⟩ | ⟨index,value⟩ | ⟨index,value⟩ | ⟨index,value⟩
-      · have globalIndex : id=170:=by omega
-        subst id;subst access
-        exact Or.inl (by simp [CoreRead])
-      · have globalIndex : id=177:=by omega
+      · have globalIndex : id=171:=by omega
         subst id;subst access
         exact Or.inl (by simp [CoreRead])
       · have globalIndex : id=178:=by omega
         subst id;subst access
         exact Or.inl (by simp [CoreRead])
-      · have globalIndex : id=180:=by omega
+      · have globalIndex : id=179:=by omega
         subst id;subst access
         exact Or.inl (by simp [CoreRead])
-      · have globalIndex : id=184:=by omega
+      · have globalIndex : id=181:=by omega
         subst id;subst access
         exact Or.inl (by simp [CoreRead])
       · have globalIndex : id=185:=by omega
+        subst id;subst access
+        exact Or.inl (by simp [CoreRead])
+      · have globalIndex : id=186:=by omega
         subst id;subst access
         exact Or.inl (by simp [CoreRead])
     · obtain ⟨site,member,rfl⟩:=List.mem_map.mp observed
