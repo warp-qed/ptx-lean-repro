@@ -126,7 +126,7 @@ theorem actual_output_store (p : Params) (thread : ThreadCoord (geometry p))
   have hop : s.operand (geometry p) thread outputStore.value=.ok (.bits 32 value) := by
     simp [outputStore,MachineState.operand,hv]
   have hspace:=(actual_global4_shape p thread raw _ rfl access ha).1
-  have typed : MachineState.requireType outputStore.type (.bits 32 value)=.ok (.bits 32 value) := rfl
+  have typed : MachineState.requireTransferType outputStore.type (.bits 32 value)=.ok (.bits 32 value) := rfl
   have encoded : encodeMemoryValue outputStore.type (.bits 32 value)=some (encodeInteger .w32 value) := rfl
   have size : (encodeInteger .w32 value).size=4 := rfl
   have parametersWritable : MachineState.checkEntryParameterWrite (memory p) ((geometry p).threadId thread) access.footprint=.ok ():=by

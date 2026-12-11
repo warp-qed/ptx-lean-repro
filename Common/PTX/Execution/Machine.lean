@@ -206,13 +206,18 @@ def real (format : FloatFormat) : Scalar → Except MachineFault ℝ
 def requireType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
   if type.accepts value then .ok value else .error .operandType
 
+/-- Typed register transfers preserve the actual source representation.
+Bit copying is independent of any later floating numeric interpretation. -/
+def requireTransferType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
+  if type.acceptsRegister value then .ok value else .error .operandType
+
 /-- A bit-sized move copies a width-matched symbolic float without
 interpreting its bits numerically. Integer instruction types retain their
 existing checks. Packed half words follow the existing raw-value rules. -/
 def moveTypeAccepts (type : ScalarType) (value : Scalar) : Prop :=
   match type,value with
   | .raw width,.real format _ => width.bytes=format.bytes
-  | _,_ => type.accepts value
+  | _,_ => type.acceptsRegister value
 
 instance (type : ScalarType) (value : Scalar) : Decidable (moveTypeAccepts type value) := by
   cases type <;> cases value <;> simp only [moveTypeAccepts] <;> infer_instance

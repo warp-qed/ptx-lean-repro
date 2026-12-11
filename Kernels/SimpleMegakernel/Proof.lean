@@ -333,7 +333,7 @@ theorem actual_store (p : Params) (s : MachineState) (t : Tid) (src ptr : Regist
   rw [hv]
   have parametersWritable : MachineState.checkEntryParameterWrite (memory p) (geometry.threadId (coord t)) access.footprint=.ok ():=by
     rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
-  simp [parametersWritable,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,
+  simp [parametersWritable,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,
     ha,ordinaryStoreWritable,hspace,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     storeResult,thread,MachineState.emitMemory,MachineState.advance,pure,bind,Except.bind,Except.pure]
 

@@ -72,7 +72,7 @@ def storeMemoryValue (type : ScalarType) (registerWidth : Nat) (value : Scalar) 
   | none=>
       match type with
       | .float format=>
-          if registerWidth=8*format.bytes then requireType type value
+          if registerWidth=8*format.bytes then requireTransferType type value
           else throw (.memory "floating register truncation requires bit reinterpretation")
       | _=>throw (.memory "memory instruction type has no register transfer")
   | some width=>

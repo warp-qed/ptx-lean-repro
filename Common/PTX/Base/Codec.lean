@@ -63,6 +63,17 @@ def ScalarType.accepts (ty : ScalarType) (value : Scalar) : Prop :=
 instance (ty : ScalarType) (value : Scalar) : Decidable (ty.accepts value) := by
   cases ty <;> cases value <;> simp only [ScalarType.accepts] <;> infer_instance
 
+/-- Matching-width words pass typed register/memory transfers as exact bits;
+copying does not require a numeric interpretation. Typed Oracle answers keep
+the separate `accepts` predicate. -/
+def ScalarType.acceptsRegister (type : ScalarType) (value : Scalar) : Prop :=
+  match type,value with
+  | .float format,.bits width _ => width=8*format.bytes
+  | _,_ => type.accepts value
+
+instance (type : ScalarType) (value : Scalar) : Decidable (type.acceptsRegister value) := by
+  cases type <;> cases value <;> simp only [ScalarType.acceptsRegister] <;> infer_instance
+
 /-- Predicates have no direct scalar-memory encoding in PTX. -/
 def ScalarType.memoryBytes : ScalarType → Option Nat
   | .pred => none
@@ -110,6 +121,10 @@ noncomputable def encodeMemoryValue (type : ScalarType) (value : Scalar) : Optio
       match value with
       | .real g x =>
           if g = f then some ⟨f.bytes, f.bytes_positive, realBytes f x⟩ else none
+      | .bits width bits =>
+          if sameWidth : width=8*f.bytes then
+            some ⟨f.bytes,f.bytes_positive,integerBytes f.bytes (bits.cast sameWidth)⟩
+          else none
       | _ => none
 
 /- Observable equality of encoded scalar bytes determines the register value;

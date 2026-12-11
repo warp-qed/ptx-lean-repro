@@ -184,7 +184,7 @@ theorem actual_store (_O : Oracle) (bytes : Fin 8 → SymbolicByte) (value : Bit
   have ha := store_valid value
   dsimp [thread] at ha
   simp [MachineState.evalStore,storeSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.requireType,ScalarType.accepts,he,IntegerWidth.bits,
+    MachineState.operand,MachineState.requireTransferType,ScalarType.acceptsRegister,ScalarType.accepts,he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,ordinaryStoreWritable,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     loaded,waited,committed,seed,state,MachineState.initial,MachineState.advance,MachineState.emitKinds,
     MachineState.write,put,storedAccess,ha,stored,storeEvent,MachineState.emitMemory,

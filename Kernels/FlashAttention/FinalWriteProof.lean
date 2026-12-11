@@ -51,7 +51,7 @@ theorem actual_output_store (p : Params) (_profile : MachineProfile) (initial : 
   rw [pointer]
   simp only [bind,Except.bind]
   rw [operand]
-  simp [parametersWritable,finalStore,MachineState.requireType,ScalarType.accepts,
+  simp [parametersWritable,finalStore,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,valid,bufferAccess,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,outputResult,
     pure,Except.pure]

@@ -17,4 +17,4 @@
 
 普通 ld/st 已表示形式接受状态空间在前的规范示例拼写，并与已有语义限定符在前的拼写使用相同指令；形式、属性保留及模块边界见 [MEMORY_SOURCE_FORMS](MEMORY_SOURCE_FORMS.md)。这不增加 sink/b128/packed 或未表示限定符的支持声明。
 
-Bit-sized mov 的宽度匹配复制保留符号浮点值的格式与数值；普通寄存器复制、32位规则对应及实际源码检查见 [MACHINE_MOVES](MACHINE_MOVES.md)。任意数值位重解释与普通 raw 内存视图仍属单独的未完成项。
+Bit-sized mov 的宽度匹配复制保留符号浮点值的格式与数值；浮点类型的 mov/store 另保留匹配宽度的原始位模式，标量与向量分量共用传值检查；RegisterMemory 的等宽浮点辅助分支也保持一致，但浮点 wrapper 仍未开放准入。实际源码与向量成功/对齐/查询边界见 [MACHINE_MOVES](MACHINE_MOVES.md)。传输位模式不提供任意非零位模式的浮点数值解释；一般 raw/float 内存视图仍未完整接入。

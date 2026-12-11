@@ -125,4 +125,6 @@ import Tests.MemoryModel.WgmmaOrdering
 import Tests.MemoryModel.WgmmaPatternPhase
 import Tests.MemoryModel.WgmmaRegisters
 
+import Tests.Execution.TypedBitTransfer.Proof
+
 /-! All registered Lean test modules. Does not assert complete ISA coverage. -/

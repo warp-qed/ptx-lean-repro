@@ -2325,7 +2325,7 @@ theorem actual_store (value : BitVec 64) :
   have ha := output_access_valid value
   dsimp [thread] at ha
   simp [MachineState.evalStore,storeSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.requireType,ScalarType.accepts,
+    MachineState.operand,MachineState.requireTransferType,ScalarType.acceptsRegister,ScalarType.accepts,
     he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,ordinaryStoreWritable,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,
@@ -4711,7 +4711,7 @@ theorem polled_store_eval (s : MachineState) (value : BitVec 64)
   have ha := output_access_valid value
   dsimp [thread] at ha
   simp [MachineState.evalStore,storeSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,reg,MachineState.requireType,ScalarType.accepts,
+    MachineState.operand,reg,MachineState.requireTransferType,ScalarType.acceptsRegister,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,ordinaryStoreWritable,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,polledStoreResult,polledStoreEvent,
     outputAccess,thread,ha,MachineState.emitMemory,pure,bind,Except.bind,Except.pure]

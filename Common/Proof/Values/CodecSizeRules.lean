@@ -47,6 +47,11 @@ theorem encodeMemoryValue_memoryBytes (type : ScalarType) (value : Scalar) (enco
     exact congrArg some (encodeBitScalar_size width value encoded encoding).symm
   | float format=>
     cases value with
+    | bits width bits=>
+      simp only [encodeMemoryValue] at encoding
+      split at encoding
+      · cases encoding;rfl
+      · cases encoding
     | real actual number=>
       simp only [encodeMemoryValue] at encoding
       split at encoding

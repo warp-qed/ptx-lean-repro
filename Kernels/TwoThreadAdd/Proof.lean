@@ -303,7 +303,7 @@ theorem actual_output (p : Params) (t : Tid) (a b c : BitVec 64) (left right : W
   rw [hv]
   have parametersWritable : MachineState.checkEntryParameterWrite (memory p) (geometry.threadId (coord t)) writeC.footprint=.ok ():=by
     rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
-  simp [parametersWritable,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,ha,
+  simp [parametersWritable,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,ha,
     ordinaryStoreWritable,hspace,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     afterOutput,storeResult,thread,MachineState.emitMemory,MachineState.advance,
     pure,bind,Except.bind,Except.pure]

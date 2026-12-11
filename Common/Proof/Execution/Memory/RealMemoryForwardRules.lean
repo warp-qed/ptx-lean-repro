@@ -29,7 +29,7 @@ theorem actual_store (G : LaunchGeometry) (t : ThreadCoord G) (memory : MemoryEn
     (writable : ordinaryStoreWritable access.footprint.space=true)
     (parametersWritable : MachineState.checkEntryParameterWrite memory (G.threadId t) access.footprint=.ok ()) :
     s.evalStore G t memory (store operand address)=.ok (writeResult G t s access) := by
-  have typed : MachineState.requireType (.float .f32) (.real .f32 value)=.ok (.real .f32 value):=rfl
+  have typed : MachineState.requireTransferType (.float .f32) (.real .f32 value)=.ok (.real .f32 value):=rfl
   have encoded : encodeMemoryValue (.float .f32) (.real .f32 value)=
       some (⟨4,by decide,realBytes .f32 value⟩ : EncodedScalar):=rfl
   simp only [MachineState.evalStore,store,pointer,bind,Except.bind,valueHere,typed,encoded,Except.pure]

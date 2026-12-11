@@ -24,12 +24,12 @@ theorem scalar_word_move_copies_actual_register (state : MachineState)
 theorem word32_matches_shuffle_word (value : Scalar) :
     moveTypeAccepts (.raw .w32) value ↔ shuffleWord value := by
   cases value with
-  | predicate value => simp [moveTypeAccepts,ScalarType.accepts,shuffleWord]
-  | bits width value => simp [moveTypeAccepts,ScalarType.accepts,shuffleWord,IntegerWidth.bits]
+  | predicate value => simp [moveTypeAccepts,ScalarType.acceptsRegister,ScalarType.accepts,shuffleWord]
+  | bits width value => simp [moveTypeAccepts,ScalarType.acceptsRegister,ScalarType.accepts,shuffleWord,IntegerWidth.bits]
   | real format value =>
       cases format <;> simp [moveTypeAccepts,shuffleWord,IntegerWidth.bytes,IntegerWidth.bits,FloatFormat.bytes]
   | packedReal format lanes values =>
-      simp [moveTypeAccepts,ScalarType.accepts,shuffleWord,IntegerWidth.bytes,IntegerWidth.bits]
+      simp [moveTypeAccepts,ScalarType.acceptsRegister,ScalarType.accepts,shuffleWord,IntegerWidth.bytes,IntegerWidth.bits]
 
 theorem different_word_width_rejected (width : IntegerWidth) (format : FloatFormat)
     (value : ℝ) (different : width.bytes≠format.bytes) :

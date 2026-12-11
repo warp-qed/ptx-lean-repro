@@ -40,6 +40,22 @@ theorem typed_operand_value_sound (s : MachineState) (geometry : LaunchGeometry)
     cases h
     exact ⟨rfl,ht⟩
 
+/-- Register transfers retain the exact source scalar, including canonical
+floating zero bit patterns. This is separate from strict typed Oracle reads. -/
+theorem transfer_operand_value_sound (s : MachineState) (geometry : LaunchGeometry)
+    (thread : ThreadCoord geometry) (operand : Operand) (type : ScalarType) (value : Scalar)
+    (h : (s.operand geometry thread operand >>= requireTransferType type)=.ok value) :
+    s.operand geometry thread operand=.ok value ∧ type.acceptsRegister value := by
+  cases ho : s.operand geometry thread operand with
+  | error fault => simp [ho,bind,Except.bind] at h
+  | ok result =>
+    by_cases ht : type.acceptsRegister result <;>
+      simp [ho,requireTransferType,ht,bind,Except.bind] at h
+    cases h
+    exact ⟨rfl,ht⟩
+
+#print axioms transfer_operand_value_sound
+
 #print axioms typed_oracle_value_sound
 #print axioms typed_operand_value_sound
 
@@ -136,7 +152,7 @@ theorem evalStore_data_provenance
     (h : s.evalStore geometry thread environment store=.ok next) :
     ∃ raw value encoded access,
       s.memoryPointer geometry thread store.address=.ok raw ∧
-      s.operand geometry thread store.value=.ok value ∧ store.type.accepts value ∧
+      s.operand geometry thread store.value=.ok value ∧ store.type.acceptsRegister value ∧
       encodeMemoryValue store.type value=some encoded ∧ encoded.size ≤ 8 ∧
       store.attributes.proxy=.generic ∧ store.space ≠ .constant ∧ store.space ≠ .param ∧
       makeMemoryAccess environment (geometry.threadId thread) store.space raw encoded=.ok access ∧
@@ -150,10 +166,10 @@ theorem evalStore_data_provenance
   obtain ⟨raw,hraw,h⟩ := memoryData_bind_success _ _ _ h
   obtain ⟨operandValue,hoperand,h⟩ := memoryData_bind_success _ _ _ h
   obtain ⟨value,hvalue,h⟩ := memoryData_bind_success _ _ _ h
-  have htyped : (s.operand geometry thread store.value >>= requireType store.type)=.ok value := by
+  have htyped : (s.operand geometry thread store.value >>= requireTransferType store.type)=.ok value := by
     simp only [hoperand,bind,Except.bind]
     exact hvalue
-  obtain ⟨hactual,htype⟩ := typed_operand_value_sound s geometry thread store.value store.type value htyped
+  obtain ⟨hactual,htype⟩ := transfer_operand_value_sound s geometry thread store.value store.type value htyped
   cases hencode : encodeMemoryValue store.type value with
   | none => simp [hencode,memoryData_throw,bind,Except.bind] at h
   | some encoded =>

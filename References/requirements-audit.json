@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-10T23:47:01.567346+00:00",
+  "checked_at_utc": "2026-12-11T02:14:13.558079+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel obligations,actual common MoE SAME22 joint certificate and4 native input Kernel bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Bit-sized mov preserves width-matched symbolic floating values;generic actual-register copying,32-bit shuffle correspondence,and registered PTX value/exit/zero-query checks passed.Ordinary ld/st state-first qualifiers decode to the same original instructions for arbitrary operand environments/operands;module and rejection boundaries checked.Kernel PTX/Pre/Post,22 constraints,parameter direct reads and async protocols unchanged.Successful artifacts reused only with exact transitive source identity;no cold full replay or full paper/ISA/native/hardware certification."
+  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel universal correctness,per-original-Pre same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability retained;actual common MoE SAME22 joint certificate and4 native input bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Matching-width raw bits pass floating typed mov and ordinary scalar/vector stores without changing representation or bytes.Equal-width floating storeMemoryValue helper uses the same check,but the floating RegisterMemory wrapper remains outside admission.Strict typed ordinary Oracle reads,direct entry parameters,22 constraints,async protocols and original Kernel PTX/Pre/Post unchanged.Generic transport,registered real f32/f64 PTX and actual aligned/misaligned vector/order-query regressions checked.Nonzero numeric bit interpretation,general raw/float memory views and full paper/ISA/native/hardware certification remain incomplete.Successful artifacts reused only with exact transitive source identity;not a cold full replay."
 }

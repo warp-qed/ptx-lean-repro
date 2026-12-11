@@ -42,7 +42,7 @@ theorem actual_overwrite (bytes : Fin 16 → SymbolicByte) :
   have ha := overwrite_access_valid
   dsimp [thread] at ha
   simp [MachineState.evalStore,overwriteSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.requireType,ScalarType.accepts,he,IntegerWidth.bits,
+    MachineState.operand,MachineState.requireTransferType,ScalarType.acceptsRegister,ScalarType.accepts,he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,ordinaryStoreWritable,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     PTX.Tests.BulkGroupExecution.afterWait,PTX.Tests.BulkGroupExecution.afterCommit,PTX.Tests.BulkGroupExecution.afterCopy,state,MachineState.initial,MachineState.advance,MachineState.emitKinds,
     overwriteAccess,ha,afterOverwrite,afterMove,overwriteEvent,MachineState.emitMemory,MachineState.write,put,

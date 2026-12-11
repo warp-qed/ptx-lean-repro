@@ -119,7 +119,7 @@ theorem actual_store (t : Fin 2) :
   dsimp [thread] at ha
   unfold MachineState.evalStore
   simp only [hraw,bind,Except.bind,hvalue]
-  simp only [MachineState.requireType,show (ScalarType.unsigned .w32).accepts (.bits 32 1) from by decide,
+  simp only [MachineState.requireTransferType,ScalarType.acceptsRegister,show (ScalarType.unsigned .w32).accepts (.bits 32 1) from by decide,
     ↓reduceIte,pure,Except.pure,bind,Except.bind]
   erw [he]
   simp only [bind,Except.bind,show ¬8<4 from by decide,attributes,

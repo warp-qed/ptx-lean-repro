@@ -6,7 +6,7 @@
 
 普通 ld/st 同时接入规范示例的状态空间在前拼写及已有语义限定符在前拼写；任意环境/操作数下的完整解码结果相同，全部属性和非法形式检查保持，见 [MEMORY_SOURCE_FORMS](MEMORY_SOURCE_FORMS.md)。这只补源码形式，不提高指令执行或完整 ISA 认证等级。
 
-Bit-sized mov 对宽度匹配的符号浮点值保留格式和值；实际寄存器复制、32位 shuffle 对应以及源码级退出/值保持见 [MACHINE_MOVES](MACHINE_MOVES.md)。这不提供任意浮点/整数位重解释或新的数值舍入语义。
+Bit-sized mov 对宽度匹配的符号浮点值保留格式和值；浮点类型的 mov 及普通 scalar/vector store 原样传递匹配宽度的位模式。实际寄存器复制、32位 shuffle 对应、源码运行和向量对齐/顺序边界见 [MACHINE_MOVES](MACHINE_MOVES.md)。RegisterMemory 的等宽浮点辅助分支保持相同传值检查，浮点 wrapper 仍未开放准入；非零位模式的数值解释和一般 raw/float 内存视图尚未完整接入。
 
 论文§5.1的目标是81个固定限定符形式，作者未公开逐项清单；本页不以构造器数量冒充一一覆盖。tcgen05与cluster级分布式共享内存等属于论文列出的未来扩展。
 

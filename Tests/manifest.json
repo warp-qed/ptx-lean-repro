@@ -607,6 +607,78 @@
       "theorem": "same_generation_capacity_rejected",
       "kind": "Forbidden",
       "scope": "Concrete CTA64 protocol graph:33 distinct actual arrivals cannot inhabit a32-participant same generation,even with the returner's full warp present"
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "actual_scalar_copy",
+      "scope": "Arbitrary matching-width raw words through actual common scalar mov;geometry,thread,profile,Oracle,state and data arbitrary."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "actual_bits_store",
+      "scope": "Actual common store preserves raw bits and exact bytes under original allocation,space,parameter-write and wellformed checks."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "wrong_width_rejected",
+      "scope": "Internal transfer/encoding width guard;not a blanket claim about all PTX bitcasts."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "zero_transfer_has_canonical_bytes",
+      "scope": "Typed zero-bit encoding agrees with the existing real-zero bytes for each modeled format."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "source_reaches_exit",
+      "scope": "Pinned real PTX f32 nonzero/f64 zero source enters complete module decode and common run;arbitrary geometry,thread,profile and Oracle;single-thread interpreter fixture,not full Consistent."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "source_store_addresses_and_sizes",
+      "scope": "Exact write address/size projection retains threadStart and threadExit as non-memory entries."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "source_store_first_bytes",
+      "scope": "Real source writes the raw low bytes1/0;raw word1 is not mathematical float1.0."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "source_store_last_bytes",
+      "scope": "Real source preserves the high-byte zeros of both widths."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "source_uses_no_oracle",
+      "scope": "Scalar source fixture consumes no Oracle answers;ordinary data-load typing is unchanged."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "vector_bit_words_reach_whole_alignment_check",
+      "scope": "Actual v2.f32 raw-bit store reaches and preserves whole-vector alignment rejection;legal identity order input;not an aligned vector success or Consistent certificate."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "aligned_vector_preserves_raw_words",
+      "scope": "Actual aligned v2.f32 store emits exact raw component bytes1/0 at4096/4100 with original whole/per-component access,read-only parameter and semantics guards;identity component order;single-thread execution,not a full Consistent certificate."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
+      "theorem": "aligned_vector_keeps_order_query",
+      "scope": "The successful aligned vector fixture retains the existing one-query event-order protocol;the bit-transport extension does not silently remove the order choice."
     }
   ],
   "complete_litmus_coverage_certified": false,
@@ -625,6 +697,11 @@
       "ptx": "Tests/Frontend/fixtures/OrdinaryDirectionalFence.ptx",
       "syntax": "Tests/Frontend/OrdinaryDirectionalFenceSource.lean",
       "namespace": "PTX.Model.Tests.OrdinaryDirectionalFenceSource"
+    },
+    {
+      "ptx": "Tests/Execution/TypedBitTransfer/kernel.ptx",
+      "syntax": "Tests/Execution/TypedBitTransfer/Source.lean",
+      "namespace": "PTX.Tests.TypedBitTransferSource"
     }
   ]
 }

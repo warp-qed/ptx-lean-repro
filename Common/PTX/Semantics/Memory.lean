@@ -243,7 +243,7 @@ noncomputable def evalStore (s : MachineState) (geometry : LaunchGeometry)
   classical
   exact do
     let raw ← s.memoryPointer geometry thread store.address
-    let value ← requireType store.type (← s.operand geometry thread store.value)
+    let value ← requireTransferType store.type (← s.operand geometry thread store.value)
     let encoded ← match encodeMemoryValue store.type value with
       | some bytes => pure bytes
       | none => throw .operandType

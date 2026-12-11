@@ -76,7 +76,7 @@ theorem eval_output_store (p : Params) (c : ActiveInput p) (s : MachineState)
   rw [pointer]
   simp only [bind,Except.bind]
   rw [operand]
-  simp [parametersWritable,outputStoreInstruction,MachineState.requireType,ScalarType.accepts,encodeMemoryValue,
+  simp [parametersWritable,outputStoreInstruction,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireType,ScalarType.accepts,encodeMemoryValue,
     FloatFormat.bytes,made,space,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,storeNext,
     pure,bind,Except.bind,Except.pure,Except.mapError]

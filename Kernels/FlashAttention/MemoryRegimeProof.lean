@@ -1,3 +1,4 @@
+import Common.Proof.Values.CodecSizeRules
 import Kernels.FlashAttention.Proof
 import Common.Proof.Execution.State.ScalarStateRules
 namespace FlashAttention
@@ -80,7 +81,7 @@ theorem load_regime {initial : InitialMemory} (p : Params) (thread : ThreadCoord
     exact parameter_access_space (initial:=initial) p thread raw encoded access haccess
   · apply Or.inr
     rw [hfloat] at ht he
-    have hfour : encoded.size=4:=parameter_encoding_size 7 value encoded ht he
+    have hfour : encoded.size=4:=encoded_size_of_memoryBytes (.float .f32) value encoded he 4 rfl
     rw [hglobal] at haccess
     have facts:=global_access_regime (initial:=initial) p thread raw encoded access hfour haccess
     intro other hfacet
@@ -104,7 +105,7 @@ theorem store_regime {initial : InitialMemory} (p : Params) (thread : ThreadCoor
   have forms : store.space=.global ∧ store.type=.float .f32 := by
     simpa [dataProfile] using supported
   rw [forms.2] at ht he
-  have hfour : encoded.size=4:=parameter_encoding_size 7 value encoded ht he
+  have hfour : encoded.size=4:=encoded_size_of_memoryBytes (.float .f32) value encoded he 4 rfl
   rw [forms.1] at haccess
   have facts:=global_access_regime (initial:=initial) p thread raw encoded access hfour haccess
   intro other hfacet

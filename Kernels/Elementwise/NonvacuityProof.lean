@@ -116,7 +116,7 @@ theorem actual_output_store {initial : InitialMemory} (p : Params) (thread : Thr
   rw [hp]
   simp only [bind,Except.bind]
   rw [hop]
-  simp [parametersWritable,inputLoad,outputStore,MachineState.requireType,hop,ScalarType.accepts,
+  simp [parametersWritable,inputLoad,outputStore,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireType,hop,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,ha,hspace,ordinaryStoreWritable,ordinaryMemorySemanticsIn,
     MemoryOperation.wellFormed,MemoryAttributes.wellFormed,outputResult,
     pure,bind,Except.bind,Except.pure,Except.mapError]

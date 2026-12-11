@@ -109,7 +109,7 @@ theorem actual_store : afterLoad.evalStore geometry coord memory storeSpec=.ok a
   have ha := store_access_valid
   dsimp [thread] at ha
   simp [MachineState.evalStore,storeSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.requireType,ScalarType.accepts,he,IntegerWidth.bits,
+    MachineState.operand,MachineState.requireTransferType,ScalarType.acceptsRegister,ScalarType.accepts,he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,ordinaryStoreWritable,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterLoad,afterCopy,state,MachineState.initial,MachineState.advance,
     MachineState.write,put,storeAccess,ha,afterStore,storeEvent,MachineState.emitMemory,

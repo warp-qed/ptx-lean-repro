@@ -129,7 +129,7 @@ noncomputable def evalVectorStore (state : MachineState) (geometry : LaunchGeome
     if positiveBytes : 0 < bytes then
       let order←readEventOrder oracle state.query spec.count.lanes
       let values←traverseFin spec.count.lanes (fun i=>do
-        requireType spec.type (←state.operand geometry thread (spec.source i)))
+        requireTransferType spec.type (←state.operand geometry thread (spec.source i)))
       let payload←traverseFin spec.count.lanes (fun i=>
         match encodeMemoryValue spec.type (values i) with
         | some payload=>pure payload

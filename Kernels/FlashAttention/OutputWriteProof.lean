@@ -1,3 +1,4 @@
+import Common.Proof.Values.CodecSizeRules
 import Kernels.FlashAttention.OnlineProof
 import Common.Proof.Execution.State.ScalarRegisterRules
 namespace FlashAttention
@@ -58,7 +59,7 @@ theorem suffix_store_output {initial : InitialMemory} (p : Params) (thread : Thr
   have hr : raw=expected:=Except.ok.inj (hraw.symm.trans hpointer)
   subst raw
   rw [htype] at ht he
-  have hfour : encoded.size=4:=parameter_encoding_size 7 value encoded ht he
+  have hfour : encoded.size=4:=encoded_size_of_memoryBytes (.float .f32) value encoded he 4 rfl
   rw [hspace] at haccess
   obtain ⟨address,hresolve,hs,hbase,hsize,_,_,_,_,_,_⟩:=
     MachineState.makeMemoryAccess_sound (memory (initial:=initial) p) ((geometry p).threadId thread)

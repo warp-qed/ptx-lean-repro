@@ -33,7 +33,7 @@ theorem scalar_alignment_does_not_validate_vector (g : LaunchGeometry) (t : Thre
   classical
   simp [test_throw,Fin.cases,Fin.induction,Fin.induction.go,bind,pure,Except.bind,Except.pure,evalVectorStore,store,initial,ordinaryVectorComponentType,
     OrdinaryVectorCount.lanes,memoryPointer,pointerBits,operand,
-    readEventOrder,orderOracle,traverseFin,requireType,ScalarType.accepts,
+    readEventOrder,orderOracle,traverseFin,requireTransferType,ScalarType.acceptsRegister,requireType,ScalarType.accepts,
     ScalarType.memoryBytes,IntegerWidth.bytes,IntegerWidth.bits,
     encodeMemoryValue,encodeBitScalar,encodeInteger,vectorValidationPayload,
     makeMemoryAccess,environment,AddressModel.resolve,AddressModel.directTarget,

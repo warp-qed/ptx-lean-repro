@@ -1,5 +1,7 @@
 # 模型与工具测试
 
+[TypedBitTransfer](Execution/TypedBitTransfer/README.md) 将同一位宽的原始字经 f32/f64 mov 和 store 传递，检查任意位模式的公共执行/编码性质，以及真实 PTX 源码的退出、寄存器、地址、字节和查询。该目录集中保存 PTX、固定 AST、证明和说明；范围见 [MACHINE_MOVES](../Docs/MACHINE_MOVES.md)，检查状态见 validation.json。
+
 | 目录 | 用途 |
 | --- | --- |
 | Frontend/ | 语法保存、严格拒绝、源程序解码、声明与启动检查 |
