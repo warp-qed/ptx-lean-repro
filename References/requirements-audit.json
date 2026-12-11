@@ -50,7 +50,9 @@
         "Docs/STATUS.md",
         "References/verification.json",
         "Docs/CTA_BARRIERS.md",
-        "References/full-cta-barrier-check.json"
+        "References/full-cta-barrier-check.json",
+        "Docs/SHUFFLE_SELECTION.md",
+        "References/shuffle-protocol-check.json"
       ]
     },
     {
@@ -131,7 +133,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -264,5 +266,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1679-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. FullCTA directactualevent,exit/SW and omitted-count reverse protocol correspondence connected to same single/stream SAME22 witness. Original10Kernel,actualMoE,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async changes. Navigation generator descriptions checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending."
+  "current_verification_scope": "Current1681-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Allsixshuffle matching fields are compared bidirectionally overactualevents and independentcheckedISA source selection;arbitrary lane-localcontrol and originalinactive/nonmember guards preserved. SAME22 single/stream witness bridge. Original10Kernel/MoE/native9/2allocationentry certificates and fullCTA comparison retained. No runtime/PTX/Pre/Post/22/async change;navigation generator checked. Complete cold public entry and fullpaper/ISA/hardware certification remain pending."
 }

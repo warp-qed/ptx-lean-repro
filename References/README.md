@@ -58,3 +58,6 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 
 
 [full-cta-barrier-check.json](full-cta-barrier-check.json) 绑定论文 full-CTA 的直接实际事件规则、无显式计数 return 范围的双向协议对应和 single/stream 同候选见证连接；未认证 aligned/warp 级 ISA 条件。
+
+
+[shuffle-protocol-check.json](shuffle-protocol-check.json) 绑定实际事件、成员/代际/退出豁免和全部六项 shuffle 匹配字段的双向比较；使用独立 ISA 源 lane 公式并保留各 lane 控制字独立，连接同一 single/stream 候选见证，不认证架构收敛/静态指令调度。

@@ -68,6 +68,6 @@
     "Common/Proof/Execution/Memory/FixedInputRules.lean": "fac666a7c97cf0ff5cbfa6fe856bf921b0e2c36851603a69494e624da4390119",
     "Common/Proof/Execution/Memory/MemoryAccessRules.lean": "48b4d2e021b8a81761c80024cac3018af4c9ca45f40fd4fd85bb8af7d716663e"
   },
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
-  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "current_source_check": "Actual current1681-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

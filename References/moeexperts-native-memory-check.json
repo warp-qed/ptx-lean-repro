@@ -291,7 +291,7 @@
     "Kernels/MoEExperts/kernel.ptx": "4d2ed299ff7931a7df04ca04c3ff325bfabba71d009dd1aaeae6d966b4024319"
   },
   "scope": "Actual60bytehost ABI,u32route0/1 andthree finitebinary32 row-major input arrays derive original Pre and same source launch;original universal/samecandidate ConsistentComplete reused;independent nativePreSAT. Original metadata/emptycases preserved;no driver/nativepipeline/hardware certification.",
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
-  "verified_at_utc": "2026-12-11T09:51:45.454965+00:00",
-  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "verified_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "current_source_check": "Actual current1681-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

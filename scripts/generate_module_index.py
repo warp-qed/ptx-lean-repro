@@ -132,6 +132,8 @@ def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
  if stem in PROOF_ROLES:return PROOF_ROLES[stem]
  if stem=='SequentialMemoryOrderingRules':return '实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除'
+ if stem=='ShuffleProtocolSpecification':return '直接实际 shuffle 事件、成员就绪、代际、退出豁免和独立 ISA 选值表达'
+ if stem=='ShuffleProtocolCorrespondence':return '完整匹配字段的双向对应，保持各 lane 控制字独立并连接同一 single/stream 候选'
  if stem=='FullCTABarrierSpecification':return '论文 full-CTA 的直接实际事件、代际、退出豁免、SW 与完整核心规则表达'
  if stem=='FullCTABarrierCorrespondence':return '省略计数范围的双向 barrier 规则对应，并连接同一 single/stream 候选见证'
  if stem=='BulkElementSpecification':return '实际 relaxed.b128 chunk 的16字节自然对齐、scope/async proxy及公共强读写分类'

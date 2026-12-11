@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.ShuffleProtocolCorrespondence",
         "Common.Proof.Correspondence.FullCTABarrierCorrespondence",
         "Common.Proof.Correspondence.BulkElementSpecification",
         "Kernels.TwoThreadAdd.NativeAllocationProof",
@@ -1604,7 +1605,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "6142c01dd16ed3faff2b9283c1d7d6d7d739954f1a1098d380412953dd61827d",
+      "source_sha256": "f1eff90b2fae6fa6f40035b7509ab156f65ceb8f3eafe3e0ace019b34dc46c8d",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3438,6 +3439,27 @@
         "Common.Proof.Correspondence.AtomicityAxiomCorrespondence"
       ],
       "source_sha256": "e88d58143c60e3d18ae39e45a766a7a4eb67a928e7122c673c44537b8f6c74bf",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.ShuffleProtocolCorrespondence",
+      "path": "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.ShuffleProtocolSpecification",
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "592be135949b73d91ca032004da2d17f8804023d2cc33ae5bed4dd85333ca53c",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.ShuffleProtocolSpecification",
+      "path": "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean",
+      "imports": [
+        "Common.Proof.Correspondence.ShuffleSpecification"
+      ],
+      "source_sha256": "bc7e6d1ff8836d98eed9f4920cfd3f33aa4cfabca8afd66dfe65ceaa6a7efbfe",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

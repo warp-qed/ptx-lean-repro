@@ -128,6 +128,6 @@
     "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean": "2389992af9537bba7a6924b0e520fdca9ea0c554f9b92f12f620aee6d5273d82",
     "Common/Proof/Correspondence/FullCTABarrierSpecification.lean": "72e9a6890b6d29df8148185b02258188b0ab29a4ce107f107c7859de5e06def0"
   },
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
-  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "current_source_check": "Actual current1681-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

@@ -246,7 +246,7 @@
   "native_input_scope": "Actual28-bytehostABI+twoarbitrary-lengthfinitebinary32scorearraysincludingN0;arbitraryprofileanduntouchedbase.Originalgeometry/coverage/indexNoWrap/arena.Validonly;no expectedOracle/output premise.",
   "full_ISA_native_driver_or_hardware_certification": false,
   "Pre_satisfiability_independent_of_correctness_and_nonvacuity": true,
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
-  "verified_at_utc": "2026-12-11T09:51:45.454965+00:00",
-  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "verified_at_utc": "2026-12-11T10:02:03.084265+00:00",
+  "current_source_check": "Actual current1681-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

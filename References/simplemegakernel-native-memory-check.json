@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
   "entry": "Kernels/SimpleMegakernel/NativeMemoryProof.lean",
   "native_launch": "SimpleMegakernel.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "SimpleMegakernel.Unified.NativeMemory.original_pre_from_native_inputs",
@@ -222,5 +222,5 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "References/sources.lock.json": "254fb9f3ee9bb6780f0429de44588c520648333ecc17a7a5e51fe184117be02e"
   },
-  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
+  "current_source_check": "Actual current1681-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

@@ -9,6 +9,9 @@
 | [ShuffleTypes](../Common/PTX/Syntax/ShuffleTypes.lean) | 原控制字、四种模式、shufflePartner、成员掩码及允许的32位字值。 |
 | [Shuffle](../Common/PTX/Semantics/Shuffle.lean) | 原evalShuffle消费任意合类型Oracle答案、产生实际shuffle事件并写寄存器；同文件的ShuffleRules负责跨lane匹配和值约束。 |
 | [ShuffleSpecification](../Common/Proof/Correspondence/ShuffleSpecification.lean) | 按规范另写不限宽整数候选lane与谓词，证明原有限lane检查等价，并连接实际谓词写入及同一CandidateConstraints见证。 |
+| [ShuffleProtocolSpecification](../Common/Proof/Correspondence/ShuffleProtocolSpecification.lean) | 直接实际事件、mask/warp、退出豁免、完整匹配字段和独立 ISA 源 lane 的表达。 |
+| [ShuffleProtocolCorrespondence](../Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean) | 双向核对所有原匹配字段，并连接 single/stream 同一个 CandidateConstraints 见证。 |
+| [shuffle-protocol-check.json](../References/shuffle-protocol-check.json) | 上述协议比较、源码闭包与量化/认证边界的检查记录。 |
 | [Audit](../Audit.lean) | 将以上派生证明纳入当前项目源码及公理检查。 |
 
 ## 比较的算法
@@ -21,4 +24,17 @@
 
 ## 保持的边界
 
-shfl.sync不因此增加内存SW或proxy顺序。非成员或不活动来源没有无条件正确通信结论；成员匹配、退出豁免及代际协议仍由原公共规则负责。当前证明核对所列字段解码、lane/谓词算法及实际接入，没有独立认证整套匹配协议、目标架构收敛或调度。公共执行器、原Kernel PTX/Pre/Post、全部22项约束及异步协议均未修改。
+shfl.sync不因此增加内存SW或proxy顺序。非成员或不活动来源没有无条件正确通信结论；成员匹配、退出豁免及代际协议沿用原公共规则，并有下述直接事件表达的双向比较。字段解码、lane/谓词算法及匹配字段的对应不认证目标架构收敛、调度或 UB-freedom。公共执行器、原Kernel PTX/Pre/Post、全部22项约束及异步协议均未修改。
+
+
+## 匹配协议的实际事件对应
+
+`PaperShuffle.SyncEvent` 直接要求实际 event? 给出对应 program point 和 shuffle record，不把任意 register 值当作跨 lane 输入。Includes 检查原32位 member mask 的实际 bit；SameWarp 检查完整 CTA 身份和 warp。Exempt 要求真实 threadExit，并要求该线程的全部实际 shuffle 都属于严格更早 generation。
+
+`PaperShuffle.FullRules` 独立列明原协议的六个字段：本 lane 成员资格、同代同线程唯一性、po 上的代际增长、同 warp/代际的 mode 与 member mask 一致、已启动成员就绪或退出豁免，以及实际来源的输入/输出相等。offset、clamp 和输入值不要求跨 lane 相同。选值字段使用已独立核对的 PTX 整数候选/predicate 表达；`source_iff` 对任意四模式、lane 和32位控制字连接原 Fin32 来源。
+
+`rules_iff` 双向比较全部六项匹配字段，使用真实事件视图和严格早代退出条件；没有只检查若干固定 lane 或常数 mask。值保证保留原 source 存在、同 warp/代际和 source 属于 mask 的条件；不向退出或非成员来源添加无条件结果。
+
+`CandidateConstraints.paper_shuffle` 和 `Consistent.paper_shuffle` 保留原全部22项、同一个 witness.shuffles generation map 和实际公共图。single 使用本次启动图，stream 使用同一共同图的每启动协议投影，没有为各阶段另选候选。当前源码及公理检查范围见 validation.json。
+
+这是当前已表示 shuffle 匹配模型与直接事件/ISA 选值表达的比较。完整目标架构收敛、同一静态指令/调度的 ISA 对应和 UB-freedom 仍未认证；本比较不增加 memory SW，不改变执行、Pre/PTX/Post 或异步协议。

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-11T09:51:45.454965+00:00",
+  "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
   "entry": "Kernels/TwoThreadAdd/NativeMemoryProof.lean",
   "native_launch": "TwoThreadAdd.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "TwoThreadAdd.Unified.NativeMemory.original_pre_from_native_inputs",
@@ -224,5 +224,5 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "current_source_check": "Actual current1679-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
+  "current_source_check": "Actual current1681-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification."
 }

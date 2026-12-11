@@ -93,6 +93,8 @@
 | [RaceSpecification.lean](Correspondence/RaceSpecification.lean) | race 条件的规范表达与对应推导 | `ByteUnionCause`、`OperationRaceSpecification`、`operation_race_implies_dataRace` |
 | [ReadValueSpecification.lean](Correspondence/ReadValueSpecification.lean) | 读取的规范表达与对应推导 | `PaperReadValueSpecification`、`read_source_value_iff_specification`、`CandidateConstraints.paper_read_value` |
 | [SCPerLocationAxiomSpecification.lean](Correspondence/SCPerLocationAxiomSpecification.lean) | 逐位置 SC的规范表达与对应推导 | `ISASCPerLocationSpecification`、`morally_strong_memory_operations_overlap`、`sc_per_location_iff_isa_specification` |
+| [ShuffleProtocolCorrespondence.lean](Correspondence/ShuffleProtocolCorrespondence.lean) | 完整匹配字段的双向对应，保持各 lane 控制字独立并连接同一 single/stream 候选 | `event_view`、`warp_iff`、`includes_iff` |
+| [ShuffleProtocolSpecification.lean](Correspondence/ShuffleProtocolSpecification.lean) | 直接实际 shuffle 事件、成员就绪、代际、退出豁免和独立 ISA 选值表达 | `SyncEvent`、`SameWarp`、`Includes` |
 | [ShuffleSpecification.lean](Correspondence/ShuffleSpecification.lean) | 基础性质的规范表达与对应推导 | `maxLane`、`candidate`、`predicate` |
 | [TensorMapConflictShape.lean](Correspondence/TensorMapConflictShape.lean) | tensor-map：访问冲突、访问形状的规范表达与对应推导 | `TensorMapWidthSeparated`、`tensorMapWidthSeparated_of_not_tensormap`、`uniform_conflicts_avoid_tensormap_of_separated_widths` |
 | [TensormapFenceGuardSpecification.lean](Correspondence/TensormapFenceGuardSpecification.lean) | tensormap fence：基础性质的规范表达与对应推导 | `TensormapFenceGuardSpecification`、`global_domain_iff`、`tensormap_fence_guard_iff` |
