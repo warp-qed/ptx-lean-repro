@@ -1596,6 +1596,17 @@ import cutlass.Bug0007CtaReduce.FixedNonvacuityMemory
 import cutlass.Bug0007CtaReduce.FixedNonvacuityProof
 import cutlass.Bug0007CtaReduce.Proof
 import cutlass.Bug0007CtaReduce.Certificate
+import cutlass.Bug0065Umul128.BuggyPtx
+import cutlass.Bug0065Umul128.FixedPtx
+import cutlass.Bug0065Umul128.Kernel
+import cutlass.Bug0065Umul128.SourceProof
+import cutlass.Bug0065Umul128.BitVecProof
+import cutlass.Bug0065Umul128.StepRules
+import cutlass.Bug0065Umul128.TraceProof
+import cutlass.Bug0065Umul128.CorrectnessProof
+import cutlass.Bug0065Umul128.WitnessProof
+import cutlass.Bug0065Umul128.Proof
+import cutlass.Bug0065Umul128.Certificate
 
 
 /- This suffix runs after the original file has also been checked on its own.
