@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1831,
+  "current_project_modules": 1835,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added TMA/WGMMA full-function phase criterion,three Kmajor producer layout families,actual successful producer/consumer footprint bridge and originalPre Hopper actual issue specialization;all existing certificates retained in full Audit",
-  "executable_source_changes": "No existing Lean/runtime/frontend/Kernel source changes except Audit imports. New generic correspondence and Hopper-owned use-side specialization only. Runtime still differs from1676-module frozen cold baseline.",
+  "Audit_change": "Added checked arbitrary native allocation extension,input-image and successful scalar-memory frame rules plus originalPre TwoThreadAdd input specialization;all existing certificates retained in full Audit",
+  "executable_source_changes": "No existing Lean/runtime/frontend/Kernel source changes except Audit imports. New frontend use-side proof leaves and TwoThreadAdd-owned input-frame specialization only. Runtime still differs from1676-module frozen cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34691,
-  "current_Audit_log_sha256": "915a9ba4fa44960ad43f4ad78119119bcb2cdf2c7e865eaf44b77b4b219a56b6",
+  "current_theorem_declarations_axiom_audited": 34738,
+  "current_Audit_log_sha256": "7fc6c500a707ada9a8a9ca321da76db7cd1943603b3b2b4ec8448cb86e0ade5d",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1831-module full project axiom Audit with exact-source positive artifact reuse. New TMA/WGMMA producer-consumer layout bridge:current absolute/relative-origin address-function equivalence iff full encoded phase matches,with arbitrary64-bit start/offset and all3-bit base fields;three swizzled Kmajor full-row2B families preserve arbitrary leading and actual descriptor stride/mode/row-width/phase. Actual successful TMA element including OOB recovers actual weak async store;actual WGMMA half read by any sameCTA thread has equal complete virtual footprint. Values/Oracle/RF/cause/completion remain arbitrary and unassumed. Actual originalPre+Complete Hopper issue supplies original A/B descriptors and two-stage layouts through common bridge without newPre. Only two new use-side proof leaves and Audit imports change from2bbc1dc;all existing Lean/runtime/Frontend/original10Kernel PTX/Pre/Post/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Other MNmajor/partialwidth producer layouts,rawdescriptor legality/nonzero hardware interpretation andfull accessdecomposition remain uncertified;not full ISA/hardware/model certification or current whole-entry cold replay.",
-  "current_comparison_base_commit": "2bbc1dcccf32ace920a19f7834a1e146d10d5a60",
+  "scope": "Current1835-module full project axiom Audit with exact-source positive artifact reuse. Checked arbitrary compatible native allocation-table inclusion/reordering/append preserves all previous successful layout mappings,range/width/alias checks,actual addressing and immutable parameter image. Entire real native input byte normalization/physical-write list/total initialized image preserved,including arbitrary unprovided bytes. Original successful makeMemoryAccess and scalar load/store full states preserve forward;fixed parameter/Oracle reads,failures,queries and writeprotection retain exact equality. TwoThreadAdd real arbitrary host/device inputs instantiate actual checked extension and originalPre without using finalPost/nonvacuity. This is NOT full Kernel execution equivalence or framedKernel universal correctness/nonvacuity;new allocations may enable formerly failing accesses,so actual no-new-access domain and SAME22graph/Observer transfer remain necessary. Only four new use-side frontend/Kernel-owned proof leaves and Audit imports change from61b29ca;all existing Lean/runtime/Frontend model/original10KernelPTXPrePost/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not driverallocator/relocation/lifetimes/fullISA/hardware/model certification or current whole-entry cold replay.",
+  "current_comparison_base_commit": "61b29caeb93d1ef24b788ec74443400486e5f36b",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "5f1d6f18bfa04d2a461471a7f7bf81d0a8081f5b0da1eabd6fd3765242726c62",
+  "current_source_manifest_sha256": "01be21535bc6f0b82adf1a9470002155e38d0c848846cdfe7120298f7f5549ef",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3001,
+    "current_Audit_stage": 3010,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -218,5 +218,24 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T20:06:33.824353+00:00"
+  },
+  "native_allocation_input_frame": {
+    "checked": true,
+    "source_record": "References/native-allocation-frame-check.json",
+    "arbitrary_valid_compatible_extra_views": true,
+    "table_inclusion_and_reordering_supported": true,
+    "all_range_width_alias_checks_retained": true,
+    "whole_initialized_image_preserved": true,
+    "successful_scalar_load_store_states_preserved_forward": true,
+    "fixed_parameter_and_Oracle_reads_queries_preserved": true,
+    "TwoThreadAdd_actual_original_Pre_connected": true,
+    "new_Kernel_Pre_required": false,
+    "whole_Kernel_execution_frame_certified": false,
+    "framed_Kernel_universal_Post_certified": false,
+    "framed_Kernel_joint_nonvacuity_certified": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T20:25:34.032245+00:00"
   }
 }

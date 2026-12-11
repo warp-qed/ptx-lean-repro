@@ -1,3 +1,7 @@
+import Frontend.NativeAllocationFrameRules
+import Frontend.NativeInputFrameRules
+import Frontend.NativeExecutionFrameRules
+import Kernels.TwoThreadAdd.NativeAllocationFrameProof
 import Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence
 import Kernels.HopperMatmulParam.ProducerConsumerLayoutProof
 import Common.Proof.Correspondence.MmaProtocolCorrespondence

@@ -133,3 +133,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [ldmatrix/MMA完整匹配比较](MATRIX_FRAGMENTS.md#完整匹配记录与统一候选)已用实际控制事件分别双向比较原六项/五项协议字段，并连接同一single/stream候选。ldmatrix真实2B弱读取的宽度、对齐和shared归属已从成功执行推出；MMA逆向以任意实际片段构造输入矩阵，排除无法满足矩阵前提造成的空洞性。未增加内存同步、Pre或约束，未认证整行原子性、完整访问分解或ISA/硬件包含关系。
 
 [TMA生产者与WGMMA读取的布局桥接](WGMMA_CANONICAL_LAYOUT.md#与实际-tma-生产者的匹配)已比较绝对/相对swizzle完整地址函数的相位条件，并对三种swizzled K-major满行布局连接实际TMA写入（含OOB）和同CTA实际half读取的完整footprint。Hopper原Pre下的真实issue已复用公共桥接核对两套A/B描述符。未增加Pre/约束、固定读取Oracle或从地址一致推出可见性；其他producer布局、原始描述符合法性及完整访问分解仍待核对。
+
+[合法分配扩表基础](NATIVE_ALLOCATIONS.md#合法扩表与输入保持)已从真实分配表检查推导保留已有映射、整个实际输入初始化映像，以及成功标量load/store的完整状态；TwoThreadAdd实际host/device输入已恢复原Pre。额外视图仍做范围/位宽/兼容检查，不修改原Pre或22项约束。扩表可能启用原来失败的访问，完整Kernel执行、全称Post及统一候选的frame迁移仍待证明，未据正向成功保持宣称等价。

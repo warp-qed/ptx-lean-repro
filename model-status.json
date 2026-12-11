@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T20:06:33.824353+00:00",
+  "checked_at_utc": "2026-12-11T20:25:34.032245+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3001,
+    "current_Audit_stage": 3010,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3920,5 +3920,24 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T20:06:33.824353+00:00"
+  },
+  "native_allocation_input_frame": {
+    "checked": true,
+    "source_record": "References/native-allocation-frame-check.json",
+    "arbitrary_valid_compatible_extra_views": true,
+    "table_inclusion_and_reordering_supported": true,
+    "all_range_width_alias_checks_retained": true,
+    "whole_initialized_image_preserved": true,
+    "successful_scalar_load_store_states_preserved_forward": true,
+    "fixed_parameter_and_Oracle_reads_queries_preserved": true,
+    "TwoThreadAdd_actual_original_Pre_connected": true,
+    "new_Kernel_Pre_required": false,
+    "whole_Kernel_execution_frame_certified": false,
+    "framed_Kernel_universal_Post_certified": false,
+    "framed_Kernel_joint_nonvacuity_certified": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T20:25:34.032245+00:00"
   }
 }

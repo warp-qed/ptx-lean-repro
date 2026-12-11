@@ -20,6 +20,7 @@
 | [NativeInputProof.lean](NativeInputProof.lean) | 把实际 host 参数字节连接到同一 Kernel 启动及原规约。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 把实际 A/B buffer 字节连接到原初始内存及三项证明义务。 |
 | [NativeAllocationProof.lean](NativeAllocationProof.lean) | 由本 Kernel 的有限分配视图构造并检查公共内存布局，证明等于原布局；连接实际 host/device 字节，保持原 Pre 下全称正确性、联合非空洞性及独立 Pre 可满足性。 |
+| [NativeAllocationFrameProof.lean](NativeAllocationFrameProof.lean) | 从任意合法兼容额外视图的实际检查推出原输入初始化和原Pre保持；扩表下的完整执行/最终正确性迁移仍待完成。 |
 | [NativeGenericInputProof.lean](NativeGenericInputProof.lean) | 为本 Kernel 的 generic 指针输入建立解析、原 Pre 和原证书连接。 |
 | [RaceCorrespondence.lean](RaceCorrespondence.lean) | 从本 Kernel 的实际轨迹建立当前 race/taint 表达的比较。 |
 | [CoherenceCorrespondence.lean](CoherenceCorrespondence.lean) | 为本 Kernel 建立当前读源、读值或 coherence 表达的对应，具体量化范围见文件。 |

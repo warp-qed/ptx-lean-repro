@@ -50,4 +50,6 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 
 [TensorMapArguments.lean](TensorMapArguments.lean) 接受类型化 CUDA tiled2D 参数，显式检查被表示的枚举、尺寸和对齐，再构造原 TensorMap2D；不解码 opaque 128 字节。接口、单位和原生对应边界见 [TENSOR_MAP_ARGUMENTS](../Docs/TENSOR_MAP_ARGUMENTS.md)。
 
-[NativeAllocations.lean](NativeAllocations.lean) 从有限分配视图检查地址范围、状态空间位宽和重叠兼容性，再构造公共 Layout/MemoryEnvironment；[NativeAllocationRules.lean](NativeAllocationRules.lean) 证明真实查表与全部视图逐字节对应。物理身份是逻辑 allocation/offset 元数据，尚未认证 CUDA allocator、relocation 或窗口来源。接口与两个 Kernel 的连接见 [NATIVE_ALLOCATIONS](../Docs/NATIVE_ALLOCATIONS.md)。
+[NativeAllocations.lean](NativeAllocations.lean) 从有限分配视图检查地址范围、状态空间位宽和重叠兼容性，再构造公共 Layout/MemoryEnvironment；[NativeAllocationRules.lean](NativeAllocationRules.lean) 证明真实查表与全部视图逐字节对应。物理身份是逻辑 allocation/offset 元数据，尚未认证 CUDA allocator、relocation 或窗口来源。接口与十个独立 Kernel 和 MoE 顺序入口的连接见 [NATIVE_ALLOCATIONS](../Docs/NATIVE_ALLOCATIONS.md)。
+
+[NativeAllocationFrameRules.lean](NativeAllocationFrameRules.lean) 从真实成功的分配表检查推导扩表保持关系，允许兼容别名与任意合法附加视图；所有范围、位宽和交叉兼容检查仍执行。[NativeInputFrameRules.lean](NativeInputFrameRules.lean) 保持实际输入字节解码、物理写入列表及整个初始化映像。[NativeExecutionFrameRules.lean](NativeExecutionFrameRules.lean) 保持固定参数/普通Oracle读取、query和成功的scalar load/store；不声称新增分配后所有执行与原环境等价。完整Kernel执行迁移边界见 [NATIVE_ALLOCATIONS](../Docs/NATIVE_ALLOCATIONS.md#合法扩表与输入保持)。

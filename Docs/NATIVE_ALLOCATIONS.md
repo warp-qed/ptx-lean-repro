@@ -56,4 +56,39 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 范围与剩余义务
 
-上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、任意更大分配表的 frame/重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、任意更大分配表的完整Kernel执行 frame/重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+
+## 合法扩表与输入保持
+
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；完整Kernel执行和最终证书的扩表迁移仍未完成。
+
+| 文件 | 范围 |
+| --- | --- |
+| [NativeAllocationFrameRules](../Frontend/NativeAllocationFrameRules.lean) | 检查合法原表与任意额外视图的范围、位宽、交叉兼容；从真实成功构造器推导保留已有映射。支持合法表的任意包含/重排，不依赖前缀隐藏冲突。 |
+| [NativeInputFrameRules](../Frontend/NativeInputFrameRules.lean) | 保持实际归一化输入、物理写入列表与整个初始化函数；固定格式检查和物理别名去重保留。 |
+| [NativeExecutionFrameRules](../Frontend/NativeExecutionFrameRules.lean) | 保持实际成功的makeMemoryAccess、标量load/store及其完整结果状态；固定参数、普通Oracle、query和参数写保护保持。 |
+| [TwoThreadAdd/NativeAllocationFrameProof](../Kernels/TwoThreadAdd/NativeAllocationFrameProof.lean) | 在原范围/对齐/不重叠条件下连接实际分配表、原host/device输入和原Pre；额外视图不变成新的Kernel数据假设。 |
+
+令 before/after 为两张已验证分配表，before的每个视图都包含在after中，则：
+
+```text
+Layout(before, address) = some physical
+    ⇒ Layout(after, address) = some physical
+```
+
+证明利用整个after表的兼容性，允许兼容重叠/别名，不仅支持虚拟范围完全不相交的特例。追加构造器仍检查每个额外视图的状态空间位宽、全部额外视图之间的兼容性，以及它们与原视图的交叉兼容性；不接受相互冲突的表。
+
+`NativeMemoryExtends` 将实际地址解释和不可变入口参数保持为同一值，并记录上述部分映射保持。它是从真实检查结果推导的前端关系，不是新的Consistent字段、Kernel Pre或结果回调。
+
+对于旧环境中实际接受的输入转换，扩表后：
+
+```text
+initializeNativeGlobalInputs(before, base, buffers) = ok I
+    ⇒ initializeNativeGlobalInputs(after, base, buffers) = ok I
+```
+
+这里的I是整个total初始内存函数，实际字节解码、浮点字段检查、物理allocation/offset、别名去重与所有未提供字节均保持。TwoThreadAdd已用其任意两组实际输入字节和任意other映像实例化该推导，并恢复原Pre，未使用最终正确性或非空洞性定理。
+
+同一扩表关系还保持原来成功的makeMemoryAccess、evalLoad和evalStore：完整payload、事件、寄存器/16位backing、PC、指令时钟及query状态保持；固定参数读取与普通Oracle读取的答案/失败分类也保持。此处是成功求值的正向保持，不是所有执行的双向等价。
+
+不能仅凭这些结论迁移全称正确性：额外分配可能让原先未分配地址的访问成功。后续需要从实际程序和原Pre证明不会新增此类可接受行为，并处理共同图、Observer和全部22项约束的传递。当前十个基础Kernel与MoE原证书保留，扩表下完整Kernel证书尚未认证；没有新增分配成功即可正确的接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
