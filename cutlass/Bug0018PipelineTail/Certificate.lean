@@ -1,0 +1,8 @@
+import cutlass.Bug0018PipelineTail.Proof
+
+#print axioms Cutlass.Bug0018PipelineTail.buggy_counterexample
+#print axioms Cutlass.Bug0018PipelineTail.fixed_universal_correctness
+#print axioms Cutlass.Bug0018PipelineTail.fixed_joint_nonvacuity
+#print axioms Cutlass.Bug0018PipelineTail.pre_satisfiable
+#print axioms Cutlass.Bug0018PipelineTail.source_buggy_counterexample
+#print axioms Cutlass.Bug0018PipelineTail.source_fixed_certificate

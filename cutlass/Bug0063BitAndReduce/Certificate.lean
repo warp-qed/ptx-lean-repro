@@ -1,0 +1,8 @@
+import cutlass.Bug0063BitAndReduce.Proof
+
+#print axioms Cutlass.Bug0063BitAndReduce.buggy_counterexample
+#print axioms Cutlass.Bug0063BitAndReduce.fixed_universal_correctness
+#print axioms Cutlass.Bug0063BitAndReduce.fixed_joint_nonvacuity
+#print axioms Cutlass.Bug0063BitAndReduce.pre_satisfiable
+#print axioms Cutlass.Bug0063BitAndReduce.source_buggy_counterexample
+#print axioms Cutlass.Bug0063BitAndReduce.source_fixed_certificate

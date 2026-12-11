@@ -1,0 +1,59 @@
+.version 9.2
+.target sm_80
+.address_size 64
+
+.visible .entry bit_and_reduce_fixed(
+	.param .u64 bit_and_reduce_fixed_param_0,
+	.param .u32 bit_and_reduce_fixed_param_1,
+	.param .u64 bit_and_reduce_fixed_param_2
+)
+{
+	.reg .pred 	%p<6>;
+	.reg .b16 	%rs<2>;
+	.reg .b32 	%r<23>;
+	.reg .b64 	%rd<10>;
+
+
+	ld.param.u64 	%rd5, [bit_and_reduce_fixed_param_0];
+	ld.param.u32 	%r11, [bit_and_reduce_fixed_param_1];
+	ld.param.u64 	%rd4, [bit_and_reduce_fixed_param_2];
+	cvta.to.global.u64 	%rd1, %rd5;
+	and.b32  	%r1, %r11, 7;
+	shr.u32 	%r2, %r11, 3;
+	setp.eq.s32 	%p1, %r2, 0;
+	mov.u32 	%r21, 1;
+	@%p1 bra 	$L__BB1_3;
+
+	mov.u32 	%r21, 1;
+	mov.u32 	%r19, 0;
+	mov.u64 	%rd9, %rd1;
+
+$L__BB1_2:
+	ld.global.u8 	%rs1, [%rd9];
+	setp.eq.s16 	%p2, %rs1, 255;
+	selp.b32 	%r21, %r21, 0, %p2;
+	add.s64 	%rd9, %rd9, 1;
+	add.s32 	%r19, %r19, 1;
+	setp.lt.u32 	%p3, %r19, %r2;
+	@%p3 bra 	$L__BB1_2;
+
+$L__BB1_3:
+	setp.eq.s32 	%p4, %r1, 0;
+	@%p4 bra 	$L__BB1_5;
+
+	mov.u32 	%r14, -1;
+	shl.b32 	%r15, %r14, %r1;
+	not.b32 	%r16, %r15;
+	cvt.u64.u32 	%rd6, %r2;
+	add.s64 	%rd7, %rd1, %rd6;
+	ld.global.u8 	%r17, [%rd7];
+	and.b32  	%r18, %r17, %r16;
+	setp.eq.s32 	%p5, %r18, %r16;
+	selp.b32 	%r21, %r21, 0, %p5;
+
+$L__BB1_5:
+	cvta.to.global.u64 	%rd8, %rd4;
+	st.global.u8 	[%rd8], %r21;
+	ret;
+
+}
