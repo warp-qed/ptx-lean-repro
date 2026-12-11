@@ -84,3 +84,5 @@ MoERouting 的实际 host/device 字节入口已完成定向证书：从原28字
 AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binary16数组现由本Kernel目录的四步原生桥连接原Pre、原全称正确性和同候选联合非空洞性；普通维度及K=0的原生Pre实例独立构造。原PTX/Pre/Post、公共模型及全部异步协议保持；当前整合状态见validation.json和[记录](../References/ampere-native-memory-check.json)。
 
 [Shuffle源lane及谓词](SHUFFLE_SELECTION.md)已对四种模式、任意32位控制字和所有lane证明与固定PTX伪代码的对应，包括显式范围检查不排除规范允许选择；实际evalShuffle谓词写入/query及同一CandidateConstraints见证中的值规则均已连接。保留成员/warp/generation条件，不增加内存SW、不固定任意Oracle答案；匹配协议和架构收敛的完整对应仍未认证，当前源码检查范围见validation.json。
+
+[矩阵片段与实际来源](MATRIX_FRAGMENTS.md)已核对当前ldmatrix x1/x2/x4及两种transpose的每元素唯一接收lane/half、真实行地址供应者和成功evalLdMatrix读地址；MMA的A/B/C分段坐标已同原代数坐标比较并连接原乘加表达及真实匹配协议。复用既有覆盖/逆映射和执行证明，未改运行语义、访问分解、22项约束或原Kernel规约；完整dtype/粒度/收敛及硬件对应仍未认证，当前源码检查范围见validation.json。

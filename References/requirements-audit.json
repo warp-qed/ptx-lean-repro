@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
+  "checked_at_utc": "2026-12-11T04:35:28.464556+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current 1650-source project and axiom Audit passed. Shared ShuffleSpecification compares all4 modes and arbitrary32-bit controls against fixed PTX9.4 integer source/predicate pseudocode;the extra implementation range guard removes no accepted source. Actual evalShuffle predicate-register write and exact one-query increment checked;same CandidateConstraints witness supplies value equality only with original warp/generation/member guards. Runtime,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Only successful artifacts with identical transitive source identity are reused. Full paper/ISA/protocol/native-driver/hardware certification remains incomplete."
+  "current_verification_scope": "Current 1652-source project and axiom Audit passed. LdMatrixSpecification proves every8x8 cell has a unique receiving lane/half for x1/x2/x4 and both transpose modes,actual group consumers/suppliers and actual successful evaluator read addresses without a common row stride. MmaFragmentSpecification compares literal ISA piecewise A/B/C coordinates with original algebraic coordinates and reuses original coverage/inverse/product proofs to connect matched protocol results. Runtime,event decomposition,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Successful artifacts reused only with identical transitive sources. Full paper/ISA/access-granularity/native-driver/hardware certification remains incomplete."
 }

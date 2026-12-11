@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.LdMatrixSpecification",
+        "Common.Proof.Correspondence.MmaFragmentSpecification",
         "Common.Proof.Correspondence.ShuffleSpecification",
         "Kernels.AmpereTiledMatmul.NativeCertificate",
         "Kernels.MoERouting.NativeCertificate",
@@ -1591,7 +1593,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "47fabee748f005a41861a2e9e41e842eb6e0b38601f323afb104c13396b79128",
+      "source_sha256": "f2bdd6fe61cd891a1515a6c9e254118d2cb568a106d2c206525fec45318d0f32",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3257,12 +3259,33 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Correspondence.LdMatrixSpecification",
+      "path": "Common/Proof/Correspondence/LdMatrixSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Consistency",
+        "Common.Proof.Execution.Collectives.LdMatrixDataRules"
+      ],
+      "source_sha256": "d98ecc9b48110bb5aebb2e6f9da51049ed020f12e4373f100b63312ff467ee0c",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Correspondence.MemoryStrengthSpecification",
       "path": "Common/Proof/Correspondence/MemoryStrengthSpecification.lean",
       "imports": [
         "Common.PTX.MemoryModel.ByteGraph"
       ],
       "source_sha256": "92b6c1ed00765837fd317abeb1c1fdf4cfc6ef5d94f84a45b32ed5cc2590dd73",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.MmaFragmentSpecification",
+      "path": "Common/Proof/Correspondence/MmaFragmentSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "d3ca7cf129d2793f5a8d838264cf45ae9572893801a77511cbf11c47e32392f5",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

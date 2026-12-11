@@ -77,7 +77,9 @@
 | [FenceSCSpecification.lean](Correspondence/FenceSCSpecification.lean) | 基础性质的规范表达与对应推导 | `FenceSCSpecification`、`fenceSCOrder_meets_specification`、`withSC` |
 | [Integer16ExecutionCorrespondence.lean](Correspondence/Integer16ExecutionCorrespondence.lean) | 16 位整数：实际执行的规范表达与对应推导 | `evalScalar_canonical16_product`、`evalScalar_canonical16_shift`、`evalScalar_canonical16_compare` |
 | [Integer16OperationCorrespondence.lean](Correspondence/Integer16OperationCorrespondence.lean) | 16 位整数：基础性质的规范表达与对应推导 | `extend`、`extend_low`、`ofInt64_low32` |
+| [LdMatrixSpecification.lean](Correspondence/LdMatrixSpecification.lean) | ldmatrix：基础性质的规范表达与对应推导 | `consumerLane`、`consumerHalf`、`cell_selected` |
 | [MemoryStrengthSpecification.lean](Correspondence/MemoryStrengthSpecification.lean) | 强度/作用域、字节内存的规范表达与对应推导 | `ISAHasStrongMemoryQualifier`、`ISADeclaredMemoryScope`、`ISAStrongMemoryScope` |
+| [MmaFragmentSpecification.lean](Correspondence/MmaFragmentSpecification.lean) | MMA：基础性质的规范表达与对应推导 | `aPosition`、`bPosition`、`cPosition` |
 | [ObservationFacetSpecification.lean](Correspondence/ObservationFacetSpecification.lean) | 基础性质的规范表达与对应推导 | `ObservationFacetStep`、`FacetObservation`、`facet_path_from_write` |
 | [OperationAddressMemorySpecification.lean](Correspondence/OperationAddressMemorySpecification.lean) | 字节内存的规范表达与对应推导 | `AddressOperationRaceSpecification`、`AddressOperationTaintSpecification`、`AddressReadSourceSpecification` |
 | [OperationCausalitySpecification.lean](Correspondence/OperationCausalitySpecification.lean) | 因果关系的规范表达与对应推导 | `OperationPreservedRoute`、`OperationPreservedBase`、`OperationCausalitySpecification` |

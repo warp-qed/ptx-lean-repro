@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_shuffle_source_selection",
-  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
-  "scope": "Current 1650-source project and axiom Audit passed. Shared ShuffleSpecification compares all4 modes and arbitrary32-bit controls against fixed PTX9.4 integer source/predicate pseudocode;the extra implementation range guard removes no accepted source. Actual evalShuffle predicate-register write and exact one-query increment checked;same CandidateConstraints witness supplies value equality only with original warp/generation/member guards. Runtime,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Only successful artifacts with identical transitive source identity are reused. Full paper/ISA/protocol/native-driver/hardware certification remains incomplete.",
+  "status": "passed_current_unified_model_matrix_fragment_selection",
+  "checked_at_utc": "2026-12-11T04:35:28.464556+00:00",
+  "scope": "Current 1652-source project and axiom Audit passed. LdMatrixSpecification proves every8x8 cell has a unique receiving lane/half for x1/x2/x4 and both transpose modes,actual group consumers/suppliers and actual successful evaluator read addresses without a common row stride. MmaFragmentSpecification compares literal ISA piecewise A/B/C coordinates with original algebraic coordinates and reuses original coverage/inverse/product proofs to connect matched protocol results. Runtime,event decomposition,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Successful artifacts reused only with identical transitive sources. Full paper/ISA/access-granularity/native-driver/hardware certification remains incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1650,
-    "project_theorems_axiom_audited": 27998,
+    "project_modules": 1652,
+    "project_theorems_axiom_audited": 28037,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1649,
+    "verified_exact_source_modules_reused": 1651,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,7 +35,7 @@
   "frontend": {
     "status": "current_Lean_entry_checks_and_source_AST_audit_only",
     "python_executable_suites_replayed": false,
-    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained. Shared shuffle comparison and actual evaluator/witness connections are checked;Python executable frontend suites not replayed. No full protocol/hardware certification."
+    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained. Shared ldmatrix cell/source and MMA fragment/product connections checked;Python executable frontend suites not replayed. No full access-granularity/protocol/hardware certification."
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -58,7 +58,7 @@
     "twothreadadd-native-memory-check.json"
   ],
   "source_sha256": {
-    "Audit.lean": "47fabee748f005a41861a2e9e41e842eb6e0b38601f323afb104c13396b79128",
+    "Audit.lean": "f2bdd6fe61cd891a1515a6c9e254118d2cb568a106d2c206525fec45318d0f32",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -205,7 +205,9 @@
     "Common/Proof/Correspondence/FenceSCSpecification.lean": "2c289663fecaca065faad33e4f5b19c268bdd734176115834211ddd650e7adc8",
     "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean": "577cb65e4e20eeedbd649e37cf7f6debb4aaf54e10922b9f3ac33897ce7359f0",
     "Common/Proof/Correspondence/Integer16OperationCorrespondence.lean": "12b78a134a84117520be6b14e7734e9c06d973061acef340fa3d1fd08cafc3ee",
+    "Common/Proof/Correspondence/LdMatrixSpecification.lean": "d98ecc9b48110bb5aebb2e6f9da51049ed020f12e4373f100b63312ff467ee0c",
     "Common/Proof/Correspondence/MemoryStrengthSpecification.lean": "92b6c1ed00765837fd317abeb1c1fdf4cfc6ef5d94f84a45b32ed5cc2590dd73",
+    "Common/Proof/Correspondence/MmaFragmentSpecification.lean": "d3ca7cf129d2793f5a8d838264cf45ae9572893801a77511cbf11c47e32392f5",
     "Common/Proof/Correspondence/ObservationFacetSpecification.lean": "8bd2658d811ead095dce7b31a79bb172d8be2198bcf689a15867510c4c7f4726",
     "Common/Proof/Correspondence/OperationAddressMemorySpecification.lean": "46c826e2234fa3905e4fe47419fd9971410072dbbad2af93280a9a4747dabea5",
     "Common/Proof/Correspondence/OperationCausalitySpecification.lean": "84b2e05136962589fdfcfaec67e3bb7fe8bdd775042adf3082937b1eff16d991",
@@ -1747,7 +1749,7 @@
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T04:35:28.464556+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -1979,5 +1981,27 @@
       2744
     ],
     "checked_at_utc": "2026-12-11T04:22:21.827042+00:00"
+  },
+  "matrix_fragment_selection": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "whole_project_source_checked": true,
+    "proof_sources": [
+      "Common/Proof/Correspondence/LdMatrixSpecification.lean",
+      "Common/Proof/Correspondence/MmaFragmentSpecification.lean"
+    ],
+    "ldmatrix_all_counts_and_transposes": true,
+    "ldmatrix_unique_cell_consumer_checked": true,
+    "ldmatrix_actual_protocol_and_evaluator_source_checked": true,
+    "mma_literal_piecewise_coordinates_checked": true,
+    "mma_original_product_and_actual_protocol_connected": true,
+    "existing_inverse_and_execution_proofs_reused": true,
+    "runtime_or_constraints_changed": false,
+    "full_access_granularity_or_hardware_certification": false,
+    "targeted_successful_stages": [
+      2748,
+      2749
+    ],
+    "checked_at_utc": "2026-12-11T04:35:28.464556+00:00"
   }
 }

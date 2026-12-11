@@ -1,3 +1,5 @@
+import Common.Proof.Correspondence.LdMatrixSpecification
+import Common.Proof.Correspondence.MmaFragmentSpecification
 import Common.Proof.Correspondence.ShuffleSpecification
 import Kernels.AmpereTiledMatmul.NativeCertificate
 import Kernels.MoERouting.NativeCertificate
