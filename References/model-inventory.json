@@ -1649,6 +1649,20 @@
         "cutlass.Bug0024RmsNormOffset.WitnessProof",
         "cutlass.Bug0024RmsNormOffset.Proof",
         "cutlass.Bug0024RmsNormOffset.Certificate",
+        "cutlass.Bug0001CpAsyncScale.BuggyPtx",
+        "cutlass.Bug0001CpAsyncScale.FixedPtx",
+        "cutlass.Bug0001CpAsyncScale.Kernel",
+        "cutlass.Bug0001CpAsyncScale.SourceProof",
+        "cutlass.Bug0001CpAsyncScale.StepRules",
+        "cutlass.Bug0001CpAsyncScale.TraceProof",
+        "cutlass.Bug0001CpAsyncScale.CorrectnessProof",
+        "cutlass.Bug0001CpAsyncScale.WitnessBase",
+        "cutlass.Bug0001CpAsyncScale.WitnessSetup",
+        "cutlass.Bug0001CpAsyncScale.WitnessOrder",
+        "cutlass.Bug0001CpAsyncScale.WitnessMemory",
+        "cutlass.Bug0001CpAsyncScale.WitnessProof",
+        "cutlass.Bug0001CpAsyncScale.Proof",
+        "cutlass.Bug0001CpAsyncScale.Certificate",
         "Tests.Execution.TensorMapHistory.ConsumerCandidatePollingSourceProof",
         "Tests.Execution.TensorMapHistory.ConsumerCandidateSourceProof",
         "Tests.Execution.TensorMapHistory.ConsumerPollingSourceProof",
@@ -1663,7 +1677,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "8d59d6245d2dd9e1a8c5601841accbb8335a1b9b4a1a2cd60e160420d5ff7d2a",
+      "source_sha256": "941cfa5d01f1c199a96b080dd4a5c4ac8053191a1de03449340d86731ca6bc4b",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -20686,9 +20700,163 @@
       "imports": [
         "cutlass.Bug0007CtaReduce.Certificate",
         "cutlass.Bug0065Umul128.Certificate",
-        "cutlass.Bug0024RmsNormOffset.Certificate"
+        "cutlass.Bug0024RmsNormOffset.Certificate",
+        "cutlass.Bug0001CpAsyncScale.Certificate"
       ],
-      "source_sha256": "18dd7998a7b319e783e3f3090f89fef4890fd78c79886791d957816c1776a44e",
+      "source_sha256": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.BuggyPtx",
+      "path": "cutlass/Bug0001CpAsyncScale/BuggyPtx.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "0f30dd6dd19353f0ca5df6a3d1252ae7bc3821599e751a8e2e5d5a9c07a19151",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.Certificate",
+      "path": "cutlass/Bug0001CpAsyncScale/Certificate.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.Proof"
+      ],
+      "source_sha256": "98e8f3eb3988109d907cadef7563893aa61705a71a35f1c38c9acb74d643178e",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.CorrectnessProof",
+      "path": "cutlass/Bug0001CpAsyncScale/CorrectnessProof.lean",
+      "imports": [
+        "Mathlib.Data.Finset.Basic",
+        "Common.Proof.Execution.State.Observer",
+        "Common.Proof.Relations.ReadWriteRaceRules",
+        "cutlass.Bug0001CpAsyncScale.TraceProof"
+      ],
+      "source_sha256": "0426f7ad28461d81d6fbec6fb71ea45d1eb634621651c7e4a57c3a8f54827fc2",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.FixedPtx",
+      "path": "cutlass/Bug0001CpAsyncScale/FixedPtx.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "cb72d355635f17d8f49c723e0bde955981f7a19386cc494b6eafc527fdc804a5",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.Kernel",
+      "path": "cutlass/Bug0001CpAsyncScale/Kernel.lean",
+      "imports": [
+        "Common.Proof",
+        "Frontend.Parameters",
+        "cutlass.Bug0001CpAsyncScale.BuggyPtx",
+        "cutlass.Bug0001CpAsyncScale.FixedPtx"
+      ],
+      "source_sha256": "824a55791c3ba4ee574bbc89cb2b4585639c23727b58d386da89b854dc3d82bb",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.Proof",
+      "path": "cutlass/Bug0001CpAsyncScale/Proof.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.WitnessProof"
+      ],
+      "source_sha256": "d43c0359aadb7a63b3e3e03f4eca84e4c28a0df5b3bbf9a042388bb3d3b89532",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.SourceProof",
+      "path": "cutlass/Bug0001CpAsyncScale/SourceProof.lean",
+      "imports": [
+        "Frontend.Launch",
+        "cutlass.Bug0001CpAsyncScale.Kernel"
+      ],
+      "source_sha256": "2b0340d19d5d0a452227ef5440882408753d9f12ff36acae96a1ed3b51db628a",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.StepRules",
+      "path": "cutlass/Bug0001CpAsyncScale/StepRules.lean",
+      "imports": [
+        "Common.Proof.Values.Integer16FrameRules",
+        "Common.Proof.Execution.Memory.LoadSourceRules",
+        "Common.Proof.Execution.Trace.RunRules",
+        "Common.Proof.Execution.Collectives.CpAsyncDataRules",
+        "cutlass.Bug0001CpAsyncScale.SourceProof"
+      ],
+      "source_sha256": "eb71a31b5b4de78cb1b520312cfbb5327c050163193e7ebdfa9120b9d2a89dd8",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.TraceProof",
+      "path": "cutlass/Bug0001CpAsyncScale/TraceProof.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.StepRules"
+      ],
+      "source_sha256": "ebae61316e1876d15450981c62086c779af609657969aa10c13ff67418f05f2a",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.WitnessBase",
+      "path": "cutlass/Bug0001CpAsyncScale/WitnessBase.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.CorrectnessProof"
+      ],
+      "source_sha256": "87e17f3f6f0df7c7d2eed8ffa518dd3250494a0829dad40f25e6c8a56abef577",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.WitnessMemory",
+      "path": "cutlass/Bug0001CpAsyncScale/WitnessMemory.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.WitnessOrder"
+      ],
+      "source_sha256": "dca81ae5675ae1453c0a6ede93ae5ec21dd5a10fe6aa861eeb12d182a78d002c",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.WitnessOrder",
+      "path": "cutlass/Bug0001CpAsyncScale/WitnessOrder.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.WitnessSetup"
+      ],
+      "source_sha256": "496f1efab8c2df0fb76e13a80037c32e07a022444c89bdfe7aad1d8f7396f98e",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.WitnessProof",
+      "path": "cutlass/Bug0001CpAsyncScale/WitnessProof.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.WitnessMemory"
+      ],
+      "source_sha256": "86b0dd8b6f97df87067e19caa905f6ba48e665b74d29a41a7a6aa4231c5bebd7",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0001CpAsyncScale.WitnessSetup",
+      "path": "cutlass/Bug0001CpAsyncScale/WitnessSetup.lean",
+      "imports": [
+        "cutlass.Bug0001CpAsyncScale.CorrectnessProof",
+        "cutlass.Bug0001CpAsyncScale.SourceProof",
+        "cutlass.Bug0001CpAsyncScale.WitnessBase"
+      ],
+      "source_sha256": "ed08e88c73e194e2049b8be22f571f571a4fb8be5f52c80ea2e12e5cf6f80b6d",
       "layer": "cutlass",
       "runtime_root_reachable": false
     },
