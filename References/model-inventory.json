@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.ShuffleSpecification",
         "Kernels.AmpereTiledMatmul.NativeCertificate",
         "Kernels.MoERouting.NativeCertificate",
         "Kernels.ScalarMatmul.Certificate",
@@ -1590,7 +1591,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "db69b7abcd3434f8f53587626cd08f71c847622f69c68f73f8f9ae849699da17",
+      "source_sha256": "47fabee748f005a41861a2e9e41e842eb6e0b38601f323afb104c13396b79128",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3347,6 +3348,16 @@
         "Common.Proof.Correspondence.AtomicityAxiomCorrespondence"
       ],
       "source_sha256": "e88d58143c60e3d18ae39e45a766a7a4eb67a928e7122c673c44537b8f6c74bf",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.ShuffleSpecification",
+      "path": "Common/Proof/Correspondence/ShuffleSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

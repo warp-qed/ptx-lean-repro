@@ -1,7 +1,7 @@
 {
   "schema_version": 6,
   "host": "hina",
-  "status": "passed_current_unified_model_ampere_native_input",
+  "status": "passed_current_unified_model_shuffle_source_selection",
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
@@ -16,7 +16,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -27,7 +27,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -56,7 +56,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -70,7 +70,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -84,7 +84,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -98,7 +98,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -112,7 +112,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -122,7 +122,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -133,7 +133,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+      "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
-  "checked_scope": "Current 1649-source project and axiom Audit passed. Ampere actual 36-byte host ABI and finite binary16 arrays use A row-major and B column-major storage; original layout and launch conditions derive the unmodified Pre. The original universal Post and same-candidate Consistent/Complete certificate are reused. Ordinary and K=0 native Pre instances are independent of correctness/nonvacuity. Original 10 Kernel certificates, actual common MoE SAME22, previous 5 native bridges and ScalarMatmul 4 entries retained. Common runtime, original PTX/Pre/Post, all22 constraints and async semantics unchanged. Artifact reuse requires successful receipts and identical transitive sources. Full paper/ISA/native-driver/hardware correspondence remains incomplete.",
+  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
+  "checked_scope": "Current 1650-source project and axiom Audit passed. Shared ShuffleSpecification compares all4 modes and arbitrary32-bit controls against fixed PTX9.4 integer source/predicate pseudocode;the extra implementation range guard removes no accepted source. Actual evalShuffle predicate-register write and exact one-query increment checked;same CandidateConstraints witness supplies value equality only with original warp/generation/member guards. Runtime,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Only successful artifacts with identical transitive source identity are reused. Full paper/ISA/protocol/native-driver/hardware certification remains incomplete.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current 1649-source project and axiom Audit passed. Ampere actual 36-byte host ABI and finite binary16 arrays use A row-major and B column-major storage; original layout and launch conditions derive the unmodified Pre. The original universal Post and same-candidate Consistent/Complete certificate are reused. Ordinary and K=0 native Pre instances are independent of correctness/nonvacuity. Original 10 Kernel certificates, actual common MoE SAME22, previous 5 native bridges and ScalarMatmul 4 entries retained. Common runtime, original PTX/Pre/Post, all22 constraints and async semantics unchanged. Artifact reuse requires successful receipts and identical transitive sources. Full paper/ISA/native-driver/hardware correspondence remains incomplete.",
+  "current_development_scope": "Current 1650-source project and axiom Audit passed. Shared ShuffleSpecification compares all4 modes and arbitrary32-bit controls against fixed PTX9.4 integer source/predicate pseudocode;the extra implementation range guard removes no accepted source. Actual evalShuffle predicate-register write and exact one-query increment checked;same CandidateConstraints witness supplies value equality only with original warp/generation/member guards. Runtime,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Only successful artifacts with identical transitive source identity are reused. Full paper/ISA/protocol/native-driver/hardware certification remains incomplete.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -411,7 +411,7 @@
     "regression_scope": "Concrete 32-thread protocol graph,not a full raw-interpreter Consistent candidate"
   },
   "source_sha256": {
-    "Audit.lean": "db69b7abcd3434f8f53587626cd08f71c847622f69c68f73f8f9ae849699da17",
+    "Audit.lean": "47fabee748f005a41861a2e9e41e842eb6e0b38601f323afb104c13396b79128",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -567,6 +567,7 @@
     "Common/Proof/Correspondence/RaceSpecification.lean": "11b829693c28e9e81345d8ca10a4e3156d72536ec1d7f9ff7c251ff03b4cc48a",
     "Common/Proof/Correspondence/ReadValueSpecification.lean": "af158488c4cac3bf6fc12035baf3de27e773971405342f842052d4c94e222547",
     "Common/Proof/Correspondence/SCPerLocationAxiomSpecification.lean": "e88d58143c60e3d18ae39e45a766a7a4eb67a928e7122c673c44537b8f6c74bf",
+    "Common/Proof/Correspondence/ShuffleSpecification.lean": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd",
     "Common/Proof/Correspondence/TensorMapConflictShape.lean": "e75c81c6710f676a62316737019f4fa4adf1ec8e0cfc5866850f8bfa02abe01f",
     "Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean": "7188412b1aeed08b2440025d98facabb0381dfc5731db28adab9f48307b1cd9b",
     "Common/Proof/Correspondence/UniformRaceCoherenceCorrespondence.lean": "12bd338626037c0ab2e55669877ca62d9cceccf96db33509dd729919c94d9e2f",
@@ -2061,7 +2062,7 @@
     "Tests/MemoryModel/WgmmaPatternPhase.lean": "d46552ce489b343a86cd563935838c4a400a18fd869c5fb29cb21c6efe943d6d",
     "Tests/MemoryModel/WgmmaRegisters.lean": "4bf35e395c1acbf9ee50709d02585d67722e24a9bf74740f5d43df05870e1290"
   },
-  "project_theorems_axiom_audited": 27971,
+  "project_theorems_axiom_audited": 27998,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2357,5 +2358,20 @@
     ],
     "full_native_driver_or_hardware_certification": false,
     "checked_at_utc": "2026-12-11T04:11:22.036851+00:00"
+  },
+  "shuffle_source_selection": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "whole_project_source_checked": true,
+    "proof_source": "Common/Proof/Correspondence/ShuffleSpecification.lean",
+    "all_modes_and_controls": true,
+    "actual_predicate_register_and_query_checked": true,
+    "same_unified_candidate_value_rule_checked": true,
+    "runtime_or_constraints_changed": false,
+    "full_shuffle_protocol_or_hardware_certification": false,
+    "targeted_successful_stages": [
+      2744
+    ],
+    "checked_at_utc": "2026-12-11T04:22:21.827042+00:00"
   }
 }

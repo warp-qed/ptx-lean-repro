@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.ShuffleSpecification
 import Kernels.AmpereTiledMatmul.NativeCertificate
 import Kernels.MoERouting.NativeCertificate
 import Kernels.ScalarMatmul.Certificate

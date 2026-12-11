@@ -82,3 +82,5 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 MoERouting 的实际 host/device 字节入口已完成定向证书：从原28字节参数及两块有限 binary32 分数数组推导原 Pre，包含空数组，并复用原全称正确性与同候选联合非空洞性；原生 Pre 可满足性独立证明。当前新入口的完整公共源码整合状态见 validation.json，[说明](NATIVE_PARAMETERS.md) 和 [记录](../References/moerouting-native-memory-check.json)。
 
 AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binary16数组现由本Kernel目录的四步原生桥连接原Pre、原全称正确性和同候选联合非空洞性；普通维度及K=0的原生Pre实例独立构造。原PTX/Pre/Post、公共模型及全部异步协议保持；当前整合状态见validation.json和[记录](../References/ampere-native-memory-check.json)。
+
+[Shuffle源lane及谓词](SHUFFLE_SELECTION.md)已对四种模式、任意32位控制字和所有lane证明与固定PTX伪代码的对应，包括显式范围检查不排除规范允许选择；实际evalShuffle谓词写入/query及同一CandidateConstraints见证中的值规则均已连接。保留成员/warp/generation条件，不增加内存SW、不固定任意Oracle答案；匹配协议和架构收敛的完整对应仍未认证，当前源码检查范围见validation.json。

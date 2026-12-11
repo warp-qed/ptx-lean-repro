@@ -114,3 +114,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [Barrier](../Common/PTX/MemoryModel/Protocols/Barrier.lean) 对显式计数选择无重复的本 CTA 启动线程集合，每名线程提供该 generation 的真实 arrival 或 ExitedBeforeGeneration 证据。退出证据不能制造 arrival 或同步边；全 CTA 显式计数的同步定理只为未获退出豁免的线程导出真实 barrierSW。无显式计数的既有就绪规则和全部异步协议保持。
 
 对应规范为固定 [PTX9.4 §9.7.14.7 exit](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#control-flow-instructions-exit) 与 [§9.7.15.1 bar](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#parallel-synchronization-and-communication-instructions-bar)。[BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 在32线程具体协议图中检查一名实际到达者、31名已退出者满足全部 CTA barrier 字段，并证明只计实际 arrival 的条件拒绝该例。该回归不提供完整解释器 Consistent/Complete 候选；整套 Kernel 与 MoE 重验是兼容性证据，不能替代退出计数、warp 粒度、aligned 收敛和代际复用的完整 ISA 对应。源码版本门限另由 [CTABarrier](../Tests/Frontend/CTABarrier.lean) 检查完整模块，包括不可达的显式 .cta 指令。
+
+[Shuffle源lane及谓词](SHUFFLE_SELECTION.md)已对四种模式、任意32位控制字和所有lane证明与固定PTX伪代码的对应，包括显式范围检查不排除规范允许选择；实际evalShuffle谓词写入/query及同一CandidateConstraints见证中的值规则均已连接。保留成员/warp/generation条件，不增加内存SW、不固定任意Oracle答案；匹配协议和架构收敛的完整对应仍未认证，当前源码检查范围见validation.json。

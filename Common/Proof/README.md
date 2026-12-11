@@ -86,6 +86,7 @@
 | [RaceSpecification.lean](Correspondence/RaceSpecification.lean) | race 条件的规范表达与对应推导 | `ByteUnionCause`、`OperationRaceSpecification`、`operation_race_implies_dataRace` |
 | [ReadValueSpecification.lean](Correspondence/ReadValueSpecification.lean) | 读取的规范表达与对应推导 | `PaperReadValueSpecification`、`read_source_value_iff_specification`、`CandidateConstraints.paper_read_value` |
 | [SCPerLocationAxiomSpecification.lean](Correspondence/SCPerLocationAxiomSpecification.lean) | 逐位置 SC的规范表达与对应推导 | `ISASCPerLocationSpecification`、`morally_strong_memory_operations_overlap`、`sc_per_location_iff_isa_specification` |
+| [ShuffleSpecification.lean](Correspondence/ShuffleSpecification.lean) | 基础性质的规范表达与对应推导 | `maxLane`、`candidate`、`predicate` |
 | [TensorMapConflictShape.lean](Correspondence/TensorMapConflictShape.lean) | tensor-map：访问冲突、访问形状的规范表达与对应推导 | `TensorMapWidthSeparated`、`tensorMapWidthSeparated_of_not_tensormap`、`uniform_conflicts_avoid_tensormap_of_separated_widths` |
 | [TensormapFenceGuardSpecification.lean](Correspondence/TensormapFenceGuardSpecification.lean) | tensormap fence：基础性质的规范表达与对应推导 | `TensormapFenceGuardSpecification`、`global_domain_iff`、`tensormap_fence_guard_iff` |
 | [UniformRaceCoherenceCorrespondence.lean](Correspondence/UniformRaceCoherenceCorrespondence.lean) | race 条件、coherence的规范表达与对应推导 | `uniformSize_reversed`、`conflictAt_reversed`、`OperationCoherenceRaceSpecification` |

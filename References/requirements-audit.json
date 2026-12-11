@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current 1649-source project and axiom Audit passed. Ampere actual 36-byte host ABI and finite binary16 arrays use A row-major and B column-major storage; original layout and launch conditions derive the unmodified Pre. The original universal Post and same-candidate Consistent/Complete certificate are reused. Ordinary and K=0 native Pre instances are independent of correctness/nonvacuity. Original 10 Kernel certificates, actual common MoE SAME22, previous 5 native bridges and ScalarMatmul 4 entries retained. Common runtime, original PTX/Pre/Post, all22 constraints and async semantics unchanged. Artifact reuse requires successful receipts and identical transitive sources. Full paper/ISA/native-driver/hardware correspondence remains incomplete."
+  "current_verification_scope": "Current 1650-source project and axiom Audit passed. Shared ShuffleSpecification compares all4 modes and arbitrary32-bit controls against fixed PTX9.4 integer source/predicate pseudocode;the extra implementation range guard removes no accepted source. Actual evalShuffle predicate-register write and exact one-query increment checked;same CandidateConstraints witness supplies value equality only with original warp/generation/member guards. Runtime,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Only successful artifacts with identical transitive source identity are reused. Full paper/ISA/protocol/native-driver/hardware certification remains incomplete."
 }

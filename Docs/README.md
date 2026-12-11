@@ -18,6 +18,7 @@
 | [MAINTAINER.md](MAINTAINER.md) | 现有维护环境、资源隔离及单向公开发布操作。 |
 | [PAPER_MAPPING.md](PAPER_MAPPING.md) | 论文概念、机制和应用与当前实现的对应范围。 |
 | [ISA_MAPPING.md](ISA_MAPPING.md) | 固定 PTX ISA 与当前语义之间的对应及差异。 |
+| [SHUFFLE_SELECTION.md](SHUFFLE_SELECTION.md) | 四种shuffle模式的源lane/谓词、实际寄存器写入及统一见证中的值约束对应。 |
 | [CTA_BARRIERS.md](CTA_BARRIERS.md) | CTA sync 的实际形式、计数就绪、源码目标条件及规范对应边界。 |
 | [MEMORY_SOURCE_FORMS.md](MEMORY_SOURCE_FORMS.md) | 普通 ld/st 两种限定符顺序的完整解码对应、模块准入及拒绝边界。 |
 | [MACHINE_MOVES.md](MACHINE_MOVES.md) | 位宽匹配的符号浮点字值复制、实际寄存器写入和源码执行边界。 |

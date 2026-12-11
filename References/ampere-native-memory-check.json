@@ -501,7 +501,7 @@
     "Kernels/AmpereTiledMatmul/kernel.ptx": "e7b4b67e6e6f13102ec546fdbdddc75ac84af9061c36447f45baf79ea4564524"
   },
   "scope": "Actual36bytehost ABI and finitebinary16 A row-major/B column-major;original Pre/source/universal/samecandidate ConsistentComplete;independent ordinary/K0 native PreSAT.No common/runtime/PTX/Pre/Post/async changes;no full ABI/driver/hardware certification.",
-  "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
-  "verified_at_utc": "2026-12-11T04:11:22.036851+00:00",
+  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
+  "verified_at_utc": "2026-12-11T04:22:21.827042+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

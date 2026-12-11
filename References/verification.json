@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_ampere_native_input",
-  "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
-  "scope": "Current 1649-source project and axiom Audit passed. Ampere actual 36-byte host ABI and finite binary16 arrays use A row-major and B column-major storage; original layout and launch conditions derive the unmodified Pre. The original universal Post and same-candidate Consistent/Complete certificate are reused. Ordinary and K=0 native Pre instances are independent of correctness/nonvacuity. Original 10 Kernel certificates, actual common MoE SAME22, previous 5 native bridges and ScalarMatmul 4 entries retained. Common runtime, original PTX/Pre/Post, all22 constraints and async semantics unchanged. Artifact reuse requires successful receipts and identical transitive sources. Full paper/ISA/native-driver/hardware correspondence remains incomplete.",
+  "status": "passed_current_unified_model_shuffle_source_selection",
+  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
+  "scope": "Current 1650-source project and axiom Audit passed. Shared ShuffleSpecification compares all4 modes and arbitrary32-bit controls against fixed PTX9.4 integer source/predicate pseudocode;the extra implementation range guard removes no accepted source. Actual evalShuffle predicate-register write and exact one-query increment checked;same CandidateConstraints witness supplies value equality only with original warp/generation/member guards. Runtime,all22 constraints,original10Kernel PTX/Pre/Post,common MoE SAME22 and6native input certificates unchanged. Only successful artifacts with identical transitive source identity are reused. Full paper/ISA/protocol/native-driver/hardware certification remains incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1649,
-    "project_theorems_axiom_audited": 27971,
+    "project_modules": 1650,
+    "project_theorems_axiom_audited": 27998,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1648,
+    "verified_exact_source_modules_reused": 1649,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -35,7 +35,7 @@
   "frontend": {
     "status": "current_Lean_entry_checks_and_source_AST_audit_only",
     "python_executable_suites_replayed": false,
-    "scope": "Parser/exporter unchanged. Registered PTX/AST audit retained. Ampere actual36bytehost ABI and finite half row/column-major inputs derive original Pre and same source kernel. No driver/relocation/IEEE certification;Python executable frontend suites not replayed."
+    "scope": "Parser/exporter unchanged;registered PTX/AST audit retained. Shared shuffle comparison and actual evaluator/witness connections are checked;Python executable frontend suites not replayed. No full protocol/hardware certification."
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -58,7 +58,7 @@
     "twothreadadd-native-memory-check.json"
   ],
   "source_sha256": {
-    "Audit.lean": "db69b7abcd3434f8f53587626cd08f71c847622f69c68f73f8f9ae849699da17",
+    "Audit.lean": "47fabee748f005a41861a2e9e41e842eb6e0b38601f323afb104c13396b79128",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -214,6 +214,7 @@
     "Common/Proof/Correspondence/RaceSpecification.lean": "11b829693c28e9e81345d8ca10a4e3156d72536ec1d7f9ff7c251ff03b4cc48a",
     "Common/Proof/Correspondence/ReadValueSpecification.lean": "af158488c4cac3bf6fc12035baf3de27e773971405342f842052d4c94e222547",
     "Common/Proof/Correspondence/SCPerLocationAxiomSpecification.lean": "e88d58143c60e3d18ae39e45a766a7a4eb67a928e7122c673c44537b8f6c74bf",
+    "Common/Proof/Correspondence/ShuffleSpecification.lean": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd",
     "Common/Proof/Correspondence/TensorMapConflictShape.lean": "e75c81c6710f676a62316737019f4fa4adf1ec8e0cfc5866850f8bfa02abe01f",
     "Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean": "7188412b1aeed08b2440025d98facabb0381dfc5731db28adab9f48307b1cd9b",
     "Common/Proof/Correspondence/UniformRaceCoherenceCorrespondence.lean": "12bd338626037c0ab2e55669877ca62d9cceccf96db33509dd729919c94d9e2f",
@@ -1746,7 +1747,7 @@
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -1963,5 +1964,20 @@
     ],
     "full_native_driver_or_hardware_certification": false,
     "checked_at_utc": "2026-12-11T04:11:22.036851+00:00"
+  },
+  "shuffle_source_selection": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "whole_project_source_checked": true,
+    "proof_source": "Common/Proof/Correspondence/ShuffleSpecification.lean",
+    "all_modes_and_controls": true,
+    "actual_predicate_register_and_query_checked": true,
+    "same_unified_candidate_value_rule_checked": true,
+    "runtime_or_constraints_changed": false,
+    "full_shuffle_protocol_or_hardware_certification": false,
+    "targeted_successful_stages": [
+      2744
+    ],
+    "checked_at_utc": "2026-12-11T04:22:21.827042+00:00"
   }
 }

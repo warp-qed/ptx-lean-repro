@@ -117,3 +117,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 条件选择 selp 使用与 mov 相同的 requireMoveType 复制检查，原机器写回策略与普通数据 Oracle 保持。实际源码同时覆盖谓词及其否定；源码、量化范围和边界见 [TypedSelection](../Tests/Execution/TypedSelection/README.md) 与 [MACHINE_MOVES](MACHINE_MOVES.md)。当前 Kernel 整合状态以 validation.json 为准，完整模型及数值位解释仍未认证。
 
 同宽符号浮点 raw 访存现接入公共编码、普通加载/存储、声明宽度适配及固定参数解码，见 [RawFloatMemory](../Tests/Execution/RawFloatMemory/README.md)。规范对应固定 ISA §9.4 表26的 bit-size 同宽类型规则；原始字保持符号格式及完整字节。仅 raw 普通读取扩展为复制兼容性；数值/原子读取、22项约束和异步协议不变。任意非零位模式的数值解释、较宽符号值截断及完整硬件对应仍未完成，当前 Kernel 整合状态见 validation.json。
+
+[Shuffle源lane及谓词](SHUFFLE_SELECTION.md)已对四种模式、任意32位控制字和所有lane证明与固定PTX伪代码的对应，包括显式范围检查不排除规范允许选择；实际evalShuffle谓词写入/query及同一CandidateConstraints见证中的值规则均已连接。保留成员/warp/generation条件，不增加内存SW、不固定任意Oracle答案；匹配协议和架构收敛的完整对应仍未认证，当前源码检查范围见validation.json。

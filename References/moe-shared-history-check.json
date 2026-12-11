@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T04:11:22.036851+00:00",
+  "verified_at_utc": "2026-12-11T04:22:21.827042+00:00",
   "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
   "scope": "Current unified shared model:original-Pre universal FinalSpec,per-Pre SAME common22/Consistent/Complete candidate and independent original Pre satisfiability.",
   "conclusions": {
@@ -439,6 +439,6 @@
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "checked_at_utc": "2026-12-11T04:11:22.036851+00:00",
+  "checked_at_utc": "2026-12-11T04:22:21.827042+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }
