@@ -26,3 +26,31 @@
 - Docs/ is the current documentation location. Preserve Git history without rewriting it.
 - Current work order: close out existing work against Docs/REQUIREMENTS.md, organize/synchronize, publish completed and pending scope, update the goal plan, then begin the next extension phase.
 - The full objective remains incomplete when a repository phase closes. Do not shrink the objective to the existing certificate set.
+- `cutlass/` 下的案例目录、模块、定理、脚本与文档一律以 bug 编号与目标 kernel 命名（如 `Bug0007CtaReduce` / `BUG-0007`），禁止使用或残留 `HopperMatmulParam` 等其他案例名。
+- 完成验证并通过全部门禁后自动同步推送到 GitHub 远端（按 `Docs/MAINTAINER.md` 与 `.github/ORG_MIRROR.md` 流程；若当前主机未配置 GitHub 认证凭据则明确汇报阻塞点）。
+
+## Lean 4 / Lake 证明组织与编译加速规范
+
+在编写、重构或调试 Lean 4 证明时，始终以“最小化单轮编辑-验证耗时、最大化并行与缓存命中”为原则执行：
+
+1. **模块化拆分，禁止堆砌巨型单文件**
+   - 单个证明文件建议控制在 **300–600 行**以内；一旦超过 ~800 行或单次编译超过 30 秒，优先按职责拆分为多个独立子模块（例如：定义/规范、轨迹/执行引理、协议/同步引理、内存/数值引理、最终总定理与非空洞性证明）。
+   - 将稳定的定义与基础引理放在上游文件，频繁试错的证明放在叶子文件，确保改尾部时上游 80%+ 直接命中 `.olean` 缓存，同时让模块依赖图（DAG）具备并行宽度。
+
+2. **按场景匹配并发参数（区分跨模块并发与单文件并发）**
+   - 先根据机器可用核数和内存配额设定并发上限，避免跨模块并发 × 单文件线程数嵌套导致线程爆炸或 OOM。
+   - **全量/多模块构建**：拉高 Lake 跨模块并发 `LEAN_NUM_THREADS`（如 8–16，视配额而定），并将单文件 `lean -j` 设为 `1`（必要时 `2`），优先吃满跨模块 DAG 并行。
+   - **单文件调试**：仅编译单个大文件且文件内含多个独立定理时，可临时提高单文件 `lean -j`（如 `-j4`~`-j6`），但最终回落到稳定配置。
+
+3. **先局部增量验证，再全局收口**
+   - 调试阶段只执行 `lake build <目标模块>`，避免每次小改都触发全项目重编；修改高频被引用的公共基础模块前，先在局部文件验证方案可行。
+   - 仅在阶段性收尾或改动公共语义后，再跑全量构建与完整验收。
+
+4. **主动定位并消除慢 Tactic 与冗余依赖**
+   - 单个引理或文件编译明显偏慢（>20–30 秒）时，临时开启 `set_option profiler true` 定位瓶颈，针对性优化：
+     - 将全库搜索的 `simp` / `simp_all` 收紧为 `simp only [...]`；
+     - 避免在大表达式上直接 `decide` / 展开巨型定义，改用局部抽象、辅助引理或结构化归约；
+     - 定期清理未使用的 `import`（可用 `lake shake`），降低每个模块的 `.olean` 反序列化开销和无意义的级联重编。
+
+5. **不以牺牲证明可信度换速度**
+   - 任何优化都不得引入 `sorry`、`admit` 或未经允许的 `axiom`；完成后必须对最终定理执行 `#print axioms` 检查，确保仅依赖允许的标准公理。

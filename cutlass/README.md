@@ -1,0 +1,30 @@
+# CUTLASS 真实 Bug 形式化验证目录
+
+本目录仿照 [Kernels/](../Kernels/README.md) 的目录结构，收录基于公共 PTX-Lean 模型对真实 CUTLASS 同步与内存模型 bug 修复前后的端到端形式化验证案例。所有子目录、模块、定理与文档均以 bug 编号和目标 kernel 命名。
+
+## 文件与目录导读
+
+| 目录 | 目标 Kernel 与 Bug | 最终检查入口 |
+| --- | --- | --- |
+| [Bug0007CtaReduce](Bug0007CtaReduce/README.md) | `BUG-0007`：`TGV::gqa::cta_reduce`（CUTLASS PR `#3600`）缺失 `bar.sync` 导致的跨归约共享内存竞态 | [Proof.lean](Bug0007CtaReduce/Proof.lean) / [Certificate.lean](Bug0007CtaReduce/Certificate.lean) |
+
+## 单个案例的一般结构
+
+```text
+cutlass/<BugName>/
+├── README.md                    计算、规格、修复前后证明过程（11 节规范）
+├── driver.cu                    独立可复现 CUDA 驱动源码
+├── buggy.ptx / fixed.ptx        修复前与修复后实际验证的 PTX
+├── BuggyPtx.lean / FixedPtx.lean 通用 parser/exporter 生成的源 AST
+├── Kernel.lean                  程序、启动几何、布局、Pre/Post 与 Pre 可满足性
+├── SourceProof.lean             源 PTX 解码、存储校验与 `decodeSourceLaunch` 对应
+├── DirectParameterProof.lean    固定入口参数直接读取前缀证明
+├── StepRules.lean               通用单步与复合指令执行规则
+├── Buggy*Proof.lean             修复前反例构造（违反 Post 但满足 Consistent ∧ Complete）
+├── Fixed*Proof.lean             修复后全称正确性及联合非空洞性证明
+├── Proof.lean                   汇总端到端源码级证书
+├── Certificate.lean             对全部导出证书执行 `#print axioms`
+└── export_kernel.py             PTX 与源 AST 一致性检查适配器
+```
+
+公共模型范围、信任边界与证明流程说明见 [STATUS](../Docs/STATUS.md)、[PROOF_WORKFLOW](../Docs/PROOF_WORKFLOW.md) 与 [TRUSTED_COMPUTING_BASE](../Docs/TRUSTED_COMPUTING_BASE.md)。

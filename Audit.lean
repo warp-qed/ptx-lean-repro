@@ -1572,6 +1572,28 @@ import Tests.MemoryModel.Wgmma
 import Tests.MemoryModel.WgmmaData
 import Tests.MemoryModel.WgmmaOrdering
 import Tests.MemoryModel.WgmmaRegisters
+import cutlass
+import cutlass.Bug0007CtaReduce.BuggyPtx
+import cutlass.Bug0007CtaReduce.FixedPtx
+import cutlass.Bug0007CtaReduce.Kernel
+import cutlass.Bug0007CtaReduce.SourceProof
+import cutlass.Bug0007CtaReduce.DirectParameterProof
+import cutlass.Bug0007CtaReduce.StepRules
+import cutlass.Bug0007CtaReduce.BuggyTraceProof
+import cutlass.Bug0007CtaReduce.BuggyCounterexampleProof
+import cutlass.Bug0007CtaReduce.FixedTraceProof
+import cutlass.Bug0007CtaReduce.FixedBarrierProof
+import cutlass.Bug0007CtaReduce.FixedMemoryProof
+import cutlass.Bug0007CtaReduce.FixedShuffleProof
+import cutlass.Bug0007CtaReduce.FixedCorrectnessProof
+import cutlass.Bug0007CtaReduce.FixedForwardTraceProof
+import cutlass.Bug0007CtaReduce.FixedNonvacuityBase
+import cutlass.Bug0007CtaReduce.FixedNonvacuityProtocol
+import cutlass.Bug0007CtaReduce.FixedNonvacuityOrder
+import cutlass.Bug0007CtaReduce.FixedNonvacuityMemory
+import cutlass.Bug0007CtaReduce.FixedNonvacuityProof
+import cutlass.Bug0007CtaReduce.Proof
+import cutlass.Bug0007CtaReduce.Certificate
 
 
 /- This suffix runs after the original file has also been checked on its own.
@@ -1592,6 +1614,7 @@ run_cmd do
               moduleName == "Common" || moduleName.startsWith "Common." ||
                 moduleName == "Frontend" || moduleName.startsWith "Frontend." ||
                 moduleName == "Kernels" || moduleName.startsWith "Kernels." ||
+                moduleName == "cutlass" || moduleName.startsWith "cutlass." ||
                 moduleName == "Tests" || moduleName.startsWith "Tests."
         if owned then
           let axioms ← collectAxioms name

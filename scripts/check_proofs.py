@@ -20,9 +20,9 @@ def module_name(source: Path) -> str:
 
 
 def project_sources() -> list[Path]:
-    sources = [path for directory in ("Common", "Frontend", "Kernels", "Tests")
+    sources = [path for directory in ("Common", "Frontend", "Kernels", "cutlass", "Tests")
                for path in (ROOT / directory).rglob("*.lean")]
-    sources += [ROOT / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Tests.lean", "Audit.lean")
+    sources += [ROOT / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "cutlass.lean", "Tests.lean", "Audit.lean")
                 if (ROOT / name).is_file()]
     return sorted(set(sources))
 
@@ -47,7 +47,7 @@ def dependency_order(sources: list[Path]) -> list[Path]:
         if name in visiting:
             raise SystemExit("Cyclic project-source imports at " + name)
         if name not in modules:
-            if name.split(".", 1)[0] in {"Common", "Frontend", "Kernels", "Tests", "Audit"}:
+            if name.split(".", 1)[0] in {"Common", "Frontend", "Kernels", "cutlass", "Tests", "Audit"}:
                 raise SystemExit("Missing project source for " + name)
             return
         visiting.add(name)

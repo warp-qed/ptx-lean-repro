@@ -12,12 +12,12 @@ import subprocess
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOTS = ("Common", "Frontend", "Kernels", "Tests")
+SOURCE_ROOTS = ("Common", "Frontend", "Kernels", "cutlass", "Tests")
 
 
 def source_inventory(root):
     sources = [p for name in SOURCE_ROOTS for p in (root / name).rglob("*.lean")]
-    sources += [root / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Tests.lean", "Audit.lean")
+    sources += [root / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "cutlass.lean", "Tests.lean", "Audit.lean")
                 if (root / name).is_file()]
     return {".".join(p.relative_to(root).with_suffix("").parts): p for p in sources}
 
@@ -45,7 +45,7 @@ def check(root):
             if dependency in modules:
                 if name.startswith("Common.PTX") and dependency.startswith(("Common.Proof", "Common.Automation", "Automation.")):
                     raise ValueError("public model imports proof/automation layer: " + name + " -> " + dependency)
-                if name.startswith(("Common.", "Frontend.")) and dependency.startswith("Kernels."):
+                if name.startswith(("Common.", "Frontend.")) and dependency.startswith(("Kernels.", "cutlass.")):
                     raise ValueError("kernel specialization imported into common/frontend: " + name)
                 if name.startswith("Kernels.") and dependency.startswith("Kernels."):
                     owner, target = name.split(".")[1], dependency.split(".")[1]
@@ -120,7 +120,7 @@ def check(root):
                 continue
             if not (document.parent / unquote(target)).resolve().exists():
                 raise ValueError(f"broken document link: {document.relative_to(root)} -> {target}")
-    for path in list((root / "References").rglob("*")) + list((root / "Kernels").rglob("*")):
+    for path in list((root / "References").rglob("*")) + list((root / "Kernels").rglob("*")) + list((root / "cutlass").rglob("*")):
         if path.is_file() and re.search(r"(?:stage\d+|forward-check|continuation|superseded)", path.name, re.I):
             raise ValueError("development checkpoint in public tree: " + str(path.relative_to(root)))
     return {"project_modules": len(modules), "kernels": len(expected),

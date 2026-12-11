@@ -1,8 +1,8 @@
 from pathlib import Path
 import json,re,hashlib,posixpath,argparse
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE_ROOTS=('Common','Frontend','Kernels','Tests')
-ROOT_FILES=('Common.lean','Frontend.lean','Kernels.lean','Tests.lean','Audit.lean')
+SOURCE_ROOTS=('Common','Frontend','Kernels','cutlass','Tests')
+ROOT_FILES=('Common.lean','Frontend.lean','Kernels.lean','cutlass.lean','Tests.lean','Audit.lean')
 def imports(path):
  deps=[]
  for line in path.read_text(encoding='utf-8').splitlines():
@@ -16,6 +16,7 @@ def layer(module):
  if module.startswith('Common'):return 'shared_mathematics'
  if module.startswith('Frontend'):return 'frontend'
  if module.startswith('Kernels'):return 'kernel'
+ if module=='cutlass' or module.startswith('cutlass.'):return 'cutlass'
  if module.startswith('Tests'):return 'test'
  return 'audit'
 
