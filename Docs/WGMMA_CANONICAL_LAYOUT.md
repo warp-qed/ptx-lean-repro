@@ -63,3 +63,32 @@ wgmma_operand_address_eq_ISA_canonical 将结果接到实际 wgmmaOperandByteAdd
 本项核对 canonical **偏移**、坐标轴和单位；没有由此认证非零 base 的独立硬件含义、任意原始描述符的合法性、producer 的实际共享内存布局或完整访问分解。
 
 B=1、4 的地址层对应不表示执行后端新增这些 WGMMA dtype。指令准入、限定符、矩阵形状、数据事件、完成协议、原 Kernel PTX/Pre/Post 和22项公共约束均保持原实现。没有新增异步程序、Observer 输出证明或存在性见证。完整论文模型仍未完成。
+
+## 与实际 TMA 生产者的匹配
+
+[WgmmaTmaLayoutCorrespondence](../Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean) 将地址层对应继续连接到生产者。当前TMA使用绝对地址置换，WGMMA使用编码图案原点；相同模式名称并不足以保证二者一致。
+
+令 P 为该模式的重复周期，O=128×descriptor.base。`wgmma_absolute_producer_phase_iff` 对完整地址函数证明：
+
+```text
+∀ start offset,
+  WgmmaAddress(mode, base, start, offset) = Swizzle(mode, start+offset)
+    ⇔ O mod P = 0
+```
+
+Lean中的周期条件使用低8/9/10位相等表示；none模式不改变地址。证明量化任意64位start/offset，只有模式和3位base字段作有限内核检查，不采样矩阵地址，也不把模型的base字段统一限制为零。此项比较当前两个公共地址解释，未独立认证任意非零base的硬件含义或原始描述符合法性。
+
+对于K-major、每元素2B、行宽等于swizzle宽度W的行主序生产者，八行stride=8W时：
+
+```text
+canonical byte offset = row×W + 2×column
+                       = (row×boxWidth+column)×2
+```
+
+`wgmma_tma_row_major_address` 由此对32B/64B/128B三种模式推导TMA/WGMMA地址相等，leading字段保持任意。条件明确描述这一生产者布局族，不是对其他合法布局的拒绝，也不是Kernel Pre或一致性模型的新约束。
+
+`MachineState.tma_element_wgmma_footprint` 从实际成功TMA元素求值恢复真实异步写入，再连接同CTA任意线程的实际成功WGMMA读取。in-bounds与OOB零填充均保留，源/目的Oracle各自任意；两者的空间、基址和完整宽度一致。该结论适用于2B生产者元素和现有half读取，不据此新增dtype准入。它不选择RF、不规定读取值，也不从地址相等推出因果/可见性或完成。
+
+[Hopper的实际布局接入](../Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean) 使用原Pre、Complete和真实issue，恢复其两套A/B描述符，并由公共桥接推出原TMA地址关系；没有新增布局前提。原全称正确性、联合非空洞性和Pre可满足性证书保持。
+
+其余MN-major或未满swizzle行宽生产者、任意原始描述符合法性、完整访问分解，以及非零图案原点的独立规范对应仍需审核。当前源码闭包与检查范围见 [wgmma-tma-layout-check.json](../References/wgmma-tma-layout-check.json)。

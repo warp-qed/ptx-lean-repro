@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence",
+        "Kernels.HopperMatmulParam.ProducerConsumerLayoutProof",
         "Common.Proof.Correspondence.MmaProtocolCorrespondence",
         "Common.Proof.Correspondence.LdMatrixProtocolCorrespondence",
         "Common.Proof.Correspondence.UnifiedProxyCausalityContextRules",
@@ -1691,7 +1693,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "7e769bf9c52aa93bf4928622017e86253818bb9bdea4cc7b5955ef536647f0f0",
+      "source_sha256": "1634796626c6149e932dc4e7dae7ae44b80d184a550faf59b784786829521898",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3731,6 +3733,20 @@
         "Common.Proof.Execution.Collectives.WgmmaPatternPhaseRules"
       ],
       "source_sha256": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence",
+      "path": "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Execution.Collectives.TmaDataRules",
+        "Common.Proof.Correspondence.WgmmaCanonicalSpecification",
+        "Common.Proof.Execution.Collectives.WgmmaPatternPhaseRules",
+        "Common.Proof.Execution.Collectives.WgmmaSharedReadRules",
+        "Common.PTX.Base.Layouts.TensorMap"
+      ],
+      "source_sha256": "c1139f11d2855461d3b3f5ec384259094c3c3bbe01c8b95fb828ebbeb02e2717",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -11576,6 +11592,17 @@
         "Kernels.HopperMatmulParam.PrefixMemoryBaseProof"
       ],
       "source_sha256": "0a91aaafca316b08b6b7bc6f1cca742319755c43175d8ef8f77032ca18bc9579",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.HopperMatmulParam.ProducerConsumerLayoutProof",
+      "path": "Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean",
+      "imports": [
+        "Kernels.HopperMatmulParam.WgmmaGraphOperandLayoutProof",
+        "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence"
+      ],
+      "source_sha256": "6cf21dc0748e5d2dd3a97ae3c7d2a206bb655ccabb653287cf35837c60b1803f",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

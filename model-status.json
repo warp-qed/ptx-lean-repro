@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T19:48:10.235507+00:00",
+  "checked_at_utc": "2026-12-11T20:06:33.824353+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2992,
+    "current_Audit_stage": 3001,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3901,5 +3901,24 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T19:48:10.235507+00:00"
+  },
+  "wgmma_tma_producer_layout_correspondence": {
+    "checked": true,
+    "source_record": "References/wgmma-tma-layout-check.json",
+    "phase_function_equivalence_bidirectional": true,
+    "all_encoded_base_fields_retained": true,
+    "arbitrary_64bit_start_and_offset": true,
+    "swizzled_K_major_fullrow_modes": 3,
+    "actual_TMA_success_and_OOB_write_connected": true,
+    "actual_WGMMA_success_same_CTA_footprint_connected": true,
+    "original_Hopper_Pre_actual_issue_connected": true,
+    "new_Kernel_Pre_required": false,
+    "values_RF_or_visibility_assumed": false,
+    "runtime_or_existing_semantics_changed": false,
+    "arbitrary_raw_descriptor_or_nonzero_hardware_semantics_certified": false,
+    "all_producer_layouts_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T20:06:33.824353+00:00"
   }
 }

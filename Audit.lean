@@ -1,3 +1,5 @@
+import Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence
+import Kernels.HopperMatmulParam.ProducerConsumerLayoutProof
 import Common.Proof.Correspondence.MmaProtocolCorrespondence
 import Common.Proof.Correspondence.LdMatrixProtocolCorrespondence
 import Common.Proof.Correspondence.UnifiedProxyCausalityContextRules

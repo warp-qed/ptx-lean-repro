@@ -97,7 +97,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已覆盖十个现有独立 Kernel 的原布局及MoE顺序入口，其中九个连接实际host/device字节入口，Hopper连接原类型化描述符/参数映像。检查范围、地址位宽与重叠兼容性均由原条件推出；Ampere保留任意原grid的逐CTA shared视图，FlashAttention保留原Scale及空尺寸保护，Hopper保留参数global别名和原shared区域。原全称正确性、同候选联合非空洞性和独立Pre实例保持。真实驱动allocator/relocation、窗口来源、任意分配表的frame与跨启动生命周期、Hopper原生opaque编码仍未认证。
 
-当前1829模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
+当前1831模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
 
 [访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
@@ -110,7 +110,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
 
-当前1829模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
+当前1831模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
 
 弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的全局 noMixed、untaint、预算和新鲜度仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。
 
@@ -121,3 +121,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [统一逐字节 proxy/cause 接入](ADDRESS_INDEXED_MEMORY.md#单启动和顺序历史共用的-cause-对应) 使用同一实际单启动/顺序历史见证的 base 与同步关系，对所有当前传播分支逐字节比较，并连接 split-facet RF/RMW 通信和完整条件内存记录。内存形状及 proxy-fence 来源由真实事件推出；保留 API 的 tensormap 例外、范围/alias/CTA/完成条件及原 mixed-size 保护，不新增 Pre，不把 cause 传递闭包化。完整协议和访问分解的独立对应仍未认证。
 
 [ldmatrix/MMA完整匹配比较](MATRIX_FRAGMENTS.md#完整匹配记录与统一候选)已用实际控制事件分别双向比较原六项/五项协议字段，并连接同一single/stream候选。ldmatrix真实2B弱读取的宽度、对齐和shared归属已从成功执行推出；MMA逆向以任意实际片段构造输入矩阵，排除无法满足矩阵前提造成的空洞性。未增加内存同步、Pre或约束，未认证整行原子性、完整访问分解或ISA/硬件包含关系。
+
+[TMA生产者与WGMMA读取的布局桥接](WGMMA_CANONICAL_LAYOUT.md#与实际-tma-生产者的匹配)已比较绝对/相对swizzle完整地址函数的相位条件，并对三种swizzled K-major满行布局连接实际TMA写入（含OOB）和同CTA实际half读取的完整footprint。Hopper原Pre下的真实issue已复用公共桥接核对两套A/B描述符。未增加Pre/约束、固定读取Oracle或从地址一致推出可见性；其他producer布局、原始描述符合法性及完整访问分解仍待核对。

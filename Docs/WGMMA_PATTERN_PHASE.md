@@ -61,3 +61,5 @@ MachineState.wgmmaSharedRead_row_phase_binding 从公共 wgmmaSharedRead 的实�
 本次没有将上述代数等价冒充完整硬件对应。仍需核对：规范中的非零图案起点如何对应实际 producer 的共享内存布局、任意原始描述符的合法性，以及相关访问分解。当前相对原点解释的依据和限制明确保留；不能据参考实现只支持零偏移就缩小本项目要求。
 
 公共运行语义、原 Kernel PTX/Pre/Post、22项约束、异步数据事件与完成规则均未改变。完整论文模型仍未完成。
+
+[实际TMA生产者布局桥接](WGMMA_CANONICAL_LAYOUT.md#与实际-tma-生产者的匹配)已明确绝对swizzle与相对图案原点的匹配相位，连接三种K-major满行布局及真实读写footprint，并接到Hopper原Pre下的实际描述符；没有扩大任意非零base硬件认证的结论。

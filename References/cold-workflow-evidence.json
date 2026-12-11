@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1829,
+  "current_project_modules": 1831,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added actual-event ldmatrix/MMA whole matching-record correspondence,actual read-component classification and nonvacuous actual matrix-input result comparison;all existing certificates retained in full Audit",
-  "executable_source_changes": "No existing Lean/runtime/frontend/Kernel source changes except Audit imports. Two new use-side proof leaves. Runtime still differs from1676-module frozen cold baseline.",
+  "Audit_change": "Added TMA/WGMMA full-function phase criterion,three Kmajor producer layout families,actual successful producer/consumer footprint bridge and originalPre Hopper actual issue specialization;all existing certificates retained in full Audit",
+  "executable_source_changes": "No existing Lean/runtime/frontend/Kernel source changes except Audit imports. New generic correspondence and Hopper-owned use-side specialization only. Runtime still differs from1676-module frozen cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34664,
-  "current_Audit_log_sha256": "cf6e53f9e5298bc58f5ec681eed3065c8ca2f1efc72f06181a4ff236091e710d",
+  "current_theorem_declarations_axiom_audited": 34691,
+  "current_Audit_log_sha256": "915a9ba4fa44960ad43f4ad78119119bcb2cdf2c7e865eaf44b77b4b219a56b6",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1829-module full project axiom Audit with exact-source positive artifact reuse. New actual-event full matching-record bidirectional comparisons for represented m8n8.b16 ldmatrix(six fields) and dense half/bfloat m16n8k16-to-f32 mma(five fields),retaining all32 actual lane controls/staticPC/qualifiers,generation order,launched membership and SAME unified single/stream witness. Ldmatrix compares literal ISA row-supplier/column formula,proves all valid groups have same actual supplier IDs,and derives2B aligned shared weak read components from arbitrary successful evalLdMatrix;row alignment is not row atomicity. MMA result equivalence constructs A/B/C from arbitrary actual fragments in reverse direction using existing verified ISA coordinates/owner inverses,so matrix-input implications are nonvacuous. Only two new use-side proof leaves and Audit imports change fromc6ce881;all existing Lean/runtime/Frontend/original10Kernel PTX/Pre/Post/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not full matrix scheduling/convergence/access-decomposition/allforms/ISA/hardware/model certification;not current whole-entry cold replay.",
-  "current_comparison_base_commit": "c6ce8819b3611b92d3a084f5196ab69f21857dda",
+  "scope": "Current1831-module full project axiom Audit with exact-source positive artifact reuse. New TMA/WGMMA producer-consumer layout bridge:current absolute/relative-origin address-function equivalence iff full encoded phase matches,with arbitrary64-bit start/offset and all3-bit base fields;three swizzled Kmajor full-row2B families preserve arbitrary leading and actual descriptor stride/mode/row-width/phase. Actual successful TMA element including OOB recovers actual weak async store;actual WGMMA half read by any sameCTA thread has equal complete virtual footprint. Values/Oracle/RF/cause/completion remain arbitrary and unassumed. Actual originalPre+Complete Hopper issue supplies original A/B descriptors and two-stage layouts through common bridge without newPre. Only two new use-side proof leaves and Audit imports change from2bbc1dc;all existing Lean/runtime/Frontend/original10Kernel PTX/Pre/Post/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Other MNmajor/partialwidth producer layouts,rawdescriptor legality/nonzero hardware interpretation andfull accessdecomposition remain uncertified;not full ISA/hardware/model certification or current whole-entry cold replay.",
+  "current_comparison_base_commit": "2bbc1dcccf32ace920a19f7834a1e146d10d5a60",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "21a779b759ea3d1c57e77774d119267621e4b315bd0af2f53bdcbadfee79689a",
+  "current_source_manifest_sha256": "5f1d6f18bfa04d2a461471a7f7bf81d0a8081f5b0da1eabd6fd3765242726c62",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2992,
+    "current_Audit_stage": 3001,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -199,5 +199,24 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T19:48:10.235507+00:00"
+  },
+  "wgmma_tma_producer_layout_correspondence": {
+    "checked": true,
+    "source_record": "References/wgmma-tma-layout-check.json",
+    "phase_function_equivalence_bidirectional": true,
+    "all_encoded_base_fields_retained": true,
+    "arbitrary_64bit_start_and_offset": true,
+    "swizzled_K_major_fullrow_modes": 3,
+    "actual_TMA_success_and_OOB_write_connected": true,
+    "actual_WGMMA_success_same_CTA_footprint_connected": true,
+    "original_Hopper_Pre_actual_issue_connected": true,
+    "new_Kernel_Pre_required": false,
+    "values_RF_or_visibility_assumed": false,
+    "runtime_or_existing_semantics_changed": false,
+    "arbitrary_raw_descriptor_or_nonzero_hardware_semantics_certified": false,
+    "all_producer_layouts_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T20:06:33.824353+00:00"
   }
 }

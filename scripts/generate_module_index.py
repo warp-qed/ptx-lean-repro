@@ -142,6 +142,7 @@ def module_role(entry,category,directory):
  if stem=='ShuffleRendezvousRules':return '从成员就绪及唯一性构造真实同限定符 peer，排除退出豁免并推出所选来源输入；保持同一统一候选'
  if stem=='LdMatrixProtocolCorrespondence':return '实际warp控制/供应者及六项匹配条件双向比较，推导真实2B弱读取并连接同一single/stream见证'
  if stem=='MmaProtocolCorrespondence':return '实际warp与五项匹配条件双向比较，从任意实际输入构造矩阵，非空洞地比较原结果与ISA坐标乘加'
+ if stem=='WgmmaTmaLayoutCorrespondence':return '比较TMA绝对swizzle与WGMMA图案相位，推导行主序匹配条件并连接实际生产者写入/消费者读取footprint'
  if stem=='UnifiedProxyCausalityContextRules':return '从实际单启动/顺序历史推出proxy-fence来源，逐字节连接同一22项见证、split-facet通信及原整组内存保护'
  if stem=='OrdinaryAcquireReleaseSpecification':return '用实际内存/fence字段、完整虚拟区间和proxy表达三类普通release/acquire模式'
  if stem=='OrdinaryAcquireReleaseCorrespondence':return '逐模式双向核对，推导po下道德强与选中完整区间/proxy条件的对应'
