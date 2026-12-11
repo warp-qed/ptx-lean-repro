@@ -24,8 +24,8 @@ theorem actual_real_selection (s : MachineState) (geometry : LaunchGeometry)
         (.immediate (.real .f32 b)) predicate)=
       .ok (s.advance.write dst (.real .f32 (if take then a else b))) := by
   cases take <;>
-    simp [MachineState.evalScalar,MachineState.operand,MachineState.requireType,
-      ScalarType.accepts,hp,pure,Except.pure,bind,Except.bind]
+    simp [MachineState.evalScalar,MachineState.operand,MachineState.requireMoveType,
+      MachineState.moveTypeAccepts,ScalarType.acceptsRegister,ScalarType.accepts,hp,pure,Except.pure,bind,Except.bind]
   all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 
 #print axioms actual_ge_comparison

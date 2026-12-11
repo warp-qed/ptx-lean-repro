@@ -377,8 +377,8 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
         | none => state
         | some dst2 => state.write dst2 (.predicate q)
   | .select type dst a b predicate =>
-      let av ← requireType type (← s.operand geometry thread a)
-      let bv ← requireType type (← s.operand geometry thread b)
+      let av ← requireMoveType type (← s.operand geometry thread a)
+      let bv ← requireMoveType type (← s.operand geometry thread b)
       let chooseA ← s.predicate predicate
       let value:=if chooseA then av else bv
       next.writeInputValue (if chooseA then a else b) type dst value (profile.retainInteger16 s.pc)

@@ -127,4 +127,6 @@ import Tests.MemoryModel.WgmmaRegisters
 
 import Tests.Execution.TypedBitTransfer.Proof
 
+import Tests.Execution.TypedSelection.Proof
+
 /-! All registered Lean test modules. Does not assert complete ISA coverage. -/

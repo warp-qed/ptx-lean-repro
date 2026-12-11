@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T02:14:13.558079+00:00",
+  "verified_at_utc": "2026-12-11T02:49:50.006896+00:00",
   "entry": "Kernels/MoEPipeline/Certificate.lean",
   "conclusions": {
     "actual_derivation": "MoEPipeline.actual_derivation",
@@ -48,7 +48,7 @@
     "Common/PTX/Events/Event.lean": "4129b7669efa5b397c8449f7a1c43445bff009c670dad1e801bba47d270dfc01",
     "Common/PTX/Execution/Execution.lean": "ad120321287dbe0b60ebf9f0287b22bba44795c3da00b2e91bd8091b390d4f2d",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
-    "Common/PTX/Execution/Machine.lean": "5d9169ed4f5c5dc66191ceb27b5481af28c1f2ca46a18b3e7e9abbb6a44374be",
+    "Common/PTX/Execution/Machine.lean": "afe5f45bd5968c1af1007679f0f7a55863afe942f99ef089d72a926d58ba0d52",
     "Common/PTX/Execution/RegisterAccess.lean": "d8dafb59e6d67e2c266d7d244c315c2699c4f1aa8dcbb5034f91672d3234a5e9",
     "Common/PTX/Execution/RegisterMemory.lean": "c30e96608cf4503839f0eb2c72f63156009db2c708be55aa2f313d68b558dcb8",
     "Common/PTX/Execution/Unified.lean": "6151650f41df0c1529d9b4291ee2d269beea8f887fff544cff879d02b40d65a2",
@@ -284,7 +284,7 @@
     "Kernels/MoEExperts/Ptx.lean": "13e33519cfd44d6321657131b7f10986d85c3e49f48620de7888536afd39621f",
     "Kernels/MoEExperts/RouteChoiceProof.lean": "9820273bce69318eb5084e669754afafe9d74ce15eb6c33a2bd90682cb3d5119",
     "Kernels/MoEExperts/RouteDispatchProof.lean": "65d484f5c2f4992b8c7a22af7d4e8c3ebe278feba028baee9591e6df11e157b9",
-    "Kernels/MoEExperts/RouteHeaderProof.lean": "a6e704b9ebf699149e6776897283286b6a268e027b5c57bd851e273081b5d16b",
+    "Kernels/MoEExperts/RouteHeaderProof.lean": "3f9f185cc5ade39bc2f5698e60c08d6e55ff64efd78461d2d5a50c9aad2b6fd3",
     "Kernels/MoEExperts/RouteStateProof.lean": "5ee09a4feb6a049e6092462d040ca65cf9e3d0bd2b212fd1661f40d609377fdb",
     "Kernels/MoEExperts/RouteValueProof.lean": "bf1ef4c98db49270eda31ec30569b3dd30cad0589e17c905b94abc353e5ecf15",
     "Kernels/MoEExperts/RunPrefixProof.lean": "3558c3805742777112c8bbace3da795c467a9d8bbd5b607072f22c802913eea4",
@@ -322,7 +322,7 @@
     "Kernels/MoERouting/ConstructiveRunProof.lean": "9ff560d697689f794b67fc58bee8ae67105d7a5127a55d1cc768d13ea24e97e5",
     "Kernels/MoERouting/ConstructiveRunRules.lean": "66e586ef9c689ef304e5610fff85150da0cf8bb8927f29a8bc3b95f7a711228e",
     "Kernels/MoERouting/CorrectnessProof.lean": "9efe6dc3b3abfbed34109a636848b7b1697643b171420950974964240c6b8307",
-    "Kernels/MoERouting/DecisionProof.lean": "18cefb9fdc2b2b5f761ec0e188dcaa3946a148f05ebac97896fdac6b069c97c0",
+    "Kernels/MoERouting/DecisionProof.lean": "362b40e01fad8650e056541afc5b075ae8df472343c96bb7d048c17b2856a557",
     "Kernels/MoERouting/DirectParameterProof.lean": "b9f9b3e31697ff35c6472f8e30856bfabf0e93bbb5bdd0d75ffa52981db4a924",
     "Kernels/MoERouting/DispatchProof.lean": "485dd6946bf9497f40809daff1fba4b940258b1f37e7f03c8840f37d7470ca41",
     "Kernels/MoERouting/FirstScoreProof.lean": "c45528ca608ff86ff921cae218e3751918ce27d80523b8036d20367bdc2c797d",
@@ -365,6 +365,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T02:14:13.558079+00:00",
+  "checked_at_utc": "2026-12-11T02:49:50.006896+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

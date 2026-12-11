@@ -47,4 +47,6 @@ TypedBitTransfer 的源码同时经过完整模块检查和公共 run。其有�
 
 当前实际源码中的等宽浮点 store 进入普通 scalar/vector Opcode。`foundationRegisterMemoryWidth` 仍只开放已表示的整数/raw 声明宽度适配；`storeMemoryValue` 的等宽浮点分支属于公共辅助函数，不能因为该分支存在就声称浮点 RegisterMemory wrapper 已经准入。该分支的传值检查已随公共实现保持一致，不增加较宽浮点寄存器截断、转换或新的源码形式。
 
-条件复制 `selp` 仍有独立缺口：[Machine](../Common/PTX/Execution/Machine.lean) 的 select 分支继续对两个源值调用严格 requireType，因此 f32 原始字在寄存器中有效时仍可能得到 operandType 错误。当前 mov/store 的通过范围不包含这条条件复制链。固定 [ISA §9.7.7.3 selp](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#comparison-and-selection-instructions-selp) 要求按谓词复制对应操作数；后续应复用同一纯复制兼容性检查，并用真实源码和现有 Kernel 检查其接入，而非为此放宽数据读取的 Oracle 约束。
+条件复制 selp 与 mov 共用 requireMoveType：两个源值分别通过同一复制兼容性检查，谓词决定选中字，writeInputValue 继续按原机器策略写回。普通数据读取的 requireType、固定参数输入和22项约束保持。对应固定 [ISA §9.7.7.3 selp](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#comparison-and-selection-instructions-selp)。
+
+[TypedSelection](../Tests/Execution/TypedSelection/README.md) 的真实源码计算一个有效谓词，再对该谓词及其否定分别选择原始字；通用执行定理另覆盖任意匹配字和符号 f32 的 b32 条件复制。此项不增加格式准入，也不把位复制当作数值解释。当前源码的 Kernel 整合和公理检查范围见 validation.json。

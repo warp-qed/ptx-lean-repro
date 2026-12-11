@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T02:14:13.558079+00:00",
+  "verified_at_utc": "2026-12-11T02:49:50.006896+00:00",
   "kernel": "TwoThreadAdd",
   "entry": "Kernels/TwoThreadAdd/Proof.lean",
   "conclusions": {
@@ -47,7 +47,7 @@
     "Common/PTX/Events/Event.lean": "4129b7669efa5b397c8449f7a1c43445bff009c670dad1e801bba47d270dfc01",
     "Common/PTX/Execution/Execution.lean": "ad120321287dbe0b60ebf9f0287b22bba44795c3da00b2e91bd8091b390d4f2d",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
-    "Common/PTX/Execution/Machine.lean": "5d9169ed4f5c5dc66191ceb27b5481af28c1f2ca46a18b3e7e9abbb6a44374be",
+    "Common/PTX/Execution/Machine.lean": "afe5f45bd5968c1af1007679f0f7a55863afe942f99ef089d72a926d58ba0d52",
     "Common/PTX/Execution/RegisterAccess.lean": "d8dafb59e6d67e2c266d7d244c315c2699c4f1aa8dcbb5034f91672d3234a5e9",
     "Common/PTX/Execution/RegisterMemory.lean": "c30e96608cf4503839f0eb2c72f63156009db2c708be55aa2f313d68b558dcb8",
     "Common/PTX/Execution/Unified.lean": "6151650f41df0c1529d9b4291ee2d269beea8f887fff544cff879d02b40d65a2",
@@ -200,6 +200,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T02:14:13.558079+00:00",
+  "checked_at_utc": "2026-12-11T02:49:50.006896+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

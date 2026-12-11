@@ -679,6 +679,36 @@
       "source": "Tests/Execution/TypedBitTransfer/Proof.lean",
       "theorem": "aligned_vector_keeps_order_query",
       "scope": "The successful aligned vector fixture retains the existing one-query event-order protocol;the bit-transport extension does not silently remove the order choice."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedSelection/Proof.lean",
+      "theorem": "actual_selection_preserves_words",
+      "scope": "Arbitrary matching-width raw words and predicate choice in actual common select;arbitrary state,geometry,thread,profile and Oracle. Helper format quantification is not broader source admission."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedSelection/Proof.lean",
+      "theorem": "actual_word_selection_keeps_symbolic_real",
+      "scope": "Actual b32 conditional copy preserves arbitrary symbolic f32 values;no IEEE numeric bitcast."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedSelection/Proof.lean",
+      "theorem": "source_reaches_exit",
+      "scope": "Actual complete checked PTX module and common run;arbitrary geometry,thread,profile,environment and Oracle. Local conformance,not full Consistent."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedSelection/Proof.lean",
+      "theorem": "source_keeps_both_selected_words",
+      "scope": "One real source program covers a computed predicate and its negation;the two outputs remain raw words1/0."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TypedSelection/Proof.lean",
+      "theorem": "source_uses_no_oracle",
+      "scope": "Same actual source consumes no Oracle answers;data-read typing remains independent and unchanged."
     }
   ],
   "complete_litmus_coverage_certified": false,
@@ -702,6 +732,11 @@
       "ptx": "Tests/Execution/TypedBitTransfer/kernel.ptx",
       "syntax": "Tests/Execution/TypedBitTransfer/Source.lean",
       "namespace": "PTX.Tests.TypedBitTransferSource"
+    },
+    {
+      "ptx": "Tests/Execution/TypedSelection/kernel.ptx",
+      "syntax": "Tests/Execution/TypedSelection/Source.lean",
+      "namespace": "PTX.Tests.TypedSelectionSource"
     }
   ]
 }

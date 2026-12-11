@@ -113,3 +113,5 @@ ldmatrix 的 sm_75 地址要求（固定 PTX9.4 §9.7.16.5.15）已通过 Module
 
 
 显式计数 CTA sync 的 [namedCountReady](../Common/PTX/MemoryModel/Protocols/Barrier.lean) 现将同代有效计数一致、全部实际 arrival 归属同一参与集合，以及返回者所在 warp 的启动线程到达/退出义务一起检查；省略计数按 CTA 线程数解释。[BarrierNamedCohort](../Tests/MemoryModel/BarrierNamedCohort.lean) 检查三个固定代际的协议图拒绝条件，[BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 继续接受退出豁免正例。当前原 Kernel 和 MoE 证书已在该公共协议下重验；这不认证部分末尾 warp 的计数、完整代际复用、aligned 收敛或全部 ISA 行为。论文全 CTA 的原 ready、22项字段、原 Pre/Post 和全部异步语义保持。
+
+条件选择 selp 使用与 mov 相同的 requireMoveType 复制检查，原机器写回策略与普通数据 Oracle 保持。实际源码同时覆盖谓词及其否定；源码、量化范围和边界见 [TypedSelection](../Tests/Execution/TypedSelection/README.md) 与 [MACHINE_MOVES](MACHINE_MOVES.md)。当前 Kernel 整合状态以 validation.json 为准，完整模型及数值位解释仍未认证。

@@ -27,8 +27,8 @@ theorem select_actual_predicate (p : Params) (t : ThreadCoord (geometry p))
         .ok (selectedState s left right) := by
   classical
   by_cases choose : right≤left <;>
-    simp [MachineState.evalScalar,MachineState.operand,MachineState.requireType,
-      ScalarType.accepts,IntegerWidth.bits,MachineState.predicate,compared,selectedState,MachineState.write,
+    simp [MachineState.evalScalar,MachineState.operand,MachineState.requireMoveType,
+      MachineState.moveTypeAccepts,ScalarType.acceptsRegister,ScalarType.accepts,IntegerWidth.bits,MachineState.predicate,compared,selectedState,MachineState.write,
       PTX.put,routeWord,selected,choose,pure,Except.pure,bind,Except.bind]
   all_goals exact MachineState.writeInputValue_of_noninteger16 _ _ _ _ _ _ rfl
 

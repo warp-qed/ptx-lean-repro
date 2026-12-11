@@ -55,7 +55,8 @@ theorem actual_header_step (p : Params) (profile : MachineProfile)
   fin_cases i <;> cases zero : expertZero p thread <;>
     simp [headerPrefix,headerOpcode,headerValue,headerDst,selectedWeight,selectedOutput,routeOffset,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.operand,MachineState.bits,
-      MachineState.predicate,MachineState.requireType,ScalarType.accepts,
+      MachineState.predicate,MachineState.requireType,MachineState.requireMoveType,
+      MachineState.moveTypeAccepts,ScalarType.acceptsRegister,ScalarType.accepts,
       MachineState.write,MachineState.advance,PTX.put,MachineState.productWidth,MachineState.productBits,
       IntegerWidth.bits,combinePredicates,he,hr,hroute,hw0,hw1,he0,he1,zero,
       pure,Except.pure,bind,Except.bind]

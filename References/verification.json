@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_typed_bit_transfers",
-  "checked_at_utc": "2026-12-11T02:14:13.558079+00:00",
-  "scope": "Current unified project source/axiom Audit passed.All original10 Kernel universal correctness,per-original-Pre same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability retained;actual common MoE SAME22 joint certificate and4 native input bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Matching-width raw bits pass floating typed mov and ordinary scalar/vector stores without changing representation or bytes.Equal-width floating storeMemoryValue helper uses the same check,but the floating RegisterMemory wrapper remains outside admission.Strict typed ordinary Oracle reads,direct entry parameters,22 constraints,async protocols and original Kernel PTX/Pre/Post unchanged.Generic transport,registered real f32/f64 PTX and actual aligned/misaligned vector/order-query regressions checked.Nonzero numeric bit interpretation,general raw/float memory views and full paper/ISA/native/hardware certification remain incomplete.Successful artifacts reused only with exact transitive source identity;not a cold full replay.",
+  "status": "passed_current_unified_model_typed_selection",
+  "checked_at_utc": "2026-12-11T02:49:50.006896+00:00",
+  "scope": "Current unified project source/axiom Audit passed.All original10 Kernel universal correctness,per-original-Pre same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability retained;actual common MoE SAME22 and4 native input bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Selp now shares mov pure-copy requireMoveType for raw words and width-matched symbolic words,retaining original predicate and writeInputValue policy.Registered real source covers predicate and its negation,exact1/0 word outputs,exit and0Oracle queries;generic raw-word/symbolic-real execution and actual MoE selection use sites checked.Strict data Oracle,direct parameters,original Kernel PTX/Pre/Post,22 constraints and async unchanged.Raw symbolic f32/f64 memory views and numeric bit interpretation remain incomplete.Successful artifacts reused only with exact transitive source identity;not a cold replay or full paper/ISA/native/hardware certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1638,
-    "project_theorems_axiom_audited": 27666,
+    "project_modules": 1640,
+    "project_theorems_axiom_audited": 27694,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,16 +18,10 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "Tests/Execution/CpAsyncMBarrier.lean",
-      "Tests/Admission/BulkIntegration.lean",
-      "Tests/Admission/OrdinaryCopyIntegration.lean",
-      "Tests/Execution/TmaZeroFill.lean",
-      "Tests/Admission/TmaIntegration.lean",
-      "Tests/Execution/CpAsyncWait.lean",
       "Tests.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1630,
+    "verified_exact_source_modules_reused": 1638,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -42,7 +36,7 @@
   "frontend": {
     "status": "current_Lean_entry_checks_and_source_AST_audit_only",
     "python_executable_suites_replayed": false,
-    "scope": "Parser/exporter unchanged;current Kernel and registered test AST source audit passed.Lean source decode/module checks and actual registered opaque-word copy run passed.Python executable frontend suites not replayed."
+    "scope": "Parser/exporter unchanged;current Kernel and registered test AST source audit passed.Lean source decode/module checks and actual registered word copy/selection runs passed.Python executable frontend suites not replayed."
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -105,7 +99,7 @@
     "Common/PTX/Events/Event.lean": "4129b7669efa5b397c8449f7a1c43445bff009c670dad1e801bba47d270dfc01",
     "Common/PTX/Execution/Execution.lean": "ad120321287dbe0b60ebf9f0287b22bba44795c3da00b2e91bd8091b390d4f2d",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
-    "Common/PTX/Execution/Machine.lean": "5d9169ed4f5c5dc66191ceb27b5481af28c1f2ca46a18b3e7e9abbb6a44374be",
+    "Common/PTX/Execution/Machine.lean": "afe5f45bd5968c1af1007679f0f7a55863afe942f99ef089d72a926d58ba0d52",
     "Common/PTX/Execution/RegisterAccess.lean": "d8dafb59e6d67e2c266d7d244c315c2699c4f1aa8dcbb5034f91672d3234a5e9",
     "Common/PTX/Execution/RegisterMemory.lean": "c30e96608cf4503839f0eb2c72f63156009db2c708be55aa2f313d68b558dcb8",
     "Common/PTX/Execution/Unified.lean": "6151650f41df0c1529d9b4291ee2d269beea8f887fff544cff879d02b40d65a2",
@@ -1429,7 +1423,7 @@
     "Kernels/MoEExperts/RawWriteProof.lean": "19c799522591290f9f81d9e66b88269ac3db4ca94db9f92a99a2e39a7be9c39e",
     "Kernels/MoEExperts/RouteChoiceProof.lean": "9820273bce69318eb5084e669754afafe9d74ce15eb6c33a2bd90682cb3d5119",
     "Kernels/MoEExperts/RouteDispatchProof.lean": "65d484f5c2f4992b8c7a22af7d4e8c3ebe278feba028baee9591e6df11e157b9",
-    "Kernels/MoEExperts/RouteHeaderProof.lean": "a6e704b9ebf699149e6776897283286b6a268e027b5c57bd851e273081b5d16b",
+    "Kernels/MoEExperts/RouteHeaderProof.lean": "3f9f185cc5ade39bc2f5698e60c08d6e55ff64efd78461d2d5a50c9aad2b6fd3",
     "Kernels/MoEExperts/RouteStateProof.lean": "5ee09a4feb6a049e6092462d040ca65cf9e3d0bd2b212fd1661f40d609377fdb",
     "Kernels/MoEExperts/RouteValueProof.lean": "bf1ef4c98db49270eda31ec30569b3dd30cad0589e17c905b94abc353e5ecf15",
     "Kernels/MoEExperts/RunPrefixProof.lean": "3558c3805742777112c8bbace3da795c467a9d8bbd5b607072f22c802913eea4",
@@ -1504,7 +1498,7 @@
     "Kernels/MoERouting/ConstructiveRunProof.lean": "9ff560d697689f794b67fc58bee8ae67105d7a5127a55d1cc768d13ea24e97e5",
     "Kernels/MoERouting/ConstructiveRunRules.lean": "66e586ef9c689ef304e5610fff85150da0cf8bb8927f29a8bc3b95f7a711228e",
     "Kernels/MoERouting/CorrectnessProof.lean": "9efe6dc3b3abfbed34109a636848b7b1697643b171420950974964240c6b8307",
-    "Kernels/MoERouting/DecisionProof.lean": "18cefb9fdc2b2b5f761ec0e188dcaa3946a148f05ebac97896fdac6b069c97c0",
+    "Kernels/MoERouting/DecisionProof.lean": "362b40e01fad8650e056541afc5b075ae8df472343c96bb7d048c17b2856a557",
     "Kernels/MoERouting/DirectParameterProof.lean": "b9f9b3e31697ff35c6472f8e30856bfabf0e93bbb5bdd0d75ffa52981db4a924",
     "Kernels/MoERouting/DispatchProof.lean": "485dd6946bf9497f40809daff1fba4b940258b1f37e7f03c8840f37d7470ca41",
     "Kernels/MoERouting/FirstScoreProof.lean": "c45528ca608ff86ff921cae218e3751918ce27d80523b8036d20367bdc2c797d",
@@ -1571,7 +1565,7 @@
     "Kernels/TwoThreadAdd/RaceCorrespondence.lean": "cc7530cf83e9db8e263b4693b419461a48e2f2df9693c767f15557c82b6892af",
     "Kernels/TwoThreadAdd/SourceLaunchProof.lean": "8cbdb0dbbebc6d129018bf05631096081ceddb7770ce48a19650fa7221fbaf29",
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
-    "Tests.lean": "75abaa8cd76f6886c53548a729988576793729577ea1332c3de01071935ae140",
+    "Tests.lean": "45c15828aad3db50012e7ce2fc37949c86f587df534a00afa2236d8a81522f0d",
     "Tests/Admission/BulkIntegration.lean": "79f70e23e57c3b6dabf17d0d0171b59eeea7c213da27c35fa86e81a6d6619401",
     "Tests/Admission/CTABarrier.lean": "30bbf9f1fd1abcaeb4d3457e36dc183012bf816528bcf3d53f66e7916cfa44dc",
     "Tests/Admission/Foundation.lean": "3b8af802e13a69a8f6e6b14fca127ade1630ebf8f2a0065ec71b71e2fa971511",
@@ -1605,7 +1599,7 @@
     "Tests/Execution/ParameterTensorMapInput.lean": "52abac26698c8f9592f4923ca4d1c54d876752523e8e4d406f784586a997b3ac",
     "Tests/Execution/Placement.lean": "6245506438ebcc33188e078fe567c40f41a59f3e55230a624e1a3f8a49afe9a5",
     "Tests/Execution/RealConversion.lean": "d654c3220ccca324d27052549947cabd345b0d4c88c33781eb92a1e465b4a338",
-    "Tests/Execution/RealPredicate.lean": "3b79055a401a24e29908cb6b5b5ffd1daa13afee973ecfc2a9893338edf2e50c",
+    "Tests/Execution/RealPredicate.lean": "27d3379c5f65565e56d3f13d45e91613e5e3ef18fc6030d9a28552a768aa4c55",
     "Tests/Execution/SequentialContext.lean": "fb01221878e28a5bbc052d5421e20a063752ce1234912107d60182898cdda402",
     "Tests/Execution/SequentialInitialization.lean": "9d2a400e25ba315b7c38fdaf9d46ed4b5de32c4e671a2a9910437be0b5d3c86d",
     "Tests/Execution/SequentialParameters.lean": "c697bc6ba5747a20e868a5b14d4b3947c473daf13663bd8191aff611b4f521db",
@@ -1620,6 +1614,8 @@
     "Tests/Execution/TmaZeroFill.lean": "42a2129c4d23b1dec4ca1422ce19e4b93582bd253de24ab44c1321e268a06f8b",
     "Tests/Execution/TypedBitTransfer/Proof.lean": "7da776e8512ae1a32f06b0d725ff9d4de822b764c11d8bd2d002579ff3fdd04b",
     "Tests/Execution/TypedBitTransfer/Source.lean": "9764c0407d1597fc5d65f8aff68999b6e9c3d647e34c56cb8a9de98da94abe6a",
+    "Tests/Execution/TypedSelection/Proof.lean": "5fc22a46fcdbb288c3ecefc9c04503a854881d2c187421f9172cce977ea80b04",
+    "Tests/Execution/TypedSelection/Source.lean": "191fbc1174acf93884a9ee1f7d0f7dcaadf38d7e42c98e039ae76b140c050526",
     "Tests/Execution/VectorMemory.lean": "dd3a6fe2fe1003a4574b77849d5d0a65fcdee813b3b9c3a65c3104bf65f0e365",
     "Tests/Frontend/AddressConversion.lean": "b499b5fcbeefbe672f01c7e8b8ef8ad64786e7685f62b88699147d307a8e60d3",
     "Tests/Frontend/Async.lean": "7834ebbbce241109f7631d1cb3a45c2e5cc4b97f5c2fcc0e3f0d1f77b9a7d51b",
@@ -1735,10 +1731,11 @@
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "scripts/check_proofs.py": "8f11911b72b45f297e60adbe85f2cdcb45b105bd44a9564a3ac1a19549eee581",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
-    "Tests/manifest.json": "663ce96b650d93a8ae7acb90b025e639fb40db701aea58b1108c6f04456256e9",
-    "Tests/Execution/TypedBitTransfer/kernel.ptx": "71eb850445b8b885eda1b374912c6213d5de2ffdf224850ae53190c7f01ab0dd"
+    "Tests/manifest.json": "b00d6ffb0e8966fc47518f9e02ffbad6cbe05a0ca7be7d67ff32ea5bafece5e9",
+    "Tests/Execution/TypedBitTransfer/kernel.ptx": "71eb850445b8b885eda1b374912c6213d5de2ffdf224850ae53190c7f01ab0dd",
+    "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T02:14:13.558079+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T02:49:50.006896+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -1835,8 +1832,39 @@
     "general_raw_float_memory_views_certified": false,
     "full_ISA_or_hardware_certification": false,
     "floating_register_memory_wrapper_admitted": false,
-    "conditional_select_raw_transfer_complete": false,
+    "conditional_select_raw_transfer_complete": true,
     "raw_symbolic_f32_f64_memory_views_complete": false,
     "checked": true
+  },
+  "typed_selection": {
+    "status": "passed_current_project_source_and_axiom_audit",
+    "checked": true,
+    "implementation": "Common/PTX/Execution/Machine.lean",
+    "common_checker": "PTX.Model.MachineState.requireMoveType",
+    "entry": "Tests/Execution/TypedSelection/Proof.lean",
+    "ptx": "Tests/Execution/TypedSelection/kernel.ptx",
+    "source_ast": "Tests/Execution/TypedSelection/Source.lean",
+    "documentation": "Docs/MACHINE_MOVES.md",
+    "source_conclusions": [
+      "source_reaches_exit",
+      "source_keeps_both_selected_words",
+      "source_uses_no_oracle"
+    ],
+    "generic_copy_properties": [
+      "actual_selection_preserves_words",
+      "actual_word_selection_keeps_symbolic_real"
+    ],
+    "actual_MoE_use_sites": [
+      "MoERouting.select_actual_predicate",
+      "MoEExperts.actual_header_step"
+    ],
+    "isolated_source_and_actual_use_site_checks_passed": true,
+    "whole_project_source_checked": true,
+    "scope": "Actual common select copies compatible operands using existing predicate and writeInputValue/16bit policy.Real f32 source covers computed predicate and negation.Generic format quantification is a helper property,not broader source admission.Word-b32 symbolic f32 preservation is an actual interpreter proof,not a numeric bitcast.",
+    "candidate_constraints_changed": false,
+    "ordinary_data_oracle_changed": false,
+    "original_kernel_pre_post_changed": false,
+    "asynchronous_protocols_changed": false,
+    "full_ISA_or_numeric_certification": false
   }
 }

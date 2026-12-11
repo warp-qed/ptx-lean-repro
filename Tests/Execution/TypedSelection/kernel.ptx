@@ -1,0 +1,16 @@
+.version 7.0
+.target sm_80
+.address_size 64
+.visible .entry typed_selection() {
+ .reg .f32 f0;
+ .reg .f32 f1;
+ .reg .f32 f2;
+ .reg .f32 f3;
+ .reg .pred p0;
+ mov.b32 f0,1;
+ mov.b32 f1,0;
+ setp.eq.u32 p0,0,0;
+ selp.f32 f2,f0,f1,p0;
+ selp.f32 f3,f0,f1,!p0;
+ ret;
+}

@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T02:14:13.558079+00:00",
+  "checked_at_utc": "2026-12-11T02:49:50.006896+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel universal correctness,per-original-Pre same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability retained;actual common MoE SAME22 joint certificate and4 native input bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Matching-width raw bits pass floating typed mov and ordinary scalar/vector stores without changing representation or bytes.Equal-width floating storeMemoryValue helper uses the same check,but the floating RegisterMemory wrapper remains outside admission.Strict typed ordinary Oracle reads,direct entry parameters,22 constraints,async protocols and original Kernel PTX/Pre/Post unchanged.Generic transport,registered real f32/f64 PTX and actual aligned/misaligned vector/order-query regressions checked.Nonzero numeric bit interpretation,general raw/float memory views and full paper/ISA/native/hardware certification remain incomplete.Successful artifacts reused only with exact transitive source identity;not a cold full replay."
+  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel universal correctness,per-original-Pre same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability retained;actual common MoE SAME22 and4 native input bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Selp now shares mov pure-copy requireMoveType for raw words and width-matched symbolic words,retaining original predicate and writeInputValue policy.Registered real source covers predicate and its negation,exact1/0 word outputs,exit and0Oracle queries;generic raw-word/symbolic-real execution and actual MoE selection use sites checked.Strict data Oracle,direct parameters,original Kernel PTX/Pre/Post,22 constraints and async unchanged.Raw symbolic f32/f64 memory views and numeric bit interpretation remain incomplete.Successful artifacts reused only with exact transitive source identity;not a cold replay or full paper/ISA/native/hardware certification."
 }

@@ -2079,7 +2079,7 @@
         "Common.PTX.Events.Event",
         "Common.Functions"
       ],
-      "source_sha256": "5d9169ed4f5c5dc66191ceb27b5481af28c1f2ca46a18b3e7e9abbb6a44374be",
+      "source_sha256": "afe5f45bd5968c1af1007679f0f7a55863afe942f99ef089d72a926d58ba0d52",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -16280,7 +16280,7 @@
         "Common.Proof.Execution.Memory.LoadSourceRules",
         "Kernels.MoEExperts.DotLoopControlProof"
       ],
-      "source_sha256": "a6e704b9ebf699149e6776897283286b6a268e027b5c57bd851e273081b5d16b",
+      "source_sha256": "3f9f185cc5ade39bc2f5698e60c08d6e55ff64efd78461d2d5a50c9aad2b6fd3",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -17097,7 +17097,7 @@
       "imports": [
         "Kernels.MoERouting.Proof"
       ],
-      "source_sha256": "18cefb9fdc2b2b5f761ec0e188dcaa3946a148f05ebac97896fdac6b069c97c0",
+      "source_sha256": "362b40e01fad8650e056541afc5b075ae8df472343c96bb7d048c17b2856a557",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -17948,9 +17948,10 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaPatternPhase",
         "Tests.MemoryModel.WgmmaRegisters",
-        "Tests.Execution.TypedBitTransfer.Proof"
+        "Tests.Execution.TypedBitTransfer.Proof",
+        "Tests.Execution.TypedSelection.Proof"
       ],
-      "source_sha256": "75abaa8cd76f6886c53548a729988576793729577ea1332c3de01071935ae140",
+      "source_sha256": "45c15828aad3db50012e7ce2fc37949c86f587df534a00afa2236d8a81522f0d",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18315,7 +18316,7 @@
         "Common.Proof.Values.Integer16FrameRules",
         "Common.Proof.Execution.State.ScalarStateRules"
       ],
-      "source_sha256": "3b79055a401a24e29908cb6b5b5ffd1daa13afee973ecfc2a9893338edf2e50c",
+      "source_sha256": "27d3379c5f65565e56d3f13d45e91613e5e3ef18fc6030d9a28552a768aa4c55",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -18470,6 +18471,28 @@
         "Frontend.vendor.tx_verify.Syntax"
       ],
       "source_sha256": "9764c0407d1597fc5d65f8aff68999b6e9c3d647e34c56cb8a9de98da94abe6a",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TypedSelection.Proof",
+      "path": "Tests/Execution/TypedSelection/Proof.lean",
+      "imports": [
+        "Frontend.Module",
+        "Common.Proof.Values.Integer16FrameRules",
+        "Tests.Execution.TypedSelection.Source"
+      ],
+      "source_sha256": "5fc22a46fcdbb288c3ecefc9c04503a854881d2c187421f9172cce977ea80b04",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TypedSelection.Source",
+      "path": "Tests/Execution/TypedSelection/Source.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "191fbc1174acf93884a9ee1f7d0f7dcaadf38d7e42c98e039ae76b140c050526",
       "layer": "test",
       "runtime_root_reachable": false
     },

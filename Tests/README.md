@@ -51,3 +51,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [BarrierExitCount](MemoryModel/BarrierExitCount.lean) 检查32线程具体协议图：一名实际到达者和31名已退出者满足全部 CTA barrier 字段；只计实际 arrival 的条件则拒绝该例。它不构造完整解释器的 Consistent/Complete 候选，范围及未认证协议见 [CTA barrier](../Docs/CTA_BARRIERS.md)。
 
 [BarrierNamedCohort](MemoryModel/BarrierNamedCohort.lean) 以实际64线程身份及固定代际的协议图，分别检查计数冲突、返回者所在 warp 未就绪和同代实际到达者超过计数。它不把某个代际匹配的拒绝解释为整个程序无合法执行；检查状态见 validation.json。
+
+[TypedSelection](Execution/TypedSelection/README.md) 将真实 PTX、固定 AST 和公共条件复制证明放在同一目录，检查谓词及其否定的原始字输出、退出和零查询。
