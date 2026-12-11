@@ -12,6 +12,7 @@
 | [NativeMatrixProof.lean](NativeMatrixProof.lean) | 连续有限binary32数组与原行主序matrixByte逐字节对应。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | Q/K/V经原指针/布局写入I并推导原Pre；保留空输出、条件性非空key及原分配条件。 |
 | [NativeCertificate.lean](NativeCertificate.lean) | 连接原全称正确性和同候选Consistent/Complete，独立构造原生Pre实例。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 检查动态Q/K/V/O和48字节参数视图，连接真实输入及Scale；保留空缓冲区、原条件性非空key要求及原证书。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
 | [Kernel.lean](Kernel.lean) | 定义程序、启动布局、初始输入以及原始 Pre/Post，是规格入口。 |

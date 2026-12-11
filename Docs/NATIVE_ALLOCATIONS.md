@@ -38,15 +38,22 @@ def checkedMemory (p : Params) : Except String MemoryEnvironment :=
 | [MoECombine/NativeAllocationProof.lean](../Kernels/MoECombine/NativeAllocationProof.lean) | 同一arena及32字节参数区，连接两块N×H输入与原证书。 |
 | [MoEPipeline/ArenaNativeAllocationRules.lean](../Kernels/MoEPipeline/ArenaNativeAllocationRules.lean) | 三阶段专用的九个arena视图、原空尺寸/不重叠例外及原globalLayout查表对应；不放入Common。 |
 | [MoEPipeline/NativeAllocationProof.lean](../Kernels/MoEPipeline/NativeAllocationProof.lean) | 检查分配后初始化五块外部数组，三个阶段只走实际host参数启动；连接原SAME22历史及独立流入口Pre实例。 |
+| [AmpereTiledMatmul/NativeAllocationLayoutProof.lean](../Kernels/AmpereTiledMatmul/NativeAllocationLayoutProof.lean)、[NativeAllocationProof.lean](../Kernels/AmpereTiledMatmul/NativeAllocationProof.lean) | A/B为2字节元素、C为4字节；36字节ABI保留40字节参数存储；逐CTA生成768×warps字节shared视图，保留任意原grid和K=0。 |
+| [FlashAttention/NativeAllocationProof.lean](../Kernels/FlashAttention/NativeAllocationProof.lean) | 四块动态Q/K/V/O和48字节参数区；真实Scale与输入编码保持，空缓冲区及原非空key保护不加强。 |
+| [HopperMatmulParam/NativeAllocationProof.lean](../Kernels/HopperMatmulParam/NativeAllocationProof.lean) | A/B/C、global参数别名与同一allocation3的显式参数视图，以及单CTA的4624字节shared视图；连接原类型化参数映像，不是opaque描述符字节解码。 |
 | [Tests/Frontend/NativeAllocations.lean](../Tests/Frontend/NativeAllocations.lean) | 检查子分配偏移、兼容重叠、虚拟别名、冲突拒绝、空视图及32/64位越界拒绝。 |
-| [native-allocation-check.json](../References/native-allocation-check.json) | 绑定七个独立 Kernel、MoE顺序入口、通用规则和回归的实际源码闭包及检查范围。 |
+| [native-allocation-check.json](../References/native-allocation-check.json) | 绑定十个独立 Kernel 的分配视图、MoE顺序入口、通用规则和回归的实际源码闭包及检查范围。 |
 
-每个 Kernel 的 `layout_matches` 证明新查表函数与原模型布局逐地址相等；`checked_memory_matches` 证明实际构造成功。`decode` 把构造后的环境交给现有 `decodeNativeInputSourceLaunch`，再组合原 Pre 下的全称正确性与同一个候选的 Consistent/Complete 存在性。独立 `pre_satisfiable` 只使用输入初始化、源启动及合法参数实例，不调用最终正确性或非空洞性结论。
+`layout_matches`、`Arena.native_layout_matches` 及各 `checked_memory_matches` 中的逐地址比较连接新查表函数与原模型布局；检查成功由原有范围、位宽和兼容性条件推出。构造后的环境交给各自已有的源入口：九个实际字节入口使用 `decodeNativeInputSourceLaunch`；Hopper 的 `decode` 使用 `decodeSourceLaunch` 与原类型化初始映像；MoE组合分别使用实际阶段的host参数入口。它们再连接原 Pre 下的全称正确性与同一个候选的 Consistent/Complete 存在性。独立 `pre_satisfiable` 只使用输入初始化、源启动及合法参数实例，不调用最终正确性或非空洞性结论。
 
 MoE的九缓冲区结构属于这一个应用组合，保存在 `Kernels/MoEPipeline/` 并由三个阶段复用。`Arena.native_layout_matches` 对任意地址比较实际分配表查找和原arena布局；有效性只使用原 `Arena.Valid`，空视图不增加正尺寸条件。每个阶段另加自己的参数存储，28/60/32字节实际ABI与32/64/32字节参数分配范围分别保留。
 
 组合入口先检查arena，再初始化Score0/Score1、X、W0/W1五块外部数组。随后三个 `decodeRouting` / `decodeExperts` / `decodeCombine` 对任意阶段输入映像检查本次分配视图并执行原host参数解码；不把Route/E0/E1/Y重新当作输入编码。原共同 `SequentialTrace`、资源计划、全称输出及同一个Consistent/Complete存在性见证保持。
 
+Ampere的shared表对任意原grid逐CTA构造视图：CTA身份保留device/grid、cluster编号等于block编号，物理逻辑身份为4+block；长度为768×warps。原warps上限用于证明32位shared地址范围，不把grid限制为演示值，也不合并不同CTA的shared空间。两个输入保留binary16及原行/列主序，K=0和空输入例外保持。
+
+Hopper的global参数别名与显式kernelParam视图均映射到原allocation3；参数窗口的全部原始padding保留，shared区域为4624字节、原32位shared地址模型。`source_launch`、全称Post、同候选Consistent/Complete和独立Pre实例从原类型化参数映像衔接；它不证明CUDA驱动生成的128字节opaque编码、实际物理分配来源或任意host字节解码。
+
 ## 范围与剩余义务
 
-上述七个独立 Kernel 和 MoE顺序入口不再把布局函数作为外部自由输入，而使用与原布局相等的有限视图。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、任意更大分配表的 frame/重定位传递、跨启动释放与重新分配生命周期。AmpereTiledMatmul、FlashAttention 和 HopperMatmulParam 的布局表入口仍待接入。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、任意更大分配表的 frame/重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。

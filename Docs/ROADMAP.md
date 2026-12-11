@@ -32,9 +32,9 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。真实更新/读取程序已在同一共同图证明全部22项组件约束及 Complete，见 [TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md)。实际源/资源准入、输入交接和统一 Consistent/Complete 联合非空洞性已连接；接纳采用已证明的任意TMA调用源能力。下一步审核任意候选的新鲜度适用范围，不能从某个合法候选外推。
 
-[有限分配视图](NATIVE_ALLOCATIONS.md) 已连接 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、MoEExperts 和 MoECombine 的原生入口及MoE顺序入口：从原 Pre 推导范围/位宽/重叠检查并构造原布局，不再要求调用者直接提供这些入口的 Layout 函数。其余 Kernel、任意分配表的 frame/重定位传递、真实驱动元数据与跨启动生命周期仍需完成；此项不等于完整原生接口认证。
+[有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。下一步仍须建立任意分配表的frame/重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
 
-统一公开入口已在1676模块冻结基线完整返回0。当前1819模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
+统一公开入口已在1676模块冻结基线完整返回0。当前1823模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
 [global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。任意候选新鲜度仍待证明，不额外限定期望Oracle或改变内存保护。
 

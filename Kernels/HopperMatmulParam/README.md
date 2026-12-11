@@ -20,6 +20,7 @@
 | [CombinedProof.lean](CombinedProof.lean) | 组合全称正确性、逐 Pre 联合非空洞性和 Pre 可满足性结论。 |
 | [SourceProof.lean](SourceProof.lean) | 建立源 PTX 解码与本目录公共 Program 的对应，具体附加结论见源码。 |
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 检查A/B/C、global参数别名、显式参数视图及4624字节shared区域，连接原类型化参数映像和原证书；不认证原生opaque描述符编码。 |
 | Witness*.lean（182 个；如 [WitnessFullMemoryProof.lean](WitnessFullMemoryProof.lean)、[WitnessMatrixExecutionProof.lean](WitnessMatrixExecutionProof.lean)、[WitnessExecutionProof.lean](WitnessExecutionProof.lean)） | 逐 Pre 联合非空洞性：构造执行、Oracle、事件来源、关系和协议见证；这些选择不作为全称正确性的假设。 |
 | 布局、地址与坐标（26 个；如 [BarrierAddressProof.lean](BarrierAddressProof.lean)、[DescriptorAccessLayoutProof.lean](DescriptorAccessLayoutProof.lean)、[DescriptorProof.lean](DescriptorProof.lean)） | 定位线程/矩阵元素/字节，处理分配、地址范围、描述符或布局对应；采用本 Kernel 的具体配置。 |
 | 复制与 shared 数据（86 个；如 [AllSourceTmaCompletionProof.lean](AllSourceTmaCompletionProof.lean)、[BulkIssueProjectionLoopProof.lean](BulkIssueProjectionLoopProof.lean)、[CopyWriteBaseProof.lean](CopyWriteBaseProof.lean)） | 分类实际复制/shared 访问，并证明数据来源、发布和缓冲区复用所需的性质。 |

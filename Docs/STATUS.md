@@ -95,9 +95,9 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [Observer 字节域对应](OBSERVER_DOMAIN.md) 核对任意别名下的全部已分配 global 物理像、唯一代表、实际附加读取事件及载荷、无重复和输出 framing；不要求布局单射。
 
-[有限分配视图](NATIVE_ALLOCATIONS.md) 已从原 Pre 连接 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、MoEExperts 和 MoECombine 的实际原生入口及MoE顺序入口，检查范围、状态空间位宽和重叠兼容性，并证明与原布局逐地址相等。原全称正确性和同候选联合非空洞性保持；新增 Pre 实例独立于两类最终证明。空输入保留。真实驱动 allocator/relocation、窗口来源、任意分配表及其余 Kernel 接入仍待完成。
+[有限分配视图](NATIVE_ALLOCATIONS.md) 已覆盖十个现有独立 Kernel 的原布局及MoE顺序入口，其中九个连接实际host/device字节入口，Hopper连接原类型化描述符/参数映像。检查范围、地址位宽与重叠兼容性均由原条件推出；Ampere保留任意原grid的逐CTA shared视图，FlashAttention保留原Scale及空尺寸保护，Hopper保留参数global别名和原shared区域。原全称正确性、同候选联合非空洞性和独立Pre实例保持。真实驱动allocator/relocation、窗口来源、任意分配表的frame与跨启动生命周期、Hopper原生opaque编码仍未认证。
 
-当前1819模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
+当前1823模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
 
 [访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
@@ -110,7 +110,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
 
-当前1819模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
+当前1823模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
 
 弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意候选的全局 noMixed、untaint、预算和新鲜度仍待推导；原 Kernel PTX/Pre/Post 和原22项约束保持。
 

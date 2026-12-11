@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1819,
+  "current_project_modules": 1823,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added ScalarMatmul and three MoE stage checked allocation entries,MoE-specific arena rules and actual sequential entry;all prior model,Kernel,CUTLASS,source/native certificates retained in full Audit",
+  "Audit_change": "Added Ampere perCTA/shared allocation layout+actualbyte entry,Flash actualbyte entry andHopper typed source allocation entry;all prior10Kernel/MoE/CUTLASS/source/native certificates retained in full Audit",
   "executable_source_changes": "Existing executable Lean sources are unchanged;new Kernel-owned checked allocation-table decode entries construct the same proven original memory layouts. Runtime still differs from1676-module frozen cold baseline;this extension does not change that boundary.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34438,
-  "current_Audit_log_sha256": "c44f06072266c73a4103992b77d57b12925971e094edbe3ae8dcc88872755625",
+  "current_theorem_declarations_axiom_audited": 34553,
+  "current_Audit_log_sha256": "a4ad80fa190a078b466c826b76b305daf41cb39581c9492f0836de9e1bb882d5",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1819-module full project axiom Audit with exact-source positive artifact reuse. New actual checked allocation-table entries:dynamic ScalarMatmul including empty M/N buffers and K=0 with original alignment/disjointness exceptions;MoERouting,MoEExperts,MoECombine with their original nine-buffer arena and private parameter storage;actual MoE external initialization and three host-parameter launches linked to the SAME22 shared history. Original universal Post,per-Pre SAME-candidate Consistent+Complete and independent PreSAT retained. All old Lean source bytes except aggregate Audit imports unchanged from9d1224f:runtime,Frontend,original Kernel PTX/Pre/Post,MoE stage/history definitions,CUTLASS,22 fields and async semantics unchanged. Seven standalone Kernel allocation bridges plus one MoE composition;no driver allocator/relocation or arbitrary larger-table framing certification. Source fixtures24/checker diagnostics17 reused only after complete198-module backend closure and all actual tests/exporter/checker/PTX inputs exact comparison. Not current whole-entry cold replay or full native/ISA/paper certification.",
-  "current_comparison_base_commit": "9d1224f44d758af17b8bf24b4c81918f0cf3e113",
+  "scope": "Current1823-module full project axiom Audit with exact-source positive artifact reuse. All10 original Kernel allocation-layout entries plus actual MoE sequential entry connected:9 actual host/device byte entries and1 Hopper typed-initial-descriptor source entry,NOT10native byte ABIs. New Ampere views cover arbitrary original grid,everyCTA and768*warps shared bytes with32bit shared-width check;A/Bhalf,Cfloat,36BABI/40Bparameter storage,K=0/emptyexceptions unchanged. Flash actualQ/K/V/O and48BABI/Scale keep original conditional nonempty-key andemptybuffer guards. Hopper checks A/B/C,globalparameter alias+explicitparameter view sharingallocation3,fulloriginalwindowpadding and4624Bshared;original typed schema andsource launch remain,opaque byte encoding NOTcertified. UniversalPost,perPre SAMEcandidateConsistent+Complete and independentPreSAT retained. All old Lean source except Audit imports byte-identical3192898;runtime,Frontend,original PTX/Pre/Post,22 andasync unchanged. Actual24sourcefixtures/17diagnostics reused only after exact complete198module backend closure and all actual tests/exporter/checker/PTXinputs. Not current whole-entry cold replay,driver allocator/relocation,arbitrarytableframing orfullISA/papermodel certification.",
+  "current_comparison_base_commit": "3192898c2047fe31e6c90b35d99ffd7fb44d63f8",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "42c56d76dc9a2b332f6b5db1ff2af1302efa6627a07b88c1b4dad8c0b54b6ce2",
+  "current_source_manifest_sha256": "5e12ac8421de9c747d264585cb0074c9f661a759136c5402ff8c49bd6fe07f55",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2970,
+    "current_Audit_stage": 2977,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -107,15 +107,18 @@
   },
   "native_allocation_views": {
     "checked": true,
-    "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
+    "checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
     "allocation_table_kernels": [
       "TwoThreadAdd",
       "SimpleMegakernel",
       "Elementwise",
       "ScalarMatmul",
       "MoERouting",
+      "AmpereTiledMatmul",
       "MoEExperts",
-      "MoECombine"
+      "MoECombine",
+      "FlashAttention",
+      "HopperMatmulParam"
     ],
     "configured_state_space_widths_checked": true,
     "arbitrary_compatible_overlaps_and_physical_aliases": true,
@@ -131,6 +134,16 @@
       "MoEPipeline"
     ],
     "ScalarMatmul_empty_and_zero_K_preserved": true,
-    "MoE_internal_device_inputs_reinitialized": false
+    "MoE_internal_device_inputs_reinitialized": false,
+    "host_device_byte_allocation_kernels": 9,
+    "typed_descriptor_allocation_kernels": [
+      "HopperMatmulParam"
+    ],
+    "Ampere_arbitrary_original_grid_and_per_CTA_shared_preserved": true,
+    "Ampere_shared_address_width_bits": 32,
+    "Ampere_zero_K_preserved": true,
+    "Flash_actual_Scale_and_original_empty_guards_preserved": true,
+    "Hopper_parameter_global_alias_and_shared_preserved": true,
+    "Hopper_native_opaque_descriptor_encoding_certified": false
   }
 }

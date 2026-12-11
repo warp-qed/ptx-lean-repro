@@ -10,6 +10,8 @@ import Common.Proof.Correspondence.ObserverDomainSpecification
 import Common.Proof.Composition.SequentialTensorMapPublicationRules
 import Kernels.HopperMatmulParam.TensorMapArgumentsProof
 import Kernels.FlashAttention.NativeCertificate
+import Kernels.FlashAttention.NativeAllocationProof
+import Kernels.HopperMatmulParam.NativeAllocationProof
 import Kernels.MoEPipeline.NativeCertificate
 import Kernels.MoEPipeline.NativeAllocationProof
 import Kernels.MoEExperts.NativeCertificate
@@ -21,6 +23,7 @@ import Common.Proof.Correspondence.LdMatrixSpecification
 import Common.Proof.Correspondence.MmaFragmentSpecification
 import Common.Proof.Correspondence.ShuffleSpecification
 import Kernels.AmpereTiledMatmul.NativeCertificate
+import Kernels.AmpereTiledMatmul.NativeAllocationProof
 import Kernels.MoERouting.NativeCertificate
 import Kernels.ScalarMatmul.Certificate
 import Kernels.ScalarMatmul.NativeAllocationProof

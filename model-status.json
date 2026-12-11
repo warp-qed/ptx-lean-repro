@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
+  "checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3644,15 +3644,18 @@
   },
   "native_allocation_views": {
     "checked": true,
-    "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
+    "checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
     "allocation_table_kernels": [
       "TwoThreadAdd",
       "SimpleMegakernel",
       "Elementwise",
       "ScalarMatmul",
       "MoERouting",
+      "AmpereTiledMatmul",
       "MoEExperts",
-      "MoECombine"
+      "MoECombine",
+      "FlashAttention",
+      "HopperMatmulParam"
     ],
     "configured_state_space_widths_checked": true,
     "arbitrary_compatible_overlaps_and_physical_aliases": true,
@@ -3668,7 +3671,17 @@
       "MoEPipeline"
     ],
     "ScalarMatmul_empty_and_zero_K_preserved": true,
-    "MoE_internal_device_inputs_reinitialized": false
+    "MoE_internal_device_inputs_reinitialized": false,
+    "host_device_byte_allocation_kernels": 9,
+    "typed_descriptor_allocation_kernels": [
+      "HopperMatmulParam"
+    ],
+    "Ampere_arbitrary_original_grid_and_per_CTA_shared_preserved": true,
+    "Ampere_shared_address_width_bits": 32,
+    "Ampere_zero_K_preserved": true,
+    "Flash_actual_Scale_and_original_empty_guards_preserved": true,
+    "Hopper_parameter_global_alias_and_shared_preserved": true,
+    "Hopper_native_opaque_descriptor_encoding_certified": false
   },
   "proof_process_diagnostics": {
     "checked": true,
@@ -3809,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2970,
+    "current_Audit_stage": 2977,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [

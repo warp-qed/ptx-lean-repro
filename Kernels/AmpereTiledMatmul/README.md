@@ -17,6 +17,8 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
 | [NativeInputProof.lean](NativeInputProof.lean)、[NativeMatrixProof.lean](NativeMatrixProof.lean)、[NativeMemoryProof.lean](NativeMemoryProof.lean)、[NativeCertificate.lean](NativeCertificate.lean) | 分别连接实际36字节host参数、A行主序/B列主序矩阵字节、原布局初始化到原Pre，以及原全称正确性/同候选联合非空洞性和独立原生Pre实例；包含K=0，未改原规约。 |
+| [NativeAllocationLayoutProof.lean](NativeAllocationLayoutProof.lean) | 三个动态global视图、40字节参数区及任意grid中每个CTA的768×warps字节shared视图；从原条件检查位宽/兼容性并证明与原布局逐地址相同。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 经检查的分配表连接实际36字节参数与两块binary16输入，保留A行/B列布局、K=0、原全称正确性与同候选非空洞性；Pre实例独立证明。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 | [test_frontend.py](test_frontend.py) | 检查本 Kernel 的独立源码结构，不能代替 Lean 证明。 |

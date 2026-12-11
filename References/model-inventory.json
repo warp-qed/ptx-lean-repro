@@ -42,6 +42,8 @@
         "Common.Proof.Composition.SequentialTensorMapPublicationRules",
         "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
         "Kernels.FlashAttention.NativeCertificate",
+        "Kernels.FlashAttention.NativeAllocationProof",
+        "Kernels.HopperMatmulParam.NativeAllocationProof",
         "Kernels.MoEPipeline.NativeCertificate",
         "Kernels.MoEPipeline.NativeAllocationProof",
         "Kernels.MoEExperts.NativeCertificate",
@@ -53,6 +55,7 @@
         "Common.Proof.Correspondence.MmaFragmentSpecification",
         "Common.Proof.Correspondence.ShuffleSpecification",
         "Kernels.AmpereTiledMatmul.NativeCertificate",
+        "Kernels.AmpereTiledMatmul.NativeAllocationProof",
         "Kernels.MoERouting.NativeCertificate",
         "Kernels.ScalarMatmul.Certificate",
         "Kernels.ScalarMatmul.NativeAllocationProof",
@@ -1684,7 +1687,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "cb073532a8fa90904a0c42fd0b3718264f59e50b36ca6e1321ee83002ffde2ee",
+      "source_sha256": "5c29b47682a567d837e2cdcfc3abef3c3abb0aeb26e0e6a88ed588f9ea90cc62",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -7475,6 +7478,27 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeAllocationLayoutProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeAllocationLayoutProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.AmpereTiledMatmul.NativeCertificate"
+      ],
+      "source_sha256": "73cbbf42ca51492acd54adc7ff2ad4ce93213f0d5038e9bd280748077c827039",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeAllocationProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeAllocationProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeAllocationLayoutProof"
+      ],
+      "source_sha256": "19970f74db25781ae81c972a25906cc4c48bf9f21fdf6abdaf83525dc9098a74",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeCertificate",
       "path": "Kernels/AmpereTiledMatmul/NativeCertificate.lean",
       "imports": [
@@ -9738,6 +9762,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.FlashAttention.NativeAllocationProof",
+      "path": "Kernels/FlashAttention/NativeAllocationProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.FlashAttention.NativeCertificate"
+      ],
+      "source_sha256": "09cb59b16e919bdf3dd6efb577ea64066b425eec2e752cb52897b9d38583b840",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.FlashAttention.NativeCertificate",
       "path": "Kernels/FlashAttention/NativeCertificate.lean",
       "imports": [
@@ -11117,6 +11152,17 @@
         "Kernels.HopperMatmulParam.DescriptorProof"
       ],
       "source_sha256": "80827425be955dce13ba9a2d667a76b0b50ac04a9f2d6973691b3a92114004c4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.HopperMatmulParam.NativeAllocationProof",
+      "path": "Kernels/HopperMatmulParam/NativeAllocationProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.HopperMatmulParam.Proof"
+      ],
+      "source_sha256": "562c4bae2837923bf040467f0c88dfcb3b09003518930b06124b00a8f9b763a1",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

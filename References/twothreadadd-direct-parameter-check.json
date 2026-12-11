@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T18:32:33.465487+00:00",
+  "verified_at_utc": "2026-12-11T18:52:01.040947+00:00",
   "kernel": "TwoThreadAdd",
   "entry": "Kernels/TwoThreadAdd/Proof.lean",
   "conclusions": {
@@ -213,6 +213,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
-  "current_source_check": "Current1819-module full project axiom Audit with exact-source positive artifact reuse. New actual checked allocation-table entries:dynamic ScalarMatmul including empty M/N buffers and K=0 with original alignment/disjointness exceptions;MoERouting,MoEExperts,MoECombine with their original nine-buffer arena and private parameter storage;actual MoE external initialization and three host-parameter launches linked to the SAME22 shared history. Original universal Post,per-Pre SAME-candidate Consistent+Complete and independent PreSAT retained. All old Lean source bytes except aggregate Audit imports unchanged from9d1224f:runtime,Frontend,original Kernel PTX/Pre/Post,MoE stage/history definitions,CUTLASS,22 fields and async semantics unchanged. Seven standalone Kernel allocation bridges plus one MoE composition;no driver allocator/relocation or arbitrary larger-table framing certification. Source fixtures24/checker diagnostics17 reused only after complete198-module backend closure and all actual tests/exporter/checker/PTX inputs exact comparison. Not current whole-entry cold replay or full native/ISA/paper certification."
+  "checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
+  "current_source_check": "Current1823-module full project axiom Audit with exact-source positive artifact reuse. All10 original Kernel allocation-layout entries plus actual MoE sequential entry connected:9 actual host/device byte entries and1 Hopper typed-initial-descriptor source entry,NOT10native byte ABIs. New Ampere views cover arbitrary original grid,everyCTA and768*warps shared bytes with32bit shared-width check;A/Bhalf,Cfloat,36BABI/40Bparameter storage,K=0/emptyexceptions unchanged. Flash actualQ/K/V/O and48BABI/Scale keep original conditional nonempty-key andemptybuffer guards. Hopper checks A/B/C,globalparameter alias+explicitparameter view sharingallocation3,fulloriginalwindowpadding and4624Bshared;original typed schema andsource launch remain,opaque byte encoding NOTcertified. UniversalPost,perPre SAMEcandidateConsistent+Complete and independentPreSAT retained. All old Lean source except Audit imports byte-identical3192898;runtime,Frontend,original PTX/Pre/Post,22 andasync unchanged. Actual24sourcefixtures/17diagnostics reused only after exact complete198module backend closure and all actual tests/exporter/checker/PTXinputs. Not current whole-entry cold replay,driver allocator/relocation,arbitrarytableframing orfullISA/papermodel certification."
 }
