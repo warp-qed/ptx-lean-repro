@@ -1627,9 +1627,20 @@
         "cutlass.Bug0007CtaReduce.FixedNonvacuityMemory",
         "cutlass.Bug0007CtaReduce.FixedNonvacuityProof",
         "cutlass.Bug0007CtaReduce.Proof",
-        "cutlass.Bug0007CtaReduce.Certificate"
+        "cutlass.Bug0007CtaReduce.Certificate",
+        "cutlass.Bug0065Umul128.BuggyPtx",
+        "cutlass.Bug0065Umul128.FixedPtx",
+        "cutlass.Bug0065Umul128.Kernel",
+        "cutlass.Bug0065Umul128.SourceProof",
+        "cutlass.Bug0065Umul128.BitVecProof",
+        "cutlass.Bug0065Umul128.StepRules",
+        "cutlass.Bug0065Umul128.TraceProof",
+        "cutlass.Bug0065Umul128.CorrectnessProof",
+        "cutlass.Bug0065Umul128.WitnessProof",
+        "cutlass.Bug0065Umul128.Proof",
+        "cutlass.Bug0065Umul128.Certificate"
       ],
-      "source_sha256": "3fc3d94e08779e347bec9a488ef64bce06bafa1a6cf82e9b662640b98aa372e0",
+      "source_sha256": "d898ed3132df174bf3cab8dde38af7861c280f20d467dd2da9ac28ec469195f1",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -19912,9 +19923,10 @@
       "module": "cutlass",
       "path": "cutlass.lean",
       "imports": [
-        "cutlass.Bug0007CtaReduce.Certificate"
+        "cutlass.Bug0007CtaReduce.Certificate",
+        "cutlass.Bug0065Umul128.Certificate"
       ],
-      "source_sha256": "1ea9c0ba67c4568a7b1f44d8f2748ed014c1355a4b7999d242a52f200117b89f",
+      "source_sha256": "a39836d8e17ec8e0ad90236da4c3796558137d90d8510c4d92702b5116454092",
       "layer": "cutlass",
       "runtime_root_reachable": false
     },
@@ -20145,6 +20157,126 @@
         "cutlass.Bug0007CtaReduce.DirectParameterProof"
       ],
       "source_sha256": "2442215bd066984e56ba828ba166ce3e4649ffe24a22b9afc5114492918b88e3",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.BitVecProof",
+      "path": "cutlass/Bug0065Umul128/BitVecProof.lean",
+      "imports": [
+        "cutlass.Bug0065Umul128.Kernel"
+      ],
+      "source_sha256": "1b97f4a5f53b98462556973cec020fe06f95c6fc701b59e29892afc759978c21",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.BuggyPtx",
+      "path": "cutlass/Bug0065Umul128/BuggyPtx.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "ae85b2c35418baf23578db558d90cf7ec39899b3dc94ae84e8581b142cb13833",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.Certificate",
+      "path": "cutlass/Bug0065Umul128/Certificate.lean",
+      "imports": [
+        "cutlass.Bug0065Umul128.Proof"
+      ],
+      "source_sha256": "f258103c006c41438f15d56e8382a2542d291cb7fce5555b9a30438888826ba7",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.CorrectnessProof",
+      "path": "cutlass/Bug0065Umul128/CorrectnessProof.lean",
+      "imports": [
+        "Common.Proof.Execution.State.Observer",
+        "Common.Proof.Relations.ReadWriteRaceRules",
+        "cutlass.Bug0065Umul128.TraceProof"
+      ],
+      "source_sha256": "6c3de6a88655dad00a64373eeb8d90ad299c9aeeca5156bac9d1ca0377e9403e",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.FixedPtx",
+      "path": "cutlass/Bug0065Umul128/FixedPtx.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "e3e853f8af691a37b5ce39d94df67f7d69b57ba867da7ec2a288013f140111a5",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.Kernel",
+      "path": "cutlass/Bug0065Umul128/Kernel.lean",
+      "imports": [
+        "Common.Proof",
+        "Frontend.Parameters",
+        "cutlass.Bug0065Umul128.BuggyPtx",
+        "cutlass.Bug0065Umul128.FixedPtx"
+      ],
+      "source_sha256": "f1e4f4bb1025a85ef5f181a6179b554886500d58c1e0634710acc89f38902c66",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.Proof",
+      "path": "cutlass/Bug0065Umul128/Proof.lean",
+      "imports": [
+        "cutlass.Bug0065Umul128.WitnessProof"
+      ],
+      "source_sha256": "93cf43d023936c47e7840909ae1b1bcd13d95e546ad1ad5b26aac4a57905993d",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.SourceProof",
+      "path": "cutlass/Bug0065Umul128/SourceProof.lean",
+      "imports": [
+        "Frontend.Launch",
+        "cutlass.Bug0065Umul128.Kernel"
+      ],
+      "source_sha256": "5c0c31f70ed73f52dc2c1fb5a824321d84332790a93246dc2f30bd87a3a598ad",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.StepRules",
+      "path": "cutlass/Bug0065Umul128/StepRules.lean",
+      "imports": [
+        "Common.Proof.Values.Integer16FrameRules",
+        "Common.Proof.Execution.Memory.LoadSourceRules",
+        "Common.Proof.Execution.Trace.RunRules",
+        "cutlass.Bug0065Umul128.SourceProof"
+      ],
+      "source_sha256": "cef238381e6cadcf9cb4717489aa061f894b3215a5dd104957c6420b45286e3c",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.TraceProof",
+      "path": "cutlass/Bug0065Umul128/TraceProof.lean",
+      "imports": [
+        "cutlass.Bug0065Umul128.StepRules",
+        "cutlass.Bug0065Umul128.BitVecProof"
+      ],
+      "source_sha256": "59f45eedbc314e495f4aa6690c01a4dd71d75dc3f3b011f19782a4561995c0a5",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0065Umul128.WitnessProof",
+      "path": "cutlass/Bug0065Umul128/WitnessProof.lean",
+      "imports": [
+        "cutlass.Bug0065Umul128.CorrectnessProof"
+      ],
+      "source_sha256": "d5c83254ad2d52be399f2bbd60d882da5ef75782e217a4aa284acfdba891078a",
       "layer": "cutlass",
       "runtime_root_reachable": false
     }
