@@ -20,3 +20,5 @@
 Bit-sized mov 的宽度匹配复制保留符号浮点值的格式与数值；浮点类型的 mov/store 另保留匹配宽度的原始位模式，标量与向量分量共用传值检查；RegisterMemory 的等宽浮点辅助分支也保持一致，但浮点 wrapper 仍未开放准入。实际源码与向量成功/对齐/查询边界见 [MACHINE_MOVES](MACHINE_MOVES.md)。传输位模式不提供任意非零位模式的浮点数值解释；一般 raw/float 内存视图仍未完整接入。
 
 selp 复用 mov 的纯复制兼容性检查，保留原谓词和16位写回策略；实际源码的真假选择分支、字值、退出及零查询见 [TypedSelection](../Tests/Execution/TypedSelection/README.md)。这是条件复制接入，不提供任意非零位模式的数值解释或一般 raw/float 内存视图。
+
+同宽符号浮点 raw 访存现接入公共编码、普通加载/存储、声明宽度适配及固定参数解码，见 [RawFloatMemory](../Tests/Execution/RawFloatMemory/README.md)。规范对应固定 ISA §9.4 表26的 bit-size 同宽类型规则；原始字保持符号格式及完整字节。仅 raw 普通读取扩展为复制兼容性；数值/原子读取、22项约束和异步协议不变。任意非零位模式的数值解释、较宽符号值截断及完整硬件对应仍未完成，当前 Kernel 整合状态见 validation.json。

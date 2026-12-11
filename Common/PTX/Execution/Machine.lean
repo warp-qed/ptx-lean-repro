@@ -211,6 +211,13 @@ Bit copying is independent of any later floating numeric interpretation. -/
 def requireTransferType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
   if type.acceptsRegister value then .ok value else .error .operandType
 
+/-- Ordinary raw loads copy same-width symbolic reals. Numeric and atomic
+reads continue to use requireType, never this transfer-only check. -/
+def requireLoadType (type : ScalarType) (value : Scalar) : Except MachineFault Scalar :=
+  match type with
+  | .raw _ => requireTransferType type value
+  | _ => requireType type value
+
 /-- A bit-sized move copies a width-matched symbolic float without
 interpreting its bits numerically. Integer instruction types retain their
 existing checks. Packed half words follow the existing raw-value rules. -/

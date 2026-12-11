@@ -59,13 +59,32 @@ theorem transfer_operand_value_sound (s : MachineState) (geometry : LaunchGeomet
 #print axioms typed_oracle_value_sound
 #print axioms typed_operand_value_sound
 
+/-- Ordinary raw loads retain exact symbolic register values; numeric
+loads keep the original strict typing, including their Oracle provenance. -/
+theorem load_oracle_value_sound (oracle : Oracle) (query : Nat)
+    (type : ScalarType) (value : Scalar)
+    (success : (readOracle oracle query >>= requireLoadType type).mapError
+      (fun _=>MachineFault.oracleType)=.ok value) :
+    oracle query=.scalar value ∧ type.acceptsMemoryRead value := by
+  cases type with
+  | raw width =>
+    cases answer : oracle query <;>
+      simp only [readOracle,answer,requireLoadType,bind,Except.bind,Except.mapError] at success
+    all_goals try cases success
+    rename_i actual
+    by_cases typed : (ScalarType.raw width).acceptsRegister actual <;>
+      simp [requireTransferType,typed] at success
+    cases success
+    exact ⟨rfl,typed⟩
+  | _ => exact typed_oracle_value_sound oracle query _ value success
+
 /-- The value source is direct launch input for ld.param, and an actual
 oracle answer only for ordinary memory. Neither mode falls back to the other. -/
 theorem readLoadValue_typed (environment : MemoryEnvironment) (thread : ThreadId)
     (oracle : Oracle) (query : Nat) (space : AddressSpace) (raw : BitVec 64)
     (type : ScalarType) (value : Scalar)
     (read : readLoadValue environment thread oracle query space raw type=.ok value) :
-    type.accepts value := by
+    type.acceptsMemoryRead value := by
   by_cases param : space=.param
   · subst space
     cases resolved : environment.addressing.resolve thread .param raw with
@@ -86,10 +105,10 @@ theorem readLoadValue_typed (environment : MemoryEnvironment) (thread : ThreadId
     | ok source=>
       cases source with
       | none=>
-        have ordinary : (readOracle oracle query >>= requireType type).mapError
+        have ordinary : (readOracle oracle query >>= requireLoadType type).mapError
             (fun _=>MachineFault.oracleType)=.ok value := by
           simpa [readLoadValue,param,resolved,Except.mapError,bind,Except.bind] using read
-        exact (typed_oracle_value_sound oracle query type value ordinary).2
+        exact (load_oracle_value_sound oracle query type value ordinary).2
       | some address=>
         cases actual : EntryParameters.readValue environment.entryParameters address type with
         | none=>simp [readLoadValue,param,resolved,actual,Except.mapError,bind,Except.bind] at read
@@ -106,7 +125,7 @@ theorem evalLoad_data_provenance
     (h : s.evalLoad geometry thread environment oracle load=.ok next) :
     ∃ raw value encoded access,
       s.memoryPointer geometry thread load.address=.ok raw ∧
-      readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type=.ok value ∧ load.type.accepts value ∧
+      readLoadValue environment (geometry.threadId thread) oracle s.query load.space raw load.type=.ok value ∧ load.type.acceptsMemoryRead value ∧
       encodeMemoryValue load.type value=some encoded ∧ encoded.size ≤ 8 ∧
       load.attributes.proxy=.generic ∧
       makeMemoryAccess environment (geometry.threadId thread) load.space raw encoded=.ok access ∧

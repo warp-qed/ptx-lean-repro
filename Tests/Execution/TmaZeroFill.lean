@@ -2309,7 +2309,7 @@ theorem actual_load (value : BitVec 64) :
   have ha := read_access_valid value
   dsimp [thread] at ha
   simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+    MachineState.operand,MachineState.readOracle,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,
     ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,
@@ -4696,7 +4696,7 @@ theorem polled_load_eval (s : MachineState) (O : Oracle) (value : BitVec 64)
   have ha := read_access_valid value
   dsimp [thread] at ha
   simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.readOracle,answer,MachineState.requireType,ScalarType.accepts,
+    MachineState.operand,MachineState.readOracle,answer,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,polledLoadResult,polledLoadEvent,thread,
     readAccess,ha,MachineState.emitMemory,MachineState.write,MachineState.advance,Except.mapError,
@@ -4835,17 +4835,17 @@ theorem load_eval_total (s : MachineState) (O : Oracle) :
         exact Or.inl ⟨value,rfl,polled_load_eval s O value h⟩
       · right
         simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-          MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
+          MachineState.operand,MachineState.readOracle,h,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
           IntegerWidth.bits,hw,Except.mapError,pure,bind,Except.bind,Except.pure]
     | predicate value | real format value | packedReal format lanes values =>
       right
       simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-        MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
+        MachineState.operand,MachineState.readOracle,h,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
         IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
   | tensorMap2D map | bytes size payload | permutation size order =>
     right
     simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-      MachineState.operand,MachineState.readOracle,h,MachineState.requireType,ScalarType.accepts,
+      MachineState.operand,MachineState.readOracle,h,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
       IntegerWidth.bits,Except.mapError,pure,bind,Except.bind,Except.pure]
 
 def polledExitedState (n : Nat) (value : BitVec 64) : MachineState :=

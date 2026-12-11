@@ -10,7 +10,7 @@ theorem readLoadValue_oracle_of_nonparam (environment : MemoryEnvironment) (thre
     (source : environment.addressing.entryParameterAddress thread space raw=.ok none)
     (read : readLoadValue environment thread oracle query space raw type=.ok value) :
     oracle query=.scalar value := by
-  apply (typed_oracle_value_sound oracle query type value ?_).1
+  apply (load_oracle_value_sound oracle query type value ?_).1
   simpa [readLoadValue,ordinary,source,Except.mapError,bind,Except.bind] using read
 
 #print axioms readLoadValue_oracle_of_nonparam

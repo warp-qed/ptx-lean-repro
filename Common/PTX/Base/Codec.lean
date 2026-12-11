@@ -69,10 +69,21 @@ the separate `accepts` predicate. -/
 def ScalarType.acceptsRegister (type : ScalarType) (value : Scalar) : Prop :=
   match type,value with
   | .float format,.bits width _ => width=8*format.bytes
+  | .raw width,.real format _ => width.bytes=format.bytes
   | _,_ => type.accepts value
 
 instance (type : ScalarType) (value : Scalar) : Decidable (type.acceptsRegister value) := by
   cases type <;> cases value <;> simp only [ScalarType.acceptsRegister] <;> infer_instance
+
+/-- A raw memory word copies a same-width symbolic real without assigning
+an IEEE bit pattern. Numeric Oracle reads retain the strict accepts predicate. -/
+def ScalarType.acceptsMemoryRead (type : ScalarType) (value : Scalar) : Prop :=
+  match type with
+  | .raw _ => type.acceptsRegister value
+  | _ => type.accepts value
+
+instance (type : ScalarType) (value : Scalar) : Decidable (type.acceptsMemoryRead value) := by
+  cases type <;> simp only [ScalarType.acceptsMemoryRead] <;> infer_instance
 
 /-- Predicates have no direct scalar-memory encoding in PTX. -/
 def ScalarType.memoryBytes : ScalarType → Option Nat
@@ -96,11 +107,11 @@ def encodeBitScalar (width : IntegerWidth) : Scalar → Option EncodedScalar
       if h : n = width.bits then some (encodeInteger width (value.cast h)) else none
   | _ => none
 
-/-- Raw half words retain symbolic floating lanes, without a bit-level IEEE
-conversion. Unsigned/signed integer encoders continue to accept only bits. -/
+/-- Raw words retain equal-width symbolic reals and existing packed half
+lanes, without IEEE conversion. Signed/unsigned encoders still accept only bits. -/
 noncomputable def encodeRawScalar (width : IntegerWidth) : Scalar → Option EncodedScalar
   | .real format value =>
-      if format.isHalf && width == .w16 then
+      if format.bytes = width.bytes then
         some ⟨format.bytes, format.bytes_positive, realBytes format value⟩
       else none
   | .packedReal format lanes values =>

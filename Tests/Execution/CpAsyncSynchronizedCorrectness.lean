@@ -147,7 +147,7 @@ theorem actual_load_of_oracle (O : Oracle) (bytes : Fin 8 → SymbolicByte) (val
   have ha := load_valid value
   dsimp [thread] at ha
   simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+    MachineState.operand,MachineState.readOracle,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     waited,committed,seed,state,MachineState.initial,MachineState.advance,MachineState.emitKinds,
     loadedAccess,ha,loaded,loadEvent,MachineState.emitMemory,MachineState.write,ho,Except.mapError,

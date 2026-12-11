@@ -142,9 +142,11 @@ theorem successful_parameter_load {initial : InitialMemory} (p : Params)
   have payloadEncoding:=(EntryParameters.readValue_sound _ _ _ _ _ source).2
   have payloadEq : payload=encoded:=Option.some.inj (payloadEncoding.symm.trans encoding)
   subst payload
-  have size:=parameter_encoding_size slot value encoded typed encoding
-  exact ⟨value,encoded,size,source,typed,encoding,Except.ok.inj
-    (success.symm.trans (actual_parameter_load p thread s slot value encoded size typed encoding O source))⟩
+  have strictTyped : (slotType slot).accepts value := by
+    fin_cases slot <;> exact typed
+  have size:=parameter_encoding_size slot value encoded strictTyped encoding
+  exact ⟨value,encoded,size,source,strictTyped,encoding,Except.ok.inj
+    (success.symm.trans (actual_parameter_load p thread s slot value encoded size strictTyped encoding O source))⟩
 
 #print axioms argument_source_value_unique
 #print axioms parameter_image_byte

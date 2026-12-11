@@ -220,7 +220,7 @@ theorem actual_data_load (p : Params) (s : MachineState) (t : Tid) (O : Oracle)
   dsimp [dataLoad] at hraw
   simp only [MachineState.evalLoad,dataLoad]
   have ordinary : (memory p).addressing.entryParameterAddress (geometry.threadId (coord t)) .global raw=.ok none:=rfl
-  simp [ordinary,MachineState.inputNextQuery,hraw,IntegerWidth.bits,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,ho,
+  simp [ordinary,MachineState.inputNextQuery,hraw,IntegerWidth.bits,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.readOracle,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,ho,
     he,ha,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     loadResult,MachineState.emitMemory,MachineState.advance,MachineState.write,thread,
     Except.mapError,pure,bind,Except.bind,Except.pure]
@@ -303,7 +303,7 @@ theorem actual_output (p : Params) (t : Tid) (a b c : BitVec 64) (left right : W
   rw [hv]
   have parametersWritable : MachineState.checkEntryParameterWrite (memory p) (geometry.threadId (coord t)) writeC.footprint=.ok ():=by
     rw [MachineState.checkEntryParameterWrite_no_windows _ _ _ rfl,hspace]
-  simp [parametersWritable,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,ha,
+  simp [parametersWritable,MachineState.requireTransferType,ScalarType.acceptsRegister,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,he,ha,
     ordinaryStoreWritable,hspace,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,MemoryAttributes.wellFormed,
     afterOutput,storeResult,thread,MachineState.emitMemory,MachineState.advance,
     pure,bind,Except.bind,Except.pure]

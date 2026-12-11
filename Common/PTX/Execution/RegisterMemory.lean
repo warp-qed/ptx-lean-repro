@@ -56,7 +56,7 @@ def loadRegisterValue (type : ScalarType) (registerWidth : Nat) (value : Scalar)
   | some width=>
       if registerWidth<width.bits then
         throw (.memory "load destination is narrower than memory type")
-      if registerWidth=width.bits then requireType type value
+      if registerWidth=width.bits then requireLoadType type value
       else
         let source←bits width.bits (←requireType type value)
         pure (.bits registerWidth
@@ -78,7 +78,7 @@ def storeMemoryValue (type : ScalarType) (registerWidth : Nat) (value : Scalar) 
   | some width=>
       if registerWidth<width.bits then
         throw (.memory "store source is narrower than memory type")
-      if registerWidth=width.bits then requireType type value
+      if registerWidth=width.bits then requireTransferType type value
       else
         let source←bits registerWidth value
         pure (.bits width.bits (source.setWidth width.bits))

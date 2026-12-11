@@ -26,7 +26,7 @@ theorem readBytes_of_image (image : EntryParameterImage) (address : ByteAddress)
 theorem readValue_sound (image : EntryParameterImage) (address : ByteAddress)
     (type : ScalarType) (value : Scalar) (payload : EncodedScalar)
     (read : readValue image address type=some (value,payload)) :
-    type.accepts value ∧ encodeMemoryValue type value=some payload := by
+    type.acceptsMemoryRead value ∧ encodeMemoryValue type value=some payload := by
   unfold readValue at read
   cases hshape : storageShape type with
   | none=>simp [hshape] at read
@@ -97,7 +97,7 @@ theorem decodePayload_unsigned (width : IntegerWidth) (value : BitVec width.bits
   have typed : (ScalarType.unsigned width).accepts (.bits width.bits value):=rfl
   have encoded : encodeMemoryValue (.unsigned width) (.bits width.bits value)=some (encodeInteger width value) := by
     cases width <;> rfl
-  simp [typed,encoded]
+  simp [ScalarType.acceptsMemoryRead,typed,encoded]
 
 #print axioms readValue_sound
 #print axioms assembleLittleEndian_bitBytes

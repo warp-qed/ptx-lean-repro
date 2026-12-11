@@ -152,7 +152,7 @@ theorem actual_load (sem : MemorySemantics) :
   have ha := destination_valid
   dsimp [thread] at ha
   simp [MachineState.evalLoad,MachineState.readLoadValue,MachineState.loadNextQuery,MachineState.inputNextQuery,AddressModel.entryParameterAddress,loadSpec,MachineState.memoryPointer,MachineState.pointerBits,
-    MachineState.operand,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+    MachineState.operand,MachineState.readOracle,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
     he,IntegerWidth.bits,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,afterWait,afterTracking,afterCopy,afterInit,state,
     MachineState.initial,MachineState.advance,oracle,copyAccess,ha,afterLoad,loadEvent,

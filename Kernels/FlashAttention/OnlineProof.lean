@@ -142,7 +142,7 @@ theorem actual_first_step {initial : InitialMemory} (p : Params) (profile : Mach
   fin_cases i <;>
     simp [firstPrefix,firstDst,firstValue,firstOpcode,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
-      MachineState.requireType,ScalarType.accepts,MachineState.operand,
+      MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,MachineState.operand,
       MachineState.write,MachineState.advance,PTX.put,hscore,hvalue,pure,Except.pure,bind,Except.bind]
   all_goals first
     | rfl
@@ -225,7 +225,7 @@ theorem actual_general_step {initial : InitialMemory} (p : Params) (profile : Ma
   fin_cases i <;>
     simp [generalPrefix,generalOpcode,generalDst,generalValue,oldWeight,newWeight,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
-      MachineState.requireType,ScalarType.accepts,MachineState.operand,MachineState.real,
+      MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,MachineState.operand,MachineState.real,
       MachineState.saturateReal,realBinary,realFma,MachineState.write,MachineState.advance,
       PTX.put,hm,hl,ho,hs,hv,pure,Except.pure,bind,Except.bind]
   all_goals first

@@ -23,8 +23,7 @@ theorem encodeRawScalar_size (width : IntegerWidth) (value : Scalar) (encoded : 
     split at encoding
     · rename_i allowed
       cases encoding
-      cases format <;> cases width <;>
-        simp_all [FloatFormat.isHalf,FloatFormat.bytes,IntegerWidth.bytes,IntegerWidth.bits]
+      exact allowed
     · cases encoding
   | packedReal format lanes values=>
     simp only [encodeRawScalar] at encoding

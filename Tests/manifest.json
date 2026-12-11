@@ -709,6 +709,60 @@
       "source": "Tests/Execution/TypedSelection/Proof.lean",
       "theorem": "source_uses_no_oracle",
       "scope": "Same actual source consumes no Oracle answers;data-read typing remains independent and unchanged."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "matching_raw_transfer",
+      "scope": "Arbitrary exact-width symbolic real transfer andrawencoding;nointegerIEEEinterpretation."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "numeric_oracle_typing_unchanged",
+      "scope": "FloatingnumericreadcheckingremainsrequireType foranyvalue."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "raw_register_adapters",
+      "scope": "Equal-width raw declared-register helpers preserve matching symbolicreal."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "fixed_raw_payload32",
+      "scope": "Actualimmutablepayloaddecoderreconstructsarbitrarynonzerof32 fromcompleteexactbytes."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "fixed_raw_payload64",
+      "scope": "Actualimmutablepayloaddecoderreconstructsarbitrarynonzerof64 fromcompleteexactbytes."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "actual_raw_store",
+      "scope": "Actualcommonstorepreservesrepresentation,payload,andoriginaladdress/writable/protocolchecks."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "actual_raw_load",
+      "scope": "Actualordinaryloadconsumesactualtypedanswerandemitsoriginalsymbolicbytes;globalconsistencyremainsrequired."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "source_program_checked",
+      "scope": "CompleteactualPTXmodule,target,ABIandadmissionequaltheexecutedprogram."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/RawFloatMemory/Proof.lean",
+      "theorem": "actual_checked_source_outputs",
+      "scope": "Completeactualsourceandcommon10-steprun;arbitrarygeometry/thread/profile,fixedregressionenvironmentandOracle.Exits,2queries,F32/F64outputs1.Not aConsistentorKernelPostclaim."
     }
   ],
   "complete_litmus_coverage_certified": false,
@@ -737,6 +791,11 @@
       "ptx": "Tests/Execution/TypedSelection/kernel.ptx",
       "syntax": "Tests/Execution/TypedSelection/Source.lean",
       "namespace": "PTX.Tests.TypedSelectionSource"
+    },
+    {
+      "ptx": "Tests/Execution/RawFloatMemory/kernel.ptx",
+      "syntax": "Tests/Execution/RawFloatMemory/Source.lean",
+      "namespace": "PTX.Tests.RawFloatMemorySource"
     }
   ]
 }

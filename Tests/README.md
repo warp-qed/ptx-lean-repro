@@ -53,3 +53,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [BarrierNamedCohort](MemoryModel/BarrierNamedCohort.lean) 以实际64线程身份及固定代际的协议图，分别检查计数冲突、返回者所在 warp 未就绪和同代实际到达者超过计数。它不把某个代际匹配的拒绝解释为整个程序无合法执行；检查状态见 validation.json。
 
 [TypedSelection](Execution/TypedSelection/README.md) 将真实 PTX、固定 AST 和公共条件复制证明放在同一目录，检查谓词及其否定的原始字输出、退出和零查询。
+
+[RawFloatMemory](Execution/RawFloatMemory/README.md) 将同宽符号浮点原始字的 PTX、AST 和证明放在同一目录，检查普通加载/存储、固定参数解码及完整源码的双精度链路、退出和查询计数。

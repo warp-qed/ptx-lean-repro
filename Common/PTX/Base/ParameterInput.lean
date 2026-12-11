@@ -59,6 +59,21 @@ noncomputable def decodeHalfRaw (format : FloatFormat) (width : IntegerWidth)
     else pure (.packedReal format lanes values)
   else none
 
+/-- Reconstruct an opaque raw word only from complete, matching symbolic
+fragments of the supplied host bytes. No Oracle or numeric bitcast is used. -/
+noncomputable def decodeRawReal (width : IntegerWidth)
+    (bytes : Fin width.bytes → SymbolicByte) : Option Scalar := by
+  classical
+  have positive : 0<width.bytes := by cases width <;> decide
+  exact match bytes ⟨0,positive⟩ with
+  | .realFragment format value _ =>
+    if size : format.bytes=width.bytes then
+      if ∀ index, bytes (index.cast size)=realBytes format value index then
+        some (.real format value)
+      else none
+    else none
+  | _ => none
+
 noncomputable def decodeCandidate (type : ScalarType) (payload : EncodedScalar) : Option Scalar := by
   classical
   exact match type with
@@ -73,7 +88,8 @@ noncomputable def decodeCandidate (type : ScalarType) (payload : EncodedScalar) 
       let bytes : Fin width.bytes → SymbolicByte:=fun i=>payload.bytes (i.cast size.symm)
       match decodeBits width.bytes bytes with
       | some bits=>some (.bits width.bits (bits.cast width.bits_eq.symm))
-      | none=>(decodeHalfRaw .f16 width bytes).orElse (fun _=>decodeHalfRaw .bf16 width bytes)
+      | none=>(decodeRawReal width bytes).orElse (fun _=>
+        (decodeHalfRaw .f16 width bytes).orElse (fun _=>decodeHalfRaw .bf16 width bytes))
     else none
   | .float format=>
     if size : payload.size=format.bytes then do
@@ -87,11 +103,11 @@ noncomputable def decodePayload (type : ScalarType) (payload : EncodedScalar) : 
   classical
   exact do
     let value←decodeCandidate type payload
-    if type.accepts value ∧ encodeMemoryValue type value=some payload then some value else none
+    if type.acceptsMemoryRead value ∧ encodeMemoryValue type value=some payload then some value else none
 
 theorem decodePayload_sound (type : ScalarType) (payload : EncodedScalar) (value : Scalar)
     (decoded : decodePayload type payload=some value) :
-    type.accepts value ∧ encodeMemoryValue type value=some payload := by
+    type.acceptsMemoryRead value ∧ encodeMemoryValue type value=some payload := by
   classical
   unfold decodePayload at decoded
   cases candidate : decodeCandidate type payload with

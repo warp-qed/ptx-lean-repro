@@ -126,7 +126,7 @@ noncomputable def readLoadValue (environment : MemoryEnvironment) (thread : Thre
       match EntryParameters.readValue environment.entryParameters address type with
       | some (value,_)=>pure value
       | none=>throw (.memory "missing or malformed kernel launch parameter")
-    | none=>(readOracle oracle query >>= requireType type).mapError (fun _=>.oracleType)
+    | none=>(readOracle oracle query >>= requireLoadType type).mapError (fun _=>.oracleType)
 
 /-- Query accounting uses the common immutable-source classification.
 An error here is unreachable after a successful memory read; it does not

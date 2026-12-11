@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T02:49:50.006896+00:00",
+  "checked_at_utc": "2026-12-11T03:44:42.956888+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current unified project source/axiom Audit passed.All original10 Kernel universal correctness,per-original-Pre same-candidate joint Consistent/Complete nonvacuity and independent Pre satisfiability retained;actual common MoE SAME22 and4 native input bridges retained.ScalarMatmul keeps all3 original entries plus native Certificate.Selp now shares mov pure-copy requireMoveType for raw words and width-matched symbolic words,retaining original predicate and writeInputValue policy.Registered real source covers predicate and its negation,exact1/0 word outputs,exit and0Oracle queries;generic raw-word/symbolic-real execution and actual MoE selection use sites checked.Strict data Oracle,direct parameters,original Kernel PTX/Pre/Post,22 constraints and async unchanged.Raw symbolic f32/f64 memory views and numeric bit interpretation remain incomplete.Successful artifacts reused only with exact transitive source identity;not a cold replay or full paper/ISA/native/hardware certification."
+  "current_verification_scope": "Current complete public project source/axiomAudit passed;alloriginal10Kerneluniversalcorrectness,per-original-Pre same-candidatejointConsistent/CompletenonvacuityandindependentPreSATretained;actualcommonMoESAME22and4nativeinputbridgesretained.ScalarMatmulall4entrydependencyunionspreserved.Equal-widthrawmemoryviewsnowtransportcomplete symbolicreals incommonordinaryload/store,vectorcomponents,equal-widthregisterhelpersandimmutablehostdecoder.ActualcheckedPTXdoesnonzeroF32/F64roundtrips,exits,returnsbothmath1values,anduses2queries.Rawordinaryreadcopydomainisexplicitlyextended;numeric/atomicrequireType remainsstrict.OriginalKerneldefinitions/PTX/Pre/Post,22constraints,allocation/readonly/alignmentguards,andallasyncprotocolsemanticsunchanged.LimitedproofunfoldingandnumericSlotenumadapterschecked.Successfulartifactreuseonlywithidenticaltransitivesourcebytes.Generalnumericbitinterpretation,widersymbolictruncation,fullpaper/ISA/native/hardwarecertificationremainincomplete."
 }

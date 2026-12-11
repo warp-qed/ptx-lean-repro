@@ -59,7 +59,7 @@ theorem actual_coordinate_step (p : Params) (profile : MachineProfile)
   fin_cases i <;>
     simp [coordinatePrefix,coordinateOpcode,coordinateValue,coordinateDst,colWord,rowWord,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.readMoveOperand,
-      MachineState.operand,MachineState.bits,MachineState.requireType,ScalarType.accepts,
+      MachineState.operand,MachineState.bits,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
       specialRegisterValue,geometry,MachineState.write,MachineState.advance,PTX.put,
       MachineState.productBits,MachineState.productWidth,IntegerWidth.bits,
       pure,Except.pure,bind,Except.bind]
@@ -318,7 +318,7 @@ theorem actual_initial_step (p : Params) (profile : MachineProfile)
       afterColGuard,afterColCompare,afterRowGuard,afterRowCompare,hrow,hcol,
       coordinatePrefix,coordinateDst,coordinateValue,
       MachineState.evalOpcode,MachineState.evalScalar,MachineState.writeIntegerResult,MachineState.readMoveOperand,
-      MachineState.requireType,ScalarType.accepts,MachineState.operand,MachineState.bits,
+      MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,MachineState.operand,MachineState.bits,
       write_regs,MachineState.advance,PTX.put,hn,hk,ha,hb,
       MachineState.productBits,MachineState.productWidth,IntegerConversion.apply,
       integerBinary,rowProduct,colBytes,strideBytes,IntegerWidth.bits,

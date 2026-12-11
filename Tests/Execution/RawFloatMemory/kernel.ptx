@@ -1,0 +1,20 @@
+.version 7.0
+.target sm_80
+.address_size 64
+.visible .entry raw_float_memory() {
+ .reg .u64 rd0;
+ .reg .f32 f0;
+ .reg .f32 f1;
+ .reg .f64 d0;
+ .reg .f64 d1;
+ mov.u64 rd0,4096;
+ mov.f32 f0,0f3f800000;
+ st.global.b32 [rd0],f0;
+ ld.global.b32 f1,[rd0];
+ st.global.f32 [rd0+4],f1;
+ mov.f64 d0,0d3ff0000000000000;
+ st.global.b64 [rd0+8],d0;
+ ld.global.b64 d1,[rd0+8];
+ st.global.f64 [rd0+16],d1;
+ ret;
+}

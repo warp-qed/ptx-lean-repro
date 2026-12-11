@@ -129,4 +129,6 @@ import Tests.Execution.TypedBitTransfer.Proof
 
 import Tests.Execution.TypedSelection.Proof
 
+import Tests.Execution.RawFloatMemory.Proof
+
 /-! All registered Lean test modules. Does not assert complete ISA coverage. -/

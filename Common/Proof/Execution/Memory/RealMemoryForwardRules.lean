@@ -14,7 +14,7 @@ theorem actual_load (G : LaunchGeometry) (t : ThreadCoord G) (memory : MemoryEnv
     s.evalLoad G t memory O (load dst address)=.ok (readResult G t s dst value access) := by
   simp only [MachineState.evalLoad,load]
   rw [pointer]
-  simp [load,MachineState.readLoadValue,MachineState.loadNextQuery,pointer,ordinary,MachineState.inputNextQuery,MachineState.readOracle,MachineState.requireType,ScalarType.accepts,
+  simp [load,MachineState.readLoadValue,MachineState.loadNextQuery,pointer,ordinary,MachineState.inputNextQuery,MachineState.readOracle,MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,
     encodeMemoryValue,FloatFormat.bytes,valid,answer,ordinaryMemorySemanticsIn,MemoryOperation.wellFormed,
     MemoryAttributes.wellFormed,readResult,pure,bind,Except.bind,Except.pure,Except.mapError]
   all_goals exact MachineState.writeMemoryValue_of_noninteger16 _ _ _ _ rfl

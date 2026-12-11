@@ -71,7 +71,7 @@ theorem actual_route_load (p : Params) (thread : ThreadCoord (geometry p)) (O : 
   have source : MachineState.readLoadValue (memory p) ((geometry p).threadId thread)
       O s.query routeLoad.space raw routeLoad.type=.ok (.bits 32 value) := by
     simp [ordinary,MachineState.readLoadValue,routeLoad,MachineState.readOracle,
-      MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,answer,
+      MachineState.requireLoadType,MachineState.requireType,ScalarType.accepts,IntegerWidth.bits,answer,
       pure,bind,Except.bind,Except.pure,Except.mapError]
   simp only [MachineState.evalLoad]
   rw [pointer]

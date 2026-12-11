@@ -74,7 +74,7 @@ theorem decodePayload_float (format : FloatFormat) (value : ℝ) :
     decodePayload (.float format) ⟨format.bytes,format.bytes_positive,realBytes format value⟩=
       some (.real format value) := by
   classical
-  simp [decodePayload,decodeCandidate_float,ScalarType.accepts,encodeMemoryValue]
+  simp [decodePayload,decodeCandidate_float,ScalarType.acceptsMemoryRead,ScalarType.accepts,encodeMemoryValue]
 
 #print axioms readBytes_image
 #print axioms readValue_image
