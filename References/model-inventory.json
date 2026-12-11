@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.AmpereTiledMatmul.NativeCertificate",
         "Kernels.MoERouting.NativeCertificate",
         "Kernels.ScalarMatmul.Certificate",
         "Common.Proof.Correspondence.VectorOrderSpecification",
@@ -1589,7 +1590,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "dcef1044a87fcf7ef669d976fd9fd82cd633b410c6ff58015b05aade3dda782c",
+      "source_sha256": "db69b7abcd3434f8f53587626cd08f71c847622f69c68f73f8f9ae849699da17",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -7119,6 +7120,53 @@
         "Kernels.AmpereTiledMatmul.SourceProof"
       ],
       "source_sha256": "90a246fc327ba2300852ba6d966b4ab6406d5e2afda64cb2f84cac25c6d88124",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeCertificate",
+      "path": "Kernels/AmpereTiledMatmul/NativeCertificate.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeMemoryProof",
+        "Kernels.AmpereTiledMatmul.Proof"
+      ],
+      "source_sha256": "429e359fede58e2418f37989fbb79967d5ec318eeb4a66375511e44107b68012",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeInputProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Kernels.AmpereTiledMatmul.SourceLaunchProof"
+      ],
+      "source_sha256": "d9f8994d915fe7248ba325f7fd022d69ed6fb5a6c07ebb9f54e7c520065995c3",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeMatrixProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeMatrixProof.lean",
+      "imports": [
+        "Frontend.NativeFloatBufferRules",
+        "Kernels.AmpereTiledMatmul.SourceProof"
+      ],
+      "source_sha256": "8b89eeb5426e922a05c960aab4bd0575f10f86098a4ba37c16ce2bb545d8a9f8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeMemoryProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeMemoryProof.lean",
+      "imports": [
+        "Frontend.NativeLaunch",
+        "Mathlib.Data.List.FinRange",
+        "Kernels.AmpereTiledMatmul.NativeInputProof",
+        "Kernels.AmpereTiledMatmul.NativeMatrixProof",
+        "Kernels.AmpereTiledMatmul.ObservationDomainProof"
+      ],
+      "source_sha256": "3ff14a3c231e7c0325121ca6c5970d9139073eb89fc3b8bbd2bbaf390bfbbddd",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

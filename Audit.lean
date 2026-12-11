@@ -1,3 +1,4 @@
+import Kernels.AmpereTiledMatmul.NativeCertificate
 import Kernels.MoERouting.NativeCertificate
 import Kernels.ScalarMatmul.Certificate
 import Common.Proof.Correspondence.VectorOrderSpecification

@@ -65,3 +65,5 @@ MoEPipeline 是例外的组合目录：它复用三个阶段各自的实际 PTX�
 每个 README 的第10节链接当前证书；证书绑定当前传递源码闭包。模块迁移后必须重新检查，不能只修改哈希沿用旧的通过结论。完整论文范围、原作者源码身份及硬件包含关系的限制见 [STATUS](../Docs/STATUS.md)与[证明流程](../Docs/PROOF_WORKFLOW.md)。
 
 MoERouting 的 [NativeInputProof / NativeMemoryProof / NativeCertificate](MoERouting/README.md) 分别负责实际 host 字节、设备分数数组到原 Pre、三项最终结论。它们仍与本 Kernel 的 PTX、AST 和原证明放在同一目录，不另建解释器或 Kernel 变体。
+
+AmpereTiledMatmul 的 [原生入口证明](AmpereTiledMatmul/README.md) 在同一目录分为实际host参数、行/列主序矩阵字节、设备初始化到原Pre、最终证书四步。包含K=0，不复制PTX或另设解释器。

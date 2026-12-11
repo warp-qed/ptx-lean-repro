@@ -16,6 +16,7 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | [SourceProof.lean](SourceProof.lean) | 建立源 PTX 解码与本目录公共 Program 的对应，具体附加结论见源码。 |
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
+| [NativeInputProof.lean](NativeInputProof.lean)、[NativeMatrixProof.lean](NativeMatrixProof.lean)、[NativeMemoryProof.lean](NativeMemoryProof.lean)、[NativeCertificate.lean](NativeCertificate.lean) | 分别连接实际36字节host参数、A行主序/B列主序矩阵字节、原布局初始化到原Pre，以及原全称正确性/同候选联合非空洞性和独立原生Pre实例；包含K=0，未改原规约。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 | [test_frontend.py](test_frontend.py) | 检查本 Kernel 的独立源码结构，不能代替 Lean 证明。 |
@@ -54,7 +55,9 @@ C[i,j]=Σq A[i,q]B[q,j]；包含原规格的 K=0 和空输出。 数学规格与
 C_{i,j}=\sum_{q=0}^{K-1}A_{i,q}B_{q,j}.
 \]
 
-A 按行存储，B 按列存储，二者使用 f16 的符号字节表示；C 按行存储，使用 f32 的符号字节表示。算术采用公共模型的实数语义，结论不包含 IEEE 浮点舍入误差。
+A 按行存储，B 按列存储，二者使用 f16 的符号字节表示；C 按行存储，使用 f32 的符号字节表示。
+
+可选原生入口把A/B/C和M/N/K的36个实际host字节转换为原固定参数映像，再把两块实际有限binary16输入经原layout写入I。NativeMatrixProof保留A行主序和B列主序，NativeMemoryProof从这些字节推出未修改的Pre；C及其余未提供字节保持任意base。NativeCertificate连接同一源码启动及原正确性/联合非空洞性，并独立给出普通维度、K=0的源码启动/Pre实例。有限原生输入是原任意实数规约的可表示子集，不替换或加强原Pre；一般驱动/relocation和IEEE计算仍未认证。源码绑定见[原生输入记录](../../References/ampere-native-memory-check.json)。算术采用公共模型的实数语义，结论不包含 IEEE 浮点舍入误差。
 
 ### 线程与数据布局
 

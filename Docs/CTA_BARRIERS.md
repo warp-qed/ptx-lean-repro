@@ -58,3 +58,9 @@ Nodup(T) ∧ |T| = n ∧
 [BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 用32线程 CTA 的具体协议图区分一名实际到达者和31名已退出者。回归同时检查“只计实际 arrival”的子句会拒绝该例，以及含退出豁免的全部 CTA barrier 字段可成立；这是协议图回归，不声称完整解释器候选或完整 Consistent 证书。不能替已退出线程凭空制造 arrival 或同步边。
 
 [BarrierNamedCohort](../Tests/MemoryModel/BarrierNamedCohort.lean) 分别检查同代32/64计数冲突、跨两个不完整 warp 的32个 arrival，以及32人代际包含33个不同实际到达者的拒绝；均为固定 generation 的具体协议图检查，不声称整个程序不存在其他合法代际匹配。
+
+## 与论文要求及外部假设的区分
+
+论文[§3.5](https://arxiv.org/html/2611.04447v1#S3.SS5)要求full-CTA的独立arrival/return、自然数generation、同代就绪和退出豁免；当前`ready`、`exitedBeforeGeneration`、`ownArrival`与`pairedReturn`分别实现这些义务，`barrierSW`只使用实际arrival和return。generation的线程内严格增长及同代唯一性禁止把同一线程的后续调用当作前代到达；退出豁免不产生额外同步边。显式计数是当前额外支持范围，不拿它替代论文的full-CTA规则。
+
+论文[§3.3及§5.3](https://arxiv.org/html/2611.04447v1#S5.SS3)把ISA层UB-freedom留作外部假设。当前aligned标志被保存，但没有从公共解释器和全部实际轨迹证明aligned收敛；因此不能将模型证书宣传为UB-freedom证明。这个边界不要求给原Pre添加收敛、正确Oracle或预期结果，也不理由此放宽已有就绪约束。本次核对没有修改运行语义或统一22项约束；它是所列论文条款的源码审核，不是新增Lean等价定理或完整ISA认证。
