@@ -36,7 +36,7 @@
 
 `strong_scope` 和 `event_strong` 将此独立分类连接到原公共 effectiveScope 与 Event.strongRead/strongWrite。单拷贝原子性仍由同一候选中的原 MemoryAxioms 提供：必须满足原全局 noMixedSizeRace 保护，并针对道德强的冲突对应用；不能仅凭元素宽度推出任意 peer 的原子性，也不把整个多元素 bulk 操作看作一个原子操作。现有完成身份、查询、不同 chunk 的未指定顺序及全部协议保持。
 
-这项证明核对已表示 relaxed.b128 的元素表示与分类，没有证明全部 weak 复制可以按相同粒度合并。当前源码整合检查状态见 validation.json。
+这项证明核对已表示 relaxed.b128 的元素表示与分类，没有证明全部 weak 复制可以按相同粒度合并。当前源码整合检查状态见 validation.json，完整源码闭包记录见 [bulk-element-check.json](../References/bulk-element-check.json)。
 
 ## 尚需完成的语义审核
 

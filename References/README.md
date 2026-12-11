@@ -53,3 +53,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 [stream-tensormap-publication-check.json](stream-tensormap-publication-check.json) 记录不同启动环境的 fence guard、实际共同历史 API 发布与必要 acquire 范围，以及同候选原内存法则下旧 rf 来源排除；不等于可变描述符流的完整准入或存在性证书。
 
 [native-allocation-check.json](native-allocation-check.json) 绑定有限分配视图规则、实际拒绝边界和 TwoThreadAdd/Elementwise 的原生启动证明；含独立 Pre 可满足性，不认证驱动 allocator/relocation 来源。
+
+[bulk-element-check.json](bulk-element-check.json) 绑定任意成功 relaxed.b128 bulk 元素的实际事件、16字节自然对齐及原公共强读写分类证明；不认证 weak 复制分解或整个 bulk 原子性。
