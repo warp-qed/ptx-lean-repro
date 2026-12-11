@@ -128,3 +128,7 @@ initial 仍是模型的初始字节图；可选设备输入入口已检查并初
 原生缓冲区适配不等于完整 ABI/编译器对应。驱动提供的实际 relocation、generic 指针窗口、constant-bank 及多模块生命周期仍需对应；结构体 raw buffer 的有限浮点字段已有显式类型/布局入口；调用方字段说明与真实 host ABI 的对应、任意位重解释仍需验证。原生 tensor-map 编码、设备更新及跨启动缓存历史仍是独立未完成项。既有10个 Kernel 的逻辑输入映像和原规约没有被该可选入口替换或加强。
 
 有限 binary32/64 输入格式参考固定 [CUDA13.4.2 Floating Point §2.1](https://docs.nvidia.com/cuda/archive/13.4.2/floating-point/index.html#formats)；half/bfloat 格式以固定 [PTX ISA9.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html) 为准。该格式说明与有限输入实现不能替代整套 IEEE/硬件行为包含证明。
+
+## Tensor-map API 参数
+
+[TensorMapArguments](../Frontend/TensorMapArguments.lean) 是独立的类型化参数到既有语义描述符接口。Hopper 的 A/B 参数已由原 Pre 推导其有效性及原 map 对应，但没有将未标注 raw 字节猜成描述符；opaque 编码与 CUDA 调用仍未接入。字段单位、专用定理和剩余义务见 [TENSOR_MAP_ARGUMENTS](TENSOR_MAP_ARGUMENTS.md)。

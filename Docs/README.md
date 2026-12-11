@@ -51,3 +51,5 @@
 | [SEQUENTIAL_INITIALIZATION.md](SEQUENTIAL_INITIALIZATION.md) | 共同历史的分配生命周期、实际 W0、资源准入与 Observer 交接；固定布局 MoE 的共同见证已闭环，通用原生 allocator 来源仍待证明。 |
 
 专题文件描述当前证明的量化范围和缺口；不能仅凭文件存在就视为完整规范已认证。
+
+[TENSOR_MAP_ARGUMENTS.md](TENSOR_MAP_ARGUMENTS.md) 说明 CUDA tiled2D 的类型化参数、Driver 枚举和单位，以及 Hopper 原 Pre 到原描述符的证明；与 opaque 编码和驱动执行明确分开。

@@ -46,3 +46,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 [MoERouting 原生输入记录](moerouting-native-memory-check.json) 绑定三个实际 host 指针、N 与两块设备分数数组，连接原 Pre、全称 Post、同候选 Consistent/Complete，以及不依赖正确性或非空洞性定理的独立原生 Pre 实例；全部源布局、PTX 与专用证明位于 MoERouting 目录。当前公开源码检查状态见 verification.json。
 
 [ampere-native-memory-check.json](ampere-native-memory-check.json) 绑定Ampere原生host/有限binary16设备输入到原Pre和原证书的完整依赖；包含独立普通维度与K=0的原生Pre实例。不是完整ABI/硬件认证。
+
+[hopper-tensormap-arguments-check.json](hopper-tensormap-arguments-check.json) 绑定类型化 CUDA tiled2D 参数检查及 Hopper 原 Pre 下 A/B map 对应和设备参数别名对齐的源码闭包；不属于原生128字节描述符证书。

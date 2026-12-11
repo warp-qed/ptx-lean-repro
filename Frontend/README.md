@@ -46,3 +46,5 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 建议阅读顺序：export_source.py → Entry/Module → 对应指令解码文件 → Launch；查看源对应的实际证明时回到各 Kernel 的 SourceProof/SourceLaunchProof。
 
 普通 ld/st 的状态空间在前与语义限定符在前的拼写共用 Memory.lean 的属性检查；例如 ld.global.relaxed.gpu.u32 与 ld.relaxed.gpu.global.u32 得到相同指令。任意环境/操作数下的解码对应、完整模块及拒绝边界见 [MEMORY_SOURCE_FORMS](../Docs/MEMORY_SOURCE_FORMS.md)。
+
+[TensorMapArguments.lean](TensorMapArguments.lean) 接受类型化 CUDA tiled2D 参数，显式检查被表示的枚举、尺寸和对齐，再构造原 TensorMap2D；不解码 opaque 128 字节。接口、单位和原生对应边界见 [TENSOR_MAP_ARGUMENTS](../Docs/TENSOR_MAP_ARGUMENTS.md)。

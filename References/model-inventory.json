@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
         "Kernels.FlashAttention.NativeCertificate",
         "Kernels.MoEPipeline.NativeCertificate",
         "Kernels.MoEExperts.NativeCertificate",
@@ -1597,7 +1598,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "470cb14c65d13e3d7b397743b2709342203df834b07e2bfa40586463dc6bdeba",
+      "source_sha256": "848be5dd537f48453555fcfc50886632994fd76c62aebc1b3a161ab6d3ef3a25",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -5570,6 +5571,7 @@
       "module": "Frontend",
       "path": "Frontend.lean",
       "imports": [
+        "Frontend.TensorMapArguments",
         "Frontend.NativeLaunch",
         "Frontend.NativeParameters",
         "Frontend.Lexical",
@@ -5589,7 +5591,7 @@
         "Frontend.Shuffle",
         "Frontend.Predicate"
       ],
-      "source_sha256": "1500e584b2df64fd986430c51c8c2a7f04c3442ffe3b6b3005df1234b9f6e601",
+      "source_sha256": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -6078,6 +6080,16 @@
         "Frontend.RealLiteral"
       ],
       "source_sha256": "10c8f9f81ca2fdf634700cd369ec9f887a56727f5e6c6cb9c7887c6572e93388",
+      "layer": "frontend",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Frontend.TensorMapArguments",
+      "path": "Frontend/TensorMapArguments.lean",
+      "imports": [
+        "Common.PTX.Base.Layouts.TensorMap"
+      ],
+      "source_sha256": "dbd89f1314c6f6e9c68d4896a8815a36c03dad4bc04026307e33634e66bf507a",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -12827,6 +12839,17 @@
         "Kernels.HopperMatmulParam.SharedWriteRaceProof"
       ],
       "source_sha256": "fdb64579a900738ab867dd6311f028c9cf9f9809a840e60bbaf125aff0683a9f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
+      "path": "Kernels/HopperMatmulParam/TensorMapArgumentsProof.lean",
+      "imports": [
+        "Frontend.TensorMapArguments",
+        "Kernels.HopperMatmulParam.TensorMapProof"
+      ],
+      "source_sha256": "6cf4e9723f1544173784492ce0e5b75eabd947b641cc14a8eef7b458575bbe6c",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

@@ -27,3 +27,5 @@
 已发布证据来自项目隔离环境；维护验证的资源上限为合计20 CPU、200 GiB，每模块1800秒。通常检查受影响依赖；模块身份或公共语义大范围变更时，重新检查完整闭包。产物复用必须有成功记录和完全相同的传递源码。
 
 完整模型、完整 PTX/硬件行为包含关系及作者源码身份仍未认证。实际缺口见 [STATUS](STATUS.md)，逐项验收见 [requirements-audit.json](../References/requirements-audit.json)。公开访问入口为 warp-qed/ptx-lean-repro；发布操作见维护说明，开发检查点不进入当前公开文件树。
+
+Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，见 [TENSOR_MAP_ARGUMENTS](TENSOR_MAP_ARGUMENTS.md)。其原生 opaque 编码和跨启动可变描述符对应仍属于第4项待完成范围，不能以参数接口替代。

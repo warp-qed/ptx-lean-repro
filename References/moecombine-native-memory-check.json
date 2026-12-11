@@ -256,7 +256,7 @@
     "Kernels/MoECombine/kernel.ptx": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20"
   },
   "scope": "Actual32bytehost ABI and two finitebinary32 row-major NxH input arrays derive original Pre and same source launch;original universal/samecandidate ConsistentComplete reused;independent nativePreSAT. Original metadata/emptyoutputs preserved;no driver/nativepipeline/hardware certification.",
-  "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
-  "verified_at_utc": "2026-12-11T05:50:19.503145+00:00",
+  "checked_at_utc": "2026-12-11T06:16:31.892687+00:00",
+  "verified_at_utc": "2026-12-11T06:16:31.892687+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

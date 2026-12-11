@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T05:50:19.503145+00:00",
+  "checked_at_utc": "2026-12-11T06:16:31.892687+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1667-source project and axiomAudit passed. FlashAttention actual48bytehost ABI andfinitebinary32 Q/K/V/Scale derive unchanged originalPre/same source kernel;mathematicalalpha=decodedScale*log2 matches originalalpha/log2 parameter convention. Originaluniversal/samecandidate ConsistentComplete reused,independentnativePreSAT. Originalconditionalnonemptykeys/zero-size allocationexceptions anduntouchedoutput retained. Original10Kernel/commonMoE SAME22,nativeMoEinputhistory,andprevious8nativebridges retained.No common/runtime/PTX/Pre/Post/22constraint/async changes.Exactsuccessfulsourceartifacts only.Fullpaper/ISA/native-driver/IEEEerror/hardware certification incomplete."
+  "current_verification_scope": "Current1669-source project and axiom Audit passed. Typed CUDA13.4.2 rank2 tiled API argument contract explicitly checks supported fields and layouts;original Hopper Pre derives A/B lowering to unchanged aMap/bMap and device ABI alias64B alignment. Not opaque128B encoding,CUDA driver execution,host output allocation or Hopper native certificate. Original10 Kernel and actual commonMoE SAME22 plus nine native input bridges preserved. No runtime,PTX,Pre/Post,22constraint or async changes. Exact successful transitive source artifacts only. Fullpaper/ISA/native-driver/hardware semantic certification remains incomplete."
 }

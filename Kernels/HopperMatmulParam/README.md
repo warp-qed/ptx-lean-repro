@@ -34,6 +34,8 @@
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
 
+[TensorMapArgumentsProof.lean](TensorMapArgumentsProof.lean) 构造本 Kernel 的 A/B 类型化 CUDA API 参数，从原 Pre 推出其转换为原 aMap/bMap，并证明设备参数别名的64字节对齐；它不处理原生128字节编码。详见 [参数接口](../../Docs/TENSOR_MAP_ARGUMENTS.md)。
+
 ## 2. Mathematical Specification
 
 令 K=16T，计算
