@@ -1,0 +1,8 @@
+import cutlass.Bug0050SparseSplitK.Proof
+
+#print axioms Cutlass.Bug0050SparseSplitK.buggy_counterexample
+#print axioms Cutlass.Bug0050SparseSplitK.fixed_universal_correctness
+#print axioms Cutlass.Bug0050SparseSplitK.fixed_joint_nonvacuity
+#print axioms Cutlass.Bug0050SparseSplitK.pre_satisfiable
+#print axioms Cutlass.Bug0050SparseSplitK.source_buggy_counterexample
+#print axioms Cutlass.Bug0050SparseSplitK.source_fixed_certificate
