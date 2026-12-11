@@ -18387,6 +18387,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof",
         "Tests.Execution.TensorMapHistory.ConsistencyProof",
         "Tests.Frontend.TensorMapReplace",
         "Tests.Frontend.NativeAllocations",
@@ -18521,7 +18522,7 @@
         "Tests.Execution.TypedSelection.Proof",
         "Tests.Execution.RawFloatMemory.Proof"
       ],
-      "source_sha256": "ab3d281913b1a26a33f67e1b29a4b8794bd2923d3b9f7b4d9117c0e0da1dba6b",
+      "source_sha256": "2fbd62e9154cf36f543774baf5223e68702bfe256fd11384d45a1f70754eca70",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19175,6 +19176,20 @@
         "Frontend.vendor.tx_verify.Syntax"
       ],
       "source_sha256": "4cd6261d5c576a575b59100b3a3c2a7d5f52afc883e213fc24d518a370d7593f",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ConsumerControlProof",
+        "Common.Proof.Composition.TensorMapSourceProtocolRules",
+        "Common.Proof.Execution.Trace.RunRules",
+        "Common.Proof.Execution.Trace.RunEventRules",
+        "Tests.Execution.TensorMapHistory.SourceProof"
+      ],
+      "source_sha256": "7d68da43884fb7cc84ed2f127ad65a232e2fbec7d26849d3c2e5cfd0270416c6",
       "layer": "test",
       "runtime_root_reachable": false
     },

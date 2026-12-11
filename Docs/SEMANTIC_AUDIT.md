@@ -124,4 +124,4 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 [论文 full-CTA 协议对应](CTA_BARRIERS.md#论文-full-cta-规则的可检查对应) 使用直接实际事件表达，核对 arrival/return、严格早代退出豁免、SW 和公共规则；省略计数 return 的范围内双向等价。原资源界限与同次调用表示条件明确保留。实际 single/stream 的结论来自同一个 CandidateConstraints 见证，未另外选择匹配，也未省略其他21项。该比较不是 aligned/warp 级 ISA 或 UB-freedom 证明，原 named-count 额外协议保持。
 
-[设备端 tensor-map 更新](TENSOR_MAP_UPDATES.md) 对已表示的global-address字段生成整个128B弱generic读写事件，并由实际操作数/Oracle、公共查址和写保护检查推导载荷与状态变化。它不满足原子isRMW，也不隐含proxy发布。原“小写入排除tensormap统一冲突”的推导现在显式限定无描述符更新的程序；原22项、Kernel Pre/Post和异步协议保留。实际可变描述符共同历史及原生位编码仍未认证。
+[设备端 tensor-map 更新](TENSOR_MAP_UPDATES.md) 对已表示的global-address字段生成整个128B弱generic读写事件，并由实际操作数/Oracle、公共查址和写保护检查推导载荷与状态变化。它不满足原子isRMW，也不隐含proxy发布。原“小写入排除tensormap统一冲突”的推导现在显式限定无描述符更新的程序；原22项、Kernel Pre/Post和异步协议保留。实际可变描述符共同历史已有同一22项、源/资源/输入准入与 Consistent/Complete 联合见证；任意候选新鲜度、完整独立语义对应及原生位编码仍未认证。

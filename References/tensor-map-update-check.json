@@ -31,7 +31,7 @@
     ],
     "width_projection_scope": "ProgramReadOnlyTensorMaps;derived proof scope,not Kernel Pre or runtime22 filter",
     "native_opaque_encoding_certified": false,
-    "mutable_global_TMA_stream_gate_open": false,
+    "mutable_global_TMA_stream_gate_open": true,
     "full_model_complete": false
   },
   "axioms_allowed": [
@@ -67,12 +67,13 @@
     "Common/PTX/Composition/SequentialMemory.lean": "64d737d5054500432052def24ef958b1a77734977d27e6f70ce76d16f41fc875",
     "Common/PTX/Composition/SequentialMemoryAdmission.lean": "1db0f274d7185e3df516a868d1362542f0ae70016ca1d8010c0fb343a80bfdbb",
     "Common/PTX/Composition/SequentialMemoryGraph.lean": "21660a5c3d7f44b0d91bb976c30fc69d273be2d36b4795ab9907f71bfe3423c3",
-    "Common/PTX/Composition/SequentialStage.lean": "6b617e5d53d5da79c9bd4a075a17a10437b97ddd9fae0740cb8edf37e281f102",
+    "Common/PTX/Composition/SequentialStage.lean": "eb158af00596148a7b8421b1d877e35f0deb2b2a80e4210f32d8bb1106b65cb7",
     "Common/PTX/Composition/SequentialTraceAPIRules.lean": "4ec0db58ef1a97bdcdea90352d00f7f32e2e560fe3faf6a4127b5ce64b3ace7d",
     "Common/PTX/Composition/SequentialTraceCore.lean": "9453f7f69e9fa144cdbd5bf55584a5ce9f00c0139b003991781bb76b0f2a8a34",
     "Common/PTX/Composition/SequentialTraceGraph.lean": "658916f821c9ea59f781548107cc0d233344f4ec3a25f2e186625b4fd5239223",
     "Common/PTX/Composition/SequentialTraceIndexRules.lean": "4c4189ac6fbb53fc54dc37a589717fb99a81f66662c19b0223fbe9144b23ee05",
     "Common/PTX/Composition/SequentialTraceRules.lean": "f04ac2688b71815edb853ef7e381f320e8cd64fcc3afa51921002e90bffbbad9",
+    "Common/PTX/Composition/TensorMapSourceProtocol.lean": "df87e4ee1a7b1857e6cd1c256d9363fd3b7bf79e3b7c02098251478bed05ebb0",
     "Common/PTX/Events/Event.lean": "4129b7669efa5b397c8449f7a1c43445bff009c670dad1e801bba47d270dfc01",
     "Common/PTX/Execution/Execution.lean": "ad120321287dbe0b60ebf9f0287b22bba44795c3da00b2e91bd8091b390d4f2d",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
@@ -85,7 +86,7 @@
     "Common/PTX/MemoryModel/ByteGraph.lean": "90e2ba34fc626f0c0aab38b230be2e1ee7cd73973661b01b75c54ea27f4540cb",
     "Common/PTX/MemoryModel/ComponentConsistency.lean": "6fd0f6dff75310e7dadac5aa5b3cfb46f7d3739c63d95e29c6c691dc3034d718",
     "Common/PTX/MemoryModel/Consistency.lean": "87f0a0aca760cdc9e48c3e31075a2f7500d59c67b6c168922758db88399cb238",
-    "Common/PTX/MemoryModel/ExecutionContext.lean": "564e17d7eb70e49f52e72dd7e084f5461a89c8161e5da90db4abe7621fe91dea",
+    "Common/PTX/MemoryModel/ExecutionContext.lean": "0b7ea2376878d539cbc7f65b599708ae326d2d0942f315df5c47a07370f31bf7",
     "Common/PTX/MemoryModel/Protocols/AsyncGroups.lean": "e9defb8754bfa6821779c078a194f3c1c0d681dfd449b84e047b65a7c5d9864d",
     "Common/PTX/MemoryModel/Protocols/Barrier.lean": "1f74e152e11ed2a24725a1c563c22e824eb956e28aea590fcec2e1c3277afb75",
     "Common/PTX/MemoryModel/Protocols/BulkCompletion.lean": "ef5ff3f726c1de671db744a17d350dd5b6b536c6312860bcec2d165399adb68a",
@@ -250,6 +251,6 @@
     "Frontend/vendor/tx_verify/Syntax.lean": "144882165e0c8d555f0ec6544f765ffba7d9e54f5e39f8520a63d063fdbe191a",
     "Tests/Frontend/TensorMapReplace.lean": "f8601f79c46c4a4181b7939c30c2afbf6c6b9f0fba39c6a46f71c441219d0cc3"
   },
-  "checked_at_utc": "2026-12-11T11:47:09.673420+00:00",
-  "current_source_check": "Actual current1708-module full project Audit and all24 actual parser/export/Lean whole-source fixtures. Dependency artifacts reused only with successful receipts and exact transitive source identity. Preserves concurrent main CUTLASS BUG0007 and includes real weak128B descriptor updater and unified/source admission;not current public-entry cold replay,mutable-TMA shared-history certificate,native opaque encoding or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
+  "current_source_check": "Actual current1776-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification."
 }

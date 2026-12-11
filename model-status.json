@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T10:02:03.084265+00:00",
+      "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -488,13 +488,13 @@
     },
     {
       "name": "sequential kernel composition",
-      "implementation": "actual_global_handoff_fresh_entry_storage_and_universal_immutable_entry_tensormap_capability_with_stage_contract_composition",
+      "implementation": "actual_global_handoff_fresh_entry_storage_universal_operational_TMA_source_capability_and_stage_contract_composition",
       "semantic_review": "full_paper_correspondence_pending",
       "module": "Common/PTX/Composition/Sequential.lean",
       "connected_to_consistent": true,
       "known_limitations": [
-        "Mutable global tensor-map cross-launch cache/history handling remains unsupported.",
-        "The fixed-entry capability is a universal proof obligation, not a condition on a chosen execution; the actual Hopper stage proof does not constitute a new multi-kernel correctness/nonvacuity certificate.",
+        "Represented global-address mutable descriptor update/publication/consumer history has a full SAME22/source-admitted Consistent+Complete witness;arbitrary-candidate freshness,other fields/modes and native opaque encoding remain open.",
+        "The general source capability is derived universally from actual successful common TMA calls;the immutable-entry property remains an optional stronger theorem. The actual mutable history has a separate joint nonvacuity certificate;this does not prove arbitrary-candidate correctness.",
         "Fixed single-device persistent global layout and no allocation/deallocation/concurrent host modification remain interface boundaries."
       ]
     },
@@ -744,7 +744,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "CUDA API physical byte-encoding correspondence unproved",
-        "no device-side tensor-map replace or other tensor modes"
+        "Represented tile.global_address weak128B device update is connected;other fields/modes and native opaque encoding remain open."
       ]
     },
     {
@@ -894,7 +894,7 @@
       "semantic_review": "pending",
       "known_limitations": [
         "other proxy/restricted/fabric forms remain unsupported",
-        "descriptor editing and cross-launch tensor-map updates incomplete",
+        "Represented global-address update/publication/consumer history has a joint full consistency witness;other fields,arbitrary-candidate freshness and native opaque encoding remain open.",
         "full ISA/target correspondence pending"
       ]
     },
@@ -2206,14 +2206,14 @@
     {
       "name": "single-stream sequential execution",
       "module": "Common/PTX/Composition/Sequential.lean",
-      "implementation": "actual_global_handoff_fresh_entry_storage_and_universal_immutable_entry_tensormap_capability_with_stage_contract_composition",
+      "implementation": "actual_global_handoff_fresh_entry_storage_universal_operational_TMA_source_capability_and_stage_contract_composition",
       "connected_to_step": true,
       "connected_to_event_graph": true,
       "connected_to_consistent": true,
       "semantic_review": "pending",
       "known_limitations": [
-        "Mutable global tensor-map cross-launch cache/history handling remains unsupported.",
-        "The fixed-entry capability is a universal proof obligation, not a condition on a chosen execution; the actual Hopper stage proof does not constitute a new multi-kernel correctness/nonvacuity certificate.",
+        "Represented global-address mutable descriptor update/publication/consumer history has a full SAME22/source-admitted Consistent+Complete witness;arbitrary-candidate freshness,other fields/modes and native opaque encoding remain open.",
+        "The general source capability is derived universally from actual successful common TMA calls;the immutable-entry property remains an optional stronger theorem. The actual mutable history has a separate joint nonvacuity certificate;this does not prove arbitrary-candidate correctness.",
         "Fixed single-device persistent global layout and no allocation/deallocation/concurrent host modification remain interface boundaries."
       ]
     },
@@ -2375,7 +2375,7 @@
       "connected_to_consistent": true,
       "semantic_review": "partial",
       "known_limitations": [
-        "No generic API tensor-map cache refresh is assumed. Fixed-entry descriptors now have separately proved sequential capability; mutable global descriptor histories remain unsupported.",
+        "No generic API tensor-map cache refresh is assumed. Actual ranged proxy publication and source/resource/input admission are retained in the represented mutable history;arbitrary-candidate freshness remains open.",
         "Current plan retains fixed single-device persistent-global layout compatibility and excludes allocation/deallocation/concurrent host modifications."
       ]
     },
@@ -2658,7 +2658,7 @@
         "References/sequential-history-reference-basis.json"
       ],
       "known_limitations": [
-        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+        "The mathematical arena and represented mutable tensor-map SAME22/Consistent/Complete history are checked;native allocator/relocation provenance,opaque encoding and arbitrary-candidate descriptor freshness remain open."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
       "full_history_same_witness_nonvacuity_certified": false
@@ -2707,7 +2707,7 @@
         "References/protocol-context-reference-basis.json"
       ],
       "known_limitations": [
-        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+        "The mathematical arena and represented mutable tensor-map SAME22/Consistent/Complete history are checked;native allocator/relocation provenance,opaque encoding and arbitrary-candidate descriptor freshness remain open."
       ],
       "per_event_address_contexts_preserved": true,
       "connected_to_unified_stream_constraint_assembly": true,
@@ -2760,7 +2760,7 @@
         "References/event-address-context-reference-basis.json"
       ],
       "known_limitations": [
-        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+        "The mathematical arena and represented mutable tensor-map SAME22/Consistent/Complete history are checked;native allocator/relocation provenance,opaque encoding and arbitrary-candidate descriptor freshness remain open."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
       "full_history_same_witness_nonvacuity_certified": false
@@ -2796,7 +2796,7 @@
         "References/sequential-initialization-reference-basis.json"
       ],
       "known_limitations": [
-        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+        "The mathematical arena and represented mutable tensor-map SAME22/Consistent/Complete history are checked;native allocator/relocation provenance,opaque encoding and arbitrary-candidate descriptor freshness remain open."
       ],
       "connected_to_unified_stream_constraint_assembly": true,
       "full_history_same_witness_nonvacuity_certified": false
@@ -2825,7 +2825,7 @@
       "semantic_tests_passed": true,
       "semantic_review": "Common representation and same22 interface checked;actual MoE admission,terminal Observer and original applicability derived. Common universal correctness and SAME22/Consistent/Complete joint witness checked;native allocation provenance remains open.",
       "known_limitations": [
-        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+        "The mathematical arena and represented mutable tensor-map SAME22/Consistent/Complete history are checked;native allocator/relocation provenance,opaque encoding and arbitrary-candidate descriptor freshness remain open."
       ]
     },
     {
@@ -2846,8 +2846,29 @@
       "lean_build_passed": true,
       "semantic_review": "Actual source and global memory applicability derivations verified;no full paper/hardware correspondence",
       "known_limitations": [
-        "The actual mathematical arena is proved;native allocator/relocation provenance and mutable tensor-map histories remain unsupported."
+        "The mathematical arena and represented mutable tensor-map SAME22/Consistent/Complete history are checked;native allocator/relocation provenance,opaque encoding and arbitrary-candidate descriptor freshness remain open."
       ]
+    },
+    {
+      "name": "actual mutable global tensor-map sequential history",
+      "module": [
+        "Common/PTX/Composition/TensorMapSourceProtocol.lean",
+        "Common/Proof/Composition/TensorMapSourceProtocolRules.lean",
+        "Common/Proof/Composition/SequentialTensorMapSourceRules.lean",
+        "Tests/Execution/TensorMapHistory/ConsistencyProof.lean",
+        "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean"
+      ],
+      "implementation": "actual_two_PTX_source_run_SAME22_SourceAdmitted_input_framing_terminal_alignment_and_joint_Consistent_Complete",
+      "connected_to_step": true,
+      "connected_to_event_graph": true,
+      "connected_to_consistent": true,
+      "lean_build_passed": true,
+      "semantic_review": "partial;universal operational source inversion and full joint existence certificate;not arbitrary-candidate freshness or complete ISA/hardware inclusion",
+      "known_limitations": [
+        "Other descriptor fields/modes and native opaque encoding remain open.",
+        "Arbitrary-candidate descriptor freshness/correctness is not established by this existence certificate."
+      ],
+      "record": "References/tensor-map-history-check.json"
     }
   ],
   "current_kernel_certificates_pending": false,
@@ -2860,7 +2881,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T10:20:49.497638+00:00",
+  "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3046,7 +3067,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Successful actual1676-module full cold public entry plus current1681-module full source/axiom Audit and five verified proof-only extensions. Existing interpreter,Kernel,frontend and checker sources unchanged;navigation-only descriptions checked. No current1681 entire cold replay or fullpaper/ISA/hardware certification.",
+  "current_development_scope": "Remaining independent paper/ISA semantic correspondence,native allocator/relocation and opaque descriptor encoding,remaining necessary forms/protocols;arbitrary-candidate mutable descriptor freshness not yet established",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3713,8 +3734,58 @@
     ],
     "width_projection_scope": "ProgramReadOnlyTensorMaps;derived proof scope,not Kernel Pre or runtime22 filter",
     "native_opaque_encoding_certified": false,
-    "mutable_global_TMA_stream_gate_open": false,
+    "mutable_global_TMA_stream_gate_open": true,
     "full_model_complete": false
   },
-  "current_validation_record": "References/tensor-map-update-check.json"
+  "current_validation_record": "References/tensor-map-history-check.json",
+  "source_fixture_reuse": {
+    "actual_suite_stage": 2915,
+    "actual_cases": 24,
+    "checker_diagnostics": 17,
+    "current_Audit_stage": 2920,
+    "complete_fixture_project_import_closure_source_exact": true,
+    "fixture_project_modules": 189,
+    "roots": [
+      "Common.PTX.Syntax.Admission",
+      "Common.Proof",
+      "Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules",
+      "Common.Proof.Execution.Memory.LoadSourceRules",
+      "Frontend.Entry",
+      "Frontend.Module",
+      "Tests.Execution.TmaZeroFill",
+      "Tests.Frontend.OrdinaryDirectionalFence"
+    ],
+    "test_exporter_and_all_registered_PTX_sources_unchanged": true,
+    "not_replayed_in_current_Audit_stage": true
+  },
+  "status": "passed_current_unified_mutable_tensor_map_history",
+  "tensor_map_history": {
+    "record": "References/tensor-map-history-check.json",
+    "actual_programs": [
+      "Tests/Execution/TensorMapHistory/producer.ptx",
+      "Tests/Execution/TensorMapHistory/consumer.ptx"
+    ],
+    "unified_Consistent_and_Complete_joint_nonvacuity": true,
+    "arbitrary_input_words": "first second : BitVec64",
+    "same_candidate_same22": true,
+    "actual_source_resource_input_admission": true,
+    "arbitrary_successful_TMA_source_provenance": true,
+    "supported_descriptor_storage": [
+      "kernelParam",
+      "constant",
+      "global"
+    ],
+    "descriptor_storage_ordinary_oracle_query": 1,
+    "fixed_host_parameters_direct": true,
+    "mutable_global_TMA_stream_gate_open": true,
+    "runtime_evaluator_changed_in_this_phase": false,
+    "original_22_constraints_changed": false,
+    "original_Kernel_Pre_Post_changed": false,
+    "arbitrary_completed_consumer_actual_descriptor_source_proved": true,
+    "arbitrary_descriptor_validity_derived_from_common_guard": true,
+    "universal_descriptor_freshness_proved": false,
+    "native_opaque_encoding_certified": false,
+    "full_model_complete": false
+  },
+  "whole_project_revalidation_pending_reason": null
 }

@@ -62,4 +62,4 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 
 [TensorMapReplace](Frontend/TensorMapReplace.lean) 检查已表示字段的严格解码，以及实际whole-entry的PTX版本、sm_90a目标和统一准入。它不声称提供更新/发布/消费的完整Consistent历史；后端数据与事件来源推导见 [TENSOR_MAP_UPDATES](../Docs/TENSOR_MAP_UPDATES.md)。
 
-[TensorMapHistory](Execution/TensorMapHistory/README.md) 保存两次实际启动的 PTX、固定 AST、执行、地址、完整22项同一见证、资源/输入源接纳及 Consistent/Complete 联合非空洞性证明。原生描述符位编码和任意候选新鲜度未认证，不能把一个合法候选的存在当作全称正确性。
+[TensorMapHistory](Execution/TensorMapHistory/README.md) 保存两次实际启动的 PTX、固定 AST、执行、地址、完整22项同一见证、资源/输入源接纳及 Consistent/Complete 联合非空洞性证明。同一消费者的任意 Oracle、任意完成运行还具有实际描述符事件及 guard 有效性的来源证明。原生描述符位编码和任意候选新鲜度未认证，不能把一个合法候选的存在当作全称正确性。

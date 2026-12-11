@@ -1,3 +1,4 @@
+import Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof
 import Tests.Execution.TensorMapHistory.ConsistencyProof
 import Tests.Frontend.TensorMapReplace
 import Tests.Frontend.NativeAllocations

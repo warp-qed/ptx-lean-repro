@@ -16,6 +16,7 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 | `AccessProof.lean` | 描述符、共享字及 mbarrier 的完整足迹、分配与不同对齐要求。 |
 | `ProducerProof.lean` | 两次实际参数加载、128B非原子更新、实际 release 和退出。 |
 | `ConsumerControlProof.lean` | 参数加载、范围 acquire、barrier 初始化、async fence 和16B期待计数。 |
+| `ConsumerUnknownMapSourceProof.lean` | 对任意 Oracle 和任意已退出有限运行，证明实际描述符读取出现在完整线程事件中，并从公共 guard 推导未知描述符有效性；不预先固定 map、元素数、数据值或等待轮数，不据此宣称新鲜度。 |
 | `ConsumerDataProof.lean` | TMA 的独立描述符读取与两个数据读取/共享写入事件。 |
 | `ConsumerFinishProof.lean` | 实际等待、共享加载与 barrier 失效。 |
 | `ExecutionProof.lean` | 从实际公共 run 逐步连接到退出、两个结果寄存器和查询计数。 |

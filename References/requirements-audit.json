@@ -134,7 +134,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T11:47:09.673420+00:00",
+  "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -267,5 +267,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Actual current1708-module full project Audit and all24 actual parser/export/Lean whole-source fixtures. Dependency artifacts reused only with successful receipts and exact transitive source identity. Preserves concurrent main CUTLASS BUG0007 and includes real weak128B descriptor updater and unified/source admission;not current public-entry cold replay,mutable-TMA shared-history certificate,native opaque encoding or full paper/ISA certification."
+  "current_verification_scope": "Actual current1776-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification."
 }
