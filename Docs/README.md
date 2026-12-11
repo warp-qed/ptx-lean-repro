@@ -39,6 +39,7 @@
 | [ISA_MEMORY_AXIOMS.md](ISA_MEMORY_AXIOMS.md) | 原子性和 SC-per-location 等内存条款比较。 |
 | [MEMORY_STRENGTH_COHERENCE.md](MEMORY_STRENGTH_COHERENCE.md) | strong qualifier、scope 与 coherence 条件比较。 |
 | [NATIVE_PARAMETERS.md](NATIVE_PARAMETERS.md) | 原生参数/设备 buffer 字节到启动输入的桥接及限制。 |
+| [OBSERVER_DOMAIN.md](OBSERVER_DOMAIN.md) | 已分配 global 物理字节、唯一虚拟代表、实际 Observer 事件覆盖与输出 framing 的对应。 |
 | [OBSERVATION_PATHS.md](OBSERVATION_PATHS.md) | Observation 中 strong RF 与 RMW 转接的路径表达。 |
 | [OPERATION_CAUSALITY.md](OPERATION_CAUSALITY.md) | 字节因果与操作地址表达之间的对应。 |
 | [ORDINARY_FENCES.md](ORDINARY_FENCES.md) | 普通 acquire/release fence 的源解码、执行及通信边界。 |

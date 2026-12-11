@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.ObserverDomainSpecification",
         "Common.Proof.Composition.SequentialTensorMapPublicationRules",
         "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
         "Kernels.FlashAttention.NativeCertificate",
@@ -1599,7 +1600,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "172ce6af0df4c7f4c30af78653235fb42207fb318c2a8def7dc5e5e67a1d5d0c",
+      "source_sha256": "0b212a8e58908a0b2e0e5b00ab0315392e7195174314707a14ca5cdf8d8718b7",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3315,6 +3316,17 @@
         "Common.PTX.MemoryModel.Consistency"
       ],
       "source_sha256": "8bd2658d811ead095dce7b31a79bb172d8be2198bcf689a15867510c4c7f4726",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.ObserverDomainSpecification",
+      "path": "Common/Proof/Correspondence/ObserverDomainSpecification.lean",
+      "imports": [
+        "Common.PTX.Observation.Observation",
+        "Mathlib.Data.List.Nodup"
+      ],
+      "source_sha256": "b2ae6c915272f6fe292f3d3e2c9a0021bd1d1965c50b2051ad4aeb5cf7f57572",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

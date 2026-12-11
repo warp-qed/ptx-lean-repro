@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T08:29:05.958276+00:00",
+  "verified_at_utc": "2026-12-11T08:35:05.043298+00:00",
   "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
   "scope": "Current unified shared model:original-Pre universal FinalSpec,per-Pre SAME common22/Consistent/Complete candidate and independent original Pre satisfiability.",
   "conclusions": {
@@ -439,6 +439,6 @@
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
-  "current_source_check": "All listed Lean entry dependency unions were freshly recompiled by the complete public check phases in an empty project cache. The reporter was corrected and separately replayed on the unchanged real log;the full command after that reporter-only fix was not rerun. Full paper/ISA certification remains incomplete."
+  "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
+  "current_source_check": "Listed entry dependency unions are covered by the successful current1671-module full project source/axiom Audit with exact successful transitive-source artifact reuse. Not a current full cold workflow or full paper/ISA certification."
 }

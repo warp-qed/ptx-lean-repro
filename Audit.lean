@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.ObserverDomainSpecification
 import Common.Proof.Composition.SequentialTensorMapPublicationRules
 import Kernels.HopperMatmulParam.TensorMapArgumentsProof
 import Kernels.FlashAttention.NativeCertificate

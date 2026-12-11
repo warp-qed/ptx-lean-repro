@@ -82,6 +82,7 @@
 | [MemoryStrengthSpecification.lean](Correspondence/MemoryStrengthSpecification.lean) | 强度/作用域、字节内存的规范表达与对应推导 | `ISAHasStrongMemoryQualifier`、`ISADeclaredMemoryScope`、`ISAStrongMemoryScope` |
 | [MmaFragmentSpecification.lean](Correspondence/MmaFragmentSpecification.lean) | MMA：基础性质的规范表达与对应推导 | `aPosition`、`bPosition`、`cPosition` |
 | [ObservationFacetSpecification.lean](Correspondence/ObservationFacetSpecification.lean) | 基础性质的规范表达与对应推导 | `ObservationFacetStep`、`FacetObservation`、`facet_path_from_write` |
+| [ObserverDomainSpecification.lean](Correspondence/ObserverDomainSpecification.lean) | 最终观察的规范表达与对应推导 | `AllocatedGlobalByte`、`physical_mem_iff_allocated`、`unique_site` |
 | [OperationAddressMemorySpecification.lean](Correspondence/OperationAddressMemorySpecification.lean) | 字节内存的规范表达与对应推导 | `AddressOperationRaceSpecification`、`AddressOperationTaintSpecification`、`AddressReadSourceSpecification` |
 | [OperationCausalitySpecification.lean](Correspondence/OperationCausalitySpecification.lean) | 因果关系的规范表达与对应推导 | `OperationPreservedRoute`、`OperationPreservedBase`、`OperationCausalitySpecification` |
 | [OperationProxyAddressSpecification.lean](Correspondence/OperationProxyAddressSpecification.lean) | proxy：proxy 条件的规范表达与对应推导 | `OperationAccesses`、`SourceProxyFenceAtAddress`、`DestinationProxyFenceAtAddress` |

@@ -97,7 +97,7 @@
     },
     {
       "id": 12,
-      "status": "all_cold_check_phases_passed_reporter_rechecked_full_entry_replay_pending",
+      "status": "all_cold_check_phases_and_reporter_recheck_passed_current_proof_leaf_full_Audit_passed_full_entry_replay_pending",
       "evidence": [
         "Docs/STATUS.md",
         "References/verification.json"
@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T08:29:05.958276+00:00",
+  "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "All complete public check phases passed:structure/source tools,actual kernel helpers,Lake build,all23frontend executable fixtures,all1670project Lean modules freshly compiled and full axiom Audit. The final reporter had a Path-versus-string ordering mismatch;the corrected reporter passed against the unchanged actual cold log,with13checker regressions passed. Original full-entry exit1 retained;full command after reporter-only correction not replayed. Current cold Lean source identity unchanged,no project artifact reuse. Original10Kernel/commonMoE SAME22/nine native bridges preserved. Full paper/ISA/native/hardware certification incomplete."
+  "current_verification_scope": "Current1671-module full project Audit passed after independent Observer-domain correspondence:allocated global physical image,unique representative,actual appended read coverage/payload,event nonduplication,and output framing under arbitrary aliases. All10original Kernel and actual MoE SAME22/nine native bridges retained. Proof-side leaf addition only;runtime,PTX,Pre/Post,22constraints and asynchronous semantics unchanged. New proof freshly checked,Audit freshly checked,and remaining exact transitive-source successful artifacts reused. Current full cold workflow not replayed for this leaf addition;parent1670-module cold proof phases and corrected reporter recheck remain separately scoped evidence;full command replay is pending. Full paper/ISA/hardware and remaining native/descriptor obligations incomplete."
 }
