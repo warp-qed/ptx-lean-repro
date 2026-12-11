@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
+  "checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2977,
+    "current_Audit_stage": 2982,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3848,5 +3848,24 @@
     "same_unified_single_stream_witness": true,
     "legacy_architecture_convergence_certified": false,
     "runtime_or_consistency_fields_changed": false
+  },
+  "ordinary_acquire_release_correspondence": {
+    "checked": true,
+    "checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
+    "source_record": "References/ordinary-acquire-release-check.json",
+    "represented_ordinary_template_count": 3,
+    "all_represented_ordinary_templates_bidirectional": true,
+    "selected_complete_virtual_location_and_proxy_checked": true,
+    "red_internal_read_excluded_from_acquire": true,
+    "actual_memory_shapes_derived": true,
+    "split_facet_RF_RMW_path_connected": true,
+    "single_and_stream_same_unified_witness": true,
+    "caller_shape_or_new_Pre_required": false,
+    "descriptor_read_only_program_restriction": false,
+    "existing_base_closure_connected": true,
+    "byte_cause_made_transitive": false,
+    "unrestricted_proxy_visibility_from_base": false,
+    "full_async_and_mbarrier_pattern_correspondence_certified": false,
+    "full_model_complete": false
   }
 }

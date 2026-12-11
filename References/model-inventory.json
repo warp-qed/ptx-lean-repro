@@ -34,6 +34,7 @@
         "Tests.Frontend.TensorMapReplace",
         "Common.Proof.Correspondence.ShuffleProtocolCorrespondence",
         "Common.Proof.Correspondence.ShuffleRendezvousRules",
+        "Common.Proof.Correspondence.OrdinaryAcquireReleaseContextRules",
         "Common.Proof.Correspondence.FullCTABarrierCorrespondence",
         "Common.Proof.Correspondence.BulkElementSpecification",
         "Kernels.TwoThreadAdd.NativeAllocationProof",
@@ -1687,7 +1688,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "5c29b47682a567d837e2cdcfc3abef3c3abb0aeb26e0e6a88ed588f9ea90cc62",
+      "source_sha256": "341e41d53f5d25b65bdf7ccdf8cdf762744e463bfef4457a530eaeea537d2fc3",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3523,6 +3524,40 @@
         "Common.Proof.Correspondence.BidirectionalProxySpecification"
       ],
       "source_sha256": "054449379de17ff9c4df6dfd5b745b65e1239d158e4e7cf54e18ec7e14f4f220",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.OrdinaryAcquireReleaseContextRules",
+      "path": "Common/Proof/Correspondence/OrdinaryAcquireReleaseContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.OrdinaryAcquireReleaseCorrespondence",
+        "Common.Proof.Correspondence.ObservationFacetSpecification",
+        "Common.Proof.Execution.Memory.GraphMemoryWidthRules",
+        "Common.Proof.Composition.SequentialSnapshotEvidenceRules",
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "457226047761cf31c6ae42d1dbf8ffe923a4c5a30604ae54a6c41fc80ec0b8ea",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.OrdinaryAcquireReleaseCorrespondence",
+      "path": "Common/Proof/Correspondence/OrdinaryAcquireReleaseCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.OrdinaryAcquireReleaseSpecification"
+      ],
+      "source_sha256": "4b0735a1a64cee660fe570e98c31b977f80cf6d688590f71c9cba2a526441ce4",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.OrdinaryAcquireReleaseSpecification",
+      "path": "Common/Proof/Correspondence/OrdinaryAcquireReleaseSpecification.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Relations.Ordering"
+      ],
+      "source_sha256": "2212f38545e7eb52649f5748e2ff3531295fe7f7c92de9ee96542fbc449209ef",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
-  "scope": "Current1823-module full project axiom Audit with exact-source positive artifact reuse. All10 original Kernel allocation-layout entries plus actual MoE sequential entry connected:9 actual host/device byte entries and1 Hopper typed-initial-descriptor source entry,NOT10native byte ABIs. New Ampere views cover arbitrary original grid,everyCTA and768*warps shared bytes with32bit shared-width check;A/Bhalf,Cfloat,36BABI/40Bparameter storage,K=0/emptyexceptions unchanged. Flash actualQ/K/V/O and48BABI/Scale keep original conditional nonempty-key andemptybuffer guards. Hopper checks A/B/C,globalparameter alias+explicitparameter view sharingallocation3,fulloriginalwindowpadding and4624Bshared;original typed schema andsource launch remain,opaque byte encoding NOTcertified. UniversalPost,perPre SAMEcandidateConsistent+Complete and independentPreSAT retained. All old Lean source except Audit imports byte-identical3192898;runtime,Frontend,original PTX/Pre/Post,22 andasync unchanged. Actual24sourcefixtures/17diagnostics reused only after exact complete198module backend closure and all actual tests/exporter/checker/PTXinputs. Not current whole-entry cold replay,driver allocator/relocation,arbitrarytableframing orfullISA/papermodel certification.",
+  "checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
+  "scope": "Current1826-module full project axiom Audit with exact-source positive artifact reuse. New independent actual-event correspondence for all three represented ordinary memory/fence release/acquire templates:actual scope/semantics/facets,selected complete virtual interval andproxy,red acquire exclusion,and RMW other-facet interval derived from wellformedness. Both directions checked;combined with independent split-facet strongRF/internalRMW Observation and original first/last moral-strength anchors. Memory shape derived from actual single launch and all actual shared-history snapshots,without caller shape,localConsistent,descriptor-readOnly or newPre obligations. Same original22-field witness supplies RF and the original base-order consequence in single/stream contexts;byte cause is not made transitive and proxy visibility is not inferred from base alone. No old Lean source except Audit import changed fromff4a267:runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not full async/mbarrier pattern or allISA/hardware/model certification;not current whole-entry cold replay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1823,
-    "project_theorems_axiom_audited": 34553,
+    "project_modules": 1826,
+    "project_theorems_axiom_audited": 34594,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1822,
+    "verified_exact_source_modules_reused": 1825,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -63,6 +63,7 @@
     "moerouting-native-memory-check.json",
     "native-allocation-check.json",
     "observer-domain-check.json",
+    "ordinary-acquire-release-check.json",
     "scalarmatmul-direct-parameter-check.json",
     "shuffle-protocol-check.json",
     "simplemegakernel-direct-parameter-check.json",
@@ -77,7 +78,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
-    "Audit.lean": "5c29b47682a567d837e2cdcfc3abef3c3abb0aeb26e0e6a88ed588f9ea90cc62",
+    "Audit.lean": "341e41d53f5d25b65bdf7ccdf8cdf762744e463bfef4457a530eaeea537d2fc3",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1560,6 +1561,7 @@
     "Common/Proof/Correspondence/CausalityFacetSpecification.lean": "ab238940c4ae7ff778484b705bc8946055726dde6226fd15ff900a2bac3175d5",
     "Common/Proof/Correspondence/AtomicMemoryCorrespondence.lean": "ef8e819f1ab6155eafe36f22ecb97c39263e40cf6b17983b5c05f0fd7d47f100",
     "Common/Proof/Correspondence/SCPerLocationAxiomSpecification.lean": "e88d58143c60e3d18ae39e45a766a7a4eb67a928e7122c673c44537b8f6c74bf",
+    "Common/Proof/Correspondence/OrdinaryAcquireReleaseSpecification.lean": "2212f38545e7eb52649f5748e2ff3531295fe7f7c92de9ee96542fbc449209ef",
     "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean": "bc7e6d1ff8836d98eed9f4920cfd3f33aa4cfabca8afd66dfe65ceaa6a7efbfe",
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
     "Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean": "2b13616d3af80b45cf3c22f44b9da5611af174c2be80a5cb52fe0aaad3b38d55",
@@ -1579,11 +1581,13 @@
     "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean": "2389992af9537bba7a6924b0e520fdca9ea0c554f9b92f12f620aee6d5273d82",
     "Common/Proof/Correspondence/CommunicationFacetSpecification.lean": "6e90c0aa1766057c484ff445fef0f1936ca27fea97ca5f63c14dacf20dae5406",
     "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean": "e2fd3a4971ed013a3194b52fa5fd444daf33eef19168cd706512c50be20a3562",
+    "Common/Proof/Correspondence/OrdinaryAcquireReleaseCorrespondence.lean": "4b0735a1a64cee660fe570e98c31b977f80cf6d688590f71c9cba2a526441ce4",
     "Common/Proof/Correspondence/VectorOrderSpecification.lean": "c0b8ea9b31ac283f91a386a67e98cfeefdec393b1e5812d75fa57ac1e239a838",
     "Common/Proof/Correspondence/CoherenceOrderSpecification.lean": "8c260c0cb55bd2913bce2a1f83e6391e0a823ba0fa46f6ad3303854a7ee7a489",
     "Common/Proof/Correspondence/ObserverDomainSpecification.lean": "b2ae6c915272f6fe292f3d3e2c9a0021bd1d1965c50b2051ad4aeb5cf7f57572",
     "Common/Proof/Correspondence/BulkElementSpecification.lean": "61f6f04a4bfa23b2fd061fba6ebbb6c396afd1be49b8d694dc463d394251d456",
     "Common/Proof/Correspondence/RaceSpecification.lean": "11b829693c28e9e81345d8ca10a4e3156d72536ec1d7f9ff7c251ff03b4cc48a",
+    "Common/Proof/Correspondence/OrdinaryAcquireReleaseContextRules.lean": "457226047761cf31c6ae42d1dbf8ffe923a4c5a30604ae54a6c41fc80ec0b8ea",
     "Common/Proof/Correspondence/ActualRaceCoherenceCorrespondence.lean": "25bf5ba348136acd67a9c362fec39fcaed6b85f2863e665dad351c3469bd5230",
     "Common/Proof/Correspondence/ActualOperationCausalityCorrespondence.lean": "9d8b7327b8fc85de0c5d1c109ecb680194b4ad7b450d73b11719629f88cc2eac",
     "Common/Proof/Correspondence/TensorMapConflictShape.lean": "e75c81c6710f676a62316737019f4fa4adf1ec8e0cfc5866850f8bfa02abe01f",
@@ -1930,7 +1934,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "1899fb3a89c5dee901c23b2ad998004e64a019d93e48e59e27821730c1c64cf1",
+    "References/cold-workflow-evidence.json": "f1b836097b4b5277d5bc5dab96b10c7abca72cae2d4a209bca3d74a80f5ab8ab",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -1941,13 +1945,13 @@
     "Tests/manifest.json": "e57aec9ff91a0568a93ed2fd66310db7862cf78b7a594898693170c47eaca578",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "3603ce6e300de1b31ab7aceb818c1efa0c2d2febde9467b2340b69159a54bd33",
+    "scripts/generate_module_index.py": "3259a353cc74d6950c899d6cf583a78cc3468b30685a7b52c03efcdd2a3cc78b",
     "scripts/generate_report.py": "59af151a1be0716b16c0d4b518135f8491140f4ed53bae72edda23c1e13def9f",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T18:52:01.040947+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2372,7 +2376,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "a4ad80fa190a078b466c826b76b305daf41cb39581c9492f0836de9e1bb882d5",
+  "check_log_sha256": "2c382ef9afa09513fea4af359be3e9d37a7f2f74a103054ef30d511b20ee51c9",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2565,7 +2569,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2977,
+    "current_Audit_stage": 2982,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -2591,5 +2595,24 @@
     "same_unified_single_stream_witness": true,
     "legacy_architecture_convergence_certified": false,
     "runtime_or_consistency_fields_changed": false
+  },
+  "ordinary_acquire_release_correspondence": {
+    "checked": true,
+    "checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
+    "source_record": "References/ordinary-acquire-release-check.json",
+    "represented_ordinary_template_count": 3,
+    "all_represented_ordinary_templates_bidirectional": true,
+    "selected_complete_virtual_location_and_proxy_checked": true,
+    "red_internal_read_excluded_from_acquire": true,
+    "actual_memory_shapes_derived": true,
+    "split_facet_RF_RMW_path_connected": true,
+    "single_and_stream_same_unified_witness": true,
+    "caller_shape_or_new_Pre_required": false,
+    "descriptor_read_only_program_restriction": false,
+    "existing_base_closure_connected": true,
+    "byte_cause_made_transitive": false,
+    "unrestricted_proxy_visibility_from_base": false,
+    "full_async_and_mbarrier_pattern_correspondence_certified": false,
+    "full_model_complete": false
   }
 }
