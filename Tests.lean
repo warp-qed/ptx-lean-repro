@@ -1,3 +1,4 @@
+import Tests.MemoryModel.AccessCoalescing
 import Tests.Execution.OpaqueWordMove.Proof
 import Tests.Frontend.MemoryQualifierOrder
 import Tests.MemoryModel.BarrierExitCount

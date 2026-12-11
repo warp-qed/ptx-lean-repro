@@ -118,3 +118,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [Shuffle源lane及谓词](SHUFFLE_SELECTION.md)已对四种模式、任意32位控制字和所有lane证明与固定PTX伪代码的对应，包括显式范围检查不排除规范允许选择；实际evalShuffle谓词写入/query及同一CandidateConstraints见证中的值规则均已连接。保留成员/warp/generation条件，不增加内存SW、不固定任意Oracle答案；匹配协议和架构收敛的完整对应仍未认证，当前源码检查范围见validation.json。
 
 [矩阵片段与实际来源](MATRIX_FRAGMENTS.md)已核对当前ldmatrix x1/x2/x4及两种transpose的每元素唯一接收lane/half、真实行地址供应者和成功evalLdMatrix读地址；MMA的A/B/C分段坐标已同原代数坐标比较并连接原乘加表达及真实匹配协议。复用既有覆盖/逆映射和执行证明，未改运行语义、访问分解、22项约束或原Kernel规约；完整dtype/粒度/收敛及硬件对应仍未认证，当前源码检查范围见validation.json。
+
+[访问粒度](ACCESS_GRANULARITY.md)登记了已验证的关系级边界：相同字节载荷的弱访问合并，仍可能改变全局mixed-size保护与MemoryAxioms接受性。该例不构造完整PTX执行或否定原Kernel证书。规范明确区分weak bulk与relaxed.b128元素原子性；cp.async/weak bulk/TMA/矩阵的完整分解对应仍待逐指令核对，未据此修改运行语义或弱化已有协议。

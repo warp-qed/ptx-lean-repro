@@ -3,6 +3,12 @@
   "scope": "Representative classification of existing checked tests; not an exhaustive coverage certificate",
   "entries": [
     {
+      "kind": "Boundary",
+      "source": "Tests/MemoryModel/AccessCoalescing.lean",
+      "theorem": "coalescing_changes_global_guarantees",
+      "scope": "Relation-level ByteGraph only; same first-writer bytes and values proved separately. Merging two8B weak writes into one16B weak write changes the global noMixedSizeRace guard and MemoryAxioms acceptance. Explicit po/cause/rf/co;not an interpreter,full Consistent/Complete or hardware counterexample."
+    },
+    {
       "kind": "Regression",
       "source": "Tests/Execution/OpaqueWordMove/Proof.lean",
       "theorem": "source_copy_keeps_literal",

@@ -55,3 +55,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [TypedSelection](Execution/TypedSelection/README.md) 将真实 PTX、固定 AST 和公共条件复制证明放在同一目录，检查谓词及其否定的原始字输出、退出和零查询。
 
 [RawFloatMemory](Execution/RawFloatMemory/README.md) 将同宽符号浮点原始字的 PTX、AST 和证明放在同一目录，检查普通加载/存储、固定参数解码及完整源码的双精度链路、退出和查询计数。
+
+[AccessCoalescing](MemoryModel/AccessCoalescing.lean)证明两次8B弱写入与一次16B弱写入具有相同的字节载荷，却可能改变全局mixed-size保护及MemoryAxioms接受性。这是显式po/cause/rf/co的关系级边界，不是完整Consistent/Complete或ISA执行反例；说明见[访问粒度](../Docs/ACCESS_GRANULARITY.md)。

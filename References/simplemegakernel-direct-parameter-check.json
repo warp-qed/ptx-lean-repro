@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T04:35:28.464556+00:00",
+  "verified_at_utc": "2026-12-11T05:03:17.511686+00:00",
   "kernel": "SimpleMegakernel",
   "entry": "Kernels/SimpleMegakernel/Proof.lean",
   "conclusions": {
@@ -200,6 +200,6 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T04:35:28.464556+00:00",
+  "checked_at_utc": "2026-12-11T05:03:17.511686+00:00",
   "current_source_check": "All listed Lean entry dependency unions are covered by the successful current full project source/axiom Audit;this is not full paper/ISA/native semantic certification."
 }

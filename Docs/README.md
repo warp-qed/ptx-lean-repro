@@ -18,6 +18,7 @@
 | [MAINTAINER.md](MAINTAINER.md) | 现有维护环境、资源隔离及单向公开发布操作。 |
 | [PAPER_MAPPING.md](PAPER_MAPPING.md) | 论文概念、机制和应用与当前实现的对应范围。 |
 | [ISA_MAPPING.md](ISA_MAPPING.md) | 固定 PTX ISA 与当前语义之间的对应及差异。 |
+| [ACCESS_GRANULARITY.md](ACCESS_GRANULARITY.md) | 弱访问合并为何影响全局 mixed-size 条件、已验证关系级边界及尚待审核的指令分解。 |
 | [MATRIX_FRAGMENTS.md](MATRIX_FRAGMENTS.md) | ldmatrix元素到lane/half与实际行地址来源、MMA分段坐标到原乘加规则的对应。 |
 | [SHUFFLE_SELECTION.md](SHUFFLE_SELECTION.md) | 四种shuffle模式的源lane/谓词、实际寄存器写入及统一见证中的值约束对应。 |
 | [CTA_BARRIERS.md](CTA_BARRIERS.md) | CTA sync 的实际形式、计数就绪、源码目标条件及规范对应边界。 |

@@ -17939,6 +17939,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.MemoryModel.AccessCoalescing",
         "Tests.Execution.OpaqueWordMove.Proof",
         "Tests.Frontend.MemoryQualifierOrder",
         "Tests.MemoryModel.BarrierExitCount",
@@ -18069,7 +18070,7 @@
         "Tests.Execution.TypedSelection.Proof",
         "Tests.Execution.RawFloatMemory.Proof"
       ],
-      "source_sha256": "7d3a89afc25d4f035419f1a86cc4a22ae6cbba582c90d28e11a502c089fe97bd",
+      "source_sha256": "c0b4c7c1c8361044c51115632b1b4c2978c648e15fab56b56e2dffb0e7277828",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19136,6 +19137,17 @@
         "Common.Proof"
       ],
       "source_sha256": "b0239d29fa8446713ee8420d439c6e214af7712f7b96110ffd00ea913d733b30",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.MemoryModel.AccessCoalescing",
+      "path": "Tests/MemoryModel/AccessCoalescing.lean",
+      "imports": [
+        "Common.Proof.Correspondence.ReadValueSpecification",
+        "Common.Proof.Execution.Memory.MemoryAccessRules"
+      ],
+      "source_sha256": "662245fe1019090961fc3078afc7e4485d658a95a68814a45316a3f897d52e8f",
       "layer": "test",
       "runtime_root_reachable": false
     },
