@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1827,
-  "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "Generalized operation/address-indexed comparison for actual single/stream base and synchronization,added same-witness actual-event proxy/facet/memory bridge;all existing certificates retained in full Audit",
-  "executable_source_changes": "No runtime,frontend or Kernel Lean source changes. Two use-side comparison specifications generalized with original single-launch specialization;one new use-side proof leaf and Audit import. Runtime still differs from1676-module frozen cold baseline.",
+  "current_project_modules": 1829,
+  "existing_lean_sources_unchanged_except_Audit_imports": true,
+  "Audit_change": "Added actual-event ldmatrix/MMA whole matching-record correspondence,actual read-component classification and nonvacuous actual matrix-input result comparison;all existing certificates retained in full Audit",
+  "executable_source_changes": "No existing Lean/runtime/frontend/Kernel source changes except Audit imports. Two new use-side proof leaves. Runtime still differs from1676-module frozen cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34608,
-  "current_Audit_log_sha256": "3b13161fc1cbe6f1ef7d8e84a5e7328f83ebe435f7b2b0078815bb3b7e971241",
+  "current_theorem_declarations_axiom_audited": 34664,
+  "current_Audit_log_sha256": "cf6e53f9e5298bc58f5ec681eed3065c8ca2f1efc72f06181a4ff236091e710d",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1827-module full project axiom Audit with exact-source positive artifact reuse. Unified single/stream actual-event proxy-fence provenance and memory shape derive the hypotheses of the generalized operation-address route comparison. SAME witness base and synchronization are retained with actual stream API/output-cut edges;all ten represented propagation branches preserve ranges,alias,scope,CTA,completion and original API tensormap exception. At each particular physical byte compare preserved/cause in both directions,then use original RF endpoints for independent split-facet RF/RMW Observation. Transfer entire original conditional eleven-field MemoryAxioms record and noMixedSizeRace guard by pointwise cause equality. Existing single-launch comparison is a specialization of one common formula. Only two existing use-side specifications,one new proof leaf and Audit imports change fromc2f82f2;runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not independent certification of all primitive protocols,allISA/hardware/fullmodel;not current whole-entry cold replay.",
-  "current_comparison_base_commit": "c2f82f2da7b1865cea97b1a5217f86ebcbeae35e",
+  "scope": "Current1829-module full project axiom Audit with exact-source positive artifact reuse. New actual-event full matching-record bidirectional comparisons for represented m8n8.b16 ldmatrix(six fields) and dense half/bfloat m16n8k16-to-f32 mma(five fields),retaining all32 actual lane controls/staticPC/qualifiers,generation order,launched membership and SAME unified single/stream witness. Ldmatrix compares literal ISA row-supplier/column formula,proves all valid groups have same actual supplier IDs,and derives2B aligned shared weak read components from arbitrary successful evalLdMatrix;row alignment is not row atomicity. MMA result equivalence constructs A/B/C from arbitrary actual fragments in reverse direction using existing verified ISA coordinates/owner inverses,so matrix-input implications are nonvacuous. Only two new use-side proof leaves and Audit imports change fromc6ce881;all existing Lean/runtime/Frontend/original10Kernel PTX/Pre/Post/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not full matrix scheduling/convergence/access-decomposition/allforms/ISA/hardware/model certification;not current whole-entry cold replay.",
+  "current_comparison_base_commit": "c6ce8819b3611b92d3a084f5196ab69f21857dda",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "355725ab6a5b61d9184ac8c7815f76638708d14e721529c4cd50ab4b2d7c0f12",
+  "current_source_manifest_sha256": "21a779b759ea3d1c57e77774d119267621e4b315bd0af2f53bdcbadfee79689a",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2988,
+    "current_Audit_stage": 2992,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -165,10 +165,7 @@
     "full_async_and_mbarrier_pattern_correspondence_certified": false,
     "full_model_complete": false
   },
-  "current_changed_existing_proof_sources": [
-    "Common/Proof/Correspondence/OperationCausalitySpecification.lean",
-    "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean"
-  ],
+  "current_changed_existing_proof_sources": [],
   "unified_proxy_causality_correspondence": {
     "checked": true,
     "source_record": "References/unified-proxy-causality-check.json",
@@ -185,5 +182,22 @@
     "full_primitive_protocol_ISA_correspondence_certified": false,
     "full_model_complete": false,
     "checked_at_utc": "2026-12-11T19:37:06.187316+00:00"
+  },
+  "matrix_protocol_correspondence": {
+    "checked": true,
+    "source_record": "References/matrix-protocol-check.json",
+    "ldmatrix_matching_fields": 6,
+    "mma_matching_fields": 5,
+    "all_matching_fields_bidirectional": true,
+    "single_and_stream_same_unified_witness": true,
+    "ldmatrix_supplier_ids_unique": true,
+    "ldmatrix_actual_halfword_reads_derived": true,
+    "ldmatrix_row_atomicity_claimed": false,
+    "mma_actual_input_matrices_constructed_in_reverse_direction": true,
+    "new_Kernel_Pre_required": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T19:48:10.235507+00:00"
   }
 }

@@ -129,3 +129,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [普通 release/acquire 模式对应](ORDINARY_FENCES.md#模式和通信链的独立表达) 已双向核对当前三类普通内存/fence模板的实际字段、完整虚拟位置/proxy及red排除条件，并组合独立split-facet RF/RMW通信。单启动与顺序历史的内存形状由实际事件推出，同一个统一见证给出原base闭包的同步边；不新增Pre/约束、不推断任意proxy可见性。完整异步/mbarrier模式、访问分解及ISA包含关系仍需独立核对，当前源码检查范围见validation.json。
 
 [统一逐字节 proxy/cause 接入](ADDRESS_INDEXED_MEMORY.md#单启动和顺序历史共用的-cause-对应) 使用同一实际单启动/顺序历史见证的 base 与同步关系，对所有当前传播分支逐字节比较，并连接 split-facet RF/RMW 通信和完整条件内存记录。内存形状及 proxy-fence 来源由真实事件推出；保留 API 的 tensormap 例外、范围/alias/CTA/完成条件及原 mixed-size 保护，不新增 Pre，不把 cause 传递闭包化。完整协议和访问分解的独立对应仍未认证。
+
+[ldmatrix/MMA完整匹配比较](MATRIX_FRAGMENTS.md#完整匹配记录与统一候选)已用实际控制事件分别双向比较原六项/五项协议字段，并连接同一single/stream候选。ldmatrix真实2B弱读取的宽度、对齐和shared归属已从成功执行推出；MMA逆向以任意实际片段构造输入矩阵，排除无法满足矩阵前提造成的空洞性。未增加内存同步、Pre或约束，未认证整行原子性、完整访问分解或ISA/硬件包含关系。

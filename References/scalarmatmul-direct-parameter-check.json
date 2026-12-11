@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T19:37:06.187316+00:00",
+  "verified_at_utc": "2026-12-11T19:48:10.235507+00:00",
   "kernel": "ScalarMatmul",
   "entries": [
     "Kernels/ScalarMatmul/Proof.lean",
@@ -254,8 +254,8 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T19:37:06.187316+00:00",
-  "current_source_check": "Current1827-module full project axiom Audit with exact-source positive artifact reuse. Unified single/stream actual-event proxy-fence provenance and memory shape derive the hypotheses of the generalized operation-address route comparison. SAME witness base and synchronization are retained with actual stream API/output-cut edges;all ten represented propagation branches preserve ranges,alias,scope,CTA,completion and original API tensormap exception. At each particular physical byte compare preserved/cause in both directions,then use original RF endpoints for independent split-facet RF/RMW Observation. Transfer entire original conditional eleven-field MemoryAxioms record and noMixedSizeRace guard by pointwise cause equality. Existing single-launch comparison is a specialization of one common formula. Only two existing use-side specifications,one new proof leaf and Audit imports change fromc2f82f2;runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not independent certification of all primitive protocols,allISA/hardware/fullmodel;not current whole-entry cold replay.",
+  "checked_at_utc": "2026-12-11T19:48:10.235507+00:00",
+  "current_source_check": "Current1829-module full project axiom Audit with exact-source positive artifact reuse. New actual-event full matching-record bidirectional comparisons for represented m8n8.b16 ldmatrix(six fields) and dense half/bfloat m16n8k16-to-f32 mma(five fields),retaining all32 actual lane controls/staticPC/qualifiers,generation order,launched membership and SAME unified single/stream witness. Ldmatrix compares literal ISA row-supplier/column formula,proves all valid groups have same actual supplier IDs,and derives2B aligned shared weak read components from arbitrary successful evalLdMatrix;row alignment is not row atomicity. MMA result equivalence constructs A/B/C from arbitrary actual fragments in reverse direction using existing verified ISA coordinates/owner inverses,so matrix-input implications are nonvacuous. Only two new use-side proof leaves and Audit imports change fromc6ce881;all existing Lean/runtime/Frontend/original10Kernel PTX/Pre/Post/MoE/CUTLASS/native/typed/22fields/async semantics byte-identical. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not full matrix scheduling/convergence/access-decomposition/allforms/ISA/hardware/model certification;not current whole-entry cold replay.",
   "original_entries": [
     "Kernels/ScalarMatmul/Proof.lean",
     "Kernels/ScalarMatmul/CorrectnessProof.lean",

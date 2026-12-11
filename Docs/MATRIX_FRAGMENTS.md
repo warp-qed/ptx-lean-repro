@@ -10,6 +10,8 @@
 | [LdMatrixProtocol](../Common/PTX/MemoryModel/Protocols/LdMatrixProtocol.lean) | 原实际warp分组、generation、限定符、行对齐与地址来源约束；不假设各行连续。 |
 | [LdMatrixDataRules](../Common/Proof/Execution/Collectives/LdMatrixDataRules.lean) | 从真实成功evalLdMatrix恢复control、读事件、地址与原协议来源；目标相关全lane地址检查保持。 |
 | [LdMatrixSpecification](../Common/Proof/Correspondence/LdMatrixSpecification.lean) | 从每个矩阵元素反推唯一接收lane/half，并连接真实consumer/supplier和成功解释器的实际读取地址。 |
+| [LdMatrixProtocolCorrespondence](../Common/Proof/Correspondence/LdMatrixProtocolCorrespondence.lean) | 六项匹配条件的实际事件表达、双向比较、供应者唯一性、真实2B弱读分类和同一single/stream见证接入。 |
+| [MmaProtocolCorrespondence](../Common/Proof/Correspondence/MmaProtocolCorrespondence.lean) | 五项匹配条件的实际warp表达；以实际输入构造三块矩阵，双向比较原结果规则与ISA坐标乘加并接入统一见证。 |
 | [MmaFragments](../Common/PTX/Base/Layouts/MmaFragments.lean) | 原A/B/C坐标、Owner及既有覆盖/唯一性证明；本次复用这些证明。 |
 | [MmaTypes](../Common/PTX/Syntax/MmaTypes.lean) / [MmaProtocol](../Common/PTX/MemoryModel/Protocols/MmaProtocol.lean) | 原实际输入片段汇集、矩阵乘加表达和真实匹配warp中的结果约束。 |
 | [MmaFragmentSpecification](../Common/Proof/Correspondence/MmaFragmentSpecification.lean) | 按ISA分段公式定义参考坐标，比较原代数坐标，并连接原矩阵乘表达及原协议结果。 |
@@ -32,3 +34,13 @@ ISA对A、B和C/D的分段坐标，与原实现中除法/余数形式逐项比�
 ## 证据边界
 
 本次只补共享派生证明；公共执行器、内存事件分解、22项约束、原Kernel PTX/Pre/Post和异步协议均未修改。两类矩阵指令不因此获得额外内存SW。所列坐标、元素覆盖、实际地址来源与既有乘加规则的连接已检查；完整访存粒度、调度/收敛、所有dtype/形状、IEEE数值误差及硬件包含关系仍未认证。项目完整模型标志保持false。
+
+## 完整匹配记录与统一候选
+
+`PaperLdMatrix.FullRules` 比较原六项匹配字段：形式、实际供应行对齐、全warp会合、同lane/generation唯一性、代际顺序和数据地址来源。静态PC、x1/x2/x4、transpose和格式必须在组内一致，但不要求各lane的动态指令计数相同。`RowAddress` 直接使用8×matrix+row的供应lane和2×column的字节偏移；转置交换源行列。`group_ids_unique` 证明同一实际图中两个合格组不能为相同lane/generation选择不同供应事件。
+
+`eval_read_components` 从任意成功evalLdMatrix恢复实际读取和验证条件：每个分量位于执行CTA的shared空间，宽2B且按2B对齐，属性为原弱generic读取，不被公共strongRead/strongWrite分类器当成强操作。供应行的16B对齐和四个线程读取一行，并不推出整行单拷贝原子性。该结论检查当前实际事件；没有证明所有硬件读取分解与该图的完整包含关系。
+
+`PaperMma.FullRules` 比较原五项字段：形式、实际全warp会合、同lane/generation唯一性、代际顺序和结果。`Result` 将输入片段放在已核对的ISA坐标上，写出实数矩阵乘加。`result_iff` 的逆向使用原owner/覆盖/唯一性证明，从任意实际A/B/C片段构造三块输入矩阵；因此矩阵条件并非无法满足的前提，不会靠空洞蕴涵放过任意结果Oracle。浮点仍遵循论文实数抽象，不加入IEEE舍入承诺。
+
+两者的 `rules_iff` 均保留整个匹配记录，`CandidateConstraints.paper_ldmatrix` / `paper_mma` 和相应 `Consistent` 定理使用同一见证。在顺序历史中仍经过原 `forEachProtocol` 启动视图，不挑选另一组rf/co/cause或另设局部一致性过滤。公共解释器、22项约束、原Kernel规约和异步语义保持；完整收敛/调度、其余形状/dtype、访问分解与ISA包含关系仍待审核。当前检查范围及源码闭包见 [matrix-protocol-check.json](../References/matrix-protocol-check.json)。

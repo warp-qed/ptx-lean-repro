@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.MmaProtocolCorrespondence",
+        "Common.Proof.Correspondence.LdMatrixProtocolCorrespondence",
         "Common.Proof.Correspondence.UnifiedProxyCausalityContextRules",
         "Common.Proof.Execution.State.TensorMapReplaceEventRules",
         "Tests.Frontend.TensorMapReplace",
@@ -1689,7 +1691,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "dab151d65b67d132bc069fc1cd4145e7fcf9f13203706b4e1674d98e375df229",
+      "source_sha256": "7e769bf9c52aa93bf4928622017e86253818bb9bdea4cc7b5955ef536647f0f0",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3445,6 +3447,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Correspondence.LdMatrixProtocolCorrespondence",
+      "path": "Common/Proof/Correspondence/LdMatrixProtocolCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.LdMatrixSpecification"
+      ],
+      "source_sha256": "d61f88cef2fb06dbc4813411f17b7b29d2a0da42a4170ebf55ff9a111411d54f",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Correspondence.LdMatrixSpecification",
       "path": "Common/Proof/Correspondence/LdMatrixSpecification.lean",
       "imports": [
@@ -3472,6 +3484,16 @@
         "Common.PTX.MemoryModel.Consistency"
       ],
       "source_sha256": "d3ca7cf129d2793f5a8d838264cf45ae9572893801a77511cbf11c47e32392f5",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.MmaProtocolCorrespondence",
+      "path": "Common/Proof/Correspondence/MmaProtocolCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.MmaFragmentSpecification"
+      ],
+      "source_sha256": "aeb61d043564b2f5fe757a3b257066342a277dd0cc8a76664c33282ceb893868",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

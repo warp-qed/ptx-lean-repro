@@ -1,3 +1,5 @@
+import Common.Proof.Correspondence.MmaProtocolCorrespondence
+import Common.Proof.Correspondence.LdMatrixProtocolCorrespondence
 import Common.Proof.Correspondence.UnifiedProxyCausalityContextRules
 import Common.Proof.Execution.State.TensorMapReplaceEventRules
 import Tests.Frontend.TensorMapReplace
