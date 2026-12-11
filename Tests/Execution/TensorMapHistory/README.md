@@ -15,6 +15,9 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 | `ParameterProof.lean` | 参数原始字节、解码结果、地址有效性和零 Oracle 查询。 |
 | `AccessProof.lean` | 描述符、共享字及 mbarrier 的完整足迹、分配与不同对齐要求。 |
 | `ProducerProof.lean` | 两次实际参数加载、完整128B弱读、后续完整128B弱写、实际 release 和退出。 |
+| `ProducerMemorySourceProof.lean` | 对任意完整生产者提取未知旧描述符、真实写事件和固定128B足迹，不预设旧值等于初始化。 |
+| `ConsumerMemorySourceProof.lean` | 对任意完整消费者和任意有限轮询，从实际 TMA 构造推出全部写分量均属于本 CTA 的 shared 区，保留未知 map、元素宽度和数据。 |
+| `ArbitraryWriteSourceProof.lean` | 将两个来源结论接到任意完整两阶段历史及其真实统一图；同一个 CandidateConstraints 见证的 programPoints 推出所有 global 写入均为事件5。 |
 | `ProducerUnknownMapSourceProof.lean`、`ProducerCandidateSourceProof.lean` | 对任意 Oracle 和任意完整生产者候选，提取真实未知旧描述符，并把全部线程最终状态和事件归约到该描述符的实际五步运行；不先假定旧描述符等于初始化值。 |
 | `ConsumerControlProof.lean` | 参数加载、范围 acquire、barrier 初始化、async fence 和16B期待计数。 |
 | `ConsumerUnknownMapSourceProof.lean` | 对任意 Oracle 和任意已退出有限运行，证明实际描述符读取出现在完整线程事件中，并从公共 guard 推导未知描述符有效性；不预先固定 map、元素数、数据值或等待轮数，不据此宣称新鲜度。 |
@@ -74,3 +77,9 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 `ReplacementSelfSource.actual_initial_image_boundary` 说明不能将弱读写的准备形状压成一个执行编号。公共解释器生成两个完整128B弱访问，slot/phase 分别为0/0和1/1，保持同一指令及一次 query；不增加原子性。实际共同历史保留160个全局观察字节/启动，完整 mbarrier 协议、定向发布和全部22项约束均使用同一双事件执行。
 
 `PublicationProof.actual_update_rejects_later_write` 从实际事件、实际地址和原 CandidateConstraints 推导逐字节读源排除，保留原 noMixed 适用保护。任意候选的全局 noMixed、untaint、传输预算及描述符新鲜度仍待从源执行和协议推导；没有加入期望 Oracle 或加强原 Kernel Pre。
+
+## 任意完整历史的写入来源
+
+上述三个来源模块量化任意初始图、普通数据 Oracle、有限执行步数、消费者等待轮数和 Observer 输出；不要求采用本目录非空洞性见证。`complete_trace_write_source` 覆盖两个实际启动的全部写事件，`complete_stream_global_write_source` 使用同一个分配计划和统一图。任意完整历史的实际生产者写入位于事件5；`accepted_stream_global_write_is_five` 再使用同一候选原有的 programPoints 唯一性，排除额外 global 写事件。没有增加准入条件或将预期读值放进 Oracle。
+
+这一步只固定写入来源与位置。未知旧描述符仍未证明等于初始化，消费者 map 仍未证明等于更新后的 map；全局 noMixed、读值未 taint、传输预算与最终新鲜度仍待从同一历史的原规则推导。相关记录见 [tensor-history-write-source-check.json](../../../References/tensor-history-write-source-check.json)。

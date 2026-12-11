@@ -80,3 +80,7 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 [ReplacementSelfSourceProof](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean) 保留必要的表示边界：若将准备形状的两个分量压到同一弱操作编号，11项内存法则和 noMixed 仍可能允许自身写源。此压缩字节图不是解释器生成的执行，也不是完整 Consistent 反例；它说明不能以该投影代替真实双事件。
 
 任意完整候选的全局 noMixed、描述符 untaint、传输预算及新鲜度仍需从真实来源和协议推导。现有条件定理没有把这些义务加入原 Pre，也不把选定合法见证外推为任意候选正确性。原生位编码及完整 ISA 对应仍未认证。
+
+## 任意候选的实际写入来源
+
+[ArbitraryWriteSourceProof](../Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean)已连接任意完整生产者/消费者到同一真实 stream 图：所有 global 写入来自生产者固定128B对象更新，实际历史索引为5；消费者只产生本CTA的shared TMA写入。固定位置来自公共run和原programPoints唯一性，未选定rf/co、Oracle描述符或Observer输出。此项为后续任意候选新鲜度的来源依据；尚未推出全局noMixed、untaint、预算或最终描述符值，不能外推全称发布正确性。证明、适用条件和逐文件作用见[该目录说明](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)。

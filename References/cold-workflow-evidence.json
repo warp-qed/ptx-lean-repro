@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1897,
+  "current_project_modules": 1901,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added four independent raw async ordering/group count/context proof leaves andAudit import;all existing kernel andCUTLASS certificates retained.",
-  "executable_source_changes": "Four new generic use-side proof leaves andAudit import only. All existingLean/runtime/frontend/original10KernelPTXPrePost/MoE/CUTLASS/22/async unchanged from034dff9. Runtime still differs from1676module frozen cold baseline.",
+  "Audit_change": "Added one generic actual-run write provenance lemma,three specialized arbitrary candidate write-source leaves andAudit import;all existing Kernel/CUTLASS/native certificates retained.",
+  "executable_source_changes": "Four new use-side proof leaves andAudit import only;all existing Lean exceptAudit unchanged fromeb001a3. Runtime still differs from1676module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 38128,
-  "current_Audit_log_sha256": "e3bca54b2eb0a4ffb5a92700b778552e94353b3d5de12fd0ff6a58e76bbfd781",
+  "current_theorem_declarations_axiom_audited": 38155,
+  "current_Audit_log_sha256": "15363df2aa42ddd00f765bec737002324cad742d51e7a3733431c07d6ae4aa7a",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1897-module full project axiom Audit with exact-source positive artifact reuse. Independent async ordering clauses from actual rawissue/data/commit/wait records; finite-setcard group count equals originalListfilterlength; firstactualcommit,ownership,samecopyidentity,pendingN andfull/read-onlycompletionguards comparedbidirectionally. SAMECandidateConstraints/Consistent witness handlesALLeventpairs in actualsingle/streamgraph and exactbaseclosure. Existing ordinary/copyacquirerelease/mbarrierphase/WGMMAfence and streamAPI/outputcut generators retained verbatim;byteproxycause not transitivelyclosed. Directintrinsiccp.async read-writeedge excluded between distinctissues andnonmemorycontrols excluded fromissue-data. Four new generic use-side proof leaves andAudit import only;all existingLean/runtime/frontend/original10KernelPTXPrePost/MoE/CUTLASS/22fields/async sources byte-identical to034dff9. No newasync tests,Observerproofs,existencewitnesses orstrongerPre/Oracle/Complete/componentrequirements. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulecompletebackendclosure/fullinputs;4actualCUTLASS PTX-ASTexportchecks rerun. This does NOT certify arbitraryweakaccesspartition/refinement orremainingprotocol/ISA/hardware/fullmodel semantics and is NOT a wholecurrentpublicentrycoldreplay.",
-  "current_comparison_base_commit": "034dff9f4bea916ae6a2269ecde2c72f3729db5e",
+  "scope": "Current1901-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete producer/consumer write source inventories,including unknown descriptor,arbitrary finite polling,arbitrary initial maps and Observer outputs. Consumer writes only actual local CTA shared TMA data; all global writes are the real128B producer update at event5,derived with the SAME accepted stream witness and original program-point uniqueness. No noMixed/untaint/expectedOracle/observed-output conditions or new admission,Pre,Post,22fields,runtime/frontend/async semantics. All existing Lean except Audit import byte-identical to eb001a3; original10Kernel/MoE/CUTLASS/native certificates retained. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. This does NOT yet prove arbitrary-candidate noMixed,untaint,budget,descriptor freshness,access partition refinement,full ISA/hardware/fullmodel correctness;NOT wholecurrentpublicentrycoldreplay.",
+  "current_comparison_base_commit": "eb001a32b1a12bae9ca78f3538d525e078b5ee99",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "4c8884e165f2c403544b5a76a5dc401d52a03a92e598e375d0693445f424a35a",
+  "current_source_manifest_sha256": "4edd477b9932b039ae8e6b9a23152cbdcf4ca2b6e819d1ca3655b5c13c339a2b",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3060,
+    "current_Audit_stage": 3069,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -324,5 +324,23 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T22:02:37.469339+00:00"
+  },
+  "tensor_history_arbitrary_write_sources": {
+    "checked": true,
+    "source_record": "References/tensor-history-write-source-check.json",
+    "arbitrary_complete_candidates": true,
+    "unbounded_finite_polling": true,
+    "arbitrary_Observer_outputs": true,
+    "same_actual_stream_graph": true,
+    "consumer_shared_only_writes": true,
+    "global_write_actual_index": 5,
+    "program_point_uniqueness_from_original_constraints": true,
+    "new_Pre_Oracle_or_memory_guard": false,
+    "runtime_or_existing_semantics_changed": false,
+    "arbitrary_candidate_noMixed_derived": false,
+    "arbitrary_candidate_freshness_proved": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T22:21:16.704231+00:00"
   }
 }

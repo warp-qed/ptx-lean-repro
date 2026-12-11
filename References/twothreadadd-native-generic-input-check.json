@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-11T22:02:37.469339+00:00",
+  "checked_at_utc": "2026-12-11T22:21:16.704231+00:00",
   "entry": "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
   "native_launch": "TwoThreadAdd.Unified.NativeGenericInput.generic_source_launch",
   "original_Pre_derived": true,
@@ -240,5 +240,5 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "current_source_check": "Current1897-module full project axiom Audit with exact-source positive artifact reuse. Independent async ordering clauses from actual rawissue/data/commit/wait records; finite-setcard group count equals originalListfilterlength; firstactualcommit,ownership,samecopyidentity,pendingN andfull/read-onlycompletionguards comparedbidirectionally. SAMECandidateConstraints/Consistent witness handlesALLeventpairs in actualsingle/streamgraph and exactbaseclosure. Existing ordinary/copyacquirerelease/mbarrierphase/WGMMAfence and streamAPI/outputcut generators retained verbatim;byteproxycause not transitivelyclosed. Directintrinsiccp.async read-writeedge excluded between distinctissues andnonmemorycontrols excluded fromissue-data. Four new generic use-side proof leaves andAudit import only;all existingLean/runtime/frontend/original10KernelPTXPrePost/MoE/CUTLASS/22fields/async sources byte-identical to034dff9. No newasync tests,Observerproofs,existencewitnesses orstrongerPre/Oracle/Complete/componentrequirements. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulecompletebackendclosure/fullinputs;4actualCUTLASS PTX-ASTexportchecks rerun. This does NOT certify arbitraryweakaccesspartition/refinement orremainingprotocol/ISA/hardware/fullmodel semantics and is NOT a wholecurrentpublicentrycoldreplay."
+  "current_source_check": "Current1901-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete producer/consumer write source inventories,including unknown descriptor,arbitrary finite polling,arbitrary initial maps and Observer outputs. Consumer writes only actual local CTA shared TMA data; all global writes are the real128B producer update at event5,derived with the SAME accepted stream witness and original program-point uniqueness. No noMixed/untaint/expectedOracle/observed-output conditions or new admission,Pre,Post,22fields,runtime/frontend/async semantics. All existing Lean except Audit import byte-identical to eb001a3; original10Kernel/MoE/CUTLASS/native certificates retained. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. This does NOT yet prove arbitrary-candidate noMixed,untaint,budget,descriptor freshness,access partition refinement,full ISA/hardware/fullmodel correctness;NOT wholecurrentpublicentrycoldreplay."
 }
