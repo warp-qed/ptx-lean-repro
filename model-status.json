@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T20:49:39.792605+00:00",
+  "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3018,
+    "current_Audit_stage": 3032,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3960,5 +3960,26 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T20:49:39.792605+00:00"
+  },
+  "TwoThreadAdd_native_allocation_extension_certificates": {
+    "checked": true,
+    "source_record": "References/native-allocation-certificate-check.json",
+    "TwoThreadAdd_actual_checked_finite_extension_certified": true,
+    "original_Pre_Post_PTX_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "original_Pre_independently_derived": true,
+    "full_Observer_domain_constructed_from_actual_checked_table": true,
+    "physical_aliases_and_extra_parameter_aliases_retained": true,
+    "original_noMixed_guard_derived_from_actual_source": true,
+    "universal_original_Post": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "extra_output_allocation_offsets_preserve_W0": true,
+    "new_Oracle_or_no_access_or_domain_assumption_required": false,
+    "other_Kernel_expanded_certificates_claimed": false,
+    "arbitrary_old_new_Consistent_projection_claimed": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T21:06:34.512981+00:00"
   }
 }

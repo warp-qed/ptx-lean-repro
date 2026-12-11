@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.TwoThreadAdd.NativeAllocationCertificate",
         "Kernels.TwoThreadAdd.NativeRunFrameProof",
         "Frontend.NativeAllocationFrameRules",
         "Frontend.NativeInputFrameRules",
@@ -1733,7 +1734,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "81e9206c459e8e87cefa8d88823c83813b68aa8648f7c4d56c34e1e7d9c8f020",
+      "source_sha256": "797417846d151b365ab38d59577d64c823d46b4d5090d12fbc6e7e95532ef53c",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3547,6 +3548,17 @@
         "Common.PTX.MemoryModel.Consistency"
       ],
       "source_sha256": "8bd2658d811ead095dce7b31a79bb172d8be2198bcf689a15867510c4c7f4726",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.ObserverDomainConstruction",
+      "path": "Common/Proof/Correspondence/ObserverDomainConstruction.lean",
+      "imports": [
+        "Common.PTX.Observation.Observation",
+        "Mathlib.Data.List.Dedup"
+      ],
+      "source_sha256": "e944bfb55844429fbbc24f93c4a0e4aec76ce34b912e4857a90473c388eb8296",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -6360,6 +6372,17 @@
         "Common.Proof.Values.FiniteRules"
       ],
       "source_sha256": "c57c5643096c3918b644c7a872f6ac9ae93202e461bde3a6c28dbcb4d9103f70",
+      "layer": "frontend",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Frontend.NativeObservationDomain",
+      "path": "Frontend/NativeObservationDomain.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Common.Proof.Correspondence.ObserverDomainConstruction"
+      ],
+      "source_sha256": "703bd8f979af5dc5e7f4c66d503136e65b729c0a0c157749b5e9a675e52ca156",
       "layer": "frontend",
       "runtime_root_reachable": false
     },
@@ -18647,6 +18670,18 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.TwoThreadAdd.NativeAllocationCertificate",
+      "path": "Kernels/TwoThreadAdd/NativeAllocationCertificate.lean",
+      "imports": [
+        "Kernels.TwoThreadAdd.NativeAllocationFrameProof",
+        "Kernels.TwoThreadAdd.NativeNonvacuityFrameProof",
+        "Frontend.NativeObservationDomain"
+      ],
+      "source_sha256": "66449f9bc0f06f858618f1c74a95c36567b6cce56db856978416baa02c4e0d43",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.TwoThreadAdd.NativeAllocationFrameProof",
       "path": "Kernels/TwoThreadAdd/NativeAllocationFrameProof.lean",
       "imports": [
@@ -18669,6 +18704,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.TwoThreadAdd.NativeCorrectnessFrameProof",
+      "path": "Kernels/TwoThreadAdd/NativeCorrectnessFrameProof.lean",
+      "imports": [
+        "Kernels.TwoThreadAdd.NativeGraphFrameProof"
+      ],
+      "source_sha256": "03ab15bb7fa72e2b8ec838867a9e0e802eee6c718f557d991b04d664715a1317",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.TwoThreadAdd.NativeGenericInputProof",
       "path": "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
       "imports": [
@@ -18676,6 +18721,16 @@
         "Kernels.TwoThreadAdd.NativeMemoryProof"
       ],
       "source_sha256": "9c5522eb5c268fb29c805c29a6030450bd5ee9db5a99f77c11808cabee031159",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.TwoThreadAdd.NativeGraphFrameProof",
+      "path": "Kernels/TwoThreadAdd/NativeGraphFrameProof.lean",
+      "imports": [
+        "Kernels.TwoThreadAdd.NativeRunFrameProof"
+      ],
+      "source_sha256": "2a4b8cf90e4175b7cfea0cb89ab9cd05a530ae4947f48a1d6a865c81804e0c34",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -18703,6 +18758,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.TwoThreadAdd.NativeNonvacuityFrameProof",
+      "path": "Kernels/TwoThreadAdd/NativeNonvacuityFrameProof.lean",
+      "imports": [
+        "Kernels.TwoThreadAdd.NativeWitnessFrameProof"
+      ],
+      "source_sha256": "b718daf2df5de5291dc354c844bb38452fb3aa997437e48db840a987717fdd69",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.TwoThreadAdd.NativeRunFrameProof",
       "path": "Kernels/TwoThreadAdd/NativeRunFrameProof.lean",
       "imports": [
@@ -18710,6 +18775,17 @@
         "Kernels.TwoThreadAdd.Proof"
       ],
       "source_sha256": "67d5a6ff03256ce11efe0cb243d6811c45a29ec5e47ee6b46f0515ce1b2642ac",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.TwoThreadAdd.NativeWitnessFrameProof",
+      "path": "Kernels/TwoThreadAdd/NativeWitnessFrameProof.lean",
+      "imports": [
+        "Kernels.TwoThreadAdd.NativeCorrectnessFrameProof",
+        "Common.Proof.Witness.IndependentWriterWitnessRules"
+      ],
+      "source_sha256": "3ae57d48154d2505aa23aea7d02bbb969d9ff99e3ea154f3e0f3e401b6943373",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

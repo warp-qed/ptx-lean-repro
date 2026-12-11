@@ -20,8 +20,13 @@
 | [NativeInputProof.lean](NativeInputProof.lean) | 把实际 host 参数字节连接到同一 Kernel 启动及原规约。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 把实际 A/B buffer 字节连接到原初始内存及三项证明义务。 |
 | [NativeAllocationProof.lean](NativeAllocationProof.lean) | 由本 Kernel 的有限分配视图构造并检查公共内存布局，证明等于原布局；连接实际 host/device 字节，保持原 Pre 下全称正确性、联合非空洞性及独立 Pre 可满足性。 |
-| [NativeAllocationFrameProof.lean](NativeAllocationFrameProof.lean) | 从任意合法兼容额外视图的实际检查推出原输入初始化和原Pre保持；扩表下的完整执行/最终正确性迁移仍待完成。 |
-| [NativeRunFrameProof.lean](NativeRunFrameProof.lean) | 从原程序/原Pre推导全部可达前缀，对任意Oracle和步数证明扩表前后完整状态、Complete与程序事件一致，并比较原输出的Observer字节；Consistent及最终扩表证书仍待迁移。 |
+| [NativeAllocationFrameProof.lean](NativeAllocationFrameProof.lean) | 从任意合法兼容额外视图的实际检查推出原输入初始化和原Pre保持；完整执行和最终证书由下列文件继续连接。 |
+| [NativeRunFrameProof.lean](NativeRunFrameProof.lean) | 从原程序/原Pre推导全部可达前缀，对任意Oracle和步数证明扩表前后完整状态、Complete与程序事件一致，并比较原输出的Observer字节；最终扩表证书见NativeAllocationCertificate。 |
+| [NativeGraphFrameProof.lean](NativeGraphFrameProof.lean) | 对保留所有额外Observer的真实图证明访存/写入来源、参数未写和完整noMixedSizeRace；允许额外global视图别名到参数物理区。 |
+| [NativeCorrectnessFrameProof.lean](NativeCorrectnessFrameProof.lean) | 在扩表后的统一Consistent/Complete下，从真实读源与内存法则推导原输入值及原Post，不假定原图Consistent可直接迁移。 |
+| [NativeWitnessFrameProof.lean](NativeWitnessFrameProof.lean) | 使用原Oracle/步数构造真实扩表候选，证明事件归属、程序点唯一性、完成边和实际写入分类。 |
+| [NativeNonvacuityFrameProof.lean](NativeNonvacuityFrameProof.lean) | 任意完整有限观察域下逐字节证明实际读值来源，组合公共IndependentWriterWitness得到同一候选的全部22项约束和Complete。 |
+| [NativeAllocationCertificate.lean](NativeAllocationCertificate.lean) | 从实际检查通过的有限表构造完整观察域，连接任意合法兼容扩表、原生输入初始化、原Pre、全称Post及同候选联合非空洞性。 |
 | [NativeGenericInputProof.lean](NativeGenericInputProof.lean) | 为本 Kernel 的 generic 指针输入建立解析、原 Pre 和原证书连接。 |
 | [RaceCorrespondence.lean](RaceCorrespondence.lean) | 从本 Kernel 的实际轨迹建立当前 race/taint 表达的比较。 |
 | [CoherenceCorrespondence.lean](CoherenceCorrespondence.lean) | 为本 Kernel 建立当前读源、读值或 coherence 表达的对应，具体量化范围见文件。 |
@@ -65,6 +70,8 @@ Pre 约束三个 8 字节缓冲区不重叠、地址对齐且不溢出，指定�
 [NativeABI](NativeABI/README.md)保存当前 PTX 在已有 CUDA13.2 ptxas/sm_80 下的参数元数据：每项8字节，偏移0/8/16，总长24。只做编译与 ELF 检查，无 GPU 执行；不宣称所有驱动/编译器布局相同。
 
 [NativeAllocationProof.lean](NativeAllocationProof.lean) 的 `checkedMemory` 不要求调用者直接传入布局函数，而是检查本目录的输入、输出与参数分配视图。`layout_matches` 对任意原始合法指针证明查表布局等于原布局，`correctness_and_nonvacuity` 复用同一公共模型的原结论，`pre_satisfiable` 单独构造合法入口，不调用最终正确性或非空洞性定理。 真实驱动如何产生 allocation 身份、指针与地址窗口仍是未认证边界；具体字段和拒绝条件见 [NATIVE_ALLOCATIONS](../../Docs/NATIVE_ALLOCATIONS.md)。
+
+扩表入口见 [NativeAllocationCertificate](NativeAllocationCertificate.lean)：`extra_allocations_certified_native_inputs` 对任意检查通过且与原表兼容的额外视图，保留整个实际初始化和原Pre，再证明所有统一Consistent/Complete执行满足原Post，并构造同一个合法完成候选。观察域来自实际有限表，涵盖所有global物理字节并去重别名；额外字节未被程序写入时，存在性见证的读取载荷由原初始值证明。此处不声称任意不同布局可重定位，也不认证驱动allocator或跨启动释放/重用。
 
 ## 5. Preconditions
 

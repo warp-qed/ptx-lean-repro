@@ -56,11 +56,11 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 范围与剩余义务
 
-上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、任意更大分配表的完整Kernel执行 frame/重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、其他Kernel在任意更大分配表下的完整执行frame及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；通用Kernel执行和最终证书的扩表迁移仍未完成；TwoThreadAdd的实际运行状态对应见下节。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd已接通实际扩表的完整执行与最终证书；其他Kernel和通用重定位迁移仍未完成。
 
 | 文件 | 范围 |
 | --- | --- |
@@ -91,7 +91,7 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 同一扩表关系还保持原来成功的makeMemoryAccess、evalLoad和evalStore：完整payload、事件、寄存器/16位backing、PC、指令时钟及query状态保持；固定参数读取与普通Oracle读取的答案/失败分类也保持。此处是成功求值的正向保持，不是所有执行的双向等价。
 
-不能仅凭这些结论迁移全称正确性：额外分配可能让原先未分配地址的访问成功。TwoThreadAdd已从实际程序和原Pre排除新增执行行为；其余Kernel还需证明这一点，共同图和全部22项约束的传递仍需继续。当前十个基础Kernel与MoE原证书保留，扩表下完整Kernel证书尚未认证；没有新增分配成功即可正确的接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
+不能仅凭成功标量求值保持迁移全称正确性：额外分配可能让原先未分配地址的访问成功。TwoThreadAdd已从实际程序和原Pre排除新增执行行为，并在真实扩表图中重新推出原Post及同候选联合非空洞性，见下节；其他Kernel仍需建立对应。没有新增分配成功即可正确的通用接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。基础检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
 
 ## TwoThreadAdd 的任意 Oracle 运行对应
 
@@ -110,6 +110,29 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 `originalCandidate` 保留同一个实际Oracle和步数，`finalState_eq`、`complete_iff` 和 `program_events_eq` 推出原候选与扩表候选的最终状态、Complete和程序事件对应。`originalObserved` 使用原合法观察域和同一observed函数；`observe_original_allocated` 对原有global物理字节证明观察值相同，`post_iff` 比较原Post所涉及的全部输出字节。
 
-扩表可能增加global观察字节或改变虚拟别名代表，因此**没有声称完整观察事件图相同，也没有据此直接迁移Consistent**。原全局mixed-size保护、rf/co、因果关系及全部22项约束的共同见证仍需逐项处理；扩表下全称正确性和联合非空洞性仍未认证。现有十个Kernel基础证书保持，不能将运行状态对应计作新的最终正确性证书。
+扩表可能增加global观察字节或改变虚拟别名代表，因此不声称完整观察事件图相同，也不由运行等价直接推断Consistent。下节保留真实新增Observer，从实际源事件和原内存保护分别证明全称Post与一个统一合法完成候选。
 
 [NativeExecutionFrameRules](../Frontend/NativeExecutionFrameRules.lean) 还从实际成功的原makeMemoryAccess推出整个footprint的物理字节/值关系双向保持，并保留安装同一原生参数映像后的扩展关系。这些规则服务于下一步实际事件图迁移，不放宽任何运行或一致性检查。当前源码记录见 [native-run-frame-check.json](../References/native-run-frame-check.json)。
+
+## TwoThreadAdd 的扩表完整证书
+
+证明链保留原PTX、原Pre/Post、同一解释器及全部22项约束：
+
+```text
+实际检查通过的有限扩表 + 实际输入字节
+  → 整个初始化I不变 + 原Pre
+  → 任意Oracle/步数的真实运行对应
+  → 全部新增Observer的真实事件图 + 原noMixedSizeRace
+  → ∀ e, Consistent(e) ∧ Complete(e) → 原Post(observe(e))
+同时 → ∃同一个e, Consistent(e) ∧ Complete(e)
+```
+
+`NativeGraphFrameProof` 从完整程序事件推导真实写入来源，证明参数读取字节未写；即便额外global视图指向参数物理allocation，也不假设整个global映像与参数区分离。写入沿真实程序顺序、线程退出、API完成和Observer边形成原cause，因而新增观察不会造成race。参数读取与Observer均不造成race，其余实际数据访存是对齐4B；由此推出原全局mixed-size保护，不额外假设noMixed/untaint。
+
+`NativeCorrectnessFrameProof` 使用扩表图本身的统一Consistent见证：启用原条件内存法则，排除A/B的实际写入，推出普通Oracle读取的真实输入值，得到唯一C写入，再用Observer的实际读源/读值/因果规则证明原Post。没有先假定旧观察图Consistent，也没有更改Observer语义。
+
+`NativeWitnessFrameProof` 和 `NativeNonvacuityFrameProof` 使用原Oracle/步数构造存在性候选。对每个程序读取和全部额外Observer读取，分别证明值来自实际唯一写入，或来自无写入字节的初始W0；allocation2中输出范围之外的额外字节也保留初始值。公共IndependentWriterWitness由这些已证事实构造同一rf/co等关系并验证原全部22项约束；Complete属于同一候选。该存在性选值不是对全称候选的Oracle约束。
+
+公共 `ObserverDomainConstruction.ofCandidates` 对有限实际站点按物理字节去重。前端 `NativeObservationDomain` 枚举实际有限分配表的global字节，保留所有设备、偏移和兼容别名，证明覆盖后生成合法完整观察域。`NativeAllocationCertificate.checked_extension_certificates` 直接接受实际成功构造结果并生成该域；`extra_allocations_certified_native_inputs` 再连接任意原生输入和合法兼容额外视图，不要求调用者提供一个假定存在的观察域。原Pre由实际初始化独立推出，未使用最终Post或非空洞性结论。
+
+此证书仅覆盖TwoThreadAdd的任意合法兼容扩表，不是其余Kernel的迁移、任意指针重定位、驱动allocator/窗口来源或跨启动释放重用的证明。源码闭包和实际检查范围见 [native-allocation-certificate-check.json](../References/native-allocation-certificate-check.json)。
