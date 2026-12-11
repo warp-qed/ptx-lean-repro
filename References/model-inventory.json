@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.BulkElementSpecification",
         "Kernels.TwoThreadAdd.NativeAllocationProof",
         "Kernels.Elementwise.NativeAllocationProof",
         "Common.Proof.Correspondence.ObserverDomainSpecification",
@@ -1602,7 +1603,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "d045a324bae0e1f3df63fb48944a9cb2a141cf7c35f744854c85a4bd8e75eab0",
+      "source_sha256": "4b273ff6aa0825d9e14d7e548410755b94032032c742d0f21bd84d7b3ccdea4f",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3182,6 +3183,18 @@
         "Common.PTX.MemoryModel.Relations.WgmmaOrdering"
       ],
       "source_sha256": "0cdad9f1969801a884ff58577e5eb702cc4216529065c9633e7e7d2f6408dfb3",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.BulkElementSpecification",
+      "path": "Common/Proof/Correspondence/BulkElementSpecification.lean",
+      "imports": [
+        "Common.Proof.Execution.Collectives.BulkByteTransport",
+        "Common.Proof.Correspondence.MemoryStrengthSpecification",
+        "Common.PTX.MemoryModel.Axioms.MemoryAxioms"
+      ],
+      "source_sha256": "61f6f04a4bfa23b2fd061fba6ebbb6c396afd1be49b8d694dc463d394251d456",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

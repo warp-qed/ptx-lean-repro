@@ -69,6 +69,7 @@
 | [AtomicityAxiomCorrespondence.lean](Correspondence/AtomicityAxiomCorrespondence.lean) | 原子性的规范表达与对应推导 | `strong_read_write_virtual_overlap`、`single_copy_atomicity_iff_isa_specification`、`rmw_atomicity_iff_isa_specification` |
 | [AtomicityAxiomSpecification.lean](Correspondence/AtomicityAxiomSpecification.lean) | 原子性的规范表达与对应推导 | `ISASingleCopyForbiddenCommunications`、`ISASingleCopyAtomicitySpecification`、`ISARMWForbiddenCommunications` |
 | [BidirectionalProxySpecification.lean](Correspondence/BidirectionalProxySpecification.lean) | proxy：proxy 条件的规范表达与对应推导 | `BidirectionalProxyPath`、`BidirectionalProxyPathSpecification`、`bidirectional_proxy_paths_iff` |
+| [BulkElementSpecification.lean](Correspondence/BulkElementSpecification.lean) | bulk copy：基础性质的规范表达与对应推导 | `ISARelaxedBulkElement`、`MachineState.relaxed_bulk_events_are_b128_elements`、`ISARelaxedBulkElement.strong_scope` |
 | [BulkMemoryCorrespondence.lean](Correspondence/BulkMemoryCorrespondence.lean) | bulk copy：字节内存的规范表达与对应推导 | `bulkCopyChunk_memory_shape_and_mapping`、`evalBulkCopy_fresh_memory_shape_and_mapping` |
 | [CausalityFacetSpecification.lean](Correspondence/CausalityFacetSpecification.lean) | 因果关系的规范表达与对应推导 | `ByteFacetCommunication`、`CausalWriteComparability`、`FacetCausalCompatibility` |
 | [CoherenceOrderSpecification.lean](Correspondence/CoherenceOrderSpecification.lean) | coherence、顺序关系的规范表达与对应推导 | `ExplicitScopedMemoryStrength`、`strong_iff_explicit_scoped_memory_strength`、`ISAPerByteCoherenceSpecification` |

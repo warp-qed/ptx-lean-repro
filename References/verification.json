@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "passed_current_unified_model_checked_native_allocations",
-  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
-  "scope": "Current1676-module unified source/full axiom Audit with exact successful transitive-source artifact reuse;original10Kernel and actualMoE SAME22 certificates preserved,native9unchanged;checked allocation views now connect TwoThreadAdd/Elementwise native inputs under originalPre with independentPreSAT. Actual17 checker/report regressions passed,including realchild failure diagnostics. Complete cold public entry remains pending after a failed prior attempt;no full paper/ISA/hardware certification.",
+  "status": "passed_current_unified_model_relaxed_bulk_element_correspondence",
+  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+  "scope": "Current1677-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Actual relaxed.b128 chunk events correspond to aligned16byte strong elements with originalscope/asyncproxy. Original10Kernel,actualMoE SAME22,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async or executable-tool change;complete current cold workflow and fullpaper/ISA/hardware certification remain pending.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1676,
-    "project_theorems_axiom_audited": 28666,
+    "project_modules": 1677,
+    "project_theorems_axiom_audited": 28671,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,13 +18,9 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "Kernels/TwoThreadAdd/NativeAllocationProof.lean",
-      "Kernels/Elementwise/NativeAllocationProof.lean",
-      "Tests/Frontend/NativeAllocations.lean",
-      "Tests.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1671,
+    "verified_exact_source_modules_reused": 1676,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -39,12 +35,13 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "Actual17 checker/report regressions replayed on current script bytes. Existing23 PTX export/decode fixtures unchanged from successful full check phases;not replayed in this allocation proof integration. New allocation actual-runtime refusal cases checked in Lean.",
+    "scope": "No executable-tool,parser or runtime changes in this proof leaf. Prior17checker/report regressions and23source-export fixtures retain identical source bytes;not replayed in this phase.",
     "checker_and_report_regressions": 17
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
     "ampere-native-memory-check.json",
+    "bulk-element-check.json",
     "elementwise-direct-parameter-check.json",
     "flashattention-direct-parameter-check.json",
     "flashattention-native-memory-check.json",
@@ -71,7 +68,7 @@
     "twothreadadd-native-memory-check.json"
   ],
   "source_sha256": {
-    "Audit.lean": "d045a324bae0e1f3df63fb48944a9cb2a141cf7c35f744854c85a4bd8e75eab0",
+    "Audit.lean": "4b273ff6aa0825d9e14d7e548410755b94032032c742d0f21bd84d7b3ccdea4f",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
@@ -210,6 +207,7 @@
     "Common/Proof/Correspondence/AtomicityAxiomCorrespondence.lean": "9fef9f16bd7a2cda88f4956a6dac05dbde7f2bf3a9e4c4406d33dac0dfdb3b64",
     "Common/Proof/Correspondence/AtomicityAxiomSpecification.lean": "fa07227a0263b06f6ae2e2b6d1a16b49d5d30fc8a339f5188bea317a5854166a",
     "Common/Proof/Correspondence/BidirectionalProxySpecification.lean": "0cdad9f1969801a884ff58577e5eb702cc4216529065c9633e7e7d2f6408dfb3",
+    "Common/Proof/Correspondence/BulkElementSpecification.lean": "61f6f04a4bfa23b2fd061fba6ebbb6c396afd1be49b8d694dc463d394251d456",
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
     "Common/Proof/Correspondence/CausalityFacetSpecification.lean": "ab238940c4ae7ff778484b705bc8946055726dde6226fd15ff900a2bac3175d5",
     "Common/Proof/Correspondence/CoherenceOrderSpecification.lean": "8c260c0cb55bd2913bce2a1f83e6391e0a823ba0fa46f6ad3303854a7ee7a489",
@@ -1791,7 +1789,7 @@
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
     "Frontend/test_source_export.py": "4afd36b4e745da816fe4f062656ee79b722d6a8f0c52adc050c1bf4e4828ca54"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2204,7 +2202,7 @@
     "aggregate_memory_GiB": 200,
     "checked_source_commit": "5af20af42a0152fe4055f24941929b38eb6f8a82",
     "current_full_tree_replayed": false,
-    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1676-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
+    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1677-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
     "latest_full_entry_attempt": {
       "source_commit": "c5c2394f18a82224ee3a3228a75c772fd66dd77d",
       "exit_code": 241,
@@ -2213,7 +2211,7 @@
       "cause_identified": false
     }
   },
-  "check_log_sha256": "0846238359e87da843c8678e8a9414ad3d789d56893ea74825a75f21eb96aaac",
+  "check_log_sha256": "870177b6d161d64e798cbd0ecbbb04522da8cff2dfdd9d12ce5cf13c128cafcd",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2259,5 +2257,18 @@
       "scripts/check_proofs.py": "96399faa1a47ea0544d64cec3b72417cc7bed3232167379f14c2facfb53a7fda",
       "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94"
     }
+  },
+  "bulk_element_correspondence": {
+    "checked": true,
+    "entry": "Common/Proof/Correspondence/BulkElementSpecification.lean",
+    "actual_successful_chunk_event_provenance": true,
+    "natural_16byte_alignment": true,
+    "declared_scope_and_async_proxy": true,
+    "public_strong_read_write_classifier": true,
+    "weak_copy_decomposition_certified": false,
+    "whole_bulk_atomicity_claimed": false,
+    "runtime_or_Pre_changed": false,
+    "source_record": "References/bulk-element-check.json",
+    "checked_at_utc": "2026-12-11T09:34:48.992283+00:00"
   }
 }

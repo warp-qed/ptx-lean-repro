@@ -129,7 +129,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -262,5 +262,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1676-module unified source/full axiom Audit with exact successful transitive-source artifact reuse;original10Kernel and actualMoE SAME22 certificates preserved,native9unchanged;checked allocation views now connect TwoThreadAdd/Elementwise native inputs under originalPre with independentPreSAT. Actual17 checker/report regressions passed,including realchild failure diagnostics. Complete cold public entry remains pending after a failed prior attempt;no full paper/ISA/hardware certification."
+  "current_verification_scope": "Current1677-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Actual relaxed.b128 chunk events correspond to aligned16byte strong elements with originalscope/asyncproxy. Original10Kernel,actualMoE SAME22,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async or executable-tool change;complete current cold workflow and fullpaper/ISA/hardware certification remain pending."
 }

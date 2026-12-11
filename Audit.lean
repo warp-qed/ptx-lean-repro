@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.BulkElementSpecification
 import Kernels.TwoThreadAdd.NativeAllocationProof
 import Kernels.Elementwise.NativeAllocationProof
 import Common.Proof.Correspondence.ObserverDomainSpecification

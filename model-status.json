@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+      "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -2858,9 +2858,9 @@
   "next_phase_plan": "Docs/ROADMAP.md",
   "meaning_of_null": "unknown unless a field explicitly documents not-applicable; no null is interpreted as passed",
   "current_verification": "References/verification.json",
-  "development_phase": "checked_native_allocation_views_integrated",
+  "development_phase": "relaxed_bulk_element_correspondence_integrated",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3046,7 +3046,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Current1676-module unified source/full axiom Audit with exact successful transitive-source artifact reuse;original10Kernel and actualMoE SAME22 certificates preserved,native9unchanged;checked allocation views now connect TwoThreadAdd/Elementwise native inputs under originalPre with independentPreSAT. Actual17 checker/report regressions passed,including realchild failure diagnostics. Complete cold public entry remains pending after a failed prior attempt;no full paper/ISA/hardware certification.",
+  "current_development_scope": "Current1677-module full unified source/axiom Audit with exact successful transitive-source artifact reuse. Actual relaxed.b128 chunk events correspond to aligned16byte strong elements with originalscope/asyncproxy. Original10Kernel,actualMoE SAME22,native9and2allocation-entry certificates preserved. No runtime/PTX/Pre/Post/22/async or executable-tool change;complete current cold workflow and fullpaper/ISA/hardware certification remain pending.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3591,7 +3591,7 @@
     "aggregate_memory_GiB": 200,
     "checked_source_commit": "5af20af42a0152fe4055f24941929b38eb6f8a82",
     "current_full_tree_replayed": false,
-    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1676-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
+    "scope": "Earlier1670-module cold check phases plus corrected reporter recheck remain valid for unchanged source. Current1677-module extension has fullAudit with exact successful-source artifact reuse. Latest whole-entry attempt on parent1671-module source terminated241;complete current cold entry remains pending.",
     "latest_full_entry_attempt": {
       "source_commit": "c5c2394f18a82224ee3a3228a75c772fd66dd77d",
       "exit_code": 241,
@@ -3646,5 +3646,18 @@
       "scripts/check_proofs.py": "96399faa1a47ea0544d64cec3b72417cc7bed3232167379f14c2facfb53a7fda",
       "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94"
     }
+  },
+  "bulk_element_correspondence": {
+    "checked": true,
+    "entry": "Common/Proof/Correspondence/BulkElementSpecification.lean",
+    "actual_successful_chunk_event_provenance": true,
+    "natural_16byte_alignment": true,
+    "declared_scope_and_async_proxy": true,
+    "public_strong_read_write_classifier": true,
+    "weak_copy_decomposition_certified": false,
+    "whole_bulk_atomicity_claimed": false,
+    "runtime_or_Pre_changed": false,
+    "source_record": "References/bulk-element-check.json",
+    "checked_at_utc": "2026-12-11T09:34:48.992283+00:00"
   }
 }

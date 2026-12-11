@@ -10,9 +10,9 @@
     "no_duplicate_events": "PTX.Model.ObservedExecution.observerEvents_nodup",
     "output_framing": "PTX.Model.ObservedExecution.observe_global_specification"
   },
-  "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
-  "verified_at_utc": "2026-12-11T09:20:13.592628+00:00",
-  "current_source_check": "Actual current1676-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification.",
+  "checked_at_utc": "2026-12-11T09:34:48.992283+00:00",
+  "verified_at_utc": "2026-12-11T09:34:48.992283+00:00",
+  "current_source_check": "Actual current1677-module full project source/axiom Audit,with exact successful transitive-source artifact reuse. New allocation entries and independent Pre witnesses checked;not a current full cold workflow or full paper/ISA certification.",
   "source_sha256": {
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/PTX/Base/Address.lean": "30f5547158ad11581af3b8093eae1cffecef71237f4f913b4e3d571f78216912",
