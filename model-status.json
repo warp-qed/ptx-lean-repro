@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T18:03:19.313403+00:00",
+  "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3644,9 +3644,10 @@
   },
   "native_allocation_views": {
     "checked": true,
-    "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+    "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
     "allocation_table_kernels": [
       "TwoThreadAdd",
+      "SimpleMegakernel",
       "Elementwise"
     ],
     "configured_state_space_widths_checked": true,
@@ -3799,7 +3800,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2958,
+    "current_Audit_stage": 2961,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [

@@ -4,22 +4,25 @@
   "entries": [
     "Kernels/TwoThreadAdd/NativeAllocationProof.lean",
     "Kernels/Elementwise/NativeAllocationProof.lean",
-    "Tests/Frontend/NativeAllocations.lean"
+    "Tests/Frontend/NativeAllocations.lean",
+    "Kernels/SimpleMegakernel/NativeAllocationProof.lean"
   ],
-  "checked_at_utc": "2026-12-11T18:03:19.313403+00:00",
-  "scope": "Checked finite allocation views with configured state-space widths,compatible overlaps/suballocation offsets,virtual aliases,emptyviews,exact recursive layout lookup;actualTwoThreadAdd/Elementwise nativehost/device entry to originalPre,universalPost,jointConsistentComplete and independentPreSAT. No existing runtime/PTX/Pre/Post/22/async change. Not driver allocator/relocation/window or arbitrary larger-table framing certification.",
+  "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+  "scope": "Checked finite allocation views with configured state-space widths,compatible overlaps/suballocation offsets,virtual aliases,emptyviews and exact recursive layout lookup. Actual TwoThreadAdd,SimpleMegakernel and Elementwise nativehost/device entries reach originalPre,universalPost,jointConsistent+Complete and independentPreSAT. SimpleMegakernel uses three4B global views and24B parameter storage,arbitrary original addresses,zero counter and arbitrary output initialbytes. No existing runtime,PTX,Pre/Post,22 orasync change. Not driver allocator/relocation/window or arbitrary larger-table framing certification.",
   "conclusions": {
     "layout_correspondence": "PTX.Model.Source.nativeAllocationLayout_resolves_iff",
     "checked_memory_sound": "PTX.Model.Source.checkedNativeAllocationMemory_sound",
     "TwoThreadAdd": "TwoThreadAdd.Unified.NativeAllocation.correctness_and_nonvacuity",
     "TwoThreadAdd_independent_Pre_SAT": "TwoThreadAdd.Unified.NativeAllocation.pre_satisfiable",
     "Elementwise": "Elementwise.NativeAllocation.correctness_and_nonvacuity",
-    "Elementwise_independent_Pre_SAT": "Elementwise.NativeAllocation.pre_satisfiable"
+    "Elementwise_independent_Pre_SAT": "Elementwise.NativeAllocation.pre_satisfiable",
+    "SimpleMegakernel": "SimpleMegakernel.Unified.NativeAllocation.correctness_and_nonvacuity",
+    "SimpleMegakernel_independent_Pre_SAT": "SimpleMegakernel.Unified.NativeAllocation.pre_satisfiable"
   },
   "original_Pre_unchanged": true,
   "Elementwise_zero_length_preserved": true,
   "native_input_kernel_count_unchanged": 9,
-  "allocation_bridge_kernel_count": 2,
+  "allocation_bridge_kernel_count": 3,
   "full_native_allocator_certified": false,
   "axioms_allowed": [
     "propext",
@@ -250,6 +253,16 @@
     "Kernels/Elementwise/Ptx.lean": "f45d04429243dee9f5fc767c5888e91223f19fd3681825221b45726596d574fb",
     "Kernels/Elementwise/SourceLaunchProof.lean": "76ef108e61492247f683cdae5c26e1f4411a1839dfbbbc226d6530a756d2a462",
     "Kernels/Elementwise/SourceProof.lean": "d604f27f39f330d081c368b01a82e785f80c73ed6b4fcdf7975254ad2c710056",
+    "Kernels/SimpleMegakernel/DirectParameterProof.lean": "f5f3d35fe4d6e258157437ed2962ecb8442536099050348bf867679da7b6ac47",
+    "Kernels/SimpleMegakernel/Kernel.lean": "6c821c9e1ae1bcf74af3e51a1b0178a3d9c93457aa6d343b17d1e52e5f8e3a8b",
+    "Kernels/SimpleMegakernel/ModuleAdmissionProof.lean": "d51140885aff8cde852b17c6901ac3b06860dcc312876eb069b0350f6c373ad4",
+    "Kernels/SimpleMegakernel/NativeAllocationProof.lean": "d632541c2eb9207337e294b490c7ce24b1920458a033d78d33fb1fc254fe6a9b",
+    "Kernels/SimpleMegakernel/NativeInputProof.lean": "91e91be60b55df63ad2f7c3d92566d5b2d65721073dfc4a5afee69c4539c1c08",
+    "Kernels/SimpleMegakernel/NativeMemoryProof.lean": "a43d1aca3a48f2958ffe1f0b7ba6272c3d6340d4fb27a1c99971245aa5c345b4",
+    "Kernels/SimpleMegakernel/Proof.lean": "f232976e2664b06ef0a09aea86a1d12b39d07237527272fcece5ea54a55cf027",
+    "Kernels/SimpleMegakernel/Ptx.lean": "f5136722e7bc2aff4b8410d390af01e0db0b5a2a3dffbb0aa7944515460f211c",
+    "Kernels/SimpleMegakernel/SourceLaunchProof.lean": "204bf7168b7192725596b60d16e4190ce6d9427f8647447cf0c2dc09beaa6cee",
+    "Kernels/SimpleMegakernel/SourceProof.lean": "a28bb73bed9d0ca5883e407dc20a46d28df9aa548f85232f2b71f5f13a2f805e",
     "Kernels/TwoThreadAdd/DirectParameterProof.lean": "6d7212a9f0d05f5a88f95c76b1e32c33f3cce28ff9c51fc04f7bfacfda49bd49",
     "Kernels/TwoThreadAdd/Kernel.lean": "317c4ad0f1f2e8a1184635717579d48ded269caafc57390ee3271e72a2eda469",
     "Kernels/TwoThreadAdd/ModuleAdmissionProof.lean": "51cbd971be92f51984897d40e812133c2979e04ca0634ccadc915d7e1e3d99d8",
@@ -262,5 +275,5 @@
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
     "Tests/Frontend/NativeAllocations.lean": "531b9408d449c2947dc7a6467765d4d0ed34076b3dd76672001c1b815ef89b23"
   },
-  "current_source_check": "Current1812-module project axiom Audit with exact-source positive artifact reuse. New shuffle proof leaf checked at2957 and loaded into complete Audit2958. All other Lean source bytes,common runtime,Frontend,original10 Kernel PTX/Pre/Post,MoE,native certificates,CUTLASS,22 consistency fields and asynchronous semantics remain unchanged from published c6d29b0. Derived actual unique qualified member peer,exclusive earlier-generation exit exemption,and independently selected source input from existing rules. SAME unified witness in single and stream protocol views;no extra Oracle/output assumptions. Does not establish legacy SM convergence,active-mask scheduling,full paper/ISA inclusion or complete model certification. Actual24 source fixtures and17 checker diagnostics reuse is justified by identical complete198-module backend closure and full fixture/checker/source input identity. Not current whole-entry cold replay."
+  "current_source_check": "Current1813-module full project axiom Audit with exact-source positive artifact reuse. SimpleMegakernel checked finite allocation-table entry compiled at2960 and included in Audit2961: actual three4B global views and24B immutable parameter view equal original layout for arbitrary original noWrap/disjoint addresses. Actual native host/counter input bytes imply original Pre;universal Post and per-Pre SAME-candidate Consistent+Complete reused;PreSAT proved independently of final correctness/nonvacuity. No other Lean source changes except Audit import:common runtime,Frontend,original Kernel PTX/Pre/Post,MoE,native input semantics,CUTLASS,22 fields andasync semantics unchanged from2a5e45a. Complete198-module actual source fixture backend closure and all tests/exporter/checker/PTX inputs exact for24fixture/17diagnostic reuse from2954. Not current whole-entry cold replay,driver allocator/relocation proof,full native/ISA/paper certification."
 }

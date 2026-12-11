@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-11T18:03:19.313403+00:00",
-  "checked_scope": "Current1812-module project axiom Audit with exact-source positive artifact reuse. New shuffle proof leaf checked at2957 and loaded into complete Audit2958. All other Lean source bytes,common runtime,Frontend,original10 Kernel PTX/Pre/Post,MoE,native certificates,CUTLASS,22 consistency fields and asynchronous semantics remain unchanged from published c6d29b0. Derived actual unique qualified member peer,exclusive earlier-generation exit exemption,and independently selected source input from existing rules. SAME unified witness in single and stream protocol views;no extra Oracle/output assumptions. Does not establish legacy SM convergence,active-mask scheduling,full paper/ISA inclusion or complete model certification. Actual24 source fixtures and17 checker diagnostics reuse is justified by identical complete198-module backend closure and full fixture/checker/source input identity. Not current whole-entry cold replay.",
+  "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+  "checked_scope": "Current1813-module full project axiom Audit with exact-source positive artifact reuse. SimpleMegakernel checked finite allocation-table entry compiled at2960 and included in Audit2961: actual three4B global views and24B immutable parameter view equal original layout for arbitrary original noWrap/disjoint addresses. Actual native host/counter input bytes imply original Pre;universal Post and per-Pre SAME-candidate Consistent+Complete reused;PreSAT proved independently of final correctness/nonvacuity. No other Lean source changes except Audit import:common runtime,Frontend,original Kernel PTX/Pre/Post,MoE,native input semantics,CUTLASS,22 fields andasync semantics unchanged from2a5e45a. Complete198-module actual source fixture backend closure and all tests/exporter/checker/PTX inputs exact for24fixture/17diagnostic reuse from2954. Not current whole-entry cold replay,driver allocator/relocation proof,full native/ISA/paper certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -413,7 +413,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
-    "Audit.lean": "524c16814a04384923f1d950683b2330a470d9d1f3c3542cacddc7f9d0c36da8",
+    "Audit.lean": "8b4a839fcb1d3c1f9c1fe72faffc17f3da221868bbc5297e67a33f47ace850f1",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1528,6 +1528,7 @@
     "Kernels/SimpleMegakernel/Proof.lean": "f232976e2664b06ef0a09aea86a1d12b39d07237527272fcece5ea54a55cf027",
     "Kernels/SimpleMegakernel/CoherenceCorrespondence.lean": "eccaeaa715c4a60572fe93790b9eebbb7b44aabaf68c600a383bb702573633b8",
     "Kernels/SimpleMegakernel/NativeMemoryProof.lean": "a43d1aca3a48f2958ffe1f0b7ba6272c3d6340d4fb27a1c99971245aa5c345b4",
+    "Kernels/SimpleMegakernel/NativeAllocationProof.lean": "d632541c2eb9207337e294b490c7ce24b1920458a033d78d33fb1fc254fe6a9b",
     "Kernels/SimpleMegakernel/NativeInputProof.lean": "91e91be60b55df63ad2f7c3d92566d5b2d65721073dfc4a5afee69c4539c1c08",
     "Kernels/SimpleMegakernel/DirectParameterProof.lean": "f5f3d35fe4d6e258157437ed2962ecb8442536099050348bf867679da7b6ac47",
     "Kernels/SimpleMegakernel/SourceProof.lean": "a28bb73bed9d0ca5883e407dc20a46d28df9aa548f85232f2b71f5f13a2f805e",
@@ -2224,7 +2225,7 @@
     "Common/PTX/MemoryModel/Relations/Communication.lean": "962dd2eeb03f165cedfea9bce3410fdd778bcc1c220cb67ce2aba8dfae9af310",
     "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean": "ac74f2d748b00b5b659d73627c7ad4cfe3e64f5aeca170151827811e2dd995cb"
   },
-  "project_theorems_axiom_audited": 34328,
+  "project_theorems_axiom_audited": 34355,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2704,7 +2705,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "7a3673feea3daba7406e5f3de684b4d30ebb88ae31db4597cddfda70079020ad",
+  "check_log_sha256": "ffe46e895966782484c97c565d27f342fed5add93b775be01a0a64d67f3c3dc1",
   "errors": [],
   "cold_unified_workflow": {
     "status": "passed_actual_complete_public_entry_on_verified_baseline",
@@ -2756,9 +2757,10 @@
   },
   "native_allocation_views": {
     "checked": true,
-    "checked_at_utc": "2026-12-11T09:20:13.592628+00:00",
+    "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
     "allocation_table_kernels": [
       "TwoThreadAdd",
+      "SimpleMegakernel",
       "Elementwise"
     ],
     "configured_state_space_widths_checked": true,
@@ -2908,7 +2910,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2958,
+    "current_Audit_stage": 2961,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [

@@ -54,6 +54,7 @@
         "Common.Proof.Correspondence.VectorOrderSpecification",
         "Tests.MemoryModel.BarrierExitCount",
         "Kernels.SimpleMegakernel.NativeMemoryProof",
+        "Kernels.SimpleMegakernel.NativeAllocationProof",
         "Kernels.MoEPipeline.HistoryNonvacuityProof",
         "Kernels.MoEPipeline.HistoryWitnessPayloadProof",
         "Common.Proof.Composition.SequentialPersistentPayloadRules",
@@ -1678,7 +1679,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "524c16814a04384923f1d950683b2330a470d9d1f3c3542cacddc7f9d0c36da8",
+      "source_sha256": "8b4a839fcb1d3c1f9c1fe72faffc17f3da221868bbc5297e67a33f47ace850f1",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -18231,6 +18232,17 @@
         "Kernels.SimpleMegakernel.SourceProof"
       ],
       "source_sha256": "d51140885aff8cde852b17c6901ac3b06860dcc312876eb069b0350f6c373ad4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.SimpleMegakernel.NativeAllocationProof",
+      "path": "Kernels/SimpleMegakernel/NativeAllocationProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.SimpleMegakernel.NativeMemoryProof"
+      ],
+      "source_sha256": "d632541c2eb9207337e294b490c7ce24b1920458a033d78d33fb1fc254fe6a9b",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

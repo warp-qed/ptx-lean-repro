@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1812,
+  "current_project_modules": 1813,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added derived shuffle member/actual-source proof leaf;existing model,Kernel,CUTLASS,source/native certificates remain in full axiom Audit",
-  "executable_source_changes": "No executable Lean source changed in this phase. Existing runtime still differs from1676-module frozen cold baseline;new proof does not change that boundary.",
+  "Audit_change": "Added SimpleMegakernel checked allocation-table native entry proof;all prior model,Kernel,CUTLASS,source/native certificates remain in full axiom Audit",
+  "executable_source_changes": "Existing executable Lean sources are unchanged;new Kernel-owned checked allocation-table decode entry constructs the same proven memory layout. Runtime still differs from1676-module frozen cold baseline;this extension does not change that boundary.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34328,
-  "current_Audit_log_sha256": "7a3673feea3daba7406e5f3de684b4d30ebb88ae31db4597cddfda70079020ad",
+  "current_theorem_declarations_axiom_audited": 34355,
+  "current_Audit_log_sha256": "ffe46e895966782484c97c565d27f342fed5add93b775be01a0a64d67f3c3dc1",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1812-module project axiom Audit with exact-source positive artifact reuse. New shuffle proof leaf checked at2957 and loaded into complete Audit2958. All other Lean source bytes,common runtime,Frontend,original10 Kernel PTX/Pre/Post,MoE,native certificates,CUTLASS,22 consistency fields and asynchronous semantics remain unchanged from published c6d29b0. Derived actual unique qualified member peer,exclusive earlier-generation exit exemption,and independently selected source input from existing rules. SAME unified witness in single and stream protocol views;no extra Oracle/output assumptions. Does not establish legacy SM convergence,active-mask scheduling,full paper/ISA inclusion or complete model certification. Actual24 source fixtures and17 checker diagnostics reuse is justified by identical complete198-module backend closure and full fixture/checker/source input identity. Not current whole-entry cold replay.",
-  "current_comparison_base_commit": "c6d29b065fa51c1b3decb1de670e1b982d7be952",
+  "scope": "Current1813-module full project axiom Audit with exact-source positive artifact reuse. SimpleMegakernel checked finite allocation-table entry compiled at2960 and included in Audit2961: actual three4B global views and24B immutable parameter view equal original layout for arbitrary original noWrap/disjoint addresses. Actual native host/counter input bytes imply original Pre;universal Post and per-Pre SAME-candidate Consistent+Complete reused;PreSAT proved independently of final correctness/nonvacuity. No other Lean source changes except Audit import:common runtime,Frontend,original Kernel PTX/Pre/Post,MoE,native input semantics,CUTLASS,22 fields andasync semantics unchanged from2a5e45a. Complete198-module actual source fixture backend closure and all tests/exporter/checker/PTX inputs exact for24fixture/17diagnostic reuse from2954. Not current whole-entry cold replay,driver allocator/relocation proof,full native/ISA/paper certification.",
+  "current_comparison_base_commit": "2a5e45ac61399ffbafbec713f9efd0ad445091c6",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "2da585854b5588f7e08005e919d0f1d7979b17baf1742e887afd38ff7376583e",
+  "current_source_manifest_sha256": "73f6b5c93f1ad6f0475355cf05081098e4a2c6e3303c91022c443e9a7a12ae97",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2958,
+    "current_Audit_stage": 2961,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -104,5 +104,24 @@
     "same_unified_single_stream_witness": true,
     "legacy_architecture_convergence_certified": false,
     "runtime_or_consistency_fields_changed": false
+  },
+  "native_allocation_views": {
+    "checked": true,
+    "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+    "allocation_table_kernels": [
+      "TwoThreadAdd",
+      "SimpleMegakernel",
+      "Elementwise"
+    ],
+    "configured_state_space_widths_checked": true,
+    "arbitrary_compatible_overlaps_and_physical_aliases": true,
+    "exact_actual_layout_correspondence": true,
+    "zero_length_preserved": true,
+    "original_Pre_unchanged": true,
+    "universal_correctness_and_joint_nonvacuity": true,
+    "independent_Pre_satisfiability": true,
+    "driver_allocator_or_relocation_certified": false,
+    "arbitrary_larger_table_framing_certified": false,
+    "source_record": "References/native-allocation-check.json"
   }
 }

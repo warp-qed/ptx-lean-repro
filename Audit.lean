@@ -22,6 +22,7 @@ import Kernels.ScalarMatmul.Certificate
 import Common.Proof.Correspondence.VectorOrderSpecification
 import Tests.MemoryModel.BarrierExitCount
 import Kernels.SimpleMegakernel.NativeMemoryProof
+import Kernels.SimpleMegakernel.NativeAllocationProof
 import Kernels.MoEPipeline.HistoryNonvacuityProof
 import Kernels.MoEPipeline.HistoryWitnessPayloadProof
 import Common.Proof.Composition.SequentialPersistentPayloadRules

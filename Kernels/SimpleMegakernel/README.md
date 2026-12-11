@@ -16,6 +16,7 @@
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [NativeInputProof.lean](NativeInputProof.lean) | 将三个真实64位 host 指针的字节包连接原参数映像与同一源启动。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 将设备 counter 的四个零初始化字节经原 layout 写入 I，从实际输入推出原 Pre，再复用原正确性和非空洞性；检查状态见 validation.json。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 从 counter/x/y 的三个4字节分配视图及24字节参数视图构造、检查布局；接入实际字节入口、原正确性及同候选非空洞性，另给出独立 Pre 实例。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
@@ -26,7 +27,7 @@
 | [source.json](source.json) | 本目录源程序的结构化资料。 |
 | [CoherenceCorrespondence.lean](CoherenceCorrespondence.lean) | 为本 Kernel 建立当前读源、读值或 coherence 表达的对应，具体量化范围见文件。 |
 
-建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`SourceLaunchProof.lean` 看原结论，再由 `NativeMemoryProof.lean` 看原生输入桥 → 按第 7–9 节回查专用证明。
+建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`SourceLaunchProof.lean` 看原结论，再由 `NativeMemoryProof.lean` 看原生输入桥、`NativeAllocationProof.lean` 看分配表如何构造该入口的布局 → 按第 7–9 节回查专用证明。
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
 
@@ -46,6 +47,8 @@ counter=2、x=1、y=2；两个合法原子顺序都被全称结论覆盖。 数�
 本例对应论文 §4.2 的 simple megakernel，使用本目录的独立 PTX 重建。两个 CTA 各有一个线程，共享 counter、x、y 三个 32 位单元。每个线程原子执行 counter += 1，返回的旧值作为 ticket：ticket=0 时写 x=1，ticket=1 时写 y=2。
 
 Pre 要求 counter 初值为 0、三个单元对齐、互不重叠且地址不溢出，并指定入口参数字节。Post 为 counter=2、x=1、y=2。
+
+`NativeAllocation.regions` 给出任意原参数地址上的三个 global 视图和一个参数视图。`checked_memory_matches` 从原 noWrap/disjoint 推导全部范围、位宽、兼容性检查成功，并证明查表布局与原 `memory p` 逐地址相同；不要求调用者额外提供布局函数。随后 `NativeAllocation.decode` 读取真实 host 指针及 counter 零字节，输出单元仍保留任意初始字节。这不是 CUDA 驱动分配或重定位来源的认证。
 
 ### 程序与固定参数
 
