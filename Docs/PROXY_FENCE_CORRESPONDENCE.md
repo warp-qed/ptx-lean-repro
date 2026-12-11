@@ -80,4 +80,4 @@ generic_tensormap_cause_iff 进一步覆盖最终 cause 的 Observation 前缀�
 
 同一候选的 `CandidateConstraints` 与原 noMixedSizeRace 条件成立时，`stream_published_tensormap_excludes_earlier_source` 排除任何 coherence 早于已发布写入的 rf 来源；`stream_published_tensormap_excludes_initial` 从同一内存法则取得 W0 的顺序并排除初值。结论由原 Causality 得到，没有预设正确 descriptor、重置初始化或先行过滤 cached Oracle 回答。
 
-这些是实际共同模型上的传播和来源排除定理；尚未构造可变 global tensor-map 两阶段程序的完整准入与同候选22项见证。当前 universal entry-only 门限保持，未据此宣称已经支持可变描述符流。原运行定义、指令准入、原 Kernel Pre/Post 和异步协议保持。
+这些传播和来源排除定理保留各自完整前提。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 已构造实际可变 global tensor-map 两阶段程序的全部源/资源准入、同候选22项约束及 Consistent/Complete 联合见证。顺序接纳使用已证明的通用TMA输入来源能力，覆盖参数和普通constant/global描述符；不把某个候选或期望读值作为能力证明。原运行定义、原 Kernel Pre/Post、22项内存保护和异步协议保持；任意候选新鲜度尚未由存在性证书推出。

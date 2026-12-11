@@ -2,6 +2,7 @@ import Kernels.HopperMatmulParam.EntryTensorMapsLoopProof
 import Kernels.HopperMatmulParam.InputReadonlyProof
 import Common.Proof.Execution.State.ExecutionInitialMemory
 import Common.PTX.Composition.Sequential
+import Common.Proof.Composition.SequentialTensorMapSourceRules
 
 namespace HopperMatmulParam
 open PTX.Model
@@ -122,7 +123,7 @@ theorem sequential_protocol_supported
     (p : Params) (profile : MachineProfile) (privateInitial : InitialMemory)
     (a : Matrix 64 (inner p)) (b : Matrix (inner p) 8) (pre : Pre p privateInitial a b) :
     (sequentialStage p profile privateInitial).protocolSupported :=
-  Or.inr (sequential_entry_tensor_map_protocol p profile privateInitial a b pre)
+  (sequentialStage p profile privateInitial).represented_tensor_maps_supported
 
 #print axioms RawExecutionSnapshot.entry_maps
 #print axioms parameter_byte_allocation

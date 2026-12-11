@@ -1,0 +1,24 @@
+// Separate launch: API order does not replace the ranged acquire below.
+.version 9.4
+.target sm_90a
+.address_size 64
+.visible .entry consume_map(.param .u64 descriptor) {
+  .reg .b64 %rd<3>;
+  .reg .pred %p;
+  .shared .align 128 .b8 tile[16];
+  .shared .align 8 .b64 barrier;
+  ld.param.u64 %rd0, [descriptor];
+  fence.proxy.tensormap::generic.acquire.gpu [%rd0], 128;
+  mbarrier.init.shared::cta.b64 [barrier], 1;
+  fence.proxy.async.shared::cta;
+  mbarrier.arrive.expect_tx.shared::cta.b64 _, [barrier], 16;
+  cp.async.bulk.tensor.2d.shared::cta.global.tile.mbarrier::complete_tx::bytes
+    [tile], [%rd0, {0, 0}], [barrier];
+WAIT:
+  mbarrier.try_wait.parity.acquire.cta.shared::cta.b64 %p, [barrier], 0;
+  @!%p bra WAIT;
+  ld.shared.u64 %rd1, [tile];
+  ld.shared.u64 %rd2, [tile+8];
+  mbarrier.inval.shared::cta.b64 [barrier];
+  ret;
+}

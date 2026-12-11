@@ -11,7 +11,7 @@
 ## 实施顺序与验收条件
 
 1. **共同历史的初始化和分配生命周期。** 每个历史事件已保留所属启动的地址映射；分配生命周期、出生初始化及公共图组件见 SEQUENTIAL_INITIALIZATION。源准入已明确所有者、私有/持久生命周期、持久地址身份和真实 Observer 交接；实际 MoE 的九缓冲区 arena、各启动参数区及真实交接已推出全部源准入和统一流 Admitted；真实 allocator / relocation 的原生来源仍待建立。初始化遵循 ISA 的假想 W0，不用普通 store 代替；不能通过加强原 Kernel Pre 掩盖缺口。
-2. **共同历史整合与通用扩展。** 固定布局 MoEPipeline 已在同一共同图完成原 InitialSpec 下的全称正确性、同候选全部22项/Consistent/Complete、逐 Pre 联合非空洞性及原 Pre 可满足性。新增共同图证书、原10 Kernel 及原阶段证书已与当前公共模型整合重验；后续推进真实 allocator/relocation 和其他必要历史。保留原 mixed-size/taint 保护、原 PTX/Pre/Post 与全部异步协议；可变 global tensor-map 在完整协议完成前继续明确拒绝。
+2. **共同历史整合与通用扩展。** 固定布局 MoEPipeline 已在同一共同图完成原 InitialSpec 下的全称正确性、同候选全部22项/Consistent/Complete、逐 Pre 联合非空洞性及原 Pre 可满足性。新增共同图证书、原10 Kernel 及原阶段证书已与当前公共模型整合重验；后续推进真实 allocator/relocation 和其他必要历史。保留原 mixed-size/taint 保护、原 PTX/Pre/Post 与全部异步协议；可变 global-address tensor-map 历史已有实际源/资源准入和同一 Consistent/Complete 联合见证；任意候选新鲜度及其他字段仍待审核。
 3. **论文必要机制的独立语义审核。** mov/store 与 selp 的原始字传递共用复制兼容性检查，按当前源码完成整合验收；保留数据 Oracle 的独立严格检查。继续 cause、race/taint、范围受限发布、访问分解、指令形式、限定符和目标条件的核对。现有局部等价、16位规范化、WGMMA 坐标/相位证明不代替完整机器行为包含关系、producer 布局或真实精度认证。
 4. **原生入口和描述符。** TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul、MoECombine、MoEExperts 与 FlashAttention 已有从实际参数/设备字节推导原 Pre 的闭环；Elementwise 覆盖有限浮点参数和任意长度 X，ScalarMatmul 覆盖运行时 M/N/K、两块行主序输入及 K=0，均保留空数组；MoERouting处理两块分数数组，Ampere处理A行主序/B列主序binary16及K=0；MoECombine处理两块N×H行主序binary32矩阵，MoEExperts处理0/1整数路由与X/W0/W1行主序矩阵，FlashAttention处理实际Scale和Q/K/V并保持原alpha=Scale×log(2)约定。MoE五块外部原生输入和三次host参数已连接原共同SAME22历史，内部不重跑设备输入初始化；其余Kernel、relocation、窗口元数据、constant-bank、任意位重解释、原生tensor-map编码及设备更新的其余字段/完整发布消费协议仍需接入。
 5. **模型可靠后推进证明自动化和成本基准。** 共享引理按实际依赖补充。保留全部异步实现、证明和测试；只因核心错误、必要协议或实际阶段依赖扩充。
@@ -30,10 +30,10 @@
 
 Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，见 [TENSOR_MAP_ARGUMENTS](TENSOR_MAP_ARGUMENTS.md)。其原生 opaque 编码和跨启动可变描述符对应仍属于第4项待完成范围，不能以参数接口替代。
 
-共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。下一步仍需真实更新/读取程序的源准入和同候选22项证据，完成前不解除 entry-only 门限。
+共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。真实更新/读取程序已在同一共同图证明全部22项组件约束及 Complete，见 [TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md)。实际源/资源准入、输入交接和统一 Consistent/Complete 联合非空洞性已连接；接纳采用已证明的任意TMA调用源能力。下一步审核任意候选的新鲜度适用范围，不能从某个合法候选外推。
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已连接 TwoThreadAdd 和 Elementwise 的原生入口：从原 Pre 推导范围/位宽/重叠检查并构造原布局，不再要求调用者直接提供这两个入口的 Layout 函数。其余 Kernel、任意分配表的 frame/重定位传递、真实驱动元数据与跨启动生命周期仍需完成；此项不等于完整原生接口认证。
 
 统一公开入口已在1676模块冻结基线完整返回0。当前1708模块的描述符更新扩展另经完整公理审计及24项实际源回归，尚未整轮冷重放；公共解释器/前端已有扩展，原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
-[global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。下一步连接真实更新/发布/消费历史和同候选22项证据，完成前继续保留可变 global TMA 门限。
+[global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。任意候选新鲜度仍待证明，不额外限定期望Oracle或改变内存保护。

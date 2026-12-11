@@ -87,9 +87,9 @@ theorem SequentialDerivation.correctness_and_nonvacuity
 #print axioms SequentialStage.input_parameter
 #print axioms SequentialStage.input_private
 #print axioms SequentialPlan.tail
-#print axioms SequentialPlan.tensormap_requires_entry_protocol
-#print axioms SequentialPlan.tensormap_execution
-#print axioms SequentialStage.protocol_rejected_of_nonentry
+#print axioms SequentialPlan.tensormap_requires_source_protocol
+#print axioms SequentialPlan.tensormap_source_execution
+#print axioms SequentialStage.protocol_rejected_of_unrepresented_tma_source
 #print axioms SequentialPlan.global_handoff
 #print axioms SequentialDerivation.universal_correctness
 #print axioms SequentialDerivation.nonvacuity

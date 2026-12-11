@@ -3,6 +3,12 @@
   "scope": "Representative classification of existing checked tests; not an exhaustive coverage certificate",
   "entries": [
     {
+      "kind": "Allowed",
+      "source": "Tests/Execution/TensorMapHistory/ConsistencyProof.lean",
+      "theorem": "actual_joint_nonvacuity",
+      "scope": "Actual two-source common producer/consumer history;the SAME full22 witness,SourceAdmitted sevenfields,actual input framing,terminal alignment,universal guarded TMA source capability and Consistent+Complete for arbitrary two64bit inputs. Ordinary descriptor reads retain Oracle/rf/co/proxy constraints. Does not prove arbitrarycandidate freshness,hardware/native opaque encoding or complete papercoverage."
+    },
+    {
       "kind": "Regression",
       "source": "Tests/Frontend/TensorMapReplace.lean",
       "theorem": "hopper_whole_entry_admitted",
@@ -808,6 +814,16 @@
       "ptx": "Tests/Execution/RawFloatMemory/kernel.ptx",
       "syntax": "Tests/Execution/RawFloatMemory/Source.lean",
       "namespace": "PTX.Tests.RawFloatMemorySource"
+    },
+    {
+      "ptx": "Tests/Execution/TensorMapHistory/producer.ptx",
+      "syntax": "Tests/Execution/TensorMapHistory/ProducerSource.lean",
+      "namespace": "PTX.Model.Tests.TensorMapHistory.ProducerSource"
+    },
+    {
+      "ptx": "Tests/Execution/TensorMapHistory/consumer.ptx",
+      "syntax": "Tests/Execution/TensorMapHistory/ConsumerSource.lean",
+      "namespace": "PTX.Model.Tests.TensorMapHistory.ConsumerSource"
     }
   ]
 }

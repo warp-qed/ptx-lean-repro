@@ -28,7 +28,7 @@
 | P1 | 固定布局 MoEPipeline 已在同一共同图完成原始数学输出的全称证明、原全部22项共同关系见证、同一候选 Consistent/Complete、逐 Pre 联合非空洞性及独立 Pre 可满足性。共同历史、原10 Kernel、九个原生输入桥与当前公共模型的整合已通过源码闭包和项目定理公理检查，保留阶段契约证书。MoE的五块外部原生输入与三次实际host参数也已连接同一原共同历史，显式保留Route/E0/E1/Y任意初值，不在内部重新初始化设备输入；IEEE/驱动及物理输出位编码未认证。继续cause、race/taint、proxy、完成与访问分解的剩余独立审核。 |
 | P2 | 核对论文必需指令形式、限定符及目标条件；16位各输入/结果规范化已独立表示并接入，逐操作位位置/移位等策略及编译器行为包含关系仍未建立。 |
 | P3 | native 参数和所给设备输入区域到原 I 已接入；TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul、MoECombine、MoEExperts 和 FlashAttention 已从各自实际参数/设备字节推导原 Pre 并闭环原证书；Elementwise 覆盖有限浮点 X 和 alpha/beta，ScalarMatmul 覆盖运行时 M/N/K、A/B 行主序输入和 K=0，保留空数组及其原对齐/不重叠例外。其余 Kernel 的完整原生入口尚未迁移；generic设备输入窗口已按所给元数据逐线程/字节检查并闭环TwoThreadAdd原规约；继续驱动 relocation、窗口元数据来源、constant-bank、显式 raw 浮点字段说明与真实 host ABI 的对应及任意位重解释。 |
-| P4 | global-address 描述符更新已接入公共 Opcode/step、实际128B弱读写事件与严格Hopper源准入，见 [TENSOR_MAP_UPDATES](TENSOR_MAP_UPDATES.md)。其他字段/目标、原生位编码及实际更新/发布/消费的完整共同历史仍未完成；可变 global TMA 门限保留。 |
+| P4 | global-address 描述符更新已接入公共 Opcode/step、实际128B弱读写事件与严格Hopper源准入，见 [TENSOR_MAP_UPDATES](TENSOR_MAP_UPDATES.md)。其他字段/目标、原生位编码及实际更新/发布/消费历史已证明同一见证的完整22项组件约束与 Complete，见 [TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md)。实际源/资源接纳、输入交接、通用TMA源能力与同一 Consistent/Complete 联合非空洞性已连接。任意候选新鲜度仍未证明；原生编码与其他描述符字段仍待完成。 |
 | P5 | 可靠接口稳定后再推进证明自动化、独立基准和真实证明成本测量；共享引理按具体依赖开发。 |
 
 PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略的差异见 [ISA_MAPPING](ISA_MAPPING.md)。不能通过静默增加更强约束消除差异。作者源码及 81 个具体限定符形式清单未获得，不能因此免除独立覆盖核对。

@@ -120,14 +120,14 @@ Admission:支持形式、目标和协议的明确准入/拒绝
 """.strip().splitlines():
  _key,_value=_line.split(':',1);CORE_ROLES[_key]=_value
 
-CORE_ROLES.update({'SequentialStage':'单次启动输入、原契约计划和共同流控制准入','SequentialTraceCore':'未筛选的逐启动候选、实际输入、全局事件与 API 边','SequentialMemoryAdmission':'资源所有权、私有/持久生命周期及实际 Observer 输入交接准入','ExecutionContext':'单启动和原始共同历史的统一一致性输入域','SequentialMemory':'共同历史的分配身份、存活区间与实际初始化来源','SequentialMemoryGraph':'把分配和初始映像接到原公共图，并显式要求实际访问覆盖'})
+CORE_ROLES.update({'TensorMapSourceProtocol':'公共TMA实际输入来源、合法描述符存储及完整事件构造的源协议；不指定期望map或读值', 'SequentialStage':'单次启动输入、原契约计划和共同流控制准入','SequentialTraceCore':'未筛选的逐启动候选、实际输入、全局事件与 API 边','SequentialMemoryAdmission':'资源所有权、私有/持久生命周期及实际 Observer 输入交接准入','ExecutionContext':'单启动和原始共同历史的统一一致性输入域','SequentialMemory':'共同历史的分配身份、存活区间与实际初始化来源','SequentialMemoryGraph':'把分配和初始映像接到原公共图，并显式要求实际访问覆盖'})
 
 def declaration_examples(path):
  text=path.read_text(encoding='utf-8')
  names=re.findall(r'(?m)^(?:(?:private|protected|noncomputable) +)*(?:def|abbrev|structure|inductive|theorem) +([A-Za-z_][A-Za-z0-9_.]*)',text)
  return '、'.join('`'+n+'`' for n in list(dict.fromkeys(names))[:3]) or '见文件中的命名空间与实例'
 
-PROOF_ROLES = {'SequentialSnapshotEvidenceRules': '从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则', 'SequentialPlainProtocolRules': '保持全部实际内存记录的逐启动协议视图与普通事件性质', 'SequentialProgramIdentityRules': '由真实快照程序点和互异启动归属证明共同程序点唯一性', 'SequentialHistoryOrderRules': '将实际局部程序顺序通过共同索引提升，不从列表先后创造因果边', 'SequentialCompletionOrderRules': '保留实际同启动完成边的两端与严格顺序', 'SequentialCutOrderRules': '为原实际相邻 API 和输出切面边证明严格递增索引度量', 'SequentialIndexOrderRules': '实际快照偏移与事件所属阶段的索引界；不是新增因果规则', 'SequentialPayloadTransferRules': '把每个共同读取还原到实际快照，提升真实本阶段先行写源，保留初始映像待证分支', 'SequentialWriterIntervalRules': '共同事件区间内的真实 store 与快照 store 及分配映射对应', 'SequentialPersistentPayloadRules': '从实际 Observer 导出与输入交接归纳前缀的根 W0 或先行 store 载荷', 'IndependentWriterObservationRules': '从实际候选的逐读证据推出真实 Observer 的初值或实际 store 来源', 'PlainSynchronizationOrderRules': '在实际普通事件范围对完整 base/synchronization/proxy/cause 公式证明递增，不删除未证缺席的完成分支'}
+PROOF_ROLES = {'TensorMapSourceProtocolRules':'从任意成功TMA调用证明参数/普通输入query、128B足迹及合法存储与实际事件来源', 'SequentialTensorMapSourceRules':'把对任意状态和Oracle的公共TMA来源定理接入顺序stage的通用源能力', 'ProxyMeasureRules': '从既有完整 alias/proxy/同步路径推导严格索引度量；不生成新因果边、不添加模型公理', 'SequentialSnapshotEvidenceRules': '从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则', 'SequentialPlainProtocolRules': '保持全部实际内存记录的逐启动协议视图与普通事件性质', 'SequentialProgramIdentityRules': '由真实快照程序点和互异启动归属证明共同程序点唯一性', 'SequentialHistoryOrderRules': '将实际局部程序顺序通过共同索引提升，不从列表先后创造因果边', 'SequentialCompletionOrderRules': '保留实际同启动完成边的两端与严格顺序', 'SequentialCutOrderRules': '为原实际相邻 API 和输出切面边证明严格递增索引度量', 'SequentialIndexOrderRules': '实际快照偏移与事件所属阶段的索引界；不是新增因果规则', 'SequentialPayloadTransferRules': '把每个共同读取还原到实际快照，提升真实本阶段先行写源，保留初始映像待证分支', 'SequentialWriterIntervalRules': '共同事件区间内的真实 store 与快照 store 及分配映射对应', 'SequentialPersistentPayloadRules': '从实际 Observer 导出与输入交接归纳前缀的根 W0 或先行 store 载荷', 'IndependentWriterObservationRules': '从实际候选的逐读证据推出真实 Observer 的初值或实际 store 来源', 'PlainSynchronizationOrderRules': '在实际普通事件范围对完整 base/synchronization/proxy/cause 公式证明递增，不删除未证缺席的完成分支'}
 
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem

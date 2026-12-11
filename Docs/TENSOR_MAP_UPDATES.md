@@ -58,6 +58,6 @@ def TensorMapReplaceData.operation (data : TensorMapReplaceData) (thread : Threa
 
 当前源桥接显式支持 PTX8.3及以后、`sm_90a` 的 global-address 字段。generic、global、shared::cta 三种地址形式接入同一后端；其他字段、rank、ordinal、enum、目标架构及未知限定符明确报错。此边界不表示规范只支持这些形式。
 
-128B符号载荷承载完整类型化 `TensorMap2D`，没有声称重建 CUDA Driver 的原生 opaque 位编码。其他描述符字段/模式、原生编码、实际更新/发布/消费程序的完整共同历史与同候选22项见证仍需完成。顺序流继续受 StreamControlPlan 的 entry-only 条件限制，更新指令不解除该条件。单启动沿用原 [KernelAdmitted](../Common/PTX/Syntax/Admission.lean) 的几何、指令形式与地址窗口检查，以及公共22项约束；它没有单独的 entry-only 门限。真实更新/发布/消费程序的完整证书仍需建立。
+128B符号载荷承载完整类型化 `TensorMap2D`，没有声称重建 CUDA Driver 的原生 opaque 位编码。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 已从两份真实 PTX 和公共 run 构造更新/发布/消费的同一共同历史，并证明一个共同见证满足全部22项 CandidateConstraints 及同一历史 Complete。所有读字节均有实际 W0 或先行写源；mixed-size/taint 保护和非传递 cause 保持。源/资源准入、真实输入交接、终端对齐和通用源能力已连接为同一 Consistent/Complete 联合非空洞性。任意候选新鲜度、其他描述符字段/模式和原生编码仍待完成。顺序流的 StreamControlPlan 采用任意成功公共TMA调用的源协议能力，允许已表示的参数/constant/global来源；该能力由同一解释器的真实 guard 和事件构造推导，不能由一个选定Oracle代替。单启动沿用原 [KernelAdmitted](../Common/PTX/Syntax/Admission.lean) 的几何、指令形式与地址窗口检查，以及公共22项约束；它没有单独的 entry-only 门限。该例已通过最终 Consistent/Complete；它仍不是任意候选新鲜度或硬件证书。
 
 检查范围以 [validation.json](../validation.json) 和源码绑定证据为准。全称 Kernel 证书、组件定理和严格源准入各自说明其范围，不能替代完整论文模型验收。

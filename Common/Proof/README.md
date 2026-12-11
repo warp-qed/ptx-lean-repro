@@ -48,8 +48,10 @@
 | [SequentialProgramPointRules.lean](Composition/SequentialProgramPointRules.lean) | 把同一共同图的无条件程序点唯一性投影到实际子执行；不投影受保护内存法则或假定局部 Consistent | `graph_program_point_at_stage`、`graph_program_points_at_snapshot` |
 | [SequentialSnapshotEvidenceRules.lean](Composition/SequentialSnapshotEvidenceRules.lean) | 从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则 | `graph_event_property`、`graph_plain_of_local_evidence`、`graph_ownership_of_local_evidence` |
 | [SequentialTensorMapPublicationRules.lean](Composition/SequentialTensorMapPublicationRules.lean) | tensor-map：基础性质的通用推导 | `events_proxy_fence_validity`、`stream_tensormap_publication`、`stream_published_tensormap_excludes_earlier_source` |
+| [SequentialTensorMapSourceRules.lean](Composition/SequentialTensorMapSourceRules.lean) | 把对任意状态和Oracle的公共TMA来源定理接入顺序stage的通用源能力 | `tensor_map_source_protocol`、`represented_tensor_maps_supported` |
 | [SequentialTraceBoundaryRules.lean](Composition/SequentialTraceBoundaryRules.lean) | 实际索引到完整启动/候选的来源、相邻 global 输入交接与终端 Observer 对齐 | `SequentialTrace.terminalAligned_of_directHandoffs`、`SequentialHistory.toTrace_terminalAligned`、`SequentialExecution.trace_terminalAligned` |
 | [SequentialWriterIntervalRules.lean](Composition/SequentialWriterIntervalRules.lean) | 共同事件区间内的真实 store 与快照 store 及分配映射对应 | `graph_write_from_snapshot`、`graph_write_in_snapshot`、`no_writes_in_snapshot` |
+| [TensorMapSourceProtocolRules.lean](Composition/TensorMapSourceProtocolRules.lean) | 从任意成功TMA调用证明参数/普通输入query、128B足迹及合法存储与实际事件来源 | `source_error_bind`、`source_throw`、`source_bind_success` |
 
 ## Correspondence
 
@@ -313,6 +315,7 @@
 | [ProxyBasePathRules.lean](Relations/ProxyBasePathRules.lean) | proxy：关系路径、proxy 条件的通用推导 | `genericProxyLeg_base`、`bidirectionalProxyPreservedBase_base`、`proxyPreservedBaseFor_base_of_not_generic` |
 | [ProxyFenceSeparationRules.lean](Relations/ProxyFenceSeparationRules.lean) | proxy：proxy 条件的通用推导 | `proxyFence_event`、`proxy_fence_not_ordinary_release`、`proxy_fence_not_ordinary_acquire` |
 | [ProxyFenceUnifiedFrameRules.lean](Relations/ProxyFenceUnifiedFrameRules.lean) | proxy：未修改部分保持、proxy 条件的通用推导 | `proxyFence_bind_success`、`evalProxyFence_data_provenance`、`evalProxyFence_control_frame` |
+| [ProxyMeasureRules.lean](Relations/ProxyMeasureRules.lean) | 从既有完整 alias/proxy/同步路径推导严格索引度量；不生成新因果边、不添加模型公理 | `generic_proxy_leg_lt`、`source_proxy_bridge_lt`、`destination_proxy_bridge_lt` |
 | [RMWCommunicationRules.lean](Relations/RMWCommunicationRules.lean) | 通信关系的通用推导 | `moral_memory_strength_symm`、`rmw_read_has_write`、`sc_per_location_forbids_two_strong_communications` |
 | [ReadIntervalRules.lean](Relations/ReadIntervalRules.lean) | 读取、读取区间的通用推导 | `read_source_between_writes`、`read_value_between_writes` |
 | [ReadWriteRaceRules.lean](Relations/ReadWriteRaceRules.lean) | race 条件、读取的通用推导 | `readonly_no_race_of_comparable` |

@@ -1,4 +1,5 @@
 import Common.PTX.Composition.SequentialEntryProtocol
+import Common.PTX.Composition.TensorMapSourceProtocol
 
 namespace PTX.Model
 
@@ -31,11 +32,10 @@ noncomputable def SequentialStage.launch (stage : SequentialStage)
     (incoming : InitialMemory) : KernelLaunch :=
   ⟨stage.program,stage.geometry,stage.profile,stage.memory,stage.input incoming⟩
 
-/-- The legacy branch certifies absence of TMA instructions. The second
-branch must classify every complete actual execution for every incoming byte
-map, using this launch's immutable entry image. Mutable global tensor maps
-remain unsupported; an API boundary does not imply cache refresh. Neither
-branch adds a condition to an individual candidate or weakens Consistent. -/
+/-- Programs without TMA need no descriptor source capability. Programs
+using represented TMA prove provenance for EVERY successful common invocation,
+including fixed parameters and ordinary global/constant storage. Neither
+branch asserts descriptor freshness or replaces any of the22 constraints. -/
 def SequentialStage.noTensorMapTransfers (stage : SequentialStage) : Prop :=
   ∀ instruction ∈ stage.program, match instruction.opcode with
     | .tma2D _=>False
@@ -45,8 +45,18 @@ def SequentialStage.entryTensorMapProtocol (stage : SequentialStage) : Prop :=
   ∀ incoming,∀ e : ExecutionCandidate (stage.launch incoming),
     e.Complete → e.ImmutableEntryTensorMaps
 
+/-- Universal operational source capability, not a filter selecting one
+successful Oracle. Source/target form admission and all common consistency
+constraints remain independent. The immutable-entry property above is a
+stronger optional application theorem, not the global capability boundary. -/
+def SequentialStage.tensorMapSourceProtocol (stage : SequentialStage) : Prop :=
+  ∀ instruction∈stage.program,∀ spec : Tma2DInstruction,instruction.opcode=.tma2D spec →
+    ∀ (s next : MachineState) (thread : ThreadCoord stage.geometry) (oracle : Oracle),
+      s.evalTma2D stage.geometry thread stage.memory oracle spec=.ok next →
+      s.TmaSourceProvenance next stage.geometry thread stage.memory oracle spec
+
 def SequentialStage.protocolSupported (stage : SequentialStage) : Prop :=
-  stage.noTensorMapTransfers ∨ stage.entryTensorMapProtocol
+  stage.noTensorMapTransfers ∨ stage.tensorMapSourceProtocol
 
 /-- The source/control conditions do not require different kernels to use
 the same local allocation numbering. Resource-aware admission supplies the
@@ -57,10 +67,10 @@ def StreamControlPlan (stages : List SequentialStage) : Prop :=
   ∀ first∈stages,∀ second∈stages,
     first.geometry.launch.device=second.geometry.launch.device
 
-theorem StreamControlPlan.tensormap_requires_entry_protocol {stages : List SequentialStage}
+theorem StreamControlPlan.tensormap_requires_source_protocol {stages : List SequentialStage}
     (plan : StreamControlPlan stages) (stage : SequentialStage) (member : stage∈stages)
     (instruction : Instruction) (hin : instruction∈stage.program) (spec : Tma2DInstruction)
-    (opcode : instruction.opcode=.tma2D spec) : stage.entryTensorMapProtocol := by
+    (opcode : instruction.opcode=.tma2D spec) : stage.tensorMapSourceProtocol := by
   rcases plan.2.1 stage member with absent | supported
   · have impossible:=absent instruction hin
     simpa only [opcode] using impossible
@@ -110,40 +120,41 @@ theorem SequentialPlan.tail {stage : SequentialStage} {rest : List SequentialSta
   · intro a ha b hb
     exact plan.2.2 a (List.mem_cons_of_mem stage ha) b (List.mem_cons_of_mem stage hb)
 
-/-- A stream containing a TMA instruction must supply the universal
-immutable-entry protocol. Merely choosing a particular successful execution
-cannot establish support for a global descriptor handoff. -/
-theorem SequentialPlan.tensormap_requires_entry_protocol {stages : List SequentialStage}
-    (plan : SequentialPlan stages) (stage : SequentialStage) (member : stage ∈ stages)
-    (instruction : Instruction) (hin : instruction ∈ stage.program) (spec : Tma2DInstruction)
-    (opcode : instruction.opcode=.tma2D spec) : stage.entryTensorMapProtocol := by
+/-- Any stage containing TMA retains a universal proof about actual common
+source guards; a selected successful candidate is insufficient. -/
+theorem SequentialPlan.tensormap_requires_source_protocol {stages : List SequentialStage}
+    (plan : SequentialPlan stages) (stage : SequentialStage) (member : stage∈stages)
+    (instruction : Instruction) (hin : instruction∈stage.program) (spec : Tma2DInstruction)
+    (opcode : instruction.opcode=.tma2D spec) : stage.tensorMapSourceProtocol := by
   rcases plan.2.1 stage member with absent | supported
   · have impossible:=absent instruction hin
     simpa only [opcode] using impossible
   · exact supported
 
-theorem SequentialPlan.tensormap_execution {stages : List SequentialStage}
-    (plan : SequentialPlan stages) (stage : SequentialStage) (member : stage ∈ stages)
-    (instruction : Instruction) (hin : instruction ∈ stage.program) (spec : Tma2DInstruction)
-    (opcode : instruction.opcode=.tma2D spec) (incoming : InitialMemory)
-    (e : ExecutionCandidate (stage.launch incoming)) (complete : e.Complete) :
-    e.ImmutableEntryTensorMaps :=
-  plan.tensormap_requires_entry_protocol stage member instruction hin spec opcode incoming e complete
+theorem SequentialPlan.tensormap_source_execution {stages : List SequentialStage}
+    (plan : SequentialPlan stages) (stage : SequentialStage) (member : stage∈stages)
+    (instruction : Instruction) (hin : instruction∈stage.program) (spec : Tma2DInstruction)
+    (opcode : instruction.opcode=.tma2D spec) (s next : MachineState)
+    (thread : ThreadCoord stage.geometry) (oracle : Oracle)
+    (success : s.evalTma2D stage.geometry thread stage.memory oracle spec=.ok next) :
+    s.TmaSourceProvenance next stage.geometry thread stage.memory oracle spec :=
+  plan.tensormap_requires_source_protocol stage member instruction hin spec opcode
+    instruction hin spec opcode s next thread oracle success
 
-/-- A real complete execution outside the immutable-entry protocol is
-enough to reject the stage. It cannot be hidden by selecting some other
-execution or by relying on the generic API boundary. -/
-theorem SequentialStage.protocol_rejected_of_nonentry
+/-- Unsupported source storage cannot pass through a claimed successful
+common invocation. This concerns actual source guards, not immutable versus
+mutable storage and not an assumption about an expected map. -/
+theorem SequentialStage.protocol_rejected_of_unrepresented_tma_source
     (stage : SequentialStage) (instruction : Instruction) (member : instruction∈stage.program)
     (spec : Tma2DInstruction) (opcode : instruction.opcode=.tma2D spec)
-    (incoming : InitialMemory) (e : ExecutionCandidate (stage.launch incoming))
-    (complete : e.Complete) (nonentry : ¬e.ImmutableEntryTensorMaps) :
+    (s next : MachineState) (thread : ThreadCoord stage.geometry) (oracle : Oracle)
+    (success : s.evalTma2D stage.geometry thread stage.memory oracle spec=.ok next)
+    (unrepresented : ¬s.TmaSourceProvenance next stage.geometry thread stage.memory oracle spec) :
     ¬stage.protocolSupported := by
-  intro supported
-  rcases supported with absent | entry
+  rintro (absent | source)
   · have impossible:=absent instruction member
     simpa only [opcode] using impossible
-  · exact nonentry (entry incoming e complete)
+  · exact unrepresented (source instruction member spec opcode s next thread oracle success)
 
 theorem SequentialPlan.global_handoff {first second : SequentialStage}
     {rest : List SequentialStage} (plan : SequentialPlan (first::second::rest))

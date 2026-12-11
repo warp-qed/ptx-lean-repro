@@ -5,8 +5,8 @@
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "current_kernel_certificates_pending": false,
-  "whole_project_revalidation_pending": false,
-  "current_tree_revalidation_pending": false,
+  "whole_project_revalidation_pending": true,
+  "current_tree_revalidation_pending": true,
   "unified_kernel_certificates": {
     "TwoThreadAdd": {
       "model": "Kernels/TwoThreadAdd/Kernel.lean",

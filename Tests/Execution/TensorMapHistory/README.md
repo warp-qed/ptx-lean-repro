@@ -1,0 +1,62 @@
+# 可变 tensor-map 的实际生产与消费
+
+本目录保存一条跨启动描述符链所需的真实 PTX 与证明。生产者读取 host 传入的描述符地址和新 tensor 地址，执行整个128B对象的 `tensormap.replace.tile.global_address`，随后执行 generic→tensormap release。消费者在另一启动中读取固定参数，执行覆盖128B的 acquire，初始化本 CTA 的 mbarrier，并经 shared async proxy fence 发起2D TMA，等待16B传输完成后读取两个64位字，最终使 barrier 无效并退出。
+
+这条执行使用同一公共模型：两个任意64位输入字对应的实际历史、同一个 rf/co/同步匹配、完整22项 `CandidateConstraints`、七项资源与输入源接纳、终端对齐以及同一历史的 `Consistent ∧ Complete` 已连接。具体通过范围以源码绑定检查记录为准。它是这份程序的联合非空洞性证书，不是任意候选 Oracle 都读取新描述符的全称正确性定理。没有向原 Kernel Pre 添加 Oracle、race/taint guard 或期望输出条件。
+
+stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通存储两条实际读取路径、query变化、完整128B访问、64B对齐、允许的描述符存储及真实事件来源。普通 global 描述符仍由 Oracle 回答，再由同一22项关系及 proxy/完成规则约束；API 边界不自动刷新 tensormap。输入源能力不把某个程序的预期新鲜度当作普遍接纳条件。
+
+| 文件 | 内容 |
+| --- | --- |
+| `producer.ptx`、`consumer.ptx` | 两个不同启动的实际程序；参数符号表示地址槽，运行时直接读取固定 host 字节。 |
+| `ProducerSource.lean`、`ConsumerSource.lean` | 固定 parser 导出的完整源码 AST 与源文件哈希。 |
+| `Model.lean` | 同一公共 Opcode 构造的程序、单线程启动、参数、互不重叠的分配和候选 Oracle。Oracle 定义只是提出一种执行，不是接受条件。 |
+| `SourceProof.lean` | 完整模块解码结果与实际公共程序相等，及公共指令接纳。 |
+| `ParameterProof.lean` | 参数原始字节、解码结果、地址有效性和零 Oracle 查询。 |
+| `AccessProof.lean` | 描述符、共享字及 mbarrier 的完整足迹、分配与不同对齐要求。 |
+| `ProducerProof.lean` | 两次实际参数加载、128B非原子更新、实际 release 和退出。 |
+| `ConsumerControlProof.lean` | 参数加载、范围 acquire、barrier 初始化、async fence 和16B期待计数。 |
+| `ConsumerDataProof.lean` | TMA 的独立描述符读取与两个数据读取/共享写入事件。 |
+| `ConsumerFinishProof.lean` | 实际等待、共享加载与 barrier 失效。 |
+| `ExecutionProof.lean` | 从实际公共 run 逐步连接到退出、两个结果寄存器和查询计数。 |
+| `ControlInventoryProof.lean` | 由整个共同事件图证明恰有五个 mbarrier 控制记录，观察事件不会伪造控制记录。 |
+| `ControlEventProof.lean` | 五个实际控制事件的源身份及同一共享对象的物理分配。 |
+| `ControlProtocolProof.lean` | 对该实际共同图证明完整 MBarrierProtocol，包括生命周期、等待、token 来源和阶段复用条件；base 序列化由 BaseOrderProof 单独证明。 |
+| `MemoryPlanProof.lean` | 持久/私有分配、原始 W0 与按启动生效的映射；证明不同启动的私有存储不能混用。 |
+| `WitnessProof.lean` | 对共同图选择一个 rf/co/同步匹配见证，并逐项建立其证据；见证定义不等于22项约束通过。 |
+| `EventProof.lean` | 由实际 run 推出的事件正规形与每个启动的共同图查询。 |
+| `LayoutProof.lean` | 每个历史事件的原启动地址图及其公共分配映射；描述符128字节保持物理身份。 |
+| `PublicationEventProof.lean` | 更新、release/acquire、实际启动边界与异步描述符代理的真实身份。 |
+| `PublicationBaseProof.lean` | 从原始公共 base 规则连接 release→API→acquire→实际异步读取。 |
+| `PublicationProof.lean` | 在公共最终 cause 中逐字节连接128B描述符的实际发布路径；不把该路径直接冒充完整一致性或无条件新鲜度证明。 |
+| `HistoryProof.lean` | 提出两个实际执行的共同历史候选，连接真实观察交接、Complete 与相邻启动 API 边；22项总证明见 ComponentProof，最终接纳见 ConsistencyProof。 |
+| `HistoryDomainProof.lean` | 后续共同历史所需的160个实际全局观察站点，证明覆盖全部已分配全局字节且不重复；不是新的 Observer 语义或一致性见证。 |
+| `CandidateProof.lean` | 公共 ExecutionCandidate 的每个已启动线程均已退出；完整 Consistent 由后续 ConsistencyProof 组装。 |
+
+| `ProjectionProof.lean` | 对原事件列表的通用 getter 正规形；保留全部 Observer 和原事件编号。 |
+| `AsyncIssueProof.lean`、`AsyncIdentityProof.lean` | 证明实际两个 issue 及其数据/描述符代理身份，不混淆 mbarrier 完成与 bulk group。 |
+| `BulkCompletionProof.lean`、`CopyMBarrierProof.lean` | 实际 complete-tx、作用域、成功等待与完整完成协议；未使用的 copy-mbarrier 分支从真实事件库存排除。 |
+| `IdentityProof.lean`、`OwnershipProof.lean` | 原程序点与异步 slot 不重复、事件参与者正确、真实执行无 fault。 |
+| `VocabularyProof.lean`、`InactiveProtocolProof.lean` | 根据实际程序证明未使用的 collective/placement getter 不存在，并在保留所有内存事件的逐启动视图中满足对应协议。 |
+| `OrderInventoryProof.lean`、`EventOrdinalProof.lean` | 程序点、异步效果、边界和 Observer 的真实位置，用作已有关系的严格度量；不以列表先后生成语义边。 |
+| `ReleaseInventoryProof.lean` | 内存操作没有 release facet，且不存在普通 fence；真实 mbarrier release 保留。 |
+| `BaseOrderProof.lean`、`CauseOrderProof.lean` | 完整公共 base、API/输出交接、所有适用最终 cause 分支的顺序性质，以及同一 mbarrier 生命周期与 base 的兼容性。 |
+| `WriteInventoryProof.lean`、`WriteBytesProof.lean` | 恰有三个实际写入足迹；证明每个物理字节最多一个实际写事件，128B descriptor 更新保留非原子读写语义。 |
+| `ReadInventoryProof.lean`、`ReadAddressProof.lean` | 每次实际读取的足迹、物理身份、固定参数的私有启动 W0 和 tensor 的持久 W0。 |
+| `PayloadSourceProof.lean`、`ReadSourceFactProof.lean`、`ReadPayloadProof.lean` | 给出每个实际读字节的初始源或先前写源，覆盖两个完整 Observer 域。 |
+| `AssemblyProof.lean` | 在同一个见证下组装所有非 memory 字段，明确显示 memory 仍须提供证明。 |
+| `ComponentProof.lean` | 接入完整 memory 证明，消去上行剩余前提，得到完整 CandidateConstraints 与 ComponentConsistent+Complete 的联合非空洞性；最终 stream 接纳由 ConsistencyProof 单独组装。 |
+
+| `ResourceLayoutProof.lean` | 实际两个快照、完整存储类、分配映射恒等与每个实际访问的覆盖。 |
+| `ResourceOwnerProof.lean` | 真实参数/CTA/持久对象的所有者及别名相容性，不以数值地址混合不同启动的私有存储。 |
+| `ResourceAdmissionProof.lean` | 私有/持久出生与存活、持久地址身份、真实 Observer 输入交接、全部七项 SourceAdmitted、终端对齐和逐快照准入。 |
+| `TensorMapInputSourceProof.lean` | 实际消费者使用普通可变 descriptor，且不属于更强的 immutable-entry 属性。 |
+| `ConsistencyProof.lean` | 将通用TMA源能力、资源/输入准入、同一22项见证和 Complete 连接为完整 Consistent/Complete 联合非空洞性。 |
+
+公共 `Common/Proof/Relations/ProxyMeasureRules.lean` 只提供适用于任意事件图的 proxy 路径严格度量引理；本目录专用的源程序、地址、见证和 payload 证明全部留在本目录。
+
+阅读顺序：PTX → Model → SourceProof → ProducerProof/ConsumerControlProof/ConsumerDataProof → ExecutionProof → CandidateProof → History/Witness → Base/Cause/ReadPayload → ComponentProof → ResourceAdmission/ConsistencyProof。所有 Lean 检查仅在项目隔离环境运行；具体成功范围以实际检查回执为准。
+
+规范依据为固定 [PTX ISA9.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)：§9.7.10.29（弱整对象更新）、§9.7.15.4（定向 proxy fence）、§9.7.15.16（mbarrier 生命周期）及2D TMA指令章节。符号 tensor-map 字节沿用论文数学表示，不宣称对应未公开的驱动二进制编码。
+
+通用TMA源协议及其任意调用证明分别见 Common/PTX/Composition/TensorMapSourceProtocol.lean 和 Common/Proof/Composition/TensorMapSourceProtocolRules.lean；SequentialTensorMapSourceRules 将其接到 stage 能力。它们不选择描述符值、rf/co 或 Post。

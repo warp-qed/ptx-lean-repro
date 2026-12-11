@@ -1,3 +1,4 @@
+import Tests.Execution.TensorMapHistory.ConsistencyProof
 import Tests.Frontend.TensorMapReplace
 import Tests.Frontend.NativeAllocations
 import Tests.MemoryModel.AccessCoalescing

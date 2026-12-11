@@ -67,14 +67,14 @@ barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视�
 
 ## 准入、已验闭环及剩余范围
 
-流准入要求：启动编号互异、同设备、每阶段原能力检查、通用 immutable-entry TMA 协议、实际资源准入和终端对齐。`ComponentConsistent` 仅表示同一个关系/协议见证满足 22 项；最终 `Consistent` 还必须证明源与资源准入。
+流准入要求：启动编号互异、同设备、每阶段原能力检查、通用 TMA 实际输入来源协议、实际资源准入和终端对齐。`ComponentConsistent` 仅表示同一个关系/协议见证满足 22 项；最终 `Consistent` 还必须证明源与资源准入。
 
 仍需完成：
 
 1. 从实际 allocator / relocation / 状态空间资料生成并证明共同分配表及资源义务，不能把调用者给出的映射本身当作已认证来源。
 2. 对真实多启动程序，源准入和共同地址性质应从实际程序推导；固定布局 MoE 已从原 Pre 构造同一共同关系见证并证明全部22项、Complete 与原 FinalSpec。其他历史和真实原生来源仍须各自完成，不能从 MoE 的具体布局外推。
 3. 保留原 noMixedSizeRace 和 taint 保护，不能从全图受保护公理直接无条件投影出局部公理，不能向原 Pre 增加保护结论。
-4. 原生可变 global tensor-map 编码/更新/缓存历史完成前继续明确拒绝；不能用一个碰巧成功的 Oracle 绕过通用协议检查。
+4. 可变 global tensor-map 的已表示 global-address 更新/发布/消费历史已接入完整源准入及同一 Consistent/Complete；原生opaque编码、其余字段与任意候选新鲜度仍未完成。TMA源能力量化任意实际成功调用，不能用一个碰巧成功的Oracle替代。
 
 实际 MoE 的阶段契约组合保持。其 [HistoryResourceAdmissionProof](../Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean) 已从三个真实阶段、原 arena 和实际 DirectHandoffs 推导全部七项 SourceAdmitted，并结合原 Config.Valid 得到 ExecutionContext.Admitted；证明不使用局部 Consistent、正确 Oracle 或新增 Kernel Pre。[HistoryObservationProof](../Kernels/MoEPipeline/HistoryObservationProof.lean) 将统一流输出逐 arena 字节对应到真实终端映像，保留原 FinalSpec。
 
@@ -90,4 +90,4 @@ barrier、shuffle、MMA、ldmatrix、WGMMA 采用每个实际启动的协议视�
 
 实际构造由 [HistoryCandidateProof](../Kernels/MoEPipeline/HistoryCandidateProof.lean) 复用三个 Kernel 的真实候选；共同程序点、po/completion、API/output-cut 与完整 proxy/cause 的顺序另行证明。所有读取经实际分配图映射；[HistoryWitnessPayloadProof](../Kernels/MoEPipeline/HistoryWitnessPayloadProof.lean) 从真实 Observer 交接归纳每个前缀的根 W0/先行 store 来源，保留较早 Observer 对未来输出的初值读取。[HistoryWitnessProtocolsProof](../Kernels/MoEPipeline/HistoryWitnessProtocolsProof.lean) 组装全部原协议字段，最终同一个 trace 同时满足 Consistent 与 Complete。构造侧局部候选证据不加入原 Pre，也不筛选全称定理的任意 raw trace。
 
-[跨启动 tensor-map 发布](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已接入实际 trace.apiSW、共同 base/cause、独立启动环境和原有 guard；同一候选内存法则排除已发布写入以前的来源。完整 cause 的必要 acquire 范围由实际运行来源推出，不依赖 entry-only 准入。可变 global 描述符流的实际两阶段准入和联合见证仍待完成，现有限制保持。
+[跨启动 tensor-map 发布](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已接入实际 trace.apiSW、共同 base/cause、独立启动环境和原有 guard；同一候选内存法则排除已发布写入以前的来源。完整 cause 的必要 acquire 范围由实际运行来源推出，不依赖 entry-only 准入。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 的实际两阶段源/资源准入及同一22项 Consistent/Complete 联合见证已完成。其普通描述符仍使用Oracle和原内存法则，不据一个存在性证书宣称任意候选的新鲜度。

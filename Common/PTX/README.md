@@ -80,6 +80,7 @@
 | [SequentialTraceGraph.lean](Composition/SequentialTraceGraph.lean) | 顺序历史到公共事件图/字节图的连接 | `firstLayout`、`eventContexts`、`graph` |
 | [SequentialTraceIndexRules.lean](Composition/SequentialTraceIndexRules.lean) | 历史事件的共享编号与反向查找 | `locate_eventIndex`、`locate_injective`、`locate_at_stage` |
 | [SequentialTraceRules.lean](Composition/SequentialTraceRules.lean) | 历史事件和各启动来源之间的基础性质 | `SequentialSnapshot.locations_events`、`SequentialSnapshot.locations_length`、`SequentialLocatedEvent.afterStage_event` |
+| [TensorMapSourceProtocol.lean](Composition/TensorMapSourceProtocol.lean) | 公共TMA实际输入来源、合法描述符存储及完整事件构造的源协议；不指定期望map或读值 | `TensorMapSourceSpace`、`MachineState.TensorMapInputSource`、`MachineState.TmaSourceProvenance` |
 
 ## Events
 

@@ -70,8 +70,9 @@ noncomputable def observe : ExecutionContext → InitialMemory
 
 /-- Existing capability checks remain exact on single launches. Streams
 add only actual stream-plan/resource admission and check every member's
-original capability boundary. The immutable-entry TMA gate remains universal
-through StreamControlPlan;one selected successful Oracle cannot bypass it. -/
+original capability boundary. The TMA source capability remains universal
+through StreamControlPlan;one selected successful Oracle cannot bypass it.
+Ordinary descriptors retain the same rf/co/proxy and completion constraints. -/
 def Admitted : ExecutionContext → Prop
   | .single (kernel:=kernel) _=>KernelAdmitted kernel
   | .stream (stages:=stages) trace memory=>
