@@ -43,7 +43,11 @@
         "Kernels.HopperMatmulParam.TensorMapArgumentsProof",
         "Kernels.FlashAttention.NativeCertificate",
         "Kernels.MoEPipeline.NativeCertificate",
+        "Kernels.MoEPipeline.NativeAllocationProof",
         "Kernels.MoEExperts.NativeCertificate",
+        "Kernels.MoEExperts.NativeAllocationProof",
+        "Kernels.MoECombine.NativeAllocationProof",
+        "Kernels.MoERouting.NativeAllocationProof",
         "Kernels.MoECombine.NativeCertificate",
         "Common.Proof.Correspondence.LdMatrixSpecification",
         "Common.Proof.Correspondence.MmaFragmentSpecification",
@@ -51,6 +55,7 @@
         "Kernels.AmpereTiledMatmul.NativeCertificate",
         "Kernels.MoERouting.NativeCertificate",
         "Kernels.ScalarMatmul.Certificate",
+        "Kernels.ScalarMatmul.NativeAllocationProof",
         "Common.Proof.Correspondence.VectorOrderSpecification",
         "Tests.MemoryModel.BarrierExitCount",
         "Kernels.SimpleMegakernel.NativeMemoryProof",
@@ -1679,7 +1684,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "8b4a839fcb1d3c1f9c1fe72faffc17f3da221868bbc5297e67a33f47ace850f1",
+      "source_sha256": "cb073532a8fa90904a0c42fd0b3718264f59e50b36ca6e1321ee83002ffde2ee",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -15838,6 +15843,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoECombine.NativeAllocationProof",
+      "path": "Kernels/MoECombine/NativeAllocationProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.ArenaNativeAllocationRules",
+        "Kernels.MoECombine.NativeCertificate"
+      ],
+      "source_sha256": "119ab4ccb5e9e62247f2ce160c6336071512092f01189565761328f0d4ee8674",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoECombine.NativeCertificate",
       "path": "Kernels/MoECombine/NativeCertificate.lean",
       "imports": [
@@ -16555,6 +16571,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEExperts.NativeAllocationProof",
+      "path": "Kernels/MoEExperts/NativeAllocationProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.ArenaNativeAllocationRules",
+        "Kernels.MoEExperts.NativeCertificate"
+      ],
+      "source_sha256": "bf2f736b44ebf5b675493903c1eda8147311f04d5ab2332bc26c35b2cb8a7c8d",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEExperts.NativeBuffersProof",
       "path": "Kernels/MoEExperts/NativeBuffersProof.lean",
       "imports": [
@@ -17071,6 +17098,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.ArenaNativeAllocationRules",
+      "path": "Kernels/MoEPipeline/ArenaNativeAllocationRules.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.MoEPipeline.Arena"
+      ],
+      "source_sha256": "d3cbae634babdacc5bf3b48038e1ea2999e2cf32a31507524402f5f2ded0ab75",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.ArenaObservationProof",
       "path": "Kernels/MoEPipeline/ArenaObservationProof.lean",
       "imports": [
@@ -17501,6 +17539,19 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoEPipeline.NativeAllocationProof",
+      "path": "Kernels/MoEPipeline/NativeAllocationProof.lean",
+      "imports": [
+        "Kernels.MoERouting.NativeAllocationProof",
+        "Kernels.MoEExperts.NativeAllocationProof",
+        "Kernels.MoECombine.NativeAllocationProof",
+        "Kernels.MoEPipeline.NativeCertificate"
+      ],
+      "source_sha256": "6595629b7ff9e49f7a183069c3b14f6ba8a38253aac9ce328da2e2f733238b8d",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoEPipeline.NativeBuffersProof",
       "path": "Kernels/MoEPipeline/NativeBuffersProof.lean",
       "imports": [
@@ -17778,6 +17829,17 @@
         "Kernels.MoERouting.Ptx"
       ],
       "source_sha256": "fff4f3cc45dc33e9245125a64c02d830e63261189e3000d3a691980b878c97d5",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoERouting.NativeAllocationProof",
+      "path": "Kernels/MoERouting/NativeAllocationProof.lean",
+      "imports": [
+        "Kernels.MoEPipeline.ArenaNativeAllocationRules",
+        "Kernels.MoERouting.NativeCertificate"
+      ],
+      "source_sha256": "6d8e426d67a3f56a2422ce031ad00959848b0c7afdbf84b2731e5f07dbf16d8c",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -18095,6 +18157,17 @@
         "Kernels.ScalarMatmul.SourceProof"
       ],
       "source_sha256": "812b1a0067a793ed4f537e583e6e9e6564c829c7807ec9bb478a2c604a308204",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeAllocationProof",
+      "path": "Kernels/ScalarMatmul/NativeAllocationProof.lean",
+      "imports": [
+        "Frontend.NativeAllocationRules",
+        "Kernels.ScalarMatmul.NativeMemoryProof"
+      ],
+      "source_sha256": "e17887d3ede33f414477c9f875cd7b719e85982d1fbe924e37ecbb381e82b9c1",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

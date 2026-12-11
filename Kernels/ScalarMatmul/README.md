@@ -18,6 +18,7 @@
 | [NativeInputProof.lean](NativeInputProof.lean) | 将三个指针和 M/N/K 的36字节 host 参数接到原固定参数映像和源码启动。 |
 | [NativeMatrixProof.lean](NativeMatrixProof.lean) | 将实际连续浮点数组的字节次序对应到原行主序 matrixByte 规约，覆盖零维度。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | A/B 设备输入初始化、原 Pre 推导、原正确性与联合非空洞性，以及正常/K=0 的独立原生 Pre 实例。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 动态 A/B/C 分配视图和40字节参数区的检查与原布局对应；真实ABI为36字节，保留空矩阵、K=0及独立Pre实例。 |
 | [SourceProof.lean](SourceProof.lean) | 建立源 PTX 解码与本目录公共 Program 的对应，具体附加结论见源码。 |
 | [SourceLaunchProof.lean](SourceLaunchProof.lean) | 连接源模块解码、启动元数据和本 Kernel 的实际启动。 |
 | [ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) | 证明实际源模块及指令通过公共支持范围检查。 |

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
-  "scope": "Current1813-module full project axiom Audit with exact-source positive artifact reuse. SimpleMegakernel checked finite allocation-table entry compiled at2960 and included in Audit2961: actual three4B global views and24B immutable parameter view equal original layout for arbitrary original noWrap/disjoint addresses. Actual native host/counter input bytes imply original Pre;universal Post and per-Pre SAME-candidate Consistent+Complete reused;PreSAT proved independently of final correctness/nonvacuity. No other Lean source changes except Audit import:common runtime,Frontend,original Kernel PTX/Pre/Post,MoE,native input semantics,CUTLASS,22 fields andasync semantics unchanged from2a5e45a. Complete198-module actual source fixture backend closure and all tests/exporter/checker/PTX inputs exact for24fixture/17diagnostic reuse from2954. Not current whole-entry cold replay,driver allocator/relocation proof,full native/ISA/paper certification.",
+  "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
+  "scope": "Current1819-module full project axiom Audit with exact-source positive artifact reuse. New actual checked allocation-table entries:dynamic ScalarMatmul including empty M/N buffers and K=0 with original alignment/disjointness exceptions;MoERouting,MoEExperts,MoECombine with their original nine-buffer arena and private parameter storage;actual MoE external initialization and three host-parameter launches linked to the SAME22 shared history. Original universal Post,per-Pre SAME-candidate Consistent+Complete and independent PreSAT retained. All old Lean source bytes except aggregate Audit imports unchanged from9d1224f:runtime,Frontend,original Kernel PTX/Pre/Post,MoE stage/history definitions,CUTLASS,22 fields and async semantics unchanged. Seven standalone Kernel allocation bridges plus one MoE composition;no driver allocator/relocation or arbitrary larger-table framing certification. Source fixtures24/checker diagnostics17 reused only after complete198-module backend closure and all actual tests/exporter/checker/PTX inputs exact comparison. Not current whole-entry cold replay or full native/ISA/paper certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1813,
-    "project_theorems_axiom_audited": 34355,
+    "project_modules": 1819,
+    "project_theorems_axiom_audited": 34438,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1812,
+    "verified_exact_source_modules_reused": 1818,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -77,7 +77,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
-    "Audit.lean": "8b4a839fcb1d3c1f9c1fe72faffc17f3da221868bbc5297e67a33f47ace850f1",
+    "Audit.lean": "cb073532a8fa90904a0c42fd0b3718264f59e50b36ca6e1321ee83002ffde2ee",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -245,6 +245,7 @@
     "Kernels/MoEExperts/DotHistoryProof.lean": "6542769708e8d0ff178c739f5c72c04c27fb67ec3a4301f4f7c41c599f3d8907",
     "Kernels/MoEExperts/OutputValueProof.lean": "c4d79043c251a39ce186e4ccf019491d9fa309f5499212c3ac68f5197ffaf129",
     "Kernels/MoEExperts/FinalEventsProof.lean": "3de79bcc6fa3ac142c5fdbbc393640b0a3a88ce3db5359a967d084da1309a2bb",
+    "Kernels/MoEExperts/NativeAllocationProof.lean": "bf2f736b44ebf5b675493903c1eda8147311f04d5ab2332bc26c35b2cb8a7c8d",
     "Kernels/MoEExperts/OutputPrefixProof.lean": "cb85b8ca694ff7850348bd05c7137bdfe8288f13bb6d5ad36fca11c07c41f4bc",
     "Kernels/MoEExperts/FrameProof.lean": "f11b7778f88fd9a8106d1542125d7e24b5d719673cf6b9b392b72379161ea8e2",
     "Kernels/MoEExperts/RouteHeaderProof.lean": "55aee8ad8de4c251d48799afb6f234b18cd7a70e99b8e7122c823dd456cbd3d6",
@@ -1160,6 +1161,7 @@
     "Kernels/MoEPipeline/HistoryObserverValueProof.lean": "0ef83f4bf7bb18b2f4010d688f9a92666561a7126129af4ee4e33ac4ea18a8c5",
     "Kernels/MoEPipeline/HistoryWitnessPayloadProof.lean": "cbd5d7e0af7e40822972bd83b2ca90d1952d5e6ab6ad21334d0fd63a5fa8245f",
     "Kernels/MoEPipeline/StageBindingsProof.lean": "fc42325ef6cc2eafb1008ac1bbeeed595db9284fd54e85d3160a495163795c4f",
+    "Kernels/MoEPipeline/ArenaNativeAllocationRules.lean": "d3cbae634babdacc5bf3b48038e1ea2999e2cf32a31507524402f5f2ded0ab75",
     "Kernels/MoEPipeline/ArenaObservationProof.lean": "6439f96765bdf7d37cfd1d6730d120c379b018b9fbb996de543151467027b080",
     "Kernels/MoEPipeline/ExpertsContractProof.lean": "2b4223919b1d156b41e2c0fe331fce0f0421d4ff896c05de834cf9faf747e9a3",
     "Kernels/MoEPipeline/Proof.lean": "dd7a6bb066fe9b735f68296b15aad7d842388a0f57d8d75edc70dd2fb7ef581c",
@@ -1179,6 +1181,7 @@
     "Kernels/MoEPipeline/HistoryWitnessProtocolsProof.lean": "c4ec9d825f68fbc37278dc2aed03ea9128dbb37dcd89d09c25a5a1ef491a4b6f",
     "Kernels/MoEPipeline/RoutingPreProof.lean": "7603b00245b4313dbc3985eb5b46dae224018473e66a0c44a404e5148699c7f0",
     "Kernels/MoEPipeline/HistoryResourceAdmissionProof.lean": "b13b78b9b756229eda8c46ca24c9492e9895fdcb4a895da121cd4e587a7b6400",
+    "Kernels/MoEPipeline/NativeAllocationProof.lean": "6595629b7ff9e49f7a183069c3b14f6ba8a38253aac9ce328da2e2f733238b8d",
     "Kernels/MoEPipeline/HistoryCorrectnessProof.lean": "336d378e0c7d2b015cb04778741e4ac121b5b357db0a078487e4407118b2d21a",
     "Kernels/MoEPipeline/RoutingContractProof.lean": "504dfe07794299289602e957c674e2226dd56060f6396091bd0c4d1e939363e3",
     "Kernels/MoEPipeline/HistoryObservationProof.lean": "b3bbd08e674229863ec8ac9ae76bb4b493b20aae7e98b2e5b131d8df0cc7e484",
@@ -1220,6 +1223,7 @@
     "Kernels/MoERouting/ParameterFoundationProof.lean": "1582f46f9df352c752c38cd47164a7b4f7470389d2142699862c77af4ab2c42d",
     "Kernels/MoERouting/DispatchProof.lean": "485dd6946bf9497f40809daff1fba4b940258b1f37e7f03c8840f37d7470ca41",
     "Kernels/MoERouting/ParameterGraphProof.lean": "56c06032f84a87cb4a549cd68c8768caa1788182043ea54ecdcadaa920c72e2f",
+    "Kernels/MoERouting/NativeAllocationProof.lean": "6d8e426d67a3f56a2422ce031ad00959848b0c7afdbf84b2731e5f07dbf16d8c",
     "Kernels/MoERouting/FrameProof.lean": "66c4893796c463c8c55e5fc3e36e58b4114beae823d6e5703dabf05874f932a5",
     "Kernels/MoERouting/NativeInputProof.lean": "ca40c632d7a6b2f417ab808fdea879e0be488ab162ec23bceb5b0febfb749c7b",
     "Kernels/MoERouting/WitnessReadPayloadProof.lean": "2baa14da1ae5be54ffcd18d6fb3aaca4b6b564c0ca965bc970f2281bbb16146a",
@@ -1269,6 +1273,7 @@
     "Kernels/MoECombine/DispatchProof.lean": "da6e2af9d8fc4e6b0dcf12ee1be8fc755270389f7e11ebc97860511de4e882a9",
     "Kernels/MoECombine/ParameterGraphProof.lean": "43461e2d81ea921b3ce652969568f4ab0b64b6e932b8110ca1493a14b439d880",
     "Kernels/MoECombine/MemoryOriginProof.lean": "2fabf6a1b2e97433fe71d17d51608445c73185daf463f1d0e342e648f1db2940",
+    "Kernels/MoECombine/NativeAllocationProof.lean": "119ab4ccb5e9e62247f2ce160c6336071512092f01189565761328f0d4ee8674",
     "Kernels/MoECombine/FrameProof.lean": "cef8c57a1feeef9c52cc84a84302dbb52d12c30f2aaefbd2e686559e73b21aa6",
     "Kernels/MoECombine/NativeInputProof.lean": "f0a91f76f0d36a2414702a9b2b37b767e88f741f0b3fc1b8fcc41524a534af59",
     "Kernels/MoECombine/WitnessReadPayloadProof.lean": "cdcb33e0580999db07e93b827b6d9bd7591b615238caf8da8ad8bcaad5ccb404",
@@ -1299,6 +1304,7 @@
     "Kernels/ScalarMatmul/Proof.lean": "e65acf715b875b7f833dcc728aed7568054a421cac2db887bdf684863f8f1b65",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "fba2ace523f08cd7d5a58178c75f9a7a0a56fbe1dd4af3d365a437cca047ac5a",
     "Kernels/ScalarMatmul/NativeMemoryProof.lean": "486b5485685624dc4fd525c6cbea51f71aeb3d1c0238f3d87d67d882cd22b3aa",
+    "Kernels/ScalarMatmul/NativeAllocationProof.lean": "e17887d3ede33f414477c9f875cd7b719e85982d1fbe924e37ecbb381e82b9c1",
     "Kernels/ScalarMatmul/NativeInputProof.lean": "909d0fe40a82232926a65fe5e0e48aa64f85eba6ab6cfa27a64853202d52157a",
     "Kernels/ScalarMatmul/DirectParameterProof.lean": "739bfea54bed141bb803e147c39b7bf46fe28f47e6b4efcf8aa51f0c7b75ca94",
     "Kernels/ScalarMatmul/NativeMatrixProof.lean": "3d95a4eb05b6e2dce12fc852432101e41a8646605f39640a3cdc9f9e648183e8",
@@ -1918,25 +1924,26 @@
   },
   "source_validation_assets": {
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
-    "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
+    "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
+    "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
+    "References/cold-workflow-evidence.json": "7bde2731194f208e0d03a9d455f0bd2f2d124e106f046afc7e2219c1c214c118",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
-    "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
-    "Tests/manifest.json": "e57aec9ff91a0568a93ed2fd66310db7862cf78b7a594898693170c47eaca578",
+    "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
+    "Tests/Execution/TensorMapHistory/consumer.ptx": "c44a122653f6644d135a9cfa4cbfe3f45d21ac3f5eefc01fe54a5323182bf0b7",
+    "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TypedBitTransfer/kernel.ptx": "71eb850445b8b885eda1b374912c6213d5de2ffdf224850ae53190c7f01ab0dd",
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
-    "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
+    "Tests/manifest.json": "e57aec9ff91a0568a93ed2fd66310db7862cf78b7a594898693170c47eaca578",
+    "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
+    "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
+    "scripts/generate_module_index.py": "3603ce6e300de1b31ab7aceb818c1efa0c2d2febde9467b2340b69159a54bd33",
     "scripts/generate_report.py": "59af151a1be0716b16c0d4b518135f8491140f4ed53bae72edda23c1e13def9f",
+    "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
-    "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d",
-    "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
-    "scripts/generate_module_index.py": "1028ce09d1d0fb49383438056f1a8d730a4ca4adb7e5dc0d35c65a478e26b056",
-    "References/cold-workflow-evidence.json": "9c22cbdc28d498a70741e60f78de50c3b24c0376ccd28f17d598ae3d3c61ba6e",
-    "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
-    "Tests/Execution/TensorMapHistory/consumer.ptx": "c44a122653f6644d135a9cfa4cbfe3f45d21ac3f5eefc01fe54a5323182bf0b7"
+    "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T17:26:33.065995+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2361,7 +2368,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "ffe46e895966782484c97c565d27f342fed5add93b775be01a0a64d67f3c3dc1",
+  "check_log_sha256": "c44f06072266c73a4103992b77d57b12925971e094edbe3ae8dcc88872755625",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2379,11 +2386,15 @@
   },
   "native_allocation_views": {
     "checked": true,
-    "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+    "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
     "allocation_table_kernels": [
       "TwoThreadAdd",
       "SimpleMegakernel",
-      "Elementwise"
+      "Elementwise",
+      "ScalarMatmul",
+      "MoERouting",
+      "MoEExperts",
+      "MoECombine"
     ],
     "configured_state_space_widths_checked": true,
     "arbitrary_compatible_overlaps_and_physical_aliases": true,
@@ -2394,7 +2405,12 @@
     "independent_Pre_satisfiability": true,
     "driver_allocator_or_relocation_certified": false,
     "arbitrary_larger_table_framing_certified": false,
-    "source_record": "References/native-allocation-check.json"
+    "source_record": "References/native-allocation-check.json",
+    "allocation_table_compositions": [
+      "MoEPipeline"
+    ],
+    "ScalarMatmul_empty_and_zero_K_preserved": true,
+    "MoE_internal_device_inputs_reinitialized": false
   },
   "proof_process_diagnostics": {
     "checked": true,
@@ -2532,7 +2548,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2961,
+    "current_Audit_stage": 2970,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [

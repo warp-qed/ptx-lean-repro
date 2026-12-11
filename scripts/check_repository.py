@@ -49,7 +49,10 @@ def check(root):
                     raise ValueError("kernel specialization imported into common/frontend: " + name)
                 if name.startswith("Kernels.") and dependency.startswith("Kernels."):
                     owner, target = name.split(".")[1], dependency.split(".")[1]
-                    shared_arena = owner in {"MoERouting", "MoEExperts", "MoECombine"} and dependency == "Kernels.MoEPipeline.ArenaObservationProof"
+                    shared_arena = owner in {"MoERouting", "MoEExperts", "MoECombine"} and (
+                        dependency == "Kernels.MoEPipeline.ArenaObservationProof" or
+                        (name == f"Kernels.{owner}.NativeAllocationProof" and
+                         dependency == "Kernels.MoEPipeline.ArenaNativeAllocationRules"))
                     if owner != target and owner != "MoEPipeline" and not shared_arena:
                         raise ValueError("unexpected cross-kernel dependency: " + name + " -> " + dependency)
                 visit(dependency)

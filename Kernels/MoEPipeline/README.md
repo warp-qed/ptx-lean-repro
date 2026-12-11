@@ -11,6 +11,8 @@
 | [NativeBuffersProof.lean](NativeBuffersProof.lean) | 五块外部有限binary32输入经原arena初始化流入口，推导原InitialSpec，证明Route/E0/E1/Y保持任意base。 |
 | [NativeSourceProof.lean](NativeSourceProof.lean) | 三份实际host参数缓冲区对任意阶段输入解码为原共同历史使用的相同启动；内部不重跑设备输入初始化。 |
 | [NativeCertificate.lean](NativeCertificate.lean) | 将原生流入口/host参数连接原共同图全称正确性、同候选Consistent/Complete和独立Pre可满足性。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 从分配表检查接五块外部输入和三个实际host启动，再连接原SAME22共同历史；内部阶段不重新初始化设备输入，另有独立Pre实例。 |
+| [ArenaNativeAllocationRules.lean](ArenaNativeAllocationRules.lean) | 本组合专用的九个持久分配视图、可变长度/空视图兼容性、查表与原arena布局对应，以及逐启动私有参数视图。 |
 | [Proof.lean](Proof.lean) | 将三个实际阶段契约组合，证明原 InitialSpec 下的输出与逐 Pre 联合非空洞性；不是共同历史的22项见证。 |
 | [Certificate.lean](Certificate.lean) | 集中导出最终结论并检查其公理依赖；阅读最终结果从这里开始。 |
 | [PreSatisfiabilityProof.lean](PreSatisfiabilityProof.lean) | 给出合法配置/输入以及前提可满足性、执行实例。 |

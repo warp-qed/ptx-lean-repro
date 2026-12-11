@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+  "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
   "entry": "Kernels/TwoThreadAdd/NativeMemoryProof.lean",
   "native_launch": "TwoThreadAdd.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "TwoThreadAdd.Unified.NativeMemory.original_pre_from_native_inputs",
@@ -237,5 +237,5 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "current_source_check": "Current1813-module full project axiom Audit with exact-source positive artifact reuse. SimpleMegakernel checked finite allocation-table entry compiled at2960 and included in Audit2961: actual three4B global views and24B immutable parameter view equal original layout for arbitrary original noWrap/disjoint addresses. Actual native host/counter input bytes imply original Pre;universal Post and per-Pre SAME-candidate Consistent+Complete reused;PreSAT proved independently of final correctness/nonvacuity. No other Lean source changes except Audit import:common runtime,Frontend,original Kernel PTX/Pre/Post,MoE,native input semantics,CUTLASS,22 fields andasync semantics unchanged from2a5e45a. Complete198-module actual source fixture backend closure and all tests/exporter/checker/PTX inputs exact for24fixture/17diagnostic reuse from2954. Not current whole-entry cold replay,driver allocator/relocation proof,full native/ISA/paper certification."
+  "current_source_check": "Current1819-module full project axiom Audit with exact-source positive artifact reuse. New actual checked allocation-table entries:dynamic ScalarMatmul including empty M/N buffers and K=0 with original alignment/disjointness exceptions;MoERouting,MoEExperts,MoECombine with their original nine-buffer arena and private parameter storage;actual MoE external initialization and three host-parameter launches linked to the SAME22 shared history. Original universal Post,per-Pre SAME-candidate Consistent+Complete and independent PreSAT retained. All old Lean source bytes except aggregate Audit imports unchanged from9d1224f:runtime,Frontend,original Kernel PTX/Pre/Post,MoE stage/history definitions,CUTLASS,22 fields and async semantics unchanged. Seven standalone Kernel allocation bridges plus one MoE composition;no driver allocator/relocation or arbitrary larger-table framing certification. Source fixtures24/checker diagnostics17 reused only after complete198-module backend closure and all actual tests/exporter/checker/PTX inputs exact comparison. Not current whole-entry cold replay or full native/ISA/paper certification."
 }

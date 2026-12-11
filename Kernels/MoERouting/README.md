@@ -25,6 +25,7 @@
 | [NativeInputProof.lean](NativeInputProof.lean) | 将三个指针与 N 的实际 host 字节按本源码 ABI 解码，得到原固定参数映像与同一启动。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 解码两块任意长度有限 binary32 分数数组，经原 arena/layout 初始化 I，再推出未修改的原 Pre；包括 N=0。 |
 | [NativeCertificate.lean](NativeCertificate.lean) | 将实际 host/device 输入接到原全称正确性、同候选 Consistent/Complete 和独立原生 Pre 实例。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 检查共享arena的九个global视图及本启动32字节参数区，再接实际28字节参数/分数输入；保留N=0与原证书。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 | Witness*.lean（6 个；如 [WitnessExecutionProof.lean](WitnessExecutionProof.lean)、[WitnessMemoryProof.lean](WitnessMemoryProof.lean)、[WitnessObservationProof.lean](WitnessObservationProof.lean)） | 逐 Pre 联合非空洞性：构造执行、Oracle、事件来源、关系和协议见证；这些选择不作为全称正确性的假设。 |
 | 参数与入口（4 个；如 [ParameterFoundationProof.lean](ParameterFoundationProof.lean)、[ParameterGraphProof.lean](ParameterGraphProof.lean)、[ParameterProof.lean](ParameterProof.lean)） | 传播固定入口值、初始化和启动条件；不创建另一套参数读取语义。 |

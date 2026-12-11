@@ -12,6 +12,7 @@
 | [NativeBuffersProof.lean](NativeBuffersProof.lean) | 实际路由整数和X/W0/W1数组的输入结构、有限解码、原arena映射及四缓冲区写入键唯一性。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 从实际字节初始化推导原Pre，保留未提供内存；连接原源码启动。 |
 | [NativeCertificate.lean](NativeCertificate.lean) | 复用原全称正确性和同候选Consistent/Complete，独立构造原生Pre实例。 |
+| [NativeAllocationProof.lean](NativeAllocationProof.lean) | 检查共享arena及本启动64字节参数区，接实际60字节参数、路由/X/W输入；原Pre、全称正确性及联合非空洞性保持。 |
 | [WitnessLaunchProof.lean](WitnessLaunchProof.lean) | 从本 Kernel 的实际候选事件分解证明每个事件属于该次真实启动；用于共同历史身份与顺序证明。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |

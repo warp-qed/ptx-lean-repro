@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+  "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3644,11 +3644,15 @@
   },
   "native_allocation_views": {
     "checked": true,
-    "checked_at_utc": "2026-12-11T18:12:31.889379+00:00",
+    "checked_at_utc": "2026-12-11T18:32:33.465487+00:00",
     "allocation_table_kernels": [
       "TwoThreadAdd",
       "SimpleMegakernel",
-      "Elementwise"
+      "Elementwise",
+      "ScalarMatmul",
+      "MoERouting",
+      "MoEExperts",
+      "MoECombine"
     ],
     "configured_state_space_widths_checked": true,
     "arbitrary_compatible_overlaps_and_physical_aliases": true,
@@ -3659,7 +3663,12 @@
     "independent_Pre_satisfiability": true,
     "driver_allocator_or_relocation_certified": false,
     "arbitrary_larger_table_framing_certified": false,
-    "source_record": "References/native-allocation-check.json"
+    "source_record": "References/native-allocation-check.json",
+    "allocation_table_compositions": [
+      "MoEPipeline"
+    ],
+    "ScalarMatmul_empty_and_zero_K_preserved": true,
+    "MoE_internal_device_inputs_reinitialized": false
   },
   "proof_process_diagnostics": {
     "checked": true,
@@ -3800,7 +3809,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2961,
+    "current_Audit_stage": 2970,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
