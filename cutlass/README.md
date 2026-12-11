@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [Bug0007CtaReduce](Bug0007CtaReduce/README.md) | `BUG-0007`：`TGV::gqa::cta_reduce`（CUTLASS PR `#3600`）缺失 `bar.sync` 导致的跨归约共享内存竞态 | [Proof.lean](Bug0007CtaReduce/Proof.lean) / [Certificate.lean](Bug0007CtaReduce/Certificate.lean) |
 | [Bug0065Umul128](Bug0065Umul128/README.md) | `BUG-0065`：`cutlass::umul128`（CUTLASS PR `#3520`）跨项低位误加与进位丢失导致的 128 位乘法错误 | [Proof.lean](Bug0065Umul128/Proof.lean) / [Certificate.lean](Bug0065Umul128/Certificate.lean) |
+| [Bug0024RmsNormOffset](Bug0024RmsNormOffset/README.md) | `BUG-0024`：`blackwell_rmsnorm`（CUTLASS PR `#3926`）多 CTA 32 位偏移乘法溢出回绕导致跨 CTA 内存覆写与漏写 | [Proof.lean](Bug0024RmsNormOffset/Proof.lean) / [Certificate.lean](Bug0024RmsNormOffset/Certificate.lean) |
 
 ## 单个案例的一般结构
 

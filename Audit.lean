@@ -1607,6 +1607,17 @@ import cutlass.Bug0065Umul128.CorrectnessProof
 import cutlass.Bug0065Umul128.WitnessProof
 import cutlass.Bug0065Umul128.Proof
 import cutlass.Bug0065Umul128.Certificate
+import cutlass.Bug0024RmsNormOffset.BuggyPtx
+import cutlass.Bug0024RmsNormOffset.FixedPtx
+import cutlass.Bug0024RmsNormOffset.Kernel
+import cutlass.Bug0024RmsNormOffset.SourceProof
+import cutlass.Bug0024RmsNormOffset.StepRules
+import cutlass.Bug0024RmsNormOffset.TraceProof
+import cutlass.Bug0024RmsNormOffset.CorrectnessProof
+import cutlass.Bug0024RmsNormOffset.WitnessBase
+import cutlass.Bug0024RmsNormOffset.WitnessProof
+import cutlass.Bug0024RmsNormOffset.Proof
+import cutlass.Bug0024RmsNormOffset.Certificate
 
 
 /- This suffix runs after the original file has also been checked on its own.

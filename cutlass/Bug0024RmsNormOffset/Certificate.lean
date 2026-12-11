@@ -1,0 +1,8 @@
+import cutlass.Bug0024RmsNormOffset.Proof
+
+#print axioms Cutlass.Bug0024RmsNormOffset.buggy_counterexample
+#print axioms Cutlass.Bug0024RmsNormOffset.fixed_universal_correctness
+#print axioms Cutlass.Bug0024RmsNormOffset.fixed_joint_nonvacuity
+#print axioms Cutlass.Bug0024RmsNormOffset.pre_satisfiable
+#print axioms Cutlass.Bug0024RmsNormOffset.source_buggy_counterexample
+#print axioms Cutlass.Bug0024RmsNormOffset.source_fixed_certificate

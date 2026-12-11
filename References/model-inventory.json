@@ -1638,9 +1638,20 @@
         "cutlass.Bug0065Umul128.CorrectnessProof",
         "cutlass.Bug0065Umul128.WitnessProof",
         "cutlass.Bug0065Umul128.Proof",
-        "cutlass.Bug0065Umul128.Certificate"
+        "cutlass.Bug0065Umul128.Certificate",
+        "cutlass.Bug0024RmsNormOffset.BuggyPtx",
+        "cutlass.Bug0024RmsNormOffset.FixedPtx",
+        "cutlass.Bug0024RmsNormOffset.Kernel",
+        "cutlass.Bug0024RmsNormOffset.SourceProof",
+        "cutlass.Bug0024RmsNormOffset.StepRules",
+        "cutlass.Bug0024RmsNormOffset.TraceProof",
+        "cutlass.Bug0024RmsNormOffset.CorrectnessProof",
+        "cutlass.Bug0024RmsNormOffset.WitnessBase",
+        "cutlass.Bug0024RmsNormOffset.WitnessProof",
+        "cutlass.Bug0024RmsNormOffset.Proof",
+        "cutlass.Bug0024RmsNormOffset.Certificate"
       ],
-      "source_sha256": "d898ed3132df174bf3cab8dde38af7861c280f20d467dd2da9ac28ec469195f1",
+      "source_sha256": "1feb4d5052c570a0319a3baba2c6d015c655c121d868265a804e493311bd97d8",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -20550,9 +20561,10 @@
       "path": "cutlass.lean",
       "imports": [
         "cutlass.Bug0007CtaReduce.Certificate",
-        "cutlass.Bug0065Umul128.Certificate"
+        "cutlass.Bug0065Umul128.Certificate",
+        "cutlass.Bug0024RmsNormOffset.Certificate"
       ],
-      "source_sha256": "a39836d8e17ec8e0ad90236da4c3796558137d90d8510c4d92702b5116454092",
+      "source_sha256": "18dd7998a7b319e783e3f3090f89fef4890fd78c79886791d957816c1776a44e",
       "layer": "cutlass",
       "runtime_root_reachable": false
     },
@@ -20783,6 +20795,126 @@
         "cutlass.Bug0007CtaReduce.DirectParameterProof"
       ],
       "source_sha256": "2442215bd066984e56ba828ba166ce3e4649ffe24a22b9afc5114492918b88e3",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.BuggyPtx",
+      "path": "cutlass/Bug0024RmsNormOffset/BuggyPtx.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "86ed6aaf18cd87356494f578c389adb8daeddf213a2c22567b4577fa8abbebf6",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.Certificate",
+      "path": "cutlass/Bug0024RmsNormOffset/Certificate.lean",
+      "imports": [
+        "cutlass.Bug0024RmsNormOffset.Proof"
+      ],
+      "source_sha256": "64186e11dfcdf58404bbbe25069c1cf4ec014671937093c33b476cea85191380",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.CorrectnessProof",
+      "path": "cutlass/Bug0024RmsNormOffset/CorrectnessProof.lean",
+      "imports": [
+        "Common.Proof.Execution.State.Observer",
+        "Common.Proof.Relations.ReadWriteRaceRules",
+        "cutlass.Bug0024RmsNormOffset.TraceProof"
+      ],
+      "source_sha256": "a08b657cdebcfc5b1ef65d5039a059d046759bed6820f91f5a857912e44abbd2",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.FixedPtx",
+      "path": "cutlass/Bug0024RmsNormOffset/FixedPtx.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "323ff9ac591c76a1386bc15b5d5f644a3fab80aa127e5799cbbdf1f9fb8241c4",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.Kernel",
+      "path": "cutlass/Bug0024RmsNormOffset/Kernel.lean",
+      "imports": [
+        "Common.Proof",
+        "Frontend.Parameters",
+        "cutlass.Bug0024RmsNormOffset.BuggyPtx",
+        "cutlass.Bug0024RmsNormOffset.FixedPtx"
+      ],
+      "source_sha256": "212c23a97e86ce80dcb551362b257b93a6e71a71baed116658d07535893492dd",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.Proof",
+      "path": "cutlass/Bug0024RmsNormOffset/Proof.lean",
+      "imports": [
+        "cutlass.Bug0024RmsNormOffset.WitnessProof"
+      ],
+      "source_sha256": "4aad7cdd0badf291bb9f53f4ed1a1d6d46f25a8770a98857927b466ff6f0ca0a",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.SourceProof",
+      "path": "cutlass/Bug0024RmsNormOffset/SourceProof.lean",
+      "imports": [
+        "Frontend.Launch",
+        "cutlass.Bug0024RmsNormOffset.Kernel"
+      ],
+      "source_sha256": "28821dce7835f04c3153ddbf8326711eae4fac92535edf0dc6e43b9d00d82107",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.StepRules",
+      "path": "cutlass/Bug0024RmsNormOffset/StepRules.lean",
+      "imports": [
+        "Common.Proof.Values.Integer16FrameRules",
+        "Common.Proof.Execution.Memory.LoadSourceRules",
+        "Common.Proof.Execution.Trace.RunRules",
+        "cutlass.Bug0024RmsNormOffset.SourceProof"
+      ],
+      "source_sha256": "e3210e220ea1e4420fcb112478c8bc61d3f7e0ef8b3891861fbbd8fe533d1e0d",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.TraceProof",
+      "path": "cutlass/Bug0024RmsNormOffset/TraceProof.lean",
+      "imports": [
+        "cutlass.Bug0024RmsNormOffset.StepRules"
+      ],
+      "source_sha256": "51a93667fbd2c6c79975e8fe274c10284bf3deac1d28dbb93aec9a35ed8ece56",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.WitnessBase",
+      "path": "cutlass/Bug0024RmsNormOffset/WitnessBase.lean",
+      "imports": [
+        "cutlass.Bug0024RmsNormOffset.CorrectnessProof"
+      ],
+      "source_sha256": "4130ca5f01c7000d3346e70db8d6cd6c5d34ca024197c10eddac8e837a63bf57",
+      "layer": "cutlass",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "cutlass.Bug0024RmsNormOffset.WitnessProof",
+      "path": "cutlass/Bug0024RmsNormOffset/WitnessProof.lean",
+      "imports": [
+        "cutlass.Bug0024RmsNormOffset.SourceProof",
+        "cutlass.Bug0024RmsNormOffset.WitnessBase"
+      ],
+      "source_sha256": "de55bec4c70974725bfc66100f8c665c52004ec0867e404595292a41008d59de",
       "layer": "cutlass",
       "runtime_root_reachable": false
     },

@@ -1,2 +1,3 @@
 import cutlass.Bug0007CtaReduce.Certificate
 import cutlass.Bug0065Umul128.Certificate
+import cutlass.Bug0024RmsNormOffset.Certificate
