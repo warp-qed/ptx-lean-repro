@@ -4,9 +4,11 @@
   "entries": [
     "Tests/Execution/TensorMapHistory/ConsistencyProof.lean",
     "Common/Proof/Composition/SequentialTensorMapSourceRules.lean",
-    "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean"
+    "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean",
+    "Tests/Execution/TensorMapHistory/ProducerCandidateSourceProof.lean",
+    "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean"
   ],
-  "scope": "Actual current1776-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification.",
+  "scope": "Actual current1779-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. Arbitrary complete producer full state/event normal form and unknown consumer literal input/control source plus SAME-map actual descriptor/completion proved;not arbitrary completion budget16 or freshness. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification.",
   "conclusions": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -31,6 +33,10 @@
     "original_Kernel_Pre_Post_changed": false,
     "arbitrary_completed_consumer_actual_descriptor_source_proved": true,
     "arbitrary_descriptor_validity_derived_from_common_guard": true,
+    "arbitrary_complete_producer_state_and_event_normal_form_proved": true,
+    "unknown_consumer_literal_inputs_and_control_frame_proved": true,
+    "descriptor_and_complete_tx_same_unknown_map_proved": true,
+    "arbitrary_candidate_transfer_budget16_derived": false,
     "universal_descriptor_freshness_proved": false,
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
@@ -184,6 +190,7 @@
     "Common/Proof/Execution/Collectives/MmaDataRules.lean": "9a874baf94d99c88882d71862718f2a89c703bca2f9e4732f1cf09289231ee36",
     "Common/Proof/Execution/Collectives/MmaExecutionRules.lean": "e8fe9bb03f7f26ba96eaf7e77569560b2a2c9e1c5d7bbd4ed3a485b1ef628f24",
     "Common/Proof/Execution/Collectives/TmaAsyncIdentityRules.lean": "d9dfe4afee48325d848e759eb1b5fa35f9f1cbe39d97d00967b468c4004aa457",
+    "Common/Proof/Execution/Collectives/TmaBarrierEventRules.lean": "78201e11946f2e028e079546adba7a3268ae59d72bc1666c76be4ac6ad2d659d",
     "Common/Proof/Execution/Collectives/TmaDataRules.lean": "eff76bafc15a850fe3f831a990ee0456f17c58086fd2f85a9627cd4d78e5230b",
     "Common/Proof/Execution/Collectives/TmaEventProvenance.lean": "83f662ca695d6e0c22c0e768eaebc3f2bbe9313252a9c2f9785d77a4cb0dbda6",
     "Common/Proof/Execution/Collectives/TmaExecutionRules.lean": "ee9123533fa7953647322cb4d212704f09ffb12c8bcc10e7d9a89994b2ef1cee",
@@ -309,6 +316,7 @@
     "Tests/Execution/TensorMapHistory/ConsumerDataProof.lean": "6f9c1d6a88edef945f31c8edf84266b2feced177a74654c29c91e8c01290c6cc",
     "Tests/Execution/TensorMapHistory/ConsumerFinishProof.lean": "543856d5a451144b92753b435827d3b700ab4413983d7143daa93006dee4106b",
     "Tests/Execution/TensorMapHistory/ConsumerSource.lean": "4cd6261d5c576a575b59100b3a3c2a7d5f52afc883e213fc24d518a370d7593f",
+    "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean": "5a89afedb531740f8e636b591e3dc34cc296d038ffe06fd16ce356a1e22cdca7",
     "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean": "7d68da43884fb7cc84ed2f127ad65a232e2fbec7d26849d3c2e5cfd0270416c6",
     "Tests/Execution/TensorMapHistory/ControlEventProof.lean": "0a1a1114362cfa546f2aed79457ce8489dba2ccc5e9f72db6cbc1a615154fb3c",
     "Tests/Execution/TensorMapHistory/ControlInventoryProof.lean": "8031bad319ce1156de5ff7eea9896c1d4cfa52afe40aff2eb6584cd29cdc3fe4",
@@ -328,8 +336,10 @@
     "Tests/Execution/TensorMapHistory/OwnershipProof.lean": "92a1aebce9f2bbd45fe5f0a50c9f13ec89f8ee02d42b33058d0b5797942799b5",
     "Tests/Execution/TensorMapHistory/ParameterProof.lean": "f0a185ea56063fd2a24d858320d2e0ed73dfc04a7e7e6fabc79064e448366f8e",
     "Tests/Execution/TensorMapHistory/PayloadSourceProof.lean": "eced13c17ac6764e3c111d8246ac23451e4ee65025a9ddc2e834da04153b4f10",
+    "Tests/Execution/TensorMapHistory/ProducerCandidateSourceProof.lean": "2ac93bdf1e5490ec0e772451272cec8c9e93c60b3331c20932cfd46f7910ece8",
     "Tests/Execution/TensorMapHistory/ProducerProof.lean": "2ef3e70db8fe7e96d8b66b5bb3d7fb1ffb4da42eaf5cdd3e013457f08f9a58f4",
     "Tests/Execution/TensorMapHistory/ProducerSource.lean": "a6da4ac09f83a82e5fa05e2ca623c883133469902f2c253b522892bac8f9afb9",
+    "Tests/Execution/TensorMapHistory/ProducerUnknownMapSourceProof.lean": "46db5e4c680f6c688bfbc817eeace8fa0612a40c4575a806015078b8f1e4fadd",
     "Tests/Execution/TensorMapHistory/ProjectionProof.lean": "82e18b5bfdb34e26ea1ffb6fe56a6e1a2e1d6f6facdb3671d3b05e6ddbf8fb43",
     "Tests/Execution/TensorMapHistory/PublicationBaseProof.lean": "392121ed4c8a4d05df45363b5e90a4eaabc4cc3d806807e3622151f8ce18a3d2",
     "Tests/Execution/TensorMapHistory/PublicationEventProof.lean": "d089f3008b4884a5f989a07d64007348a53e75872e0ba57f836036000bfcf06e",
@@ -351,6 +361,6 @@
     "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TensorMapHistory/consumer.ptx": "c44a122653f6644d135a9cfa4cbfe3f45d21ac3f5eefc01fe54a5323182bf0b7"
   },
-  "checked_at_utc": "2026-12-11T15:03:22.505397+00:00",
-  "current_source_check": "Actual current1776-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+  "current_source_check": "Actual current1779-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. Arbitrary complete producer full state/event normal form and unknown consumer literal input/control source plus SAME-map actual descriptor/completion proved;not arbitrary completion budget16 or freshness. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification."
 }

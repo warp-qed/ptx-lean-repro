@@ -10,6 +10,18 @@
     },
     {
       "kind": "Regression",
+      "source": "Tests/Execution/TensorMapHistory/ProducerCandidateSourceProof.lean",
+      "theorem": "completed_producer_candidate_source",
+      "scope": "Same literal producer PTX,arbitrary Oracle and any complete candidate:all final thread states/events equal the five-step producer for its actual unknown old descriptor. No desired old-map value,no memory-law applicability assumption and no new Pre."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean",
+      "theorem": "completed_consumer_same_map_completion",
+      "scope": "Same literal consumer,arbitrary Oracle/fuel/finite polling delay:actual descriptor read and actual implicit complete-tx use the SAME unknown map;coordinates,shared base and barrier are derived literal operands. Transfer byte count/data remain unknown;not descriptor freshness or full universal result."
+    },
+    {
+      "kind": "Regression",
       "source": "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean",
       "theorem": "completed_consumer_unknown_map",
       "scope": "Same literal consumer PTX,arbitrary Oracle and arbitrary completed finite run including any finite polling delay: actual descriptor read is present and descriptor validity comes from original common guards. No first-success/expected-map assumption or new Pre. Operational prerequisite only;not universal descriptor freshness/correctness."

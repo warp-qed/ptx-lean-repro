@@ -1,3 +1,5 @@
+import Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof
 import Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof
 import Tests.Execution.TensorMapHistory.ConsistencyProof
 import Tests.Frontend.TensorMapReplace

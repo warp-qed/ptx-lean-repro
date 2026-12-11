@@ -18387,6 +18387,8 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof",
+        "Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof",
         "Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof",
         "Tests.Execution.TensorMapHistory.ConsistencyProof",
         "Tests.Frontend.TensorMapReplace",
@@ -18522,7 +18524,7 @@
         "Tests.Execution.TypedSelection.Proof",
         "Tests.Execution.RawFloatMemory.Proof"
       ],
-      "source_sha256": "2fbd62e9154cf36f543774baf5223e68702bfe256fd11384d45a1f70754eca70",
+      "source_sha256": "488ce2957a201c8a47ae85cbf576fd5b35b98d5e7ab7254921dd5b4bc1249b93",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19180,6 +19182,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof",
+        "Common.Proof.Execution.Collectives.TmaBarrierEventRules"
+      ],
+      "source_sha256": "5a89afedb531740f8e636b591e3dc34cc296d038ffe06fd16ce356a1e22cdca7",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof",
       "path": "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean",
       "imports": [
@@ -19393,6 +19406,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ProducerCandidateSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ProducerUnknownMapSourceProof",
+        "Tests.Execution.TensorMapHistory.CandidateProof"
+      ],
+      "source_sha256": "2ac93bdf1e5490ec0e772451272cec8c9e93c60b3331c20932cfd46f7910ece8",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Execution.TensorMapHistory.ProducerProof",
       "path": "Tests/Execution/TensorMapHistory/ProducerProof.lean",
       "imports": [
@@ -19410,6 +19434,19 @@
         "Frontend.vendor.tx_verify.Syntax"
       ],
       "source_sha256": "a6da4ac09f83a82e5fa05e2ca623c883133469902f2c253b522892bac8f9afb9",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ProducerUnknownMapSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ProducerUnknownMapSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ProducerProof",
+        "Tests.Execution.TensorMapHistory.SourceProof",
+        "Common.Proof.Execution.Trace.RunRules",
+        "Common.Proof.Execution.Trace.RunEventRules"
+      ],
+      "source_sha256": "46db5e4c680f6c688bfbc817eeace8fa0612a40c4575a806015078b8f1e4fadd",
       "layer": "test",
       "runtime_root_reachable": false
     },
