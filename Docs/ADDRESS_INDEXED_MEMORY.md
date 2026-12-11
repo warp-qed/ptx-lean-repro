@@ -63,3 +63,22 @@ CandidateConstraints.address_indexed_memory 从同一已接受候选的原 memor
 没有修改解释器、准入、22项公共约束、原10个 Kernel 的 PTX/Pre/Post、实际 MoE 组合或已验证异步语义；没有新增异步程序、Observer 输出证明或存在性见证。当前检查记录见 [validation.json](../validation.json)。
 
 [ISA 内存条款核对](ISA_MEMORY_AXIOMS.md)已把PTX9.4 §8.10.3的单拷贝/RMW禁止通信形式及§8.10.5的显式重叠切片循环形式，与原三项字段双向对应，并连接同一 CandidateConstraints/Consistent 见证及原 noMixedSizeRace 保护。端点类型与合法性来自既有约束/实际执行；基础 moral-strength、rf/co 和 communication 编码沿用原语，仍须分别完成其独立审核。
+
+## 单启动和顺序历史共用的 cause 对应
+
+[UnifiedProxyCausalityContextRules](../Common/Proof/Correspondence/UnifiedProxyCausalityContextRules.lean) 将同一个地址索引公式接到 `ExecutionContext.single` 和 `ExecutionContext.stream`。比较使用统一见证实际计算的 `base` 与 `synchronization`，不将顺序历史替换为孤立启动：
+
+```text
+实际线程事件 / 顺序历史快照
+    → 推导内存形状和 proxy-fence 的真实来源
+    → 使用同一 witness 的图、base、synchronization、mbarrier matching
+    → 对每个 byte/x/y 比较原 cause 与虚拟地址传播路线
+    → 在原 RF 端点条件下接入 split-facet RF/RMW Observation
+    → 保留同一候选的全部 MemoryAxioms 和原 mixed-size 适用保护
+```
+
+`OperationPreservedRoute` 的十类分支共用一个带同步关系参数的定义；原单启动表达是该定义的默认实例。顺序历史的实际 API 边和逻辑输出 cut 仍按公共模型进入 base / synchronization；没有凭空补同步边，也没有把任意 base 边当作 proxy 可见性。API 分支继续排除目的 tensormap proxy，方向性 fence 仍按实际地址检查范围，alias、CTA、作用域和完成条件均保留。
+
+`ConsistencyWitness.byte_cause_correspondence` 对任意实际上下文和任意见证给出逐字节双向比较，不要求描述符只读或局部 Consistent。`CandidateConstraints.byte_facet_cause_correspondence` 使用同一见证已有的 RF 端点约束替换通信路径。`CandidateConstraints.address_indexed_context_memory` 则通过整个 cause 的点态等价，转移原条件内存记录及全部11项字段，包含原 `noMixedSizeRace` 保护；它没有另行证明这11项字段与所有 ISA 条款的独立对应。
+
+依据为固定 [PTX ISA §8.9.4–8.9.5](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#memory-consistency-model-ordering-memory-operations)。当前结果补齐比较表达与实际统一上下文的接入；完整异步协议、访问分解和整套 ISA 对应仍需继续审核，不能将局部等价当作完整模型认证。

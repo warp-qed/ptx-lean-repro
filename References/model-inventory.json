@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.UnifiedProxyCausalityContextRules",
         "Common.Proof.Execution.State.TensorMapReplaceEventRules",
         "Tests.Frontend.TensorMapReplace",
         "Common.Proof.Correspondence.ShuffleProtocolCorrespondence",
@@ -1688,7 +1689,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "341e41d53f5d25b65bdf7ccdf8cdf762744e463bfef4457a530eaeea537d2fc3",
+      "source_sha256": "dab151d65b67d132bc069fc1cd4145e7fcf9f13203706b4e1674d98e375df229",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3230,7 +3231,7 @@
       "imports": [
         "Common.Proof.Correspondence.ActualOperationCausalityCorrespondence"
       ],
-      "source_sha256": "e2fd3a4971ed013a3194b52fa5fd444daf33eef19168cd706512c50be20a3562",
+      "source_sha256": "81c6c328780550e626395dfc69143b62a65686d94c4d6fa791e3c8e5fa4649a6",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -3512,7 +3513,7 @@
       "imports": [
         "Common.Proof.Correspondence.OperationProxyAddressSpecification"
       ],
-      "source_sha256": "84b2e05136962589fdfcfaec67e3bb7fe8bdd775042adf3082937b1eff16d991",
+      "source_sha256": "55cf518d01791b871f01c4d256e75f46790fc0b4f8ea16d1b18df641d6253176",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -3663,6 +3664,19 @@
         "Common.PTX.MemoryModel.Relations.ProxyOrdering"
       ],
       "source_sha256": "0c74f1ab2a26657c3655c1085e7610dde8cbd377a553a3ae94f90a886ea037a5",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.UnifiedProxyCausalityContextRules",
+      "path": "Common/Proof/Correspondence/UnifiedProxyCausalityContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.AddressIndexedCausalitySpecification",
+        "Common.Proof.Correspondence.OperationCausalitySpecification",
+        "Common.Proof.Correspondence.OrdinaryAcquireReleaseContextRules",
+        "Common.Proof.Relations.GraphProxyEventRules"
+      ],
+      "source_sha256": "1671fd89d05fbd79696ffb4570c113553cb1fa90d4e0801848040fe6b9d12388",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

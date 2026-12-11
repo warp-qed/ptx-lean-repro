@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
+  "checked_at_utc": "2026-12-11T19:37:06.187316+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2982,
+    "current_Audit_stage": 2988,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3867,5 +3867,22 @@
     "unrestricted_proxy_visibility_from_base": false,
     "full_async_and_mbarrier_pattern_correspondence_certified": false,
     "full_model_complete": false
+  },
+  "unified_proxy_causality_correspondence": {
+    "checked": true,
+    "source_record": "References/unified-proxy-causality-check.json",
+    "single_and_stream_same_unified_witness": true,
+    "particular_physical_byte_retained": true,
+    "represented_propagation_branch_count": 10,
+    "actual_event_provenance_derived": true,
+    "conditional_memory_record_fields_transported": 11,
+    "original_mixed_size_guard_preserved": true,
+    "split_facet_RF_RMW_connected": true,
+    "new_Pre_or_read_only_descriptor_restriction": false,
+    "byte_cause_made_transitive": false,
+    "unrestricted_proxy_visibility_from_base": false,
+    "full_primitive_protocol_ISA_correspondence_certified": false,
+    "full_model_complete": false,
+    "checked_at_utc": "2026-12-11T19:37:06.187316+00:00"
   }
 }

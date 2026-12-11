@@ -5,19 +5,33 @@ namespace PTX.Model.ExecutionGraph
 /-- Preserve the PARTICULAR physical byte while stating all ordering guards
 at actual virtual addresses. This is a comparison specification,not a new
 runtime cause or candidate constraint. It invokes no byte-cause helper. -/
-def AddressIndexedPreservedSpecification (graph : ExecutionGraph SymbolicByte)
-    (barriers : BarrierMatching) (matching : MBarrierMatching)
+def AddressIndexedPreservedForBaseAndSyncSpecification (graph : ExecutionGraph SymbolicByte)
+    (matching : MBarrierMatching) (base synchronization : Rel Nat)
     (byte : PhysicalByte) (x y : Nat) : Prop :=
   ∃ ax ay,graph.OperationAccesses x ax ∧ graph.OperationAccesses y ay ∧
     graph.layoutAt x ax=some byte ∧ graph.layoutAt y ay=some byte ∧
-    graph.OperationPreservedRoute matching (graph.wgmmaAwareBaseCausality barriers matching) ax ay x y
+    graph.OperationPreservedRoute matching base ax ay x y synchronization
+
+def AddressIndexedCausalityForBaseAndSyncSpecification (graph : ExecutionGraph SymbolicByte)
+    (matching : MBarrierMatching) (base synchronization : Rel Nat)
+    (byte : PhysicalByte) (x y : Nat) : Prop :=
+  graph.AddressIndexedPreservedForBaseAndSyncSpecification matching base synchronization byte x y ∨
+    ∃ middle,graph.toByteGraph.Observation graph.po x middle ∧
+      graph.AddressIndexedPreservedForBaseAndSyncSpecification matching base synchronization byte middle y
+
+/-- The original single-launch expression is the default specialization of
+one shared address-indexed formula, not a different comparison semantics. -/
+def AddressIndexedPreservedSpecification (graph : ExecutionGraph SymbolicByte)
+    (barriers : BarrierMatching) (matching : MBarrierMatching)
+    (byte : PhysicalByte) (x y : Nat) : Prop :=
+  graph.AddressIndexedPreservedForBaseAndSyncSpecification matching
+    (graph.wgmmaAwareBaseCausality barriers matching) graph.completionSW byte x y
 
 def AddressIndexedCausalitySpecification (graph : ExecutionGraph SymbolicByte)
     (barriers : BarrierMatching) (matching : MBarrierMatching)
     (byte : PhysicalByte) (x y : Nat) : Prop :=
-  graph.AddressIndexedPreservedSpecification barriers matching byte x y ∨
-    ∃ middle,graph.toByteGraph.Observation graph.po x middle ∧
-      graph.AddressIndexedPreservedSpecification barriers matching byte middle y
+  graph.AddressIndexedCausalityForBaseAndSyncSpecification matching
+    (graph.wgmmaAwareBaseCausality barriers matching) graph.completionSW byte x y
 
 theorem preserved_iff_address_indexed_specification
     (graph : ExecutionGraph SymbolicByte)

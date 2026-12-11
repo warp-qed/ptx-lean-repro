@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1826,
-  "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Added ordinary release/acquire actual-field/complete-location correspondence and same single/stream context split-facet communication/base bridge;all existing model,Kernel,CUTLASS,source/native/typed certificates retained in full Audit",
-  "executable_source_changes": "No executable Lean source changes in this phase;all new files are use-side correspondence proofs. Runtime still differs from1676-module frozen cold baseline;this proof extension does not alter that boundary.",
+  "current_project_modules": 1827,
+  "existing_lean_sources_unchanged_except_Audit_imports": false,
+  "Audit_change": "Generalized operation/address-indexed comparison for actual single/stream base and synchronization,added same-witness actual-event proxy/facet/memory bridge;all existing certificates retained in full Audit",
+  "executable_source_changes": "No runtime,frontend or Kernel Lean source changes. Two use-side comparison specifications generalized with original single-launch specialization;one new use-side proof leaf and Audit import. Runtime still differs from1676-module frozen cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 34594,
-  "current_Audit_log_sha256": "2c382ef9afa09513fea4af359be3e9d37a7f2f74a103054ef30d511b20ee51c9",
+  "current_theorem_declarations_axiom_audited": 34608,
+  "current_Audit_log_sha256": "3b13161fc1cbe6f1ef7d8e84a5e7328f83ebe435f7b2b0078815bb3b7e971241",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1826-module full project axiom Audit with exact-source positive artifact reuse. New independent actual-event correspondence for all three represented ordinary memory/fence release/acquire templates:actual scope/semantics/facets,selected complete virtual interval andproxy,red acquire exclusion,and RMW other-facet interval derived from wellformedness. Both directions checked;combined with independent split-facet strongRF/internalRMW Observation and original first/last moral-strength anchors. Memory shape derived from actual single launch and all actual shared-history snapshots,without caller shape,localConsistent,descriptor-readOnly or newPre obligations. Same original22-field witness supplies RF and the original base-order consequence in single/stream contexts;byte cause is not made transitive and proxy visibility is not inferred from base alone. No old Lean source except Audit import changed fromff4a267:runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not full async/mbarrier pattern or allISA/hardware/model certification;not current whole-entry cold replay.",
-  "current_comparison_base_commit": "ff4a26798db96dbbdde5f87815487ada74c6a366",
+  "scope": "Current1827-module full project axiom Audit with exact-source positive artifact reuse. Unified single/stream actual-event proxy-fence provenance and memory shape derive the hypotheses of the generalized operation-address route comparison. SAME witness base and synchronization are retained with actual stream API/output-cut edges;all ten represented propagation branches preserve ranges,alias,scope,CTA,completion and original API tensormap exception. At each particular physical byte compare preserved/cause in both directions,then use original RF endpoints for independent split-facet RF/RMW Observation. Transfer entire original conditional eleven-field MemoryAxioms record and noMixedSizeRace guard by pointwise cause equality. Existing single-launch comparison is a specialization of one common formula. Only two existing use-side specifications,one new proof leaf and Audit imports change fromc2f82f2;runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not independent certification of all primitive protocols,allISA/hardware/fullmodel;not current whole-entry cold replay.",
+  "current_comparison_base_commit": "c2f82f2da7b1865cea97b1a5217f86ebcbeae35e",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "186769591e59baef18c9c98bdcc128c682922e885baef5f39439392f0fa8f237",
+  "current_source_manifest_sha256": "355725ab6a5b61d9184ac8c7815f76638708d14e721529c4cd50ab4b2d7c0f12",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2982,
+    "current_Audit_stage": 2988,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -164,5 +164,26 @@
     "unrestricted_proxy_visibility_from_base": false,
     "full_async_and_mbarrier_pattern_correspondence_certified": false,
     "full_model_complete": false
+  },
+  "current_changed_existing_proof_sources": [
+    "Common/Proof/Correspondence/OperationCausalitySpecification.lean",
+    "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean"
+  ],
+  "unified_proxy_causality_correspondence": {
+    "checked": true,
+    "source_record": "References/unified-proxy-causality-check.json",
+    "single_and_stream_same_unified_witness": true,
+    "particular_physical_byte_retained": true,
+    "represented_propagation_branch_count": 10,
+    "actual_event_provenance_derived": true,
+    "conditional_memory_record_fields_transported": 11,
+    "original_mixed_size_guard_preserved": true,
+    "split_facet_RF_RMW_connected": true,
+    "new_Pre_or_read_only_descriptor_restriction": false,
+    "byte_cause_made_transitive": false,
+    "unrestricted_proxy_visibility_from_base": false,
+    "full_primitive_protocol_ISA_correspondence_certified": false,
+    "full_model_complete": false,
+    "checked_at_utc": "2026-12-11T19:37:06.187316+00:00"
   }
 }

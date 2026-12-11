@@ -140,6 +140,7 @@ def module_role(entry,category,directory):
  if stem=='ShuffleProtocolSpecification':return '直接实际 shuffle 事件、成员就绪、代际、退出豁免和独立 ISA 选值表达'
  if stem=='ShuffleProtocolCorrespondence':return '完整匹配字段的双向对应，保持各 lane 控制字独立并连接同一 single/stream 候选'
  if stem=='ShuffleRendezvousRules':return '从成员就绪及唯一性构造真实同限定符 peer，排除退出豁免并推出所选来源输入；保持同一统一候选'
+ if stem=='UnifiedProxyCausalityContextRules':return '从实际单启动/顺序历史推出proxy-fence来源，逐字节连接同一22项见证、split-facet通信及原整组内存保护'
  if stem=='OrdinaryAcquireReleaseSpecification':return '用实际内存/fence字段、完整虚拟区间和proxy表达三类普通release/acquire模式'
  if stem=='OrdinaryAcquireReleaseCorrespondence':return '逐模式双向核对，推导po下道德强与选中完整区间/proxy条件的对应'
  if stem=='OrdinaryAcquireReleaseContextRules':return '从单启动/真实顺序快照推导内存形状，连接同一22项见证的split-facet通信与原base闭包'

@@ -127,3 +127,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [设备端 tensor-map 更新](TENSOR_MAP_UPDATES.md) 对已表示的global-address字段生成整个128B弱generic读写事件，并由实际操作数/Oracle、公共查址和写保护检查推导载荷与状态变化。它不满足原子isRMW，也不隐含proxy发布。原“小写入排除tensormap统一冲突”的推导现在显式限定无描述符更新的程序；原22项、Kernel Pre/Post和异步协议保留。实际可变描述符共同历史已有同一22项、源/资源/输入准入与 Consistent/Complete 联合见证；任意候选新鲜度、完整独立语义对应及原生位编码仍未认证。
 
 [普通 release/acquire 模式对应](ORDINARY_FENCES.md#模式和通信链的独立表达) 已双向核对当前三类普通内存/fence模板的实际字段、完整虚拟位置/proxy及red排除条件，并组合独立split-facet RF/RMW通信。单启动与顺序历史的内存形状由实际事件推出，同一个统一见证给出原base闭包的同步边；不新增Pre/约束、不推断任意proxy可见性。完整异步/mbarrier模式、访问分解及ISA包含关系仍需独立核对，当前源码检查范围见validation.json。
+
+[统一逐字节 proxy/cause 接入](ADDRESS_INDEXED_MEMORY.md#单启动和顺序历史共用的-cause-对应) 使用同一实际单启动/顺序历史见证的 base 与同步关系，对所有当前传播分支逐字节比较，并连接 split-facet RF/RMW 通信和完整条件内存记录。内存形状及 proxy-fence 来源由真实事件推出；保留 API 的 tensormap 例外、范围/alias/CTA/完成条件及原 mixed-size 保护，不新增 Pre，不把 cause 传递闭包化。完整协议和访问分解的独立对应仍未认证。

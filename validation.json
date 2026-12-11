@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
-  "checked_scope": "Current1826-module full project axiom Audit with exact-source positive artifact reuse. New independent actual-event correspondence for all three represented ordinary memory/fence release/acquire templates:actual scope/semantics/facets,selected complete virtual interval andproxy,red acquire exclusion,and RMW other-facet interval derived from wellformedness. Both directions checked;combined with independent split-facet strongRF/internalRMW Observation and original first/last moral-strength anchors. Memory shape derived from actual single launch and all actual shared-history snapshots,without caller shape,localConsistent,descriptor-readOnly or newPre obligations. Same original22-field witness supplies RF and the original base-order consequence in single/stream contexts;byte cause is not made transitive and proxy visibility is not inferred from base alone. No old Lean source except Audit import changed fromff4a267:runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not full async/mbarrier pattern or allISA/hardware/model certification;not current whole-entry cold replay.",
+  "checked_at_utc": "2026-12-11T19:37:06.187316+00:00",
+  "checked_scope": "Current1827-module full project axiom Audit with exact-source positive artifact reuse. Unified single/stream actual-event proxy-fence provenance and memory shape derive the hypotheses of the generalized operation-address route comparison. SAME witness base and synchronization are retained with actual stream API/output-cut edges;all ten represented propagation branches preserve ranges,alias,scope,CTA,completion and original API tensormap exception. At each particular physical byte compare preserved/cause in both directions,then use original RF endpoints for independent split-facet RF/RMW Observation. Transfer entire original conditional eleven-field MemoryAxioms record and noMixedSizeRace guard by pointwise cause equality. Existing single-launch comparison is a specialization of one common formula. Only two existing use-side specifications,one new proof leaf and Audit imports change fromc2f82f2;runtime,Frontend,original10Kernel PTX/Pre/Post,MoE,CUTLASS,native/typed entries,22fields andasync semantics unchanged. Actual24sourcefixtures17diagnostics reused only after exact198module completebackendclosure andfull fixture/test/exporter/check_proofs/generate_report/PTXinputs. Not independent certification of all primitive protocols,allISA/hardware/fullmodel;not current whole-entry cold replay.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -413,7 +413,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "bd9d742daedeb02b6871017583faf73df1de8f0c607f0467d9e62faa8fb68cd2",
-    "Audit.lean": "341e41d53f5d25b65bdf7ccdf8cdf762744e463bfef4457a530eaeea537d2fc3",
+    "Audit.lean": "dab151d65b67d132bc069fc1cd4145e7fcf9f13203706b4e1674d98e375df229",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1889,6 +1889,7 @@
     "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean": "21eab1ea7796b5fbe93f90cf716b69d4327727afb8061a99bf6fb4f7fcbfe2e8",
     "Common/Proof/Composition/TensorMapSourceProtocolRules.lean": "cbbaf24b3a447eaea1d511968faf9103ec17ac20a42308ab617c5a777fdd7b3b",
     "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean": "577cb65e4e20eeedbd649e37cf7f6debb4aaf54e10922b9f3ac33897ce7359f0",
+    "Common/Proof/Correspondence/UnifiedProxyCausalityContextRules.lean": "1671fd89d05fbd79696ffb4570c113553cb1fa90d4e0801848040fe6b9d12388",
     "Common/Proof/Correspondence/ObservationFacetSpecification.lean": "8bd2658d811ead095dce7b31a79bb172d8be2198bcf689a15867510c4c7f4726",
     "Common/Proof/Correspondence/OrdinaryRaceCorrespondence.lean": "7c11d79278c3c80f0ef7b8ddeb54deb100a92e84d87a65535099c6f885eac860",
     "Common/Proof/Correspondence/AddressIndexedMemorySpecification.lean": "c12be7eafe92b51400ce51023b0950b53b66b0313dafa2a809dd7203ea411223",
@@ -1915,7 +1916,7 @@
     "Common/Proof/Correspondence/MmaFragmentSpecification.lean": "d3ca7cf129d2793f5a8d838264cf45ae9572893801a77511cbf11c47e32392f5",
     "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean": "2389992af9537bba7a6924b0e520fdca9ea0c554f9b92f12f620aee6d5273d82",
     "Common/Proof/Correspondence/CommunicationFacetSpecification.lean": "6e90c0aa1766057c484ff445fef0f1936ca27fea97ca5f63c14dacf20dae5406",
-    "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean": "e2fd3a4971ed013a3194b52fa5fd444daf33eef19168cd706512c50be20a3562",
+    "Common/Proof/Correspondence/AddressIndexedCausalitySpecification.lean": "81c6c328780550e626395dfc69143b62a65686d94c4d6fa791e3c8e5fa4649a6",
     "Common/Proof/Correspondence/OrdinaryAcquireReleaseCorrespondence.lean": "4b0735a1a64cee660fe570e98c31b977f80cf6d688590f71c9cba2a526441ce4",
     "Common/Proof/Correspondence/VectorOrderSpecification.lean": "c0b8ea9b31ac283f91a386a67e98cfeefdec393b1e5812d75fa57ac1e239a838",
     "Common/Proof/Correspondence/CoherenceOrderSpecification.lean": "8c260c0cb55bd2913bce2a1f83e6391e0a823ba0fa46f6ad3303854a7ee7a489",
@@ -1933,7 +1934,7 @@
     "Common/Proof/Correspondence/Integer16OperationCorrespondence.lean": "12b78a134a84117520be6b14e7734e9c06d973061acef340fa3d1fd08cafc3ee",
     "Common/Proof/Correspondence/ActualAddressIndexedMemoryCorrespondence.lean": "e8cce3aa26b6ca9c6650a92e44736ebacf61e6e3074c478c7feadbc2669b55d4",
     "Common/Proof/Correspondence/BidirectionalProxySpecification.lean": "0cdad9f1969801a884ff58577e5eb702cc4216529065c9633e7e7d2f6408dfb3",
-    "Common/Proof/Correspondence/OperationCausalitySpecification.lean": "84b2e05136962589fdfcfaec67e3bb7fe8bdd775042adf3082937b1eff16d991",
+    "Common/Proof/Correspondence/OperationCausalitySpecification.lean": "55cf518d01791b871f01c4d256e75f46790fc0b4f8ea16d1b18df641d6253176",
     "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean": "054449379de17ff9c4df6dfd5b745b65e1239d158e4e7cf54e18ec7e14f4f220",
     "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
     "Common/Proof/Values/SwizzleRangeRules.lean": "52690afd6bc42831455472b74bbed3fbe0071043ecc910bae7cf7c3acb412504",
@@ -2238,7 +2239,7 @@
     "Common/PTX/MemoryModel/Relations/Communication.lean": "962dd2eeb03f165cedfea9bce3410fdd778bcc1c220cb67ce2aba8dfae9af310",
     "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean": "ac74f2d748b00b5b659d73627c7ad4cfe3e64f5aeca170151827811e2dd995cb"
   },
-  "project_theorems_axiom_audited": 34594,
+  "project_theorems_axiom_audited": 34608,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2294,13 +2295,13 @@
     "Tests/manifest.json": "e57aec9ff91a0568a93ed2fd66310db7862cf78b7a594898693170c47eaca578",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "3259a353cc74d6950c899d6cf583a78cc3468b30685a7b52c03efcdd2a3cc78b",
+    "scripts/generate_module_index.py": "3388a83d43e944f61402e71ec73379a76ebba64225f0ae7ef822017a2c9d9e99",
     "scripts/generate_report.py": "59af151a1be0716b16c0d4b518135f8491140f4ed53bae72edda23c1e13def9f",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-11T19:17:29.053031+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-11T19:37:06.187316+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2720,7 +2721,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "2c382ef9afa09513fea4af359be3e9d37a7f2f74a103054ef30d511b20ee51c9",
+  "check_log_sha256": "3b13161fc1cbe6f1ef7d8e84a5e7328f83ebe435f7b2b0078815bb3b7e971241",
   "errors": [],
   "cold_unified_workflow": {
     "status": "passed_actual_complete_public_entry_on_verified_baseline",
@@ -2947,7 +2948,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2982,
+    "current_Audit_stage": 2988,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -2992,5 +2993,22 @@
     "unrestricted_proxy_visibility_from_base": false,
     "full_async_and_mbarrier_pattern_correspondence_certified": false,
     "full_model_complete": false
+  },
+  "unified_proxy_causality_correspondence": {
+    "checked": true,
+    "source_record": "References/unified-proxy-causality-check.json",
+    "single_and_stream_same_unified_witness": true,
+    "particular_physical_byte_retained": true,
+    "represented_propagation_branch_count": 10,
+    "actual_event_provenance_derived": true,
+    "conditional_memory_record_fields_transported": 11,
+    "original_mixed_size_guard_preserved": true,
+    "split_facet_RF_RMW_connected": true,
+    "new_Pre_or_read_only_descriptor_restriction": false,
+    "byte_cause_made_transitive": false,
+    "unrestricted_proxy_visibility_from_base": false,
+    "full_primitive_protocol_ISA_correspondence_certified": false,
+    "full_model_complete": false,
+    "checked_at_utc": "2026-12-11T19:37:06.187316+00:00"
   }
 }

@@ -9,7 +9,8 @@ occurs in these constructors. Protocol/metadata correspondence remains
 a separate semantic audit;this alone does not certify the full ISA. -/
 inductive OperationPreservedRoute (graph : ExecutionGraph SymbolicByte)
     (matching : MBarrierMatching) (base : Rel Nat)
-    (ax ay : ByteAddress) (x y : Nat) : Prop where
+    (ax ay : ByteAddress) (x y : Nat)
+    (synchronization : Rel Nat := graph.completionSW) : Prop where
   | bidirectional (px py : Proxy)
       (source : graph.memoryProxy x px) (target : graph.memoryProxy y py)
       (path : graph.OperationProxyPath base ax ay px py x y)
@@ -23,7 +24,7 @@ inductive OperationPreservedRoute (graph : ExecutionGraph SymbolicByte)
   | api (px py : Proxy) (first last : Nat)
       (source : graph.memoryProxy x px) (target : graph.memoryProxy y py)
       (notTensor : py≠.tensormap) (before : Rel.optional base x first)
-      (completion : graph.completionSW first last) (after : Rel.optional base last y)
+      (completion : synchronization first last) (after : Rel.optional base last y)
   | bulk (wait : Nat) (completion : graph.bulkAcquiringCompletion matching x wait)
       (source : graph.memoryProxy x .async)
       (target : graph.memoryProxy y .generic ∨ (graph.memoryProxy y .async ∧ graph.sameCTA x y))
@@ -71,17 +72,18 @@ def OperationCausalitySpecification (graph : ExecutionGraph SymbolicByte)
       graph.OperationPreservedBase barriers matching middle y
 
 
-theorem preserved_iff_operation_route
+/-- Comparison at one physical byte for an actual transitive base and
+synchronization relation. Sequential API/cut edges are supplied by the
+unified witness; they are not silently replaced by single-launch edges. -/
+theorem preserved_for_base_sync_iff_operation_route
     (graph : ExecutionGraph SymbolicByte)
     (valid : MachineState.ProxyFenceEventsValid graph.events)
     (wellFormed : ∀ id operation,graph.memory? id=some operation → operation.wellFormed)
-    (barriers : BarrierMatching) (matching : MBarrierMatching)
-    (byte : PhysicalByte) (x y : Nat) :
-    graph.wgmmaAwareProxyPreserved barriers matching byte x y ↔
+    (matching : MBarrierMatching) (base synchronization : Rel Nat)
+    (transitive : Rel.Transitive base) (byte : PhysicalByte) (x y : Nat) :
+    graph.wgmmaProxyPreservedForBaseAndSync matching base synchronization byte x y ↔
       ∃ ax ay,graph.accessesAddress x ax byte ∧ graph.accessesAddress y ay byte ∧
-        graph.OperationPreservedRoute matching (graph.wgmmaAwareBaseCausality barriers matching) ax ay x y := by
-  let base:=graph.wgmmaAwareBaseCausality barriers matching
-  have transitive : Rel.Transitive base:=by intro a b c first second;exact Rel.tc_trans first second
+        graph.OperationPreservedRoute matching base ax ay x y synchronization := by
   constructor
   · intro preserved
     rcases preserved with ((bidirectional | directional) | api) |
@@ -154,6 +156,20 @@ theorem preserved_iff_operation_route
       exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
         ⟨wait,ax,ay,completion,sourceAccess,targetAccess,target,path⟩))))))
 
+/-- Single-launch specialization retains the original public statement. -/
+theorem preserved_iff_operation_route
+    (graph : ExecutionGraph SymbolicByte)
+    (valid : MachineState.ProxyFenceEventsValid graph.events)
+    (wellFormed : ∀ id operation,graph.memory? id=some operation → operation.wellFormed)
+    (barriers : BarrierMatching) (matching : MBarrierMatching)
+    (byte : PhysicalByte) (x y : Nat) :
+    graph.wgmmaAwareProxyPreserved barriers matching byte x y ↔
+      ∃ ax ay,graph.accessesAddress x ax byte ∧ graph.accessesAddress y ay byte ∧
+        graph.OperationPreservedRoute matching (graph.wgmmaAwareBaseCausality barriers matching) ax ay x y := by
+  exact graph.preserved_for_base_sync_iff_operation_route valid wellFormed matching
+    (graph.wgmmaAwareBaseCausality barriers matching) graph.completionSW
+    (by intro a b c first second; exact Rel.tc_trans first second) byte x y
+
 theorem operation_preserved_base_projection_iff
     (graph : ExecutionGraph SymbolicByte)
     (valid : MachineState.ProxyFenceEventsValid graph.events)
@@ -192,6 +208,7 @@ theorem operation_causality_projection_iff
     · obtain ⟨byte,ordered⟩:=(graph.operation_preserved_base_projection_iff valid wellFormed barriers matching middle y).mpr preserved
       exact ⟨byte,Or.inr ⟨middle,observation,ordered⟩⟩
 
+#print axioms preserved_for_base_sync_iff_operation_route
 #print axioms preserved_iff_operation_route
 #print axioms operation_preserved_base_projection_iff
 #print axioms operation_causality_projection_iff

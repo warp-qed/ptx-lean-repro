@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.UnifiedProxyCausalityContextRules
 import Common.Proof.Execution.State.TensorMapReplaceEventRules
 import Tests.Frontend.TensorMapReplace
 import Common.Proof.Correspondence.ShuffleProtocolCorrespondence
