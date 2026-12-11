@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1907,
+  "current_project_modules": 1912,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Six specialized arbitrary-descriptor layout/source/publication/read-value proof leaves andAudit import;all prior certificates retained.",
-  "executable_source_changes": "Six new use-side proof leaves andAudit import only;all existing Lean exceptAudit unchanged frombbbd450. Runtime still differs from1676module cold baseline.",
+  "Audit_change": "Five specialized arbitrary-control source/identity/object/matching/serialization proof leaves andAudit import;all prior certificates retained.",
+  "executable_source_changes": "Five new use-side proof leaves andAudit import only;all existing Lean exceptAudit unchanged fromb546fa0. Runtime still differs from1676module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 38204,
-  "current_Audit_log_sha256": "02ea51605a88707a3ed16aa6a1c53540ab4b8b7b18b9e7a42a4219fc8c104b1c",
+  "current_theorem_declarations_axiom_audited": 38232,
+  "current_Audit_log_sha256": "8124f9863aa50992831f37577f131b3d349c7469532c1e5c1223d29cf9151989",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1907-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete stream descriptor reads: event-local layouts/allocation identity and incoming persistent W0; descriptor physical writer fixedat actualevent5; producer internal morally-strong128B facets; actual full128B release/API/rangedacquire/descriptorissue publication with arbitrary Observer-domain offsets. Both descriptor reads UNCONDITIONALLY untainted for original CandidateConstraints; ORIGINAL global noMixed remains necessary to derive W0 oldMap and published newMap. ONE unified Consistent witness handles allbytes and actual read/write events. Arbitrary Oracle,finite fuel,polling,Observer outputs remainfree. Global noMixed,TMA data/transaction budget and unconditional end-to-end output remain UNPROVED. Six new specialized proof leaves andAudit import only;all existingLean exceptAudit byteidentical to bbbd450,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async programs,Observer output or existence witnesses,Pre or constraints. Not full ISA/hardware/model certification and NOT wholecurrentpublicentrycold replay.",
-  "current_comparison_base_commit": "bbbd450f52da1f198ef5e9e921053a5c425856f8",
+  "scope": "Current1912-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete two-stage control inventory and original matching serialization,unknown valid descriptor and arbitrary finite polls. All actual mbarrier records identified,full event identities unique,sole actual event-local physical sharedobject6:128. SAME original CandidateConstraints/Consistent witness retains all actual lifecycle apply transitions;its matching history is PERMUTATION of full source projection,rounds+5 entries,all foreign-object histories empty. Enumeration is NOT imposed as atomic serialization or memoryorder;completeTx keeps map.transferBytes,not assumed16. Completion budget/phase/order,globalnoMixed and unconditional end-to-end output remain UNPROVED. Existing descriptor both-read untaint and conditional old/newmap proof retained. Five new specialized use-side proof leaves+Auditimportonly;all existingLean exceptAudit byteidentical tob546fa0,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT full ISA/hardware/model certification or wholecurrentpublicentrycold replay.",
+  "current_comparison_base_commit": "b546fa0f655b80b01ee64a6018f37e0ad462b753",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "9835bafae16e974bf9a34d41af88740f93f11c558ace970a980f6d12b2ffd661",
+  "current_source_manifest_sha256": "05fde6b7a0251bba416f53b08ccc0a5f40821bdce64b91acced087a0e5ae8ba1",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3079,
+    "current_Audit_stage": 3086,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -360,5 +360,33 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T22:44:16.115736+00:00"
+  },
+  "tensor_history_control_sources": {
+    "checked": true,
+    "source_record": "References/tensor-history-control-source-check.json",
+    "arbitrary_complete_histories": true,
+    "unknown_valid_map_and_finite_polling_preserved": true,
+    "all_actual_controls_accounted_for": true,
+    "actual_control_identities_unique": true,
+    "single_actual_physical_object": [
+      6,
+      128
+    ],
+    "original_matching_is_permutation_of_source_projection": true,
+    "source_order_not_imposed_as_serialization": true,
+    "foreign_object_histories_empty": true,
+    "original_apply_transitions_retained": true,
+    "same_Consistent_witness": true,
+    "completion_count_fixed_or_assumed": false,
+    "transfer_budget_16_proved": false,
+    "completion_phase_or_order_certified": false,
+    "global_noMixed_derived": false,
+    "full_end_to_end_universal_output_proved": false,
+    "runtime_or_existing_semantics_changed": false,
+    "new_tests_Observer_or_existence_witnesses": false,
+    "new_Pre_Oracle_or_memory_constraint": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "checked_at_utc": "2026-12-11T23:02:38.157218+00:00"
   }
 }

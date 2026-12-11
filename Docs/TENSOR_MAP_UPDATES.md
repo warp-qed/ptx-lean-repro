@@ -87,3 +87,6 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 
 
 [任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)已从真实布局、唯一物理写入、内部po和完整128B定向发布，分别推出两次描述符读取未taint；在原noMixed保护内恢复生产者旧对象及消费者更新对象。同一Consistent见证覆盖全部字节和事件，不固定Oracle/等待次数/Observer输出。全局noMixed本身、TMA数据值/预算与端到端输出仍未证明，不能把该有条件结论当成完整全称正确性。
+
+
+[任意历史的控制匹配来源](../Tests/Execution/TensorMapHistory/README.md#任意候选的控制匹配来源)已连接原run的全部初始化/到达/未知字节数complete-tx/任意有限失败轮询/成功wait/失效事件，与同一原Consistent见证的实际对象历史和apply状态转移。对象仅为真实shared6:128，匹配历史是源控制投影的排列，其他对象历史为空；没有固定异步完成位置或phase。map.transferBytes=16、全局noMixed及完整输出仍待推导，未新增程序、Observer输出/存在性证明或修改原协议。

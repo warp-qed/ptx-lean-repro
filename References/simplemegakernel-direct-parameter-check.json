@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-11T22:44:16.115736+00:00",
+  "verified_at_utc": "2026-12-11T23:02:38.157218+00:00",
   "kernel": "SimpleMegakernel",
   "entry": "Kernels/SimpleMegakernel/Proof.lean",
   "conclusions": {
@@ -213,7 +213,7 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-11T22:44:16.115736+00:00",
-  "current_source_check": "Current1907-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete stream descriptor reads: event-local layouts/allocation identity and incoming persistent W0; descriptor physical writer fixedat actualevent5; producer internal morally-strong128B facets; actual full128B release/API/rangedacquire/descriptorissue publication with arbitrary Observer-domain offsets. Both descriptor reads UNCONDITIONALLY untainted for original CandidateConstraints; ORIGINAL global noMixed remains necessary to derive W0 oldMap and published newMap. ONE unified Consistent witness handles allbytes and actual read/write events. Arbitrary Oracle,finite fuel,polling,Observer outputs remainfree. Global noMixed,TMA data/transaction budget and unconditional end-to-end output remain UNPROVED. Six new specialized proof leaves andAudit import only;all existingLean exceptAudit byteidentical to bbbd450,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async programs,Observer output or existence witnesses,Pre or constraints. Not full ISA/hardware/model certification and NOT wholecurrentpublicentrycold replay.",
+  "checked_at_utc": "2026-12-11T23:02:38.157218+00:00",
+  "current_source_check": "Current1912-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete two-stage control inventory and original matching serialization,unknown valid descriptor and arbitrary finite polls. All actual mbarrier records identified,full event identities unique,sole actual event-local physical sharedobject6:128. SAME original CandidateConstraints/Consistent witness retains all actual lifecycle apply transitions;its matching history is PERMUTATION of full source projection,rounds+5 entries,all foreign-object histories empty. Enumeration is NOT imposed as atomic serialization or memoryorder;completeTx keeps map.transferBytes,not assumed16. Completion budget/phase/order,globalnoMixed and unconditional end-to-end output remain UNPROVED. Existing descriptor both-read untaint and conditional old/newmap proof retained. Five new specialized use-side proof leaves+Auditimportonly;all existingLean exceptAudit byteidentical tob546fa0,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT full ISA/hardware/model certification or wholecurrentpublicentrycold replay.",
   "checked": true
 }

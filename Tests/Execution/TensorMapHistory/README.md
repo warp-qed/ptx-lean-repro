@@ -23,6 +23,11 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 | `ArbitraryConsumerEventProof.lean` | 任意完整消费者的真实 acquire、descriptor issue/read、所属 layout 和实际跨启动 API 边；不固定 Observer 域长度或等待次数。 |
 | `ArbitraryPublicationProof.lean` | 对每个真实描述符字节连接 release/API/ranged acquire/issue/data，量化任意完整历史，不预设 Consistent、noMixed 或 map 值。 |
 | `ArbitraryDescriptorReadProof.lean` | 推导实际写字节、消费者描述符未 taint，以及原 noMixed 保护内的更新值；最终 Consistent 结论保留同一个全部22项见证。 |
+| `ArbitraryControlSourceProof.lean` | 任意完整共同历史的全部真实 mbarrier 控制投影，保留未知 map 的 complete-tx 字节数与全部失败轮询。投影顺序不作为对象串行化顺序。 |
+| `ArbitraryControlIdentityProof.lean` | 对任意有限等待次数证明控制事件无重复，并从真实图推出同一完整控制事件的 ID 唯一。 |
+| `ArbitraryControlObjectProof.lean` | 从实际事件局部布局与分配映射推出所有控制操作的对象均为 shared 物理字节6:128。 |
+| `ArbitraryControlMatchingProof.lean` | 将同一原 CandidateConstraints 的每个匹配条目连接真实控制事件、对象地址及原 apply 状态转移，不固定 phase 或完成位置。 |
+| `ArbitraryControlSerializationProof.lean` | 原匹配历史恰为真实控制投影的排列，事件数为失败轮询次数+5；其他对象的匹配历史为空。最终结论复用同一 Consistent 见证。 |
 | `ArbitraryWriteSourceProof.lean` | 将两个来源结论接到任意完整两阶段历史及其真实统一图；同一个 CandidateConstraints 见证的 programPoints 推出所有 global 写入均为事件5。 |
 | `ProducerUnknownMapSourceProof.lean`、`ProducerCandidateSourceProof.lean` | 对任意 Oracle 和任意完整生产者候选，提取真实未知旧描述符，并把全部线程最终状态和事件归约到该描述符的实际五步运行；不先假定旧描述符等于初始化值。 |
 | `ConsumerControlProof.lean` | 参数加载、范围 acquire、barrier 初始化、async fence 和16B期待计数。 |
@@ -97,3 +102,11 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 在原内存法则的全局 noMixed 保护内，生产者读取排除事件5这个后续来源，只能取入口 W0；消费者读取通过实际发布和初始化 coherence 排除 W0，只能取事件5。原 `inputImage` 因而恢复 `oldMap` 与 `newMap`。`consistent_initialized_descriptor_reads` 将所有字节的未 taint 和三个真实事件值放在同一个原22项见证中；没有对子启动分别假定 Consistent，也没有把最终 cause 传递闭包化。
 
 **尚未闭环：** 全局 noMixed 仍是结论内部的原适用条件，尚未从任意完整历史推出。因此这里的 map 新鲜度是有条件的全称结论，不能宣称已经证明任意 Consistent/Complete 历史的端到端输出。后续需推导真实 TMA 完成/等待、数据访问 race/预算，再消去这个条件。记录见 [tensor-history-descriptor-read-check.json](../../../References/tensor-history-descriptor-read-check.json)。
+
+## 任意候选的控制匹配来源
+
+`complete_trace_control_source` 从原公共 run 提取整个共同图的控制事件：一次 initialize(1)、一次 arrive/expect_tx(16)、一次 complete_tx(map.transferBytes)、任意有限次失败 wait、一次成功 wait，以及一次 invalidate。即使数据 effects、map 或等待次数未知，也没有其他控制事件；这个投影保留源事件排列，不将该排列当成异步完成顺序。
+
+`consistent_control_serialization_source` 使用同一个原22项见证，证明其 mbarrier 匹配历史与该真实控制投影互为排列，逐项保留原 lifecycle apply 状态转移。实际事件局部 layout 将它们全部定位到消费者 shared 对象6:128；其他对象历史为空。没有选择新的序列、限定 selectedPhase 或假定完成位于某次等待之前。
+
+**尚需推导：** 原 protocol 的 programOrder、成功等待和计数转移应进一步限制异步完成的合法位置及 map.transferBytes。当前没有证明该字节数等于16，也没有据此宣称全局 noMixed 或完整输出已经成立。记录见 [tensor-history-control-source-check.json](../../../References/tensor-history-control-source-check.json)。

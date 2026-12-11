@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlSerializationProof",
         "Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof",
         "Tests.Execution.TensorMapHistory.ArbitraryWriteSourceProof",
         "Common.Proof.Correspondence.AsyncOrderingContextRules",
@@ -1738,7 +1739,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "da0b17b81132ccd4785236d8a8d8ba4a4e6850c112abb3fe05d8691b92eac8a9",
+      "source_sha256": "def50604b2a06e9d732d036801e63e4d45b81639a4a8d0165b645a2c9971c8d6",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -19728,6 +19729,57 @@
         "Common.Proof.Composition.SequentialMemoryOrderingRules"
       ],
       "source_sha256": "ef5d5e6c1d4bc2f179596c8c48da53b7689466d6a939e990bfe2229c8a3c4e31",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlIdentityProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlIdentityProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlSourceProof"
+      ],
+      "source_sha256": "2d85dbfd77769726e3a4d803c63648bd5a4b2c3c4d300164a9dfd2344c4e6e9a",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlMatchingProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlMatchingProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlObjectProof"
+      ],
+      "source_sha256": "f814588545ade88b6112775fa64784e5956163ff8e428dcf5a77f8df9feedd28",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlObjectProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlObjectProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlIdentityProof"
+      ],
+      "source_sha256": "3b78b184361e8c06f14c85d05be7a803471b1d2556e034eab7c36366402e6f5a",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlSerializationProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlSerializationProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryControlMatchingProof"
+      ],
+      "source_sha256": "b356581ba210d43ea08e4dbebe5bbf8458786f4f6ab5c5272358c7c8248c1a48",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryControlSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryControlSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof",
+        "Common.Proof.Execution.Collectives.MBarrierProjectionIdentityRules"
+      ],
+      "source_sha256": "0f0a2b01f0da28e30b88fc8c712752dff399ee6c01af7c41d1f730bc3413c8cc",
       "layer": "test",
       "runtime_root_reachable": false
     },
