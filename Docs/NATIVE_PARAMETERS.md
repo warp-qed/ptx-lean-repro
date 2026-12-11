@@ -92,9 +92,15 @@ checkNativeGenericGlobalBuffer 检查 generic 地址宽度，并对本次启动�
 
 [NativeCertificate](../Kernels/AmpereTiledMatmul/NativeCertificate.lean) 复用原全称正确性及同候选Consistent/Complete，并独立构造普通维度和K=0的原生源码启动/Pre实例。参数仍直接读取，普通数据与矩阵答案仍经原Oracle及公共协议约束；没有预设累加器或输出。原任意实数Pre/Post不变，有限原生输入只是可表示子集。具体源码闭包和整合状态见[记录](../References/ampere-native-memory-check.json)及validation.json，不认证一般驱动/relocation或IEEE计算。
 
+## MoECombine 的实际专家输出矩阵
+
+[NativeInputProof](../Kernels/MoECombine/NativeInputProof.lean)按偏移0/8/16/24/28，将E0、E1、Y、N、H共32个host字节接到原固定参数映像和同一源码启动。[NativeMemoryProof](../Kernels/MoECombine/NativeMemoryProof.lean)将两块行主序N×H有限binary32输入，经原arena映射写入I；Y及其余未提供字节保留任意base。由实际字节推导原Pre的参数和两项输入条件，原arena.Valid、同设备、几何、行列覆盖及不溢出条件逐项保持。
+
+[NativeCertificate](../Kernels/MoECombine/NativeCertificate.lean)复用原任意一致完成执行的Post证明及同候选Consistent/Complete，另独立构造原生源码启动与Pre实例。一般定理量化任意N/H及其实际有限输入，包括空输出；不添加尺寸正性、正确Oracle或结果条件。该入口尚未证明与前一原生MoE阶段的字节缓冲区交接，也不认证完整驱动/relocation、IEEE算术或硬件。源码闭包见[记录](../References/moecombine-native-memory-check.json)，整合状态以validation.json为准。
+
 ## 尚未完成的通用对应
 
-initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting 与 AmpereTiledMatmul 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
+initial 仍是模型的初始字节图；可选设备输入入口已检查并初始化所给区域，其余字节保留 base。参数物理初值与固定映像、输入类型说明与 host ABI 的一般对应尚需逐布局建立。TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、MoERouting、AmpereTiledMatmul 与 MoECombine 已从实际参数与设备输入字节推导各自原 Pre；其余 Kernel 仍使用原有逻辑输入和原 Pre，不能据此宣称已全部迁移原生入口。
 
 
 原生缓冲区适配不等于完整 ABI/编译器对应。驱动提供的实际 relocation、generic 指针窗口、constant-bank 及多模块生命周期仍需对应；结构体 raw buffer 的有限浮点字段已有显式类型/布局入口；调用方字段说明与真实 host ABI 的对应、任意位重解释仍需验证。原生 tensor-map 编码、设备更新及跨启动缓存历史仍是独立未完成项。既有10个 Kernel 的逻辑输入映像和原规约没有被该可选入口替换或加强。

@@ -1,3 +1,4 @@
+import Kernels.MoECombine.NativeCertificate
 import Common.Proof.Correspondence.LdMatrixSpecification
 import Common.Proof.Correspondence.MmaFragmentSpecification
 import Common.Proof.Correspondence.ShuffleSpecification

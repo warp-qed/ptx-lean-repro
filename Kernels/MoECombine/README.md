@@ -8,6 +8,9 @@
 
 | 文件或文件组 | 用途 |
 | --- | --- |
+| [NativeInputProof.lean](NativeInputProof.lean) | 检查E0/E1/Y/N/H共32个实际host字节，经原源码ABI得到原参数映像与同一启动。 |
+| [NativeMemoryProof.lean](NativeMemoryProof.lean) | 两块行主序N×H有限binary32数组经原arena写入I，推导原Pre；其余字节保留任意base。 |
+| [NativeCertificate.lean](NativeCertificate.lean) | 从实际输入连接原全称正确性与同候选Consistent/Complete；独立给出原生Pre可满足性。 |
 | [WitnessLaunchProof.lean](WitnessLaunchProof.lean) | 从本 Kernel 的实际候选事件分解证明每个事件属于该次真实启动；用于共同历史身份与顺序证明。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
@@ -47,7 +50,7 @@ Y[i,j]=E0[i,j]+E1[i,j]，包括原规格的空输出。 数学规格与实际 `P
 
 ## 4. Launch and Memory Layout
 
-线程按 token/输出列定位；三个指针与 N/H 共 32 字节入口参数。
+线程按 token/输出列定位；三个指针与 N/H 共 32 字节入口参数。可选原生入口按0/8/16/24/28偏移接收host字节，并从两块行主序N×H设备输入推导原Pre；没有提供的Y和其他字节保留任意base。
 
 
 对两个专家的输出矩阵逐元素求和。每个有效线程处理一个 token 和一个输出列，读取 E0、E1 并写入 Y；行或列越界时直接退出，覆盖任意符合原始 Pre 的尺寸与空输出情况。

@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.MoECombine.NativeCertificate",
         "Common.Proof.Correspondence.LdMatrixSpecification",
         "Common.Proof.Correspondence.MmaFragmentSpecification",
         "Common.Proof.Correspondence.ShuffleSpecification",
@@ -1593,7 +1594,7 @@
         "Tests.MemoryModel.WgmmaOrdering",
         "Tests.MemoryModel.WgmmaRegisters"
       ],
-      "source_sha256": "f2bdd6fe61cd891a1515a6c9e254118d2cb568a106d2c206525fec45318d0f32",
+      "source_sha256": "e1144e2bbc0babee9fdfc777b1c81efd7cadd80f21e9d174650cbed711f40dd4",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -15453,6 +15454,41 @@
         "Kernels.MoECombine.Ptx"
       ],
       "source_sha256": "c481e57fafa440e3d85f7cae5ad5d73637293e0387c4ca70d86692729e216ebc",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeCertificate",
+      "path": "Kernels/MoECombine/NativeCertificate.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeMemoryProof",
+        "Kernels.MoECombine.NonvacuityProof",
+        "Kernels.MoECombine.PreSatisfiabilityProof"
+      ],
+      "source_sha256": "ac2239e5cff232e8e54c2360e0f6cfb606d4d4fdea237165a125f8129e4a6d21",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeInputProof",
+      "path": "Kernels/MoECombine/NativeInputProof.lean",
+      "imports": [
+        "Frontend.NativeParameters",
+        "Kernels.MoECombine.SourceLaunchProof"
+      ],
+      "source_sha256": "f0a91f76f0d36a2414702a9b2b37b767e88f741f0b3fc1b8fcc41524a534af59",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeMemoryProof",
+      "path": "Kernels/MoECombine/NativeMemoryProof.lean",
+      "imports": [
+        "Frontend.NativeFloatBufferRules",
+        "Frontend.NativeLaunch",
+        "Kernels.MoECombine.NativeInputProof"
+      ],
+      "source_sha256": "4e7c6f5e2f37a3a89d283a2ec07fbb1706332de971012280c3e46c8f325758c8",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
