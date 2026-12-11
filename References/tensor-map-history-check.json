@@ -6,9 +6,11 @@
     "Common/Proof/Composition/SequentialTensorMapSourceRules.lean",
     "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean",
     "Tests/Execution/TensorMapHistory/ProducerCandidateSourceProof.lean",
-    "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean"
+    "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean",
+    "Tests/Execution/TensorMapHistory/ConsumerCandidateSourceProof.lean",
+    "Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean"
   ],
-  "scope": "Actual current1779-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. Arbitrary complete producer full state/event normal form and unknown consumer literal input/control source plus SAME-map actual descriptor/completion proved;not arbitrary completion budget16 or freshness. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification.",
+  "scope": "Current1796-module full project axiom Audit,exact-source reuse plus affected compilation;24 actual parser/export/Lean fixtures and17 checker diagnostics reused only after checking their full project import closure and unchanged fixture/exporter sources. Original10 Kernel PTX/Pre/Post and MoE preserved;merged CUTLASS BUG0024 retained. ANY complete actual consumer has an ENTIRE operational source-event normal form,including arbitrary finite failed polling and first success. A single-event byte-graph diagnostic using actual weak descriptor replacement and actual input image satisfies all11 enabled memory laws plus noMixed while selecting own-write RF and differing from initialization. This is NOT a full Consistent counterexample. Internal non-atomic read/write representation requires review before arbitrary-candidate freshness. No runtime,22fields,original Pre/Post or async semantics changed in this phase. Current whole-entry cold replay,native opaque encoding,full paper/ISA and hardware certification NOT established.",
   "conclusions": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -29,6 +31,11 @@
     "fixed_host_parameters_direct": true,
     "mutable_global_TMA_stream_gate_open": true,
     "runtime_evaluator_changed_in_this_phase": false,
+    "arbitrary_complete_consumer_entire_source_events_proved": true,
+    "arbitrary_finite_polling_first_success_derived": true,
+    "weak_replacement_self_source_memory_component_boundary_proved": true,
+    "weak_replacement_full_Consistent_counterexample_proved": false,
+    "non_atomic_internal_read_write_correspondence_certified": false,
     "original_22_constraints_changed": false,
     "original_Kernel_Pre_Post_changed": false,
     "arbitrary_completed_consumer_actual_descriptor_source_proved": true,
@@ -312,10 +319,15 @@
     "Tests/Execution/TensorMapHistory/CauseOrderProof.lean": "2c96402a986efccc8b57d95bee0012c0ba5e0addad8263e03f4ca8cb7235d20b",
     "Tests/Execution/TensorMapHistory/ComponentProof.lean": "0355cf9f2cd3b44f51fedb09cb2a64ca6df37e8b6daa0e31fad301bb31ee1717",
     "Tests/Execution/TensorMapHistory/ConsistencyProof.lean": "579c7030ff2667a71d949ff7c109a0f64ebd1bb73cc822a3a9abbe9679813b24",
+    "Tests/Execution/TensorMapHistory/ConsumerCandidatePollingSourceProof.lean": "fef71ae2c1da8ba2ac6af57d2544e8339044d00806645501cccc9f5b75756769",
+    "Tests/Execution/TensorMapHistory/ConsumerCandidateSourceProof.lean": "43b091bdf8be1c0ed4eec0b935c9e8c14a47f6dfaa06976df60cc3c7b676e060",
     "Tests/Execution/TensorMapHistory/ConsumerControlProof.lean": "25741b0f0ef91c290934ccc45f3ba6776bfa9bdc440271aa36ef7fd07f1953ac",
     "Tests/Execution/TensorMapHistory/ConsumerDataProof.lean": "6f9c1d6a88edef945f31c8edf84266b2feced177a74654c29c91e8c01290c6cc",
     "Tests/Execution/TensorMapHistory/ConsumerFinishProof.lean": "543856d5a451144b92753b435827d3b700ab4413983d7143daa93006dee4106b",
+    "Tests/Execution/TensorMapHistory/ConsumerPollingSourceProof.lean": "00b1f512fb5f879d6d12937bd92eaaa4ad5b9e3930336dbcf0fdfbda25c77046",
+    "Tests/Execution/TensorMapHistory/ConsumerPollingStepSourceProof.lean": "5f694f75d791fd51b5ee868beb607e96d4dba52da4cedf16a1446e059ea6bf11",
     "Tests/Execution/TensorMapHistory/ConsumerSource.lean": "4cd6261d5c576a575b59100b3a3c2a7d5f52afc883e213fc24d518a370d7593f",
+    "Tests/Execution/TensorMapHistory/ConsumerTailSourceProof.lean": "bb5f060c70118cb30480d7641a944cd672a7e2d18759d3c0f58cf0d07eae89c9",
     "Tests/Execution/TensorMapHistory/ConsumerUnknownMapDataSourceProof.lean": "5a89afedb531740f8e636b591e3dc34cc296d038ffe06fd16ce356a1e22cdca7",
     "Tests/Execution/TensorMapHistory/ConsumerUnknownMapSourceProof.lean": "7d68da43884fb7cc84ed2f127ad65a232e2fbec7d26849d3c2e5cfd0270416c6",
     "Tests/Execution/TensorMapHistory/ControlEventProof.lean": "0a1a1114362cfa546f2aed79457ce8489dba2ccc5e9f72db6cbc1a615154fb3c",
@@ -349,6 +361,7 @@
     "Tests/Execution/TensorMapHistory/ReadPayloadProof.lean": "e4f9efc5bb9278126b26d12df2bd402c3f5a047f98c5f21f238fe288b7a2c75f",
     "Tests/Execution/TensorMapHistory/ReadSourceFactProof.lean": "cf017b57f8a343760bd906b8a5a25b6c89a1ec4abd4145d2acf9652660af83a0",
     "Tests/Execution/TensorMapHistory/ReleaseInventoryProof.lean": "903787a6fa211b2190c39b3cb1a7fb5c8285684ee90ca163f0a3d3db8200d639",
+    "Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean": "876fe0821d2eada1f2f7ba412f11adf0206605e88705d809e4838489c9b28d6d",
     "Tests/Execution/TensorMapHistory/ResourceAdmissionProof.lean": "09ff4bd5f3e5e3b1f345aa3d272d63250cac809f380a2cf94202d27d16917d56",
     "Tests/Execution/TensorMapHistory/ResourceLayoutProof.lean": "2b5ada1a95fcb18da6b745b0836e953aa55bf3cd9cbe5d82f17b8ecae97b553c",
     "Tests/Execution/TensorMapHistory/ResourceOwnerProof.lean": "aa395712c7d09d36332c758dfb37bba743e86faf4f7ce871e79a127e05faae45",
@@ -361,6 +374,6 @@
     "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TensorMapHistory/consumer.ptx": "c44a122653f6644d135a9cfa4cbfe3f45d21ac3f5eefc01fe54a5323182bf0b7"
   },
-  "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
-  "current_source_check": "Actual current1779-module full project Audit, all24 actual parser/export/Lean whole-source fixtures and17 checker diagnostics reused from successful2915 with their full import closure and actual test/exporter/PTX source identity checked. Includes unified mutable-global tensor-map shared history with SAME22, actual source/resource/input admission and SAME Consistent/Complete for arbitrary two64bit input words. Arbitrary complete producer full state/event normal form and unknown consumer literal input/control source plus SAME-map actual descriptor/completion proved;not arbitrary completion budget16 or freshness. All original10 Kernel PTX/Pre/Post and MoE preserved;includes CUTLASS BUG0007/BUG0065. Artifact reuse requires positive receipts and exact transitive source identity. Not arbitrary-candidate descriptor freshness,native opaque encoding,current public-entry cold replay or full paper/ISA certification."
+  "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
+  "current_source_check": "Current1796-module full project axiom Audit,exact-source reuse plus affected compilation;24 actual parser/export/Lean fixtures and17 checker diagnostics reused only after checking their full project import closure and unchanged fixture/exporter sources. Original10 Kernel PTX/Pre/Post and MoE preserved;merged CUTLASS BUG0024 retained. ANY complete actual consumer has an ENTIRE operational source-event normal form,including arbitrary finite failed polling and first success. A single-event byte-graph diagnostic using actual weak descriptor replacement and actual input image satisfies all11 enabled memory laws plus noMixed while selecting own-write RF and differing from initialization. This is NOT a full Consistent counterexample. Internal non-atomic read/write representation requires review before arbitrary-candidate freshness. No runtime,22fields,original Pre/Post or async semantics changed in this phase. Current whole-entry cold replay,native opaque encoding,full paper/ISA and hardware certification NOT established."
 }

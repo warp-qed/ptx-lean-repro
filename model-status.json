@@ -27,7 +27,7 @@
       "pre_satisfiable": "TwoThreadAdd.Unified.pre_satisfiable",
       "combined": "TwoThreadAdd.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/twothreadadd-direct-parameter-check.json"
     },
     "SimpleMegakernel": {
@@ -38,7 +38,7 @@
       "pre_satisfiable": "SimpleMegakernel.Unified.pre_satisfiable",
       "combined": "SimpleMegakernel.Unified.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/simplemegakernel-direct-parameter-check.json"
     },
     "Elementwise": {
@@ -49,7 +49,7 @@
       "pre_satisfiable": "Elementwise.pre_satisfiable",
       "combined": "Elementwise.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/elementwise-direct-parameter-check.json"
     },
     "ScalarMatmul": {
@@ -67,7 +67,7 @@
       ],
       "combined": "ScalarMatmul.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/scalarmatmul-direct-parameter-check.json"
     },
     "FlashAttention": {
@@ -81,7 +81,7 @@
       ],
       "combined": "FlashAttention.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/flashattention-direct-parameter-check.json"
     },
     "MoERouting": {
@@ -95,7 +95,7 @@
       "combined": "MoERouting.correctness_and_nonvacuity",
       "frame": "MoERouting.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/moerouting-direct-parameter-check.json"
     },
     "MoEExperts": {
@@ -109,7 +109,7 @@
       "combined": "MoEExperts.correctness_and_nonvacuity",
       "frame": "MoEExperts.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/moeexperts-direct-parameter-check.json"
     },
     "MoECombine": {
@@ -123,7 +123,7 @@
       "combined": "MoECombine.correctness_and_nonvacuity",
       "frame": "MoECombine.unmodified_global_bytes",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/moecombine-direct-parameter-check.json"
     },
     "AmpereTiledMatmul": {
@@ -133,7 +133,7 @@
       "joint_nonvacuity": "AmpereTiledMatmul.Witness.original_pre_joint_nonvacuity",
       "pre_satisfiable": "AmpereTiledMatmul.pre_satisfiable",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/ampere-direct-parameter-check.json"
     },
     "HopperMatmulParam": {
@@ -144,7 +144,7 @@
       "pre_satisfiable": "HopperMatmulParam.pre_satisfiable",
       "combined": "HopperMatmulParam.correctness_and_nonvacuity",
       "checked": true,
-      "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+      "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
       "record": "References/hopperparam-direct-parameter-check.json"
     }
   },
@@ -2868,7 +2868,7 @@
       "semantic_review": "partial;universal operational source inversion and full joint existence certificate;not arbitrary-candidate freshness or complete ISA/hardware inclusion",
       "known_limitations": [
         "Other descriptor fields/modes and native opaque encoding remain open.",
-        "Arbitrary-candidate descriptor freshness/correctness is not established by this existence certificate."
+        "Arbitrary-candidate descriptor freshness/correctness is not established by this existence certificate. All11 enabled memory laws permit self-source in the collapsed weak update byte projection;internal read/write representation requires review. No complete Consistent counterexample has been constructed."
       ],
       "record": "References/tensor-map-history-check.json"
     }
@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-11T15:30:45.860965+00:00",
+  "checked_at_utc": "2026-12-11T16:14:55.166091+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3744,7 +3744,7 @@
     "actual_suite_stage": 2915,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 2926,
+    "current_Audit_stage": 2942,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 189,
     "roots": [
@@ -3760,7 +3760,7 @@
     "test_exporter_and_all_registered_PTX_sources_unchanged": true,
     "not_replayed_in_current_Audit_stage": true
   },
-  "status": "passed_current_unified_mutable_tensor_map_history",
+  "status": "passed_current_operational_source_and_memory_boundary_audit",
   "tensor_map_history": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -3781,6 +3781,11 @@
     "fixed_host_parameters_direct": true,
     "mutable_global_TMA_stream_gate_open": true,
     "runtime_evaluator_changed_in_this_phase": false,
+    "arbitrary_complete_consumer_entire_source_events_proved": true,
+    "arbitrary_finite_polling_first_success_derived": true,
+    "weak_replacement_self_source_memory_component_boundary_proved": true,
+    "weak_replacement_full_Consistent_counterexample_proved": false,
+    "non_atomic_internal_read_write_correspondence_certified": false,
     "original_22_constraints_changed": false,
     "original_Kernel_Pre_Post_changed": false,
     "arbitrary_completed_consumer_actual_descriptor_source_proved": true,

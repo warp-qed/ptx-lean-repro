@@ -63,3 +63,9 @@ def TensorMapReplaceData.operation (data : TensorMapReplaceData) (thread : Threa
 检查范围以 [validation.json](../validation.json) 和源码绑定证据为准。全称 Kernel 证书、组件定理和严格源准入各自说明其范围，不能替代完整论文模型验收。
 
 任意候选来源证明还覆盖完整生产者：实际固定参数推出唯一更新地址和新基址，而旧对象仍由普通 Oracle 读取；任意完整候选的全部线程状态和事件可归约到其未知旧对象的五步运行。消费者从真实成功调用推导固定坐标、共享基址和 barrier，真实描述符读与 complete-tx 保留同一未知 map，字节数尚未预设为16。两侧结论都是原内存法则之前的执行来源性质，不代替全局 mixed-size/taint 适用性及新鲜度证明。见 [来源模块导读](../Tests/Execution/TensorMapHistory/README.md)。
+
+## 任意候选证明中的读取分量边界
+
+整个任意完整消费者的源事件正规形已由 [ConsumerCandidateSourceProof](../Tests/Execution/TensorMapHistory/ConsumerCandidateSourceProof.lean) 提取，真实失败轮询、成功等待、共享读、失效和退出均来自同一实际运行。
+
+[ReplacementSelfSourceProof](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean) 给出了当前弱更新单事件表示的独立字节图边界：使用实际更新操作和原输入描述符，即使 noMixed 成立且全部11项内存法则启用，自身写源仍可使读取与初始化不同。该图不是完整 Consistent 反例。需要先审核并连接非原子读写分量的内部表示，才能继续从原内存规则推出任意候选新鲜度；不能将未证结论补入 Pre 或 Oracle。

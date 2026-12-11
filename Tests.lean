@@ -131,11 +131,17 @@ import Tests.MemoryModel.WgmmaData
 import Tests.MemoryModel.WgmmaOrdering
 import Tests.MemoryModel.WgmmaPatternPhase
 import Tests.MemoryModel.WgmmaRegisters
-
 import Tests.Execution.TypedBitTransfer.Proof
-
 import Tests.Execution.TypedSelection.Proof
-
 import Tests.Execution.RawFloatMemory.Proof
-
+import Tests.Execution.TensorMapHistory.ConsumerCandidatePollingSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerCandidateSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerPollingSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerPollingStepSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerTailSourceProof
+import Tests.Execution.TensorMapHistory.PayloadSourceProof
+import Tests.Execution.TensorMapHistory.ProducerUnknownMapSourceProof
+import Tests.Execution.TensorMapHistory.ReplacementSelfSourceProof
+import Tests.Execution.TensorMapHistory.SourceProof
+import Tests.Execution.TensorMapHistory.TensorMapInputSourceProof
 /-! All registered Lean test modules. Does not assert complete ISA coverage. -/

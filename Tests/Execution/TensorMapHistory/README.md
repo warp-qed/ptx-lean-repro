@@ -19,6 +19,9 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 | `ConsumerControlProof.lean` | 参数加载、范围 acquire、barrier 初始化、async fence 和16B期待计数。 |
 | `ConsumerUnknownMapSourceProof.lean` | 对任意 Oracle 和任意已退出有限运行，证明实际描述符读取出现在完整线程事件中，并从公共 guard 推导未知描述符有效性；不预先固定 map、元素数、数据值或等待轮数，不据此宣称新鲜度。 |
 | `ConsumerUnknownMapDataSourceProof.lean` | 从任意成功 TMA 调用推出源码中的零坐标、共享基址和 barrier，保留未知 map/数据/元素数；对任意完成运行，将真实描述符读取与真实 complete-tx 的字节数绑定到同一个未知 map。 |
+| `ConsumerPollingStepSourceProof.lean`、`ConsumerPollingSourceProof.lean` | 从真实 wait/分支求值提取任意有限次失败轮询和第一次成功；完成性用于排除永远留在循环的有限候选，没有假定第一轮成功或给等待设定上限。 |
+| `ConsumerCandidatePollingSourceProof.lean`、`ConsumerTailSourceProof.lean`、`ConsumerCandidateSourceProof.lean` | 同一个任意完整候选的 TMA 前缀、真实轮询、两次共享加载、失效和退出连接为整个事件列表；未知 map、TMA 数据效果、读值及轮询次数均保留，未预设传输16B或新鲜度。 |
+| `ReplacementSelfSourceProof.lean` | 使用实际弱更新操作及原输入映像的单事件字节图，证明全部11项内存法则和 noMixed 仍允许自身写入作为读源，且读字节可不同于初始化。它是读取分量表示的边界诊断，不是完整 CandidateConstraints/Consistent 执行反例。 |
 | `ConsumerDataProof.lean` | TMA 的独立描述符读取与两个数据读取/共享写入事件。 |
 | `ConsumerFinishProof.lean` | 实际等待、共享加载与 barrier 失效。 |
 | `ExecutionProof.lean` | 从实际公共 run 逐步连接到退出、两个结果寄存器和查询计数。 |
@@ -63,3 +66,11 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 规范依据为固定 [PTX ISA9.4](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html)：§9.7.10.29（弱整对象更新）、§9.7.15.4（定向 proxy fence）、§9.7.15.16（mbarrier 生命周期）及2D TMA指令章节。符号 tensor-map 字节沿用论文数学表示，不宣称对应未公开的驱动二进制编码。
 
 通用TMA源协议及其任意调用证明分别见 Common/PTX/Composition/TensorMapSourceProtocol.lean 和 Common/Proof/Composition/TensorMapSourceProtocolRules.lean；SequentialTensorMapSourceRules 将其接到 stage 能力。它们不选择描述符值、rf/co 或 Post。
+
+## 当前端到端证明的具体缺口
+
+`completed_consumer_candidate_source` 已覆盖同一任意完整消费者的整个事件列表，包含任意有限次失败等待；它只证明执行来源，不选择 `rf/co`，也不证明未知描述符与初始化或生产者结果相同。
+
+`ReplacementSelfSource.actual_initial_image_boundary` 进一步表明：把弱描述符更新的读取和写入压在同一个事件编号下时，仅靠当前11项内存法则不能推出旧描述符来自 W0。该单事件图满足 noMixed，选择 `rf(byte, event 0, 0)`，且至少一个实际描述符读字节不同于原初始化。现有 SC-per-location 自身读源排除定理要求 `strong(0,0)`；弱操作没有作用域，严格程序序也不含 `(0,0)`，因而不能直接应用。
+
+此结论没有构造完整共同历史的反例，也不推翻已验的联合非空洞性或原10个 Kernel 证书。下一步须核对非原子读写分量的内部表示与规范，再接入公共执行及已有证明；不得通过加入期望 Oracle、加强 Pre、添加原子保证或取消 mixed-size/taint 保护来绕过这一义务。完成该核对前，不应宣称任意候选的新鲜度已成立。

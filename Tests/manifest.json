@@ -10,6 +10,18 @@
     },
     {
       "kind": "Regression",
+      "source": "Tests/Execution/TensorMapHistory/ConsumerCandidateSourceProof.lean",
+      "theorem": "completed_consumer_candidate_source",
+      "scope": "ANY complete actual consumer candidate: ENTIRE source event list from the SAME arbitrary Oracle/fuel,including any finite failed polling prefix,first true wait,two actual shared loads,invalidation and exit. Unknown map/effects/read payloads retained. No added Pre,termination theorem,assumed16B budget or freshness."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean",
+      "theorem": "actual_initial_image_boundary",
+      "scope": "Single-operation byte projection of actual weak replacement and fixture input image. All11 enabled memory laws and noMixed permit own-write RF with an actual read fragment different from initialization. NOT a full CandidateConstraints or Consistent execution counterexample;diagnoses an obligation in the internal non-atomic read/write representation."
+    },
+    {
+      "kind": "Regression",
       "source": "Tests/Execution/TensorMapHistory/ProducerCandidateSourceProof.lean",
       "theorem": "completed_producer_candidate_source",
       "scope": "Same literal producer PTX,arbitrary Oracle and any complete candidate:all final thread states/events equal the five-step producer for its actual unknown old descriptor. No desired old-map value,no memory-law applicability assumption and no new Pre."

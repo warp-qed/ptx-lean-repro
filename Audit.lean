@@ -163,7 +163,6 @@ import Tests.Frontend.ConstantPointerSource
 import Tests.Frontend.ConstantPointers
 import Common
 import Common.Functions
-import Common.Proof
 import Common.PTX.Base.Address
 import Common.PTX.Semantics.AddressConversion
 import Common.Proof.Execution.State.AddressConversionRules
@@ -1618,8 +1617,19 @@ import cutlass.Bug0024RmsNormOffset.WitnessBase
 import cutlass.Bug0024RmsNormOffset.WitnessProof
 import cutlass.Bug0024RmsNormOffset.Proof
 import cutlass.Bug0024RmsNormOffset.Certificate
-
-
+import Tests.Execution.TensorMapHistory.ConsumerCandidatePollingSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerCandidateSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerPollingSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerPollingStepSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerTailSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof
+import Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof
+import Tests.Execution.TensorMapHistory.PayloadSourceProof
+import Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof
+import Tests.Execution.TensorMapHistory.ProducerUnknownMapSourceProof
+import Tests.Execution.TensorMapHistory.ReplacementSelfSourceProof
+import Tests.Execution.TensorMapHistory.SourceProof
+import Tests.Execution.TensorMapHistory.TensorMapInputSourceProof
 /- This suffix runs after the original file has also been checked on its own.
 Audit every theorem declared in project modules and the current proof source,
 including generated theorem declarations, using Lean's own dependency collector. -/
