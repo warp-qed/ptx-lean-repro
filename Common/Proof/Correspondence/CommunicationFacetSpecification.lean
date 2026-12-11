@@ -100,23 +100,24 @@ theorem facet_communication_iff_operation_or_internal_from_read (graph : ByteGra
     · exact ⟨byte,Or.inr (Or.inr readWrite)⟩
     · exact ⟨byte,Or.inr (Or.inr readWrite)⟩
 
-/-- In every legal graph,the only FR edge hidden by operation projection
-is inside a genuine RMW. A malformed load/store with both data facets
-cannot be used to justify dropping such an edge. -/
-theorem internal_from_read_is_rmw (graph : ByteGraph Byte)
+/-- A legal operation with an internal FR edge has both data facets:
+it is an atomic/reduction RMW or the explicit non-atomic tensor-map update.
+The latter is not assigned RMW atomicity or observation-hop privileges. -/
+theorem internal_from_read_is_rmw_or_tensorMapReplace (graph : ByteGraph Byte)
     (wellFormed : ∀ id operation,graph.operation id = some operation → operation.wellFormed)
     (readSources : ∀ byte source read,graph.rf byte source read →
       graph.readsByte read byte ∧ graph.sourceExists byte source)
     (coSources : ∀ byte source target,graph.co byte source target →
       graph.sourceExists byte source ∧ graph.sourceExists byte target)
-    (id : Nat) (byte : PhysicalByte) (internal : graph.fr byte id id) : graph.rmw id := by
+    (id : Nat) (byte : PhysicalByte) (internal : graph.fr byte id id) :
+    graph.rmw id ∨ ∃ operation,graph.operation id=some operation ∧
+      operation.kind=.tensorMapReplace := by
   obtain ⟨source,chosen,ordered⟩ := internal
   obtain ⟨_,reader,readFound,readAccess,readFacet,_⟩ := (readSources byte source id chosen).1
   obtain ⟨_,writer,writeFound,writeAccess,writeFacet,_⟩ := (coSources byte source (.event id) ordered).2
   have same := Option.some.inj (readFound.symm.trans writeFound)
   subst writer
   have legal := wellFormed id reader readFound
-  refine ⟨reader,readFound,?_⟩
   cases kind : reader.kind with
   | load =>
     rw [MemoryOperation.wellFormed,kind] at legal
@@ -131,25 +132,28 @@ theorem internal_from_read_is_rmw (graph : ByteGraph Byte)
   | atomic | reduction =>
     have shaped := legal
     rw [MemoryOperation.wellFormed,kind] at shaped
-    exact shaped.2.1
+    exact Or.inl ⟨reader,readFound,shaped.2.1⟩
+  | tensorMapReplace=>exact Or.inr ⟨reader,readFound,kind⟩
 
-theorem communication_projection_omits_only_internal_rmw (graph : ByteGraph Byte)
+theorem communication_projection_omits_only_internal_read_write (graph : ByteGraph Byte)
     (wellFormed : ∀ id operation,graph.operation id = some operation → operation.wellFormed)
     (readSources : ∀ byte source read,graph.rf byte source read →
       graph.readsByte read byte ∧ graph.sourceExists byte source)
     (coSources : ∀ byte source target,graph.co byte source target →
       graph.sourceExists byte source ∧ graph.sourceExists byte target)
     (first last : Nat) (facet : graph.facetCommunication first last)
-    (absent : ¬graph.communication first last) : first = last ∧ graph.rmw first := by
+    (absent : ¬graph.communication first last) : first = last ∧
+      (graph.rmw first ∨ ∃ operation,graph.operation first=some operation ∧
+        operation.kind=.tensorMapReplace) := by
   rcases (graph.facet_communication_iff_operation_or_internal_from_read first last).mp facet with
     communication | ⟨same,byte,internal⟩
   · exact False.elim (absent communication)
   · subst last
-    exact ⟨rfl,graph.internal_from_read_is_rmw wellFormed readSources coSources first byte internal⟩
+    exact ⟨rfl,graph.internal_from_read_is_rmw_or_tensorMapReplace wellFormed readSources coSources first byte internal⟩
 
 #print axioms communication_iff_typed_facet_projection
 #print axioms facet_communication_iff_operation_or_internal_from_read
-#print axioms internal_from_read_is_rmw
-#print axioms communication_projection_omits_only_internal_rmw
+#print axioms internal_from_read_is_rmw_or_tensorMapReplace
+#print axioms communication_projection_omits_only_internal_read_write
 end ByteGraph
 end PTX.Model

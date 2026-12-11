@@ -40,6 +40,7 @@ Module 使用 decodeTargetedEntryBody 将声明的 GPU 目标绑定到实际指�
 | [NativeFloatBufferRules.lean](NativeFloatBufferRules.lean) | 从任意长度的实际有限浮点字节数组推导逐元素切片、完整归一化及字节值；空数组不创建非空字段。 |
 | [Scalar.lean](Scalar.lean)、[Memory.lean](Memory.lean)、[AddressConversion.lean](AddressConversion.lean)、[CvtaParam.lean](CvtaParam.lean)、[IntegerConversion.lean](IntegerConversion.lean)、[Real.lean](Real.lean)、[RealConversion.lean](RealConversion.lean) | 标量、访存、地址和数值转换指令的源语法解码。 |
 | [Async.lean](Async.lean)、[Bulk.lean](Bulk.lean)、[MBarrier.lean](MBarrier.lean)、[CTABarrier.lean](CTABarrier.lean)、[Fence.lean](Fence.lean)、[Shuffle.lean](Shuffle.lean) | 复制、barrier/mbarrier、fence 与 shuffle 指令解码。 |
+| [TensorMapReplace.lean](TensorMapReplace.lean) | 解码已表示的 global-address 描述符更新；whole-entry 的版本/目标/类型检查连接同一公共指令。其他字段明确拒绝。 |
 | [Matrix.lean](Matrix.lean)、[MatrixContext.lean](MatrixContext.lean)、[Wgmma.lean](Wgmma.lean) | ldmatrix/MMA/WGMMA 及入口矩阵上下文解码。 |
 | [OperandRegisterTypes.lean](OperandRegisterTypes.lean)、[ScalarRegisterTypes.lean](ScalarRegisterTypes.lean)、[MemoryRegisterTypes.lean](MemoryRegisterTypes.lean)、[CollectiveRegisterTypes.lean](CollectiveRegisterTypes.lean)、[ProtocolRegisterTypes.lean](ProtocolRegisterTypes.lean) | 检查操作数与寄存器类型；把类型信息交给统一指令准入。 |
 

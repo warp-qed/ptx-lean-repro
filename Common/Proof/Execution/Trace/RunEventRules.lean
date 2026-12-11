@@ -1,3 +1,4 @@
+import Common.Proof.Execution.State.TensorMapReplaceDataRules
 import Common.Proof.Values.Integer16FrameRules
 import Common.Proof.Execution.Memory.VectorMemoryRules
 import Common.Proof.Execution.State.RegisterMemoryRules
@@ -464,6 +465,9 @@ theorem evalOpcode_events_extend (s next : MachineState) (geometry : LaunchGeome
       exact (evalVectorStore_frame s next geometry thread environment O spec h).2.2.2
   | atomic spec => exact evalAtomic_events_extend s next geometry thread environment O spec h
   | shuffle spec => exact evalShuffle_events_extend s next geometry thread O spec h
+  | tensorMapReplace spec =>
+    obtain ⟨data,_,rfl⟩:=evalTensorMapReplace_data_provenance s next geometry thread environment O spec h
+    exact ⟨_,rfl⟩
   | tma2D spec => exact evalTma2D_events_extend s next geometry thread environment O spec h
   | mbarrier spec => exact evalMBarrier_events_extend s next geometry thread environment O spec h
   | cpAsync spec => exact ordinary_copy_events_extend s next geometry thread environment O spec h

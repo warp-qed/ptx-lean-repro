@@ -1,3 +1,4 @@
+import Common.Proof.Execution.State.TensorMapReplaceDataRules
 import Common.Proof.Execution.Collectives.BulkUnifiedFrameRules
 import Common.Proof.Execution.Trace.InstructionClockRules
 import Common.Proof.Execution.State.AtomicDataRules
@@ -42,6 +43,7 @@ theorem evalOpcode_instruction (s next : MachineState) (geometry : LaunchGeometr
   | vectorStore spec=>exact (evalVectorStore_frame s next geometry thread environment oracle spec h).2.1
   | shuffle spec=>exact evalShuffle_instruction s next geometry thread oracle spec h
   | mbarrier spec=>exact evalMBarrier_instruction s next geometry thread environment oracle spec h
+  | tensorMapReplace spec=>exact (evalTensorMapReplace_frame s next geometry thread environment oracle spec h).2.1
   | tma2D spec=>exact evalTma2D_instruction s next geometry thread environment oracle spec h
   | wgmma spec=>exact evalWgmma_instruction s next geometry thread environment oracle spec h
   | atomic spec=>

@@ -100,7 +100,7 @@ graph_conflict_iff_virtual:
 
 [UniformRaceCoherenceCorrespondence](../Common/Proof/Correspondence/UniformRaceCoherenceCorrespondence.lean)据此证明非 tensormap 统一大小操作对的 race 双向对应，并把读源、读值和 coherence-race 三项约束一起比较。比较保留原图、同一 rf/co、同一 cause 和原 noMixedSizeRace 适用条件；OperationReadSourceSpecification、OperationValueAgreementSpecification、OperationCoherenceRaceSpecification 仅为证明侧比较谓词，未加入另一套 Consistent。
 
-关系级 taint 与三项联合比较以 UniformConflictsAvoidTensorMap 表示完全重叠的冲突操作对没有 tensormap 端点。[GraphMemoryWidthRules](../Common/Proof/Execution/Memory/GraphMemoryWidthRules.lean)已从全部当前 Opcode 的真实执行推导这一性质，并贯穿任意有限 run、线程拼接及原有观察事件。因此，对实际 ObservedExecution 不再需要额外提供该形状假设；它也没有被加入 Kernel Pre、准入或 CandidateConstraints。原字节 mixed-size guard 与另一套操作级 guard 的等价仍未证明。
+关系级 taint 与三项联合比较以 UniformConflictsAvoidTensorMap 表示完全重叠的冲突操作对没有 tensormap 端点。[GraphMemoryWidthRules](../Common/Proof/Execution/Memory/GraphMemoryWidthRules.lean)在显式 ProgramReadOnlyTensorMaps 程序范围内，从真实执行推导这一性质，并贯穿任意有限 run、线程拼接及原有观察事件。128B描述符更新不满足原小写入前提，不能据此排除其统一大小冲突。因此，对上述程序的实际 ObservedExecution 不再需要额外提供该形状假设；它也没有被加入 Kernel Pre、准入或 CandidateConstraints。原字节 mixed-size guard 与另一套操作级 guard 的等价仍未证明。
 
 [TwoThreadAdd](../Kernels/TwoThreadAdd/CoherenceCorrespondence.lean)和[SimpleMegakernel](../Kernels/SimpleMegakernel/CoherenceCorrespondence.lean)已从各自任意完成执行的原事件清单推出 generic 标记及原 noMixedSizeRace，再对同一 CandidateConstraints 见证取得上述三项操作比较结论；没有新增 Pre、正确 Oracle、untainted 或外部 noMixed 假设。原正确性和联合非空洞性证书保持。
 
@@ -117,21 +117,21 @@ proxy = tensormap ⇒ 存在128B read，且 write = none
 
 [ScalarMemoryWidthRules](../Common/Proof/Execution/Memory/ScalarMemoryWidthRules.lean)、[VectorMemoryWidthRules](../Common/Proof/Execution/Memory/VectorMemoryWidthRules.lean)及[AtomicCopyMemoryWidthRules](../Common/Proof/Execution/State/AtomicCopyMemoryWidthRules.lean)从成功的真实 evaluator 推导该性质：普通标量/向量分量至多8B，atomic 编码至多16B，cp.async 目的分量为4/8/16B，bulk 分量为16B。寄存器扩展/截断复用原访存事件，不生成更宽的内存操作。
 
-[CollectiveMemoryWidthRules](../Common/Proof/Execution/Collectives/CollectiveMemoryWidthRules.lean)连接现有 ldmatrix、WGMMA、TMA 描述符及数据事件来源：矩阵读取不产生写入；TMA 数据分量至多8B，描述符读取为只读128B tensormap 事件。控制 Opcode 复用原“不新增访存事件”证明。[UnifiedMemoryWidthRules](../Common/Proof/Execution/State/UnifiedMemoryWidthRules.lean)覆盖每个 Opcode，再经同一个 step/tick/run 归纳；已退出、故障前缀和假谓词均包括在内。全运行定理不要求 Pre、Consistent、Complete、正确 Oracle、额外指令子集或映射单射。
+[CollectiveMemoryWidthRules](../Common/Proof/Execution/Collectives/CollectiveMemoryWidthRules.lean)连接现有 ldmatrix、WGMMA、TMA 描述符及数据事件来源：矩阵读取不产生写入；TMA 数据分量至多8B，描述符读取为只读128B tensormap 事件。控制 Opcode 复用原“不新增访存事件”证明。[UnifiedMemoryWidthRules](../Common/Proof/Execution/State/UnifiedMemoryWidthRules.lean)显式覆盖无描述符更新的 Opcode，再经同一个 step/tick/run 归纳；已退出、故障前缀和假谓词均包括在内。全运行定理显式要求 ProgramReadOnlyTensorMaps，不要求 Pre、Consistent、Complete、正确 Oracle 或映射单射；该分类属于共享证明的适用范围，不进入运行准入或候选约束。
 
 如果完全重叠的冲突操作对中有 tensor-map 读取，另一端必须存在同为128B的写入，与实际写入至多16B矛盾。这给出 graph_uniform_conflicts_avoid_tensormap。原观察事件仅被用于“只读 generic”事件分类；没有证明新的观察输出、可见性或存在性见证。
 
-[ActualRaceCoherenceCorrespondence](../Common/Proof/Correspondence/ActualRaceCoherenceCorrespondence.lean)因此对任意实际 ObservedExecution、任意 rf/co/sc 和协议匹配见证，给出统一大小 race 及两类 taint 与显式操作投影的双向比较。读源、读值、coherence-race 三项在同一关系见证和原 noMixedSizeRace 保护下联合等价。CandidateConstraints.operation_read_value_coherence_actual 和 Consistent.operation_read_value_coherence_actual 将这个结果连接同一已接受候选，后者保留原适用保护作为蕴含，不增加 Kernel Pre。
+[ActualRaceCoherenceCorrespondence](../Common/Proof/Correspondence/ActualRaceCoherenceCorrespondence.lean)因此对无描述符更新程序的任意实际 ObservedExecution、任意 rf/co/sc 和协议匹配见证，给出统一大小 race 及两类 taint 与显式操作投影的双向比较。读源、读值、coherence-race 三项在同一关系见证和原 noMixedSizeRace 保护下联合等价。CandidateConstraints.operation_read_value_coherence_actual 和 Consistent.operation_read_value_coherence_actual 将这个结果连接同一已接受候选，后者保留原适用保护作为蕴含，不增加 Kernel Pre。
 
 这些结论覆盖当前已表示的实际事件来源，没有扩大指令准入，也不证明 ByteUnionCause 就是独立的完整 ISA 操作因果关系。未来新增更宽写入或新的 tensor-map 事件来源时，需要重新证明相应实际事件性质，不能把当前宽度结论变成静默拒绝新形式的模型规则。
 
 ## 操作地址表达
 
-[操作因果对应](OPERATION_CAUSALITY.md)已经将当前全部显式/方向性/API/完成路线及 Observation 前缀写成无字节 cause 参数的 OperationCausalitySpecification，并与完整实际 cause 的操作投影双向对应。定义直接保留虚拟地址、物理别名及真实协议条件；实际 ObservedExecution 不需外部合法性假设。统一大小 race、两类 taint 和同一候选的三项联合内存比较已连接该表达，原 noMixedSizeRace 保护保持。此结果不认证全部基本协议与 ISA 的独立对应；操作级 mixed-size 保护目前只有原字节保护推出它的方向，不能替换原模型保护。
+[操作因果对应](OPERATION_CAUSALITY.md)已经将当前全部显式/方向性/API/完成路线及 Observation 前缀写成无字节 cause 参数的 OperationCausalitySpecification，并与完整实际 cause 的操作投影双向对应。定义直接保留虚拟地址、物理别名及真实协议条件；实际 ObservedExecution 不需外部合法性假设。在显式无描述符更新程序范围中，统一大小 race、两类 taint 和同一候选的三项联合内存比较已连接该表达，原 noMixedSizeRace 保护保持。此结果不认证全部基本协议与 ISA 的独立对应；操作级 mixed-size 保护目前只有原字节保护推出它的方向，不能替换原模型保护。
 
 ## 未完成边界
 
-当前认证了 conflict 表示、全部当前 Opcode/实际图的合法性/映射及宽度接入，以及统一大小 race、两类 taint 和三项联合约束与显式操作投影的比较；完整独立 ISA race/taint/cause 对应仍未认证。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。
+当前认证了 conflict 表示、全部当前 Opcode/实际图的合法性/映射；宽度接入和统一大小 race、两类 taint 及三项联合约束的操作投影比较显式限于无描述符更新程序；完整独立 ISA race/taint/cause 对应仍未认证。最终字节 cause 还依赖地址/proxy 路径及完成规则；不能把上述存在某个冲突字节的等价直接提升为字节 race、全局 mixed-size guard 或 taint 的等价。也未修改论文的 mixed-size 适用保护、NTA/Fence-SC 省略或已验证的异步语义。
 
 当前 10 个原规约 Kernel 与实际 MoE 组合的来源闭包未改变；新证明模块通过当前源码检查后由项目 Audit 审计。验证范围以 [validation.json](../validation.json) 和 [verification.json](../References/verification.json) 为准。
 

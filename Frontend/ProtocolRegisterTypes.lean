@@ -33,6 +33,9 @@ def validateProtocolRegisterTypes (classes : List DeclaredRegClass) :
   | .instruction _ opcode operands=>do
       let tokens:=opcodeTokens opcode
       match tokens,operands with
+      | "tensormap"::"replace"::_,[address,value]=>do
+          validateMemoryAddressRegister classes address
+          validateProtocolWord64 classes value
       | ("bar"::_),[resource] | ("barrier"::_),[resource]=>
           validateProtocolCount32 classes resource
       | ("bar"::_),[resource,count] | ("barrier"::_),[resource,count]=>do

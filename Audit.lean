@@ -1,3 +1,5 @@
+import Common.Proof.Execution.State.TensorMapReplaceEventRules
+import Tests.Frontend.TensorMapReplace
 import Common.Proof.Correspondence.ShuffleProtocolCorrespondence
 import Common.Proof.Correspondence.FullCTABarrierCorrespondence
 import Common.Proof.Correspondence.BulkElementSpecification

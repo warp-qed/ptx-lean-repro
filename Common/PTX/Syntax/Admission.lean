@@ -302,6 +302,9 @@ def foundationOpcodeReason (length : Nat) : Opcode → Option String
       if foundationBulkCopyForm spec then none else some "unsupported bulk-copy route, completion or scope form"
   | .copyMBarrier spec =>
       if foundationCopyMBarrierForm spec then none else some "unsupported copy-mbarrier state space"
+  | .tensorMapReplace spec =>
+      if tensorMapReplaceSpace spec.space then none
+      else some "unsupported tensor-map replacement state space"
   | .tma2D spec =>
       if foundationTma2DForm spec then none else some "unsupported incoming tiled 2D TMA state space"
   | .wgmma spec =>

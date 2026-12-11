@@ -1,3 +1,4 @@
+import Common.Proof.Execution.State.TensorMapReplaceEventRules
 import Common.Proof.Execution.Collectives.CollectiveMemoryEventInvariantRules
 import Common.Proof.Execution.State.ControlMemoryEventInvariantRules
 
@@ -67,6 +68,7 @@ theorem evalOpcode_preserves_memory_ready
   | copyMBarrier spec=>
     exact memory_ready_of_no_new s next environment.layout prior
       (evalCopyMBarrier_no_new_memory s next geometry thread environment spec success)
+  | tensorMapReplace spec=>exact evalTensorMapReplace_preserves_memory_ready s next geometry thread environment oracle spec success prior
   | tma2D spec=>
     exact evalTma2D_preserves_memory_ready s next geometry thread environment oracle spec success prior
   | wgmma spec=>

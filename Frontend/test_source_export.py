@@ -388,6 +388,27 @@ theorem ExportFixture.Test.source_tensormap_acquire_address_preserved :
         assertions='open PTX.Model\ndef ExportFixture.Test.realArithmeticProgram : List Instruction :=\n  [⟨none,.scalar (.realBinary .sub .f32 ⟨none,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar (.realBinary .mul .f32 ⟨some .rn,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar (.realBinary .max .f32 ⟨none,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar (.realUnary .exp2 .f32 ⟨none,.approx,false,false⟩ 0 (.register 1))⟩,\n   ⟨none,.scalar (.realBinary .div .f32 ⟨some .rn,.precise,false,false⟩ 0 (.register 1) (.register 2))⟩,\n   ⟨none,.scalar .exit⟩]\ntheorem ExportFixture.Test.real_arithmetic_source_decoded :\n    Source.decodeFlatEntryBody ExportFixture.Test.sourceFunction0 []=.ok ExportFixture.Test.realArithmeticProgram := rfl\ntheorem ExportFixture.Test.real_arithmetic_source_admitted :\n    checkFoundationProgram ExportFixture.Test.realArithmeticProgram=.ok () := rfl\n#print axioms ExportFixture.Test.real_arithmetic_source_decoded\n#print axioms ExportFixture.Test.real_arithmetic_source_admitted\n'
         self.check_lean(source,assertions,imports="import Common.Proof\nimport Frontend.Entry")
 
+    def test_tensormap_replace_source_to_unified_module(self):
+        source = ".version 8.3\n.target sm_90a\n.address_size 64\n" + """
+.visible .entry replace_descriptor() {
+  .reg .b64 %rd<3>;
+  tensormap.replace.tile.global_address.global.b1024.b64 [%rd0], %rd1;
+  ret;
+}
+"""
+        assertions = """
+open PTX.Model
+noncomputable def ExportFixture.Test.replacementSpaces : Source.M (List AddressSpace) := do
+  let entry ← Source.decodeSingleEntryModule ExportFixture.Test.module []
+  pure (entry.program.filterMap fun instruction => match instruction.opcode with
+    | .tensorMapReplace spec => some spec.space
+    | _ => none)
+theorem ExportFixture.Test.actual_replace_source_admitted :
+    ExportFixture.Test.replacementSpaces = .ok [.global] := rfl
+#print axioms ExportFixture.Test.actual_replace_source_admitted
+"""
+        self.check_lean(source, assertions, imports="import Frontend.Module")
+
     def test_invalid_namespace_rejected(self):
         with self.assertRaises(ValueError):
             export('.visible .entry k() { ret; }',"Unsafe; example : False := by contradiction")

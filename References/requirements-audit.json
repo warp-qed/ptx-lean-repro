@@ -101,7 +101,7 @@
     },
     {
       "id": 12,
-      "status": "actual_public_entry_cold_baseline_passed_current_proof_extensions_audited",
+      "status": "actual_public_entry_cold_baseline_passed_current_runtime_extension_audited_and_source_fixtures_checked",
       "evidence": [
         "Docs/STATUS.md",
         "References/verification.json",
@@ -134,7 +134,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-11T10:20:49.497638+00:00",
+  "checked_at_utc": "2026-12-11T11:47:09.673420+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -267,5 +267,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Successful actual1676-module full cold public entry plus current1681-module full source/axiom Audit and five verified proof-only extensions. Existing interpreter,Kernel,frontend and checker sources unchanged;navigation-only descriptions checked. No current1681 entire cold replay or fullpaper/ISA/hardware certification."
+  "current_verification_scope": "Actual current1708-module full project Audit and all24 actual parser/export/Lean whole-source fixtures. Dependency artifacts reused only with successful receipts and exact transitive source identity. Preserves concurrent main CUTLASS BUG0007 and includes real weak128B descriptor updater and unified/source admission;not current public-entry cold replay,mutable-TMA shared-history certificate,native opaque encoding or full paper/ISA certification."
 }

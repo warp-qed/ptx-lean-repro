@@ -1,3 +1,4 @@
+import Common.Proof.Execution.State.TensorMapReplaceEventRules
 import Common.Proof.Relations.CollectiveProxyEventRules
 import Common.Proof.Relations.ControlProxyEventRules
 import Common.Proof.Execution.Memory.GraphMemoryEventInvariantRules
@@ -97,6 +98,9 @@ theorem evalOpcode_preserves_proxy_fence_validity
   | copyMBarrier spec=>
     exact proxy_fences_valid_of_no_new s next prior
       (evalCopyMBarrier_no_new_proxy_fences s next geometry thread environment spec success)
+  | tensorMapReplace spec=>
+    exact proxy_fences_valid_of_no_new s next prior
+      (evalTensorMapReplace_no_new_proxy_fences s next geometry thread environment oracle spec success)
   | tma2D spec=>
     exact proxy_fences_valid_of_no_new s next prior
       (evalTma2D_no_new_proxy_fences s next geometry thread environment oracle spec success)

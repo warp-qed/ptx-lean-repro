@@ -72,7 +72,7 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 [完整 generic→tensormap cause 分类](PROXY_FENCE_CORRESPONDENCE.md)已从全部当前 Opcode/任意有限 run 的真实 fence 元数据来源，证明最终因果边必须使用原方向性发布路径及实际覆盖目的字节的128字节 acquire；API/普通同步或其他完成分支不能绕过该范围。独立发布通信/别名对应、其他 proxy 形式及整组 memory/coherence 对应仍未认证。
 
-[统一大小因果与联合约束比较](CONFLICT_CORRESPONDENCE.md)现保留全部当前 proxy/异步完成协议，证明非 tensormap 完全重叠端点的逐字节转移，全部真实 Opcode/run 的写入宽度与只读128B tensor-map 分类已推导通用 UniformConflictsAvoidTensorMap；任意实际图的统一大小 race、两类 taint 与三项联合比较不再需要外部形状条件，仍保留原 noMixedSizeRace guard，并连接同一 CandidateConstraints/Consistent 见证。非统一大小 guard、独立完整 ISA 因果及整组内存对应仍未认证；没有新增 Pre 或运行约束。
+[统一大小因果与联合约束比较](CONFLICT_CORRESPONDENCE.md)现保留全部当前 proxy/异步完成协议，证明非 tensormap 完全重叠端点的逐字节转移，无描述符更新程序的真实 Opcode/run 写入宽度与只读128B tensor-map 分类已推导 UniformConflictsAvoidTensorMap；该程序范围的实际图中，统一大小 race、两类 taint 与三项联合比较不再需要外部形状条件，显式保留 ProgramReadOnlyTensorMaps 分类，仍保留原 noMixedSizeRace guard，并连接同一 CandidateConstraints/Consistent 见证。非统一大小 guard、独立完整 ISA 因果及整组内存对应仍未认证；没有新增 Pre 或运行约束。
 
 [普通 acquire/release fence](ORDINARY_FENCES.md) 已连接源码 module 的PTX8.6/sm_90检查、统一准入、真实公共执行事件和原release/acquire通信模式。单独两条fence不产生SW或SC；proxy tensormap保留自身PTX8.3条件。当前重验范围以validation.json为准，完整模型与硬件包含关系仍未认证。
 
@@ -123,3 +123,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 
 [论文 full-CTA 协议对应](CTA_BARRIERS.md#论文-full-cta-规则的可检查对应) 使用直接实际事件表达，核对 arrival/return、严格早代退出豁免、SW 和公共规则；省略计数 return 的范围内双向等价。原资源界限与同次调用表示条件明确保留。实际 single/stream 的结论来自同一个 CandidateConstraints 见证，未另外选择匹配，也未省略其他21项。该比较不是 aligned/warp 级 ISA 或 UB-freedom 证明，原 named-count 额外协议保持。
+
+[设备端 tensor-map 更新](TENSOR_MAP_UPDATES.md) 对已表示的global-address字段生成整个128B弱generic读写事件，并由实际操作数/Oracle、公共查址和写保护检查推导载荷与状态变化。它不满足原子isRMW，也不隐含proxy发布。原“小写入排除tensormap统一冲突”的推导现在显式限定无描述符更新的程序；原22项、Kernel Pre/Post和异步协议保留。实际可变描述符共同历史及原生位编码仍未认证。

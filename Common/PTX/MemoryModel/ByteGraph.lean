@@ -35,6 +35,9 @@ end MemoryAccess
 
 inductive MemoryOperationKind where
   | load | store | atomic | reduction
+  /-- PTX9.4 §9.7.10.29: a weak update of the entire opaque128B object.
+  Read/write facets do not imply an atomic RMW. -/
+  | tensorMapReplace
   deriving DecidableEq, Repr
 
 /-- Read and write facets belong to the same operation for an RMW.
@@ -70,6 +73,10 @@ def wellFormed (m : MemoryOperation Byte) : Prop :=
       m.attributes.semantics ≠ .volatile
   | .reduction => m.isRMW ∧
       (m.attributes.semantics = .relaxed ∨ m.attributes.semantics = .release)
+  | .tensorMapReplace => m.attributes.semantics = .weak ∧
+      m.attributes.proxy = .generic ∧
+      ∃ r w, m.read = some r ∧ m.write = some w ∧
+        r.footprint.completelyOverlap w.footprint ∧ r.footprint.size = 128
 
 def morallyStrong (po : Rel Nat) (x y : Nat)
     (m n : MemoryOperation Byte) : Prop :=
@@ -200,6 +207,14 @@ theorem wellFormed_read_write_interval {Byte : Type} (m : MemoryOperation Byte)
   | atomic | reduction =>
     simp only [wellFormed,hk,isRMW] at h
     obtain ⟨_,⟨_,r,w,hrr,hww,hov⟩,_⟩ := h
+    have her := Option.some.inj (hrr.symm.trans hr)
+    have hew := Option.some.inj (hww.symm.trans hw)
+    subst readAccess
+    subst writeAccess
+    exact hov
+  | tensorMapReplace =>
+    simp only [wellFormed,hk] at h
+    obtain ⟨_,_,_,r,w,hrr,hww,hov,_⟩ := h
     have her := Option.some.inj (hrr.symm.trans hr)
     have hew := Option.some.inj (hww.symm.trans hw)
     subst readAccess

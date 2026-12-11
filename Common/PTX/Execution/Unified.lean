@@ -8,6 +8,7 @@ import Common.PTX.Semantics.MBarrierMachine
 import Common.PTX.Semantics.AsyncCopy
 import Common.PTX.Semantics.BulkCopy
 import Common.PTX.Semantics.CopyMBarrier
+import Common.PTX.Semantics.TensorMapReplace
 import Common.PTX.Semantics.Tma2D
 import Common.PTX.Semantics.WgmmaMachine
 import Common.PTX.Semantics.MmaMachine
@@ -48,6 +49,7 @@ inductive Opcode where
   | cpAsync (spec : CpAsyncInstruction)
   | bulkCopy (spec : BulkCopyInstruction)
   | copyMBarrier (spec : CopyMBarrierInstruction)
+  | tensorMapReplace (spec : TensorMapReplaceInstruction)
   | tma2D (spec : Tma2DInstruction)
   | wgmma (spec : WgmmaInstruction)
   | mma16816 (spec : Mma16816Instruction)
@@ -112,6 +114,7 @@ noncomputable def evalOpcode (s : MachineState) (geometry : LaunchGeometry)
   | .cpAsync spec => s.evalCpAsync geometry thread environment oracle spec
   | .bulkCopy spec => s.evalBulkCopy geometry thread environment oracle spec
   | .copyMBarrier spec => s.evalCopyMBarrier geometry thread environment spec
+  | .tensorMapReplace spec => s.evalTensorMapReplace geometry thread environment oracle spec
   | .tma2D spec => s.evalTma2D geometry thread environment oracle spec
   | .wgmma spec => s.evalWgmma geometry thread environment oracle spec
   | .mma16816 spec => s.evalMma16816 geometry thread oracle spec

@@ -190,6 +190,7 @@ po、通信、因果、proxy 和 WGMMA 顺序等关系及其基础条件。
 | [RealConversion.lean](Semantics/RealConversion.lean) | 实数转换的局部求值与事件生成 | `RealConversionInstruction`、`realConversionForm`、`evalRealConversion` |
 | [Shuffle.lean](Semantics/Shuffle.lean) | warp shuffle的局部求值与事件生成 | `ShuffleInstruction`、`evalShuffle`、`Event.shuffle` |
 | [SpecialRegisters.lean](Semantics/SpecialRegisters.lean) | 特殊寄存器的局部求值与事件生成 | `HardwarePlacementWitness`、`HardwarePlacementWitness.empty`、`placementRead` |
+| [TensorMapReplace.lean](Semantics/TensorMapReplace.lean) | 整个128B弱描述符的global-address字段更新、空间/写保护检查及真实读写事件 | `TensorMapReplaceInstruction`、`tensorMapObjectBytes`、`tensorMapReplaceSpace` |
 | [Tma2D.lean](Semantics/Tma2D.lean) | 二维 TMA的局部求值与事件生成 | `Tma2DInstruction`、`tma2DEvents`、`tma2DEvents_data_issue` |
 | [VectorMemory.lean](Semantics/VectorMemory.lean) | 向量访存的局部求值与事件生成 | `OrdinaryVectorCount`、`OrdinaryVectorCount.lanes`、`OrdinaryVectorCount.positive` |
 | [WgmmaMachine.lean](Semantics/WgmmaMachine.lean) | WGMMA的局部求值与事件生成 | `wgmmaScaleD`、`wgmmaReadEvent`、`wgmmaSharedRead` |

@@ -14,6 +14,7 @@ theorem graph_operation_causality_iff (execution : ObservedExecution kernel)
     barriers matching x y
 
 theorem graph_uniform_dataRace_iff_address_operation_race (execution : ObservedExecution kernel)
+    (readOnly : MachineState.ProgramReadOnlyTensorMaps kernel.program)
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (barriers : BarrierMatching) (matching : MBarrierMatching) (x y : Nat)
@@ -21,24 +22,26 @@ theorem graph_uniform_dataRace_iff_address_operation_race (execution : ObservedE
     (execution.toGraph rf co sc).toByteGraph.dataRace (execution.toGraph rf co sc).po
       ((execution.toGraph rf co sc).wgmmaAwareCause barriers matching) x y ↔
       (execution.toGraph rf co sc).AddressOperationRaceSpecification barriers matching x y :=
-  (execution.graph_uniform_dataRace_iff_operation_race rf co sc barriers matching x y uniform).trans
+  (execution.graph_uniform_dataRace_iff_operation_race readOnly rf co sc barriers matching x y uniform).trans
     ((execution.toGraph rf co sc).projected_race_iff_address_operation_race
       execution.events_proxy_fence_validity
       (fun id operation found=>(execution.graph_memory_ready rf co sc id operation found).1) barriers matching x y)
 
 theorem graph_tainted_iff_address_operation_taint (execution : ObservedExecution kernel)
+    (readOnly : MachineState.ProgramReadOnlyTensorMaps kernel.program)
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (barriers : BarrierMatching) (matching : MBarrierMatching) (read : Nat) (byte : PhysicalByte) :
     (execution.toGraph rf co sc).toByteGraph.tainted (execution.toGraph rf co sc).po
       ((execution.toGraph rf co sc).wgmmaAwareCause barriers matching) read byte ↔
       (execution.toGraph rf co sc).AddressOperationTaintSpecification barriers matching read byte :=
-  (execution.graph_tainted_iff_operation_taint rf co sc barriers matching read byte).trans
+  (execution.graph_tainted_iff_operation_taint readOnly rf co sc barriers matching read byte).trans
     ((execution.toGraph rf co sc).projected_taint_iff_address_operation_taint
       execution.events_proxy_fence_validity
       (fun id operation found=>(execution.graph_memory_ready rf co sc id operation found).1) barriers matching read byte)
 
 theorem graph_read_value_coherence_race_iff_address_specifications (execution : ObservedExecution kernel)
+    (readOnly : MachineState.ProgramReadOnlyTensorMaps kernel.program)
     (rf : PhysicalByte → WriteSource → Nat → Prop)
     (co : PhysicalByte → WriteSource → WriteSource → Prop) (sc : Rel Nat)
     (barriers : BarrierMatching) (matching : MBarrierMatching)
@@ -53,7 +56,7 @@ theorem graph_read_value_coherence_race_iff_address_specifications (execution : 
     ((execution.toGraph rf co sc).AddressReadSourceSpecification barriers matching ∧
       (execution.toGraph rf co sc).AddressValueAgreementSpecification barriers matching ∧
       (execution.toGraph rf co sc).AddressCoherenceRaceSpecification barriers matching) :=
-  (execution.graph_read_value_coherence_race_iff rf co sc barriers matching applicable).trans
+  (execution.graph_read_value_coherence_race_iff readOnly rf co sc barriers matching applicable).trans
     ((execution.toGraph rf co sc).projected_read_value_coherence_iff_address_specifications
       execution.events_proxy_fence_validity
       (fun id operation found=>(execution.graph_memory_ready rf co sc id operation found).1) barriers matching)
@@ -78,6 +81,7 @@ namespace PTX.Model
 theorem CandidateConstraints.address_operation_read_value_coherence
     {kernel : KernelLaunch} {execution : ObservedExecution kernel} {witness : ConsistencyWitness}
     (accepted : CandidateConstraints execution witness)
+    (readOnly : MachineState.ProgramReadOnlyTensorMaps kernel.program)
     (applicable : (witness.graph execution).toByteGraph.noMixedSizeRace
       (witness.graph execution).po (witness.cause execution)) :
     (witness.graph execution).AddressReadSourceSpecification witness.barriers witness.mbarriers ∧
@@ -86,17 +90,18 @@ theorem CandidateConstraints.address_operation_read_value_coherence
   ((witness.graph execution).projected_read_value_coherence_iff_address_specifications
     execution.events_proxy_fence_validity
     (fun id operation found=>(execution.graph_memory_ready witness.rf witness.co witness.sc id operation found).1)
-    witness.barriers witness.mbarriers).mp (accepted.operation_read_value_coherence_actual applicable)
+    witness.barriers witness.mbarriers).mp (accepted.operation_read_value_coherence_actual readOnly applicable)
 
 theorem Consistent.address_operation_read_value_coherence
-    {kernel : KernelLaunch} {execution : ObservedExecution kernel} (consistent : Consistent execution) :
+    {kernel : KernelLaunch} {execution : ObservedExecution kernel} (consistent : Consistent execution)
+    (readOnly : MachineState.ProgramReadOnlyTensorMaps kernel.program) :
     ∃ witness : ConsistencyWitness,CandidateConstraints execution witness ∧
       ((witness.graph execution).toByteGraph.noMixedSizeRace (witness.graph execution).po (witness.cause execution) →
         (witness.graph execution).AddressReadSourceSpecification witness.barriers witness.mbarriers ∧
         (witness.graph execution).AddressValueAgreementSpecification witness.barriers witness.mbarriers ∧
         (witness.graph execution).AddressCoherenceRaceSpecification witness.barriers witness.mbarriers) := by
   obtain ⟨witness,accepted⟩:=consistent.witness
-  exact ⟨witness,accepted,accepted.address_operation_read_value_coherence⟩
+  exact ⟨witness,accepted,accepted.address_operation_read_value_coherence readOnly⟩
 
 #print axioms ObservedExecution.graph_operation_causality_iff
 #print axioms ObservedExecution.graph_uniform_dataRace_iff_address_operation_race

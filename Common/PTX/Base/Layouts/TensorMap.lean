@@ -23,10 +23,11 @@ def TensorElementType.transportSupported : TensorElementType → Bool
 theorem TensorElementType.bytes_positive (element : TensorElementType) :
     0 < element.bytes := by cases element <;> decide
 
-/-- Semantic properties of a CUDA-encoded immutable 2D .tile tensor map.
+/-- Semantic properties of a CUDA-encoded 2D .tile tensor map.
 This is an opaque-object abstraction, not an undocumented binary encoder.
 The bridge to physical CUDA API bytes remains an external correspondence
-obligation; device-side replace/interleave/other ranks are not implemented. -/
+obligation. The separate replacement evaluator updates the represented
+global-address field; interleave and other ranks require additional forms. -/
 structure TensorMap2D where
   element : TensorElementType
   base : BitVec 64

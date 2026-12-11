@@ -88,12 +88,14 @@ theorem CandidateConstraints.communication_facet_correspondence
       (witness.graph execution).toByteGraph.ISAProjectedCommunication first last) ∧
     (((witness.graph execution).toByteGraph.facetCommunication first last ∧
       ¬(witness.graph execution).toByteGraph.communication first last) →
-      first=last ∧ (witness.graph execution).toByteGraph.rmw first) := by
+      first=last ∧ ((witness.graph execution).toByteGraph.rmw first ∨
+        ∃ operation,(witness.graph execution).toByteGraph.operation first=some operation ∧
+          operation.kind=.tensorMapReplace)) := by
   constructor
   · exact (witness.graph execution).toByteGraph.communication_iff_typed_facet_projection
       accepted.readsFromEndpoints accepted.coherenceEndpoints first last
   · rintro ⟨facet,absent⟩
-    apply (witness.graph execution).toByteGraph.communication_projection_omits_only_internal_rmw
+    apply (witness.graph execution).toByteGraph.communication_projection_omits_only_internal_read_write
       (fun id operation found => (execution.graph_memory_ready witness.rf witness.co witness.sc id operation found).1)
       accepted.readsFromEndpoints accepted.coherenceEndpoints first last facet absent
 

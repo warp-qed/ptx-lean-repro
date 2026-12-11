@@ -103,6 +103,7 @@ def Opcode.registerFootprint : Opcode → RegisterFootprint
       spec.size.registers ++ spec.barrier.toList.flatMap (fun pair => pair.2.registers) ++
       optionalOperandRegisters spec.cachePolicy, []⟩
   | .copyMBarrier spec => ⟨spec.address.registers, []⟩
+  | .tensorMapReplace spec => ⟨spec.address.registers ++ spec.newBase.registers,[]⟩
   | .tma2D spec => ⟨spec.tensorMap.registers ++ spec.x.registers ++ spec.y.registers ++
       spec.destination.registers ++ spec.barrier.registers ++
       optionalOperandRegisters spec.cachePolicy, []⟩

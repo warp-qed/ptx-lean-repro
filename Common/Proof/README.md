@@ -251,9 +251,11 @@
 | [RegisterUseProvenance.lean](Execution/State/RegisterUseProvenance.lean) | 寄存器使用的通用推导 | `registerUseAt_source` |
 | [ScalarRegisterRules.lean](Execution/State/ScalarRegisterRules.lean) | 标量执行：寄存器使用的通用推导 | `scalar_error_bind`、`scalar_throw`、`register_bind_success` |
 | [ScalarStateRules.lean](Execution/State/ScalarStateRules.lean) | 标量执行：基础性质的通用推导 | `scalar_error_bind`、`scalar_throw`、`NoNewMemoryEvents` |
+| [TensorMapReplaceDataRules.lean](Execution/State/TensorMapReplaceDataRules.lean) | 实际旧描述符/替换操作数来源、字段保持、字节载荷和精确状态变化 | `replace_bind_success`、`replace_error_bind`、`replace_throw` |
+| [TensorMapReplaceEventRules.lean](Execution/State/TensorMapReplaceEventRules.lean) | 描述符更新的分配/合法性、事件启动归属、前缀保持和无隐式proxy fence | `evalTensorMapReplace_preserves_memory_ready`、`evalTensorMapReplace_events_in_launch`、`evalTensorMapReplace_no_new_proxy_fences` |
 | [UnifiedEventLaunchOriginRules.lean](Execution/State/UnifiedEventLaunchOriginRules.lean) | 事件来源、实际事件的通用推导 | `evalOpcode_preserves_events_in_launch`、`step_preserves_events_in_launch`、`tick_preserves_events_in_launch` |
 | [UnifiedMemoryEventInvariantRules.lean](Execution/State/UnifiedMemoryEventInvariantRules.lean) | 字节内存、实际事件的通用推导 | `emitKinds_preserves_memory_ready`、`evalOpcode_preserves_memory_ready`、`step_preserves_memory_ready` |
-| [UnifiedMemoryWidthRules.lean](Execution/State/UnifiedMemoryWidthRules.lean) | 访问宽度、字节内存的通用推导 | `memory_widths_of_no_new`、`emitKinds_preserves_memory_widths`、`evalOpcode_preserves_memory_widths` |
+| [UnifiedMemoryWidthRules.lean](Execution/State/UnifiedMemoryWidthRules.lean) | 访问宽度、字节内存的通用推导 | `TensorMapReadOnlyOpcode`、`ProgramReadOnlyTensorMaps`、`memory_widths_of_no_new` |
 
 ## Execution/Trace
 

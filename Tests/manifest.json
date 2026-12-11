@@ -3,6 +3,12 @@
   "scope": "Representative classification of existing checked tests; not an exhaustive coverage certificate",
   "entries": [
     {
+      "kind": "Regression",
+      "source": "Tests/Frontend/TensorMapReplace.lean",
+      "theorem": "hopper_whole_entry_admitted",
+      "scope": "Whole-source module decoding through actual header/type/target checks and unified instruction admission;represented global_address update on sm_90a. Older PTX and baseline sm_90 rejection proved separately. No runtime UB-freedom,mutable TMA history or full Consistent/Complete claim."
+    },
+    {
       "kind": "Boundary",
       "source": "Tests/MemoryModel/AccessCoalescing.lean",
       "theorem": "coalescing_changes_global_guarantees",

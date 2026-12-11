@@ -14,6 +14,17 @@ def PTXTarget.familyNumber (target : PTXTarget) : Nat:=
 def PTXTarget.supportsBlackwell10x11xFamily (target : PTXTarget) : Bool:=
   target.kind != .baseline && (target.familyNumber==10 || target.familyNumber==11)
 
+/-- Architecture capabilities are not ordered by SM number. The initial
+source bridge represents the paper's Hopper sm_90a target explicitly; later
+architecture/family forms must be connected without enabling plain sm_90.
+This declared boundary does not change the generic backend's data semantics. -/
+def validateTensorMapReplaceHeader (header : PTXModuleHeader) : M Unit:=do
+  unless 83≤header.version.rank do throw "tensormap.replace requires PTX8.3 or later"
+  unless header.target.sm=90 ∧ header.target.kind=.architecture do
+    throw "connected tensormap.replace source bridge requires sm_90a"
+  pure ()
+
+
 /-- Feature checks for forms accepted by the connected source decoders.
 The current scoped-memory source interface begins at PTX6.0/sm70; older
 legacy memory semantics are not silently asserted equivalent. Unsupported
@@ -41,6 +52,7 @@ def validateSourceInstructionFeatures (header : PTXModuleHeader) (opcode : Strin
         requireSourceFeature header 77 70 "cvta.param"
       if rest.contains "const" then requireSourceFeature header 31 20 "cvta.const"
       if rest.contains "param::entry" then requireSourceFeature header 83 70 "explicit cvta.param::entry"
+  | "tensormap"::"replace"::_=>validateTensorMapReplaceHeader header
   | "wgmma"::_=>
       requireSourceFeature header 80 90 "WGMMA"
       unless header.target.sm=90 ∧ header.target.kind=.architecture do

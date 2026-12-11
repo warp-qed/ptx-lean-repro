@@ -58,3 +58,5 @@ bash scripts/check_all.sh
 三条命令分别用于结构、源码和完整检查，不能相互冒充。公开入口构建、测试入口和资源限制见 [复现方法](Docs/REPRODUCTION.md)。生成的模块索引由结构检查核对；Lean 检查通过不等于完整硬件行为包含关系已证明。
 
 维护者通过单向工作流更新此公开仓库；发布架构和凭证配置单独记录在[维护说明](Docs/MAINTAINER.md)。阅读代码、证明和验证证据不需要访问开发源仓库或维护服务器。
+
+补充案例入口为 [cutlass/](cutlass/README.md)，由 [cutlass.lean](cutlass.lean) 汇总；当前 BUG-0007 保存缺陷/修复 PTX、源码对应、反例、修复正确性与联合非空洞性证明及 driver.cu。它独立于上述10个论文复现 Kernel，沿用同一公共模型。

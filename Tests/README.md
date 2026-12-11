@@ -59,3 +59,5 @@ Allowed 检查选定执行被接受，Forbidden 检查明确禁止行为，Bound
 [AccessCoalescing](MemoryModel/AccessCoalescing.lean)证明两次8B弱写入与一次16B弱写入具有相同的字节载荷，却可能改变全局mixed-size保护及MemoryAxioms接受性。这是显式po/cause/rf/co的关系级边界，不是完整Consistent/Complete或ISA执行反例；说明见[访问粒度](../Docs/ACCESS_GRANULARITY.md)。
 
 [Frontend/NativeAllocations.lean](Frontend/NativeAllocations.lean) 检查有限分配视图的子区偏移/别名一致性、冲突和位宽越界拒绝，以及空视图；通用量化性质在 Frontend/NativeAllocationRules.lean，具体 Kernel 布局桥位于各自目录。
+
+[TensorMapReplace](Frontend/TensorMapReplace.lean) 检查已表示字段的严格解码，以及实际whole-entry的PTX版本、sm_90a目标和统一准入。它不声称提供更新/发布/消费的完整Consistent历史；后端数据与事件来源推导见 [TENSOR_MAP_UPDATES](../Docs/TENSOR_MAP_UPDATES.md)。

@@ -1,3 +1,4 @@
+import Frontend.TensorMapReplace
 import Frontend.Scalar
 import Frontend.Real
 import Frontend.RealConversion
@@ -227,6 +228,8 @@ def decodeScalarAtomic (env : OperandEnvironment) (opcode : String)
 noncomputable def decodeEntryOpcode (env : OperandEnvironment) (labels : List (String × Nat))
     (opcode : String) (operands : List PTX.Syntax.Operand) : M Opcode :=
   match opcodeTokens opcode with
+  | "tensormap" :: "replace" :: _ =>
+      (decodeTensorMapReplace env opcode operands).map Opcode.tensorMapReplace
   | "cvta" :: _ => decodeAddressConversionOpcode env opcode operands
   | "setp" :: _ => decodeSetpOpcode env opcode operands
   | "selp" :: _ => decodeSelpOpcode env opcode operands

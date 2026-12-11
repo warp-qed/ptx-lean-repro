@@ -85,6 +85,12 @@ theorem wellFormed_has_facet {Byte : Type} (operation : MemoryOperation Byte)
     rw [wellFormed,kind] at checked
     obtain ⟨_,⟨_,read,write,reading,writing,_⟩,_⟩:=checked
     exact ⟨read,Or.inl reading⟩
+  | tensorMapReplace=>
+    have checked:=well
+    rw [wellFormed,kind] at checked
+    obtain ⟨_,_,_,read,write,reading,_⟩:=checked
+    exact ⟨read,Or.inl reading⟩
+
 
 end PTX.Model.MemoryOperation
 

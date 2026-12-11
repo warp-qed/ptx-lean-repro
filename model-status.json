@@ -3691,5 +3691,30 @@
     "source_record": "References/shuffle-protocol-check.json",
     "checked_at_utc": "2026-12-11T10:02:03.084265+00:00"
   },
-  "baseline_full_project_cold_recompile": true
+  "baseline_full_project_cold_recompile": true,
+  "tensor_map_address_update": {
+    "connected_to_unified_opcode_step_and_form_admission": true,
+    "operation_kind": "tensorMapReplace",
+    "field": "tile.global_address",
+    "object_bytes": 128,
+    "attributes": {
+      "semantics": "weak",
+      "scope": null,
+      "proxy": "generic"
+    },
+    "old_object_oracle_queries": 1,
+    "atomic_RMW": false,
+    "source_target": "sm_90a",
+    "minimum_ptx": "8.3",
+    "source_state_spaces": [
+      "generic",
+      "global",
+      "shared::cta"
+    ],
+    "width_projection_scope": "ProgramReadOnlyTensorMaps;derived proof scope,not Kernel Pre or runtime22 filter",
+    "native_opaque_encoding_certified": false,
+    "mutable_global_TMA_stream_gate_open": false,
+    "full_model_complete": false
+  },
+  "current_validation_record": "References/tensor-map-update-check.json"
 }

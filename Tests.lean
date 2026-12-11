@@ -1,3 +1,4 @@
+import Tests.Frontend.TensorMapReplace
 import Tests.Frontend.NativeAllocations
 import Tests.MemoryModel.AccessCoalescing
 import Tests.Execution.OpaqueWordMove.Proof

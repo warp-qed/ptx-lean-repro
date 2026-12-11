@@ -18,23 +18,53 @@
   "cold_checker_log_sha256": "af547651b457b7c1e43226c5a4814ba01dfb41916d25d46242f054df46262aa3",
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
-  "current_source_comparison_commit": "918369b9694db5a12a659ba1ead1610a27b568e9",
-  "current_project_modules": 1681,
-  "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "additional_proof_modules": [
-    "Common/Proof/Correspondence/BulkElementSpecification.lean",
-    "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
-    "Common/Proof/Correspondence/FullCTABarrierSpecification.lean",
-    "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
-    "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean"
-  ],
-  "Audit_change": "Only imports for the five new proof modules;old suffix and all other imports unchanged",
-  "executable_source_changes": "Only five navigation-purpose return branches;AST after removing those branches equals baseline",
+  "current_source_comparison_commit": null,
+  "current_project_modules": 1708,
+  "existing_lean_sources_unchanged_except_Audit_imports": false,
+  "additional_proof_modules": 7,
+  "Audit_change": "Imports current descriptor-update event proofs and actual whole-source admission tests",
+  "executable_source_changes": "New weak128B generic descriptor global-address updater,unified opcode/register metadata/form admission and Hopper source/type/target decode. Width-dependent derived projections explicitly scoped to programs without updates. Original Kernel source/contracts,22 fields and async evaluators unchanged.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 28727,
-  "current_Audit_log_sha256": "dbec5500b1672f084c40e69a6284787bc37240f4a737152246a56cd62fe2d1b1",
+  "current_theorem_declarations_axiom_audited": 31084,
+  "current_Audit_log_sha256": "7ce832d78485dff05615a9cc0f93514a94b72d47955a56f2bf788caea4b3eb62",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
+  "scope": "Actual complete cold public entry success applies only to the pinned1676-module baseline. Current1708 runtime extension separately passed current fullAudit and24 source-export fixtures;not a current full-entry cold replay or complete paper/native/ISA certificate.",
+  "current_comparison_base_commit": "3d9de5382f1e76fbd484712070026e70ab02b63a",
+  "additional_project_modules": 32,
+  "additional_shared_proof_modules": 7,
+  "additional_cutlass_modules": 22,
+  "additional_model_and_frontend_modules": 2,
+  "additional_test_modules": 1,
+  "current_model_extension": {
+    "connected_to_unified_opcode_step_and_form_admission": true,
+    "operation_kind": "tensorMapReplace",
+    "field": "tile.global_address",
+    "object_bytes": 128,
+    "attributes": {
+      "semantics": "weak",
+      "scope": null,
+      "proxy": "generic"
+    },
+    "old_object_oracle_queries": 1,
+    "atomic_RMW": false,
+    "source_target": "sm_90a",
+    "minimum_ptx": "8.3",
+    "source_state_spaces": [
+      "generic",
+      "global",
+      "shared::cta"
+    ],
+    "width_projection_scope": "ProgramReadOnlyTensorMaps;derived proof scope,not Kernel Pre or runtime22 filter",
+    "native_opaque_encoding_certified": false,
+    "mutable_global_TMA_stream_gate_open": false,
+    "full_model_complete": false
+  },
+  "current_source_manifest_sha256": "b6425cb59a3d4c3d66282893317ffd5899745c9a0b14c05f7dba9c3c117888f3",
+  "current_source_fixtures": {
+    "count": 24,
+    "actual_source_record": "fullAudit2816 source-export fixtures",
+    "reuse_in_current_tree": "All1685 non-Audit predecessor modules and actual test script byte-identical;only combined Audit imports22newCUTLASS modules,none imported by actual fixtures"
+  }
 }

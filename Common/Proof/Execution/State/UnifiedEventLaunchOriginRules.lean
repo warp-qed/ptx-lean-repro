@@ -1,3 +1,4 @@
+import Common.Proof.Execution.State.TensorMapReplaceEventRules
 import Common.Proof.Execution.State.CvtaParamRules
 import Common.Proof.Execution.Memory.MemoryEventLaunchOriginRules
 import Common.Proof.Execution.State.ControlEventLaunchOriginRules
@@ -34,6 +35,7 @@ theorem evalOpcode_preserves_events_in_launch (s next : MachineState)
   | cpAsync spec=>exact evalCpAsync_events_in_launch s next geometry thread environment oracle spec success prior
   | bulkCopy spec=>exact evalBulkCopy_events_in_launch s next geometry thread environment oracle spec success prior
   | copyMBarrier spec=>exact evalCopyMBarrier_events_in_launch s next geometry thread environment spec success prior
+  | tensorMapReplace spec=>exact evalTensorMapReplace_events_in_launch s next geometry thread environment oracle spec success prior
   | tma2D spec=>exact evalTma2D_events_in_launch s next geometry thread environment oracle spec success prior
   | wgmma spec=>exact evalWgmma_events_in_launch s next geometry thread environment oracle spec success prior
   | mma16816 spec=>exact evalMma16816_events_in_launch s next geometry thread oracle spec success prior

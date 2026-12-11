@@ -131,6 +131,9 @@ PROOF_ROLES = {'SequentialSnapshotEvidenceRules': '从实际快照的构造证�
 
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
+ if stem=='TensorMapReplace':return '整个128B弱描述符的global-address字段更新、空间/写保护检查及真实读写事件'
+ if stem=='TensorMapReplaceDataRules':return '实际旧描述符/替换操作数来源、字段保持、字节载荷和精确状态变化'
+ if stem=='TensorMapReplaceEventRules':return '描述符更新的分配/合法性、事件启动归属、前缀保持和无隐式proxy fence'
  if stem in PROOF_ROLES:return PROOF_ROLES[stem]
  if stem=='SequentialMemoryOrderingRules':return '实际事件重编号、线程/启动完成与任意相邻/非相邻阶段 base 路径，以及只读竞争排除'
  if stem=='ShuffleProtocolSpecification':return '直接实际 shuffle 事件、成员就绪、代际、退出豁免和独立 ISA 选值表达'
