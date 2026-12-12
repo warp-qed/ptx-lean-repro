@@ -72,3 +72,5 @@
 [MN-major的双外层原子块](WGMMA_CANONICAL_LAYOUT.md#mn-major任意-leadingstride-的双外层分块) 已将固定ISA的任意LBO/SBO canonical表接到实际完整八行TMA复制，覆盖MN/K两个外层方向、块内范围、真实写入事件保留和成功WGMMA转置读取的完整footprint。保留原相位条件、独立Oracle及in-bounds/OOB分支；未固定stride=8W或限制MN只在首面板内。其他生产者布局、原始descriptor合法性和独立硬件语义仍未认证；原运行语义、Pre/Post及22项保持。
 
 [mbarrier 同步条件](MBARRIER_SYNC.md)已独立展开实际 release/acquire 和双方作用域，与原阶段同步及实际完成范围双向比较；原协议条目推导共同物理对象和限定符合法性，同一 single/stream 的原22项见证连接实际 base。生命周期、阶段观察及复制可见性规则保持；完整协议、访问分解和 ISA 包含仍未认证。
+
+[WGMMA 片段与矩阵结果](MATRIX_FRAGMENTS.md#wgmma片段坐标与有条件的矩阵结果)已量化全部当前N形状，比较A/f32累加器分段坐标，并从实际输入构造三块矩阵，双向对应原带符号乘加结果；同一原22项 single/stream 见证保留全部实际同步条件。B仅为shared读取的逻辑分工；完整协议、访问分解与硬件包含仍未认证。

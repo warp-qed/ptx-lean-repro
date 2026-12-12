@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.WgmmaResultCorrespondence",
         "Common.Proof.Correspondence.MBarrierSyncContextRules",
         "Common.Proof.Correspondence.WgmmaMnTileLayoutCorrespondence",
         "Kernels.ScalarMatmul.NativeAllocationCertificate",
@@ -1751,7 +1752,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "a246b29ed37f7fdae25f19a98b2c63c9ec4f826ec229e8231ab195672d827d4a",
+      "source_sha256": "65999a721f0bb6d8dbaedc90b7013c115db95f4ff836dc3f4e3cf6dcb4e95fef",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3934,6 +3935,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Correspondence.WgmmaFragmentSpecification",
+      "path": "Common/Proof/Correspondence/WgmmaFragmentSpecification.lean",
+      "imports": [
+        "Common.PTX.Base.Layouts.WgmmaMatrices"
+      ],
+      "source_sha256": "3f6f5e4598fd791b8cbf9a6f6a6a5bbf9b6ae584f56d2289e82a03f8b0247c55",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Correspondence.WgmmaMnTileLayoutCorrespondence",
       "path": "Common/Proof/Correspondence/WgmmaMnTileLayoutCorrespondence.lean",
       "imports": [
@@ -3951,6 +3962,17 @@
         "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence"
       ],
       "source_sha256": "9ebc43e53dc1c907462ed96ae01bec0bd21042b0f5e5834e51595bb0cfbd1dfd",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaResultCorrespondence",
+      "path": "Common/Proof/Correspondence/WgmmaResultCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaFragmentSpecification",
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "e901d595895c7e45f9cb10f7eba687be26a23409a658482656a4165464bc49ac",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

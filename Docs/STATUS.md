@@ -168,3 +168,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [MN-major生产者布局](WGMMA_CANONICAL_LAYOUT.md#mn-major物理生产者坐标交换) 已核对满swizzle行宽、MN在行内的实际TMA坐标交换、字节地址与WGMMA转置读取足迹，保留任意k/leading、真实in-bounds/OOB写入及独立Oracle；没有新增Pre、运行语义或异步程序。任意LBO/SBO及MN/K双外层的八行原子块现另由 [完整实际TMA块对应](WGMMA_CANONICAL_LAYOUT.md#mn-major任意-leadingstride-的双外层分块) 连接；部分行宽、其他生产者布局和独立硬件对应仍待审核。
 
 [mbarrier 同步条件](MBARRIER_SYNC.md)已独立展开实际 release/acquire 和双方作用域，与原阶段同步及实际完成范围双向比较；原协议条目推导共同物理对象和限定符合法性，同一 single/stream 的原22项见证连接实际 base。生命周期、阶段观察及复制可见性规则保持；完整协议、访问分解和 ISA 包含仍未认证。
+
+[WGMMA 片段与矩阵结果](MATRIX_FRAGMENTS.md#wgmma片段坐标与有条件的矩阵结果)已量化全部当前N形状，比较A/f32累加器分段坐标，并从实际输入构造三块矩阵，双向对应原带符号乘加结果；同一原22项 single/stream 见证保留全部实际同步条件。B仅为shared读取的逻辑分工；完整协议、访问分解与硬件包含仍未认证。

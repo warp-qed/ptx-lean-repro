@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2020,
+  "current_project_modules": 2022,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "Three mbarrier synchronization guard correspondence modules and Audit import; all existing proofs retained byte-exact.",
+  "Audit_change": "Two WGMMA fragment/result correspondence modules and Audit import; all existing proofs retained byte-exact.",
   "executable_source_changes": "No runtime, frontend, original Kernel proofs, source fixtures or existing async semantics changed from the actual successful1985-module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 39257,
-  "current_Audit_log_sha256": "faf5ee371d1b1f8d2708024ddd1e97d18bab12a9ad76ed3a5c31481d638c6c46",
+  "current_theorem_declarations_axiom_audited": 39282,
+  "current_Audit_log_sha256": "30a1170d510926f70c398050ae341c482562c46ebd090737b2e1392499e0c274",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2020-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. Independent actual mbarrier release/acquire and mutual scope guards, original phase synchronization and completion scope equivalence. Same physical object and valid qualifiers derived from existing protocol entries; SAME single/stream original22 witness enters actual base. Existing object lifecycle, epoch and primary/report observation retained, not independently fully certified. Scope alone does not publish copy data; no new issue-to-complete ordinary edge, async test,Observer or witness. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual full published1985-module public entry from empty owned caches passed rc0 with24 source fixtures and18 reporter tests. Three new correspondence modules separately checked and current full Audit passed;not current2020-module full cold replay or complete paper/ISA/hardware semantic certification.",
-  "current_comparison_base_commit": "30b8fbf676816f6d3ab219864b12e9f480844e0e",
+  "scope": "Current2022-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. WGMMA represented dense half/BF16 m64nNk16 f32 result forms,all N8..256: piecewise actual A/accumulator coordinate comparison and signed matrix product equivalence; reverse direction constructs all three actual input matrices,so result assumptions cannot be vacuous. Shared B partition remains logical event ownership,not hardware register layout. SAME single/stream original22 witness and actual cause retain full group matching,noMixed,register fence/wait safety and source untaint guard. No runtime,frontend,existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints or async changes. Four allocation-extension certificates preserved. Actual complete published1985-module public entry passed rc0 from empty owned caches with24 source fixtures and18 reporter tests;current two modules separately checked and full Audit passed. Not2022-module full cold replay or complete paper/ISA/hardware certification. Complete protocols,access decomposition,rawdescriptor/native/lifetime and other necessary gaps remain open.",
+  "current_comparison_base_commit": "c08c9aab3c16e0093e1a18894b8911269e16e347",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,7 +73,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "1c1e75a2b2182f4e8889dc6a5d54ff392cab03bbe62d59475ad30cc297dee045",
+  "current_source_manifest_sha256": "f1a5b9c2ac2899b0f74bf113fd319c921670c669ba302dee6a9cefeee070fa49",
   "current_source_fixtures": {
     "actual_cases": 24,
     "fixture_runtime_and_all_actual_input_files_source_exact": true,
@@ -81,7 +81,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "mbarrier_sync_correspondence_changes_proofs_only": true,
+    "wgmma_fragment_result_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -717,5 +717,37 @@
     ],
     "source_record": "References/mbarrier-sync-check.json",
     "checked_at_utc": "2026-12-12T04:47:18.467977+00:00"
+  },
+  "wgmma_fragment_result_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/WgmmaFragmentSpecification.lean",
+      "Common/Proof/Correspondence/WgmmaResultCorrespondence.lean"
+    ],
+    "scope": "All represented dense m64nNk16 half/BF16 inputs and f32 outputs, all N8..256. Piecewise A and accumulator coordinate comparison, actual A/B/C input reconstruction and nonvacuous signed matrix result equivalence. B is original logical shared-read partition, not a hardware register layout. Original collective matching and complete noMixed/register-safety/input-untaint guard retained in SAME single/stream original22 witness. Not full WGMMA protocol,precision,access decomposition or hardware certification.",
+    "conclusions": {
+      "accumulator_coordinate": "PTX.Model.WgmmaFragmentSpecification.c_correspondence",
+      "A_coordinate": "PTX.Model.WgmmaFragmentSpecification.a_correspondence",
+      "signed_matrix_product": "PTX.Model.WgmmaFragmentSpecification.expected_is_coordinate_product",
+      "nonvacuous_result_equivalence": "PTX.Model.WgmmaFragmentSpecification.result_iff",
+      "full_computed_guard_retained": "PTX.Model.WgmmaFragmentSpecification.guarded_rule_iff",
+      "same_candidate": "PTX.Model.CandidateConstraints.wgmma_coordinate_result",
+      "unified_Consistent": "PTX.Model.Consistent.wgmma_coordinate_result"
+    },
+    "all_current_N_shapes": true,
+    "input_matrices_constructed_in_reverse_direction": true,
+    "same_single_stream_22_witness": true,
+    "runtime_or_original_kernel_contract_changed": false,
+    "full_collective_or_register_protocol_certified": false,
+    "shared_B_partition_is_hardware_register_layout": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/wgmma-result-check.json",
+    "checked_at_utc": "2026-12-12T04:54:24.555152+00:00"
   }
 }

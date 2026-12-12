@@ -123,8 +123,10 @@
 | [UniformRaceCoherenceCorrespondence.lean](Correspondence/UniformRaceCoherenceCorrespondence.lean) | race 条件、coherence的规范表达与对应推导 | `uniformSize_reversed`、`conflictAt_reversed`、`OperationCoherenceRaceSpecification` |
 | [VectorOrderSpecification.lean](Correspondence/VectorOrderSpecification.lean) | 向量访存：顺序关系的规范表达与对应推导 | `ComponentSequence`、`rank_bijective`、`chronological` |
 | [WgmmaCanonicalSpecification.lean](Correspondence/WgmmaCanonicalSpecification.lean) | WGMMA：标准坐标/布局的规范表达与对应推导 | `WgmmaCuTeAxis`、`WgmmaCuTeAxis.eval`、`wgmmaISACanonicalAxes` |
+| [WgmmaFragmentSpecification.lean](Correspondence/WgmmaFragmentSpecification.lean) | 任意N的WGMMA累加器分段坐标与固定A片段坐标，对应原带符号矩阵乘加表达 | `cPosition`、`aPosition`、`c_correspondence` |
 | [WgmmaMnTileLayoutCorrespondence.lean](Correspondence/WgmmaMnTileLayoutCorrespondence.lean) | MN-major任意LBO/SBO及MN/K双外层坐标的八行原子布局，连接完整实际TMA复制中的写入与WGMMA读取footprint | `wgmma_swizzled_mn_tile_offset`、`wgmmaMnProducerTileStart`、`wgmmaMnProducerTileIndex` |
 | [WgmmaMnTmaLayoutCorrespondence.lean](Correspondence/WgmmaMnTmaLayoutCorrespondence.lean) | MN-major 满swizzle行宽布局的坐标交换与字节偏移，连接实际TMA写入和WGMMA转置读取的完整footprint | `wgmma_swizzled_mn_column_major_offset`、`wgmma_tma_column_major_address`、`wgmmaSharedRead_tma_column_major_footprint` |
+| [WgmmaResultCorrespondence.lean](Correspondence/WgmmaResultCorrespondence.lean) | 从实际输入构造A/B/C以排除空洞，双向比较矩阵结果并保留同一22项见证及完整同步guard | `Result`、`result_iff`、`GuardedRule` |
 | [WgmmaTmaLayoutCorrespondence.lean](Correspondence/WgmmaTmaLayoutCorrespondence.lean) | 比较TMA绝对swizzle与WGMMA图案相位，推导行主序匹配条件并连接实际生产者写入/消费者读取footprint | `wgmma_swizzled_k_row_major_offset`、`wgmma_absolute_producer_phase`、`wgmma_absolute_producer_phase_iff` |
 
 ## Execution/Collectives

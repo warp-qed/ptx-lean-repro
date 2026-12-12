@@ -1,4 +1,4 @@
-# 矩阵片段与实际来源：ldmatrix / MMA
+# 矩阵片段与实际来源：ldmatrix / MMA / WGMMA
 
 本页比较当前支持的m8n8.b16 ldmatrix和dense f16/bf16→f32 mma.m16n8k16。固定规范分别为[PTX ISA9.4 §9.7.16.5.15](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#warp-level-matrix-load-instruction-ldmatrix)和[§9.7.16.5.8](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#matrix-fragments-for-mma-m16n8k16-with-floating-point-type)。当前源码检查范围见[validation.json](../validation.json)；不以局部坐标比较替代完整ISA/硬件认证。
 
@@ -44,3 +44,22 @@ ISA对A、B和C/D的分段坐标，与原实现中除法/余数形式逐项比�
 `PaperMma.FullRules` 比较原五项字段：形式、实际全warp会合、同lane/generation唯一性、代际顺序和结果。`Result` 将输入片段放在已核对的ISA坐标上，写出实数矩阵乘加。`result_iff` 的逆向使用原owner/覆盖/唯一性证明，从任意实际A/B/C片段构造三块输入矩阵；因此矩阵条件并非无法满足的前提，不会靠空洞蕴涵放过任意结果Oracle。浮点仍遵循论文实数抽象，不加入IEEE舍入承诺。
 
 两者的 `rules_iff` 均保留整个匹配记录，`CandidateConstraints.paper_ldmatrix` / `paper_mma` 和相应 `Consistent` 定理使用同一见证。在顺序历史中仍经过原 `forEachProtocol` 启动视图，不挑选另一组rf/co/cause或另设局部一致性过滤。公共解释器、22项约束、原Kernel规约和异步语义保持；完整收敛/调度、其余形状/dtype、访问分解与ISA包含关系仍待审核。当前检查范围及源码闭包见 [matrix-protocol-check.json](../References/matrix-protocol-check.json)。
+
+## WGMMA：片段坐标与有条件的矩阵结果
+
+[WgmmaFragmentSpecification](../Common/Proof/Correspondence/WgmmaFragmentSpecification.lean) 对当前 dense m64nNk16、half/BF16 输入及 f32 累加器范围比较分段坐标和原代数坐标；参考为固定 [PTX9.4 §9.7.17.5.1.1.1](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#asynchronous-warpgroup-level-matrix-fragment-wgmma-64n16)。N 量化为当前全部形状8、16、…、256，lane 是128线程组内编号，不限定某个 Kernel。
+
+对于累加器标量编号 e，坐标直接表达为：
+
+```text
+row    = 16*(lane/32) + (lane%32)/4 + (if e%4<2 then 0 else 8)
+column = 8*(e/4) + 2*(lane%4) + e%2
+```
+
+A 的八个标量另按四个 packed 寄存器的低到高顺序表达；其分段坐标逐元素比较。B 位于 shared memory，仍使用原逻辑读取分工；该分工不是硬件 B 寄存器布局。实际 shared 地址、描述符和来源读取继续由原协议约束。
+
+[WgmmaResultCorrespondence](../Common/Proof/Correspondence/WgmmaResultCorrespondence.lean) 将原 `wgmma64Expected` 与这些坐标下的带符号 A×B 加 C 双向比较，保留每个 lane 的 scale-d、negateA/negateB。反向证明直接从任意实际片段构造 A/B/C，并用原 Owner 唯一性证明全部输入条件，因此结果表达不会因不存在相容输入矩阵而空洞成立。
+
+`GuardedRule` 保留原完整计算条件：真实 group 匹配、整体 noMixed、实际寄存器 fence/wait 安全，以及实际源读取未 taint。它没有无条件约束 Oracle D。`CandidateConstraints.wgmma_coordinate_result` 和 `Consistent.wgmma_coordinate_result` 使用同一 single/stream 的原22项见证和 cause；未另选局部合法性，也未把片段条件加进 Kernel Pre。
+
+本项仅认证上述坐标/算术表达与现有有条件结果规则的对应，不认证完整会合/寄存器/完成协议、IEEE 舍入、访问分解、原始描述符合法性或硬件包含关系。公共运行语义和已有证书保持；检查闭包见 [wgmma-result-check.json](../References/wgmma-result-check.json)。

@@ -148,6 +148,8 @@ def module_role(entry,category,directory):
  if stem=='MBarrierSyncSpecification':return '直接展开mbarrier更新/成功等待的release/acquire及双方作用域，保留原对象、epoch和阶段观察'
  if stem=='MBarrierSyncCorrespondence':return '双向比较实际mbarrier同步/完成范围，从原协议推导共同物理对象和限定符合法性'
  if stem=='MBarrierSyncContextRules':return '把mbarrier同步对应接入同一single/stream的22项见证与实际base，不新增数据可见性假设'
+ if stem=='WgmmaFragmentSpecification':return '任意N的WGMMA累加器分段坐标与固定A片段坐标，对应原带符号矩阵乘加表达'
+ if stem=='WgmmaResultCorrespondence':return '从实际输入构造A/B/C以排除空洞，双向比较矩阵结果并保留同一22项见证及完整同步guard'
  if stem=='WgmmaMnTileLayoutCorrespondence':return 'MN-major任意LBO/SBO及MN/K双外层坐标的八行原子布局，连接完整实际TMA复制中的写入与WGMMA读取footprint'
  if stem=='WgmmaMnTmaLayoutCorrespondence':return 'MN-major 满swizzle行宽布局的坐标交换与字节偏移，连接实际TMA写入和WGMMA转置读取的完整footprint'
  if stem=='WgmmaTmaLayoutCorrespondence':return '比较TMA绝对swizzle与WGMMA图案相位，推导行主序匹配条件并连接实际生产者写入/消费者读取footprint'
