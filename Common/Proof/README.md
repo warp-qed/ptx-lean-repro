@@ -360,6 +360,7 @@
 | [FiniteRules.lean](Values/FiniteRules.lean) | 有限值的通用推导 | `traverseFin_success`、`traverseFin_of_success` |
 | [Integer16FrameRules.lean](Values/Integer16FrameRules.lean) | 16 位整数：未修改部分保持的通用推导 | `input_bind_success`、`writeInputValue_frame`、`writeIntegerResult_frame` |
 | [Integer16MaskingRules.lean](Values/Integer16MaskingRules.lean) | 16 位整数：数值掩码的通用推导 | `integer16ArithmeticWord_masked`、`integer16ArithmeticWord_retained`、`integer16Result_preserves_nominal_low_half` |
+| [IntegerTypedMemorySourceRules.lean](Values/IntegerTypedMemorySourceRules.lean) | 来源身份、字节内存的通用推导 | `unsigned_memory_word` |
 | [RealConversionRules.lean](Values/RealConversionRules.lean) | 实数：数值转换的通用推导 | `realCvt_bind_success`、`evalRealConversion_provenance`、`evalRealConversion_control_frame` |
 | [SwizzleRangeRules.lean](Values/SwizzleRangeRules.lean) | swizzle 范围的通用推导 | `swizzle32_sector`、`swizzle32_aligned_interval`、`swizzle32_even` |
 

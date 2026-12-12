@@ -1,3 +1,4 @@
+import Tests.Execution.TensorMapHistory.FunctionalCorrectnessProof
 import Tests.Execution.TensorMapHistory.ArbitraryMemoryRegimeProof
 import Tests.Execution.TensorMapHistory.ArbitrarySharedRaceRegimeProof
 import Tests.Execution.TensorMapHistory.ArbitraryControlBudgetProof

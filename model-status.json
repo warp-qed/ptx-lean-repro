@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T00:05:11.234986+00:00",
+  "checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3122,
+    "current_Audit_stage": 3144,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -4044,7 +4044,9 @@
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T22:21:16.704231+00:00",
     "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
-    "this_entry_derives_arbitrary_candidate_freshness_proved": false
+    "this_entry_derives_arbitrary_candidate_freshness_proved": false,
+    "related_functional_record": "References/tensor-history-functional-check.json",
+    "scope": "This entry proves arbitrary complete actual write-source inventory and unique global event5 from original program-point uniqueness,without expectedOracle/noMixed/taint/output assumptions. Full functional result is certified separately in tensor-history-functional-check.json."
   },
   "tensor_history_arbitrary_descriptor_reads": {
     "checked": true,
@@ -4056,14 +4058,16 @@
     "full_128_byte_publication_without_Consistent_noMixed_or_expected_map": true,
     "old_new_maps_proved_under_original_noMixed": true,
     "same_Consistent_witness_all_bytes": true,
-    "full_end_to_end_universal_output_proved": false,
     "runtime_or_existing_semantics_changed": false,
     "new_Pre_Oracle_or_memory_constraint": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T22:44:16.115736+00:00",
     "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
-    "this_entry_derives_global_noMixed_derived": false
+    "this_entry_derives_global_noMixed_derived": false,
+    "related_functional_record": "References/tensor-history-functional-check.json",
+    "scope": "This entry proves both descriptor reads unconditionally untainted,actual128Bpublication,and old/newvalues under ORIGINALnoMixed. Its conditional lemma is retained;the memory-regime entry separately discharges that guard. Full functional result is certified separately in tensor-history-functional-check.json.",
+    "this_entry_derives_full_end_to_end_universal_output_proved": false
   },
   "tensor_history_control_sources": {
     "checked": true,
@@ -4082,7 +4086,6 @@
     "original_apply_transitions_retained": true,
     "same_Consistent_witness": true,
     "completion_count_fixed_or_assumed": false,
-    "full_end_to_end_universal_output_proved": false,
     "runtime_or_existing_semantics_changed": false,
     "new_tests_Observer_or_existence_witnesses": false,
     "new_Pre_Oracle_or_memory_constraint": false,
@@ -4092,12 +4095,15 @@
     "this_entry_derives_transfer_budget_16": false,
     "related_budget_record": "References/tensor-history-control-budget-check.json",
     "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
-    "this_entry_derives_global_noMixed_derived": false
+    "this_entry_derives_global_noMixed_derived": false,
+    "related_functional_record": "References/tensor-history-functional-check.json",
+    "scope": "This entry proves full arbitrary actual control inventory/identity/object and original matching serialization,not a selected schedule. Budget,acquiring visibility and functional output have separate source-bound entries. Full functional result is certified separately in tensor-history-functional-check.json.",
+    "this_entry_derives_full_end_to_end_universal_output_proved": false
   },
   "tensor_history_control_budget": {
     "checked": true,
     "entry": "Tests/Execution/TensorMapHistory/ArbitraryControlBudgetProof.lean",
-    "scope": "Actual arbitrary complete shared-history control budget:original matching anchors/programOrder,initialization first,only actual waits stutter,actual signed count transitions and successful primary wait derive complete-tx BEFORE true wait and16B budget. Both complete-before-arrive and arrive-before-complete kept. Every real complete-tx record and real completion map covered,not only existential source map. SAME original Consistent22 witness;NO noMixed/freshmap/expectedOracle/Observer or added Pre assumptions. Full acquiring-completion phase/lifetime/data cause,global noMixed and end-to-end output remain UNPROVED. No runtime/async/model constraint changes.",
+    "scope": "This entry derives16B and completion-before-wait for ALLactualcompletionrecords/maps,retaining BOTHarrival/completionordersandsignedbalances. It does not itself prove data/output values. Full functional result is certified separately in tensor-history-functional-check.json.",
     "arbitrary_complete_histories": true,
     "same_original_matching_and_Consistent_witness": true,
     "initialization_first_derived": true,
@@ -4110,7 +4116,6 @@
     "all_actual_complete_tx_records_covered": true,
     "all_actual_completion_maps_covered": true,
     "noMixed_or_fresh_map_required": false,
-    "full_end_to_end_output_proved": false,
     "new_Pre_Oracle_or_model_constraint": false,
     "new_async_tests_Observer_or_existence_witnesses": false,
     "runtime_or_existing_semantics_changed": false,
@@ -4121,12 +4126,14 @@
     "this_entry_derives_full_acquiring_completion_visibility": false,
     "related_visibility_record": "References/tensor-history-shared-visibility-check.json",
     "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
-    "this_entry_derives_global_noMixed_derived": false
+    "this_entry_derives_global_noMixed_derived": false,
+    "related_functional_record": "References/tensor-history-functional-check.json",
+    "this_entry_derives_full_end_to_end_output_proved": false
   },
   "tensor_history_shared_visibility": {
     "checked": true,
     "entry": "Tests/Execution/TensorMapHistory/ArbitrarySharedRaceRegimeProof.lean",
-    "scope": "Actual arbitrary complete two-stage histories:original matching derives completion primary0,successful-wait selectedPhase0 and common epoch;original completion provenance/cluster-CTA release-acquire derive observesBulkCompletion and acquisition of ALL actual shared writes. Actual shared reads are the two post-wait generic loads for arbitrary finite polling. Event-local layouts identify virtual addresses of physical shared bytes;original NONTRANSITIVE bulk-completion cause orders every same-byte shared write/read. One actual descriptor fixes all shared-write widths/alignment;all shared allocation6 races are uniform. SAME original Consistent22 witness;NO noMixed/freshmap/expectedOracle/output/additional Pre premise. Remaining global/API/Observer cases,global noMixed,input data values and full output UNPROVED. No runtime or existing semantics changes.",
+    "scope": "This entry derives actual completed phase/common epoch,original provenance/acquire,ALLsharedwriteacquisition,ALLsharedreadpost-waitpo,andNONTRANSITIVEsharedbytecause. Shared write/writeuniformity followsfromoneactualmap. It covers the shared guard portion. Full functional result is certified separately in tensor-history-functional-check.json.",
     "arbitrary_complete_histories": true,
     "same_original_matching_and_Consistent_witness": true,
     "actual_completion_phase_and_epoch_derived": true,
@@ -4138,7 +4145,6 @@
     "byte_cause_not_transitively_closed": true,
     "shared_write_write_uniformity_from_one_actual_map": true,
     "shared_allocation_races_uniform": true,
-    "full_end_to_end_output_proved": false,
     "runtime_or_existing_semantics_changed": false,
     "new_Pre_Oracle_or_model_constraint": false,
     "new_async_tests_Observer_or_existence_witnesses": false,
@@ -4148,12 +4154,14 @@
     "checked_at_utc": "2026-12-11T23:47:29.228564+00:00",
     "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
     "this_entry_derives_global_noMixed_derived": false,
-    "this_entry_derives_unconditional_descriptor_freshness_proved": false
+    "this_entry_derives_unconditional_descriptor_freshness_proved": false,
+    "related_functional_record": "References/tensor-history-functional-check.json",
+    "this_entry_derives_full_end_to_end_output_proved": false
   },
   "tensor_history_memory_regime": {
     "checked": true,
     "entry": "Tests/Execution/TensorMapHistory/ArbitraryMemoryRegimeProof.lean",
-    "scope": "ANY actual complete two-stage history,SAME original Consistent22 witness:all global reads classified from actual producer/consumer/interpreter/Observer sources;real tail loads retain shared state space;actual API/completion orders data and both Observer domains after descriptor update,without dropping tensormap-proxy exception. Descriptor128B accesses uniform;allsharedracesuniform;ALLwritebytes physically inallocation0or6. Original GLOBALnoMixedSizeRace DERIVED,not added as Pre/constraint. Under ORIGINALinputImage first second,actualproduceroldMap/update newMap/consumer newMap are UNCONDITIONALLY derived in SAME witness. TMA data values and fulloutput stillUNPROVED;not fullpaper/model/ISA/native/hardware completion. Runtime/oldproofs unchangedexceptAudit;no newtests/Observer/existencewitnesses/Pre/Oracle/memory constraints.",
+    "scope": "This entry derives originalGLOBALnoMixed from ALLactualglobal/shared/API/Observercases,andoriginalinputImage UNCONDITIONALdescriptorfreshness underSAMEoriginal22witness. It does not itself prove actual payload/register/finalMvalues. Full functional result is certified separately in tensor-history-functional-check.json.",
     "arbitrary_complete_histories": true,
     "same_original_Consistent_witness": true,
     "all_global_read_sources_covered": true,
@@ -4169,14 +4177,42 @@
     "global_noMixed_added_as_Pre_or_constraint": false,
     "unconditional_descriptor_freshness_proved": true,
     "descriptor_freshness_input_scope": "Original inputImage first second,arbitrary Consistent/Complete actual history",
-    "full_TMA_data_values_proved": false,
-    "full_end_to_end_output_proved": false,
     "runtime_or_existing_semantics_changed": false,
     "new_Pre_Oracle_or_model_constraint": false,
     "new_async_tests_Observer_or_existence_witnesses": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "source_record": "References/tensor-history-memory-regime-check.json",
-    "checked_at_utc": "2026-12-12T00:05:11.234986+00:00"
+    "checked_at_utc": "2026-12-12T00:05:11.234986+00:00",
+    "related_functional_record": "References/tensor-history-functional-check.json",
+    "this_entry_derives_full_end_to_end_output_proved": false,
+    "this_entry_derives_full_TMA_data_values_proved": false
+  },
+  "tensor_history_functional": {
+    "checked": true,
+    "entry": "Tests/Execution/TensorMapHistory/FunctionalCorrectnessProof.lean",
+    "scope": "Original inputImage first second,ANY actual original Consistent/Complete two-stage history. SAME original22-field witness,arbitrary Oracle/fuel/finite failed polling/full actual Observer domains. Actual map answer/data constructors/read events+original noMixed/taint/source/value/coherence laws derive both complete TMA payloads,allsharedwritebytes,actualsharedloadbytes,and integer-codec-decoded final R1=first/R2=second for ALLactualconsumerthreads. Actual domain coverage/Observer events and original TerminalAligned derive finalM on ALL160allocatedglobalbytes:128BnewMap,16Bunchangedoldtensor,16Boriginalnewtensor. functional_joint_nonvacuity REUSES existing full actual Consistent/Complete candidate;NO new Oracle/Observer/existence witness constructed,NO expected output added as premise. NOT fullpaper/ISA/native/hardware certification. Runtime/oldLean unchangedexceptAudit;onegenericunsignedtyping lemma+twelve kernel-specialized proof leaves.",
+    "arbitrary_original_Consistent_Complete_histories": true,
+    "original_input_image_and_contract_preserved": true,
+    "same_original_22_field_witness": true,
+    "arbitrary_finite_polling_and_Oracle_preserved": true,
+    "actual_TMA_input_payload_values_proved": true,
+    "actual_shared_write_and_read_byte_values_proved": true,
+    "all_actual_consumer_threads_final_R1_R2_proved": true,
+    "complete_actual_Observer_domains_used": true,
+    "final_M_allocated_global_bytes": 160,
+    "final_M_descriptor_newMap_and_both_tensors_proved": true,
+    "full_end_to_end_functional_output_proved": true,
+    "existing_full_Consistent_Complete_witness_reused": true,
+    "per_input_joint_nonvacuity_proved": true,
+    "new_Oracle_Observer_or_existence_witness_constructed": false,
+    "new_async_test_programs": false,
+    "new_Pre_Oracle_or_model_constraint": false,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/tensor-history-functional-check.json",
+    "checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
+    "related_memory_regime_record": "References/tensor-history-memory-regime-check.json"
   }
 }

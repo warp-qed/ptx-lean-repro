@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked": true,
   "entry": "Tests/Execution/TensorMapHistory/ArbitraryControlSerializationProof.lean",
-  "scope": "This entry proves the full arbitrary actual control inventory/identity/object and original matching serialization. Symbolic completion bytes and arbitrary finite polling are retained;source enumeration is not serialization. Budget/order and acquiring visibility have separate source-bound entries. Original GLOBALnoMixed and unconditional descriptor freshness under originalinputImage are certified in tensor-history-memory-regime-check.json. TMA data values/full output remain unproved;not full-model certification.",
+  "scope": "This entry proves full arbitrary actual control inventory/identity/object and original matching serialization,not a selected schedule. Budget,acquiring visibility and functional output have separate source-bound entries. Full actual two-stage functional correctness (R1/R2 plus ALL160allocatedglobalfinalMbytes) and reused per-input joint nonvacuity are certified in tensor-history-functional-check.json. This does not certify the full paper/ISA/native model.",
   "arbitrary_complete_histories": true,
   "arbitrary_valid_map_and_finite_polling": true,
   "all_actual_controls_accounted_for": true,
@@ -17,7 +17,6 @@
   "original_apply_transitions_retained": true,
   "same_Consistent_witness": true,
   "completion_count_fixed_or_assumed": false,
-  "full_end_to_end_output_proved": false,
   "runtime_or_existing_semantics_changed": false,
   "new_tests_Observer_or_existence_witnesses": false,
   "new_Pre_Oracle_or_memory_constraint": false,
@@ -298,11 +297,13 @@
     "Tests/Execution/TensorMapHistory/ResourceLayoutProof.lean": "2b5ada1a95fcb18da6b745b0836e953aa55bf3cd9cbe5d82f17b8ecae97b553c",
     "Tests/Execution/TensorMapHistory/SourceProof.lean": "8b87f778b6e4fed95a3169def5f00f521b0fcb9db196af9df0951d7daf215257"
   },
-  "checked_at_utc": "2026-12-12T00:05:11.234986+00:00",
-  "current_source_check": "Current1934-module full project axiom Audit with exact-source positive artifact reuse. ANY actual complete two-stage history,SAME original Consistent22 witness:all global reads classified from actual producer/consumer/interpreter/Observer sources,tail loads retain actual shared state space. Actual API/completion orders data and BOTH Observer domains after update,without dropping tensormap-proxy exception. Descriptor128B accesses uniform,allsharedracesuniform,andALLwritebytes physically inallocation0or6. Original GLOBALnoMixedSizeRace DERIVED,NOT added as Pre/constraint. Under ORIGINALinputImage first second,actualproduceroldMap/update newMap/consumer newMap UNCONDITIONALLY derived in SAME witness. TMA data values and fulloutput stillUNPROVED;fullpaper/model/ISA/native/hardware incomplete. One generic memory-event source lemma,six specialized proofs+Auditimportonly;all existingLean exceptAudit byteidentical toafe238f,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT wholecurrentpublicentrycold replay.",
+  "checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
+  "current_source_check": "Current1947-module full project axiom Audit with exact-source positive artifact reuse. OriginalinputImage first second,ANY originalConsistent/Complete ACTUALtwo-stagehistory,SAME original22-fieldwitness for BOTHregisterandfinalMpost. ArbitraryOracle/fuel/finitefailedpolling/fullactualObserverdomains retained. DerivedactualnewMap/datareadconstructors+originalnoMixed/taint/source/value/coherence deriveTMApayloads,allsharedwrite/readbytes,typed-u64decodedR1=first/R2=secondforALLactualconsumerthreads. ActualObservercoverage/eventsandoriginalTerminalAlignedderivefinalM onALL160allocatedglobalbytes:128BnewMap,16Bunchangedoldtensor,16Boriginalnewtensor. PointwisejointnonvacuityREUSESoriginalfullConsistent/Completecandidate,NOnewOracle/Observer/existencewitnessconstructed,NOexpectedoutputPre. Onegenericunsignedmemorytyping lemma,twelve specializedproofleaves+Auditonly;allpriorLeanexceptAuditbyteexactto8084cf6,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. Fullpaper/ISA/native/hardware/model/semanticcertificationREMAINSINCOMPLETE. NOTwholecurrentpublicentrycoldreplay.",
   "this_entry_derives_transfer_budget_16": false,
   "related_budget_record": "References/tensor-history-control-budget-check.json",
   "related_visibility_record": "References/tensor-history-shared-visibility-check.json",
   "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
-  "this_entry_derives_global_noMixed_derived": false
+  "this_entry_derives_global_noMixed_derived": false,
+  "related_functional_record": "References/tensor-history-functional-check.json",
+  "this_entry_derives_full_end_to_end_output_proved": false
 }

@@ -63,7 +63,7 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 
 当前源桥接显式支持 PTX8.3及以后、`sm_90a` 的 global-address 字段。generic、global、shared::cta 三种地址形式接入同一后端；其他字段、rank、ordinal、enum、目标架构及未知限定符明确报错。此边界不表示规范只支持这些形式。
 
-128B符号载荷承载完整类型化 `TensorMap2D`，没有声称重建 CUDA Driver 的原生 opaque 位编码。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 已从两份真实 PTX 和公共 run 构造更新/发布/消费的同一共同历史，并证明一个共同见证满足全部22项 CandidateConstraints 及同一历史 Complete。所有读字节均有实际 W0 或先行写源；mixed-size/taint 保护和非传递 cause 保持。源/资源准入、真实输入交接、终端对齐和通用源能力已连接为同一 Consistent/Complete 联合非空洞性。原inputImage下任意Consistent/Complete候选的描述符未taint、整体noMixed及无条件新鲜度已证明；完整输出、其他字段/模式和原生编码仍待完成。顺序流的 StreamControlPlan 采用任意成功公共TMA调用的源协议能力，允许已表示的参数/constant/global来源；该能力由同一解释器的真实 guard 和事件构造推导，不能由一个选定Oracle代替。单启动沿用原 [KernelAdmitted](../Common/PTX/Syntax/Admission.lean) 的几何、指令形式与地址窗口检查，以及公共22项约束；它没有单独的 entry-only 门限。该例已通过最终 Consistent/Complete；原inputImage下任意Consistent/Complete候选的无条件新鲜度已证明；完整输出和硬件证书仍未完成。
+128B符号载荷承载完整类型化 `TensorMap2D`，没有声称重建 CUDA Driver 的原生 opaque 位编码。[TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md) 已从两份真实 PTX 和公共 run 构造更新/发布/消费的同一共同历史，并证明一个共同见证满足全部22项 CandidateConstraints 及同一历史 Complete。所有读字节均有实际 W0 或先行写源；mixed-size/taint 保护和非传递 cause 保持。源/资源准入、真实输入交接、终端对齐和通用源能力已连接为同一 Consistent/Complete 联合非空洞性。原inputImage下任意Consistent/Complete候选的描述符未taint、整体noMixed及无条件新鲜度已证明；完整功能输出已证明；其他字段/模式和原生编码仍待完成。顺序流的 StreamControlPlan 采用任意成功公共TMA调用的源协议能力，允许已表示的参数/constant/global来源；该能力由同一解释器的真实 guard 和事件构造推导，不能由一个选定Oracle代替。单启动沿用原 [KernelAdmitted](../Common/PTX/Syntax/Admission.lean) 的几何、指令形式与地址窗口检查，以及公共22项约束；它没有单独的 entry-only 门限。该例已通过最终 Consistent/Complete；原inputImage下任意Consistent/Complete候选的无条件新鲜度已证明；完整功能输出已证明；硬件证书不在当前模型认证范围。
 
 检查范围以 [validation.json](../validation.json) 和源码绑定证据为准。全称 Kernel 证书、组件定理和严格源准入各自说明其范围，不能替代完整论文模型验收。
 
@@ -79,22 +79,25 @@ def TensorMapReplaceData.writeOperation (data : TensorMapReplaceData) (thread : 
 
 [ReplacementSelfSourceProof](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean) 保留必要的表示边界：若将准备形状的两个分量压到同一弱操作编号，11项内存法则和 noMixed 仍可能允许自身写源。此压缩字节图不是解释器生成的执行，也不是完整 Consistent 反例；它说明不能以该投影代替真实双事件。
 
-任意完整候选的两次描述符读取已证明未taint；原全局noMixed已从同一完整历史的所有实际访问推出，因而原inputImage下的旧/新对象已无条件恢复。实际传输预算、完成阶段/生命周期和shared字节cause均来自原协议；未增加Pre、Oracle或内存保护。最终数据值及输出、原生位编码和完整ISA对应仍未认证。
+任意完整候选的两次描述符读取已证明未taint；原全局noMixed已从同一完整历史的所有实际访问推出，因而原inputImage下的旧/新对象已无条件恢复。实际传输预算、完成阶段/生命周期和shared字节cause均来自原协议；未增加Pre、Oracle或内存保护。最终数据值、实际R1/R2和全部已分配global输出已证明；原生位编码和完整ISA对应仍未认证。
 
 ## 任意候选的实际写入来源
 
-[ArbitraryWriteSourceProof](../Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean)已连接任意完整生产者/消费者到同一真实 stream 图：所有 global 写入来自生产者固定128B对象更新，实际历史索引为5；消费者只产生本CTA的shared TMA写入。固定位置来自公共run和原programPoints唯一性，未选定rf/co、Oracle描述符或Observer输出。该来源清单已接入整体noMixed及原inputImage下的无条件描述符新鲜度证明；完整数据值/输出仍待推导。证明、适用条件和逐文件作用见[该目录说明](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)。
+[ArbitraryWriteSourceProof](../Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean)已连接任意完整生产者/消费者到同一真实 stream 图：所有 global 写入来自生产者固定128B对象更新，实际历史索引为5；消费者只产生本CTA的shared TMA写入。固定位置来自公共run和原programPoints唯一性，未选定rf/co、Oracle描述符或Observer输出。该来源清单已接入整体noMixed及原inputImage下的无条件描述符新鲜度证明；该历史完整数据值/输出已证明。证明、适用条件和逐文件作用见[该目录说明](../Tests/Execution/TensorMapHistory/README.md#任意完整历史的写入来源)。
 
 
-[任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)从真实布局、唯一物理写入、内部po和完整128B定向发布推出两次读取未taint。原noMixed适用条件现已在同一原22项见证下从全部实际global/shared/API/Observer情况推出，因此原inputImage下旧/新对象的恢复不再需要额外条件。TMA数据值及最终输出仍待完成。
+[任意历史的描述符读取](../Tests/Execution/TensorMapHistory/README.md#任意候选的描述符读取)从真实布局、唯一物理写入、内部po和完整128B定向发布推出两次读取未taint。原noMixed适用条件现已在同一原22项见证下从全部实际global/shared/API/Observer情况推出，因此原inputImage下旧/新对象的恢复不再需要额外条件。TMA数据值、实际R1/R2及全部已分配global输出均已证明。
 
 
-[任意历史的控制匹配来源](../Tests/Execution/TensorMapHistory/README.md#任意候选的控制匹配来源)已连接原run的全部初始化/到达/未知字节数complete-tx/任意有限失败轮询/成功wait/失效事件，与同一原Consistent见证的实际对象历史和apply状态转移。对象仅为真实shared6:128，匹配历史是源控制投影的排列，其他对象历史为空；没有固定异步完成位置或phase。实际map.transferBytes=16及完成先于成功等待已由原协议推出；实际完成可见性与整体noMixed已接入，最终数据值和完整输出仍待推导，未新增程序、Observer输出/存在性证明或修改原协议。
+[任意历史的控制匹配来源](../Tests/Execution/TensorMapHistory/README.md#任意候选的控制匹配来源)已连接原run的全部初始化/到达/未知字节数complete-tx/任意有限失败轮询/成功wait/失效事件，与同一原Consistent见证的实际对象历史和apply状态转移。对象仅为真实shared6:128，匹配历史是源控制投影的排列，其他对象历史为空；没有固定异步完成位置或phase。实际map.transferBytes=16及完成先于成功等待已由原协议推出；实际完成可见性与整体noMixed已接入，最终数据值、实际R1/R2和全部已分配global输出均已证明，未新增程序、Observer输出/存在性证明或修改原协议。
 
 
-[实际控制预算](../Tests/Execution/TensorMapHistory/README.md#从实际协议推出完成预算)已从同一原匹配见证、programOrder、真实等待区间和有符号计数转移，推出所有实际complete-tx及其中map的传输量为16B，且完成先于成功等待。完成先于或后于arrive两种顺序均保留，不新增Pre/期望Oracle/noMixed条件，不改变原协议。实际完成观察、共同生命周期和shared读写cause已接入；整体noMixed现已由全部global/shared/API/Observer情况推出，端到端输出仍待完成；完整论文模型仍未认证。
+[实际控制预算](../Tests/Execution/TensorMapHistory/README.md#从实际协议推出完成预算)已从同一原匹配见证、programOrder、真实等待区间和有符号计数转移，推出所有实际complete-tx及其中map的传输量为16B，且完成先于成功等待。完成先于或后于arrive两种顺序均保留，不新增Pre/期望Oracle/noMixed条件，不改变原协议。实际完成观察、共同生命周期和shared读写cause已接入；整体noMixed现已由全部global/shared/API/Observer情况推出，该实际历史的端到端功能输出已证明；完整论文模型仍未认证。
 
 
-[实际完成观察与 shared 竞争](../Tests/Execution/TensorMapHistory/README.md#任意候选的完成观察与-shared-竞争)已在任意完整候选、同一原22项见证下接入：完成 primary/成功 wait phase及共同生命周期、真实 issue 来源、release.cluster/acquire 作用域、全部 shared 写入的完成 acquire、全部 shared load 的后继 po，以及同物理字节的非传递 bulk-completion cause。实际 shared 读写无 race；写写由同一次实际 map 的宽度/自然对齐推出 uniform size。因此 shared 分配的 race 适用义务已完成。global/API/Observer 全部竞争情况及整体noMixed现已接入；TMA输入值及最终输出仍待完成。没有新增程序、Observer/存在性见证、Pre 或模型约束。
+[实际完成观察与 shared 竞争](../Tests/Execution/TensorMapHistory/README.md#任意候选的完成观察与-shared-竞争)已在任意完整候选、同一原22项见证下接入：完成 primary/成功 wait phase及共同生命周期、真实 issue 来源、release.cluster/acquire 作用域、全部 shared 写入的完成 acquire、全部 shared load 的后继 po，以及同物理字节的非传递 bulk-completion cause。实际 shared 读写无 race；写写由同一次实际 map 的宽度/自然对齐推出 uniform size。因此 shared 分配的 race 适用义务已完成。global/API/Observer 全部竞争情况及整体noMixed现已接入；TMA输入值、实际R1/R2及全部已分配global输出均已证明。没有新增程序、Observer/存在性见证、Pre 或模型约束。
 
-[整体内存保护与无条件新鲜度](../Tests/Execution/TensorMapHistory/README.md#整体内存保护与无条件新鲜度)已覆盖任意完整两阶段历史：global读取清单包括生产者/消费者完整描述符、真实TMA数据读取及两个实际Observer域；真实API完成排除数据/Observer读写race，描述符128B访问保持uniform，shared竞争由实际完成协议及同一次map的宽度/对齐处理。所有真实写字节仅落在descriptor或消费者shared分配，因而整体原noMixedSizeRace成立。原inputImage加原Consistent/Complete即可在同一见证中恢复oldMap/newMap；没有新增Pre、内存保护或期望Oracle。最终数据值和输出、其他必要模型/ISA与原生接口对应仍未完成。
+[整体内存保护与无条件新鲜度](../Tests/Execution/TensorMapHistory/README.md#整体内存保护与无条件新鲜度)已覆盖任意完整两阶段历史：global读取清单包括生产者/消费者完整描述符、真实TMA数据读取及两个实际Observer域；真实API完成排除数据/Observer读写race，描述符128B访问保持uniform，shared竞争由实际完成协议及同一次map的宽度/对齐处理。所有真实写字节仅落在descriptor或消费者shared分配，因而整体原noMixedSizeRace成立。原inputImage加原Consistent/Complete即可在同一见证中恢复oldMap/newMap；没有新增Pre、内存保护或期望Oracle。该历史最终数据值、实际R1/R2及全部已分配global输出已证明；其他必要模型/ISA与原生接口对应仍未完成。
+
+
+[可变描述符历史的完整功能证明](../Tests/Execution/TensorMapHistory/README.md#完整功能正确性与原有见证复用)已闭环：原inputImage的任意两个64位输入、任意原Consistent/Complete实际历史，都推出消费者全部实际线程的R1/R2及最终M全部160个已分配global字节的正确值。证明保留实际Oracle/有限失败轮询/完整Observer域，使用同一原22项见证；TMA输入从同一W0推出，真实数据效果、完成cause、shared读取、整数编码注入性和实际终端Observer逐步连接。既有完整Consistent/Complete候选直接复用于逐输入联合非空洞性，没有新增测试程序、Oracle/Observer候选、Pre或模型约束。该具体历史的完整功能证书不代表通用PTX模型、全部ISA形式、其他描述符字段或原生opaque编码已经完成。
