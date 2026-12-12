@@ -60,7 +60,7 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel、Elementwise和ScalarMatmul已接通实际扩表的完整执行与最终证书；其余七个Kernel和通用重定位迁移仍未完成。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel、Elementwise和ScalarMatmul已接通实际扩表的完整执行与最终证书；其余六个Kernel和通用重定位迁移仍未完成。
 
 | 文件 | 范围 |
 | --- | --- |
