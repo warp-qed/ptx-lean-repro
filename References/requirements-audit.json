@@ -83,7 +83,8 @@
         "References/scalarmatmul-native-allocation-certificate-check.json",
         "References/mbarrier-sync-check.json",
         "References/wgmma-result-check.json",
-        "References/wgmma-register-check.json"
+        "References/wgmma-register-check.json",
+        "References/wgmma-protocol-check.json"
       ]
     },
     {
@@ -115,7 +116,8 @@
         "References/wgmma-tma-layout-check.json",
         "References/mbarrier-sync-check.json",
         "References/wgmma-result-check.json",
-        "References/wgmma-register-check.json"
+        "References/wgmma-register-check.json",
+        "References/wgmma-protocol-check.json"
       ]
     },
     {
@@ -131,7 +133,8 @@
         "References/wgmma-tma-layout-check.json",
         "References/mbarrier-sync-check.json",
         "References/wgmma-result-check.json",
-        "References/wgmma-register-check.json"
+        "References/wgmma-register-check.json",
+        "References/wgmma-protocol-check.json"
       ]
     },
     {
@@ -177,7 +180,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-12T05:04:12.465200+00:00",
+  "checked_at_utc": "2026-12-12T05:17:51.284896+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -310,5 +313,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current2025-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. WGMMA represented dense half/BF16 m64nNk16 f32: actual unified run/tick ordinary register prefix and dynamic clock/source fetch, explicit protected A/accumulator registers, same-shape accumulator chain excluding A aliases, actual fence,first following commit and full wait-group count including empty groups. Register safety and conditional coordinate-product result compared bidirectionally in the SAME single/stream original22 witness,retaining actual group/noMixed/untaint and original async identity/proxy/collective rules. No runtime,frontend,existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints or async changes. Four arbitrary-allocation-extension certificates preserved. Actual complete published1985-module public entry passed rc0 from empty owned caches with24 source fixtures and18 reporter tests;current three modules separately checked and full Audit passed. Not2025-module full cold replay or complete paper/ISA/hardware semantic certification. Complete collective/shared/proxy protocols,access decomposition,native/lifetime and other necessary gaps remain open."
+  "current_verification_scope": "Current2029-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields compared at actual raw events: seven group/source fields,three collective-control fields,and fully guarded coordinate-product result. Explicit128lane membership,actual descriptor/form equality,async issue identity,shared A/B source payload binding,generation uniqueness/order;SAME single/stream original22 witness. Actual complete unified run and successful original evaluator connect raw issue/matching and real next-state destination registers to conditional matrix result. Original noMixed/register/source guards,access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual1985-module public entry passed rc0 from empty owned caches with24 source fixtures/18 reporter tests;current four proof modules separately checked and full Audit passed,not2029-module cold replay. Complete remaining instruction/access-decomposition/native/lifetime and other required mechanisms remain open."
 }

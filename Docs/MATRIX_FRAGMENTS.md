@@ -65,3 +65,5 @@ A 的八个标量另按四个 packed 寄存器的低到高顺序表达；其分�
 本项仅认证上述坐标/算术表达与现有有条件结果规则的对应，不认证完整会合/寄存器/完成协议、IEEE 舍入、访问分解、原始描述符合法性或硬件包含关系。公共运行语义和已有证书保持；检查闭包见 [wgmma-result-check.json](../References/wgmma-result-check.json)。
 
 [WGMMA 寄存器前缀与完成组](WGMMA_REGISTERS.md)已比较真实run/tick访问、A/累加器保护、同形状累加链例外、首个提交及包含空组的完成计数，并连接同一原22项single/stream见证的有条件矩阵结果。实际fetch/足迹和动态指令编号已连接；集体匹配、完整shared/proxy协议、访问分解和硬件包含仍待审核。
+
+[WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
