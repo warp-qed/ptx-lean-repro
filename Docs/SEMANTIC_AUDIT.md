@@ -134,11 +134,11 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 [TMA生产者与WGMMA读取的布局桥接](WGMMA_CANONICAL_LAYOUT.md#与实际-tma-生产者的匹配)已比较绝对/相对swizzle完整地址函数的相位条件，并对三种swizzled K-major满行布局连接实际TMA写入（含OOB）和同CTA实际half读取的完整footprint。Hopper原Pre下的真实issue已复用公共桥接核对两套A/B描述符。未增加Pre/约束、固定读取Oracle或从地址一致推出可见性；其他producer布局、原始描述符合法性及完整访问分解仍待核对。
 
-[合法分配扩表基础](NATIVE_ALLOCATIONS.md#合法扩表与输入保持)已从真实分配表检查推导保留已有映射、整个实际输入初始化映像，以及成功标量load/store的完整状态；TwoThreadAdd实际host/device输入已恢复原Pre。额外视图仍做范围/位宽/兼容检查，不修改原Pre或22项约束。扩表可能启用原来失败的访问，除TwoThreadAdd/SimpleMegakernel/Elementwise外的完整Kernel执行、全称Post及统一候选frame迁移仍待证明，未据正向成功保持宣称等价。
+[合法分配扩表基础](NATIVE_ALLOCATIONS.md#合法扩表与输入保持)已从真实分配表检查推导保留已有映射、整个实际输入初始化映像，以及成功标量load/store的完整状态；TwoThreadAdd实际host/device输入已恢复原Pre。额外视图仍做范围/位宽/兼容检查，不修改原Pre或22项约束。扩表可能启用原来失败的访问，除TwoThreadAdd/SimpleMegakernel/Elementwise/ScalarMatmul外的完整Kernel执行、全称Post及统一候选frame迁移仍待证明，未据正向成功保持宣称等价。
 
 [TwoThreadAdd完整扩表证书](NATIVE_ALLOCATIONS.md#twothreadadd-的扩表完整证书)已从实际有限分配表和原生输入，保留整个初始化及原Pre，证明扩表统一Consistent/Complete下的全称原Post，并构造同一满足全部22项约束且Complete的候选。完整Observer域从实际检查结果生成，保留额外global字节和物理别名；原noMixed与读值来源均从实际程序推出。其他Kernel的任意扩表、通用重定位、驱动allocator和生命周期仍待完成；此项不提高完整模型/ISA/硬件认证等级。
 
-[SimpleMegakernel完整扩表证书](NATIVE_ALLOCATIONS.md#simplemegakernel-的扩表完整证书)已从实际检查通过的有限表和原生参数/counter字节，保持整个初始化并独立推出原Pre；任意Oracle/步数的RMW/分支/错误状态保持。真实扩表图使用原coherence/atomicity等法则推出ticket0/1、counter=2及原全称Post；逐字节rank/co和所有额外Observer读源支持同一个原全部22项/Consistent/Complete联合见证。未将counter当作单写者，未新增Pre或约束。任意兼容扩表证书现覆盖TwoThreadAdd、SimpleMegakernel和Elementwise，其余七个及通用重定位/驱动来源/生命周期仍待完成。
+[SimpleMegakernel完整扩表证书](NATIVE_ALLOCATIONS.md#simplemegakernel-的扩表完整证书)已从实际检查通过的有限表和原生参数/counter字节，保持整个初始化并独立推出原Pre；任意Oracle/步数的RMW/分支/错误状态保持。真实扩表图使用原coherence/atomicity等法则推出ticket0/1、counter=2及原全称Post；逐字节rank/co和所有额外Observer读源支持同一个原全部22项/Consistent/Complete联合见证。未将counter当作单写者，未新增Pre或约束。任意兼容扩表证书现覆盖TwoThreadAdd、SimpleMegakernel、Elementwise和ScalarMatmul，其余六个及通用重定位/驱动来源/生命周期仍待完成。
 
 
 [异步基础排序独立对照](ASYNC_ORDERING.md)已从真实issue/data/commit/wait事件比较issue→data、同一cp.async内部read→write和full/read-only组完成条件；有限集合card与原List计数对任意图相等。一个single/stream统一见证处理全部事件对并保留原API/output-cut/WGMMA fence/base闭包；异步对象控制不因该分支得到issue→data边，字节cause不被闭包化。访问分解、其他同步/协议与完整ISA包含关系仍待审核；未修改运行/22项约束或新增局部测试/见证。
@@ -150,3 +150,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [16位普通算术对应](INTEGER16.md#普通二元一元运算与除零的对应)已覆盖当前全部10种二元运算和neg/abs/not，在输入规范化的静态profile范围内连接实际evalScalar及目的寄存器。除零保持任意同宽Oracle答案，signed除法/余数保留两种既有舍入与溢出回绕，输出掩码及生产者backing任意。未改运行语义、原Pre或22项约束；未规范化策略及完整机器包含关系仍待审核。
 
 [mbarrier 同步条件](MBARRIER_SYNC.md)已独立展开实际 release/acquire 和双方作用域，与原阶段同步及实际完成范围双向比较；原协议条目推导共同物理对象和限定符合法性，同一 single/stream 的原22项见证连接实际 base。生命周期、阶段观察及复制可见性规则保持；完整协议、访问分解和 ISA 包含仍未认证。
+
+[WGMMA寄存器与完成组](WGMMA_REGISTERS.md)已连接实际源码/动态时钟、寄存器保护、fence/wait和空组计数，并与同一原22项见证下的有条件矩阵结果双向比较。完整集体/shared/proxy协议和访问分解仍待审核。

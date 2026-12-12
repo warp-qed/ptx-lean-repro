@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T04:54:24.555152+00:00",
-  "scope": "Current2022-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. WGMMA represented dense half/BF16 m64nNk16 f32 result forms,all N8..256: piecewise actual A/accumulator coordinate comparison and signed matrix product equivalence; reverse direction constructs all three actual input matrices,so result assumptions cannot be vacuous. Shared B partition remains logical event ownership,not hardware register layout. SAME single/stream original22 witness and actual cause retain full group matching,noMixed,register fence/wait safety and source untaint guard. No runtime,frontend,existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints or async changes. Four allocation-extension certificates preserved. Actual complete published1985-module public entry passed rc0 from empty owned caches with24 source fixtures and18 reporter tests;current two modules separately checked and full Audit passed. Not2022-module full cold replay or complete paper/ISA/hardware certification. Complete protocols,access decomposition,rawdescriptor/native/lifetime and other necessary gaps remain open.",
+  "checked_at_utc": "2026-12-12T05:04:12.465200+00:00",
+  "scope": "Current2025-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. WGMMA represented dense half/BF16 m64nNk16 f32: actual unified run/tick ordinary register prefix and dynamic clock/source fetch, explicit protected A/accumulator registers, same-shape accumulator chain excluding A aliases, actual fence,first following commit and full wait-group count including empty groups. Register safety and conditional coordinate-product result compared bidirectionally in the SAME single/stream original22 witness,retaining actual group/noMixed/untaint and original async identity/proxy/collective rules. No runtime,frontend,existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints or async changes. Four arbitrary-allocation-extension certificates preserved. Actual complete published1985-module public entry passed rc0 from empty owned caches with24 source fixtures and18 reporter tests;current three modules separately checked and full Audit passed. Not2025-module full cold replay or complete paper/ISA/hardware semantic certification. Complete collective/shared/proxy protocols,access decomposition,native/lifetime and other necessary gaps remain open.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 2022,
-    "project_theorems_axiom_audited": 39282,
+    "project_modules": 2025,
+    "project_theorems_axiom_audited": 39325,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 2021,
+    "verified_exact_source_modules_reused": 2024,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -37,7 +37,7 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current two WGMMA fragment/result correspondence modules and whole-project Audit separately verified.",
+    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current three WGMMA register/completion-guard correspondence modules and whole-project Audit separately verified.",
     "checker_and_report_regressions": 17,
     "baseline_full_executable_suites_passed": true,
     "checker_diagnostics": 18
@@ -95,13 +95,14 @@
     "twothreadadd-native-generic-input-check.json",
     "twothreadadd-native-memory-check.json",
     "unified-proxy-causality-check.json",
+    "wgmma-register-check.json",
     "wgmma-result-check.json",
     "wgmma-tma-layout-check.json"
   ],
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "65999a721f0bb6d8dbaedc90b7013c115db95f4ff836dc3f4e3cf6dcb4e95fef",
+    "Audit.lean": "063fefe934b2380059c2252748537ffa361f0a8afacbf4d487eb09c7e38b8451",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1774,9 +1775,11 @@
     "Common/Proof/Correspondence/OperationAddressMemorySpecification.lean": "46c826e2234fa3905e4fe47419fd9971410072dbbad2af93280a9a4747dabea5",
     "Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean": "0c74f1ab2a26657c3655c1085e7610dde8cbd377a553a3ae94f90a886ea037a5",
     "Common/Proof/Correspondence/MBarrierSyncSpecification.lean": "c187ab298b2b57e90fff51e7a5132f83e03721252884b045bceb3f59762ced1e",
+    "Common/Proof/Correspondence/WgmmaRegisterSpecification.lean": "e18acb3d4ff47326e151a1d0dcc8e48ce1a81b76e3f4ed215df8d43c427a048d",
     "Common/Proof/Correspondence/AddressIndexedMemoryCorrespondence.lean": "9e2f03609ee15794c60a7da7260573e0e13d7631fdd0497a6423a7989433b12a",
     "Common/Proof/Correspondence/AsyncFenceGuardSpecification.lean": "74a6f6d9ec101bf0fd614e693c8bfd48618f32ce27cae95aa5a0a531b486ecf6",
     "Common/Proof/Correspondence/ReadValueSpecification.lean": "af158488c4cac3bf6fc12035baf3de27e773971405342f842052d4c94e222547",
+    "Common/Proof/Correspondence/WgmmaRegisterContextRules.lean": "fc4d05a83f91899ebe2a05d570cf6314ae5bc1a7b47866d3f1b030cc765edd0f",
     "Common/Proof/Correspondence/MmaFragmentSpecification.lean": "d3ca7cf129d2793f5a8d838264cf45ae9572893801a77511cbf11c47e32392f5",
     "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean": "2389992af9537bba7a6924b0e520fdca9ea0c554f9b92f12f620aee6d5273d82",
     "Common/Proof/Correspondence/CommunicationFacetSpecification.lean": "6e90c0aa1766057c484ff445fef0f1936ca27fea97ca5f63c14dacf20dae5406",
@@ -1812,6 +1815,7 @@
     "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean": "054449379de17ff9c4df6dfd5b745b65e1239d158e4e7cf54e18ec7e14f4f220",
     "Common/Proof/Correspondence/MBarrierSyncContextRules.lean": "aa7b46d50891d644fe10be1f5e049ef25ad4c8141983ba7325240fdd04bd740b",
     "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
+    "Common/Proof/Correspondence/WgmmaRegisterCorrespondence.lean": "72a061a764dadefb3e332e56325b4276a938c924cb84c49b0e85dd91b5881215",
     "Common/Proof/Values/SwizzleRangeRules.lean": "52690afd6bc42831455472b74bbed3fbe0071043ecc910bae7cf7c3acb412504",
     "Common/Proof/Values/RealConversionRules.lean": "1fc27e5718f95c29be81294f6935f851b9a405714b65d92e9943727da4f819a4",
     "Common/Proof/Values/Integer16FrameRules.lean": "96665971317857a200a20ba4d488da01787add9e0628b8f0a14cd218bf3a8cc2",
@@ -2153,7 +2157,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "7a968e544de8d5c7f305494ff1ff53bcc88cacf5a66aab91afe1bbe8d0a900ce",
+    "References/cold-workflow-evidence.json": "f0c26aff13439dc21a9e00ffbd6ce3b56b7cf7e84085f84113d4d1e5c869e692",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2164,13 +2168,13 @@
     "Tests/manifest.json": "0781ac942461d79f7eaaa74e654236e96470d59d3a5dca38abc3a610cf8069fe",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "2be13bcf64ade74ad3e320a51bfb299a0666b4baf937fc49787fcd72d568f850",
+    "scripts/generate_module_index.py": "b0bfcccd52da4170bfb31564aba18d3b84b6daf6af8f5e09344dbd2ca543d191",
     "scripts/generate_report.py": "02ba0570404b1f4b004508a7355ba98f4042e249961978cad63bb31540402058",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T04:54:24.555152+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T05:04:12.465200+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2573,7 +2577,7 @@
     "current_added_proof_leaves_cold_replayed": false,
     "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "30a1170d510926f70c398050ae341c482562c46ebd090737b2e1392499e0c274",
+  "check_log_sha256": "4863abc577edb6f4025bfb4a4361a88b1ac515bea6e7d474c94263514c52f3f1",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2769,7 +2773,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "wgmma_fragment_result_changes_proofs_only": true,
+    "wgmma_register_guard_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -3388,5 +3392,39 @@
     ],
     "source_record": "References/wgmma-result-check.json",
     "checked_at_utc": "2026-12-12T04:54:24.555152+00:00"
+  },
+  "wgmma_register_guard_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/WgmmaRegisterSpecification.lean",
+      "Common/Proof/Correspondence/WgmmaRegisterCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaRegisterContextRules.lean"
+    ],
+    "scope": "Represented dense half/BF16 f32 m64nNk16 actual-prefix register guard equivalence: actual run/tick ordinary footprint and source fetch with dynamic clock, explicit protected registers, same-shape accumulator exception excluding A fragments, actual fence, first commit and full WGMMA wait group count including empty groups. SAME single/stream original22 witness retains actual group/noMixed/untaint and conditional coordinate-product result. Original async issue identity link/collective/proxy protocols retained,not independently fully certified. No runtime/Pre/Post/22 or async changes.",
+    "conclusions": {
+      "ordinary_prefix": "PTX.Model.WgmmaRegisterSpecification.untouched_iff",
+      "actual_source_and_clock": "PTX.Model.WgmmaRegisterSpecification.untouched_prefix_source",
+      "protected_registers": "PTX.Model.WgmmaRegisterSpecification.protected_iff",
+      "accumulator_chain": "PTX.Model.WgmmaRegisterSpecification.accumulator_chain_iff",
+      "actual_committed_groups": "PTX.Model.WgmmaRegisterSpecification.group_completed_iff",
+      "register_safety": "PTX.Model.WgmmaRegisterSpecification.register_safe_iff",
+      "guarded_result": "PTX.Model.WgmmaRegisterSpecification.guarded_result_iff",
+      "same_candidate": "PTX.Model.CandidateConstraints.wgmma_register_result",
+      "unified_Consistent": "PTX.Model.Consistent.wgmma_register_result"
+    },
+    "actual_unified_prefix_and_dynamic_clock": true,
+    "empty_committed_groups_counted": true,
+    "same_single_stream_22_witness": true,
+    "runtime_or_original_kernel_contract_changed": false,
+    "full_wgmma_protocol_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/wgmma-register-check.json",
+    "checked_at_utc": "2026-12-12T05:04:12.465200+00:00"
   }
 }

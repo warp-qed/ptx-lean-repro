@@ -29,6 +29,7 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 | [moe-shared-history-check.json](moe-shared-history-check.json) | 同一实际共同图的原 Pre 下全称正确性、全部22项与 Complete 的逐 Pre 联合见证及独立 Pre 实例；检查范围及源码闭包由记录列明。 |
 | [mbarrier-sync-check.json](mbarrier-sync-check.json) | mbarrier release/acquire、双方作用域、共同物理对象和同一22项候选 base 的对应；不认证完整生命周期或复制数据可见性。 |
 | [wgmma-result-check.json](wgmma-result-check.json) | WGMMA A/累加器坐标、实际矩阵输入构造、带符号结果的双向比较及同一22项见证；保留完整同步条件。 |
+| [wgmma-register-check.json](wgmma-register-check.json) | WGMMA 真实寄存器前缀、fence/wait/空组计数和同一22项候选结果规则的对应；不认证完整集体/shared/proxy协议。 |
 | [model-inventory.json](model-inventory.json) | 全部 Lean 模块的路径、导入、层次、哈希和运行时可达性；是源码地图。 |
 | [instruction-uses.json](instruction-uses.json) | 从登记 Kernel 的实际 PTX 和匹配的源 AST 提取 opcode、操作数形状、静态源码序号及源哈希；不等于论文81形式或 ISA 语义覆盖证明。 |
 | [observer-domain-check.json](observer-domain-check.json) | Observer 的 global 物理像、唯一代表、实际事件读取覆盖与载荷、无重复和输出 framing 的完整源码闭包及检查范围。 |

@@ -126,6 +126,9 @@
 | [WgmmaFragmentSpecification.lean](Correspondence/WgmmaFragmentSpecification.lean) | 任意N的WGMMA累加器分段坐标与固定A片段坐标，对应原带符号矩阵乘加表达 | `cPosition`、`aPosition`、`c_correspondence` |
 | [WgmmaMnTileLayoutCorrespondence.lean](Correspondence/WgmmaMnTileLayoutCorrespondence.lean) | MN-major任意LBO/SBO及MN/K双外层坐标的八行原子布局，连接完整实际TMA复制中的写入与WGMMA读取footprint | `wgmma_swizzled_mn_tile_offset`、`wgmmaMnProducerTileStart`、`wgmmaMnProducerTileIndex` |
 | [WgmmaMnTmaLayoutCorrespondence.lean](Correspondence/WgmmaMnTmaLayoutCorrespondence.lean) | MN-major 满swizzle行宽布局的坐标交换与字节偏移，连接实际TMA写入和WGMMA转置读取的完整footprint | `wgmma_swizzled_mn_column_major_offset`、`wgmma_tma_column_major_address`、`wgmmaSharedRead_tma_column_major_footprint` |
+| [WgmmaRegisterContextRules.lean](Correspondence/WgmmaRegisterContextRules.lean) | 把实际寄存器与完成组条件接到同一22项single/stream结果规则，保留输入和noMixed保护 | `GuardedResult`、`guarded_result_iff`、`CandidateConstraints.wgmma_register_result` |
+| [WgmmaRegisterCorrespondence.lean](Correspondence/WgmmaRegisterCorrespondence.lean) | 双向核对WGMMA寄存器fence/wait安全，连接真实源码和动态指令时钟 | `untouched_iff`、`protected_iff`、`accumulator_chain_iff` |
+| [WgmmaRegisterSpecification.lean](Correspondence/WgmmaRegisterSpecification.lean) | 直接实际run/tick寄存器前缀、A/累加器保护、同形状链及真实首个提交/空组计数表达 | `Untouched`、`Protected`、`AccumulatorChain` |
 | [WgmmaResultCorrespondence.lean](Correspondence/WgmmaResultCorrespondence.lean) | 从实际输入构造A/B/C以排除空洞，双向比较矩阵结果并保留同一22项见证及完整同步guard | `Result`、`result_iff`、`GuardedRule` |
 | [WgmmaTmaLayoutCorrespondence.lean](Correspondence/WgmmaTmaLayoutCorrespondence.lean) | 比较TMA绝对swizzle与WGMMA图案相位，推导行主序匹配条件并连接实际生产者写入/消费者读取footprint | `wgmma_swizzled_k_row_major_offset`、`wgmma_absolute_producer_phase`、`wgmma_absolute_producer_phase_iff` |
 

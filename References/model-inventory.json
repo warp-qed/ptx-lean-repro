@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.WgmmaRegisterContextRules",
         "Common.Proof.Correspondence.WgmmaResultCorrespondence",
         "Common.Proof.Correspondence.MBarrierSyncContextRules",
         "Common.Proof.Correspondence.WgmmaMnTileLayoutCorrespondence",
@@ -1752,7 +1753,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "65999a721f0bb6d8dbaedc90b7013c115db95f4ff836dc3f4e3cf6dcb4e95fef",
+      "source_sha256": "063fefe934b2380059c2252748537ffa361f0a8afacbf4d487eb09c7e38b8451",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3962,6 +3963,39 @@
         "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence"
       ],
       "source_sha256": "9ebc43e53dc1c907462ed96ae01bec0bd21042b0f5e5834e51595bb0cfbd1dfd",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaRegisterContextRules",
+      "path": "Common/Proof/Correspondence/WgmmaRegisterContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaRegisterCorrespondence",
+        "Common.Proof.Correspondence.WgmmaResultCorrespondence"
+      ],
+      "source_sha256": "fc4d05a83f91899ebe2a05d570cf6314ae5bc1a7b47866d3f1b030cc765edd0f",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaRegisterCorrespondence",
+      "path": "Common/Proof/Correspondence/WgmmaRegisterCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaRegisterSpecification",
+        "Common.Proof.Execution.State.RegisterUseProvenance"
+      ],
+      "source_sha256": "72a061a764dadefb3e332e56325b4276a938c924cb84c49b0e85dd91b5881215",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaRegisterSpecification",
+      "path": "Common/Proof/Correspondence/WgmmaRegisterSpecification.lean",
+      "imports": [
+        "Common.Proof.Correspondence.AsyncGroupOrderingCorrespondence",
+        "Common.PTX.MemoryModel.Protocols.WgmmaRegisters"
+      ],
+      "source_sha256": "e18acb3d4ff47326e151a1d0dcc8e48ce1a81b76e3f4ed215df8d43c427a048d",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

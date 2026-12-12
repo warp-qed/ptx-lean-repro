@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.WgmmaRegisterContextRules
 import Common.Proof.Correspondence.WgmmaResultCorrespondence
 import Common.Proof.Correspondence.MBarrierSyncContextRules
 import Common.Proof.Correspondence.WgmmaMnTileLayoutCorrespondence
