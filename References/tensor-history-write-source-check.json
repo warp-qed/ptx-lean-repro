@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked": true,
   "entry": "Tests/Execution/TensorMapHistory/ArbitraryWriteSourceProof.lean",
-  "scope": "Actual arbitrary complete producer/consumer write source inventory,unknown descriptor/payload and arbitrary finite polls. SAME original stream graph/program-point uniqueness fix all global writes at actual event5. This source-inventory entry has no noMixed/untaint/expectedOracle/output assumptions. Descriptor untaint and conditional freshness are certified in tensor-history-descriptor-read-check.json;actual16B budget in tensor-history-control-budget-check.json. Global noMixed and full output remain unproved.",
+  "scope": "This entry proves arbitrary complete actual write-source inventory and unique global event5 from original program-point uniqueness,without Oracle/noMixed/taint/output assumptions. It does not itself derive descriptor values. Original GLOBALnoMixed and unconditional descriptor freshness under originalinputImage are certified in tensor-history-memory-regime-check.json. TMA data values/full output remain unproved;not full-model certification.",
   "arbitrary_complete_candidates": true,
   "same_actual_stream_graph": true,
   "consumer_shared_only_writes": true,
@@ -10,7 +10,6 @@
   "program_point_uniqueness_from_original_constraints": true,
   "new_Pre_Oracle_or_memory_guard": false,
   "runtime_or_existing_semantics_changed": false,
-  "arbitrary_candidate_freshness_proved": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
   "source_sha256": {
@@ -253,9 +252,11 @@
     "Tests/Execution/TensorMapHistory/ProducerUnknownMapSourceProof.lean": "46db5e4c680f6c688bfbc817eeace8fa0612a40c4575a806015078b8f1e4fadd",
     "Tests/Execution/TensorMapHistory/SourceProof.lean": "8b87f778b6e4fed95a3169def5f00f521b0fcb9db196af9df0951d7daf215257"
   },
-  "checked_at_utc": "2026-12-11T23:47:29.228564+00:00",
-  "current_source_check": "Current1927-module full project axiom Audit with exact-source positive artifact reuse. Actual arbitrary complete two-stage histories:original matching derives completion primary0,successful-wait selectedPhase0 and common epoch;original provenance/cluster-CTA release-acquire derive observesBulkCompletion/acquisition of ALL actual shared writes. ALL actual shared reads follow that same wait in po for arbitrary finite polling. Event-local physical shared addresses agree;original NONTRANSITIVE bulk-completion cause orders every same-byte shared write/read. One actual descriptor fixes all shared-write widths/alignment;ALL shared allocation6 races are uniform. SAME original Consistent22 witness;NO noMixed/freshmap/expectedOracle/output/additional Pre premise. Remaining global/API/Observer cases,globalnoMixed,input data values and full output UNPROVED. One generic non-global Observer read source lemma and seven specialized proof leaves+Auditimportonly;all existingLean exceptAudit byteidentical to188b917,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT full ISA/hardware/model certification or wholecurrentpublicentrycold replay.",
+  "checked_at_utc": "2026-12-12T00:05:11.234986+00:00",
+  "current_source_check": "Current1934-module full project axiom Audit with exact-source positive artifact reuse. ANY actual complete two-stage history,SAME original Consistent22 witness:all global reads classified from actual producer/consumer/interpreter/Observer sources,tail loads retain actual shared state space. Actual API/completion orders data and BOTH Observer domains after update,without dropping tensormap-proxy exception. Descriptor128B accesses uniform,allsharedracesuniform,andALLwritebytes physically inallocation0or6. Original GLOBALnoMixedSizeRace DERIVED,NOT added as Pre/constraint. Under ORIGINALinputImage first second,actualproduceroldMap/update newMap/consumer newMap UNCONDITIONALLY derived in SAME witness. TMA data values and fulloutput stillUNPROVED;fullpaper/model/ISA/native/hardware incomplete. One generic memory-event source lemma,six specialized proofs+Auditimportonly;all existingLean exceptAudit byteidentical toafe238f,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. NO new async test programs,Observer output/existencewitnesses,Pre or constraints. NOT wholecurrentpublicentrycold replay.",
   "related_descriptor_record": "References/tensor-history-descriptor-read-check.json",
   "related_budget_record": "References/tensor-history-control-budget-check.json",
-  "related_visibility_record": "References/tensor-history-shared-visibility-check.json"
+  "related_visibility_record": "References/tensor-history-shared-visibility-check.json",
+  "related_memory_regime_record": "References/tensor-history-memory-regime-check.json",
+  "this_entry_derives_arbitrary_candidate_freshness_proved": false
 }

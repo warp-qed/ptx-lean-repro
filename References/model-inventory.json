@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryMemoryRegimeProof",
         "Tests.Execution.TensorMapHistory.ArbitrarySharedRaceRegimeProof",
         "Tests.Execution.TensorMapHistory.ArbitraryControlBudgetProof",
         "Tests.Execution.TensorMapHistory.ArbitraryControlSerializationProof",
@@ -1741,7 +1742,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "8253374d0035672ca52e9c2a886659349a7fc9c6ebb9197744ecada86112bfed",
+      "source_sha256": "7b655ba79fcbd7d2237920cf43aa666ce3f3b6d5ef7b889c65d3d4e75a872cfd",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -5194,6 +5195,16 @@
         "Mathlib.Data.List.Nodup"
       ],
       "source_sha256": "f6d22dcc4d068603aec0ab1aa1097d4ca4cf4bf44188e6fec9fbb6143c2edfee",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.State.ObservedMemorySourceRules",
+      "path": "Common/Proof/Execution/State/ObservedMemorySourceRules.lean",
+      "imports": [
+        "Common.PTX.Observation.Observation"
+      ],
+      "source_sha256": "ebd92c6971d3c7f75d1a1c89c8552c26c72ef180277bf68bbee8434d65ca0d91",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -19891,6 +19902,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryDataReadCompletionProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryDataReadCompletionProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryGlobalReadSourceProof"
+      ],
+      "source_sha256": "97102e507b8ddb5350d67ee87f9fb51c3837fd42abe9c391aa1b8579e2f84053",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Execution.TensorMapHistory.ArbitraryDescriptorReadProof",
       "path": "Tests/Execution/TensorMapHistory/ArbitraryDescriptorReadProof.lean",
       "imports": [
@@ -19902,6 +19923,28 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryGlobalRaceRegimeProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryGlobalRaceRegimeProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryObserverCompletionProof"
+      ],
+      "source_sha256": "d4ca8d3715bc3b0d4f0a1d7b81a59a23c4ea4ec08c74a0011d95f8d96c4500e8",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryGlobalReadSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryGlobalReadSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ConsumerTailAddressSourceProof",
+        "Tests.Execution.TensorMapHistory.ArbitrarySharedRaceRegimeProof",
+        "Common.Proof.Execution.State.ObservedMemorySourceRules"
+      ],
+      "source_sha256": "8812735d3c63da95030969fafd1c5de2922cd60a4fee562d415a95fdc0a7b50e",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Tests.Execution.TensorMapHistory.ArbitraryLayoutSourceProof",
       "path": "Tests/Execution/TensorMapHistory/ArbitraryLayoutSourceProof.lean",
       "imports": [
@@ -19909,6 +19952,26 @@
         "Tests.Execution.TensorMapHistory.ResourceLayoutProof"
       ],
       "source_sha256": "5a1c85bbc6382f8664915deca7e84b020c89d2e6f3542b763e7d2b4d33063117",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryMemoryRegimeProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryMemoryRegimeProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryGlobalRaceRegimeProof"
+      ],
+      "source_sha256": "efcd939a8f77551f0a06c36642694ee3dcd40415e2222e3ac756de0b95c10f61",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ArbitraryObserverCompletionProof",
+      "path": "Tests/Execution/TensorMapHistory/ArbitraryObserverCompletionProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ArbitraryDataReadCompletionProof"
+      ],
+      "source_sha256": "394c0a85cdd76f4d540344c5cff587dac1c37d977268cb7ac82214c04692d8c4",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -20203,6 +20266,16 @@
         "Frontend.vendor.tx_verify.Syntax"
       ],
       "source_sha256": "4cd6261d5c576a575b59100b3a3c2a7d5f52afc883e213fc24d518a370d7593f",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.TensorMapHistory.ConsumerTailAddressSourceProof",
+      "path": "Tests/Execution/TensorMapHistory/ConsumerTailAddressSourceProof.lean",
+      "imports": [
+        "Tests.Execution.TensorMapHistory.ConsumerCandidateSourceProof"
+      ],
+      "source_sha256": "cab128948e4324e4e0a4dd090c360ea22d3acba7d8dff8b93606910a153bebdf",
       "layer": "test",
       "runtime_root_reachable": false
     },

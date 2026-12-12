@@ -260,6 +260,7 @@
 | [ExecutionInitialMemory.lean](Execution/State/ExecutionInitialMemory.lean) | 字节内存、实际执行的通用推导 | `KernelLaunch.withInitial`、`rebaseInitial`、`rebaseInitial_finalState` |
 | [MatrixRegisterFrameRules.lean](Execution/State/MatrixRegisterFrameRules.lean) | 未修改部分保持、寄存器使用的通用推导 | `writeRegisters_register_frame`、`LdMatrixData.next_register_frame`、`MmaData.next_register_frame` |
 | [MatrixRegisterRules.lean](Execution/State/MatrixRegisterRules.lean) | 寄存器使用的通用推导 | `registerFold_unchanged`、`registerFold_value`、`writeRegisters_lookup` |
+| [ObservedMemorySourceRules.lean](Execution/State/ObservedMemorySourceRules.lean) | 来源身份、字节内存的通用推导 | `memory_event_source` |
 | [ObservedReadSourceRules.lean](Execution/State/ObservedReadSourceRules.lean) | 来源身份、读取的通用推导 | `non_global_read_event_in_execution` |
 | [ObservedWriteSourceRules.lean](Execution/State/ObservedWriteSourceRules.lean) | 来源身份、写入的通用推导 | `write_event_in_execution` |
 | [Observer.lean](Execution/State/Observer.lean) | 最终观察的通用推导 | `observer_source_of_latest`、`observer_value_of_latest`、`observer_value_of_no_write` |

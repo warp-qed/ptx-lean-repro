@@ -2,7 +2,7 @@
 
 本目录保存一条跨启动描述符链所需的真实 PTX 与证明。生产者读取 host 传入的描述符地址和新 tensor 地址，执行整个128B对象的 `tensormap.replace.tile.global_address`，随后执行 generic→tensormap release。消费者在另一启动中读取固定参数，执行覆盖128B的 acquire，初始化本 CTA 的 mbarrier，并经 shared async proxy fence 发起2D TMA，等待16B传输完成后读取两个64位字，最终使 barrier 无效并退出。
 
-这条执行使用同一公共模型：两个任意64位输入字对应的实际历史、同一个 rf/co/同步匹配、完整22项 `CandidateConstraints`、七项资源与输入源接纳、终端对齐以及同一历史的 `Consistent ∧ Complete` 已连接。具体通过范围以源码绑定检查记录为准。本目录同时给出联合非空洞性证书、任意完整候选的来源与未 taint 证明，以及原 noMixed 保护内的描述符新鲜度；完整端到端全称正确性尚未完成。没有向原 Kernel Pre 添加 Oracle、race/taint guard 或期望输出条件。
+这条执行使用同一公共模型：两个任意64位输入字对应的实际历史、同一个 rf/co/同步匹配、完整22项 `CandidateConstraints`、七项资源与输入源接纳、终端对齐以及同一历史的 `Consistent ∧ Complete` 已连接。具体通过范围以源码绑定检查记录为准。本目录同时给出联合非空洞性证书、任意完整候选的来源与未 taint 证明，以及整体原noMixed和原inputImage下无条件的描述符新鲜度；完整端到端全称正确性尚未完成。没有向原 Kernel Pre 添加 Oracle、race/taint guard 或期望输出条件。
 
 stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通存储两条实际读取路径、query变化、完整128B访问、64B对齐、允许的描述符存储及真实事件来源。普通 global 描述符仍由 Oracle 回答，再由同一22项关系及 proxy/完成规则约束；API 边界不自动刷新 tensormap。输入源能力不把某个程序的预期新鲜度当作普遍接纳条件。
 
@@ -92,13 +92,13 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 `ReplacementSelfSource.actual_initial_image_boundary` 说明不能将弱读写的准备形状压成一个执行编号。公共解释器生成两个完整128B弱访问，slot/phase 分别为0/0和1/1，保持同一指令及一次 query；不增加原子性。实际共同历史保留160个全局观察字节/启动，完整 mbarrier 协议、定向发布和全部22项约束均使用同一双事件执行。
 
-`PublicationProof.actual_update_rejects_later_write` 从实际事件、实际地址和原 CandidateConstraints 推导逐字节读源排除，保留原 noMixed 适用保护。描述符两次读取现已在任意完整候选中证明未 taint；新鲜度已在原全局 noMixed 保护内推出。实际传输预算16B已推出；全局noMixed、TMA数据值及端到端输出仍待推导，没有加入期望 Oracle 或加强原 Kernel Pre。
+`PublicationProof.actual_update_rejects_later_write` 保留原noMixed适用保护。该保护现已由 `accepted_actual_no_mixed_size_race` 从完整实际历史推出；原inputImage下的两次描述符读取未taint与旧/新值恢复因此没有额外前提。实际预算、完成观察和全部shared读写cause已接入；最终TMA数据值与端到端输出仍待完成。
 
 ## 任意完整历史的写入来源
 
 上述三个来源模块量化任意初始图、普通数据 Oracle、有限执行步数、消费者等待轮数和 Observer 输出；不要求采用本目录非空洞性见证。`complete_trace_write_source` 覆盖两个实际启动的全部写事件，`complete_stream_global_write_source` 使用同一个分配计划和统一图。任意完整历史的实际生产者写入位于事件5；`accepted_stream_global_write_is_five` 再使用同一候选原有的 programPoints 唯一性，排除额外 global 写事件。没有增加准入条件或将预期读值放进 Oracle。
 
-这一步只固定写入来源与位置。后续任意描述符读取证明已恢复两次读取的未 taint，并在原 noMixed 保护下推导旧/新 map；全局 noMixed、TMA预算16B已推出；数据值/可见性、全局noMixed与完整输出仍待推导。相关记录见 [tensor-history-write-source-check.json](../../../References/tensor-history-write-source-check.json)。
+写入来源清单已接入全部实际写字节的物理分配分类，并用于整体原noMixed证明。原inputImage下的两次描述符读取已无条件恢复旧/新map；最终数据值和完整输出仍待证明。该入口自身的来源证据见 [tensor-history-write-source-check.json](../../../References/tensor-history-write-source-check.json)，整体结论见下方导读。
 
 ## 任意候选的描述符读取
 
@@ -106,7 +106,7 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 在原内存法则的全局 noMixed 保护内，生产者读取排除事件5这个后续来源，只能取入口 W0；消费者读取通过实际发布和初始化 coherence 排除 W0，只能取事件5。原 `inputImage` 因而恢复 `oldMap` 与 `newMap`。`consistent_initialized_descriptor_reads` 将所有字节的未 taint 和三个真实事件值放在同一个原22项见证中；没有对子启动分别假定 Consistent，也没有把最终 cause 传递闭包化。
 
-**尚未闭环：** 全局 noMixed 仍是结论内部的原适用条件，尚未从任意完整历史推出。因此这里的 map 新鲜度是有条件的全称结论，不能宣称已经证明任意 Consistent/Complete 历史的端到端输出。真实完成先于成功等待与16B预算现已推出；后续需连接 acquiring completion 的 phase/epoch/范围与数据 cause，处理数据访问 race，再消去全局保护条件。记录见 [tensor-history-descriptor-read-check.json](../../../References/tensor-history-descriptor-read-check.json)。
+**当前闭环范围：** `ArbitraryMemoryRegimeProof.consistent_initialized_descriptor_reads_unconditional` 在同一个原22项见证中推出整体noMixed和原inputImage下三个实际描述符事件的值，不再把原内存保护留作外部条件。完整TMA数据值及最终输出仍未证明；不能将描述符新鲜度等同于完整端到端正确性。
 
 ## 任意候选的控制匹配来源
 
@@ -114,7 +114,7 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 `consistent_control_serialization_source` 使用同一个原22项见证，证明其 mbarrier 匹配历史与该真实控制投影互为排列，逐项保留原 lifecycle apply 状态转移。实际事件局部 layout 将它们全部定位到消费者 shared 对象6:128；其他对象历史为空。没有选择新的序列、限定 selectedPhase 或假定完成位于某次等待之前。
 
-**尚需推导：** 原 protocol 的 programOrder、成功等待和计数转移现已推出完成先于成功等待，以及每个真实 complete-tx 和其中 map 的传输字节数均为16。完成在 arrive/expect_tx 前或后两种顺序保留。全局 noMixed、数据可见性和完整输出仍待证明。记录见 [tensor-history-control-source-check.json](../../../References/tensor-history-control-source-check.json)。
+**尚需推导：** 原 protocol 的 programOrder、成功等待和计数转移现已推出完成先于成功等待，以及每个真实 complete-tx 和其中 map 的传输字节数均为16。完成在 arrive/expect_tx 前或后两种顺序保留。整体noMixed和实际完成可见性已接入；最终数据值和完整输出仍待证明。记录见 [tensor-history-control-source-check.json](../../../References/tensor-history-control-source-check.json)。
 
 ## 从实际协议推出完成预算
 
@@ -122,7 +122,7 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 完成必在成功等待之前；它可以在 arrive/expect_tx 前或后。两种情况下均使用原有符号 transactions 转移，保留 complete_tx 先发生时允许的负余额。成功 primary wait 要求 phase 已前进，而原 finish 只能在预算清零时前进，因此实际 map.transferBytes=16。`accepted_actual_complete_tx_bytes` 覆盖每个真实完成记录，`accepted_actual_tma_map_bytes` 覆盖真实完成事件中的任意 map；不是只对某个展示用存在量 map 得出结论。所有结论都不依赖 noMixed、期望 Oracle、Observer 输出或预设的新描述符。
 
-通用引理位于 Common/Proof/Execution/Collectives/MBarrierTraceStutterRules.lean 和 MBarrierSingleTransferRules.lean：前者只处理原匹配索引与实际等待区间，后者量化正预算 B 和完成量 C，支持两种原更新顺序。固定16B、v0单次到达与源码控制位置保留在本目录。当前仍需连接同 phase/lifetime 的真实 acquiring completion 和数据 cause，再推导全局 noMixed 及完整输出。记录见 [tensor-history-control-budget-check.json](../../../References/tensor-history-control-budget-check.json)。
+通用引理位于 Common/Proof/Execution/Collectives/MBarrierTraceStutterRules.lean 和 MBarrierSingleTransferRules.lean：前者只处理原匹配索引与实际等待区间，后者量化正预算 B 和完成量 C，支持两种原更新顺序。固定16B、v0单次到达与源码控制位置保留在本目录。同phase/lifetime的真实acquiring completion、shared字节cause和整体noMixed均已接入，最终数据值与完整输出仍待证明。记录见 [tensor-history-control-budget-check.json](../../../References/tensor-history-control-budget-check.json)。
 
 ## 任意候选的完成观察与 shared 竞争
 
@@ -146,4 +146,27 @@ stream 的 TMA 源能力量化任意成功的公共调用，保留参数/普通�
 
 公共 `Common/Proof/Execution/State/ObservedReadSourceRules.lean` 仅说明任意 Kernel 的非全局读取不能来自全局 Observer；本目录的程序、地址、phase0/预算16等结论均留在本目录。
 
-以上完成了原全局 `noMixedSizeRace` 保护中的 **shared 分配部分**。global 读写、API/Observer 的全部竞争情况及整体保护尚待接入，未知 map 尚未无条件恢复为新对象，端到端输出也尚未完成。
+以上完成shared分配的适用义务，并已与下述global/API/Observer清单合并为整体原 `noMixedSizeRace`。原inputImage下未知map已无条件恢复为更新对象；最终数据值及端到端输出仍未完成。
+
+## 整体内存保护与无条件新鲜度
+
+证明链使用任意完整实际历史和同一原22项见证，保留两份PTX及原初始化：
+
+1. 保留真实load的地址来源，证明两个tail load只能读取本CTA shared。global读取完整分类为生产者128B描述符、消费者128B描述符、真实TMA数据效果及两个完整Observer域。
+2. 对TMA数据读取，使用真实producer exit→API→consumer start→issue→data路径；对Observer，使用其所属实际启动的完成边界。原tensormap-proxy例外保持，API不替代描述符定向发布。
+3. 描述符读写都是完整128B，重叠时尺寸一致；数据/Observer读写由上面的实际完成cause排除race；shared读写/写写由上一节处理。
+4. 所有真实写字节仅在descriptor分配0或消费者shared分配6，其他物理分配不能产生写冲突。因此 `accepted_actual_no_mixed_size_race` 推出整体原保护。
+5. 在原 `inputImage first second` 下应用原读源/读值条款，得到生产者读取 `oldMap`、更新为 `newMap`、消费者读取 `newMap`。`consistent_initialized_descriptor_reads_unconditional` 将保护和三个实际事件值保留在同一个原Consistent见证中。
+
+| 文件 | 用途 |
+| --- | --- |
+| `ConsumerTailAddressSourceProof.lean` | 从真实load求值保留shared地址空间，并贯穿同一任意完整消费者事件列表。 |
+| `ArbitraryGlobalReadSourceProof.lean` | 完整分类两个实际启动及其Observer的全部global读取。 |
+| `ArbitraryDataReadCompletionProof.lean` | 定位真实数据issue，连接实际producer完成/API与consumer数据读取的原cause。 |
+| `ArbitraryObserverCompletionProof.lean` | 恢复消费者真实exit/end，为两个实际Observer域连接原完成可见性。 |
+| `ArbitraryGlobalRaceRegimeProof.lean` | 覆盖全部descriptor分配冲突：128B描述符访问uniform，TMA数据/Observer读写由cause排除race。 |
+| `ArbitraryMemoryRegimeProof.lean` | 全部写字节物理分类、整体原noMixed证明和原inputImage下无条件描述符新鲜度。 |
+
+公共 `Common/Proof/Execution/State/ObservedMemorySourceRules.lean` 只分类任意Kernel观察图的内存事件来源，不包含此程序的地址或规约。
+
+仍未完成：真实TMA输入/共享数据值、最终两个load/Observer的完整输出，以及论文其他必要机制与原生接口的全部对应。没有新增测试程序、Observer输出/存在性见证、Kernel Pre或模型约束。证据入口为 [tensor-history-memory-regime-check.json](../../../References/tensor-history-memory-regime-check.json)。
