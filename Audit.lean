@@ -1,3 +1,4 @@
+import Kernels.AmpereTiledMatmul.NativeNoMixedFrameProof
 import Kernels.AmpereTiledMatmul.NativeSharedCopyUniformityFrameProof
 import Kernels.AmpereTiledMatmul.NativeSliceCopyCompletionFrameProof
 import Kernels.AmpereTiledMatmul.NativeObserverCompletionFrameProof

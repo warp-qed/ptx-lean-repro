@@ -40,7 +40,11 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | 输入与数学计算（7 个；如 [ComponentAInputValueProof.lean](ComponentAInputValueProof.lean)、[ComponentBInputValueProof.lean](ComponentBInputValueProof.lean)、[ComponentRealValueProof.lean](ComponentRealValueProof.lean)） | 恢复实际读取值或本 Kernel 的数学计算，所需来源条件仍来自原执行和内存模型。 |
 | 轨迹、事件与关系（7 个；如 [ActualPrefixProof.lean](ActualPrefixProof.lean)、[DirectLaunchControlProof.lean](DirectLaunchControlProof.lean)、[DispatchProof.lean](DispatchProof.lean)） | 实际控制流、事件分类、关系或辅助不变量；通过 import 接入本目录的轨迹/正确性证明。 |
 
-`NativeSharedWriteHistoryFrameProof`、`NativeSharedWriteCompleteFrameProof`、`NativeGraphSharedWriteSourceProof` 定位完整扩大图中的真实 shared 写入及 K 迭代；`NativeSharedCopyUniformityFrameProof` 比较同类/异类 copy 区间。`NativeCopyCompletionEventFrameProof`、`NativeCopyCompletionFrameProof`、`NativeSliceCopyCompletionFrameProof` 在同一实际图中连接 issue、效果、commit 与 wait_group 0，并用原唯一性约束识别任意已分类效果。这些特化来源与完成引理用于后续 mixed-size guard，不表示数值 Post 已闭合。
+`NativeSharedWriteHistoryFrameProof`、`NativeSharedWriteCompleteFrameProof`、`NativeGraphSharedWriteSourceProof` 定位完整扩大图中的真实 shared 写入及 K 迭代；`NativeSharedCopyUniformityFrameProof` 比较同类/异类 copy 区间。`NativeCopyCompletionEventFrameProof`、`NativeCopyCompletionFrameProof`、`NativeSliceCopyCompletionFrameProof` 在同一实际图中连接 issue、效果、commit 与 wait_group 0，并用原唯一性约束识别任意已分类效果。这些特化来源与完成引理已接入完整图 mixed-size guard，不表示数值 Post 已闭合。
+
+`NativeSharedReadHistoryFrameProof`、`NativeSharedReadCompleteFrameProof`、`NativeGraphSharedReadSourceProof` 给出完整实际 shared 读来源。`NativeBarrierHistoryFrameProof`、`NativeBarrierCompleteFrameProof`、`NativeBarrierInventoryFrameProof`、`NativeBarrierPairFrameProof` 覆盖全部真实到达/返回；`NativeBarrierGenerationListFrameProof`、`NativeBarrierGenerationAlignmentFrameProof`、`NativeSliceBarrierFrameProof` 保留稀疏代次、退出豁免及原匹配约束。
+
+`NativeSharedPublicationFrameProof`、`NativeSharedReuseFrameProof`、`NativeSharedAccessOrderingFrameProof` 证明实际发布/复用排序；`NativeSharedPhysicalFrameProof`、`NativeSharedReadWriteCauseFrameProof` 保留物理/proxy端点；`NativeSharedOverlapFrameProof`、`NativeSharedRaceUniformityFrameProof` 比较实际 shared 冲突。`NativeReadLayoutLoopFrameProof` 和 `NativeNonCReadCompleteFrameProof` 推导实际程序不读 C，未假设辅助旧布局候选 Consistent。`NativeGlobalWriteShapeFrameProof`、`NativeGlobalRaceUniformityFrameProof` 处理实际 C 写入及 Observer 排序，最终 [NativeNoMixedFrameProof.lean](NativeNoMixedFrameProof.lean) 在原Pre和同一见证下启用原内存法则。数学 Post 与逐Pre联合非空洞性仍待连接，完整扩表证书数量保持四个。
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 

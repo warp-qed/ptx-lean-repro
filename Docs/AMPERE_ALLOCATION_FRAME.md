@@ -1,6 +1,6 @@
-# Ampere：兼容分配扩展中的实际执行保持
+# Ampere：兼容分配扩展中的实际执行与内存保护
 
-AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；最终全称 Post 和逐 Pre 联合非空洞性仍待接通。
+AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；同一完整图的 mixed-size guard 与原内存法则启用也已证明。最终全称 Post 和逐 Pre 联合非空洞性仍待接通。
 
 ## 为什么不能直接对任意 Oracle 比较运行
 
@@ -51,9 +51,9 @@ Pre(p, I, A, B)
 2. [NativeGlobalWriteLoopFrameProof](../Kernels/AmpereTiledMatmul/NativeGlobalWriteLoopFrameProof.lean)、[NativeOutputSourceFrameProof](../Kernels/AmpereTiledMatmul/NativeOutputSourceFrameProof.lean) 和 [NativeGraphGlobalWriteSourceProof](../Kernels/AmpereTiledMatmul/NativeGraphGlobalWriteSourceProof.lean) 将每个实际全局写入定位到活跃线程的四条输出 store，保留实际未知累加器、事件身份与真实退出事件。
 3. [WriteOriginProof](../Kernels/AmpereTiledMatmul/WriteOriginProof.lean) 对源程序所有有限前缀证明：非全局写入必为本线程真实的 generic-proxy cp.async 效果。它不要求预先知道输出值、Complete 或 Consistent。
 4. [NativeObserverCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean) 在同一扩展图中证明：全局 store 经真实 threadExit 和 kernelEnd 到达观察；异步效果经公共异步完成规则和 kernelEnd 到达观察。保留实际物理字节和 proxy 端点。
-5. 因而，每个实际 Observer 与图内任意其他事件之间的两个方向均无 dataRace。此结论不要求额外的 noMixedSizeRace 假设，也未证明或省略程序事件之间的 mixed-size guard。
+5. 因而，每个实际 Observer 与图内任意其他事件之间的两个方向均无 dataRace。此结论不要求额外的 noMixedSizeRace 假设。程序事件之间的 mixed-size guard 由下面的实际来源和排序证明独立推出。
 
-以上仍未恢复 MMA 的数学值，也未证明扩展图满足全部22项约束。下一步需要在完整图上证明原全局 mixed-size 保护，启用原内存法则后恢复 copy/ldmatrix/MMA 值及最终输出，并构造同候选的联合非空洞性。
+以上仍未恢复 MMA 的数学值，也未构造逐 Pre 的完整约束见证。完整图的原全局 mixed-size 保护和原内存法则启用见下节；后续恢复 copy/ldmatrix/MMA 值及最终输出，并构造同候选的联合非空洞性。
 
 ## 实际 shared 写入的迭代与完成组
 
@@ -63,7 +63,28 @@ Pre(p, I, A, B)
 
 [NativeCopyCompletionEventFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyCompletionEventFrameProof.lean) 保留几何、指令及地址窗口准入检查，通过公共实际前缀单调性定位真实 issue/effect、commit 和 wait。[NativeCopyCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyCompletionFrameProof.lean) 与 [NativeSliceCopyCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeSliceCopyCompletionFrameProof.lean) 将任意实际迭代的两个 copy 写连接到同图中的真实 wait_group 0；原 asyncSlots 唯一性再识别任意已分类写入与该真实完成效果。
 
-这些结论为后续 copy/ldmatrix 混合大小冲突和缓冲区复用的顺序证明提供来源及完成边。尚未证明完整图 noMixedSizeRace，未启用额外内存公理，也未完成最终数值 Post 或联合非空洞性。
+这些来源及完成边已用于下述 copy/ldmatrix 排序和完整图 noMixedSizeRace 证明。原内存法则已由原保护条件启用，未新增公理；最终数值 Post 和逐 Pre 联合非空洞性仍待完成。
+
+## 完整图 mixed-size guard 与原内存法则
+
+这里的目标不是预先假设整个执行无竞争。对同一扩大候选和原22项约束见证，证明链如下：
+
+1. `NativeSharedReadHistoryFrameProof`、`NativeSharedReadCompleteFrameProof`、`NativeGraphSharedReadSourceProof` 覆盖实际入口、K循环、输出与退出，把每个 shared 读定位到真实活跃线程的两条 ldmatrix。
+2. `NativeBarrierHistoryFrameProof`、`NativeBarrierCompleteFrameProof`、`NativeBarrierInventoryFrameProof` 给出全部真实到达记录及其双向来源；`NativeBarrierPairFrameProof` 定位同一图内真实到达/返回事件。
+3. `NativeBarrierGenerationListFrameProof`、`NativeBarrierGenerationAlignmentFrameProof`、`NativeSliceBarrierFrameProof` 从原 full-CTA 就绪、退出豁免和顺序约束推导活跃同CTA线程的稀疏代次序列相同。不假设代次连续或从事件列表位置选择匹配。
+4. `NativeSharedPublicationFrameProof`、`NativeSharedReuseFrameProof`、`NativeSharedAccessOrderingFrameProof` 连接实际 copy 完成、发布 barrier、ldmatrix 读及后续复用；`NativeSharedPhysicalFrameProof` 保留实际物理字节/proxy端点，再由 `NativeSharedReadWriteCauseFrameProof` 得到逐字节 cause。`NativeSharedOverlapFrameProof` 和 `NativeSharedRaceUniformityFrameProof` 据此证明 shared 写竞争必为 uniform-size；同类写竞争没有被假设不存在。
+5. `NativeReadLayoutLoopFrameProof` 仅用当前源程序的实际原布局完成性证明循环读避开 C，不假设辅助候选 Consistent；`NativeNonCReadCompleteFrameProof` 覆盖全部实际线程路径并保持原分配覆盖，推出任何读取 C 物理字节的事件都是真实 Observer。
+6. `NativeGlobalWriteShapeFrameProof` 证明实际全局写入属于 C，宽度为4且对齐；`NativeGlobalRaceUniformityFrameProof` 结合真实 Observer 完成因果关系，推出剩余全局写竞争为 uniform-size。
+7. [NativeNoMixedFrameProof](../Kernels/AmpereTiledMatmul/NativeNoMixedFrameProof.lean) 在完整图上合并两类写端点和竞争对称性，再调用原 `CandidateConstraints.enabled_memory_laws`：
+
+```text
+Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
+∧ Complete(e) ∧ CandidateConstraints e w
+  ⇒ noMixedSizeRace(g.po, w.cause e)
+  ⇒ EnabledMemoryLaws(g.po, w.cause e)     where g = w.graph e
+```
+
+这保留同一真实候选、同一见证、全部原保护条件和完整 Observer 域。它不等于已证明矩阵积 Post，也没有构造非空洞性见证；这些仍是后续义务。
 
 ## 文件与依赖
 
