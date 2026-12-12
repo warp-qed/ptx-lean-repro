@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
-  "scope": "Current2016-module full project axiom Audit with exact-source successful dependency reuse. ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post, runtime M/N/K, empty buffers and K=0; actual native initialization and entire checked-table Observer domain. Any Oracle/fuel full MachineState and program-event equality including bad-answer faults. Actual expanded graph derives noMixed/input untaint and original matrix product; universal original Post, SAME22 Consistent+Complete joint witness and independent initialized Pre instance. Four Kernel allocation-extension certificates; other6, relocation/driver/lifetimes and full semantic correspondence remain open. No runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints or async changes. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests; current31 proof leaves separately checked and current whole-project Audit passed. Not current2016-module full cold replay or full paper/ISA/hardware certification.",
+  "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
+  "scope": "Current2017-module full project axiom Audit with exact-source successful dependency reuse. Fixed ISA MN-major canonical atoms compared to actual TMA/WGMMA addressing for arbitrary LBO/SBO and arbitrary MN/K outer coordinates; full-swizzle-row8-row TMA copy supplies selected actual write retained in complete transfer events,including in-bounds/OOB. Full sameCTA actual WGMMA transpose read footprint matches. Existing phase condition and original K-major/Hopper bridges retained; no descriptor rewrite,extra Kernel Pre,RF/values/visibility assumptions or new async test/Observer/existence work. Runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints,all async and four allocation-extension certificates unchanged. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests. Current proof leaf separately checked and whole-project Audit passed;not current2017 full cold replay or full paper/ISA/hardware semantic certification. Partial-width/other producer layouts,rawdescriptor legality/nonzero independent hardware semantics,complete access decomposition and other required model/native gaps remain incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 2016,
-    "project_theorems_axiom_audited": 39228,
+    "project_modules": 2017,
+    "project_theorems_axiom_audited": 39241,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 2015,
+    "verified_exact_source_modules_reused": 2016,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -37,7 +37,7 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current31 additional proof leaves and whole-project Audit separately verified.",
+    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current MN-major tile correspondence proof leaf and whole-project Audit separately verified.",
     "checker_and_report_regressions": 17,
     "baseline_full_executable_suites_passed": true,
     "checker_diagnostics": 18
@@ -99,7 +99,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "3ed8f8848eed6184805559ba9f33dabaa74f15fbffa5c3a6da57e383e5a89574",
+    "Audit.lean": "96328477da200d1d8f5a0140a325aac1bd957129331fb8ec79f9f8a8ee3db54b",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1752,6 +1752,7 @@
     "Common/Proof/Correspondence/ObserverDomainConstruction.lean": "e944bfb55844429fbbc24f93c4a0e4aec76ce34b912e4857a90473c388eb8296",
     "Common/Proof/Correspondence/SCPerLocationAxiomSpecification.lean": "e88d58143c60e3d18ae39e45a766a7a4eb67a928e7122c673c44537b8f6c74bf",
     "Common/Proof/Correspondence/OrdinaryAcquireReleaseSpecification.lean": "2212f38545e7eb52649f5748e2ff3531295fe7f7c92de9ee96542fbc449209ef",
+    "Common/Proof/Correspondence/WgmmaMnTileLayoutCorrespondence.lean": "91ef3499ea16573470044fb553e7d660a6e8542b6df79c4a2d65275df2e5b982",
     "Common/Proof/Correspondence/MmaProtocolCorrespondence.lean": "aeb61d043564b2f5fe757a3b257066342a277dd0cc8a76664c33282ceb893868",
     "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean": "bc7e6d1ff8836d98eed9f4920cfd3f33aa4cfabca8afd66dfe65ceaa6a7efbfe",
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
@@ -2145,7 +2146,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "b6dbe27928c48c9162fe02048b4fbc1722ff6762f91b85ade5f54c08510f0121",
+    "References/cold-workflow-evidence.json": "e5ca804c40c3d3f180e1de4fbe4dde80fd9dd8f060d6234f23324156b69bd006",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2156,13 +2157,13 @@
     "Tests/manifest.json": "0781ac942461d79f7eaaa74e654236e96470d59d3a5dca38abc3a610cf8069fe",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "e2f5ba7eef891558aa39ecd03d68c3613664cc9072b1d4863565d7627a23d7c0",
+    "scripts/generate_module_index.py": "657747da74124c7e2a02b9f14f1a9e5eb1138a8abc1c4dfaa4380a2950da9f9f",
     "scripts/generate_report.py": "02ba0570404b1f4b004508a7355ba98f4042e249961978cad63bb31540402058",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2565,7 +2566,7 @@
     "current_added_proof_leaves_cold_replayed": false,
     "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "15175d3fc25aaf31a11c66ab91e049964ba20428e30ee65cd48676f16b40c6ee",
+  "check_log_sha256": "5114bac91080a6655855df929a2aa7151b0f690f73ec409909ec4e47a66aab08",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2761,7 +2762,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "ScalarMatmul_extension_changes_proofs_only": true,
+    "WGMMA_MN_tile_correspondence_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -2831,9 +2832,10 @@
     "entries": [
       "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean",
       "Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean",
-      "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean"
+      "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaMnTileLayoutCorrespondence.lean"
     ],
-    "scope": "Address-layer full-function phase iff compares current TMA absolute swizzle with current WGMMA relative-origin interpretation for arbitrary64-bit start/offset and all3-bit base fields. Three swizzled K-major full-row2B layout family:actual descriptor stride,mode,row-width and phase conditions imply producer/consumer address equality. Actual successful TMA element including OOB yields actual weak async store;successful WGMMA half read in any sameCTA thread has equal complete virtual footprint,without prescribing values/RF/cause/completion. OriginalPre/Complete actual Hopper issue supplies original A/B descriptors;common bridge proves original two-stage layouts without newPre. No existing runtime/Kernel PTX/PrePost/22/async changes. MN-major full-swizzle-row producer-coordinate comparison and actual successful TMA/WGMMA transpose=true footprints are additionally connected with explicit MN row bound; arbitrary k/leading retained. Cross-panel MNmajor/partialwidth producers,rawdescriptor legality/nonzero hardware interpretation and complete access decomposition remain uncertified;not whole-entry cold replay.",
+    "scope": "Current TMA absolute/WGMMA relative-origin phase iff and K-major full-row comparison retained. MN-major additionally covers arbitrary LBO/SBO, arbitrary MN/K outer atom coordinates, full swizzle row and8-row producer atom. Actual full successful TMA data copy supplies selected real write event retained in final events, including in-bounds/OOB; actual sameCTA successful WGMMA half transpose read has equal complete virtual footprint. No numerical/RF/cause/completion assumptions, descriptor mutation, new Kernel Pre or existing runtime/Pre/Post/22/async changes. Original Hopper K-major source certificate retained. Partial-width and other producer layouts, rawdescriptor legality, nonzero-base independent hardware interpretation and full access decomposition remain incomplete. Not new async test programs, Observer proofs or existence witnesses.",
     "phase_function_equivalence_bidirectional": true,
     "all_encoded_base_fields_retained": true,
     "arbitrary_64bit_start_and_offset": true,
@@ -2853,13 +2855,19 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+    "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
     "swizzled_MN_major_fullrow_modes": 3,
     "MN_major_actual_producer_coordinates_swapped": true,
     "MN_major_row_coordinate_bound_explicit": true,
     "MN_major_reduction_coordinate_and_leading_arbitrary": true,
     "MN_major_actual_TMA_inbounds_and_OOB_connected": true,
     "MN_major_actual_WGMMA_transpose_true_footprint_connected": true,
+    "MN_major_arbitrary_leading_and_stride": true,
+    "MN_and_K_outer_tiles_unbounded": true,
+    "actual_complete_eight_row_TMA_copy_connected": true,
+    "actual_selected_write_retained_in_final_events": true,
+    "new_async_test_programs": false,
+    "Observer_or_existence_extension": false,
     "source_record": "References/wgmma-tma-layout-check.json"
   },
   "native_allocation_input_frame": {

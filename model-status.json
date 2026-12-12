@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
+  "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3803,7 +3803,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "ScalarMatmul_extension_changes_proofs_only": true,
+    "WGMMA_MN_tile_correspondence_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -3873,9 +3873,10 @@
     "entries": [
       "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean",
       "Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean",
-      "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean"
+      "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaMnTileLayoutCorrespondence.lean"
     ],
-    "scope": "Address-layer full-function phase iff compares current TMA absolute swizzle with current WGMMA relative-origin interpretation for arbitrary64-bit start/offset and all3-bit base fields. Three swizzled K-major full-row2B layout family:actual descriptor stride,mode,row-width and phase conditions imply producer/consumer address equality. Actual successful TMA element including OOB yields actual weak async store;successful WGMMA half read in any sameCTA thread has equal complete virtual footprint,without prescribing values/RF/cause/completion. OriginalPre/Complete actual Hopper issue supplies original A/B descriptors;common bridge proves original two-stage layouts without newPre. No existing runtime/Kernel PTX/PrePost/22/async changes. MN-major full-swizzle-row producer-coordinate comparison and actual successful TMA/WGMMA transpose=true footprints are additionally connected with explicit MN row bound; arbitrary k/leading retained. Cross-panel MNmajor/partialwidth producers,rawdescriptor legality/nonzero hardware interpretation and complete access decomposition remain uncertified;not whole-entry cold replay.",
+    "scope": "Current TMA absolute/WGMMA relative-origin phase iff and K-major full-row comparison retained. MN-major additionally covers arbitrary LBO/SBO, arbitrary MN/K outer atom coordinates, full swizzle row and8-row producer atom. Actual full successful TMA data copy supplies selected real write event retained in final events, including in-bounds/OOB; actual sameCTA successful WGMMA half transpose read has equal complete virtual footprint. No numerical/RF/cause/completion assumptions, descriptor mutation, new Kernel Pre or existing runtime/Pre/Post/22/async changes. Original Hopper K-major source certificate retained. Partial-width and other producer layouts, rawdescriptor legality, nonzero-base independent hardware interpretation and full access decomposition remain incomplete. Not new async test programs, Observer proofs or existence witnesses.",
     "phase_function_equivalence_bidirectional": true,
     "all_encoded_base_fields_retained": true,
     "arbitrary_64bit_start_and_offset": true,
@@ -3895,13 +3896,19 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+    "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
     "swizzled_MN_major_fullrow_modes": 3,
     "MN_major_actual_producer_coordinates_swapped": true,
     "MN_major_row_coordinate_bound_explicit": true,
     "MN_major_reduction_coordinate_and_leading_arbitrary": true,
     "MN_major_actual_TMA_inbounds_and_OOB_connected": true,
     "MN_major_actual_WGMMA_transpose_true_footprint_connected": true,
+    "MN_major_arbitrary_leading_and_stride": true,
+    "MN_and_K_outer_tiles_unbounded": true,
+    "actual_complete_eight_row_TMA_copy_connected": true,
+    "actual_selected_write_retained_in_final_events": true,
+    "new_async_test_programs": false,
+    "Observer_or_existence_extension": false,
     "source_record": "References/wgmma-tma-layout-check.json"
   },
   "native_allocation_input_frame": {

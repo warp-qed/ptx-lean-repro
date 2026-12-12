@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-12T04:13:20.565306+00:00",
+  "verified_at_utc": "2026-12-12T04:29:58.439017+00:00",
   "entry": "Kernels/MoEPipeline/Certificate.lean",
   "conclusions": {
     "actual_derivation": "MoEPipeline.actual_derivation",
@@ -378,7 +378,7 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
-  "current_source_check": "Current2016-module full project axiom Audit with exact-source successful dependency reuse. ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post, runtime M/N/K, empty buffers and K=0; actual native initialization and entire checked-table Observer domain. Any Oracle/fuel full MachineState and program-event equality including bad-answer faults. Actual expanded graph derives noMixed/input untaint and original matrix product; universal original Post, SAME22 Consistent+Complete joint witness and independent initialized Pre instance. Four Kernel allocation-extension certificates; other6, relocation/driver/lifetimes and full semantic correspondence remain open. No runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints or async changes. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests; current31 proof leaves separately checked and current whole-project Audit passed. Not current2016-module full cold replay or full paper/ISA/hardware certification.",
+  "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
+  "current_source_check": "Current2017-module full project axiom Audit with exact-source successful dependency reuse. Fixed ISA MN-major canonical atoms compared to actual TMA/WGMMA addressing for arbitrary LBO/SBO and arbitrary MN/K outer coordinates; full-swizzle-row8-row TMA copy supplies selected actual write retained in complete transfer events,including in-bounds/OOB. Full sameCTA actual WGMMA transpose read footprint matches. Existing phase condition and original K-major/Hopper bridges retained; no descriptor rewrite,extra Kernel Pre,RF/values/visibility assumptions or new async test/Observer/existence work. Runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints,all async and four allocation-extension certificates unchanged. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests. Current proof leaf separately checked and whole-project Audit passed;not current2017 full cold replay or full paper/ISA/hardware semantic certification. Partial-width/other producer layouts,rawdescriptor legality/nonzero independent hardware semantics,complete access decomposition and other required model/native gaps remain incomplete.",
   "checked": true
 }

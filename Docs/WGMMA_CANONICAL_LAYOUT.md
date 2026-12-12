@@ -91,7 +91,7 @@ canonical byte offset = row×W + 2×column
 
 [Hopper的实际布局接入](../Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean) 使用原Pre、Complete和真实issue，恢复其两套A/B描述符，并由公共桥接推出原TMA地址关系；没有新增布局前提。原全称正确性、联合非空洞性和Pre可满足性证书保持。
 
-MN-major 的满行宽局部布局现按下节核对；跨多个MN面板及未满swizzle行宽生产者、任意原始描述符合法性、完整访问分解，以及非零图案原点的独立规范对应仍需审核。当前源码闭包与检查范围见 [wgmma-tma-layout-check.json](../References/wgmma-tma-layout-check.json)。
+MN-major 的满行宽局部布局及任意LBO/SBO的双外层分块现按下节核对；未满swizzle行宽生产者、其他完整生产者布局、任意原始描述符合法性、完整访问分解，以及非零图案原点的独立规范对应仍需审核。当前源码闭包与检查范围见 [wgmma-tma-layout-check.json](../References/wgmma-tma-layout-check.json)。
 
 ## MN-major：物理生产者坐标交换
 
@@ -106,4 +106,25 @@ canonical(MN-major, mn, k) = k×W + 2×mn
 
 `MachineState.tma_element_wgmma_column_major_footprint` 从实际成功 `tmaElementStep` 恢复异步写入，并连接同CTA任意消费者的真实 `wgmmaSharedRead(...,transpose=true,...)`。in-bounds和OOB零填充均保留，两个Oracle各自任意；只证明空间、基址和完整宽度相同，不选择值、RF或cause，也不从地址相等推出完成/可见性。
 
-这是对现有模型的实际生产者布局比较，不是新增异步程序、观察规则或存在性见证。MN范围和布局条件描述本项覆盖的生产者族，不修改指令准入或任何Kernel Pre；跨多个MN面板、部分行宽及独立硬件语义仍未认证。
+这是对现有模型的实际生产者布局比较，不是新增异步程序、观察规则或存在性见证。MN范围和布局条件描述本项覆盖的生产者族，不修改指令准入或任何Kernel Pre；任意LBO/SBO的多MN/K原子块由下节继续连接；部分行宽及独立硬件语义仍未认证。
+
+## MN-major：任意 leading/stride 的双外层分块
+
+[WgmmaMnTileLayoutCorrespondence](../Common/Proof/Correspondence/WgmmaMnTileLayoutCorrespondence.lean) 去掉上一节布局族的“MN只在第一面板内”和“stride=8W”限制，保留两个真实descriptor步长。规范的32B/bf16示例使用 LBO=256B、SBO=512B；64B/bf16示例使用 LBO=512B、SBO=1024B，都需要跨两个方向的原子块。
+
+令 W 为swizzle行宽、Q=W/2为每行half元素数，L/S为已解码的leading/stride字节数。把消费者坐标拆为：
+
+```text
+p = mn / Q       m = mn % Q        -- MN的外层面板和面板内位置
+q = k / 8        r = k % 8         -- K的外层块和块内位置
+
+canonical byte offset = p*L + q*S + r*W + 2*m
+TMA tile destination  = descriptor.start + p*L + q*S
+TMA local element     = r*Q + m
+```
+
+因此每个 `8×Q` TMA块可放在对应的实际共享内存起点，再由同一个原descriptor读取；无需重编码或修改descriptor。`wgmma_tma_mn_tile_address` 量化任意mn/k和任意L/S，复用原相位条件，证明两个实际地址函数相同。它没有给L/S统一指定某个数值，也没有假设所有生产者都是一张连续的整矩阵。
+
+`MachineState.tma_tile_wgmma_mn_footprint` 从一次完整成功的实际 `tma2DElements` 取出对应元素及其真实写入，使用已有的fold可达性证明保证事件保留在最终列表中，再连接任意同CTA消费者的成功 `wgmmaSharedRead`。块内范围由商余数与实际八行传输大小推导；in-bounds和OOB零填充、独立的两个Oracle均保留。
+
+这些结论只确定同一个元素的完整虚拟footprint，不确定RF、数值或可见性，也不替代完成协议。原Pre/Post、指令准入、统一22项和运行语义均未变化，没有新增异步测试程序、Observer证明或存在性见证。未满行宽生产者、任意原始descriptor合法性与非零base的独立硬件含义仍需审核；这项局部对应不等于完整模型认证。

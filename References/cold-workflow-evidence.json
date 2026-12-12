@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2016,
+  "current_project_modules": 2017,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "31 ScalarMatmul compatible-allocation extension proof leaves and Audit import; all existing proofs retained byte-exact.",
+  "Audit_change": "MN-major arbitrary-LBO/SBO dual-outer-coordinate producer correspondence proof leaf and Audit import; all existing proofs retained byte-exact.",
   "executable_source_changes": "No runtime, frontend, original Kernel proofs, source fixtures or existing async semantics changed from the actual successful1985-module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 39228,
-  "current_Audit_log_sha256": "15175d3fc25aaf31a11c66ab91e049964ba20428e30ee65cd48676f16b40c6ee",
+  "current_theorem_declarations_axiom_audited": 39241,
+  "current_Audit_log_sha256": "5114bac91080a6655855df929a2aa7151b0f690f73ec409909ec4e47a66aab08",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2016-module full project axiom Audit with exact-source successful dependency reuse. ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post, runtime M/N/K, empty buffers and K=0; actual native initialization and entire checked-table Observer domain. Any Oracle/fuel full MachineState and program-event equality including bad-answer faults. Actual expanded graph derives noMixed/input untaint and original matrix product; universal original Post, SAME22 Consistent+Complete joint witness and independent initialized Pre instance. Four Kernel allocation-extension certificates; other6, relocation/driver/lifetimes and full semantic correspondence remain open. No runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints or async changes. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests; current31 proof leaves separately checked and current whole-project Audit passed. Not current2016-module full cold replay or full paper/ISA/hardware certification.",
-  "current_comparison_base_commit": "51b0ea7048632786f2bda1c865bc47433481bffa",
+  "scope": "Current2017-module full project axiom Audit with exact-source successful dependency reuse. Fixed ISA MN-major canonical atoms compared to actual TMA/WGMMA addressing for arbitrary LBO/SBO and arbitrary MN/K outer coordinates; full-swizzle-row8-row TMA copy supplies selected actual write retained in complete transfer events,including in-bounds/OOB. Full sameCTA actual WGMMA transpose read footprint matches. Existing phase condition and original K-major/Hopper bridges retained; no descriptor rewrite,extra Kernel Pre,RF/values/visibility assumptions or new async test/Observer/existence work. Runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints,all async and four allocation-extension certificates unchanged. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests. Current proof leaf separately checked and whole-project Audit passed;not current2017 full cold replay or full paper/ISA/hardware semantic certification. Partial-width/other producer layouts,rawdescriptor legality/nonzero independent hardware semantics,complete access decomposition and other required model/native gaps remain incomplete.",
+  "current_comparison_base_commit": "52d402362dd039ad0f8af8b371702c1284f47687",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,7 +73,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "0dff564a89d44e8a0f42a9366734d0d1906d2151bab7d8110fce4739740d3400",
+  "current_source_manifest_sha256": "675083f9aa54ca2614e68bf145922fe351f64f3225890bd5734f2f2f18eabbe7",
   "current_source_fixtures": {
     "actual_cases": 24,
     "fixture_runtime_and_all_actual_input_files_source_exact": true,
@@ -81,7 +81,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "ScalarMatmul_extension_changes_proofs_only": true,
+    "WGMMA_MN_tile_correspondence_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -195,9 +195,10 @@
     "entries": [
       "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean",
       "Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean",
-      "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean"
+      "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaMnTileLayoutCorrespondence.lean"
     ],
-    "scope": "Address-layer full-function phase iff compares current TMA absolute swizzle with current WGMMA relative-origin interpretation for arbitrary64-bit start/offset and all3-bit base fields. Three swizzled K-major full-row2B layout family:actual descriptor stride,mode,row-width and phase conditions imply producer/consumer address equality. Actual successful TMA element including OOB yields actual weak async store;successful WGMMA half read in any sameCTA thread has equal complete virtual footprint,without prescribing values/RF/cause/completion. OriginalPre/Complete actual Hopper issue supplies original A/B descriptors;common bridge proves original two-stage layouts without newPre. No existing runtime/Kernel PTX/PrePost/22/async changes. MN-major full-swizzle-row producer-coordinate comparison and actual successful TMA/WGMMA transpose=true footprints are additionally connected with explicit MN row bound; arbitrary k/leading retained. Cross-panel MNmajor/partialwidth producers,rawdescriptor legality/nonzero hardware interpretation and complete access decomposition remain uncertified;not whole-entry cold replay.",
+    "scope": "Current TMA absolute/WGMMA relative-origin phase iff and K-major full-row comparison retained. MN-major additionally covers arbitrary LBO/SBO, arbitrary MN/K outer atom coordinates, full swizzle row and8-row producer atom. Actual full successful TMA data copy supplies selected real write event retained in final events, including in-bounds/OOB; actual sameCTA successful WGMMA half transpose read has equal complete virtual footprint. No numerical/RF/cause/completion assumptions, descriptor mutation, new Kernel Pre or existing runtime/Pre/Post/22/async changes. Original Hopper K-major source certificate retained. Partial-width and other producer layouts, rawdescriptor legality, nonzero-base independent hardware interpretation and full access decomposition remain incomplete. Not new async test programs, Observer proofs or existence witnesses.",
     "phase_function_equivalence_bidirectional": true,
     "all_encoded_base_fields_retained": true,
     "arbitrary_64bit_start_and_offset": true,
@@ -217,13 +218,19 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+    "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
     "swizzled_MN_major_fullrow_modes": 3,
     "MN_major_actual_producer_coordinates_swapped": true,
     "MN_major_row_coordinate_bound_explicit": true,
     "MN_major_reduction_coordinate_and_leading_arbitrary": true,
     "MN_major_actual_TMA_inbounds_and_OOB_connected": true,
     "MN_major_actual_WGMMA_transpose_true_footprint_connected": true,
+    "MN_major_arbitrary_leading_and_stride": true,
+    "MN_and_K_outer_tiles_unbounded": true,
+    "actual_complete_eight_row_TMA_copy_connected": true,
+    "actual_selected_write_retained_in_final_events": true,
+    "new_async_test_programs": false,
+    "Observer_or_existence_extension": false,
     "source_record": "References/wgmma-tma-layout-check.json"
   },
   "native_allocation_input_frame": {
