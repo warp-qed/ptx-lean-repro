@@ -170,8 +170,6 @@ Pre(p,I,A,B) ∧ NativeMemoryExtends (memory p) larger
 | [WriteOriginProof](../Kernels/AmpereTiledMatmul/WriteOriginProof.lean)、[NativeObserverCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean) | 实际写入身份、公共完成因果关系与完整 Observer 域无竞争；不预设最终值。 |
 | [ampere-native-execution-frame-check.json](../References/ampere-native-execution-frame-check.json) | 当前入口、真实传递依赖闭包、检查范围及未完成义务。 |
 
-## 尚未闭合的证书
-
 ## 当前边界
 
-当前完整扩表证书覆盖六个独立 Kernel，其中包括 AmpereTiledMatmul。其他四个的扩表证书、通用重定位、真实驱动分配/窗口来源及跨启动释放重用仍待完成。完整论文模型和 ISA 整体行为包含关系未认证；原模型仍采用论文的实数浮点抽象。源码绑定证据见 [ampere-native-execution-frame-check.json](../References/ampere-native-execution-frame-check.json)。
+当前完整扩表证书覆盖七个独立 Kernel，其中包括 AmpereTiledMatmul。其他三个的扩表证书、通用重定位、真实驱动分配/窗口来源及跨启动释放重用仍待完成。完整论文模型和 ISA 整体行为包含关系未认证；原模型仍采用论文的实数浮点抽象。源码绑定证据见 [ampere-native-execution-frame-check.json](../References/ampere-native-execution-frame-check.json)。

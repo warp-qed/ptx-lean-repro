@@ -81,3 +81,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 [author-presentation-basis.json](author-presentation-basis.json) 固定作者 GPU MODE 第125讲的补充说明及实际核对页码。它用于对照论文的 Oracle、事件、Observer、协议与边界说明，不作为作者 Lean 源码或81种形式覆盖清单。
 
 [ampere-native-execution-frame-check.json](ampere-native-execution-frame-check.json)绑定Ampere任意兼容扩表的实际输入保持、完整运行/源协议/逐字节来源、相同步数原Complete与程序事件对应；明确不声称扩大Observer域的最终Post或联合非空洞性已完成。
+
+[MoECombine 扩表证书记录](moecombine-native-allocation-certificate-check.json) 绑定实际输入初始化、任意 Oracle/有限步数完整状态、全称原加法 Post、同一完整图的全部22项 Consistent/Complete 及独立原生零输入 Pre；包含额外 Observer、参数物理别名和未写输出尾部。

@@ -67,3 +67,5 @@ MoEPipeline 是例外的组合目录：它复用三个阶段各自的实际 PTX�
 MoERouting 的 [NativeInputProof / NativeMemoryProof / NativeCertificate](MoERouting/README.md) 分别负责实际 host 字节、设备分数数组到原 Pre、三项最终结论。它们仍与本 Kernel 的 PTX、AST 和原证明放在同一目录，不另建解释器或 Kernel 变体。
 
 AmpereTiledMatmul 的 [原生入口证明](AmpereTiledMatmul/README.md) 在同一目录分为实际host参数、行/列主序矩阵字节、设备初始化到原Pre、最终证书四步。包含K=0，不复制PTX或另设解释器。
+
+任意兼容分配扩展的完整证书入口为各目录的 `NativeAllocationCertificate.lean`；当前覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting、MoECombine。它们从真实有限表生成完整 Observer 域，并保留原 Pre 下的全称 Post、同候选全部22项/Complete 及独立 Pre 实例；其余三个及通用驱动分配/生命周期仍待接入。

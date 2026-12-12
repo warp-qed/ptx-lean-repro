@@ -6,7 +6,7 @@
     "Kernels/AmpereTiledMatmul/NativeWitnessJointCertificateFrameProof.lean",
     "Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean"
   ],
-  "scope": "Original Pre and arbitrary compatible allocation extensions: full enlarged-domain universal original Post,per-Pre SAME actual candidate Consistent/Complete/Post joint nonvacuity,andindependent initializednativezeroPre PROVED. All11originalEnabledMemoryLaws and22constraints use SAMEactualOracle/steps/rf/co/matchings andcompleteObserverdomain,including global aliases ofwritten sharedbytes. Actualprogram/Observervalues,cause-keyforward,coherence/races,SC-per-location,causality andactualcopycommit/group history proved. Checkedfiniteallocationtables construct actual fullObservationDomain andpreservebinary16nativeinputinitialization. Expandedfinalcertificates6;remaining4 open. No runtime/frontend/PTX/Pre/Post/22/asyncchange. Fullpaper/ISA/semanticfaithfulness incomplete.",
+  "scope": "Original Pre and arbitrary compatible allocation extensions: full enlarged-domain universal original Post,per-Pre SAME actual candidate Consistent/Complete/Post joint nonvacuity,andindependent initializednativezeroPre PROVED. All11originalEnabledMemoryLaws and22constraints use SAMEactualOracle/steps/rf/co/matchings andcompleteObserverdomain,including global aliases ofwritten sharedbytes. Actualprogram/Observervalues,cause-keyforward,coherence/races,SC-per-location,causality andactualcopycommit/group history proved. Checkedfiniteallocationtables construct actual fullObservationDomain andpreservebinary16nativeinputinitialization. Expandedfinalcertificates7;remaining3 open. No runtime/frontend/PTX/Pre/Post/22/asyncchange. Fullpaper/ISA/semanticfaithfulness incomplete.",
   "conclusions": {
     "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
     "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
@@ -56,7 +56,7 @@
   "all_oracle_unconditional_run_equality_claimed": false,
   "expanded_observer_universal_Post_certified": true,
   "expanded_observer_joint_nonvacuity_certified": true,
-  "expanded_certificate_Kernel_count": 6,
+  "expanded_certificate_Kernel_count": 7,
   "runtime_or_original_kernel_contract_changed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
@@ -757,8 +757,8 @@
     "Kernels/AmpereTiledMatmul/WriteOriginProof.lean": "1d55ce0bfb5d62cc8a2c5350f87f311cfb1d4ba2ec844ae17fa7d586f616fb75",
     "Kernels/AmpereTiledMatmul/WriteSpacesProof.lean": "9c8a1715e4f79b78c60ec165b7d81e3ba613f3e963043b1333424fba4d91f567"
   },
-  "checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
-  "current_source_check": "Current2228-module whole-project axiom Audit and complete source-exact dependency revalidation after public16-bit promotedshift extension. Static nominal16/fullphysical32 count choice,actualevalScalar,arbitraryphysicalword/u32count/bit/direction/signed spec,canonicalinput nominal-low result forboth choices,actualrun65534/32767/0 andexit/zeroquery checked. Alloriginal10KernelforallPost/SAME22jointnonvacuity/PreSAT,actualMoE andsixexpandednativecertificates revalidated;originalPTX/Pre/Post/22/allasyncprotocols preserved. Successful exacttransitive artifacts only,includingfresh affected phases;not old-runtime reuse. Current24Python/Lean source fixtures,applicationPythonchecks,18reporters and11sourcegates replayed.1985-moduleactualcold baseline retained;NOTcurrentfulltreecold. Fullmachine/compilerchoiceexhaustiveness,fullpaperISA/semanticfaithfulness stillunproved.",
+  "checked_at_utc": "2026-12-12T12:05:08.549587+00:00",
+  "current_source_check": "Current2251-module whole-project axiom Audit;23 new MoECombine proof-only modules checked in exact-source affected closures;only successful exact transitive artifacts reused. OriginalPre/Post and arbitrary compatible allocation extensions/fullObserverdomain retained. All9arena views,unprovided bytes,native binary32 input initialization,N=0/H=0 preserved. Arbitrary Oracle/every finite count whole MachineState/fault/row-column-exit frame,actual physical/data/Observer provenance,derived noMixed/input untaint,original universal addition Post,SAME actual candidate all22 Consistent/Complete per-Pre joint nonvacuity and independent initialized native zero PreSAT PROVED. Expanded final certificates7;remaining3 open. No common runtime/frontend/original PTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS gates checked. Actual1985modulecold baseline,NOTcurrentcold. Full paper/ISA/semantic faithfulness incomplete.",
   "actual_enlarged_observer_completion_proved": true,
   "actual_enlarged_observer_no_race_proved": true,
   "enlarged_whole_graph_no_mixed_guard_proved": true,

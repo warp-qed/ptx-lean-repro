@@ -11,12 +11,20 @@
 | [NativeInputProof.lean](NativeInputProof.lean) | 检查E0/E1/Y/N/H共32个实际host字节，经原源码ABI得到原参数映像与同一启动。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 两块行主序N×H有限binary32数组经原arena写入I，推导原Pre；其余字节保留任意base。 |
 | [NativeCertificate.lean](NativeCertificate.lean) | 从实际输入连接原全称正确性与同候选Consistent/Complete；独立给出原生Pre可满足性。 |
+| [NativeAllocationCertificate.lean](NativeAllocationCertificate.lean) | 任意兼容分配扩展的完整证书入口：实际输入、原 Pre、全称原 Post、同候选全部22项 Consistent/Complete，以及从实际表生成的完整 Observer 域。 |
+| [NativeAllocationFrameProof.lean](NativeAllocationFrameProof.lean)、[NativeAllocationPreSATProof.lean](NativeAllocationPreSATProof.lean) | 保留九块 arena、参数区及全部未提供初值；独立构造扩表后的原生零输入 Pre。 |
+| NativeRunFrameStates / NativePrefixTickFrameProof / NativeRunFrameProof | 为真实解释器建立可达状态不变量，证明任意 Oracle 和有限步数下的完整状态一致，包括错误类型 fault 与行列越界退出。 |
+| NativeControlFrameProof / NativeCompleteDataProof / NativeCandidateFrameProof | 从固定参数及真实控制流恢复完成执行的源码正常形；连接候选终态、Complete 和程序事件。 |
+| NativeGraphSourceFrameProof / NativeAccessFrameProof / NativeCompletionFrameProof / NativeMemoryRegimeFrameProof | 分类完整扩表图的读写及物理来源，推出真实 store 到 Observer 的完成因果和整体 noMixed。 |
+| NativeInputSupportFrameProof / NativeInputValueFrameProof / NativeOutputWriteFrameProof / NativeCorrectnessFrameProof | 从同一公共见证恢复两项输入，证明输出写入唯一性和任意合法完整候选的原加法 Post。 |
+| NativeWitnessInventoryFrameProof / NativeWitnessGraphFrameProof / NativeWitnessOrderFrameProof | 复用原实际 Oracle/步数，证明完整新 Observer 图的事件身份、唯一性和顺序。 |
+| NativeWitnessOutputFrameProof / NativeWitnessPayloadFrameProof / NativeNonvacuityFrameProof | 为所有新增观察字节、参数别名与输出尾部给出真实读源，构造同一个满足全部22项约束和 Complete 的见证。 |
 | [NativeAllocationProof.lean](NativeAllocationProof.lean) | 检查共享arena及本启动32字节参数区，连接两块实际输入、原Pre、全称正确性与同候选非空洞性。 |
 | [WitnessLaunchProof.lean](WitnessLaunchProof.lean) | 从本 Kernel 的实际候选事件分解证明每个事件属于该次真实启动；用于共同历史身份与顺序证明。 |
 | [kernel.ptx](kernel.ptx) | 实际验证的 PTX 源程序；先看线程计算、分支、访存和同步。 |
 | [Ptx.lean](Ptx.lean) | 由 parser/exporter 导出的源语法树及源码摘要；不是另写的一套执行语义。 |
 | [Kernel.lean](Kernel.lean) | 定义程序、启动布局、初始输入以及原始 Pre/Post，是规格入口。 |
-| [Proof.lean](Proof.lean) | 本 Kernel 的证明入口；有些 Kernel 也在这里完成轨迹分析或最终定理，具体见第 7–10 节。 |
+| [Proof.lean](Proof.lean) | 源程序解码、29条指令、参数布局及公共指令准入检查；最终功能结论见 Certificate，扩表结论见 NativeAllocationCertificate。 |
 | [Certificate.lean](Certificate.lean) | 集中导出最终结论并检查其公理依赖；阅读最终结果从这里开始。 |
 | [CorrectnessProof.lean](CorrectnessProof.lean) | 从任意满足 Consistent/Complete 的实际执行推导 Post。 |
 | [NonvacuityProof.lean](NonvacuityProof.lean) | 对原 Pre 构造同一个满足 Consistent 和 Complete 的候选。 |
@@ -36,6 +44,8 @@
 | 输出与 Observer（2 个；如 [OutputThreadProof.lean](OutputThreadProof.lean)、[OutputWriteProof.lean](OutputWriteProof.lean)） | 分析写入、frame、字节覆盖及最终观察；证明结论再由正确性入口组合。 |
 | 输入与数学计算（2 个；如 [InputValueProof.lean](InputValueProof.lean)、[ThreadDataProof.lean](ThreadDataProof.lean)） | 恢复实际读取值或本 Kernel 的数学计算，所需来源条件仍来自原执行和内存模型。 |
 | 轨迹、事件与关系（15 个；如 [ActiveAccessProof.lean](ActiveAccessProof.lean)、[ActiveBodyProof.lean](ActiveBodyProof.lean)、[ActiveRunProof.lean](ActiveRunProof.lean)） | 实际控制流、事件分类、关系或辅助不变量；通过 import 接入本目录的轨迹/正确性证明。 |
+
+扩表证书的阅读顺序：`NativeAllocationCertificate.lean` → `NativeRunFrameProof.lean` → `NativeCorrectnessFrameProof.lean` → `NativeNonvacuityFrameProof.lean`；各组名称对应同名 `.lean` 文件，均位于本目录。
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 
@@ -97,19 +107,21 @@ Y[i,j]=E0[i,j]+E1[i,j]，包括原规格的空输出。 `Post` 约束的是同�
 
 ### 7.6 Observer Reasoning
 
-真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `MoECombine.universal_correctness`。
+真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `MoECombine.universal_correctness`。任意兼容扩表下的结论为 `MoECombine.NativeFrame.universal_correctness`；完整域保留新增 global 视图和物理别名，输入未 taint 与 noMixed 从真实图推导。
 
 ## 8. Non-vacuity Proof
 
-`MoECombine.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+`MoECombine.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。扩表结论 `MoECombine.NativeFrame.joint_nonvacuity` 保留原 Oracle/步数，在完整新 Observer 图上同时证明全部22项约束和 Complete，支持空输出及未写输出尾部。
+
+这不是所有执行必然终止的结论。
 
 ## 9. Satisfiability of Preconditions
 
-`MoECombine.demo_pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
+`MoECombine.demo_pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。`MoECombine.NativeAllocation.extended_zero_pre_instance` 独立构造任意兼容扩表下的原生零输入和原 Pre，不调用正确性或执行存在性结论。
 
 ## 10. Validation Results
 
-最终定理及证明依赖由 [当前证书](../../References/moecombine-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/MoECombine/Certificate.lean`；完整证明仍由 Lean 检查。
+最终定理及证明依赖由 [当前证书](../../References/moecombine-direct-parameter-check.json) 和 [扩表证书](../../References/moecombine-native-allocation-certificate-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/MoECombine/Certificate.lean`；完整证明仍由 Lean 检查。
 
 - `MoECombine.universal_correctness`
 - `MoECombine.joint_nonvacuity`

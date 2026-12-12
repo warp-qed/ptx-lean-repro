@@ -56,11 +56,11 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 范围与剩余义务
 
-上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、除TwoThreadAdd/SimpleMegakernel/Elementwise/ScalarMatmul外的Kernel在任意更大分配表下的完整证书（Ampere已证明实际完成且满足公共约束候选的执行frame）及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+十个独立 Kernel 的基本分配视图和 MoE 顺序入口均使用与原布局相等的有限表；其中七个另有任意兼容扩表下的完整执行、全称 Post、同候选联合非空洞性和独立 Pre 证书。FlashAttention、HopperMatmulParam、MoEExperts 的扩表证书，以及 CUDA 驱动真实 allocator/relocation、窗口与 allocation 身份来源、跨启动释放重用仍未完成。Hopper 接口接收满足原 Pre 的类型化参数/描述符映像；九个实际 host/device 字节入口与该类型化入口分别记录，十个原生字节 ABI 尚未全部认证。当前 Lean 检查及精确源码 artifact 复用范围见 [validation.json](../validation.json)，完整论文/ISA/硬件语义认证仍未完成。
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul和MoERouting已接通实际扩表的完整执行与最终证书；其余四个Kernel和通用重定位迁移仍未完成。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting和MoECombine已接通实际扩表的完整执行与最终证书；其余三个Kernel和通用重定位迁移仍未完成。
 
 | 文件 | 范围 |
 | --- | --- |
@@ -91,7 +91,7 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 同一扩表关系还保持原来成功的makeMemoryAccess、evalLoad和evalStore：完整payload、事件、寄存器/16位backing、PC、指令时钟及query状态保持；固定参数读取与普通Oracle读取的答案/失败分类也保持。此处是成功求值的正向保持，不是所有执行的双向等价。
 
-不能仅凭成功标量求值保持迁移全称正确性：额外分配可能让原先未分配地址的访问成功。TwoThreadAdd已从实际程序和原Pre排除新增执行行为，并在真实扩表图中重新推出原Post及同候选联合非空洞性，见下节；其他Kernel仍需建立对应。没有新增分配成功即可正确的通用接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。基础检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
+不能仅凭成功标量求值保持迁移全称正确性：额外分配可能让原先未分配地址的访问成功。TwoThreadAdd已从实际程序和原Pre排除新增执行行为，并在真实扩表图中重新推出原Post及同候选联合非空洞性，见下节；七个 Kernel 的对应已建立，其余三个仍需完成。没有新增分配成功即可正确的通用接口或更强Pre。实际驱动allocator/relocation和跨启动生命周期仍待建立。基础检查记录见 [native-allocation-frame-check.json](../References/native-allocation-frame-check.json)。
 
 ## TwoThreadAdd 的任意 Oracle 运行对应
 
@@ -147,7 +147,7 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 最后，存在性候选保留原实际Oracle/步数，counter的两个RMW分别读0/1并写1/2，原两个job分别写1/2。`NativeWitness*FrameProof` 对每个物理字节构造局部rank/co与真实读源，验证原SingleCopy/RMWAtomicity及全部其他内存法则；没有误用“每字节单写者”的见证。全部新增Observer字节来自实际最终写入或未写W0：即使allocation身份是0/1/2，三个4B单元范围之外的额外偏移也选择初始源。`NativeNonvacuityFrameProof` 验证原全部22项约束和同一候选的Complete。
 
-当前任意合法兼容有限扩表证书共覆盖六个独立Kernel；其他四个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
+当前任意合法兼容有限扩表证书共覆盖七个独立Kernel；其他三个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
 
 ## Elementwise 的扩表完整证书
 
@@ -157,7 +157,7 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 存在性逐一检查实际参数读取、X 读取及全部 Observer：输出范围读取真实仿射结果的写入，其余字节读取未写 W0。额外 global 视图可以与参数物理区别名，也可以覆盖原 Y 分配的未写尾部，不要求额外视图与旧视图完全不重叠。`NativeFrame.correctness_and_nonvacuity` 给出全称原 Post 及同一个 Consistent/Complete 候选；`extra_allocations_certified_native_inputs` 接上真实输入字节，`extended_pre_satisfiable` 独立证明初始化后的原 Pre 有实例。
 
-当前这类扩表证书覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul 和 MoERouting，其余四个 Kernel、通用重定位、驱动来源和释放重用生命周期仍待完成。证据见 [elementwise-native-allocation-certificate-check.json](../References/elementwise-native-allocation-certificate-check.json)。
+当前这类扩表证书覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting 和 MoECombine，其余三个 Kernel、通用重定位、驱动来源和释放重用生命周期仍待完成。证据见 [elementwise-native-allocation-certificate-check.json](../References/elementwise-native-allocation-certificate-check.json)。
 
 ## ScalarMatmul 的扩表完整证书
 
@@ -165,9 +165,9 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 证明先对任意 Oracle、任意有限步数推导原表与扩表的完整 MachineState 相等，包括错误回答导致的 fault、越界线程退出及每次循环读取；随后在实际扩表图上分类参数/输入/输出/全部 Observer，推导 noMixed 和输入未 taint。使用该候选自己的共同22项见证确定 A/B 的值、完整 K 维累加、唯一 C 写入和最终 Observer，得到 `NativeFrame.universal_correctness`。
 
-`NativeFrame.joint_nonvacuity` 复用原实际 Oracle 与步数，并验证扩表图中每个真实读取的载荷，含参数物理别名、额外分配及输出尾部。`extended_zero_pre_instance` 独立完成实际初始化和原 Pre 构造；最终证书从成功检查的有限表生成全部观察域，不要求调用者假定存在。当前扩表证书覆盖六个独立 Kernel；其余四个、通用 relocation、驱动元数据与生命周期仍待完成。见 [源码证据](../References/scalarmatmul-native-allocation-certificate-check.json)。
+`NativeFrame.joint_nonvacuity` 复用原实际 Oracle 与步数，并验证扩表图中每个真实读取的载荷，含参数物理别名、额外分配及输出尾部。`extended_zero_pre_instance` 独立完成实际初始化和原 Pre 构造；最终证书从成功检查的有限表生成全部观察域，不要求调用者假定存在。当前扩表证书覆盖七个独立 Kernel；其余三个、通用 relocation、驱动元数据与生命周期仍待完成。见 [源码证据](../References/scalarmatmul-native-allocation-certificate-check.json)。
 
-Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting 六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
+Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting、MoECombine 七个；其余三个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
 
 ## MoERouting 的扩表完整证书
 
@@ -182,3 +182,13 @@ Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、
 5. `NativeWitnessInventory*`、`NativeWitnessGraph*`、`NativeWitnessOutput*`、`NativeWitnessOrder*`、`NativeWitnessPayload*` 复用实际可执行 Oracle/步数，核对所有程序读和额外 Observer 的初始或真实 store 来源；`NativeNonvacuityFrameProof` 复用公共 IndependentWriterWitness 证明同一实际候选的全部22项约束和 Complete。`NativeAllocationPreSATProof` 另行用零输入独立构造原 Pre，不调用正确性或非空洞性证明。
 
 完整观察域允许 global 视图指向参数物理存储及 route 分配的未写尾部；这些读取仍须满足同一公共模型。证据见 [moerouting-native-allocation-certificate-check.json](../References/moerouting-native-allocation-certificate-check.json)。完整模型、ISA 整体包含关系、真实 allocator/窗口来源和跨启动释放重用仍未认证。
+
+## MoECombine 的扩表完整证书
+
+输入为两块行主序 N×H binary32 矩阵，原输出规格仍为 Y[i,j]=E0[i,j]+E1[i,j]。扩展表保留原九块 arena 及32字节参数区；兼容的新视图可以增加 global 观察字节、物理别名及输出尾部。未提供的输入区域外字节保留调用者原初值，N=0 或 H=0 仍按原规格处理。
+
+证明按实际执行推进：`NativeAllocationFrameProof` 保持完整初始化和原 Pre；`NativeRunFrameProof` 证明任意 Oracle/有限步数的完整状态相等；`NativeCompleteDataProof` 和 `NativeGraphSourceFrameProof` 恢复真实读写；`NativeCompletionFrameProof` 与 `NativeMemoryRegimeFrameProof` 推出完成因果和 noMixed；`NativeCorrectnessFrameProof` 从同一公共见证恢复输入及最终原 Post。
+
+`NativeWitness*FrameProof` 与 `NativeNonvacuityFrameProof` 复用原可执行 Oracle/步数，检查新增 Observer、参数物理别名和未写输出尾部的所有真实读源，在同一完整图上构造全部22项约束及 Complete；没有投影旧 Consistent。`NativeAllocationPreSATProof` 独立构造原生零输入的 Pre；`NativeAllocationCertificate` 从真实检查通过的有限表生成完整 Observer 域并汇总三项结论。
+
+所有专用证明留在 [Kernels/MoECombine](../Kernels/MoECombine/README.md)，最终入口为 [NativeAllocationCertificate](../Kernels/MoECombine/NativeAllocationCertificate.lean)，当前源码证据见 [扩表记录](../References/moecombine-native-allocation-certificate-check.json)。原 PTX、Pre/Post、公共解释器、22项约束及异步语义不变；此证书不代替完整模型、其他三个扩表 Kernel、真实驱动 relocation 或生命周期证明。

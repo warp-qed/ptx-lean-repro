@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
+  "checked_at_utc": "2026-12-12T12:05:08.549587+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3069,7 +3069,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Fullpaper/ISA/requiredforms/protocols/accessdecomposition/nativeopaque/driverrelocation/lifetimes andremaining4expandedKernelcertificates. Integer16shiftstaticcountcoverageextendedandallcurrentcertificatesrevalidated;allmachine/compilerchoicesnotcertified. Do not shrinkfullgoal or deepenisolatedasyncwork.",
+  "current_development_scope": "Fullpaper/ISA/requiredforms/accessdecomposition/nativeopaque/lifetimes andremaining3expandedfinalcertificates. MoECombine expanded fulluniversalPost/SAME22jointnonvacuity/independentnativePreSAT nowclosed. Next independentsemanticcorrespondence audit ofpaper/PTXmemory/proxy/accessdecomposition,thenothernecessaryapplication/nativegaps. Do not replacefullmodelgoalwithonlyallocationextensions. Originalmodel/Pre/Post/22/asyncunchanged.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3797,16 +3797,15 @@
   },
   "whole_project_revalidation_pending_reason": null,
   "source_fixture_check": {
-    "current_actual_Python_Lean_fixtures": 24,
-    "current_Lean_Python_fixture_suite_replayed": true,
+    "baseline_public_entry_Lean_Python_fixtures": 24,
+    "last_actual_Lean_Python_fixture_suite_stage": 3421,
+    "last_actual_fixture_receipt_sha256": "084eda4087ccbe10d2303df88763ab793a6adbab080827fcc44a9c2b8e155da2",
+    "current_Lean_Python_fixture_suite_replayed": false,
+    "runtime_frontend_original_Kernel_inputs_unchanged_since_last_fixture_suite": true,
     "current_kernel_and_registered_test_AST_audit_replayed": true,
     "current_cutlass_PR_exporters": 7,
     "current_reporter_test_suite_replayed": true,
-    "reporter_tests": 18,
-    "runtime_semantics_changed": true,
-    "frontend_changed": false,
-    "original_kernel_source_inputs_changed": false,
-    "fixture_project_artifacts": "SuccessfulfullAudit source-exact dependency cache;no duplicateLakebuild;not publicentrycoldrun",
+    "new_runtime_or_original_kernel_source_inputs": false,
     "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
@@ -3974,8 +3973,8 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
-    "expanded_certificate_Kernel_count": 6,
-    "remaining4Kernel_expanded_certificates_claimed": false
+    "expanded_certificate_Kernel_count": 7,
+    "remaining3Kernel_expanded_certificates_claimed": false
   },
   "SimpleMegakernel_native_allocation_extension_certificates": {
     "checked": true,
@@ -3995,12 +3994,12 @@
     "actual_checked_complete_finite_domain_generated": true,
     "universal_original_Post_certified": true,
     "SAME_candidate_all22_Consistent_and_Complete": true,
-    "expanded_certificate_Kernel_count": 6,
+    "expanded_certificate_Kernel_count": 7,
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:42:11.884475+00:00",
-    "remaining4Kernel_expanded_certificates_claimed": false
+    "remaining3Kernel_expanded_certificates_claimed": false
   },
   "async_memory_ordering_correspondence": {
     "checked": true,
@@ -4332,12 +4331,13 @@
     "Elementwise",
     "ScalarMatmul",
     "AmpereTiledMatmul",
-    "MoERouting"
+    "MoERouting",
+    "MoECombine"
   ],
   "ScalarMatmul_native_allocation_extension_certificates": {
     "checked": true,
     "entry": "Kernels/ScalarMatmul/NativeAllocationCertificate.lean",
-    "scope": "ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post; runtime M/N/K, empty buffers and K=0 retained. Actual full initialization; arbitrary Oracle/fuel whole MachineState equality including faults. Actual entire Observer domain, parameter aliases, untouched allocations and output tails; noMixed/input untaint derived; universal original Post and SAME22 Consistent+Complete; independent initialized Pre instance. Other4 Kernel extensions, relocation/driver/lifetimes and full paper/ISA semantic certification remain incomplete.",
+    "scope": "ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post; runtime M/N/K, empty buffers and K=0 retained. Actual full initialization; arbitrary Oracle/fuel whole MachineState equality including faults. Actual entire Observer domain, parameter aliases, untouched allocations and output tails; noMixed/input untaint derived; universal original Post and SAME22 Consistent+Complete; independent initialized Pre instance. Other3 Kernel extensions, relocation/driver/lifetimes and full paper/ISA semantic certification remain incomplete.",
     "original_PTX_Pre_Post_unchanged": true,
     "whole_initialized_image_preserved": true,
     "original_Pre_independently_derived": true,
@@ -4505,7 +4505,7 @@
       "Kernels/AmpereTiledMatmul/NativeWitnessJointCertificateFrameProof.lean",
       "Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean"
     ],
-    "scope": "Original Pre and arbitrary compatible allocation extensions: full enlarged-domain universal original Post,per-Pre SAME actual candidate Consistent/Complete/Post joint nonvacuity,andindependent initializednativezeroPre PROVED. All11originalEnabledMemoryLaws and22constraints use SAMEactualOracle/steps/rf/co/matchings andcompleteObserverdomain,including global aliases ofwritten sharedbytes. Actualprogram/Observervalues,cause-keyforward,coherence/races,SC-per-location,causality andactualcopycommit/group history proved. Checkedfiniteallocationtables construct actual fullObservationDomain andpreservebinary16nativeinputinitialization. Expandedfinalcertificates6;remaining4 open. No runtime/frontend/PTX/Pre/Post/22/asyncchange. Fullpaper/ISA/semanticfaithfulness incomplete.",
+    "scope": "Original Pre and arbitrary compatible allocation extensions: full enlarged-domain universal original Post,per-Pre SAME actual candidate Consistent/Complete/Post joint nonvacuity,andindependent initializednativezeroPre PROVED. All11originalEnabledMemoryLaws and22constraints use SAMEactualOracle/steps/rf/co/matchings andcompleteObserverdomain,including global aliases ofwritten sharedbytes. Actualprogram/Observervalues,cause-keyforward,coherence/races,SC-per-location,causality andactualcopycommit/group history proved. Checkedfiniteallocationtables construct actual fullObservationDomain andpreservebinary16nativeinputinitialization. Expandedfinalcertificates7;remaining3 open. No runtime/frontend/PTX/Pre/Post/22/asyncchange. Fullpaper/ISA/semanticfaithfulness incomplete.",
     "conclusions": {
       "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
       "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
@@ -4555,7 +4555,7 @@
     "all_oracle_unconditional_run_equality_claimed": false,
     "expanded_observer_universal_Post_certified": true,
     "expanded_observer_joint_nonvacuity_certified": true,
-    "expanded_certificate_Kernel_count": 6,
+    "expanded_certificate_Kernel_count": 7,
     "runtime_or_original_kernel_contract_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
@@ -4593,7 +4593,7 @@
   "moerouting_native_allocation_certificate": {
     "checked": true,
     "entry": "Kernels/MoERouting/NativeAllocationCertificate.lean",
-    "scope": "MoERouting arbitrary checked compatible allocation extensions under original Pre/Post. All9arena views andparameterstorage retained;wholeactualbinary32inputinitialization preservesallunprovidedbytes. ArbitraryOracle/everyfinitecount completeMachineState/fault/inactive/N0 preservation. FullactualObserverdomain includingnewviews/parameteraliases/unwrittenroutetails. Actualprogram/physicalpayload provenance,noMixed/scoreuntaint/readvalues,routestoreuniqueness/completion/Observer originalPost proved. SAME actualcandidate all22Consistent/Complete jointnonvacuity for EVERY originalPre andindependentinitializedzeroPreSAT. Expandedfinalcertificates6;remaining4 open. No runtime/frontend/PTX/Pre/Post/22/asyncchange. Fullpaper/ISA/semanticfaithfulness incomplete.",
+    "scope": "MoERouting arbitrary checked compatible allocation extensions under original Pre/Post. All9arena views andparameterstorage retained;wholeactualbinary32inputinitialization preservesallunprovidedbytes. ArbitraryOracle/everyfinitecount completeMachineState/fault/inactive/N0 preservation. FullactualObserverdomain includingnewviews/parameteraliases/unwrittenroutetails. Actualprogram/physicalpayload provenance,noMixed/scoreuntaint/readvalues,routestoreuniqueness/completion/Observer originalPost proved. SAME actualcandidate all22Consistent/Complete jointnonvacuity for EVERY originalPre andindependentinitializedzeroPreSAT. Expandedfinalcertificates7;remaining3 open. No runtime/frontend/PTX/Pre/Post/22/asyncchange. Fullpaper/ISA/semanticfaithfulness incomplete.",
     "original_PTX_Pre_Post_unchanged": true,
     "whole_initialized_image_preserved": true,
     "all_nine_arena_views_retained": true,
@@ -4609,7 +4609,7 @@
     "universal_original_Post_certified": true,
     "SAME_candidate_all22_Consistent_and_Complete": true,
     "independent_Pre_satisfiability": true,
-    "expanded_certificate_Kernel_count": 6,
+    "expanded_certificate_Kernel_count": 7,
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
@@ -4687,5 +4687,43 @@
     "semantic_faithfulness_certified": false,
     "source_record": "References/integer16-shift-check.json",
     "checked_at_utc": "2026-12-12T11:29:00.036456+00:00"
+  },
+  "moecombine_native_allocation_certificate": {
+    "checked": true,
+    "entry": "Kernels/MoECombine/NativeAllocationCertificate.lean",
+    "scope": "MoECombine arbitrary checked compatible finite allocation extensions,original Pre/Post,N=0 or H=0. Full initialized nine-buffer arena and parameter bytes retained. Arbitrary Oracle/every finite count full MachineState/fault/row-column exit frame;full actual Observer domain including extra views,parameter aliases and unwritten output tails. Actual physical reads,derived noMixed/input untaint,original addition Post,per-Pre SAME22 Consistent/Complete joint nonvacuity and independent native zero PreSAT. Expanded final certificates7;remaining3 open. No common runtime/frontend/original PTX/Pre/Post/22/async changes. Full paper/ISA/semantic certification incomplete.",
+    "original_PTX_Pre_Post_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "all_nine_arena_views_retained": true,
+    "unprovided_arena_bytes_arbitrary": true,
+    "zero_length_preserved": true,
+    "arbitrary_Oracle_finite_count_fullstate": true,
+    "bad_Oracle_faults_retained": true,
+    "all_extra_Observer_bytes_supported": true,
+    "parameter_physical_aliases_supported": true,
+    "unwritten_output_tail_uses_initial": true,
+    "actual_checked_complete_finite_domain_generated": true,
+    "noMixed_and_input_untaint_derived": true,
+    "universal_original_Post_certified": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "independent_Pre_satisfiability": true,
+    "expanded_certificate_Kernel_count": 7,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conclusions": {
+      "run_frame": "MoECombine.NativeFrame.run_eq",
+      "universal_Post": "MoECombine.NativeFrame.universal_correctness",
+      "joint_nonvacuity": "MoECombine.NativeFrame.joint_nonvacuity",
+      "native_allocation_certificate": "MoECombine.NativeAllocation.extra_allocations_certified_native_inputs",
+      "independent_PreSAT": "MoECombine.NativeAllocation.extended_zero_pre_instance"
+    },
+    "checked_at_utc": "2026-12-12T12:05:08.549587+00:00",
+    "source_record": "References/moecombine-native-allocation-certificate-check.json"
   }
 }

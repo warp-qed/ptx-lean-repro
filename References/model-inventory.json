@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.MoECombine.NativeAllocationCertificate",
         "Common.Proof.Correspondence.Integer16ShiftSpecification",
         "Tests.Execution.LoadBuffering.CausalityProof",
         "Tests.Execution.LoadBuffering.ConsistencyProof",
@@ -1886,7 +1887,7 @@
         "Kernels.MoERouting.NativeWitnessPayloadFrameProof",
         "Kernels.MoERouting.NativeWriteSourceFrameProof"
       ],
-      "source_sha256": "4b2b9fbac410ee04f908a9b912974c9319b39a6f044f3128b68424c7fbd25047",
+      "source_sha256": "eee1354f4e4120a647a3479775a0f38c9d476f17d5e4af4a3ff00e1210fd9102",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -18630,6 +18631,50 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoECombine.NativeAccessFrameProof",
+      "path": "Kernels/MoECombine/NativeAccessFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeGraphSourceFrameProof"
+      ],
+      "source_sha256": "6e17ef63f53d896c20e16c183f294351bc74aa96deb4ed692b0418900061dde3",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeAllocationCertificate",
+      "path": "Kernels/MoECombine/NativeAllocationCertificate.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeAllocationFrameProof",
+        "Kernels.MoECombine.NativeNonvacuityFrameProof",
+        "Kernels.MoECombine.NativeAllocationPreSATProof",
+        "Frontend.NativeObservationDomain"
+      ],
+      "source_sha256": "9c0d867851cf7c225f3efd0f63d7da5c01510468f72072c879e76872b5fbe0c0",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeAllocationFrameProof",
+      "path": "Kernels/MoECombine/NativeAllocationFrameProof.lean",
+      "imports": [
+        "Frontend.NativeInputFrameRules",
+        "Kernels.MoECombine.NativeAllocationProof"
+      ],
+      "source_sha256": "b460f93afb1f64dbf74a8b01f4829b4574cecc04096776c1febb5aa13b62b662",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeAllocationPreSATProof",
+      "path": "Kernels/MoECombine/NativeAllocationPreSATProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeAllocationFrameProof"
+      ],
+      "source_sha256": "ee5c495e7f50d3f4911ba60e926b43d4f93f8de12f86ab481a3aff5ff195c827",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoECombine.NativeAllocationProof",
       "path": "Kernels/MoECombine/NativeAllocationProof.lean",
       "imports": [
@@ -18637,6 +18682,16 @@
         "Kernels.MoECombine.NativeCertificate"
       ],
       "source_sha256": "119ab4ccb5e9e62247f2ce160c6336071512092f01189565761328f0d4ee8674",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeCandidateFrameProof",
+      "path": "Kernels/MoECombine/NativeCandidateFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeCompleteDataProof"
+      ],
+      "source_sha256": "72bc2918b3fcf8f6381762aad08ebc229b30d2febf43bcfe4ddfca81ea0c373f",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -18653,6 +18708,56 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.MoECombine.NativeCompleteDataProof",
+      "path": "Kernels/MoECombine/NativeCompleteDataProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeControlFrameProof"
+      ],
+      "source_sha256": "5948f24e64e6eecca9ef26c604509fdf4ae393bb1eea607937021fb64f8fd6e5",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeCompletionFrameProof",
+      "path": "Kernels/MoECombine/NativeCompletionFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeAccessFrameProof"
+      ],
+      "source_sha256": "16558fc10ac8de99ff3e484bc2a830f24d3d59bbfb1bca31d79573e508e2f50b",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeControlFrameProof",
+      "path": "Kernels/MoECombine/NativeControlFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeRunFrameProof"
+      ],
+      "source_sha256": "0977c6f3ee4924aef1cf15bc044e8eeca052e7a3ac78da11105f41b3862ffc94",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeCorrectnessFrameProof",
+      "path": "Kernels/MoECombine/NativeCorrectnessFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeOutputWriteFrameProof"
+      ],
+      "source_sha256": "830633fe92cbf709c27136af979f0e9eb6524299740793f9ee18b8be366e4ee4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeGraphSourceFrameProof",
+      "path": "Kernels/MoECombine/NativeGraphSourceFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeCandidateFrameProof"
+      ],
+      "source_sha256": "0c0abcce0c64f34aa1ed54e70cb7ccb9afd410fde59ef26e9b3e14d457e4468e",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.MoECombine.NativeInputProof",
       "path": "Kernels/MoECombine/NativeInputProof.lean",
       "imports": [
@@ -18660,6 +18765,26 @@
         "Kernels.MoECombine.SourceLaunchProof"
       ],
       "source_sha256": "f0a91f76f0d36a2414702a9b2b37b767e88f741f0b3fc1b8fcc41524a534af59",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeInputSupportFrameProof",
+      "path": "Kernels/MoECombine/NativeInputSupportFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeMemoryRegimeFrameProof"
+      ],
+      "source_sha256": "c87a337043e730407344ddb89398f7b820adf2cdafd842c5507fd612ebb987a5",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeInputValueFrameProof",
+      "path": "Kernels/MoECombine/NativeInputValueFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeInputSupportFrameProof"
+      ],
+      "source_sha256": "f7f12e51aff624921b3f9c6445ebc823a02722c7e9913911bd4a683a59c50735",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -18672,6 +18797,120 @@
         "Kernels.MoECombine.NativeInputProof"
       ],
       "source_sha256": "4e7c6f5e2f37a3a89d283a2ec07fbb1706332de971012280c3e46c8f325758c8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeMemoryRegimeFrameProof",
+      "path": "Kernels/MoECombine/NativeMemoryRegimeFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeCompletionFrameProof"
+      ],
+      "source_sha256": "79435ec2fdf2b33fe8075465170b8303ae937fe009b02234c828a209cfd109b8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeNonvacuityFrameProof",
+      "path": "Kernels/MoECombine/NativeNonvacuityFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeWitnessPayloadFrameProof",
+        "Kernels.MoECombine.NativeWitnessOrderFrameProof",
+        "Common.Proof.Witness.IndependentWriterWitnessRules"
+      ],
+      "source_sha256": "6f5989f0ec95f1475485805a0482a63a10cb3fbb6c0416bedcdc6fe9577e3898",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeOutputWriteFrameProof",
+      "path": "Kernels/MoECombine/NativeOutputWriteFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeInputValueFrameProof"
+      ],
+      "source_sha256": "56ab4042a7d6f1170958ed6bb0b5806cec978a8fd9b1f964f51f50e69b5a8f4b",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativePrefixTickFrameProof",
+      "path": "Kernels/MoECombine/NativePrefixTickFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeRunFrameStates"
+      ],
+      "source_sha256": "ee0568795b2651e916f56c40f703b13e1306d0499e4ee8e5d623950d8cd62c87",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeRunFrameProof",
+      "path": "Kernels/MoECombine/NativeRunFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativePrefixTickFrameProof"
+      ],
+      "source_sha256": "18c61934ec40ffc24b327bc106924bdc28f48be53489d425b662454f0c9f094f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeRunFrameStates",
+      "path": "Kernels/MoECombine/NativeRunFrameStates.lean",
+      "imports": [
+        "Frontend.NativeExecutionFrameRules",
+        "Kernels.MoECombine.NonvacuityProof"
+      ],
+      "source_sha256": "7f1168a3ea03f393a5e3515a963c46a3d1c6f192a16a97cf9567423309dd0485",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeWitnessGraphFrameProof",
+      "path": "Kernels/MoECombine/NativeWitnessGraphFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeWitnessInventoryFrameProof"
+      ],
+      "source_sha256": "eac86a746b380483bb5d8fecc2ac9c85c258c680ec8e0a387bf54c9ee603306f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeWitnessInventoryFrameProof",
+      "path": "Kernels/MoECombine/NativeWitnessInventoryFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeCorrectnessFrameProof",
+        "Common.Proof.Witness.IndependentWriterWitnessRules"
+      ],
+      "source_sha256": "a72a850ba07e1ba1d4287ab1cb6925830ed1577b8aad0211b1f082a3a31a1a1a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeWitnessOrderFrameProof",
+      "path": "Kernels/MoECombine/NativeWitnessOrderFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeWitnessGraphFrameProof"
+      ],
+      "source_sha256": "56fed5639a884f7f17e26d4846208233c3ed73e37fda82e50026c89f964aecb2",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeWitnessOutputFrameProof",
+      "path": "Kernels/MoECombine/NativeWitnessOutputFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeWitnessGraphFrameProof"
+      ],
+      "source_sha256": "47f3eb7a7902b7b0fda72d508794739c47446c75f89754a8b2d44f28feb76487",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.MoECombine.NativeWitnessPayloadFrameProof",
+      "path": "Kernels/MoECombine/NativeWitnessPayloadFrameProof.lean",
+      "imports": [
+        "Kernels.MoECombine.NativeWitnessOutputFrameProof"
+      ],
+      "source_sha256": "a33e6555f37bad1dfe060e12dcfabcdfe2253fcb0517dbca4279e38e743b38a7",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

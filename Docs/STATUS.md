@@ -128,7 +128,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [TwoThreadAdd完整扩表证书](NATIVE_ALLOCATIONS.md#twothreadadd-的扩表完整证书)已从实际有限分配表和原生输入，保留整个初始化及原Pre，证明扩表统一Consistent/Complete下的全称原Post，并构造同一满足全部22项约束且Complete的候选。完整Observer域从实际检查结果生成，保留额外global字节和物理别名；原noMixed与读值来源均从实际程序推出。其他Kernel的任意扩表、通用重定位、驱动allocator和生命周期仍待完成；此项不提高完整模型/ISA/硬件认证等级。
 
-[SimpleMegakernel完整扩表证书](NATIVE_ALLOCATIONS.md#simplemegakernel-的扩表完整证书)已从实际检查通过的有限表和原生参数/counter字节，保持整个初始化并独立推出原Pre；任意Oracle/步数的RMW/分支/错误状态保持。真实扩表图使用原coherence/atomicity等法则推出ticket0/1、counter=2及原全称Post；逐字节rank/co和所有额外Observer读源支持同一个原全部22项/Consistent/Complete联合见证。未将counter当作单写者，未新增Pre或约束。任意兼容扩表证书现覆盖TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul和MoERouting，其余四个及通用重定位/驱动来源/生命周期仍待完成。
+[SimpleMegakernel完整扩表证书](NATIVE_ALLOCATIONS.md#simplemegakernel-的扩表完整证书)已从实际检查通过的有限表和原生参数/counter字节，保持整个初始化并独立推出原Pre；任意Oracle/步数的RMW/分支/错误状态保持。真实扩表图使用原coherence/atomicity等法则推出ticket0/1、counter=2及原全称Post；逐字节rank/co和所有额外Observer读源支持同一个原全部22项/Consistent/Complete联合见证。未将counter当作单写者，未新增Pre或约束。任意兼容扩表证书现覆盖TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting和MoECombine，其余三个及通用重定位/驱动来源/生命周期仍待完成。
 
 
 [异步基础排序独立对照](ASYNC_ORDERING.md)已从真实issue/data/commit/wait事件比较issue→data、同一cp.async内部read→write和full/read-only组完成条件；有限集合card与原List计数对任意图相等。一个single/stream统一见证处理全部事件对并保留原API/output-cut/WGMMA fence/base闭包；异步对象控制不因该分支得到issue→data边，字节cause不被闭包化。访问分解、其他同步/协议与完整ISA包含关系仍待审核；未修改运行/22项约束或新增局部测试/见证。
@@ -163,7 +163,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1985模块基线（提交 `51b0ea70`）从空项目缓存完整通过，实际退出码0：全部1985模块、39015项项目定理公理审计、24项前端源码回归及18项检查器/报告回归均通过。当前新增证明按受影响闭包与整项目公理审计验收，未将该基线冷运行冒记为新增证明的冷重放。运行语义、前端、原10 Kernel/Pre/Post、实际 MoE、共同22项约束及既有异步语义保持；完整模型和语义认证仍未完成。见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
-[Elementwise完整扩表证书](NATIVE_ALLOCATIONS.md#elementwise-的扩表完整证书) 已保留原 Pre/Post、N=0、任意合法兼容额外视图和完整实际 Observer 域。任意 Oracle/有限步数的完整运行对应、真实图上的 noMixed/输入未 taint、全称 Post、同候选全部22项 Consistent/Complete，以及独立实际初始化 Pre 实例已接入。扩表证书现覆盖六个 Kernel；原10 Kernel 与实际 MoE 组合证书仍使用同一公共模型。其余四个的扩表迁移和完整语义对应仍未完成。
+[Elementwise完整扩表证书](NATIVE_ALLOCATIONS.md#elementwise-的扩表完整证书) 已保留原 Pre/Post、N=0、任意合法兼容额外视图和完整实际 Observer 域。任意 Oracle/有限步数的完整运行对应、真实图上的 noMixed/输入未 taint、全称 Post、同候选全部22项 Consistent/Complete，以及独立实际初始化 Pre 实例已接入。扩表证书现覆盖七个 Kernel；原10 Kernel 与实际 MoE 组合证书仍使用同一公共模型。其余三个的扩表迁移和完整语义对应仍未完成。
 
 [MN-major生产者布局](WGMMA_CANONICAL_LAYOUT.md#mn-major物理生产者坐标交换) 已核对满swizzle行宽、MN在行内的实际TMA坐标交换、字节地址与WGMMA转置读取足迹，保留任意k/leading、真实in-bounds/OOB写入及独立Oracle；没有新增Pre、运行语义或异步程序。任意LBO/SBO及MN/K双外层的八行原子块现另由 [完整实际TMA块对应](WGMMA_CANONICAL_LAYOUT.md#mn-major任意-leadingstride-的双外层分块) 连接；部分行宽、其他生产者布局和独立硬件对应仍待审核。
 
@@ -175,10 +175,12 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
 
-Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting 六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
+Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting、MoECombine 七个；其余三个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
 
-MoERouting 已从任意原 Pre 完成兼容扩表下的全称路由 Post、同一候选全部22项 Consistent/Complete 联合非空洞性及独立原生初始化 Pre 构造。任意 Oracle/有限步数的完整状态、错误类型 fault、inactive 提前退出和 N=0 保持；两次实际 score 读取由原内存法则确定，真实 route store 经完成同步确定最终 Observer。完整域保留新 global 视图、参数物理别名、额外字节和输出尾部；九块 arena 缓冲区中未提供的字节保持任意初值。完整扩表证书现为六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 语义对应仍未完成。 证明流程与源码见 [NATIVE_ALLOCATIONS](NATIVE_ALLOCATIONS.md#moerouting-的扩表完整证书)。
+MoERouting 已从任意原 Pre 完成兼容扩表下的全称路由 Post、同一候选全部22项 Consistent/Complete 联合非空洞性及独立原生初始化 Pre 构造。任意 Oracle/有限步数的完整状态、错误类型 fault、inactive 提前退出和 N=0 保持；两次实际 score 读取由原内存法则确定，真实 route store 经完成同步确定最终 Observer。完整域保留新 global 视图、参数物理别名、额外字节和输出尾部；九块 arena 缓冲区中未提供的字节保持任意初值。完整扩表证书现为七个；其余三个、通用重定位、驱动来源、生命周期和完整论文/ISA 语义对应仍未完成。 证明流程与源码见 [NATIVE_ALLOCATIONS](NATIVE_ALLOCATIONS.md#moerouting-的扩表完整证书)。
 
 [实际源码 Load Buffering](../Tests/Execution/LoadBuffering/README.md) 已建立与论文省略 NTA 相符的完整候选边界：初值x=y=0、两次依赖读取均为1、写入复制实际读值，原22项 Consistent/Complete、全部11项 EnabledMemoryLaws、全局noMixed及程序读取未taint同时成立；同一图有po∪rf环，SC-per-location保持。结论不认证硬件会产生该结果或完整ISA允许性，不增加NTA、不改实际cause或原Kernel规约。完整模型仍未完成，当前源码检查见validation.json。
 
 [16位提升移位](INTEGER16.md#提升后移位的两种计数边界)新增每静态PC固定的名义16位/完整32位计数选择，接入同一evalScalar。独立逐位规范覆盖任意32位物理字、u32计数、左右移和符号填充；规范化输入的原名义结果对应已扩展到两种选择。大计数的真实统一run回归区分65534/32767/0，并保留退出和零查询。原Kernel Pre/PTX/Post、22项及异步语义保持；本项不认证全部机器选择或硬件包含，公共语义变更后的重验状态见validation.json。
+
+[MoECombine 完整扩表证书](NATIVE_ALLOCATIONS.md#moecombine-的扩表完整证书)已完成原 Pre 下全称加法 Post、同一完整候选的全部22项 Consistent/Complete 联合非空洞性及独立原生零输入 Pre。实际运行保持任意 Oracle、有限步数、错误类型 fault 与行列越界退出；完整新 Observer 域保留所有兼容视图、参数别名和未写输出尾部。九块 arena 未提供字节保持任意初值。现有完整扩表证书为七个；FlashAttention、HopperMatmulParam、MoEExperts 三个及通用重定位、驱动来源、生命周期、完整论文/ISA 语义对应仍待完成。

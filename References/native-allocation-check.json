@@ -17,7 +17,7 @@
     "Kernels/FlashAttention/NativeAllocationProof.lean",
     "Kernels/HopperMatmulParam/NativeAllocationProof.lean"
   ],
-  "checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
+  "checked_at_utc": "2026-12-12T12:05:08.549587+00:00",
   "scope": "Checked finite views and exact actual layout lookup for all10 existing independent Kernels plus actualMoE sequential entry. Nine actualhost/devicebyte entries,oneHopper originaltypeddescriptor/source entry;not10nativebyteABIs. Original universalPost,perPre SAMEcandidateConsistent+Complete and independentPreSAT retained. DynamicScalar/Ampere preserve K=0/emptyexceptions;Ampere arbitrary originalgrid,one768*warps sharedview perCTA and32bit shared-address checks. Flash preserves actualScale andconditional nonempty-key/emptybuffer guards. Hopper globalparameter alias+explicitparamview sameallocation3,fullwindowpadding and4624Bshared;sourceentry consumes originaltypedinitialschema,notopaquehostbyteencoding. Existingruntime,PTX,Pre/Post,22 andasync unchanged. Driver allocator/relocation/windowprovenance,lifetimes,arbitrarylargertableframing andHopper opaque descriptor encoding remainuncertified.",
   "conclusions": {
     "layout_correspondence": "PTX.Model.Source.nativeAllocationLayout_resolves_iff",
@@ -1516,7 +1516,7 @@
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
     "Tests/Frontend/NativeAllocations.lean": "531b9408d449c2947dc7a6467765d4d0ed34076b3dd76672001c1b815ef89b23"
   },
-  "current_source_check": "Current2228-module whole-project axiom Audit and complete source-exact dependency revalidation after public16-bit promotedshift extension. Static nominal16/fullphysical32 count choice,actualevalScalar,arbitraryphysicalword/u32count/bit/direction/signed spec,canonicalinput nominal-low result forboth choices,actualrun65534/32767/0 andexit/zeroquery checked. Alloriginal10KernelforallPost/SAME22jointnonvacuity/PreSAT,actualMoE andsixexpandednativecertificates revalidated;originalPTX/Pre/Post/22/allasyncprotocols preserved. Successful exacttransitive artifacts only,includingfresh affected phases;not old-runtime reuse. Current24Python/Lean source fixtures,applicationPythonchecks,18reporters and11sourcegates replayed.1985-moduleactualcold baseline retained;NOTcurrentfulltreecold. Fullmachine/compilerchoiceexhaustiveness,fullpaperISA/semanticfaithfulness stillunproved.",
+  "current_source_check": "Current2251-module whole-project axiom Audit;23 new MoECombine proof-only modules checked in exact-source affected closures;only successful exact transitive artifacts reused. OriginalPre/Post and arbitrary compatible allocation extensions/fullObserverdomain retained. All9arena views,unprovided bytes,native binary32 input initialization,N=0/H=0 preserved. Arbitrary Oracle/every finite count whole MachineState/fault/row-column-exit frame,actual physical/data/Observer provenance,derived noMixed/input untaint,original universal addition Post,SAME actual candidate all22 Consistent/Complete per-Pre joint nonvacuity and independent initialized native zero PreSAT PROVED. Expanded final certificates7;remaining3 open. No common runtime/frontend/original PTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS gates checked. Actual1985modulecold baseline,NOTcurrentcold. Full paper/ISA/semantic faithfulness incomplete.",
   "allocation_bridge_composition_count": 1,
   "ScalarMatmul_empty_buffer_exceptions_preserved": true,
   "ScalarMatmul_zero_K_preserved": true,
