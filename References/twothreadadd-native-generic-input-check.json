@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-12T08:22:44.646284+00:00",
+  "checked_at_utc": "2026-12-12T08:31:41.490181+00:00",
   "entry": "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
   "native_launch": "TwoThreadAdd.Unified.NativeGenericInput.generic_source_launch",
   "original_Pre_derived": true,
@@ -240,5 +240,5 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "current_source_check": "Current2149-module whole-project axiom Audit;49 new proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre,SAME actual enlarged Complete candidate/original22 witness,full enlarged Observer domain retained. Original noMixed and memory laws connected to actual copy input bytes,shared latest write and untaint,ldmatrix values,complete MMA inventory,sparse-generation alignment,source tile product,actual full accumulation and four matrix-product store payloads. Expanded Observer universal Post,SAME22 joint nonvacuity and independent expanded PreSAT remain OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates freshly checked. Actual1985-module cold rc0 remains baseline,NOTcurrent-tree cold. Full independent paper/ISA model certification incomplete."
+  "current_source_check": "Current2158-module whole-project axiom Audit;9 new actual output/Observer proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre,SAME actual full enlarged Complete candidate/original22 witness and full Observer domain retained. Actual noMixed/memory laws,copy/shared read/ldmatrix/MMA/full accumulation/store products are connected to actual C writer uniqueness,noRace/untaint and original Observer laws. Universal original Post for every compatible enlarged Consistent/Complete candidate is PROVED. SAME22 forallPre joint nonvacuity and independent expanded PreSAT OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates freshly checked. Actual1985-module cold rc0 remains baseline,NOTcurrent-tree cold. Full paper/ISA certification incomplete."
 }

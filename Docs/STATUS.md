@@ -175,8 +175,8 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
 
-[Ampere的兼容扩表执行保持](AMPERE_ALLOCATION_FRAME.md)已连接真实固定参数、实际K循环、原Pre下的copy访问、公共ldmatrix协议及真实供数行：任意实际Complete且满足同一CandidateConstraints见证的扩大候选，其所有运行步、同一Oracle/步数下的最终状态、原完成性和全部程序事件与原环境相同。扩大Observer域的全称Post和逐Pre联合非空洞性仍待接通；完整扩表证书仍为四个，其余六个未计为完成。原PTX/Pre/Post、22项约束和异步语义保持。
+[Ampere的兼容扩表执行保持](AMPERE_ALLOCATION_FRAME.md)已连接真实固定参数、实际K循环、原Pre下的copy访问、公共ldmatrix协议及真实供数行：任意实际Complete且满足同一CandidateConstraints见证的扩大候选，其所有运行步、同一Oracle/步数下的最终状态、原完成性和全部程序事件与原环境相同。扩大Observer域的全称Post已证明，逐Pre联合非空洞性仍待接通；完整扩表证书仍为四个，其余六个未计为完成。原PTX/Pre/Post、22项约束和异步语义保持。
 
-Ampere 的兼容扩表证明已连接全部实际写入到完整 Observer 域的完成因果关系，并证明每个实际 Observer 与图中其他事件的双向无竞争。原始矩阵积 Post 和逐 Pre 同候选联合非空洞性仍待接通；完整图 mixed-size guard 与原内存法则启用已证明；完整扩表最终证书仍为四个。见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
+Ampere 的兼容扩表证明已连接全部实际写入到完整 Observer 域的完成因果关系，并证明每个实际 Observer 与图中其他事件的双向无竞争。原始矩阵积 Post 已证明，逐 Pre 同候选联合非空洞性仍待接通；完整图 mixed-size guard 与原内存法则启用已证明；完整扩表最终证书仍为四个。见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
 
-Ampere 扩大图的每个实际 shared 写入已定位到原 K 迭代和 A/B copy；A16/B8 不重叠、同类重叠区间一致及真实 copy→commit→wait_group 0 已连接，保留原 asyncSlots。实际 shared 读来源、稀疏 barrier 代次、逐字节因果排序和完整图 noMixed 已接通；实际读取和矩阵积 store payload 已证明，最终 Observer 的数学 Post 与联合非空洞性仍待接通；这些来源/完成证明不增加完整扩表证书数量。
+Ampere 扩大图的每个实际 shared 写入已定位到原 K 迭代和 A/B copy；A16/B8 不重叠、同类重叠区间一致及真实 copy→commit→wait_group 0 已连接，保留原 asyncSlots。实际 shared 读来源、稀疏 barrier 代次、逐字节因果排序和完整图 noMixed 已接通；实际读取和矩阵积 store payload 已证明，最终 Observer 的数学 Post 已证明，联合非空洞性仍待接通；这些来源/完成证明不增加完整扩表证书数量。

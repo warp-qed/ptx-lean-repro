@@ -1805,9 +1805,18 @@
         "Kernels.AmpereTiledMatmul.NativeSharedWriteRaceExclusionFrameProof",
         "Kernels.AmpereTiledMatmul.NativeSliceCopyClassesFrameProof",
         "Kernels.AmpereTiledMatmul.NativeSliceCopyDataFrameProof",
-        "Kernels.AmpereTiledMatmul.NativeSliceCopyWriteValueFrameProof"
+        "Kernels.AmpereTiledMatmul.NativeSliceCopyWriteValueFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeActualOutputStoreEventFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeCorrectnessFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeGlobalStoreClassificationFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeGlobalStoreProductDataFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeOutputByteUniquenessFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeOutputCellByteFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeOutputObserverValueFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeOutputPrefixFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeOutputUntaintedFrameProof"
       ],
-      "source_sha256": "a45f03fc4c5f4785a09cf061134aeac7f878c1fedd4b605d09c5ade83180caab",
+      "source_sha256": "4c50312d2f8f3552d4fd50d18dbe8b48c9a2636f2c277ee7da86f0e5c2346999",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -8212,6 +8221,17 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeActualOutputStoreEventFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeActualOutputStoreEventFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputPrefixFrameProof",
+        "Kernels.AmpereTiledMatmul.OutputOwnerUniquenessProof"
+      ],
+      "source_sha256": "befafb5c6d460444fe085c0179f33842eb463e85f423d7dd8941984e2086e2ba",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeActualSliceInputBytesFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeActualSliceInputBytesFrameProof.lean",
       "imports": [
@@ -8548,6 +8568,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeCorrectnessFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputCellByteFrameProof"
+      ],
+      "source_sha256": "ad6963ae02a6e9327b72990037fc61154bbfd9a92cd709ff61c6729aec8f1d36",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeCurrentSliceReadValueFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeCurrentSliceReadValueFrameProof.lean",
       "imports": [
@@ -8603,6 +8633,28 @@
         "Kernels.AmpereTiledMatmul.GlobalRaceUniformityProof"
       ],
       "source_sha256": "7651ddb832f5b5b18054c68139c5b241b7d3ed7a107dcceef2a8a9c86d364d04",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeGlobalStoreClassificationFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeGlobalStoreClassificationFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeActualOutputStoreEventFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeGlobalWriteShapeFrameProof",
+        "Kernels.AmpereTiledMatmul.GlobalWriteUniformityProof"
+      ],
+      "source_sha256": "cbb22a2d479192030f791507e92533b31e8a7f5ce6aff7a82da3ea470318e8ca",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeGlobalStoreProductDataFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeGlobalStoreProductDataFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGlobalStoreClassificationFrameProof"
+      ],
+      "source_sha256": "69974ea116968f85ac967c440f779faaf060316685a2ca897d45e8fbbd345ca8",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -9096,6 +9148,26 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeOutputByteUniquenessFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOutputByteUniquenessFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGlobalStoreProductDataFrameProof"
+      ],
+      "source_sha256": "01131346088bebd404fd0664a2e949e0294f4ef8b74cd47fa1d5c95d291b0399",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeOutputCellByteFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOutputCellByteFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputObserverValueFrameProof"
+      ],
+      "source_sha256": "5f728f7a3e3a0fe8679844005816071f6db13e884276ef362404804646d9d5e0",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeOutputEntryRegisterFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeOutputEntryRegisterFrameProof.lean",
       "imports": [
@@ -9120,6 +9192,27 @@
         "Kernels.AmpereTiledMatmul.KLoopOutputControlProof"
       ],
       "source_sha256": "627c25485d01bf984c3f424e237e66a225e0afb07ea937b3d7032991ce6bd5db",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeOutputObserverValueFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOutputObserverValueFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputUntaintedFrameProof",
+        "Kernels.AmpereTiledMatmul.OutputOwnerCoverageProof"
+      ],
+      "source_sha256": "9322e8478f044a6357bcf08094d66f7d04a71988de904aa887502da8c21dccf8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeOutputPrefixFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOutputPrefixFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputProductValueFrameProof"
+      ],
+      "source_sha256": "f4f437f305e9b631c9ee61b725799237578e67af3c305d40f86ecfb805e1c047",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -9154,6 +9247,17 @@
         "Kernels.AmpereTiledMatmul.WitnessStoreRetProof"
       ],
       "source_sha256": "3ebb0306b8f8ff4ea3980ac5608bf48837c3a179bca4ab6066ec013db743262a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeOutputUntaintedFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOutputUntaintedFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputByteUniquenessFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeObserverCompletionFrameProof"
+      ],
+      "source_sha256": "dbceb480a09c3eaa04b512d5bd772d037f308e220c90afc8d3df0d9243cefbe6",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

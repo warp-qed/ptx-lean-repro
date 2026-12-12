@@ -1,6 +1,6 @@
 # Ampere：兼容分配扩展中的实际执行、内存法则与矩阵积写入
 
-AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；同一完整图的 mixed-size guard 与原内存法则启用也已证明。实际 copy 读取/写入的输入字节、同迭代 shared 读值、ldmatrix 元素和 MMA 片段均已从同一完整扩大图推出。稀疏 MMA 代次按真实全事件清单对齐，进而证明逐轮乘加、完整 K 累加和四条真实 store 的矩阵积 payload；普通数据与集体答案仍由实际 Oracle 提供。最终 Observer 的全称 Post、该扩大域中同候选全部22项联合非空洞性和独立扩表 Pre 实例仍待闭合。
+AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；同一完整图的 mixed-size guard 与原内存法则启用也已证明。实际 copy 读取/写入的输入字节、同迭代 shared 读值、ldmatrix 元素和 MMA 片段均已从同一完整扩大图推出。稀疏 MMA 代次按真实全事件清单对齐，进而证明逐轮乘加、完整 K 累加和四条真实 store 的矩阵积 payload；普通数据与集体答案仍由实际 Oracle 提供。最终 Observer 的原矩阵积全称 Post 也已证明。该扩大域中同候选全部22项联合非空洞性和独立扩表 Pre 实例仍待闭合。
 
 ## 为什么不能直接对任意 Oracle 比较运行
 
@@ -63,7 +63,7 @@ Pre(p, I, A, B)
 
 [NativeCopyCompletionEventFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyCompletionEventFrameProof.lean) 保留几何、指令及地址窗口准入检查，通过公共实际前缀单调性定位真实 issue/effect、commit 和 wait。[NativeCopyCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyCompletionFrameProof.lean) 与 [NativeSliceCopyCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeSliceCopyCompletionFrameProof.lean) 将任意实际迭代的两个 copy 写连接到同图中的真实 wait_group 0；原 asyncSlots 唯一性再识别任意已分类写入与该真实完成效果。
 
-这些来源及完成边已用于下述 copy/ldmatrix 排序和完整图 noMixedSizeRace 证明。原内存法则已由原保护条件启用，未新增公理；最终数值 Post 和逐 Pre 联合非空洞性仍待完成。
+这些来源及完成边已用于下述 copy/ldmatrix 排序和完整图 noMixedSizeRace 证明。原内存法则已由原保护条件启用，未新增公理；最终数值 Post 已由下述实际输出链推出；逐 Pre 联合非空洞性仍待完成。
 
 ## 完整图 mixed-size guard 与原内存法则
 
@@ -84,7 +84,7 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
   ⇒ EnabledMemoryLaws(g.po, w.cause e)     where g = w.graph e
 ```
 
-这保留同一真实候选、同一见证、全部原保护条件和完整 Observer 域。它不等于已证明矩阵积 Post，也没有构造非空洞性见证；这些仍是后续义务。
+这保留同一真实候选、同一见证、全部原保护条件和完整 Observer 域。这一步本身不提供数值 Post；下文继续从实际读写推导最终 Post，联合非空洞性仍需独立构造。
 
 ## 从实际读取到矩阵积写入
 
@@ -107,7 +107,24 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
 
 `NativeFrame.MmaLink` 和 `NativeFrame.AccumulationHistory` 仅记录公共执行的真实状态、事件及同一见证的匹配关系，未添加第二套解释器。原布局的数据构造证据只在完整状态对应及原访问覆盖已经证明后复用；没有假设辅助候选 Consistent。数值结论使用论文的精确实数抽象，不是 binary16/binary32 舍入误差证明。
 
-真实 store 的值已经确定，仍需证明完整扩大图中的 C 字节写者唯一、未 taint，并以原 Observer 法则推出最终 Post；另需构造覆盖额外 global 视图及物理别名的同候选联合非空洞性见证。
+## 最终 Observer 的全称 Post
+
+1. `NativeOutputPrefixFrameProof` 给出全部四条 store 和后续 ret 前缀的真实运行状态及动态时钟。`NativeActualOutputStoreEventFrameProof` 将已证明矩阵积 payload 的真实 store 定位到同一扩大图。
+2. `NativeGlobalStoreClassificationFrameProof` 和 `NativeGlobalStoreProductDataFrameProof` 分类任意真实全局写入，并恢复其公共访问构造器及矩阵积字节。
+3. `NativeOutputByteUniquenessFrameProof` 由原 tile/lane/寄存器所有者映射、真实物理字节覆盖及原 unique-program-point 规则证明：C 的任意两个字节写者必为同一真实 store，值也唯一。这里没有增加唯一写入或无竞争 Pre。
+4. `NativeOutputUntaintedFrameProof` 保留实际全图冲突与原 taint 定义；程序不读 C，真实 Observer 受完成同步排序，实际 C 写入因而没有数据竞争，C 字节未 taint。
+5. `NativeOutputObserverValueFrameProof` 使用原来源、值一致、coherence 和 cause 法则确定真实 Observer 的读值；`NativeOutputCellByteFrameProof` 覆盖每个输出矩阵单元的全部四个字节。
+6. [NativeCorrectnessFrameProof](../Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean) 最终证明：
+
+```text
+∀ p profile I A B larger extension e,
+  Pre p I A B → NativeMemoryExtends (memory p) larger
+  → Consistent e → Complete e → Post p A B (observe e)
+```
+
+实际 Lean 声明以源码的依赖类型为准：`e` 是 `extendedKernel p profile I larger` 的候选，`extension` 是兼容扩表证据。定理量化完整实际 Observer 域，保留任意合法额外 global 视图及物理别名。这个全称结论不构造扩大图中的完整候选，联合非空洞性仍是独立义务。
+
+
 
 ## 文件与依赖
 
@@ -130,6 +147,6 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
 
 ## 尚未闭合的证书
 
-上述结论没有证明扩大 Observer 域下的最终 Post，也没有构造该域中满足全部22项约束的同一完整候选。程序事件相同不等于完整观察图相同；不得从状态迁移直接断言扩大图的 Consistent 已经迁移。
+扩大 Observer 域下的最终原 Post 已证明，但尚未构造该域中满足全部22项约束的同一完整候选。程序事件相同不等于完整观察图相同；不得从状态迁移或全称 Post 直接断言扩大图的联合非空洞性。
 
-后续要保留实际扩大分配表生成的完整 Observer 域，将已证明的真实矩阵积写入连接到最终观察值与同一约束见证，并给出原 Pre 下的全称 Post、逐 Pre 联合非空洞性及独立 Pre 实例。完整扩表证书目前仍为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul 四个；Ampere 尚未计入第五个。完整论文模型、ISA 整体包含关系及真实驱动分配来源仍未认证。
+后续要保留实际扩大分配表生成的完整 Observer 域，从实际已检查的扩大分配表、原输入和完整 Observer 域构造同一满足全部22项约束的实际 Complete 候选，补齐逐 Pre 联合非空洞性及独立扩表 Pre 实例。完整扩表证书目前仍为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul 四个；Ampere 尚未计入第五个。完整论文模型、ISA 整体包含关系及真实驱动分配来源仍未认证。

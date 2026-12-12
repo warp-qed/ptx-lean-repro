@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T08:22:44.646284+00:00",
-  "scope": "Current2149-module whole-project axiom Audit;49 new proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre,SAME actual enlarged Complete candidate/original22 witness,full enlarged Observer domain retained. Original noMixed and memory laws connected to actual copy input bytes,shared latest write and untaint,ldmatrix values,complete MMA inventory,sparse-generation alignment,source tile product,actual full accumulation and four matrix-product store payloads. Expanded Observer universal Post,SAME22 joint nonvacuity and independent expanded PreSAT remain OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates freshly checked. Actual1985-module cold rc0 remains baseline,NOTcurrent-tree cold. Full independent paper/ISA model certification incomplete.",
+  "checked_at_utc": "2026-12-12T08:31:41.490181+00:00",
+  "scope": "Current2158-module whole-project axiom Audit;9 new actual output/Observer proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre,SAME actual full enlarged Complete candidate/original22 witness and full Observer domain retained. Actual noMixed/memory laws,copy/shared read/ldmatrix/MMA/full accumulation/store products are connected to actual C writer uniqueness,noRace/untaint and original Observer laws. Universal original Post for every compatible enlarged Consistent/Complete candidate is PROVED. SAME22 forallPre joint nonvacuity and independent expanded PreSAT OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates freshly checked. Actual1985-module cold rc0 remains baseline,NOTcurrent-tree cold. Full paper/ISA certification incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 2149,
-    "project_theorems_axiom_audited": 40015,
+    "project_modules": 2158,
+    "project_theorems_axiom_audited": 40049,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,9 +18,10 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
+      "Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 2148,
+    "verified_exact_source_modules_reused": 2156,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -104,7 +105,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "3fefc1ea2f19e7a0200ebc01aa2c2cb20b4d0fbb117d9bd862975c63a0bde477",
-    "Audit.lean": "a45f03fc4c5f4785a09cf061134aeac7f878c1fedd4b605d09c5ade83180caab",
+    "Audit.lean": "4c50312d2f8f3552d4fd50d18dbe8b48c9a2636f2c277ee7da86f0e5c2346999",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -950,6 +951,7 @@
     "Kernels/AmpereTiledMatmul/KLoopOutputControlProof.lean": "925e5c94662f6d119ffe8fcba9ff98a2b7f97dae81f8ec4b197933fb39afac8a",
     "Kernels/AmpereTiledMatmul/MatrixReadExecutionProof.lean": "b205ced0e0a6caecd76ab17d47310ae1d30595f88b95af6ace11fb1d2bc1e355",
     "Kernels/AmpereTiledMatmul/NativeActualMatrixReverseFrameProof.lean": "78cbdb72848bf1332f9114bb6bc2c54f73fba842bb29f8d620b968807f59d1d5",
+    "Kernels/AmpereTiledMatmul/NativeOutputCellByteFrameProof.lean": "5f728f7a3e3a0fe8679844005816071f6db13e884276ef362404804646d9d5e0",
     "Kernels/AmpereTiledMatmul/GraphCopyPositionProof.lean": "1baeee6c57da399bbce7db79ea233b2ffc7883cdcbc05b91f756e1e745ec6aaf",
     "Kernels/AmpereTiledMatmul/WitnessCopyProducerProof.lean": "f0ef2d330e324097d1156fa6a95049b527a42656f2e739d1f2b4eec37313b9ab",
     "Kernels/AmpereTiledMatmul/WitnessCopyDataForwardProof.lean": "63d19f75416e62a664ddc069b184bb5c9a7bde38e09dc1e0f546e8ead1556963",
@@ -1040,6 +1042,7 @@
     "Kernels/AmpereTiledMatmul/SharedWriteUniformityProof.lean": "bbc3f6726f1f309f9020882ca731ed3a26059fe6f59e2ffa3dc28963e88b9445",
     "Kernels/AmpereTiledMatmul/NativeMmaInputValueFrameProof.lean": "d2dacd33f47c601b95643730b873ad55d30dd64a8bc129874426707c6f430c35",
     "Kernels/AmpereTiledMatmul/WitnessLdGenerationProof.lean": "1fc8d7465535407f86daa0d27f26646e47bd8bd7620a8c1daa26c2247562f0ce",
+    "Kernels/AmpereTiledMatmul/NativeOutputPrefixFrameProof.lean": "f4f437f305e9b631c9ee61b725799237578e67af3c305d40f86ecfb805e1c047",
     "Kernels/AmpereTiledMatmul/NativeGlobalWriteShapeFrameProof.lean": "181d01945d559b106289a97d910b68d68790fb31b70529aea5d1b88226974560",
     "Kernels/AmpereTiledMatmul/Ptx.lean": "63c3c6984a230259ec36d2019eb23c2a2aa213f190dfa43ef5e13739a29b12df",
     "Kernels/AmpereTiledMatmul/NativeActualCopyReverseFrameProof.lean": "b5647ecc7c819536aaf6673a00ceccc0eaf4b7c8d6c08240a51d476febefd281",
@@ -1068,6 +1071,7 @@
     "Kernels/AmpereTiledMatmul/MmaPrefixInventoryProof.lean": "e58f5f2c6f947c45d3a5986894111b222bb5e41f3e1ff100d4ba32d99a556e21",
     "Kernels/AmpereTiledMatmul/NativeClassifiedCopyValueFrameProof.lean": "5fa0071012e01e29f3fd2a2ebb761ed6c171fdaf258fb86fe6a0c61d5950e2ce",
     "Kernels/AmpereTiledMatmul/SourceLaunchProof.lean": "a05d71f9d22e894a6dd3f103c31a4bfea6e0a744561ab5d27fa2d5c502b6c67b",
+    "Kernels/AmpereTiledMatmul/NativeOutputObserverValueFrameProof.lean": "9322e8478f044a6357bcf08094d66f7d04a71988de904aa887502da8c21dccf8",
     "Kernels/AmpereTiledMatmul/LoopCopyProof.lean": "a38560a7b4b4a2693f4a03df8fa488feee38360bb9717d434ea5b62ae6451ad1",
     "Kernels/AmpereTiledMatmul/SharedReadHistoryClassificationProof.lean": "0562631cca76a5bdd739103bf95c30001b7c0d6e01914d60fdb4996004612466",
     "Kernels/AmpereTiledMatmul/WitnessOutputAllBytesProof.lean": "9abdc727106b35c4f42f4a15df9130ce485b93348edde3189ca261b718aeaf96",
@@ -1160,6 +1164,7 @@
     "Kernels/AmpereTiledMatmul/LoopControlProof.lean": "b1bfaf71ec0a3cf5a397c828d80b31a7ab6bd01bed1b3724009cd4ca35813631",
     "Kernels/AmpereTiledMatmul/WitnessMmaUniquenessProof.lean": "a0a90b61a93d6c3f0532e7b51b518d9a4d4a98e0a11b863171c39cbd95afaaa1",
     "Kernels/AmpereTiledMatmul/ComponentBCopyByteProof.lean": "f5930ea863835ed0ee657c3cab7ed6e706d5ebf26fa867100f30e36e282cc3e2",
+    "Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean": "ad6963ae02a6e9327b72990037fc61154bbfd9a92cd709ff61c6729aec8f1d36",
     "Kernels/AmpereTiledMatmul/WitnessMmaSliceProjectionProof.lean": "1347fb565edabac6e0762691ded3b03f68e699d94181325081e60ac2666fee53",
     "Kernels/AmpereTiledMatmul/DirectionalSharedOrderingProof.lean": "cab8b08c5489f7a17d4b565951bd1b278db002ee5a060d97ec17322ef87a1217",
     "Kernels/AmpereTiledMatmul/NativeComponentAInputValueFrameProof.lean": "98eabfd0769ca0cadbd6a4729212f4bb1180c577fff1e210659834aec6b5c411",
@@ -1190,6 +1195,7 @@
     "Kernels/AmpereTiledMatmul/WitnessOutputTraceProof.lean": "26ca858d8780904eb3f0409d7b030e87cea4fc6c0571201fddafad78b4bd324a",
     "Kernels/AmpereTiledMatmul/MatrixAComponentAddressProof.lean": "61753b18156df67b09d573ca1006ba5c72b06627fc5db3f6250705d75163f8dc",
     "Kernels/AmpereTiledMatmul/NativeSharedUntaintedFrameProof.lean": "d6033b8ceebde02eeecd4ddc82a6c420291847d51c520652f8ccbf3fe3392cf7",
+    "Kernels/AmpereTiledMatmul/NativeOutputByteUniquenessFrameProof.lean": "01131346088bebd404fd0664a2e949e0294f4ef8b74cd47fa1d5c95d291b0399",
     "Kernels/AmpereTiledMatmul/GeometryProof.lean": "4705cb1d317518717e58edd76b9c4b1f38015a0fab9d564470b083248c2ea360",
     "Kernels/AmpereTiledMatmul/PartialProductProof.lean": "bdba277b2e3991e085fc37cc29103a89347b0a0f1e04f578ebc344d1257ebc38",
     "Kernels/AmpereTiledMatmul/NativeAllocationProof.lean": "19970f74db25781ae81c972a25906cc4c48bf9f21fdf6abdaf83525dc9098a74",
@@ -1261,6 +1267,7 @@
     "Kernels/AmpereTiledMatmul/GraphMatrixRowProof.lean": "f89442d207f357efc6102a71585dbec2226fa0cd58d00ec3eb83d3b146477bc8",
     "Kernels/AmpereTiledMatmul/WitnessBarrierGenerationProof.lean": "918f9e77f081f187f1ed1a7354b0ed9c28ceb96dc7db75471d76a8ae8ae9a138",
     "Kernels/AmpereTiledMatmul/SharedCopyLayoutProof.lean": "e6f084da89a36cb9c42129f7d55499919935519dbfebec4b278d9c2ca00ceadf",
+    "Kernels/AmpereTiledMatmul/NativeGlobalStoreClassificationFrameProof.lean": "cbb22a2d479192030f791507e92533b31e8a7f5ce6aff7a82da3ea470318e8ca",
     "Kernels/AmpereTiledMatmul/WitnessProxyRankProof.lean": "3181ce103a82aabca1d55ef40c3629dc8f638bcffcbc6b6c759ba82a9ef1f4db",
     "Kernels/AmpereTiledMatmul/ActualSliceInputBytesProof.lean": "58ed3c1fe1d91ad3e82dd67af63877fda154ec72768b345f5df7b07b35139c14",
     "Kernels/AmpereTiledMatmul/NativeDirectionalSharedOrderingFrameProof.lean": "bcb5f4a4f703a180e5918ed41e0d48a2023045e98ed7b1751b657873b4c334bb",
@@ -1273,13 +1280,16 @@
     "Kernels/AmpereTiledMatmul/CopyIdentityCompletionProof.lean": "30876973d09cc8e6c73ae149c06d21ec16ccf467429b0d82ec766b66a4f24da5",
     "Kernels/AmpereTiledMatmul/WitnessSharedByteForwardProof.lean": "b2e754e7f5752393a3079a15e243244521414edb0a17ab85c1e379a90ee51100",
     "Kernels/AmpereTiledMatmul/WitnessPublicationProof.lean": "1d0d384b9ddc5c013eee237a3da3dd407ca79d8ed4498cb9918bc5bfccff60a3",
+    "Kernels/AmpereTiledMatmul/NativeActualOutputStoreEventFrameProof.lean": "befafb5c6d460444fe085c0179f33842eb463e85f423d7dd8941984e2086e2ba",
     "Kernels/AmpereTiledMatmul/SharedCopyByteResolutionProof.lean": "cce6aba93067479a42ce2f263c4a418870bc1aab7438b8640cca794b1b22902d",
     "Kernels/AmpereTiledMatmul/SliceCopyCompletionProof.lean": "834fef189e80b5c0512d23399450dc7b3c9fcbcf7e6ace8fe1b79528b0fa1251",
     "Kernels/AmpereTiledMatmul/WitnessBarrierFinalProof.lean": "305324f40d2a4c5f946c800e439976dba509536cddecabbb5d4d6a0e603f6643",
     "Kernels/AmpereTiledMatmul/SharedPhysicalAddressProof.lean": "33ae0918e68a0a4898cea54b08e2d03251ffb2d9ad69cb28fe34db868abffab5",
+    "Kernels/AmpereTiledMatmul/NativeOutputUntaintedFrameProof.lean": "dbceb480a09c3eaa04b512d5bd772d037f308e220c90afc8d3df0d9243cefbe6",
     "Kernels/AmpereTiledMatmul/WitnessOutputCoverageProof.lean": "29ba49a051fde4d8830191959c1ba59de778238de4f589efb75c0672174b0bc8",
     "Kernels/AmpereTiledMatmul/SharedAccessOrderingProof.lean": "2a8eb183c25d8a52f41b2f0c81cbb1a4ddea591ac3eb0d6baa7b50258ca15823",
     "Kernels/AmpereTiledMatmul/NativeSliceCopyWriteValueFrameProof.lean": "b19c622c14bdc5bee66ca318a0026e7e3d6a3b7882664970a3c6b3bf2895330d",
+    "Kernels/AmpereTiledMatmul/NativeGlobalStoreProductDataFrameProof.lean": "69974ea116968f85ac967c440f779faaf060316685a2ca897d45e8fbbd345ca8",
     "Kernels/AmpereTiledMatmul/WitnessWriteFinalProof.lean": "0fc050cf0dcd167f8230734cc9dd6aaf3770e4116ed1c24385df9a9e15889118",
     "Kernels/AmpereTiledMatmul/GlobalStoreProductDataProof.lean": "c51851acea3f595c50e26f512b7292e6698ff3832621a686e4382c139e6d92cc",
     "Kernels/AmpereTiledMatmul/NativeMatrixProof.lean": "8b89eeb5426e922a05c960aab4bd0575f10f86098a4ba37c16ce2bb545d8a9f8",
@@ -2283,7 +2293,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "e67462fe660a4d9f7d724bc2e2745c165aaa284140b18b500c914cd0b2fccf4d",
+    "References/cold-workflow-evidence.json": "38d82ed45dae7c11c74fe64117d76b6a071263a7c6da774a91df5443fec41c29",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2300,7 +2310,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T08:22:44.646284+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T08:31:41.490181+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2703,7 +2713,7 @@
     "current_added_proof_leaves_cold_replayed": false,
     "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "44e03cbe17c4ca59d86f0f68bfa538818c943f19106162c17526d1fc9685b476",
+  "check_log_sha256": "3d653cc9d8b8851579020106bcab0830606b5e7e31df205715a4b73a335c9345",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2891,7 +2901,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_development_scope": "Complete paper/ISA correspondence,required forms,access decomposition,native opaque descriptors and allocation lifetimes,remaining6 expanded final certificates. Ampere actual input/copy/shared read/ldmatrix/MMA and full accumulation/store product values proved;next final Observer Post and SAME22 joint nonvacuity/expanded PreSAT.",
+  "current_development_scope": "Complete paper/ISA correspondence,required forms,access decomposition,native opaque descriptors and allocation lifetimes,remaining6 expanded final certificates. Ampere expanded Observer universal original Post PROVED from originalPre and full actual Consistent/Complete. Next SAME22 forallPre joint nonvacuity and independent expanded PreSAT,including actual extra global/shared aliases.",
   "source_fixture_check": {
     "baseline_public_entry_Lean_Python_fixtures": 24,
     "current_Lean_Python_fixture_suite_replayed": false,
@@ -3591,11 +3601,10 @@
   "ampere_native_execution_frame": {
     "checked": true,
     "entries": [
-      "Kernels/AmpereTiledMatmul/NativeOutputProductValueFrameProof.lean",
-      "Kernels/AmpereTiledMatmul/NativeNoMixedFrameProof.lean",
+      "Kernels/AmpereTiledMatmul/NativeCorrectnessFrameProof.lean",
       "Kernels/AmpereTiledMatmul/NativeAllocationFrameProof.lean"
     ],
-    "scope": "Original Pre and arbitrary compatible allocation extension; SAME actual Complete candidate/original22 witness and full enlarged Observer domain. Whole-state/program-event frame, original completion, full noMixed guard and original memory laws; actual input/copy/shared-read bytes, ldmatrix real values, full MMA inventory and sparse-generation alignment, same-source tile products, actual accumulation history and four actual matrix-product store payloads PROVED. Expanded Observer universal Post and SAME22 joint nonvacuity/independent expanded PreSAT remain OPEN; expanded final certificates remain4. No assumed oldConsistent/expectedOracle/extraPre/noMixed/untaint, no Observer removal, no runtime/PTX/Pre/Post/22/async change, no full-model/ISA certification.",
+    "scope": "Original Pre,arbitrary compatible allocation extension,SAME actual Complete candidate/original22 witness and full enlarged Observer domain: actual full noMixed/memory laws,copy/shared read bytes,ldmatrix values,MMA alignment/product,actual accumulation and matrix-product stores;actual C writer uniqueness,noRace/untaint and original Observer laws PROVE universal original Post. SAME22 forallPre joint nonvacuity and independent expanded PreSAT remain OPEN;expanded final certificates remain4. No oldConsistent assumption,expectedOracle,extraPre,guard weakening,Observer removal,runtime/PTX/Pre/Post/22/async change or full-model/ISA certification.",
     "conclusions": {
       "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
       "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
@@ -3621,11 +3630,15 @@
       "actual_ldmatrix_values": "AmpereTiledMatmul.NativeFrame.consistent_actual_slice_matrix_values",
       "actual_MMA_result": "AmpereTiledMatmul.NativeFrame.actual_source_mma_result",
       "actual_full_accumulation": "AmpereTiledMatmul.NativeFrame.accumulation_history_full_product",
-      "actual_output_product_payloads": "AmpereTiledMatmul.NativeFrame.actual_output_products"
+      "actual_output_product_payloads": "AmpereTiledMatmul.NativeFrame.actual_output_products",
+      "actual_C_write_uniqueness": "AmpereTiledMatmul.NativeFrame.C_byte_writers_unique",
+      "actual_C_untainted": "AmpereTiledMatmul.NativeFrame.C_byte_untainted",
+      "actual_Observer_value": "AmpereTiledMatmul.NativeFrame.C_observer_value_from_actual_write",
+      "expanded_universal_original_Post": "AmpereTiledMatmul.NativeFrame.original_pre_correct"
     },
     "same_original_candidate_constraints_witness": true,
     "all_oracle_unconditional_run_equality_claimed": false,
-    "expanded_observer_universal_Post_certified": false,
+    "expanded_observer_universal_Post_certified": true,
     "expanded_observer_joint_nonvacuity_certified": false,
     "expanded_certificate_Kernel_count": 4,
     "runtime_or_original_kernel_contract_changed": false,
@@ -3636,7 +3649,7 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "checked_at_utc": "2026-12-12T08:22:44.646284+00:00",
+    "checked_at_utc": "2026-12-12T08:31:41.490181+00:00",
     "actual_enlarged_observer_completion_proved": true,
     "actual_enlarged_observer_no_race_proved": true,
     "enlarged_whole_graph_no_mixed_guard_proved": true,
@@ -3653,6 +3666,8 @@
     "actual_ldmatrix_values_certified": true,
     "actual_mma_group_alignment_certified": true,
     "actual_matrix_product_store_payloads_certified": true,
+    "actual_C_byte_writers_unique_certified": true,
+    "actual_C_byte_untainted_certified": true,
     "source_record": "References/ampere-native-execution-frame-check.json"
   }
 }

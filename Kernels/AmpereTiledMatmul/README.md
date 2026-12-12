@@ -23,7 +23,7 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | `NativePrefix*` / `NativeEntry*` / `NativeGuard*` / `NativeLoopTail*` / `NativeLowRegister*` | 原入口和实际循环的控制/寄存器保持；只使用原Pre，不指定预期Oracle。 |
 | `NativeMatrixRow*` / `NativeSharedFootprint*` / `NativeCompleteRow*` / `NativeGraphMatrixRow*` / `NativeMatrixSupplier*` / `NativeMatrixCoverage*` / `NativeMatrixDataCoverage*` | 全路径实际ldmatrix记录、公共协议选中的真实供数lane及原shared分配的逐字节覆盖。 |
 | `NativeCopyAccess*` / `NativeActualCopyReverse*` / `NativeActualMatrixReverse*` | 实际copy/矩阵答案及完整下一状态迁回原布局；不替换payload或削弱协议。 |
-| `NativeOpcode*` / `NativeForwardRun*` / `NativeIteration*` / `NativeHistory*` / `NativeOutput*` / [NativeCompletedRunFrameProof.lean](NativeCompletedRunFrameProof.lean) / [NativeCandidateFrameProof.lean](NativeCandidateFrameProof.lean) | 连接任意实际完成且满足公共约束的扩大候选与原始运行、相同步数的Complete及全部程序事件。扩大Observer域的Post/联合非空洞性仍待完成；详见[证明范围](../../Docs/AMPERE_ALLOCATION_FRAME.md)。 |
+| `NativeOpcode*` / `NativeForwardRun*` / `NativeIteration*` / `NativeHistory*` / `NativeOutput*` / [NativeCompletedRunFrameProof.lean](NativeCompletedRunFrameProof.lean) / [NativeCandidateFrameProof.lean](NativeCandidateFrameProof.lean) | 连接任意实际完成且满足公共约束的扩大候选与原始运行、相同步数的Complete及全部程序事件。扩大Observer域的Post已证明，联合非空洞性仍待完成；详见[证明范围](../../Docs/AMPERE_ALLOCATION_FRAME.md)。 |
 | [NativeGraphPhysicalFrameProof.lean](NativeGraphPhysicalFrameProof.lean)、[NativeOriginalObservedFrameProof.lean](NativeOriginalObservedFrameProof.lean) | 原物理覆盖、相同实际 Oracle/步数的辅助候选完成性；不假设旧图一致。 |
 | `NativeGlobalWriteLoopFrameProof` / `NativeOutputSourceFrameProof` / [NativeGraphGlobalWriteSourceProof.lean](NativeGraphGlobalWriteSourceProof.lean) | 实际全局写入到四条输出 store 及真实退出事件的来源追踪。 |
 | [WriteOriginProof.lean](WriteOriginProof.lean)、[NativeObserverCompletionFrameProof.lean](NativeObserverCompletionFrameProof.lean) | 非全局写入的真实异步身份；完整扩展 Observer 域的完成因果关系及双向无竞争，不预设输出值。 |
@@ -44,7 +44,7 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 
 `NativeSharedReadHistoryFrameProof`、`NativeSharedReadCompleteFrameProof`、`NativeGraphSharedReadSourceProof` 给出完整实际 shared 读来源。`NativeBarrierHistoryFrameProof`、`NativeBarrierCompleteFrameProof`、`NativeBarrierInventoryFrameProof`、`NativeBarrierPairFrameProof` 覆盖全部真实到达/返回；`NativeBarrierGenerationListFrameProof`、`NativeBarrierGenerationAlignmentFrameProof`、`NativeSliceBarrierFrameProof` 保留稀疏代次、退出豁免及原匹配约束。
 
-`NativeSharedPublicationFrameProof`、`NativeSharedReuseFrameProof`、`NativeSharedAccessOrderingFrameProof` 证明实际发布/复用排序；`NativeSharedPhysicalFrameProof`、`NativeSharedReadWriteCauseFrameProof` 保留物理/proxy端点；`NativeSharedOverlapFrameProof`、`NativeSharedRaceUniformityFrameProof` 比较实际 shared 冲突。`NativeReadLayoutLoopFrameProof` 和 `NativeNonCReadCompleteFrameProof` 推导实际程序不读 C，未假设辅助旧布局候选 Consistent。`NativeGlobalWriteShapeFrameProof`、`NativeGlobalRaceUniformityFrameProof` 处理实际 C 写入及 Observer 排序，最终 [NativeNoMixedFrameProof.lean](NativeNoMixedFrameProof.lean) 在原Pre和同一见证下启用原内存法则。数学 Post 与逐Pre联合非空洞性仍待连接，完整扩表证书数量保持四个。
+`NativeSharedPublicationFrameProof`、`NativeSharedReuseFrameProof`、`NativeSharedAccessOrderingFrameProof` 证明实际发布/复用排序；`NativeSharedPhysicalFrameProof`、`NativeSharedReadWriteCauseFrameProof` 保留物理/proxy端点；`NativeSharedOverlapFrameProof`、`NativeSharedRaceUniformityFrameProof` 比较实际 shared 冲突。`NativeReadLayoutLoopFrameProof` 和 `NativeNonCReadCompleteFrameProof` 推导实际程序不读 C，未假设辅助旧布局候选 Consistent。`NativeGlobalWriteShapeFrameProof`、`NativeGlobalRaceUniformityFrameProof` 处理实际 C 写入及 Observer 排序，最终 [NativeNoMixedFrameProof.lean](NativeNoMixedFrameProof.lean) 在原Pre和同一见证下启用原内存法则。数学 Post 已证明，逐Pre联合非空洞性仍待连接，完整扩表证书数量保持四个。
 
 兼容扩表的数值证明接入以下文件组，阅读主线为实际输入字节 → shared 当前写源 → ldmatrix → MMA → 循环累加 → store：
 
@@ -55,7 +55,9 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | `NativeDirectionalSharedOrdering*` / `NativeSharedCopyByteIdentity*` / `NativeClassifiedCopyPosition*` / `NativeGraphCopyPosition*` / `NativeCurrentSliceReadValue*` | 量化整个图的所有写者，推出矩阵读取等于当前迭代 copy 的实际写入。 |
 | `NativeMatrixA/BComponentAddress*` / `NativeComponentA/B*` / `NativeActualMatrixEvent*` / `NativeActualSliceMatrixRecords*` / `NativeActualSliceInputBytes*` / `NativeActualSliceMatrixValues*` / `NativeMmaInputValue*` | 公共协议选出的实际 lane、矩阵字节地址、真实事件与寄存器元素值。 |
 | `NativeMma*Inventory*` / `NativeActualSliceMmaEvent*` / `NativeMmaSourceIdentity*` / `NativeMmaGeneration*` / `NativeMmaSliceAlignment*` / `NativeMmaGroupInputValue*` / `NativeMmaTileProduct*` | 完整实际 MMA 清单、稀疏代次、同 K 迭代的 lane 分组及矩阵 tile 乘加。 |
-| `NativeMatrixSegmentWitness*` / `NativeIterationWitness*` / `NativeMmaHistory*` / `NativeAccumulation*` / `NativeOutputHistory*` / [NativeOutputProductValueFrameProof](NativeOutputProductValueFrameProof.lean) | 同一候选的实际 MMA 链、完整矩阵积累加、输出寄存器和四条真实 store 的矩阵积 payload。最终扩大域 Observer Post/联合非空洞性仍待完成。 |
+| `NativeMatrixSegmentWitness*` / `NativeIterationWitness*` / `NativeMmaHistory*` / `NativeAccumulation*` / `NativeOutputHistory*` / [NativeOutputProductValueFrameProof](NativeOutputProductValueFrameProof.lean) | 同一候选的实际 MMA 链、完整矩阵积累加、输出寄存器和四条真实 store 的矩阵积 payload。最终扩大域 Observer Post 已证明，联合非空洞性仍待完成。 |
+| `NativeOutputPrefix*` / `NativeActualOutputStoreEvent*` / `NativeGlobalStoreClassification*` / `NativeGlobalStoreProductData*` | 实际输出时钟、store 入图、任意真实全局写入的来源和矩阵积字节。 |
+| `NativeOutputByteUniqueness*` / `NativeOutputUntainted*` / `NativeOutputObserverValue*` / `NativeOutputCellByte*` / [NativeCorrectnessFrameProof](NativeCorrectnessFrameProof.lean) | 从原所有者映射推出 C 写者唯一及未 taint，使用原因果/内存法则证明扩大 Observer 域的原全称 Post。联合非空洞性尚未完成。 |
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 

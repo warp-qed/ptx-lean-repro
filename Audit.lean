@@ -1774,6 +1774,15 @@ import Kernels.AmpereTiledMatmul.NativeSharedWriteRaceExclusionFrameProof
 import Kernels.AmpereTiledMatmul.NativeSliceCopyClassesFrameProof
 import Kernels.AmpereTiledMatmul.NativeSliceCopyDataFrameProof
 import Kernels.AmpereTiledMatmul.NativeSliceCopyWriteValueFrameProof
+import Kernels.AmpereTiledMatmul.NativeActualOutputStoreEventFrameProof
+import Kernels.AmpereTiledMatmul.NativeCorrectnessFrameProof
+import Kernels.AmpereTiledMatmul.NativeGlobalStoreClassificationFrameProof
+import Kernels.AmpereTiledMatmul.NativeGlobalStoreProductDataFrameProof
+import Kernels.AmpereTiledMatmul.NativeOutputByteUniquenessFrameProof
+import Kernels.AmpereTiledMatmul.NativeOutputCellByteFrameProof
+import Kernels.AmpereTiledMatmul.NativeOutputObserverValueFrameProof
+import Kernels.AmpereTiledMatmul.NativeOutputPrefixFrameProof
+import Kernels.AmpereTiledMatmul.NativeOutputUntaintedFrameProof
 /- This suffix runs after the original file has also been checked on its own.
 Audit every theorem declared in project modules and the current proof source,
 including generated theorem declarations, using Lean's own dependency collector. -/
