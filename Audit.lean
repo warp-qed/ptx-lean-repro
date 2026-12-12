@@ -1823,6 +1823,27 @@ import Kernels.AmpereTiledMatmul.NativeWitnessProgramRankFrameProof
 import Kernels.AmpereTiledMatmul.NativeWitnessProxyRankFrameProof
 import Kernels.AmpereTiledMatmul.NativeWitnessWriteAccessFrameProof
 import Kernels.AmpereTiledMatmul.NativeWitnessWriteRaceFrameProof
+import Kernels.MoERouting.NativeAccessFrameProof
+import Kernels.MoERouting.NativeAllocationCertificate
+import Kernels.MoERouting.NativeAllocationFrameProof
+import Kernels.MoERouting.NativeAllocationPreSATProof
+import Kernels.MoERouting.NativeCandidateFrameProof
+import Kernels.MoERouting.NativeCompletionFrameProof
+import Kernels.MoERouting.NativeCorrectnessFrameProof
+import Kernels.MoERouting.NativeGraphSourceFrameProof
+import Kernels.MoERouting.NativeInputSupportFrameProof
+import Kernels.MoERouting.NativeInputValueFrameProof
+import Kernels.MoERouting.NativeMemoryRegimeFrameProof
+import Kernels.MoERouting.NativeNonvacuityFrameProof
+import Kernels.MoERouting.NativePrefixTickFrameProof
+import Kernels.MoERouting.NativeRunFrameProof
+import Kernels.MoERouting.NativeRunFrameStates
+import Kernels.MoERouting.NativeWitnessGraphFrameProof
+import Kernels.MoERouting.NativeWitnessInventoryFrameProof
+import Kernels.MoERouting.NativeWitnessOrderFrameProof
+import Kernels.MoERouting.NativeWitnessOutputFrameProof
+import Kernels.MoERouting.NativeWitnessPayloadFrameProof
+import Kernels.MoERouting.NativeWriteSourceFrameProof
 /- This suffix runs after the original file has also been checked on its own.
 Audit every theorem declared in project modules and the current proof source,
 including generated theorem declarations, using Lean's own dependency collector. -/

@@ -32,6 +32,11 @@
 | 输出与 Observer（1 个；如 [StoreProof.lean](StoreProof.lean)） | 分析写入、frame、字节覆盖及最终观察；证明结论再由正确性入口组合。 |
 | 输入与数学计算（5 个；如 [InputValueProof.lean](InputValueProof.lean)、[DecisionProof.lean](DecisionProof.lean)、[FirstScoreProof.lean](FirstScoreProof.lean)） | 恢复实际读取值或本 Kernel 的数学计算，所需来源条件仍来自原执行和内存模型。 |
 | 轨迹、事件与关系（10 个；如 [ActiveAccessProof.lean](ActiveAccessProof.lean)、[ActiveRunProof.lean](ActiveRunProof.lean)、[BufferAccessProof.lean](BufferAccessProof.lean)） | 实际控制流、事件分类、关系或辅助不变量；通过 import 接入本目录的轨迹/正确性证明。 |
+| [NativeAllocationFrameProof.lean](NativeAllocationFrameProof.lean)、[NativeAllocationPreSATProof.lean](NativeAllocationPreSATProof.lean)、[NativeAllocationCertificate.lean](NativeAllocationCertificate.lean) | 兼容附加视图下保持完整原生初始化和原Pre，独立构造零输入Pre，并从真实有限表生成完整观察域连接最终证书。 |
+| [NativeRunFrameStates.lean](NativeRunFrameStates.lean)、[NativePrefixTickFrameProof.lean](NativePrefixTickFrameProof.lean)、[NativeRunFrameProof.lean](NativeRunFrameProof.lean)、[NativeCandidateFrameProof.lean](NativeCandidateFrameProof.lean) | 任意Oracle、有限步数的完整状态/错误保持，以及Complete和程序事件保持；逐步不变量不替代公共解释器。 |
+| `NativeGraphSource*` / `NativeAccess*` / `NativeWriteSource*` / `NativeCompletion*` / `NativeMemoryRegime*` | 定位扩大图中的真实访问、保持物理字节及payload，证明完成cause、参数无写入和原mixed-size保护。 |
+| `NativeInputSupport*` / `NativeInputValue*` / [NativeCorrectnessFrameProof.lean](NativeCorrectnessFrameProof.lean) | 从同一公共内存法则恢复两次实际分数读取，证明真实路由写入和最终Observer的原全称Post。 |
+| `NativeWitnessInventory*` / `NativeWitnessGraph*` / `NativeWitnessOutput*` / `NativeWitnessOrder*` / `NativeWitnessPayload*` / [NativeNonvacuityFrameProof.lean](NativeNonvacuityFrameProof.lean) | 在完整扩大观察域上验证全部实际程序读和Observer来源，复用公共单写者构造证明逐Pre同候选全部22项Consistent/Complete。 |
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 
@@ -44,6 +49,8 @@
 ## 3. PTX Implementation
 
 被证明的程序为 [kernel.ptx](kernel.ptx)，[Ptx.lean](Ptx.lean) 保存通用 parser 导出的源 AST。[ModuleAdmissionProof.lean](ModuleAdmissionProof.lean) 检查源程序与公共指令的对应。
+
+兼容扩表的证明还保留任意错误数据回答、inactive提前退出和N=0；额外global视图、参数物理别名与route未写尾部均在完整域中检查。原生初始化不重置其他arena缓冲区。证明流程见[分配扩展说明](../../Docs/NATIVE_ALLOCATIONS.md#moerouting-的扩表完整证书)。
 
 ## 4. Launch and Memory Layout
 
