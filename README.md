@@ -59,4 +59,4 @@ bash scripts/check_all.sh
 
 维护者通过单向工作流更新此公开仓库；发布架构和凭证配置单独记录在[维护说明](Docs/MAINTAINER.md)。阅读代码、证明和验证证据不需要访问开发源仓库或维护服务器。
 
-补充案例入口为 [cutlass/](cutlass/README.md)，由 [cutlass.lean](cutlass.lean) 汇总；当前 BUG-0007 保存缺陷/修复 PTX、源码对应、反例、修复正确性与联合非空洞性证明及 driver.cu。它独立于上述10个论文复现 Kernel，沿用同一公共模型。
+[CUTLASS 复现目录](cutlass/README.md) 收录 7 个上游 PR 的验证切片，由 [cutlass.lean](cutlass.lean) 汇总。每个案例保留修订前后的 PTX、源码对应、反例、修订后正确性与联合非空洞性证书。

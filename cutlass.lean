@@ -1,7 +1,7 @@
-import cutlass.Bug0007CtaReduce.Certificate
-import cutlass.Bug0065Umul128.Certificate
-import cutlass.Bug0024RmsNormOffset.Certificate
-import cutlass.Bug0001CpAsyncScale.Certificate
-import cutlass.Bug0063BitAndReduce.Certificate
-import cutlass.Bug0050SparseSplitK.Certificate
-import cutlass.Bug0018PipelineTail.Certificate
+import cutlass.PR3600CtaReduce.Certificate
+import cutlass.PR3520Umul128.Certificate
+import cutlass.PR3926RmsNormOffset.Certificate
+import cutlass.PR3816CpAsyncScale.Certificate
+import cutlass.PR3531ABitAndReduce.Certificate
+import cutlass.PR3625SparseSplitK.Certificate
+import cutlass.PR2275PipelineTail.Certificate

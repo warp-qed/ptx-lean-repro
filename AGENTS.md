@@ -26,7 +26,7 @@
 - Docs/ is the current documentation location. Preserve Git history without rewriting it.
 - Current work order: close out existing work against Docs/REQUIREMENTS.md, organize/synchronize, publish completed and pending scope, update the goal plan, then begin the next extension phase.
 - The full objective remains incomplete when a repository phase closes. Do not shrink the objective to the existing certificate set.
-- `cutlass/` 下的案例目录、模块、定理、脚本与文档一律以 bug 编号与目标 kernel 命名（如 `Bug0007CtaReduce` / `BUG-0007`），禁止使用或残留 `HopperMatmulParam` 等其他案例名。
+- `cutlass/` 下的案例目录、模块、定理、脚本与文档一律以上游 PR 或 Issue 编号与目标 kernel 命名（如 `PR3600CtaReduce` / `PR-3600`），禁止使用或残留 `HopperMatmulParam` 等其他案例名。
 - 完成验证并通过全部门禁后自动同步推送到 GitHub 远端（按 `Docs/MAINTAINER.md` 与 `.github/ORG_MIRROR.md` 流程；若当前主机未配置 GitHub 认证凭据则明确汇报阻塞点）。
 
 ## Lean 4 / Lake 证明组织与编译加速规范

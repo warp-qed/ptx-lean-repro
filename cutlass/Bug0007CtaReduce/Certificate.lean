@@ -1,8 +1,0 @@
-import cutlass.Bug0007CtaReduce.Proof
-
-#print axioms Cutlass.Bug0007CtaReduce.buggy_counterexample
-#print axioms Cutlass.Bug0007CtaReduce.fixed_universal_correctness
-#print axioms Cutlass.Bug0007CtaReduce.fixed_joint_nonvacuity
-#print axioms Cutlass.Bug0007CtaReduce.pre_satisfiable
-#print axioms Cutlass.Bug0007CtaReduce.source_buggy_counterexample
-#print axioms Cutlass.Bug0007CtaReduce.source_fixed_certificate

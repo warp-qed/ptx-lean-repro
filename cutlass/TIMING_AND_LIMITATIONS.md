@@ -8,17 +8,17 @@
 
 | Bug 目录 | 上游 PR & 架构 | Bug 类别 | 涉及 PTX 语义机制 | `driver.cu` 行数 | PTX 指令数 (buggy / fixed) | Lean 文件数 | Lean 总行数 (LOC) | 证明膨胀比 (LOC / fixed 指令) | 导出证书数 |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Bug0007CtaReduce](Bug0007CtaReduce/README.md) | PR `#3600` (SM100) | `sync`：共享内存竞态 (`bar.sync`) | 64 线程 CTA、`.shared`、`shfl.sync`、2× `bar.sync` | 44 | 106 / 108 | 21 | 14,373 | **133.1×** | 6 |
-| [Bug0065Umul128](Bug0065Umul128/README.md) | PR `#3520` (SM80) | `numeric`：128 位整数乘法进位丢失 | `mul.lo/hi.u32`、`add.cc.u32`、`addc.u32`、`.b64` 拆拼 | 45 | 31 / 35 | 11 | 2,771 | **79.2×** | 6 |
-| [Bug0024RmsNormOffset](Bug0024RmsNormOffset/README.md) | PR `#3926` (SM100) | `memory_access`：多 CTA 32 位偏移溢出 | 2 CTA × 2 lane、`mul.wide.u32`、`mul.lo.s64`、`shfl.sync.bfly.b32`、`fma.rn.f32`、`rsqrt.approx.f32` | 42 | 30 / 29 | 11 | 3,985 | **137.4×** | 6 |
-| [Bug0001CpAsyncScale](Bug0001CpAsyncScale/README.md) | PR `#3816` (SM100) | `data_movement`：`cp.async` 拷贝宽度越界 | 4 线程 CTA、条件分支 `bra`、`.shared`、`cp.async.ca.shared.global`、`commit_group`、`wait_group 0`、`bar.sync 0` | 53 | 25 / 35 | 14 | 5,645 | **161.3×** | 6 |
-| [Bug0063BitAndReduce](Bug0063BitAndReduce/README.md) | PR `#3531` (SM80) | `computation`：`logical_and` 替代 `bit_and` 归约 | 1 CTA × 1 线程、动态长度循环（`1 ≤ n ≤ 16`）、`and.b32` vs `setp.ne`/`selp` 归约、`bra` | 41 | 23 / 33 | 11 | 4,086 | **123.8×** | 6 |
-| [Bug0050SparseSplitK](Bug0050SparseSplitK/README.md) | PR `#3625` (SM80) | `data_mapping`：Split-K 2:4 稀疏元数据 `E` 偏移错位 | 2 Split-K CTA、动态 2-bit 间接查表、`shr.u32 1` vs `shr.u32 4`、跨 CTA `atom.global.relaxed.gpu.add.u32` | 89 | 35 / 35 | 10 | 3,827 | **109.3×** | 6 |
-| [Bug0018PipelineTail](Bug0018PipelineTail/README.md) | PR `#2275` (SM90) | `control_flow`：Warp-Specialized 流水线尾部缺 `k == 1` 保护 | 2 线程生产者/消费者、`st.release.cta`/`ld.acquire.cta` 无界自旋等待、参数化循环（`1 ≤ K ≤ 15`）、3 分支流水线控制流 | 57 | 50 / 54 | 14 | 6,271 | **116.1×** | 6 |
+| [PR3600CtaReduce](PR3600CtaReduce/README.md) | PR `#3600` (SM100) | `sync`：共享内存竞态 (`bar.sync`) | 64 线程 CTA、`.shared`、`shfl.sync`、2× `bar.sync` | 44 | 106 / 108 | 21 | 14,373 | **133.1×** | 6 |
+| [PR3520Umul128](PR3520Umul128/README.md) | PR `#3520` (SM80) | `numeric`：128 位整数乘法进位丢失 | `mul.lo/hi.u32`、`add.cc.u32`、`addc.u32`、`.b64` 拆拼 | 45 | 31 / 35 | 11 | 2,771 | **79.2×** | 6 |
+| [PR3926RmsNormOffset](PR3926RmsNormOffset/README.md) | PR `#3926` (SM100) | `memory_access`：多 CTA 32 位偏移溢出 | 2 CTA × 2 lane、`mul.wide.u32`、`mul.lo.s64`、`shfl.sync.bfly.b32`、`fma.rn.f32`、`rsqrt.approx.f32` | 42 | 30 / 29 | 11 | 3,985 | **137.4×** | 6 |
+| [PR3816CpAsyncScale](PR3816CpAsyncScale/README.md) | PR `#3816` (SM100) | `data_movement`：`cp.async` 拷贝宽度越界 | 4 线程 CTA、条件分支 `bra`、`.shared`、`cp.async.ca.shared.global`、`commit_group`、`wait_group 0`、`bar.sync 0` | 53 | 25 / 35 | 14 | 5,645 | **161.3×** | 6 |
+| [PR3531ABitAndReduce](PR3531ABitAndReduce/README.md) | PR `#3531` (SM80) | `computation`：`logical_and` 替代 `bit_and` 归约 | 1 CTA × 1 线程、动态长度循环（`1 ≤ n ≤ 16`）、`and.b32` vs `setp.ne`/`selp` 归约、`bra` | 41 | 23 / 33 | 11 | 4,086 | **123.8×** | 6 |
+| [PR3625SparseSplitK](PR3625SparseSplitK/README.md) | PR `#3625` (SM80) | `data_mapping`：Split-K 2:4 稀疏元数据 `E` 偏移错位 | 2 Split-K CTA、动态 2-bit 间接查表、`shr.u32 1` vs `shr.u32 4`、跨 CTA `atom.global.relaxed.gpu.add.u32` | 89 | 35 / 35 | 10 | 3,827 | **109.3×** | 6 |
+| [PR2275PipelineTail](PR2275PipelineTail/README.md) | PR `#2275` (SM90) | `control_flow`：Warp-Specialized 流水线尾部缺 `k == 1` 保护 | 2 线程生产者/消费者、`st.release.cta`/`ld.acquire.cta` 无界自旋等待、参数化循环（`1 ≤ K ≤ 15`）、3 分支流水线控制流 | 57 | 50 / 54 | 14 | 6,271 | **116.1×** | 6 |
 | **合计** | **7 个真实 PR** | **7/7 类内核缺陷全覆盖** | 标量、位向量、浮点、Shuffle、Barrier、`cp.async`、动态循环、跨 CTA 原子 RMW、`release`/`acquire` 流水线 | **371** | **300 / 329** | **92** | **40,958** | **124.5×** | **42** |
 
 > [!IMPORTANT]
-> 仅需 **41–89 行 CUDA / 23–54 条 PTX 指令**的微缩核心切片，在 PTX-Lean 中完成“修复前反例 + 修复后全称正确性 + 修复后联合非空洞性 + 源码解码证明”就需要 **2,771–6,271 行手写 Lean 4 证明**（64 线程的 `BUG-0007` 更是高达 **14,373 行**），证明代码相对 PTX 指令的平均膨胀比稳定在 **79×–161×**（总体均值 **124.5×**）。
+> 仅需 **41–89 行 CUDA / 23–54 条 PTX 指令**的微缩核心切片，在 PTX-Lean 中完成“修复前反例 + 修复后全称正确性 + 修复后联合非空洞性 + 源码解码证明”就需要 **2,771–6,271 行手写 Lean 4 证明**（64 线程的 `PR-3600` 更是高达 **14,373 行**），证明代码相对 PTX 指令的平均膨胀比稳定在 **79×–161×**（总体均值 **124.5×**）。
 
 ---
 
@@ -26,7 +26,7 @@
 
 所有计时均在 `hina`（112 核 Linux，`ptx-lean.slice` 限额 20 CPU / 200 GiB，`LEAN_NUM_THREADS=8`，`lakefile.toml` 为 `weakLeanArgs = ["-j2"]`）上顺序实测，未并发运行多个 `lake build`。
 
-### 2.1 `BUG-0065`（[Bug0065Umul128](Bug0065Umul128/README.md) — 128 位整数乘法）
+### 2.1 `PR-3520`（[PR3520Umul128](PR3520Umul128/README.md) — 128 位整数乘法）
 
 - **端到端研发墙钟耗时**（从 `driver.cu` 到 `Certificate` 通过）：约 **42 分钟**（含 `2m03s` 公共依赖重编）
 - **各阶段 / 单模块增量构建耗时**（热 `.lake/build/` 缓存）：
@@ -43,7 +43,7 @@
 | `Proof.lean` + `Certificate.lean` | 45 | `5.5s` | 6 个证书 `#print axioms` 校验通过 |
 | **冷构建全仓 `Audit`** | 31,660 定理 | **`31m14.261s`** | User CPU `121m40s` |
 
-### 2.2 `BUG-0024`（[Bug0024RmsNormOffset](Bug0024RmsNormOffset/README.md) — 多 CTA 32 位索引溢出）
+### 2.2 `PR-3926`（[PR3926RmsNormOffset](PR3926RmsNormOffset/README.md) — 多 CTA 32 位索引溢出）
 
 - **端到端研发墙钟耗时**（epoch `1796997966` → `Certificate` epoch `1797002397`）：**`73m51s`**（`4,431s`）；含冷 `Audit`（至 `1797004266`）合计 **`105m00s`**
 - **各阶段 / 单模块增量构建耗时**：
@@ -60,7 +60,7 @@
 | `lake build cutlass`（含 `Certificate`） | 2,227 jobs | `7m01.509s` | 增量集成构建 |
 | **冷构建全仓 `Audit`** | 33,220 定理 | **`30m52.731s`** | User CPU `109m29.891s`，Sys `17m52.401s`（3,779 jobs） |
 
-### 2.3 `BUG-0001`（[Bug0001CpAsyncScale](Bug0001CpAsyncScale/README.md) — `cp.async` 拷贝宽度越界）
+### 2.3 `PR-3816`（[PR3816CpAsyncScale](PR3816CpAsyncScale/README.md) — `cp.async` 拷贝宽度越界）
 
 - **端到端研发墙钟耗时**（epoch `1797004266` → `Certificate` epoch `1797009045`）：**`79m39s`**（`4,779s`）
 - **各阶段 / 单模块增量构建耗时**：
@@ -78,7 +78,7 @@
 | `WitnessProof.lean` | 379 | `5.856s` | User `5.969s`；**相比单体 1,912 行草稿（`1m37.829s` 且触发方程编译器失败），4 文件拆分使单轮调试耗时缩短 16×** |
 | `Proof.lean` + `Certificate.lean` | 45 | `5.138s` | User `3.745s`；6 个证书全部纯公理通过 |
 
-### 2.4 `BUG-0063`（[Bug0063BitAndReduce](Bug0063BitAndReduce/README.md) — `bit_and` vs `logical_and` 动态循环归约）
+### 2.4 `PR-3531-a`（[PR3531ABitAndReduce](PR3531ABitAndReduce/README.md) — `bit_and` vs `logical_and` 动态循环归约）
 
 - **端到端研发墙钟耗时**（epoch `1797011486` → `Certificate` epoch `1797013895`）：**`40m09s`**（`2,409s`）
 - **各阶段 / 单模块增量构建耗时**：
@@ -94,7 +94,7 @@
 | `WitnessProof.lean` | 810 | `21.54s` | 变长事件前缀的 22 项约束见证 + 反例（`n = 2, [2, 1]`） |
 | `Proof.lean` + `Certificate.lean` | 45 | `3.54s` + `3.57s` | 6 个证书 `#print axioms` 纯公理通过 |
 
-### 2.5 `BUG-0050`（[Bug0050SparseSplitK](Bug0050SparseSplitK/README.md) — Split-K 2:4 稀疏元数据偏移 + 跨 CTA 原子 RMW）
+### 2.5 `PR-3625`（[PR3625SparseSplitK](PR3625SparseSplitK/README.md) — Split-K 2:4 稀疏元数据偏移 + 跨 CTA 原子 RMW）
 
 - **端到端研发墙钟耗时**（epoch `1797013937` → `Certificate` epoch `1797017019`）：**`51m22s`**（`3,082s`）
 - **各阶段 / 单模块增量构建耗时**：
@@ -109,7 +109,7 @@
 | `WitnessProof.lean` | 957 | `19.211s` | 2-CTA 原子 RMW 秩序 `co`/`rf` 见证（`initial < 12 < 25`）+ 反例 |
 | `Proof.lean` + `Certificate.lean` | 34 + 8 | `3.653s` + `3.658s` | 6 个证书 `#print axioms` 纯公理通过 |
 
-### 2.6 `BUG-0018`（[Bug0018PipelineTail](Bug0018PipelineTail/README.md) — SM90 Warp-Specialized 流水线尾部保护）
+### 2.6 `PR-2275`（[PR2275PipelineTail](PR2275PipelineTail/README.md) — SM90 Warp-Specialized 流水线尾部保护）
 
 - **端到端研发墙钟耗时**（epoch `1797017054` → `Certificate` epoch `1797022556`）：**`91m42s`**（`5,502s`）——本次 7 个案例中耗时最长、结构最复杂的新增证明
 - **各阶段 / 单模块增量构建耗时**：
@@ -150,22 +150,22 @@
 ### 局限 1：真实 `nvcc` 编译产物与 PTX-Lean 前端准入子集存在系统性鸿沟
 
 即使目标 CUDA 内核仅使用 PTX-Lean 理论上完全支持的指令语义，真实 `nvcc -O2` 编译器仍会默认生成多种前端拒收的合法 PTX 语法/优化指令，迫使验证者反复手工改写 CUDA 源码或插入空内联汇编屏障：
-- **`.minnctapersm` 与 `bfi.b64` / `bfi.b32`**：`BUG-0065`（`bfi.b64`）、`BUG-0050`（`nvcc` 自动把 `4*k + (meta & 3)` 融合为 `bfi.b32`）均被前端拒收；
-- **非一致性只读加载 `ld.global.nc.*`**：`BUG-0024`（`ld.global.nc.f32`）和 `BUG-0050`（`ld.global.nc.u32`）只要形参带 `const __restrict__` 即触发拒收；
-- **统一分支 `bra.uni` 与词法嵌套作用域**：`BUG-0001`（SM80）和 `BUG-0018`（SM90）在标准 `if/else` 上被 `nvcc -O2` 编译为 `bra.uni`，被 `Frontend/Scalar.lean` 拒收；
-- **循环展开指示符 `.pragma "nounroll";`**：`BUG-0063` 和 `BUG-0018` 中 `#pragma unroll 1` 会让 `nvcc` 发射 `.pragma "nounroll";`，而 PTX-Lean 词法/语法解析器直接拒绝所有 `.pragma`，被迫用 `asm volatile("" : "+r"(i))` 曲折抑制自动展开。
+- **`.minnctapersm` 与 `bfi.b64` / `bfi.b32`**：`PR-3520`（`bfi.b64`）、`PR-3625`（`nvcc` 自动把 `4*k + (meta & 3)` 融合为 `bfi.b32`）均被前端拒收；
+- **非一致性只读加载 `ld.global.nc.*`**：`PR-3926`（`ld.global.nc.f32`）和 `PR-3625`（`ld.global.nc.u32`）只要形参带 `const __restrict__` 即触发拒收；
+- **统一分支 `bra.uni` 与词法嵌套作用域**：`PR-3816`（SM80）和 `PR-2275`（SM90）在标准 `if/else` 上被 `nvcc -O2` 编译为 `bra.uni`，被 `Frontend/Scalar.lean` 拒收；
+- **循环展开指示符 `.pragma "nounroll";`**：`PR-3531-a` 和 `PR-2275` 中 `#pragma unroll 1` 会让 `nvcc` 发射 `.pragma "nounroll";`，而 PTX-Lean 词法/语法解析器直接拒绝所有 `.pragma`，被迫用 `asm volatile("" : "+r"(i))` 曲折抑制自动展开。
 
 ### 局限 2：`MachineState` 链式记录更新在符号展开中呈指数级膨胀
 
 在 `TraceProof.lean` 中，对 25–54 条 PTX 指令依次展开 `MachineState.run` 时，直接展开 `MachineState.write` / `advance` / `emitMemory` 会使目标项随步数呈指数级膨胀：
-- **`BUG-0024`**（29 指令）：直连展开触发 400k heartbeats 超时（`54.8s` 失败），改用投影引理降至 `6.5s`（**8.4×** 加速）；
-- **`BUG-0050`**（35 指令）：直连 36 步 `tick` 在 400k/600k heartbeats 全部超时，必须手动切分为 6 段 `runFrom` 组合阶段才降至 `22.5s`；
-- **`BUG-0001`**：保留嵌套转移函数 `T` 的假设链曾在一次类型错误中输出 **27 MB** 的 pretty-printed 目标文本。
+- **`PR-3926`**（29 指令）：直连展开触发 400k heartbeats 超时（`54.8s` 失败），改用投影引理降至 `6.5s`（**8.4×** 加速）；
+- **`PR-3625`**（35 指令）：直连 36 步 `tick` 在 400k/600k heartbeats 全部超时，必须手动切分为 6 段 `runFrom` 组合阶段才降至 `22.5s`；
+- **`PR-3816`**：保留嵌套转移函数 `T` 的假设链曾在一次类型错误中输出 **27 MB** 的 pretty-printed 目标文本。
 - **工程代价**：每个新 kernel 都被迫手工编写 400–1,000 行专属 `StepRules.lean` 与状态投影推进脚本。
 
 ### 局限 3：大位向量字面量（`4294967295#32`）触发 `omega` 挂起与 `whnf` 栈溢出
 
-在 **`BUG-0018`** 中，CUDA 循环递减 `k_tile_count - 1` 被 `nvcc` 降级为 `add.s32 %r, %r, -1`（无符号 32 位表示 `4294967295#32`）：
+在 **`PR-2275`** 中，CUDA 循环递减 `k_tile_count - 1` 被 `nvcc` 降级为 `add.s32 %r, %r, -1`（无符号 32 位表示 `4294967295#32`）：
 - 直接运行 `simp only [BitVec.toNat_add, BitVec.toNat_ofNat]; omega` 导致 `omega` **挂起超过 120 秒**无响应；
 - 在通用宏 `reg_step` 中于归约前调用 `try rfl` 会触发 Lean 内核 `whnf` 对 `4294967295` 做一元自然数展开，直接击穿 `maxRecDepth`；
 - 在目标含 `2^32` 时运行 `simp only [Nat.pow_succ, Nat.pow_zero]` 会把 `2^32` 展开为 32 层嵌套乘积导致超时。
@@ -173,33 +173,33 @@
 
 ### 局限 4：多态值表示（IEEE 零位浮点提升）阻断纯局部后向轨迹抽取
 
-在 **`BUG-0024`** 中，`shfl.sync.bfly.b32` 传递无类型 `.b32` 标量，其后送入 `add.f32`。由于公共语义允许 `MachineState.real .f32 (.bits 32 0) = .ok 0` 隐式提升全零位向量为实数 `0`，局部无法在 `shfl.sync` 处反推 oracle 返回值类型为 `.real .f32 v`，必须向前跨 2 条指令构造额外的“无故障前推（fault-forward）”反证链。
+在 **`PR-3926`** 中，`shfl.sync.bfly.b32` 传递无类型 `.b32` 标量，其后送入 `add.f32`。由于公共语义允许 `MachineState.real .f32 (.bits 32 0) = .ok 0` 隐式提升全零位向量为实数 `0`，局部无法在 `shfl.sync` 处反推 oracle 返回值类型为 `.real .f32 v`，必须向前跨 2 条指令构造额外的“无故障前推（fault-forward）”反证链。
 
 ### 局限 5：运行时参数化循环、无界自旋与多分支流水线成倍放大证明工程量
 
-对比直行内核（`BUG-0065` 2,771 LOC）与含运行时循环/无界自旋的内核（`BUG-0063` 4,086 LOC、`BUG-0018` 6,271 LOC）：
-- 一旦循环次数 `K`（`1 ≤ K ≤ 15`）是运行时 `.param` 参数、或消费者存在**无界自旋等待**（`s ≥ 0` 次 `ld.acquire` 读到 `0` 后才读到 `1`），无法使用定长轨迹展开，必须在 `FixedProducerTrace.lean` 和 `FixedConsumerTrace.lean` 上手写双层结构归纳（按剩余步数强归纳 + 按迭代计数归纳），并分别覆盖 `K = 1`、`K = 2`、`3 ≤ K ≤ 15` 三条流水线控制流分支（`BUG-0018` 仅轨迹证明就占 **1,813 行**）；
+对比直行内核（`PR-3520` 2,771 LOC）与含运行时循环/无界自旋的内核（`PR-3531-a` 4,086 LOC、`PR-2275` 6,271 LOC）：
+- 一旦循环次数 `K`（`1 ≤ K ≤ 15`）是运行时 `.param` 参数、或消费者存在**无界自旋等待**（`s ≥ 0` 次 `ld.acquire` 读到 `0` 后才读到 `1`），无法使用定长轨迹展开，必须在 `FixedProducerTrace.lean` 和 `FixedConsumerTrace.lean` 上手写双层结构归纳（按剩余步数强归纳 + 按迭代计数归纳），并分别覆盖 `K = 1`、`K = 2`、`3 ≤ K ≤ 15` 三条流水线控制流分支（`PR-2275` 仅轨迹证明就占 **1,813 行**）；
 - 即使只是把事件列表长度从常数变为参数化表达 `15 + 3*K`，在 `FixedWitnessProof.lean` 中用朴素 `18 × 18` 嵌套 `if/else` 分类事件 ID 即击穿 400k heartbeats，必须重构为依赖索引归纳类型 `PfxKind K id` 并将 10 个性质引理全部外提，才得以在 `34.7s` 内通过。
 
 ### 局限 6：`PlainEvents` 抽象脆弱，引入任意高级指令即触发全套协议样板爆炸
 
-公共库 `PlainEvents` 仅覆盖纯标量/普通内存（含 `release`/`acquire` 与 `atom`，故 `BUG-0065`、`BUG-0063`、`BUG-0050`、`BUG-0018` 可复用）。但只要引入 **1 条 `shfl.sync`**（`BUG-0024`）或 **1 组 `cp.async` + `bar.sync`**（`BUG-0001`），立即被 `PlainEvents` 排除，必须手写 280–315 行专属事件谓词逐一排除其余 12–14 个未用协议并在 `wgmmaAwareCause` 上重建单调性引理。
+公共库 `PlainEvents` 仅覆盖纯标量/普通内存（含 `release`/`acquire` 与 `atom`，故 `PR-3520`、`PR-3531-a`、`PR-3625`、`PR-2275` 可复用）。但只要引入 **1 条 `shfl.sync`**（`PR-3926`）或 **1 组 `cp.async` + `bar.sync`**（`PR-3816`），立即被 `PlainEvents` 排除，必须手写 280–315 行专属事件谓词逐一排除其余 12–14 个未用协议并在 `wgmmaAwareCause` 上重建单调性引理。
 
 ### 局限 7：22 项 `CandidateConstraints` 非空洞性见证极度冗长且对并发模式高度敏感
 
 每个 kernel 均须显式构造 `ObservedExecution` + `ConsistencyWitness` 并逐项证明全部 **22 项 `CandidateConstraints`**：
-- **跨 CTA 原子 RMW（`BUG-0050`）**：不能套用单写者模板，必须显式构造非空 `co` 全序（`initial < 12 < 25`）、处理 `fr`、并手工验证 `RMWAtomicity` 与 `SingleCopyAtomicity`（`WitnessProof.lean` 达 **957 行**）；
-- **异步拷贝 + 屏障（`BUG-0001`）**：4 线程见证拆分为 5 个文件共 **2,152 行**（占该案例 38%），须手工设计分阶段秩函数 `evRank` 并在同线程 `st.shared` 与 `cp.async.store` 间证明 `copyBaseCausality`；
-- **参数化流水线（`BUG-0018`）**：修复后参数化见证 + 修复前反例见证共 **1,834 行**（`WitnessBase` + `FixedWitnessProof` + `BuggyWitnessProof`）。
+- **跨 CTA 原子 RMW（`PR-3625`）**：不能套用单写者模板，必须显式构造非空 `co` 全序（`initial < 12 < 25`）、处理 `fr`、并手工验证 `RMWAtomicity` 与 `SingleCopyAtomicity`（`WitnessProof.lean` 达 **957 行**）；
+- **异步拷贝 + 屏障（`PR-3816`）**：4 线程见证拆分为 5 个文件共 **2,152 行**（占该案例 38%），须手工设计分阶段秩函数 `evRank` 并在同线程 `st.shared` 与 `cp.async.store` 间证明 `copyBaseCausality`；
+- **参数化流水线（`PR-2275`）**：修复后参数化见证 + 修复前反例见证共 **1,834 行**（`WitnessBase` + `FixedWitnessProof` + `BuggyWitnessProof`）。
 
 ### 局限 8：单体大证明文件易触发 Lean 4 方程编译器与心跳退化
 
-实践表明，单文件超过 ~1,000 行或单个定理内含多层 `let`/`if`/`match` 嵌套极易触发剧烈退化（如 `BUG-0001` 单体 1,912 行 `WitnessProof` 耗时 `1m37.8s` 且触发 100 次 `failed to generate equational theorem`；`BUG-0018` 单体 `WitnessProof` 触发 400k heartbeats 超时）。严格按 `AGENTS.md` 规范拆分为 300–900 行子模块并外提辅助引理后，单文件编译均稳定在 **5–35 秒**。
+实践表明，单文件超过 ~1,000 行或单个定理内含多层 `let`/`if`/`match` 嵌套极易触发剧烈退化（如 `PR-3816` 单体 1,912 行 `WitnessProof` 耗时 `1m37.8s` 且触发 100 次 `failed to generate equational theorem`；`PR-2275` 单体 `WitnessProof` 触发 400k heartbeats 超时）。严格按 `AGENTS.md` 规范拆分为 300–900 行子模块并外提辅助引理后，单文件编译均稳定在 **5–35 秒**。
 
 ### 局限 9：全仓可信审计高延迟与纯公理约束禁止高效自动化决策过程
 
 - **全仓 `Audit` 耗时极高**：冷构建全仓公理审计（扫描 34,000+ 条定理）耗时约 **31 分钟墙钟 / 110–122 分钟 User CPU**（热增量 `Audit` 也需约 **50–60 秒**）；
-- **禁止 `Lean.ofReduceBool`**：为保证公理纯净（禁止 `bv_decide`、`native_decide`），所有位向量算术（`BUG-0065` 128 位进位、`BUG-0063` 位掩码归约、`BUG-0050` 稀疏 2-bit 解码、`BUG-0024` 64 位地址无溢出）均须手工构造 Lean 证明。
+- **禁止 `Lean.ofReduceBool`**：为保证公理纯净（禁止 `bv_decide`、`native_decide`），所有位向量算术（`PR-3520` 128 位进位、`PR-3531-a` 位掩码归约、`PR-3625` 稀疏 2-bit 解码、`PR-3926` 64 位地址无溢出）均须手工构造 Lean 证明。
 
 ---
 

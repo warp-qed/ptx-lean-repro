@@ -1,0 +1,8 @@
+import cutlass.PR3531ABitAndReduce.Proof
+
+#print axioms Cutlass.PR3531ABitAndReduce.buggy_counterexample
+#print axioms Cutlass.PR3531ABitAndReduce.fixed_universal_correctness
+#print axioms Cutlass.PR3531ABitAndReduce.fixed_joint_nonvacuity
+#print axioms Cutlass.PR3531ABitAndReduce.pre_satisfiable
+#print axioms Cutlass.PR3531ABitAndReduce.source_buggy_counterexample
+#print axioms Cutlass.PR3531ABitAndReduce.source_fixed_certificate
