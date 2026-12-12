@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2029,
+  "current_project_modules": 2063,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "Four WGMMA actual-event full-protocol/execution correspondence modules and Audit import; all existing proofs retained byte-exact.",
-  "executable_source_changes": "No runtime, frontend, original Kernel proofs, source fixtures or existing async semantics changed from the actual successful1985-module cold baseline.",
+  "Audit_change": "Added Ampere actual completed-run allocation-frame import and34 proof modules;all existing Lean sources other than Audit exact to integrated base. No new runtime or original PTX/Pre/Post.",
+  "executable_source_changes": "This phase adds proof-only modules and documentation/navigation. CUTLASS PR identities from integrated published main retained;current AST/source export gates replayed. The1985-module actual cold run remains a baseline,not a cold recompile of this tree.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 39386,
-  "current_Audit_log_sha256": "513c9212d316003bbe1c8ce29d97a6db4530e75102fe40e04d46d37d556ca09f",
+  "current_theorem_declarations_axiom_audited": 39613,
+  "current_Audit_log_sha256": "4fe87362a7b36b8f84b51e0d294bb41e4d1172dbc1a791d547b4c90b8bbb7ccd",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2029-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields compared at actual raw events: seven group/source fields,three collective-control fields,and fully guarded coordinate-product result. Explicit128lane membership,actual descriptor/form equality,async issue identity,shared A/B source payload binding,generation uniqueness/order;SAME single/stream original22 witness. Actual complete unified run and successful original evaluator connect raw issue/matching and real next-state destination registers to conditional matrix result. Original noMixed/register/source guards,access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual1985-module public entry passed rc0 from empty owned caches with24 source fixtures/18 reporter tests;current four proof modules separately checked and full Audit passed,not2029-module cold replay. Complete remaining instruction/access-decomposition/native/lifetime and other required mechanisms remain open.",
-  "current_comparison_base_commit": "300d69ce3429dc66be5c382f47c38f0aa9551b14",
+  "scope": "Current2063-module whole-project axiom Audit after integrating current published main. All34 new Ampere allocation-frame proof modules checked in exact-source affected closures; unchanged successful transitive artifacts reused. Actual native inputs/original Pre preserved. SAME actual enlarged Complete candidate and unchanged22 witness imply all-step whole-state equality to original memory, SAME-step original completion and identical program events. Covers original inactive/K=0/loop/output paths, actual LdMatrixProtocol supplier and all half-element bytes,actual cp.async payloads and complete next states. Expanded Observer universal Post and SAME22 joint nonvacuity remain OPEN; allocation-extension final certificates remain4. No existing runtime/frontend implementation/Kernel Pre/Post/22/async changed. Source/navigation/current CUTLASS PR exporters freshly checked; original1985-module public-entry cold rc0 remains baseline evidence,not current2063-module cold replay. Full independent paper/ISA model certification remains incomplete.",
+  "current_comparison_base_commit": "30f486db13f7d47ced7991d0b4b0929e44f623d5",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,16 +73,15 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "00acbf6e611aa23677d89038cc43e1a7ae1cce70caf17be7f432cf7f207aa3f4",
+  "current_source_manifest_sha256": "cbafb22724a1bcf5e3e46cc4840baad189830da3fe56008531fa19ea23324e23",
   "current_source_fixtures": {
-    "actual_cases": 24,
-    "fixture_runtime_and_all_actual_input_files_source_exact": true,
-    "complete_fixture_backend_and_frontend_source_exact": true,
-    "fresh_fixture_run_from_current_runtime_full_check": true,
-    "existing_fixture_suite_replayed_in_proof_only_phase": false,
-    "checker_report_diagnostics_fresh_passed": 18,
-    "wgmma_actual_protocol_changes_proofs_only": true,
-    "new_runtime_or_source_inputs": false
+    "baseline_public_entry_Lean_Python_fixtures": 24,
+    "current_Lean_Python_fixture_suite_replayed": false,
+    "current_kernel_and_registered_test_AST_audit_replayed": true,
+    "current_cutlass_PR_exporters": 7,
+    "current_reporter_test_suite_replayed": true,
+    "new_runtime_or_original_kernel_source_inputs": false,
+    "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
     "record": "References/shuffle-protocol-check.json",
@@ -819,5 +818,35 @@
     ],
     "source_record": "References/wgmma-protocol-check.json",
     "checked_at_utc": "2026-12-12T05:17:51.284896+00:00"
+  },
+  "ampere_native_execution_frame": {
+    "checked": true,
+    "entries": [
+      "Kernels/AmpereTiledMatmul/NativeCandidateFrameProof.lean",
+      "Kernels/AmpereTiledMatmul/NativeAllocationFrameProof.lean"
+    ],
+    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified.",
+    "conclusions": {
+      "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
+      "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
+      "whole_run": "AmpereTiledMatmul.NativeFrame.completed_consistent_run_eq",
+      "same_steps_complete": "AmpereTiledMatmul.NativeFrame.original_complete",
+      "program_events": "AmpereTiledMatmul.NativeFrame.program_events_eq"
+    },
+    "same_original_candidate_constraints_witness": true,
+    "all_oracle_unconditional_run_equality_claimed": false,
+    "expanded_observer_universal_Post_certified": false,
+    "expanded_observer_joint_nonvacuity_certified": false,
+    "expanded_certificate_Kernel_count": 4,
+    "runtime_or_original_kernel_contract_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/ampere-native-execution-frame-check.json",
+    "checked_at_utc": "2026-12-12T06:38:25.042948+00:00"
   }
 }

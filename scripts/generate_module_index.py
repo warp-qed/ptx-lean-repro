@@ -133,6 +133,8 @@ def declaration_examples(path):
 
 PROOF_ROLES = {'TensorMapSourceProtocolRules':'从任意成功TMA调用证明参数/普通输入query、128B足迹及合法存储与实际事件来源', 'SequentialTensorMapSourceRules':'把对任意状态和Oracle的公共TMA来源定理接入顺序stage的通用源能力', 'ProxyMeasureRules': '从既有完整 alias/proxy/同步路径推导严格索引度量；不生成新因果边、不添加模型公理', 'SequentialSnapshotEvidenceRules': '从实际快照的构造证据推导共同图事件分类、归属及无 release；不推断局部内存法则', 'SequentialPlainProtocolRules': '保持全部实际内存记录的逐启动协议视图与普通事件性质', 'SequentialProgramIdentityRules': '由真实快照程序点和互异启动归属证明共同程序点唯一性', 'SequentialHistoryOrderRules': '将实际局部程序顺序通过共同索引提升，不从列表先后创造因果边', 'SequentialCompletionOrderRules': '保留实际同启动完成边的两端与严格顺序', 'SequentialCutOrderRules': '为原实际相邻 API 和输出切面边证明严格递增索引度量', 'SequentialIndexOrderRules': '实际快照偏移与事件所属阶段的索引界；不是新增因果规则', 'SequentialPayloadTransferRules': '把每个共同读取还原到实际快照，提升真实本阶段先行写源，保留初始映像待证分支', 'SequentialWriterIntervalRules': '共同事件区间内的真实 store 与快照 store 及分配映射对应', 'SequentialPersistentPayloadRules': '从实际 Observer 导出与输入交接归纳前缀的根 W0 或先行 store 载荷', 'IndependentWriterObservationRules': '从实际候选的逐读证据推出真实 Observer 的初值或实际 store 来源', 'PlainSynchronizationOrderRules': '在实际普通事件范围对完整 base/synchronization/proxy/cause 公式证明递增，不删除未证缺席的完成分支'}
 
+PROOF_ROLES.update({'LdMatrixExecutionRules':'把实际完整run发出的同一个ldmatrix数据记录接入统一图，不改Oracle/匹配见证', 'ScalarMatrixEventRules':'证明任意成功标量指令不能新增ldmatrix控制事件，保持已有事件来源'})
+
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
  if stem=='TensorMapReplace':return '整个128B弱描述符的global-address字段更新、空间/写保护检查及真实读写事件'

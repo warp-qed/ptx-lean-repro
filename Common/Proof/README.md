@@ -170,6 +170,7 @@
 | [CpAsyncVisibility.lean](Execution/Collectives/CpAsyncVisibility.lean) | cp.async：基础性质的通用推导 | `evalCpAsync_full_wait_cause_in_context` |
 | [LdMatrixDataRules.lean](Execution/Collectives/LdMatrixDataRules.lean) | ldmatrix：数据值的通用推导 | `ldData_throw`、`ldData_bind_success`、`evalLdMatrix_all_lane_address_check` |
 | [LdMatrixDeterminacyRules.lean](Execution/Collectives/LdMatrixDeterminacyRules.lean) | ldmatrix：基础性质的通用推导 | `LdMatrixData.valid_unique`、`LdMatrixData.valid_next_unique` |
+| [LdMatrixExecutionRules.lean](Execution/Collectives/LdMatrixExecutionRules.lean) | 把实际完整run发出的同一个ldmatrix数据记录接入统一图，不改Oracle/匹配见证 | `completed_run_ldMatrix_event` |
 | [LdMatrixValueRules.lean](Execution/Collectives/LdMatrixValueRules.lean) | ldmatrix：基础性质的通用推导 | `LdMatrixData.component_payload` |
 | [MBarrierCountFrameRules.lean](Execution/Collectives/MBarrierCountFrameRules.lean) | mbarrier：未修改部分保持、计数的通用推导 | `countFrame_bind_success`、`MBarrierCounts.finish_cases`、`MBarrierCounts.update_data` |
 | [MBarrierCountTransactionRules.lean](Execution/Collectives/MBarrierCountTransactionRules.lean) | mbarrier：计数、事务预算的通用推导 | `MBarrierCounts.finish_transactions_frame`、`MBarrierCounts.arrive_transactions`、`MBarrierCounts.complete_tx_transactions` |
@@ -288,6 +289,7 @@
 | [RegisterFootprintBounds.lean](Execution/State/RegisterFootprintBounds.lean) | 寄存器使用的通用推导 | `Opcode.staticOrdinaryRegisterFootprint`、`ordinary_register_footprint_static`、`Instruction.ordinaryReadUpper` |
 | [RegisterMemoryRules.lean](Execution/State/RegisterMemoryRules.lean) | 字节内存、寄存器使用的通用推导 | `register_bind_success`、`register_throw`、`register_ok_bind` |
 | [RegisterUseProvenance.lean](Execution/State/RegisterUseProvenance.lean) | 寄存器使用的通用推导 | `registerUseAt_source` |
+| [ScalarMatrixEventRules.lean](Execution/State/ScalarMatrixEventRules.lean) | 证明任意成功标量指令不能新增ldmatrix控制事件，保持已有事件来源 | `NoNewLdMatrixEvents`、`frame_bind_success`、`scalar_error_bind` |
 | [ScalarRegisterRules.lean](Execution/State/ScalarRegisterRules.lean) | 标量执行：寄存器使用的通用推导 | `scalar_error_bind`、`scalar_throw`、`register_bind_success` |
 | [ScalarStateRules.lean](Execution/State/ScalarStateRules.lean) | 标量执行：基础性质的通用推导 | `scalar_error_bind`、`scalar_throw`、`NoNewMemoryEvents` |
 | [TensorMapReplaceDataRules.lean](Execution/State/TensorMapReplaceDataRules.lean) | 实际旧描述符/替换操作数来源、字段保持、字节载荷和精确状态变化 | `replace_bind_success`、`replace_error_bind`、`replace_throw` |

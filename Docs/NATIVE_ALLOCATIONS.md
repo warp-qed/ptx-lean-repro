@@ -56,7 +56,7 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 范围与剩余义务
 
-上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、除TwoThreadAdd/SimpleMegakernel/Elementwise外的Kernel在任意更大分配表下的完整执行frame及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、除TwoThreadAdd/SimpleMegakernel/Elementwise/ScalarMatmul外的Kernel在任意更大分配表下的完整证书（Ampere已证明实际完成且满足公共约束候选的执行frame）及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
 
 ## 合法扩表与输入保持
 
@@ -166,3 +166,5 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 证明先对任意 Oracle、任意有限步数推导原表与扩表的完整 MachineState 相等，包括错误回答导致的 fault、越界线程退出及每次循环读取；随后在实际扩表图上分类参数/输入/输出/全部 Observer，推导 noMixed 和输入未 taint。使用该候选自己的共同22项见证确定 A/B 的值、完整 K 维累加、唯一 C 写入和最终 Observer，得到 `NativeFrame.universal_correctness`。
 
 `NativeFrame.joint_nonvacuity` 复用原实际 Oracle 与步数，并验证扩表图中每个真实读取的载荷，含参数物理别名、额外分配及输出尾部。`extended_zero_pre_instance` 独立完成实际初始化和原 Pre 构造；最终证书从成功检查的有限表生成全部观察域，不要求调用者假定存在。当前扩表证书覆盖四个独立 Kernel；其余六个、通用 relocation、驱动元数据与生命周期仍待完成。见 [源码证据](../References/scalarmatmul-native-allocation-certificate-check.json)。
+
+[Ampere的兼容扩表执行保持](AMPERE_ALLOCATION_FRAME.md)已连接真实固定参数、实际K循环、原Pre下的copy访问、公共ldmatrix协议及真实供数行：任意实际Complete且满足同一CandidateConstraints见证的扩大候选，其所有运行步、同一Oracle/步数下的最终状态、原完成性和全部程序事件与原环境相同。扩大Observer域的全称Post和逐Pre联合非空洞性仍待接通；完整扩表证书仍为四个，其余六个未计为完成。原PTX/Pre/Post、22项约束和异步语义保持。

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-12T05:17:51.284896+00:00",
+  "checked_at_utc": "2026-12-12T06:38:25.042948+00:00",
   "entry": "Kernels/SimpleMegakernel/NativeMemoryProof.lean",
   "native_launch": "SimpleMegakernel.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "SimpleMegakernel.Unified.NativeMemory.original_pre_from_native_inputs",
@@ -235,5 +235,5 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "References/sources.lock.json": "0f2f593f3f0fc1810d2220b2430cb5ca38b3c94dca3917a66e0978df59bc9d04"
   },
-  "current_source_check": "Current2029-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields compared at actual raw events: seven group/source fields,three collective-control fields,and fully guarded coordinate-product result. Explicit128lane membership,actual descriptor/form equality,async issue identity,shared A/B source payload binding,generation uniqueness/order;SAME single/stream original22 witness. Actual complete unified run and successful original evaluator connect raw issue/matching and real next-state destination registers to conditional matrix result. Original noMixed/register/source guards,access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual1985-module public entry passed rc0 from empty owned caches with24 source fixtures/18 reporter tests;current four proof modules separately checked and full Audit passed,not2029-module cold replay. Complete remaining instruction/access-decomposition/native/lifetime and other required mechanisms remain open."
+  "current_source_check": "Current2063-module whole-project axiom Audit after integrating current published main. All34 new Ampere allocation-frame proof modules checked in exact-source affected closures; unchanged successful transitive artifacts reused. Actual native inputs/original Pre preserved. SAME actual enlarged Complete candidate and unchanged22 witness imply all-step whole-state equality to original memory, SAME-step original completion and identical program events. Covers original inactive/K=0/loop/output paths, actual LdMatrixProtocol supplier and all half-element bytes,actual cp.async payloads and complete next states. Expanded Observer universal Post and SAME22 joint nonvacuity remain OPEN; allocation-extension final certificates remain4. No existing runtime/frontend implementation/Kernel Pre/Post/22/async changed. Source/navigation/current CUTLASS PR exporters freshly checked; original1985-module public-entry cold rc0 remains baseline evidence,not current2063-module cold replay. Full independent paper/ISA model certification remains incomplete."
 }

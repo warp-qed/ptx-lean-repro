@@ -79,3 +79,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 [elementwise-native-allocation-certificate-check.json](elementwise-native-allocation-certificate-check.json) 绑定 Elementwise 任意合法兼容扩表的实际初始化、任意 Oracle/步数运行对应、全称原 Post、同候选全部22项 Consistent/Complete 和独立 Pre 实例。完整 Observer 域由实际有限分配表生成；证书不认证通用重定位或驱动分配来源。
 
 [author-presentation-basis.json](author-presentation-basis.json) 固定作者 GPU MODE 第125讲的补充说明及实际核对页码。它用于对照论文的 Oracle、事件、Observer、协议与边界说明，不作为作者 Lean 源码或81种形式覆盖清单。
+
+[ampere-native-execution-frame-check.json](ampere-native-execution-frame-check.json)绑定Ampere任意兼容扩表的实际输入保持、完整运行/源协议/逐字节来源、相同步数原Complete与程序事件对应；明确不声称扩大Observer域的最终Post或联合非空洞性已完成。

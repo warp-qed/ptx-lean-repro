@@ -1,3 +1,4 @@
+import Kernels.AmpereTiledMatmul.NativeCandidateFrameProof
 import Common.Proof.Correspondence.WgmmaProtocolExecutionRules
 import Common.Proof.Correspondence.WgmmaRegisterContextRules
 import Common.Proof.Correspondence.WgmmaResultCorrespondence
