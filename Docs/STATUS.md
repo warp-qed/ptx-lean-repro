@@ -178,3 +178,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [Ampere的兼容扩表执行保持](AMPERE_ALLOCATION_FRAME.md)已连接真实固定参数、实际K循环、原Pre下的copy访问、公共ldmatrix协议及真实供数行：任意实际Complete且满足同一CandidateConstraints见证的扩大候选，其所有运行步、同一Oracle/步数下的最终状态、原完成性和全部程序事件与原环境相同。扩大Observer域的全称Post和逐Pre联合非空洞性仍待接通；完整扩表证书仍为四个，其余六个未计为完成。原PTX/Pre/Post、22项约束和异步语义保持。
 
 Ampere 的兼容扩表证明已连接全部实际写入到完整 Observer 域的完成因果关系，并证明每个实际 Observer 与图中其他事件的双向无竞争。原始矩阵积 Post、完整图 mixed-size guard 及逐 Pre 同候选联合非空洞性仍待接通；完整扩表最终证书仍为四个。见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
+
+Ampere 扩大图的每个实际 shared 写入已定位到原 K 迭代和 A/B copy；A16/B8 不重叠、同类重叠区间一致及真实 copy→commit→wait_group 0 已连接，保留原 asyncSlots。shared 读来源、混合大小冲突排序和完整图 noMixed 仍待接通；这些来源/完成证明不增加完整扩表证书数量。

@@ -55,6 +55,16 @@ Pre(p, I, A, B)
 
 以上仍未恢复 MMA 的数学值，也未证明扩展图满足全部22项约束。下一步需要在完整图上证明原全局 mixed-size 保护，启用原内存法则后恢复 copy/ldmatrix/MMA 值及最终输出，并构造同候选的联合非空洞性。
 
+## 实际 shared 写入的迭代与完成组
+
+[NativeSharedWriteHistoryFrameProof](../Kernels/AmpereTiledMatmul/NativeSharedWriteHistoryFrameProof.lean)、[NativeSharedWriteCompleteFrameProof](../Kernels/AmpereTiledMatmul/NativeSharedWriteCompleteFrameProof.lean) 和 [NativeGraphSharedWriteSourceProof](../Kernels/AmpereTiledMatmul/NativeGraphSharedWriteSourceProof.lean) 将完整扩大图中每个 shared 写入定位到真实 CTA、活跃线程、K 迭代和 A/B copy 身份。证明覆盖入口、K=0、循环、四次输出及退出，并保留实际未知累加器。复用原单轮来源证明仅依赖已证明的原运行 Complete，不假设旧图 Consistent。
+
+[NativeSharedCopyUniformityFrameProof](../Kernels/AmpereTiledMatmul/NativeSharedCopyUniformityFrameProof.lean) 证明 A16/B8 写入区间不发生虚拟重叠；同类写入重叠时具有相同对齐区间。这没有排除同类写竞争，也没有改变其 taint 规则。
+
+[NativeCopyCompletionEventFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyCompletionEventFrameProof.lean) 保留几何、指令及地址窗口准入检查，通过公共实际前缀单调性定位真实 issue/effect、commit 和 wait。[NativeCopyCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyCompletionFrameProof.lean) 与 [NativeSliceCopyCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeSliceCopyCompletionFrameProof.lean) 将任意实际迭代的两个 copy 写连接到同图中的真实 wait_group 0；原 asyncSlots 唯一性再识别任意已分类写入与该真实完成效果。
+
+这些结论为后续 copy/ldmatrix 混合大小冲突和缓冲区复用的顺序证明提供来源及完成边。尚未证明完整图 noMixedSizeRace，未启用额外内存公理，也未完成最终数值 Post 或联合非空洞性。
+
 ## 文件与依赖
 
 | 文件或文件组 | 用途 |

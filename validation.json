@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-12T07:12:07.857125+00:00",
-  "checked_scope": "Current2071-module whole-project axiom Audit after integrating current published main. All8 new Ampere actual-graph/Observer proof modules checked in exact-source affected closures; unchanged successful transitive artifacts reused. Actual native inputs/original Pre preserved. SAME actual enlarged Complete candidate and unchanged22 witness imply all-step whole-state equality to original memory, SAME-step original completion and identical program events. Covers original inactive/K=0/loop/output paths, actual LdMatrixProtocol supplier and all half-element bytes,actual cp.async payloads and complete next states. All actual writes, including generic asynchronous shared effects under compatible physical aliases, reach the full actual enlarged Observer domain via API completion. All actual Observers have no dataRace in either direction against the full graph. Whole-program mixed-size guard,numeric Observer universal Post and SAME22 joint nonvacuity remain OPEN; allocation-extension final certificates remain4. No existing runtime/frontend implementation/Kernel Pre/Post/22/async changed. Source/navigation/current CUTLASS PR exporters freshly checked; original1985-module public-entry cold rc0 remains baseline evidence,not current2071-module cold replay. Full independent paper/ISA model certification remains incomplete.",
+  "checked_at_utc": "2026-12-12T07:23:16.797072+00:00",
+  "checked_scope": "Current2078-module whole-project axiom Audit after integrating current published main. All7 new Ampere shared-source/copy-completion proof modules checked in exact-source affected closures; unchanged successful transitive artifacts reused. Actual native inputs/original Pre preserved. SAME actual enlarged Complete candidate and unchanged22 witness imply all-step whole-state equality to original memory, SAME-step original completion and identical program events. Covers original inactive/K=0/loop/output paths, actual LdMatrixProtocol supplier and all half-element bytes,actual cp.async payloads and complete next states. All actual writes, including generic asynchronous shared effects under compatible physical aliases, reach the full actual enlarged Observer domain via API completion. All actual Observers have no dataRace in either direction against the full graph. Every actual shared write retains source CTA,active K slice and A/B identity;A16/B8 writes are virtually disjoint and same-kind overlaps uniform. Real copy issue/effect/commit/wait0 events use actual prefix membership and unchanged asyncSlots;arbitrary classified copies match their real completed effects. Whole-program mixed-size guard,numeric Observer universal Post and SAME22 joint nonvacuity remain OPEN; allocation-extension final certificates remain4. No existing runtime/frontend implementation/Kernel Pre/Post/22/async changed. Source/navigation/current CUTLASS PR exporters freshly checked; original1985-module public-entry cold rc0 remains baseline evidence,not current2078-module cold replay. Full independent paper/ISA model certification remains incomplete.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Complete independent paper/ISA semantic correspondence,required instruction/protocol forms,access decomposition,native opaque descriptors,remaining6 Kernel expanded allocation final certificates. Ampere actual complete SAME-witness all-step run/completion/program events frame is proved; actual full enlarged Observer completion/no-race is now proved; next prove whole-graph mixed-size guard,numeric Post and SAME22 joint nonvacuity. Relocation/driver metadata and allocation lifetimes remain open.",
+  "current_development_scope": "Complete independent paper/ISA semantic correspondence,required instruction/protocol forms,access decomposition,native opaque descriptors,remaining6 Kernel expanded allocation final certificates. Ampere actual complete SAME-witness all-step run/completion/program events frame is proved; actual full enlarged Observer completion/no-race and actual shared-write source/overlap/copy-wait0 completion are proved; next shared-read source and ordering,whole-graph mixed-size guard,numeric Post and SAME22 joint nonvacuity. Relocation/driver metadata and allocation lifetimes remain open.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -413,7 +413,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "3fefc1ea2f19e7a0200ebc01aa2c2cb20b4d0fbb117d9bd862975c63a0bde477",
-    "Audit.lean": "4b5e5582a00dbfa6c9d335137020e1457a11a2fbbd39fbd6a99387eb9f9fcfe1",
+    "Audit.lean": "36c0e5fbcd435bd9b531e7148c5584d17e302e996d54ba33265f6778dbb6e2d4",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1292,11 +1292,13 @@
     "Kernels/AmpereTiledMatmul/AccessAllocationProof.lean": "4503bad227f267c8d5bbbf91c1e4d0f29a7688c16ca2d39bda83c2e097e85eec",
     "Kernels/AmpereTiledMatmul/CurrentSliceReadValueProof.lean": "7925f7c2df72fa26d26e9894e2752d5a30c4dbb31bbff534f3fe91e87b7887f8",
     "Kernels/AmpereTiledMatmul/WitnessLaunchProof.lean": "7ca1702fcb82e36d15f215c91da96e2e6fda79e217d17bc790602fdaac13b2ae",
+    "Kernels/AmpereTiledMatmul/NativeCopyCompletionFrameProof.lean": "a0033358798a84487d0402731c55d5ea8a89227bf65aa7dc452d72697be2256b",
     "Kernels/AmpereTiledMatmul/NativeIterationDataFrameProof.lean": "fc8cc34fc1ea983f2968a988e334bc727131c840e562a1b063edeba0530a7e89",
     "Kernels/AmpereTiledMatmul/WitnessMemoryOrderProof.lean": "8d5e3614951274046ff6e3cfa99db18ef2f33d971e7e7cb9ceb13eb052e420dd",
     "Kernels/AmpereTiledMatmul/LoopMatrixProof.lean": "df8bb68db8dccb5e3641d2d8ac1bc01d029225ca967f47c1dcdfc4e1c0d5d7db",
     "Kernels/AmpereTiledMatmul/WitnessOriginFinalProof.lean": "b0b41b5d0aa68d91dac57af7f09bc28291064d332b9cae69f262aac4efbda207",
     "Kernels/AmpereTiledMatmul/BarrierInventoryProof.lean": "ba8478e93d38a5db6065d575eb5c83a70a29825a40b9957cc3c0d5589ca0aedf",
+    "Kernels/AmpereTiledMatmul/NativeSharedWriteHistoryFrameProof.lean": "52fedc3ba7b7b0d34d6835fe8780638b5d551844b30d279986fcf48e51694783",
     "Kernels/AmpereTiledMatmul/CopyCompletionProof.lean": "6bf4791cf8070a1a656fea01a731259e263c57295c5e573f0eaf05c146780064",
     "Kernels/AmpereTiledMatmul/WitnessObservedProof.lean": "2367db6089ad2e7e25973dde27cb16a90a0f17c57a1dd2e93ba962c156d78797",
     "Kernels/AmpereTiledMatmul/WitnessCurrentCopyProof.lean": "3d68bd8acf467bf94988485fd9e591059cb4581be02ea4871ef82e2074561698",
@@ -1321,6 +1323,7 @@
     "Kernels/AmpereTiledMatmul/MatrixRowSliceProof.lean": "d2457a93ea2fb9a723ca1d03029873ff50fc98ae3836d4332f147256b92ce4fe",
     "Kernels/AmpereTiledMatmul/WitnessReadProducerProof.lean": "2a5b06ce81eaa3b758d83d5a068d7aca5895d224b4f4a8dbaf01656961d09b68",
     "Kernels/AmpereTiledMatmul/NativeHistoryRegisterFrameProof.lean": "72c5416739d17a02520a275a0fff6d202b742e9dac7f3c53fea0244db3d5db71",
+    "Kernels/AmpereTiledMatmul/NativeSharedWriteCompleteFrameProof.lean": "d09273d9875fb5a580a5ff99c8ae7a69eb2dcbb7d15f81fe1ef3fedecb3632f0",
     "Kernels/AmpereTiledMatmul/WitnessLdFinalProjectionProof.lean": "e4a41b75698291bbcc24a25fa432d932e6bbfdc9622e5f5b81387f0bb4befa7e",
     "Kernels/AmpereTiledMatmul/WitnessGroupProductProof.lean": "1f1e5f3a4d673ad7497ebc7a98a0e07318e3ffd2048ab08077df08124eb9b4bb",
     "Kernels/AmpereTiledMatmul/CopySourceByteValueProof.lean": "efa752ff45b60ac936339c00ba429e7d41a80c34abd6f430c106a089a3da5fa4",
@@ -1377,6 +1380,8 @@
     "Kernels/AmpereTiledMatmul/WitnessOutputByteProof.lean": "b96795605a6430d415067ff7b8ea100cfba1a12db0600e2fc8b92317f530b559",
     "Kernels/AmpereTiledMatmul/WitnessParameterProof.lean": "e218c94c02930d2236c92db12ad7176b5c14e288b4a87e10287ccc11fcfc4f8d",
     "Kernels/AmpereTiledMatmul/SharedRaceUniformityProof.lean": "bcfc9150033aacdb1e9f435d6146551d9a27f1889887918590685307250c9883",
+    "Kernels/AmpereTiledMatmul/NativeCopyCompletionEventFrameProof.lean": "92ec070b730a6ddedf1756322063c29a9aad1add86a70fa6aee92ddb5924b79d",
+    "Kernels/AmpereTiledMatmul/NativeSharedCopyUniformityFrameProof.lean": "b31064f74ec3cff578e43c1932531fd9e12ac0f59782b04f297d999da6889e56",
     "Kernels/AmpereTiledMatmul/WitnessSourceAccessProof.lean": "7fe46423f4ee9aed6af6f81bdc5825c52dd0133e9852c616e8fd27f8ff7b7869",
     "Kernels/AmpereTiledMatmul/SharedCopyUniformityProof.lean": "d813691e4975a08e017fc2d4919e5ed3cefc223f05acfc2646c5a0f49ccd3ee2",
     "Kernels/AmpereTiledMatmul/SliceCopyWriteValueProof.lean": "038783ea5d3382464798bc92beb5f549274704690771e7896f2f99893f4641c8",
@@ -1410,6 +1415,7 @@
     "Kernels/AmpereTiledMatmul/OutputObserverValueProof.lean": "fa620baf5be0312af193fc7b494edf47a0403f9fb53ed1379ea71039ff7bafc4",
     "Kernels/AmpereTiledMatmul/NativeMemoryProof.lean": "3ff14a3c231e7c0325121ca6c5970d9139073eb89fc3b8bbd2bbaf390bfbbddd",
     "Kernels/AmpereTiledMatmul/MatrixRowCompleteProof.lean": "140c4de57dfd02b406214870b7b566d24dd0090e64d3aaa616fd0e69606078c4",
+    "Kernels/AmpereTiledMatmul/NativeGraphSharedWriteSourceProof.lean": "82f1f3c7b81cdc4348ef51773f2f9fac4552de4362ba07e770ee8028d0ba303f",
     "Kernels/AmpereTiledMatmul/WitnessOriginHistoryProof.lean": "806773e030017ec1696768d91f4cfe5ecd5a02e325c4de2648626b12895d6abf",
     "Kernels/AmpereTiledMatmul/WitnessMatrixIdentityProof.lean": "2a09f8d67c8af100b763f8a76894d7472dc75402ccb5c7d1eb90b516adce4bcf",
     "Kernels/AmpereTiledMatmul/WitnessObserverValueProof.lean": "88f4ed4f3882d1ddba13aee284297e20e633a0a903280040eca7856a5b7986ad",
@@ -1442,6 +1448,7 @@
     "Kernels/AmpereTiledMatmul/CopyValueTransportProof.lean": "e925082190197ce15088bca9854bc8d0aee725c6ba5711b0cffbea1ae218ef91",
     "Kernels/AmpereTiledMatmul/WitnessReadGraphProof.lean": "644c8c371f7c1d23b010e66da3e734c273388fcdbda3c12a7e05b194d74697c9",
     "Kernels/AmpereTiledMatmul/ActualSliceMatrixValuesProof.lean": "e66d47ad666eb0f183555295ed1daeafa2d1e25cb5a474e20c665c15efc9618e",
+    "Kernels/AmpereTiledMatmul/NativeSliceCopyCompletionFrameProof.lean": "43589d287f85df4a3f2b0e09a1e4dd89b15120ed32ba2c5032803c4cff9eb78e",
     "Kernels/AmpereTiledMatmul/DirectLaunchControlProof.lean": "75589e40cc0292e87231e8ed6f925bfa63cca8b81a56517aac1a448449e6ad3e",
     "Kernels/AmpereTiledMatmul/OutputUntaintedProof.lean": "85e013e73e368a101ce53307e3259efab42460edabd988ebdcb3a291d5cc83a0",
     "Kernels/AmpereTiledMatmul/ComponentInputCoordinatesProof.lean": "398f7cc742fb6489d2c0486791860cb6de0674a983c0d081393c1b418f743b9e",
@@ -2483,7 +2490,7 @@
     "Common/PTX/MemoryModel/Relations/Communication.lean": "962dd2eeb03f165cedfea9bce3410fdd778bcc1c220cb67ce2aba8dfae9af310",
     "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean": "ac74f2d748b00b5b659d73627c7ad4cfe3e64f5aeca170151827811e2dd995cb"
   },
-  "project_theorems_axiom_audited": 39687,
+  "project_theorems_axiom_audited": 39724,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2545,7 +2552,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T07:12:07.857125+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T07:23:16.797072+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2965,7 +2972,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "3bae984039fd8b84849130b12f5246f2d7b394cb47f4a22b4252375ce5b6ff90",
+  "check_log_sha256": "504012b784ff5ec1a20cb549b3025567a5340fda258fe3f09b83e51f34a72665",
   "errors": [],
   "cold_unified_workflow": {
     "command": "bash scripts/check_all.sh",
@@ -3866,9 +3873,11 @@
     "checked": true,
     "entries": [
       "Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean",
-      "Kernels/AmpereTiledMatmul/NativeAllocationFrameProof.lean"
+      "Kernels/AmpereTiledMatmul/NativeAllocationFrameProof.lean",
+      "Kernels/AmpereTiledMatmul/NativeSharedCopyUniformityFrameProof.lean",
+      "Kernels/AmpereTiledMatmul/NativeSliceCopyCompletionFrameProof.lean"
     ],
-    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified. All writes in the actual enlarged graph, including generic cp.async shared effects observed through physical aliases, reach the unchanged full Observer domain via actual API completion. Every Observer is race-free in both directions against the full graph. Whole-program mixed-size guard, numeric Post and joint nonvacuity remain OPEN.",
+    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified. All writes in the actual enlarged graph, including generic cp.async shared effects observed through physical aliases, reach the unchanged full Observer domain via actual API completion. Every Observer is race-free in both directions against the full graph. Whole-program mixed-size guard, numeric Post and joint nonvacuity remain OPEN. Full enlarged-graph shared writes classified by actual source CTA/active K slice/A-B identity. Same-kind overlapping copy writes are uniform;A16/B8 virtually disjoint. Actual copy issues/effects/commit/wait0 found by real prefix membership;all real slices complete their real copies. Original asyncSlots identifies arbitrary classified effect with actual completed effect. Shared-read ordering,noMixed,numeric Post and nonvacuity remain open.",
     "conclusions": {
       "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
       "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
@@ -3878,7 +3887,11 @@
       "actual_global_write_source": "AmpereTiledMatmul.NativeFrame.graph_global_write_source",
       "source_write_origins": "AmpereTiledMatmul.run_write_origins",
       "all_writes_cause_to_actual_observer": "AmpereTiledMatmul.NativeFrame.write_cause_to_observer",
-      "actual_observer_no_race": "AmpereTiledMatmul.NativeFrame.observer_no_race"
+      "actual_observer_no_race": "AmpereTiledMatmul.NativeFrame.observer_no_race",
+      "actual_shared_write_source": "AmpereTiledMatmul.NativeFrame.graph_shared_write_source",
+      "actual_shared_write_overlap": "AmpereTiledMatmul.NativeFrame.graph_shared_writes_overlap_uniform",
+      "actual_slice_copy_completion": "AmpereTiledMatmul.NativeFrame.actual_slice_copy_completion",
+      "actual_classified_copy_completion": "AmpereTiledMatmul.NativeFrame.classified_copy_completed"
     },
     "same_original_candidate_constraints_witness": true,
     "all_oracle_unconditional_run_equality_claimed": false,
@@ -3893,11 +3906,14 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "checked_at_utc": "2026-12-12T07:12:07.857125+00:00",
+    "checked_at_utc": "2026-12-12T07:23:16.797072+00:00",
     "actual_enlarged_observer_completion_proved": true,
     "actual_enlarged_observer_no_race_proved": true,
     "enlarged_whole_graph_no_mixed_guard_proved": false,
     "original_consistency_assumed": false,
+    "actual_shared_write_K_slice_source_proved": true,
+    "actual_shared_write_uniform_overlap_proved": true,
+    "actual_enlarged_copy_wait0_completion_proved": true,
     "source_record": "References/ampere-native-execution-frame-check.json"
   }
 }

@@ -30,6 +30,8 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.AmpereTiledMatmul.NativeSharedCopyUniformityFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeSliceCopyCompletionFrameProof",
         "Kernels.AmpereTiledMatmul.NativeObserverCompletionFrameProof",
         "Common.Proof.Correspondence.WgmmaProtocolExecutionRules",
         "Common.Proof.Correspondence.WgmmaRegisterContextRules",
@@ -1755,7 +1757,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "4b5e5582a00dbfa6c9d335137020e1457a11a2fbbd39fbd6a99387eb9f9fcfe1",
+      "source_sha256": "36c0e5fbcd435bd9b531e7148c5584d17e302e996d54ba33265f6778dbb6e2d4",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -8205,6 +8207,28 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeCopyCompletionEventFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeCopyCompletionEventFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGraphSharedWriteSourceProof",
+        "Kernels.AmpereTiledMatmul.CopyCompletionEventProof"
+      ],
+      "source_sha256": "92ec070b730a6ddedf1756322063c29a9aad1add86a70fa6aee92ddb5924b79d",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeCopyCompletionFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeCopyCompletionFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeCopyCompletionEventFrameProof",
+        "Kernels.AmpereTiledMatmul.CopyCompletionProof"
+      ],
+      "source_sha256": "a0033358798a84487d0402731c55d5ea8a89227bf65aa7dc452d72697be2256b",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeEntryRegisterFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeEntryRegisterFrameProof.lean",
       "imports": [
@@ -8268,6 +8292,16 @@
         "Common.Proof.Execution.Memory.GraphMemoryEventInvariantRules"
       ],
       "source_sha256": "a76b0e29f3f2bc0c0f8e5fb24ca8e6e19fac77a49eb0f4eb46f20b52dabe2320",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeGraphSharedWriteSourceProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeGraphSharedWriteSourceProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeSharedWriteCompleteFrameProof"
+      ],
+      "source_sha256": "82f1f3c7b81cdc4348ef51773f2f9fac4552de4362ba07e770ee8028d0ba303f",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -8528,6 +8562,18 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeSharedCopyUniformityFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeSharedCopyUniformityFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGraphSharedWriteSourceProof",
+        "Kernels.AmpereTiledMatmul.SharedCopyUniformityProof",
+        "Kernels.AmpereTiledMatmul.SharedWriteUniformityProof"
+      ],
+      "source_sha256": "b31064f74ec3cff578e43c1932531fd9e12ac0f59782b04f297d999da6889e56",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeSharedFootprintFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeSharedFootprintFrameProof.lean",
       "imports": [
@@ -8535,6 +8581,41 @@
         "Kernels.AmpereTiledMatmul.SharedCopyLayoutProof"
       ],
       "source_sha256": "e850744c214fa8c223ccd82dadec3edef49dad41f9a1ab246a5bc02b640daef7",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeSharedWriteCompleteFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeSharedWriteCompleteFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeSharedWriteHistoryFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeGraphGlobalWriteSourceProof",
+        "Kernels.AmpereTiledMatmul.SharedWriteCompleteClassificationProof"
+      ],
+      "source_sha256": "d09273d9875fb5a580a5ff99c8ae7a69eb2dcbb7d15f81fe1ef3fedecb3632f0",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeSharedWriteHistoryFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeSharedWriteHistoryFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGlobalWriteLoopFrameProof",
+        "Kernels.AmpereTiledMatmul.SharedWriteClassificationProof",
+        "Kernels.AmpereTiledMatmul.SourceProof"
+      ],
+      "source_sha256": "52fedc3ba7b7b0d34d6835fe8780638b5d551844b30d279986fcf48e51694783",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeSliceCopyCompletionFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeSliceCopyCompletionFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeCopyCompletionFrameProof",
+        "Kernels.AmpereTiledMatmul.CopyIdentityCompletionProof"
+      ],
+      "source_sha256": "43589d287f85df4a3f2b0e09a1e4dd89b15120ed32ba2c5032803c4cff9eb78e",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

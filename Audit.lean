@@ -1,3 +1,5 @@
+import Kernels.AmpereTiledMatmul.NativeSharedCopyUniformityFrameProof
+import Kernels.AmpereTiledMatmul.NativeSliceCopyCompletionFrameProof
 import Kernels.AmpereTiledMatmul.NativeObserverCompletionFrameProof
 import Common.Proof.Correspondence.WgmmaProtocolExecutionRules
 import Common.Proof.Correspondence.WgmmaRegisterContextRules

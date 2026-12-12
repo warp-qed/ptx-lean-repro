@@ -40,6 +40,8 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | 输入与数学计算（7 个；如 [ComponentAInputValueProof.lean](ComponentAInputValueProof.lean)、[ComponentBInputValueProof.lean](ComponentBInputValueProof.lean)、[ComponentRealValueProof.lean](ComponentRealValueProof.lean)） | 恢复实际读取值或本 Kernel 的数学计算，所需来源条件仍来自原执行和内存模型。 |
 | 轨迹、事件与关系（7 个；如 [ActualPrefixProof.lean](ActualPrefixProof.lean)、[DirectLaunchControlProof.lean](DirectLaunchControlProof.lean)、[DispatchProof.lean](DispatchProof.lean)） | 实际控制流、事件分类、关系或辅助不变量；通过 import 接入本目录的轨迹/正确性证明。 |
 
+`NativeSharedWriteHistoryFrameProof`、`NativeSharedWriteCompleteFrameProof`、`NativeGraphSharedWriteSourceProof` 定位完整扩大图中的真实 shared 写入及 K 迭代；`NativeSharedCopyUniformityFrameProof` 比较同类/异类 copy 区间。`NativeCopyCompletionEventFrameProof`、`NativeCopyCompletionFrameProof`、`NativeSliceCopyCompletionFrameProof` 在同一实际图中连接 issue、效果、commit 与 wait_group 0，并用原唯一性约束识别任意已分类效果。这些特化来源与完成引理用于后续 mixed-size guard，不表示数值 Post 已闭合。
+
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
