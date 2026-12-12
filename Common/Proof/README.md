@@ -120,6 +120,7 @@
 | [UniformRaceCoherenceCorrespondence.lean](Correspondence/UniformRaceCoherenceCorrespondence.lean) | race 条件、coherence的规范表达与对应推导 | `uniformSize_reversed`、`conflictAt_reversed`、`OperationCoherenceRaceSpecification` |
 | [VectorOrderSpecification.lean](Correspondence/VectorOrderSpecification.lean) | 向量访存：顺序关系的规范表达与对应推导 | `ComponentSequence`、`rank_bijective`、`chronological` |
 | [WgmmaCanonicalSpecification.lean](Correspondence/WgmmaCanonicalSpecification.lean) | WGMMA：标准坐标/布局的规范表达与对应推导 | `WgmmaCuTeAxis`、`WgmmaCuTeAxis.eval`、`wgmmaISACanonicalAxes` |
+| [WgmmaMnTmaLayoutCorrespondence.lean](Correspondence/WgmmaMnTmaLayoutCorrespondence.lean) | MN-major 满swizzle行宽布局的坐标交换与字节偏移，连接实际TMA写入和WGMMA转置读取的完整footprint | `wgmma_swizzled_mn_column_major_offset`、`wgmma_tma_column_major_address`、`wgmmaSharedRead_tma_column_major_footprint` |
 | [WgmmaTmaLayoutCorrespondence.lean](Correspondence/WgmmaTmaLayoutCorrespondence.lean) | 比较TMA绝对swizzle与WGMMA图案相位，推导行主序匹配条件并连接实际生产者写入/消费者读取footprint | `wgmma_swizzled_k_row_major_offset`、`wgmma_absolute_producer_phase`、`wgmma_absolute_producer_phase_iff` |
 
 ## Execution/Collectives

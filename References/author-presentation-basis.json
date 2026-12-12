@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "GPU MODE lecture125, Formalizing PTX in Lean",
+  "repository": "https://github.com/gpu-mode/lectures",
+  "revision": "09a09b68a691f979e1add2d5b0c6955b245bef42",
+  "path": "lecture_125/Formalizing_PTX_in_Lean.pdf",
+  "sha256": "f7d21c1c259dc6b6164a94bbff3812339e41a850c826ff1308affb94ed21e415",
+  "pages": 67,
+  "review_method": "All67 image-only slides rendered with Poppler and visually inspected; no text-layer extraction assumed.",
+  "scope": "Supplementary author explanation,not author source identity or semantic certification.",
+  "reviewed_topics": {
+    "23-30": "Memory-event relations and causality example",
+    "32-40": "Oracle-fed deterministic threads,actual events,consistent candidate filtering and synchronized final observation",
+    "41": "Over-approximation and omitted NTA/Fence-SC",
+    "42": "Application proof-size overview",
+    "43,45-59": "Termination,NTA,undefined behavior and compiler limitations",
+    "63-67": "Proxy/async completion,WGMMA synchronization,shuffle and sequential output handoff"
+  },
+  "Lean_source_or_81_form_inventory_link_in_this_presentation": false,
+  "only_outgoing_resource_links_on_slide61": [
+    "https://arxiv.org/abs/2611.04447",
+    "https://sf-tensor.com/engineering/formalizing-ptx"
+  ],
+  "full_model_complete": false
+}

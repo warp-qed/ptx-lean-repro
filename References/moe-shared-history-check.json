@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-12T03:00:42.030591+00:00",
+  "verified_at_utc": "2026-12-12T03:17:00.074601+00:00",
   "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
   "scope": "Current unified shared model:original-Pre universal FinalSpec,per-Pre SAME common22/Consistent/Complete candidate and independent original Pre satisfiability.",
   "conclusions": {
@@ -445,14 +445,14 @@
     "Kernels/MoERouting/WitnessStructureProof.lean": "384872f62585262724124ee2a37644040156eff22ddb2e97ca13d8db40bc7181",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
-    "References/sources.lock.json": "254fb9f3ee9bb6780f0429de44588c520648333ecc17a7a5e51fe184117be02e",
+    "References/sources.lock.json": "0f2f593f3f0fc1810d2220b2430cb5ca38b3c94dca3917a66e0978df59bc9d04",
     "Kernels/MoERouting/kernel.ptx": "6731d5ce39550609c1ef1e56894540b28455bfe1d86ab4e81001635596147443",
     "Kernels/MoEExperts/kernel.ptx": "4d2ed299ff7931a7df04ca04c3ff325bfabba71d009dd1aaeae6d966b4024319",
     "Kernels/MoECombine/kernel.ptx": "847a459ed49d5e0b95e1fa14721c89bb3c3e3f3b1ff83151904e6a15531d4f20"
   },
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "checked_at_utc": "2026-12-12T03:00:42.030591+00:00",
-  "current_source_check": "Current1984-module full project axiom Audit with exact-source successful dependency reuse. Elementwise arbitrary checked compatible finite allocation extensions, original Pre/Post and N=0; actual full input initialization, arbitrary Oracle/fuel full MachineState equality including faults, entire checked-table Observer domain including physical parameter aliases and unwritten Y tails. Actual graph derives noMixed and input untaint; universal original Post, SAME candidate all22 Consistent+Complete, independent initialized Pre satisfiability. Original10 Kernel, actual MoE history, runtime, frontend, original proofs/Pre/Post,22 constraints and async unchanged. Three Kernel allocation-extension certificates; other7, relocation/driver/lifetimes remain open. Current-runtime1952-module cold Lean/Audit and24source fixtures passed; original whole command rc1 at reporter only, corrected report re-evaluation and18regressions passed separately. No current-tree cold replay or full paper/ISA/hardware semantic certification.",
+  "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+  "current_source_check": "Current1985-module full project axiom Audit with exact-source successful dependency reuse. MN-major full-swizzle-row producer layout compared to fixed ISA canonical offsets and actual TMA/WGMMA transpose=true accesses: explicit MN row bound, arbitrary k/leading/start/base, existing phase criterion, actual inbounds/OOB transfer and complete same-CTA virtual footprint. No values/RF/visibility/extra Pre assumed; runtime,original10 Kernel/MoE/three allocation-extension certificates,22 constraints and all existing async semantics unchanged. New author lecture source pinned as supplementary conceptual reference only,not author code identity or81-form inventory. Current-runtime1952 cold Lean/Audit and24source fixtures passed; original wholecommand rc1 at reporter only, corrected report and18regressions separately passed. No current-tree cold replay or full paper/ISA/hardware certification.",
   "checked": true
 }

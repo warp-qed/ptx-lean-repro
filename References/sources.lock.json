@@ -194,6 +194,16 @@
       "url": "https://docs.nvidia.com/cuda/archive/13.4.2/floating-point/index.html",
       "sha256": "258c7ffd9874e2e21504efa5fa41eef358c0c20eb8ed6e697846bdd7a043c0a2",
       "role": "Auxiliary binary32/64 finite host input format reference; not IEEE arithmetic or whole-model correctness certification"
+    },
+    {
+      "name": "GPU MODE lecture125",
+      "version": "2026-12-04",
+      "repository": "https://github.com/gpu-mode/lectures",
+      "revision": "09a09b68a691f979e1add2d5b0c6955b245bef42",
+      "url": "https://raw.githubusercontent.com/gpu-mode/lectures/09a09b68a691f979e1add2d5b0c6955b245bef42/lecture_125/Formalizing_PTX_in_Lean.pdf",
+      "sha256": "f7d21c1c259dc6b6164a94bbff3812339e41a850c826ff1308affb94ed21e415",
+      "git_blob": "6c3130a96672c3485c9ecf6feb8720462547716d",
+      "role": "Author presentation supplementary conceptual source;67 image-only slides visually reviewed. Not author Lean implementation,81-form inventory,or a replacement for pinned paper v1/ISA."
     }
   ]
 }

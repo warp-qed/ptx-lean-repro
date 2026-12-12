@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.WgmmaMnTmaLayoutCorrespondence
 import Kernels.Elementwise.NativeAllocationCertificate
 import Tests.Execution.MessagePassing.Proof
 import Common.Proof.Correspondence.Integer16BinaryExecutionRules

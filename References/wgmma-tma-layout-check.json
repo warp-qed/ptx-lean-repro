@@ -3,9 +3,10 @@
   "checked": true,
   "entries": [
     "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean",
-    "Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean"
+    "Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean",
+    "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean"
   ],
-  "scope": "Address-layer full-function phase iff compares current TMA absolute swizzle with current WGMMA relative-origin interpretation for arbitrary64-bit start/offset and all3-bit base fields. Three swizzled K-major full-row2B layout family:actual descriptor stride,mode,row-width and phase conditions imply producer/consumer address equality. Actual successful TMA element including OOB yields actual weak async store;successful WGMMA half read in any sameCTA thread has equal complete virtual footprint,without prescribing values/RF/cause/completion. OriginalPre/Complete actual Hopper issue supplies original A/B descriptors;common bridge proves original two-stage layouts without newPre. No existing runtime/Kernel PTX/PrePost/22/async changes. Other MNmajor/partialwidth producers,rawdescriptor legality/nonzero hardware interpretation and complete access decomposition remain uncertified;not whole-entry cold replay.",
+  "scope": "Address-layer full-function phase iff compares current TMA absolute swizzle with current WGMMA relative-origin interpretation for arbitrary64-bit start/offset and all3-bit base fields. Three swizzled K-major full-row2B layout family:actual descriptor stride,mode,row-width and phase conditions imply producer/consumer address equality. Actual successful TMA element including OOB yields actual weak async store;successful WGMMA half read in any sameCTA thread has equal complete virtual footprint,without prescribing values/RF/cause/completion. OriginalPre/Complete actual Hopper issue supplies original A/B descriptors;common bridge proves original two-stage layouts without newPre. No existing runtime/Kernel PTX/PrePost/22/async changes. MN-major full-swizzle-row producer-coordinate comparison and actual successful TMA/WGMMA transpose=true footprints are additionally connected with explicit MN row bound; arbitrary k/leading retained. Cross-panel MNmajor/partialwidth producers,rawdescriptor legality/nonzero hardware interpretation and complete access decomposition remain uncertified;not whole-entry cold replay.",
   "phase_function_equivalence_bidirectional": true,
   "all_encoded_base_fields_retained": true,
   "arbitrary_64bit_start_and_offset": true,
@@ -134,6 +135,7 @@
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
     "Common/Proof/Correspondence/ConflictSpecification.lean": "24e4e4ea1ff05f869645d184fe8d52994a501cbe0a91a77f1804f3f5eb97f92c",
     "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
+    "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean": "9ebc43e53dc1c907462ed96ae01bec0bd21042b0f5e5834e51595bb0cfbd1dfd",
     "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean": "c1139f11d2855461d3b3f5ec384259094c3c3bbe01c8b95fb828ebbeb02e2717",
     "Common/Proof/Execution/Collectives/AsyncCompletionProvenance.lean": "26484625c78ac47ac8c3eb9fc04293aa2b88ac517c4520e5f01314b4816533aa",
     "Common/Proof/Execution/Collectives/AsyncProgramPointRules.lean": "2c85698eb89dd5a8a5fe4c0d6e019af9e584eab91b6564514f024dd2156e6748",
@@ -356,6 +358,12 @@
     "Kernels/HopperMatmulParam/WgmmaSignatureOutputProof.lean": "b0bc834362f7ad10cba52748f2b7c643625074c0ba9adfc26ab878d82cfcc640",
     "Kernels/HopperMatmulParam/WriteSpaceProof.lean": "c3116cacd37a8cc3f2b1d9923dabb594e39c13f6e084812ad940bab2ef5108e8"
   },
-  "checked_at_utc": "2026-12-12T03:00:42.030591+00:00",
-  "current_source_check": "Current1984-module full project axiom Audit with exact-source successful dependency reuse. Elementwise arbitrary checked compatible finite allocation extensions, original Pre/Post and N=0; actual full input initialization, arbitrary Oracle/fuel full MachineState equality including faults, entire checked-table Observer domain including physical parameter aliases and unwritten Y tails. Actual graph derives noMixed and input untaint; universal original Post, SAME candidate all22 Consistent+Complete, independent initialized Pre satisfiability. Original10 Kernel, actual MoE history, runtime, frontend, original proofs/Pre/Post,22 constraints and async unchanged. Three Kernel allocation-extension certificates; other7, relocation/driver/lifetimes remain open. Current-runtime1952-module cold Lean/Audit and24source fixtures passed; original whole command rc1 at reporter only, corrected report re-evaluation and18regressions passed separately. No current-tree cold replay or full paper/ISA/hardware semantic certification."
+  "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+  "current_source_check": "Current1985-module full project axiom Audit with exact-source successful dependency reuse. MN-major full-swizzle-row producer layout compared to fixed ISA canonical offsets and actual TMA/WGMMA transpose=true accesses: explicit MN row bound, arbitrary k/leading/start/base, existing phase criterion, actual inbounds/OOB transfer and complete same-CTA virtual footprint. No values/RF/visibility/extra Pre assumed; runtime,original10 Kernel/MoE/three allocation-extension certificates,22 constraints and all existing async semantics unchanged. New author lecture source pinned as supplementary conceptual reference only,not author code identity or81-form inventory. Current-runtime1952 cold Lean/Audit and24source fixtures passed; original wholecommand rc1 at reporter only, corrected report and18regressions separately passed. No current-tree cold replay or full paper/ISA/hardware certification.",
+  "swizzled_MN_major_fullrow_modes": 3,
+  "MN_major_actual_producer_coordinates_swapped": true,
+  "MN_major_row_coordinate_bound_explicit": true,
+  "MN_major_reduction_coordinate_and_leading_arbitrary": true,
+  "MN_major_actual_TMA_inbounds_and_OOB_connected": true,
+  "MN_major_actual_WGMMA_transpose_true_footprint_connected": true
 }

@@ -64,3 +64,7 @@
 
 
 [16位普通算术对应](INTEGER16.md#普通二元一元运算与除零的对应)已覆盖当前全部10种二元运算和neg/abs/not，在输入规范化的静态profile范围内连接实际evalScalar及目的寄存器。除零保持任意同宽Oracle答案，signed除法/余数保留两种既有舍入与溢出回绕，输出掩码及生产者backing任意。未改运行语义、原Pre或22项约束；未规范化策略及完整机器包含关系仍待审核。
+
+## 作者补充讲座
+
+[GPU MODE第125讲](https://github.com/gpu-mode/lectures/tree/09a09b68a691f979e1add2d5b0c6955b245bef42/lecture_125) 的67页图像型幻灯片已逐页渲染核对，固定来源与页码见 [author-presentation-basis.json](../References/author-presentation-basis.json)。其中线程Oracle、候选筛选、完成后观察、协议和局限说明可辅助阅读本项目；该资料未提供 Lean 实现或81种指令的逐项清单，不能据此提高作者源码同一性或完整模型认证等级。论文v1和固定ISA仍为正式依据。

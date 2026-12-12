@@ -91,4 +91,19 @@ canonical byte offset = row×W + 2×column
 
 [Hopper的实际布局接入](../Kernels/HopperMatmulParam/ProducerConsumerLayoutProof.lean) 使用原Pre、Complete和真实issue，恢复其两套A/B描述符，并由公共桥接推出原TMA地址关系；没有新增布局前提。原全称正确性、联合非空洞性和Pre可满足性证书保持。
 
-其余MN-major或未满swizzle行宽生产者、任意原始描述符合法性、完整访问分解，以及非零图案原点的独立规范对应仍需审核。当前源码闭包与检查范围见 [wgmma-tma-layout-check.json](../References/wgmma-tma-layout-check.json)。
+MN-major 的满行宽局部布局现按下节核对；跨多个MN面板及未满swizzle行宽生产者、任意原始描述符合法性、完整访问分解，以及非零图案原点的独立规范对应仍需审核。当前源码闭包与检查范围见 [wgmma-tma-layout-check.json](../References/wgmma-tma-layout-check.json)。
+
+## MN-major：物理生产者坐标交换
+
+[WgmmaMnTmaLayoutCorrespondence](../Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean) 复用上节相位判据及固定 ISA canonical 表。对MN-major消费者，TMA物理行沿MN方向，物理行号为k。每元素2B、满行宽W、八行stride=8W且0≤mn<boxWidth=W/2时：
+
+```text
+canonical(MN-major, mn, k) = k×W + 2×mn
+                         = (k×boxWidth+mn)×2
+```
+
+这里k和leading字段任意；MN范围明确限定在这一物理行内。`wgmma_tma_column_major_address` 将上述偏移接到任意实际描述符start/base和既有相位条件，证明与TMA的 `sharedByte(start,k×boxWidth+mn)` 相同，不把MN-major误套到K-major的 `(mn,k)` 线性化。
+
+`MachineState.tma_element_wgmma_column_major_footprint` 从实际成功 `tmaElementStep` 恢复异步写入，并连接同CTA任意消费者的真实 `wgmmaSharedRead(...,transpose=true,...)`。in-bounds和OOB零填充均保留，两个Oracle各自任意；只证明空间、基址和完整宽度相同，不选择值、RF或cause，也不从地址相等推出完成/可见性。
+
+这是对现有模型的实际生产者布局比较，不是新增异步程序、观察规则或存在性见证。MN范围和布局条件描述本项覆盖的生产者族，不修改指令准入或任何Kernel Pre；跨多个MN面板、部分行宽及独立硬件语义仍未认证。

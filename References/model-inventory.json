@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.WgmmaMnTmaLayoutCorrespondence",
         "Kernels.Elementwise.NativeAllocationCertificate",
         "Tests.Execution.MessagePassing.Proof",
         "Common.Proof.Correspondence.Integer16BinaryExecutionRules",
@@ -1747,7 +1748,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "d6da2e67f76332877dbc4aabef15379f7fa5e4abba076e4c6bceef187dc7d73f",
+      "source_sha256": "0c35b0b9490ed6dac767caa915e40a43ddf09ebd81fa4fd37a40ed9e9d56f68e",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3894,6 +3895,16 @@
         "Common.Proof.Execution.Collectives.WgmmaPatternPhaseRules"
       ],
       "source_sha256": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaMnTmaLayoutCorrespondence",
+      "path": "Common/Proof/Correspondence/WgmmaMnTmaLayoutCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence"
+      ],
+      "source_sha256": "9ebc43e53dc1c907462ed96ae01bec0bd21042b0f5e5834e51595bb0cfbd1dfd",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

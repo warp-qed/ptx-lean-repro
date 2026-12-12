@@ -34,7 +34,7 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。TwoThreadAdd、SimpleMegakernel和Elementwise已在原Pre下完成任意合法兼容扩表的实际初始化、全称Post和同候选联合非空洞性；下一步推进其他Kernel的任意扩表及通用重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
 
-统一公开入口保留已成功的完整冻结基线记录。最近1952模块冷检查全部 Lean、公理审计和24项实际源回归通过，但整条命令因最终报告遗漏 CUTLASS 返回1；报告修正与18项回归另行验证，未重标原运行成功。当前1984模块已通过完整公理审计，新增 Elementwise 扩表证明不修改运行语义；当前整树尚未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
+统一公开入口保留已成功的完整冻结基线记录。最近1952模块冷检查全部 Lean、公理审计和24项实际源回归通过，但整条命令因最终报告遗漏 CUTLASS 返回1；报告修正与18项回归另行验证，未重标原运行成功。当前1985模块已通过完整公理审计，新增 Elementwise 扩表证明不修改运行语义；当前整树尚未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
 [global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。原inputImage下任意Consistent/Complete候选的描述符未taint、整体noMixed和无条件新鲜度已证明；该实际历史的端到端功能输出已证明，不限定期望Oracle或改变内存保护。
 
