@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-12T07:49:35.277141+00:00",
+  "checked_at_utc": "2026-12-12T08:22:44.646284+00:00",
   "entry": "Kernels/TwoThreadAdd/NativeGenericInputProof.lean",
   "native_launch": "TwoThreadAdd.Unified.NativeGenericInput.generic_source_launch",
   "original_Pre_derived": true,
@@ -240,5 +240,5 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "current_source_check": "Current2100-module whole-project axiom Audit;all22 new Ampere actual read/barrier/order/race-guard proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre and SAME actual full enlarged Complete candidate/original22 witness retained. Complete actual shared-read sources,arrival inventories and real arrival/return pairs;sparse generation alignment with original readiness/exit exemptions;actual copy completion,publication/reuse order and checked physical/proxy byte cause. Source program reads avoid C;global stores are original aligned4B C accesses;actual full Observer domain retained and API ordered. Full enlarged-graph noMixedSizeRace is PROVED,activating original EnabledMemoryLaws through the UNCHANGED guard. Actual copy/ldMatrix/MMA numeric values,expanded Observer universal Post and SAME22 joint nonvacuity remain OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async changed. Source/navigation/reporter/current7CUTLASS PR exporters freshly checked;actual1985-module public-entry cold rc0 remains baseline,NOTcurrent2100cold. Full independent paper/ISA model certification remains incomplete."
+  "current_source_check": "Current2149-module whole-project axiom Audit;49 new proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre,SAME actual enlarged Complete candidate/original22 witness,full enlarged Observer domain retained. Original noMixed and memory laws connected to actual copy input bytes,shared latest write and untaint,ldmatrix values,complete MMA inventory,sparse-generation alignment,source tile product,actual full accumulation and four matrix-product store payloads. Expanded Observer universal Post,SAME22 joint nonvacuity and independent expanded PreSAT remain OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates freshly checked. Actual1985-module cold rc0 remains baseline,NOTcurrent-tree cold. Full independent paper/ISA model certification incomplete."
 }

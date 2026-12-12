@@ -46,6 +46,17 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 
 `NativeSharedPublicationFrameProof`、`NativeSharedReuseFrameProof`、`NativeSharedAccessOrderingFrameProof` 证明实际发布/复用排序；`NativeSharedPhysicalFrameProof`、`NativeSharedReadWriteCauseFrameProof` 保留物理/proxy端点；`NativeSharedOverlapFrameProof`、`NativeSharedRaceUniformityFrameProof` 比较实际 shared 冲突。`NativeReadLayoutLoopFrameProof` 和 `NativeNonCReadCompleteFrameProof` 推导实际程序不读 C，未假设辅助旧布局候选 Consistent。`NativeGlobalWriteShapeFrameProof`、`NativeGlobalRaceUniformityFrameProof` 处理实际 C 写入及 Observer 排序，最终 [NativeNoMixedFrameProof.lean](NativeNoMixedFrameProof.lean) 在原Pre和同一见证下启用原内存法则。数学 Post 与逐Pre联合非空洞性仍待连接，完整扩表证书数量保持四个。
 
+兼容扩表的数值证明接入以下文件组，阅读主线为实际输入字节 → shared 当前写源 → ldmatrix → MMA → 循环累加 → store：
+
+| 文件组 | 用途 |
+| --- | --- |
+| `NativeInputWriteExclusion*` / `NativeCopyReadValue*` / `NativeCopySourceRead*` / `NativeCopyValueTransport*` / `NativeSliceCopy*` / `NativeClassifiedCopyValue*` | 在完整扩大图中恢复真实 copy 读写字节，保持原 Oracle 和异步协议。 |
+| `NativeCopySlotIdentity*` / `NativeSharedWriteOrdering*` / `NativeSharedWriteByteOrdering*` / `NativeSharedWriteNoRace*` / `NativeSharedWriteRaceExclusion*` / `NativeSharedUntainted*` | 实际 copy 身份、跨轮 shared 复用、逐字节顺序、无竞争和未 taint。 |
+| `NativeDirectionalSharedOrdering*` / `NativeSharedCopyByteIdentity*` / `NativeClassifiedCopyPosition*` / `NativeGraphCopyPosition*` / `NativeCurrentSliceReadValue*` | 量化整个图的所有写者，推出矩阵读取等于当前迭代 copy 的实际写入。 |
+| `NativeMatrixA/BComponentAddress*` / `NativeComponentA/B*` / `NativeActualMatrixEvent*` / `NativeActualSliceMatrixRecords*` / `NativeActualSliceInputBytes*` / `NativeActualSliceMatrixValues*` / `NativeMmaInputValue*` | 公共协议选出的实际 lane、矩阵字节地址、真实事件与寄存器元素值。 |
+| `NativeMma*Inventory*` / `NativeActualSliceMmaEvent*` / `NativeMmaSourceIdentity*` / `NativeMmaGeneration*` / `NativeMmaSliceAlignment*` / `NativeMmaGroupInputValue*` / `NativeMmaTileProduct*` | 完整实际 MMA 清单、稀疏代次、同 K 迭代的 lane 分组及矩阵 tile 乘加。 |
+| `NativeMatrixSegmentWitness*` / `NativeIterationWitness*` / `NativeMmaHistory*` / `NativeAccumulation*` / `NativeOutputHistory*` / [NativeOutputProductValueFrameProof](NativeOutputProductValueFrameProof.lean) | 同一候选的实际 MMA 链、完整矩阵积累加、输出寄存器和四条真实 store 的矩阵积 payload。最终扩大域 Observer Post/联合非空洞性仍待完成。 |
+
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。

@@ -63,3 +63,5 @@ NativeExecutionFrameRules还证明已检查footprint的物理字节/值关系在
 [NativeCopyFrameRules](NativeCopyFrameRules.lean) 和 [NativeMatrixFrameRules](NativeMatrixFrameRules.lean) 保持原成功cp.async/ldmatrix的完整下一状态；矩阵规则保留全lane地址检查。[NativeReverseAccessFrameRules](NativeReverseAccessFrameRules.lean) 和 [NativeMatrixReverseFrameRules](NativeMatrixReverseFrameRules.lean) 在已证明所有实际footprint字节原来已分配后恢复原成功求值，不从新增分配直接推出逆向接受。Ampere的实际来源和完整运行连接放在其Kernel目录，范围见[AMPERE_ALLOCATION_FRAME](../Docs/AMPERE_ALLOCATION_FRAME.md)。
 
 [NativeAllocatedAccessFrameRules](NativeAllocatedAccessFrameRules.lean) 对任意 Byte 类型及已在原布局逐字节覆盖的 footprint，证明合法扩表保持整个 atPhysical 字节/值关系；不要求重新构造访存或额外改变执行事件。
+
+[NativePhysicalByteFrameRules](NativePhysicalByteFrameRules.lean) 证明任意字节类型、任意已覆盖实际访问在兼容扩表后仍指向同一物理字节和值；这是逐字节正向引理，不假设完整足迹覆盖，也不证明逆向访问接受。

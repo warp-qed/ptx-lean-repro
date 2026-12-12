@@ -1,6 +1,6 @@
-# Ampere：兼容分配扩展中的实际执行与内存保护
+# Ampere：兼容分配扩展中的实际执行、内存法则与矩阵积写入
 
-AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；同一完整图的 mixed-size guard 与原内存法则启用也已证明。最终全称 Post 和逐 Pre 联合非空洞性仍待接通。
+AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；同一完整图的 mixed-size guard 与原内存法则启用也已证明。实际 copy 读取/写入的输入字节、同迭代 shared 读值、ldmatrix 元素和 MMA 片段均已从同一完整扩大图推出。稀疏 MMA 代次按真实全事件清单对齐，进而证明逐轮乘加、完整 K 累加和四条真实 store 的矩阵积 payload；普通数据与集体答案仍由实际 Oracle 提供。最终 Observer 的全称 Post、该扩大域中同候选全部22项联合非空洞性和独立扩表 Pre 实例仍待闭合。
 
 ## 为什么不能直接对任意 Oracle 比较运行
 
@@ -86,6 +86,29 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
 
 这保留同一真实候选、同一见证、全部原保护条件和完整 Observer 域。它不等于已证明矩阵积 Post，也没有构造非空洞性见证；这些仍是后续义务。
 
+## 从实际读取到矩阵积写入
+
+本段保持原 Pre、同一实际候选 `e`、同一原22项约束见证 `w` 和完整扩大 Observer 域。
+
+1. `NativeInputWriteExclusionFrameProof` 和 `NativeCopyReadValueFrameProof` 从全部实际写入分类证明 A/B 没有写者且未 taint，使用已启用的原内存法则确定 copy 源字节。
+2. `NativeCopySourceReadFrameProof`、`NativeCopyValueTransportFrameProof` 及 `NativeSliceCopy*` 定位真实 copy 前缀、源读和目的写，保留实际 payload、query 和 asyncSlots；推出每轮 A16/B8 写入的输入字节。
+3. `NativeSharedWriteOrdering*`、`NativeSharedWriteByteOrdering*`、`NativeSharedWriteNoRace*`、`NativeSharedUntainted*` 及 `Native*CopyPosition*` 在整个实际图上量化所有写者，证明相同迭代的 copy 是矩阵读取对应字节的当前来源。后续迭代写入由实际 barrier 复用顺序排除。
+4. `NativeMatrixA/BComponentAddress*`、`NativeComponentA/B*` 用公共 ldmatrix 协议实际选出的供数 lane 和 ISA 分量坐标连接输入字节。`NativeActualSliceMatrixRecords*`、`NativeActualSliceInputBytes*`、`NativeActualSliceMatrixValues*` 与 `NativeMmaInputValue*` 将真实事件、读取编码、寄存器值和 MMA 操作数接通。
+5. `NativeMma*Inventory*` 给出包括 inactive、K=0、输出和 ret 的全部真实 MMA 事件；`NativeMmaGeneration*`、`NativeMmaSliceAlignment*` 从原协议推出稀疏代次对齐。`NativeMmaGroupInputValue*` 和 `NativeMmaTileProduct*` 因而得到实际 32 lane 组的原矩阵 tile 乘加结果，不预设连续代次。
+6. `NativeMatrixSegmentWitness*`、`NativeIterationWitness*`、`NativeMmaHistory*` 保留同一图的实际 MMA 链；`NativeAccumulation*` 以该链归纳到完整矩阵积。`NativeOutputHistory*` 连接真实输出寄存器，最终 [NativeOutputProductValueFrameProof](../Kernels/AmpereTiledMatmul/NativeOutputProductValueFrameProof.lean) 证明四条真实 store 的 payload 是原数学矩阵积。
+
+```text
+原 Pre + 合法兼容扩表 + Complete(e) + CandidateConstraints(e,w)
+  ⇒ 原 noMixed 保护成立 ⇒ 原内存法则启用
+  ⇒ 实际 copy 输入字节 ⇒ 同轮 shared 读字节
+  ⇒ 实际 ldmatrix 元素 ⇒ 同 K 迭代的实际 MMA 组
+  ⇒ 每轮 tile 乘加 ⇒ 完整 K 累加 ⇒ 四条真实 store 的矩阵积 payload
+```
+
+`NativeFrame.MmaLink` 和 `NativeFrame.AccumulationHistory` 仅记录公共执行的真实状态、事件及同一见证的匹配关系，未添加第二套解释器。原布局的数据构造证据只在完整状态对应及原访问覆盖已经证明后复用；没有假设辅助候选 Consistent。数值结论使用论文的精确实数抽象，不是 binary16/binary32 舍入误差证明。
+
+真实 store 的值已经确定，仍需证明完整扩大图中的 C 字节写者唯一、未 taint，并以原 Observer 法则推出最终 Post；另需构造覆盖额外 global 视图及物理别名的同候选联合非空洞性见证。
+
 ## 文件与依赖
 
 | 文件或文件组 | 用途 |
@@ -109,4 +132,4 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
 
 上述结论没有证明扩大 Observer 域下的最终 Post，也没有构造该域中满足全部22项约束的同一完整候选。程序事件相同不等于完整观察图相同；不得从状态迁移直接断言扩大图的 Consistent 已经迁移。
 
-后续要保留实际扩大分配表生成的完整 Observer 域，连接其字节访问、最终值与同一约束见证，并给出原 Pre 下的全称 Post、逐 Pre 联合非空洞性及独立 Pre 实例。完整扩表证书目前仍为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul 四个；Ampere 尚未计入第五个。完整论文模型、ISA 整体包含关系及真实驱动分配来源仍未认证。
+后续要保留实际扩大分配表生成的完整 Observer 域，将已证明的真实矩阵积写入连接到最终观察值与同一约束见证，并给出原 Pre 下的全称 Post、逐 Pre 联合非空洞性及独立 Pre 实例。完整扩表证书目前仍为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul 四个；Ampere 尚未计入第五个。完整论文模型、ISA 整体包含关系及真实驱动分配来源仍未认证。
