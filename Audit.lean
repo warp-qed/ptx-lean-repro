@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.Integer16ShiftSpecification
 import Tests.Execution.LoadBuffering.CausalityProof
 import Tests.Execution.LoadBuffering.ConsistencyProof
 import Tests.Execution.LoadBuffering.GraphProof

@@ -57,4 +57,47 @@ theorem normalized_equality_uses_nominal_operands
 #print axioms normalized_high_product_uses_nominal_operands
 #print axioms retained_equality_observes_extra_operand_bits
 #print axioms normalized_equality_uses_nominal_operands
+
+/-- Retained multiplication creates physical0xfffe0001,nominal1.
+The following u32 count17 distinguishes nominal16 from full32 clamping. -/
+def largeCount : List Instruction := [
+  ⟨none,.scalar (.move (.unsigned .w16) 0 (.immediate (.bits 16 65535)))⟩,
+  ⟨none,.scalar (.product .low false .w16 1 (.register 0) (.register 0))⟩,
+  ⟨none,.scalar (.shift false false .w16 2 (.register 1) (.immediate (.bits 32 17)))⟩,
+  ⟨none,.scalar (.integerConvert ⟨false,.w16,false,.w32⟩ 3 (.register 2))⟩,
+  ⟨none,.scalar .exit⟩]
+
+def physicalCount : MachineProfile :=
+  {signedDivisionRounding:=.towardZero,integer16Execution:=fun _=>.physical32}
+
+def normalizedPhysicalCount : MachineProfile :=
+  {signedDivisionRounding:=.towardZero,integer16Execution:=fun pc=>
+    if pc=2 then {Integer16Execution.physical32 with canonicalArithmeticInput0:=true}
+    else .physical32}
+
+theorem nominal_count_boundary (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (memory : MemoryEnvironment) (oracle : Oracle) :
+    (run largeCount geometry thread Integer16.retained memory oracle 5).registers 3=
+      some (.bits 32 65534) := by cbv
+
+theorem physical_count_preserves_full_shift (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (memory : MemoryEnvironment) (oracle : Oracle) :
+    (run largeCount geometry thread physicalCount memory oracle 5).registers 3=
+      some (.bits 32 32767) := by cbv
+
+theorem normalized_physical_count_removes_high_bits
+    (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (memory : MemoryEnvironment) (oracle : Oracle) :
+    (run largeCount geometry thread normalizedPhysicalCount memory oracle 5).registers 3=
+      some (.bits 32 0) := by cbv
+
+theorem physical_count_complete_without_queries
+    (geometry : LaunchGeometry) (thread : ThreadCoord geometry)
+    (memory : MemoryEnvironment) (oracle : Oracle) :
+    (run largeCount geometry thread physicalCount memory oracle 5).status=.exited ∧
+      (run largeCount geometry thread physicalCount memory oracle 5).query=0 := by
+  constructor <;> cbv
+
+#print axioms physical_count_preserves_full_shift
+#print axioms physical_count_complete_without_queries
 end PTX.Model.Tests.Integer16Operations

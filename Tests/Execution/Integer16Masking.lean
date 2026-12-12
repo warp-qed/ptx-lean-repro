@@ -107,7 +107,8 @@ def wideProgram : List Instruction := [
   ⟨none,.scalar .exit⟩]
 def allMasks : MachineProfile :=
   {signedDivisionRounding:=.towardZero,
-   integer16Execution:=fun _=>⟨true,true,true,true,true⟩}
+   integer16Execution:=fun _=>
+     {Integer16Execution.canonicalInputs32 with canonicalArithmeticResult:=true}}
 
 /-- A mad.wide.u16 accumulator and result are DECLARED32bit:neither may
 be truncated by a16bit input/result masking choice. -/

@@ -189,6 +189,13 @@ def integerShift16Retained (left signed : Bool) (value : BitVec 32)
     (count : BitVec 32) : BitVec 32 :=
   integerShift left signed value (BitVec.ofNat 32 (min count.toNat 16))
 
+/-- Both declared-count and full32-bit promoted shifts are represented.
+No dynamic Oracle choice or new consistency predicate is introduced. -/
+def integerShift16Promoted (physicalCount left signed : Bool) (value count : BitVec 32) :
+    BitVec 32 :=
+  if physicalCount then integerShift left signed value count
+  else integerShift16Retained left signed value count
+
 /-- The high-product bit position remains the instruction's declared16;
 retained precision does not reinterpret mul.hi.u16 as mul.hi.u32. -/
 def product16Retained (part : ProductPart) (signed : Bool)
@@ -315,7 +322,8 @@ noncomputable def evalScalar (s : MachineState) (geometry : LaunchGeometry)
       if width=.w16 && profile.retainInteger16 s.pc then
         let av←s.integer16ArithmeticWord a (←s.operand geometry thread a) signed (profile.maskInteger16Input s.pc 0)
         let cv ← bits 32 (← s.operand geometry thread count)
-        return next.writeInteger16 dst (profile.integer16Result s.pc signed (integerShift16Retained left signed av cv))
+        return next.writeInteger16 dst (profile.integer16Result s.pc signed
+          (integerShift16Promoted (profile.integer16Execution s.pc).physicalShiftCount left signed av cv))
       else
         let av ← bits width.bits (← s.operand geometry thread a)
         let cv ← bits 32 (← s.operand geometry thread count)

@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.Integer16ShiftSpecification
 import Common.Proof.Execution.State.TensorMapReplaceFacetRules
 import Common.PTX
 import Common.Proof.Execution.State.Observer

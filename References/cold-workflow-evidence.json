@@ -19,69 +19,30 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2227,
+  "current_project_modules": 2228,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "8new actualsource ordinarymemory conformance proof modules. Originalruntime/frontend/KernelPTX/Pre/Post/22/asyncunchanged;AuditandTestsrootimportsextended. No currentcold claim.",
-  "executable_source_changes": "One new actual LoadBuffering PTX fixture with pinnedparserAST andchecked source-launch proof. Existing sources/semantics unchanged. Current AST/export/reporter gates replayed;old1985-modulecold staysbaseline.",
+  "Audit_change": "Entirecurrent2228-module dependency closure revalidated afterpublicInteger16shift semantic extension;all original10Kernel/MoE/native/async proofs retained. Allprojecttheoremsstandard3only;successful exactsource artifacts only.",
+  "executable_source_changes": "Integer16Execution addsstaticphysicalShiftCount andphysical32preset;actualevalScalar usesnominal16/full32choice. Oneoldtestpositionalconstructorconvertedtonamedfields,assertionsunchanged. Current24PythonLeanfixturesandapplicationPythonchecks+18reportersrerun. Old1985-modulecold staysbaseline,not currentcold.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 40642,
-  "current_Audit_log_sha256": "c7e2fd32f94e7a03a7d1bdb158aa2d05a1826a239b8277c072cbb9b66fb8bb85",
+  "current_theorem_declarations_axiom_audited": 40628,
+  "current_Audit_log_sha256": "d282e0f0d35efc72e0dda7af24dd1ac6153836035ee4b6e7c535ef8d72621ee4",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2227-module full-project axiom Audit;8 new LoadBuffering test modules checked in affected exact-source closures. Actual fullsource two-thread dependent-load/store candidate fromzero inputs has SAME22 Consistent/Complete,all11 EnabledMemoryLaws,originalnoMixed,untaintedprogramreads,bothreads1andactualpo+rfcycle. This tests paper omissionofNTA,NOT ISAallowed/hardwareoutcome. Original10Kernel/MoE/Pre/PTX/Post/runtime/frontend/22/async unchanged. Successful exacttransitive artifacts reused.11source/navigation/reporter/current7CUTLASS gates. Actual1985cold baseline retained,NOTcurrentcold. Fullpaper/ISA/model incomplete.",
-  "current_comparison_base_commit": "c8cb752847d830485e283134b9b7babca72f384e",
-  "current_model_extension": {
-    "record": "References/tensor-map-history-check.json",
-    "actual_programs": [
-      "Tests/Execution/TensorMapHistory/producer.ptx",
-      "Tests/Execution/TensorMapHistory/consumer.ptx"
-    ],
-    "unified_Consistent_and_Complete_joint_nonvacuity": true,
-    "arbitrary_input_words": "first second : BitVec64",
-    "same_candidate_same22": true,
-    "actual_source_resource_input_admission": true,
-    "arbitrary_successful_TMA_source_provenance": true,
-    "supported_descriptor_storage": [
-      "kernelParam",
-      "constant",
-      "global"
-    ],
-    "descriptor_storage_ordinary_oracle_query": 1,
-    "fixed_host_parameters_direct": true,
-    "mutable_global_TMA_stream_gate_open": true,
-    "runtime_evaluator_changed_in_this_phase": true,
-    "actual_separate_full128B_read_write_events": true,
-    "actual_source_phase_read_before_write": true,
-    "actual_source_old_read_rejects_later_write_under_original_guard": true,
-    "actual_split_history_all22_joint_nonvacuity_proved": true,
-    "arbitrary_complete_consumer_entire_source_events_proved": true,
-    "arbitrary_finite_polling_first_success_derived": true,
-    "weak_replacement_self_source_memory_component_boundary_proved": true,
-    "weak_replacement_full_Consistent_counterexample_proved": false,
-    "non_atomic_internal_read_write_source_order_connected": true,
-    "full_non_atomic_ISA_correspondence_certified": false,
-    "original_22_constraints_changed": false,
-    "original_Kernel_Pre_Post_changed": false,
-    "arbitrary_completed_consumer_actual_descriptor_source_proved": true,
-    "arbitrary_descriptor_validity_derived_from_common_guard": true,
-    "arbitrary_complete_producer_state_and_event_normal_form_proved": true,
-    "unknown_consumer_literal_inputs_and_control_frame_proved": true,
-    "descriptor_and_complete_tx_same_unknown_map_proved": true,
-    "arbitrary_candidate_transfer_budget16_derived": false,
-    "universal_descriptor_freshness_proved": false,
-    "native_opaque_encoding_certified": false,
-    "full_model_complete": false
-  },
-  "current_source_manifest_sha256": "792a6c1a3f22796d71daf29ce7b38195938761cae993fb226c13c20d10be5fae",
+  "scope": "Current2228-module whole-project axiom Audit and complete source-exact dependency revalidation after public16-bit promotedshift extension. Static nominal16/fullphysical32 count choice,actualevalScalar,arbitraryphysicalword/u32count/bit/direction/signed spec,canonicalinput nominal-low result forboth choices,actualrun65534/32767/0 andexit/zeroquery checked. Alloriginal10KernelforallPost/SAME22jointnonvacuity/PreSAT,actualMoE andsixexpandednativecertificates revalidated;originalPTX/Pre/Post/22/allasyncprotocols preserved. Successful exacttransitive artifacts only,includingfresh affected phases;not old-runtime reuse. Current24Python/Lean source fixtures,applicationPythonchecks,18reporters and11sourcegates replayed.1985-moduleactualcold baseline retained;NOTcurrentfulltreecold. Fullmachine/compilerchoiceexhaustiveness,fullpaperISA/semanticfaithfulness stillunproved.",
+  "current_comparison_base_commit": "d0c77b36efb335696cccb91b2fa4bc015c97fa7b",
+  "current_source_manifest_sha256": "c0323d1d7080d242110838f22cb0e069123d0ef6744069bcde85e4f66f0c2412",
   "current_source_fixtures": {
-    "baseline_public_entry_Lean_Python_fixtures": 24,
-    "current_Lean_Python_fixture_suite_replayed": false,
+    "current_actual_Python_Lean_fixtures": 24,
+    "current_Lean_Python_fixture_suite_replayed": true,
     "current_kernel_and_registered_test_AST_audit_replayed": true,
     "current_cutlass_PR_exporters": 7,
     "current_reporter_test_suite_replayed": true,
-    "original_runtime_or_kernel_source_inputs_changed": false,
-    "new_LoadBuffering_PTX_fixture_checked": true,
+    "reporter_tests": 18,
+    "runtime_semantics_changed": true,
+    "frontend_changed": false,
+    "original_kernel_source_inputs_changed": false,
+    "fixture_project_artifacts": "SuccessfulfullAudit source-exact dependency cache;no duplicateLakebuild;not publicentrycoldrun",
     "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
@@ -155,7 +116,10 @@
   },
   "current_changed_existing_proof_sources": [
     "Audit.lean",
-    "Tests.lean"
+    "Common/Proof.lean",
+    "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
+    "Tests/Execution/Integer16Operations.lean",
+    "Tests/Execution/Integer16Masking.lean"
   ],
   "unified_proxy_causality_correspondence": {
     "checked": true,
@@ -970,5 +934,98 @@
     "NTA_implemented": false,
     "source_record": "References/load-buffering-check.json",
     "checked_at_utc": "2026-12-12T10:37:39.502526+00:00"
+  },
+  "current_changed_runtime_sources": [
+    "Common/PTX/Semantics/Arithmetic.lean",
+    "Common/PTX/Execution/Machine.lean"
+  ],
+  "integer16_shift_semantics": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
+      "Tests/Execution/Integer16Operations.lean"
+    ],
+    "scope": "Static nominal16/fullphysical32 count boundary in actual promoted16 scalar execution. Per-bit arbitraryphysicalword/u32count/left-right/signed correspondence;normalizedinputs preserve nominal16lowresultforboth choices;actualrun largecount distinguishes65534/32767/0,exitswithoutOracle. No originalKernelPTX/Pre/Post/22/async changes. Currentfullapplication source-exact revalidation passed.",
+    "conclusions": {
+      "bit_semantics": "PTX.Model.Integer16Correspondence.promoted_shift_bit",
+      "normalized_result": "PTX.Model.Integer16Correspondence.canonical_promoted_shift",
+      "actual_execution": "PTX.Model.MachineState.evalScalar_canonical16_shift",
+      "full_physical_run": "PTX.Model.Tests.Integer16Operations.physical_count_preserves_full_shift"
+    },
+    "machine_choice_exhaustiveness_certified": false,
+    "hardware_result_verified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/integer16-shift-check.json",
+    "checked_at_utc": "2026-12-12T11:29:00.036456+00:00"
+  },
+  "tensormap_global_address_history": {
+    "record": "References/tensor-map-history-check.json",
+    "actual_programs": [
+      "Tests/Execution/TensorMapHistory/producer.ptx",
+      "Tests/Execution/TensorMapHistory/consumer.ptx"
+    ],
+    "unified_Consistent_and_Complete_joint_nonvacuity": true,
+    "arbitrary_input_words": "first second : BitVec64",
+    "same_candidate_same22": true,
+    "actual_source_resource_input_admission": true,
+    "arbitrary_successful_TMA_source_provenance": true,
+    "supported_descriptor_storage": [
+      "kernelParam",
+      "constant",
+      "global"
+    ],
+    "descriptor_storage_ordinary_oracle_query": 1,
+    "fixed_host_parameters_direct": true,
+    "mutable_global_TMA_stream_gate_open": true,
+    "actual_separate_full128B_read_write_events": true,
+    "actual_source_phase_read_before_write": true,
+    "actual_source_old_read_rejects_later_write_under_original_guard": true,
+    "actual_split_history_all22_joint_nonvacuity_proved": true,
+    "arbitrary_complete_consumer_entire_source_events_proved": true,
+    "arbitrary_finite_polling_first_success_derived": true,
+    "weak_replacement_self_source_memory_component_boundary_proved": true,
+    "weak_replacement_full_Consistent_counterexample_proved": false,
+    "non_atomic_internal_read_write_source_order_connected": true,
+    "full_non_atomic_ISA_correspondence_certified": false,
+    "original_22_constraints_changed": false,
+    "original_Kernel_Pre_Post_changed": false,
+    "arbitrary_completed_consumer_actual_descriptor_source_proved": true,
+    "arbitrary_descriptor_validity_derived_from_common_guard": true,
+    "arbitrary_complete_producer_state_and_event_normal_form_proved": true,
+    "unknown_consumer_literal_inputs_and_control_frame_proved": true,
+    "descriptor_and_complete_tx_same_unknown_map_proved": true,
+    "arbitrary_candidate_transfer_budget16_derived": false,
+    "universal_descriptor_freshness_proved": false,
+    "native_opaque_encoding_certified": false,
+    "full_model_complete": false
+  },
+  "current_model_extension": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
+      "Tests/Execution/Integer16Operations.lean"
+    ],
+    "scope": "Static nominal16/fullphysical32 count boundary in actual promoted16 scalar execution. Per-bit arbitraryphysicalword/u32count/left-right/signed correspondence;normalizedinputs preserve nominal16lowresultforboth choices;actualrun largecount distinguishes65534/32767/0,exitswithoutOracle. No originalKernelPTX/Pre/Post/22/async changes. Currentfullapplication source-exact revalidation passed.",
+    "conclusions": {
+      "bit_semantics": "PTX.Model.Integer16Correspondence.promoted_shift_bit",
+      "normalized_result": "PTX.Model.Integer16Correspondence.canonical_promoted_shift",
+      "actual_execution": "PTX.Model.MachineState.evalScalar_canonical16_shift",
+      "full_physical_run": "PTX.Model.Tests.Integer16Operations.physical_count_preserves_full_shift"
+    },
+    "machine_choice_exhaustiveness_certified": false,
+    "hardware_result_verified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/integer16-shift-check.json",
+    "checked_at_utc": "2026-12-12T11:29:00.036456+00:00"
+  },
+  "current_actual_source_fixture_receipt": {
+    "stage": 3421,
+    "rc": 0,
+    "fixture_count": 24,
+    "started_at_utc": "2026-12-12T11:23:06.224429+00:00",
+    "finished_at_utc": "2026-12-12T11:28:40.199088+00:00",
+    "project_artifact_policy": "Only fullAudit3421 successful source-exact closure;no stale project or changed-source reuse"
   }
 }

@@ -44,11 +44,11 @@
     "Common/PTX/Base/Value.lean": "13e9c5900ef630bfc6899d78bc635aa405384b77f442e579a5664eaf0c27b4ba",
     "Common/PTX/Events/Event.lean": "4129b7669efa5b397c8449f7a1c43445bff009c670dad1e801bba47d270dfc01",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
-    "Common/PTX/Execution/Machine.lean": "a8c09b872a1e51131c8508a8ff985065c8211e5176661e04ecebeb8011cae503",
+    "Common/PTX/Execution/Machine.lean": "05b016a28199ad5c9847677108e5e3a73ae645407caf51f6df174624510ecbc6",
     "Common/PTX/MemoryModel/ByteGraph.lean": "90e2ba34fc626f0c0aab38b230be2e1ee7cd73973661b01b75c54ea27f4540cb",
     "Common/PTX/MemoryModel/Protocols/MBarrierCounts.lean": "742a8e0d5f5f779647a7513500d10adfdec0cf7107e9869eab98241482addc73",
     "Common/PTX/MemoryModel/Relations/Relations.lean": "5144c8121ac1a7eed3b9f76d2b278b12d8811a863db6d623bf6e9cfabf53ca93",
-    "Common/PTX/Semantics/Arithmetic.lean": "b8b4af69050c5840ba725c8ffd2a87bea1f24c8d86c75764d1f8ea48455d2c79",
+    "Common/PTX/Semantics/Arithmetic.lean": "49919b8dca402be2a196b5975081770cb672794d96931d9b59ad4c943788d82f",
     "Common/PTX/Semantics/IntegerConversion.lean": "9b291103f98e4550d5206b25a3168cc98e225c062507ec22ca375c91d539c1e5",
     "Common/PTX/Syntax/AsyncTypes.lean": "7741f05602f8da6826a68588d2973619d8d6532f365b7497ab3e819ad8fc0081",
     "Common/PTX/Syntax/Instruction.lean": "9f58aa352764bc87b27bd0a4cc368199552d1b5b4fe2976eecf5ffe3a0a7a77b",
@@ -64,6 +64,6 @@
     "Common/Proof/Values/Integer16FrameRules.lean": "96665971317857a200a20ba4d488da01787add9e0628b8f0a14cd218bf3a8cc2",
     "Common/Proof/Values/Integer16MaskingRules.lean": "7db1efbf4f07bae907be6566907e02f49413334ab522b9697a7f6e0ed3e73914"
   },
-  "checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
-  "current_source_check": "Current2227-module full-project axiom Audit;8 new LoadBuffering test modules checked in affected exact-source closures. Actual fullsource two-thread dependent-load/store candidate fromzero inputs has SAME22 Consistent/Complete,all11 EnabledMemoryLaws,originalnoMixed,untaintedprogramreads,bothreads1andactualpo+rfcycle. This tests paper omissionofNTA,NOT ISAallowed/hardwareoutcome. Original10Kernel/MoE/Pre/PTX/Post/runtime/frontend/22/async unchanged. Successful exacttransitive artifacts reused.11source/navigation/reporter/current7CUTLASS gates. Actual1985cold baseline retained,NOTcurrentcold. Fullpaper/ISA/model incomplete."
+  "checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
+  "current_source_check": "Current2228-module whole-project axiom Audit and complete source-exact dependency revalidation after public16-bit promotedshift extension. Static nominal16/fullphysical32 count choice,actualevalScalar,arbitraryphysicalword/u32count/bit/direction/signed spec,canonicalinput nominal-low result forboth choices,actualrun65534/32767/0 andexit/zeroquery checked. Alloriginal10KernelforallPost/SAME22jointnonvacuity/PreSAT,actualMoE andsixexpandednativecertificates revalidated;originalPTX/Pre/Post/22/allasyncprotocols preserved. Successful exacttransitive artifacts only,includingfresh affected phases;not old-runtime reuse. Current24Python/Lean source fixtures,applicationPythonchecks,18reporters and11sourcegates replayed.1985-moduleactualcold baseline retained;NOTcurrentfulltreecold. Fullmachine/compilerchoiceexhaustiveness,fullpaperISA/semanticfaithfulness stillunproved."
 }

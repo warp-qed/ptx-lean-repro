@@ -87,7 +87,8 @@
         "References/wgmma-protocol-check.json",
         "References/ampere-native-execution-frame-check.json",
         "References/moerouting-native-allocation-certificate-check.json",
-        "References/load-buffering-check.json"
+        "References/load-buffering-check.json",
+        "References/integer16-shift-check.json"
       ]
     },
     {
@@ -123,7 +124,8 @@
         "References/wgmma-protocol-check.json",
         "References/ampere-native-execution-frame-check.json",
         "References/moerouting-native-allocation-certificate-check.json",
-        "References/load-buffering-check.json"
+        "References/load-buffering-check.json",
+        "References/integer16-shift-check.json"
       ]
     },
     {
@@ -143,7 +145,8 @@
         "References/wgmma-protocol-check.json",
         "References/ampere-native-execution-frame-check.json",
         "References/moerouting-native-allocation-certificate-check.json",
-        "References/load-buffering-check.json"
+        "References/load-buffering-check.json",
+        "References/integer16-shift-check.json"
       ]
     },
     {
@@ -189,7 +192,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
+  "checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -322,5 +325,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current2227-module full-project axiom Audit;8 new LoadBuffering test modules checked in affected exact-source closures. Actual fullsource two-thread dependent-load/store candidate fromzero inputs has SAME22 Consistent/Complete,all11 EnabledMemoryLaws,originalnoMixed,untaintedprogramreads,bothreads1andactualpo+rfcycle. This tests paper omissionofNTA,NOT ISAallowed/hardwareoutcome. Original10Kernel/MoE/Pre/PTX/Post/runtime/frontend/22/async unchanged. Successful exacttransitive artifacts reused.11source/navigation/reporter/current7CUTLASS gates. Actual1985cold baseline retained,NOTcurrentcold. Fullpaper/ISA/model incomplete."
+  "current_verification_scope": "Current2228-module whole-project axiom Audit and complete source-exact dependency revalidation after public16-bit promotedshift extension. Static nominal16/fullphysical32 count choice,actualevalScalar,arbitraryphysicalword/u32count/bit/direction/signed spec,canonicalinput nominal-low result forboth choices,actualrun65534/32767/0 andexit/zeroquery checked. Alloriginal10KernelforallPost/SAME22jointnonvacuity/PreSAT,actualMoE andsixexpandednativecertificates revalidated;originalPTX/Pre/Post/22/allasyncprotocols preserved. Successful exacttransitive artifacts only,includingfresh affected phases;not old-runtime reuse. Current24Python/Lean source fixtures,applicationPythonchecks,18reporters and11sourcegates replayed.1985-moduleactualcold baseline retained;NOTcurrentfulltreecold. Fullmachine/compilerchoiceexhaustiveness,fullpaperISA/semanticfaithfulness stillunproved."
 }

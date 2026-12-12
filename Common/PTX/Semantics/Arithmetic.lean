@@ -17,17 +17,23 @@ structure Integer16Execution where
   canonicalArithmeticInput1 : Bool := false
   canonicalArithmeticInput2 : Bool := false
   canonicalArithmeticResult : Bool := false
+  /-- Conservative choice for the promoted datapath: retain the nominal
+  shift-count clamp, or perform a full32-bit shift. Fixed per static PC. -/
+  physicalShiftCount : Bool := false
   deriving DecidableEq,Repr
 
 namespace Integer16Execution
 /-- Native16bit arithmetic and canonical transfers. -/
-def narrow : Integer16Execution := ⟨false,true,true,true,true⟩
+def narrow : Integer16Execution := ⟨false,true,true,true,true,false⟩
 /-- Promoted arithmetic with all existing physical precision retained. -/
-def retain32 : Integer16Execution := ⟨true,false,false,false,false⟩
+def retain32 : Integer16Execution := ⟨true,false,false,false,false,false⟩
 /-- Compiler masks at arithmetic inputs,then retains the promoted result. -/
-def canonicalInputs32 : Integer16Execution := ⟨true,true,true,true,false⟩
+def canonicalInputs32 : Integer16Execution := ⟨true,true,true,true,false,false⟩
 /-- Compiler retains input precision,then canonicalizes the16bit result. -/
-def canonicalResult32 : Integer16Execution := ⟨true,false,false,false,true⟩
+def canonicalResult32 : Integer16Execution := ⟨true,false,false,false,true,false⟩
+/-- Full32-bit promoted arithmetic,including the shift's32-bit clamp.
+This is an additional conservative execution choice,not a hardware claim. -/
+def physical32 : Integer16Execution := ⟨true,false,false,false,false,true⟩
 end Integer16Execution
 
 /-- Machine-specific choices are fixed for a launch,not selected per dynamic step.

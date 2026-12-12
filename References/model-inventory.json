@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.Integer16ShiftSpecification",
         "Tests.Execution.LoadBuffering.CausalityProof",
         "Tests.Execution.LoadBuffering.ConsistencyProof",
         "Tests.Execution.LoadBuffering.GraphProof",
@@ -1885,7 +1886,7 @@
         "Kernels.MoERouting.NativeWitnessPayloadFrameProof",
         "Kernels.MoERouting.NativeWriteSourceFrameProof"
       ],
-      "source_sha256": "dd5e75bdcd30155d17306680b7a8864540309af798bc4a6669cc067572fbda93",
+      "source_sha256": "4b2b9fbac410ee04f908a9b912974c9319b39a6f044f3128b68424c7fbd25047",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -2387,7 +2388,7 @@
         "Common.PTX.Events.Event",
         "Common.Functions"
       ],
-      "source_sha256": "a8c09b872a1e51131c8508a8ff985065c8211e5176661e04ecebeb8011cae503",
+      "source_sha256": "05b016a28199ad5c9847677108e5e3a73ae645407caf51f6df174624510ecbc6",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -2797,7 +2798,7 @@
       "imports": [
         "Common.PTX.Base.Codec"
       ],
-      "source_sha256": "b8b4af69050c5840ba725c8ffd2a87bea1f24c8d86c75764d1f8ea48455d2c79",
+      "source_sha256": "49919b8dca402be2a196b5975081770cb672794d96931d9b59ad4c943788d82f",
       "layer": "model",
       "runtime_root_reachable": true
     },
@@ -3097,6 +3098,7 @@
       "module": "Common.Proof",
       "path": "Common/Proof.lean",
       "imports": [
+        "Common.Proof.Correspondence.Integer16ShiftSpecification",
         "Common.Proof.Execution.State.TensorMapReplaceFacetRules",
         "Common.PTX",
         "Common.Proof.Execution.State.Observer",
@@ -3134,7 +3136,7 @@
         "Common.Proof.Execution.Trace.UniformEventLookupRules",
         "Common.Proof.Execution.Memory.OrdinaryInputRules"
       ],
-      "source_sha256": "c50d5f0fbb27daa35e88a59a40906b4db73c22f60ec6ae33ef7fbf1b0c8207f3",
+      "source_sha256": "7c3d9d3b63691fb7b8ea3392152c85e74dd1d6fc7f2217e59c03e2875b46254e",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -3687,9 +3689,9 @@
       "module": "Common.Proof.Correspondence.Integer16ExecutionCorrespondence",
       "path": "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
       "imports": [
-        "Common.Proof.Correspondence.Integer16OperationCorrespondence"
+        "Common.Proof.Correspondence.Integer16ShiftSpecification"
       ],
-      "source_sha256": "577cb65e4e20eeedbd649e37cf7f6debb4aaf54e10922b9f3ac33897ce7359f0",
+      "source_sha256": "6b4876647661373c60a1906039ac9056b45f27aa2fdf43523b37243a4f3dcdce",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -3700,6 +3702,16 @@
         "Common.Proof.Values.Integer16MaskingRules"
       ],
       "source_sha256": "12b78a134a84117520be6b14e7734e9c06d973061acef340fa3d1fd08cafc3ee",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.Integer16ShiftSpecification",
+      "path": "Common/Proof/Correspondence/Integer16ShiftSpecification.lean",
+      "imports": [
+        "Common.Proof.Correspondence.Integer16OperationCorrespondence"
+      ],
+      "source_sha256": "a916f6b3775900000313c55fdd8d505b961b97c89e4036d9d909289d8c6c069b",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -22484,7 +22496,7 @@
         "Tests.Execution.Integer16",
         "Common.Proof.Values.Integer16MaskingRules"
       ],
-      "source_sha256": "14df5655c51b212a01722281c852d92d48e402985693f7cbac006e927467d675",
+      "source_sha256": "293ab37c19b3e47a1c9e7e47570e849fd2514a10dbdeb5cbfc96a0564d205045",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -22494,7 +22506,7 @@
       "imports": [
         "Tests.Execution.Integer16"
       ],
-      "source_sha256": "224b020d7c16d35a1c13c65c5ecbe2783b762f433e4fb053c3ab0493c0f57b19",
+      "source_sha256": "5112b5a226399fbe1d0d696d1fdf3f8e80f85db0258ee052d1043d9006bc7cca",
       "layer": "test",
       "runtime_root_reachable": false
     },

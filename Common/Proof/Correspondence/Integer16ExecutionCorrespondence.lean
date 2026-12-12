@@ -1,4 +1,4 @@
-import Common.Proof.Correspondence.Integer16OperationCorrespondence
+import Common.Proof.Correspondence.Integer16ShiftSpecification
 
 namespace PTX.Model.MachineState
 open Integer16Correspondence
@@ -63,7 +63,7 @@ theorem evalScalar_canonical16_shift
   simp only [writeInteger16,write,put,ite_true]
   rw [integer16Result_preserves_nominal_low_half]
   exact congrArg (fun word : BitVec 16=>some (Scalar.bits 16 word))
-    (canonical_shift left signed a count)
+    (canonical_promoted_shift (profile.integer16Execution state.pc).physicalShiftCount left signed a count)
 
 /-- All six represented comparisons through actual setp execution (without
 an additional Boolean combine or second destination) agree on normalized

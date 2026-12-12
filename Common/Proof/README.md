@@ -89,6 +89,7 @@
 | [Integer16BinaryExecutionRules.lean](Correspondence/Integer16BinaryExecutionRules.lean) | 16 位整数：实际执行的规范表达与对应推导 | `binary_bind_success`、`chooseInteger_allows_and_query`、`evalScalar_canonical16_binary` |
 | [Integer16ExecutionCorrespondence.lean](Correspondence/Integer16ExecutionCorrespondence.lean) | 16 位整数：实际执行的规范表达与对应推导 | `evalScalar_canonical16_product`、`evalScalar_canonical16_shift`、`evalScalar_canonical16_compare` |
 | [Integer16OperationCorrespondence.lean](Correspondence/Integer16OperationCorrespondence.lean) | 16 位整数：基础性质的规范表达与对应推导 | `extend`、`extend_low`、`ofInt64_low32` |
+| [Integer16ShiftSpecification.lean](Correspondence/Integer16ShiftSpecification.lean) | 16 位整数：基础性质的规范表达与对应推导 | `promotedShiftBit`、`promoted_shift_bit`、`promoted_shift_small` |
 | [LdMatrixProtocolCorrespondence.lean](Correspondence/LdMatrixProtocolCorrespondence.lean) | 实际warp控制/供应者及六项匹配条件双向比较，推导真实2B弱读取并连接同一single/stream见证 | `SyncEvent`、`RowAddress`、`Group` |
 | [LdMatrixSpecification.lean](Correspondence/LdMatrixSpecification.lean) | ldmatrix：基础性质的规范表达与对应推导 | `consumerLane`、`consumerHalf`、`cell_selected` |
 | [MBarrierSyncContextRules.lean](Correspondence/MBarrierSyncContextRules.lean) | 把mbarrier同步对应接入同一single/stream的22项见证与实际base，不新增数据可见性假设 | `ConsistencyWitness.mbarrier_sw_into_base`、`CandidateConstraints.mbarrier_sync_correspondence`、`Consistent.mbarrier_sync_correspondence` |

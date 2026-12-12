@@ -80,3 +80,5 @@
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
 
 [实际源码 Load Buffering](../Tests/Execution/LoadBuffering/README.md) 已建立与论文省略 NTA 相符的完整候选边界：初值x=y=0、两次依赖读取均为1、写入复制实际读值，原22项 Consistent/Complete、全部11项 EnabledMemoryLaws、全局noMixed及程序读取未taint同时成立；同一图有po∪rf环，SC-per-location保持。结论不认证硬件会产生该结果或完整ISA允许性，不增加NTA、不改实际cause或原Kernel规约。完整模型仍未完成，当前源码检查见validation.json。
+
+[16位提升移位](INTEGER16.md#提升后移位的两种计数边界)新增每静态PC固定的名义16位/完整32位计数选择，接入同一evalScalar。独立逐位规范覆盖任意32位物理字、u32计数、左右移和符号填充；规范化输入的原名义结果对应已扩展到两种选择。大计数的真实统一run回归区分65534/32767/0，并保留退出和零查询。原Kernel Pre/PTX/Post、22项及异步语义保持；本项不认证全部机器选择或硬件包含，公共语义变更后的重验状态见validation.json。

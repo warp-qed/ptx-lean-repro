@@ -86,3 +86,5 @@ Ampere 的完整扩大 Observer 域已有真实完成因果关系及双向无竞
 Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting 六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
 
 MoERouting 已从任意原 Pre 完成兼容扩表下的全称路由 Post、同一候选全部22项 Consistent/Complete 联合非空洞性及独立原生初始化 Pre 构造。任意 Oracle/有限步数的完整状态、错误类型 fault、inactive 提前退出和 N=0 保持；两次实际 score 读取由原内存法则确定，真实 route store 经完成同步确定最终 Observer。完整域保留新 global 视图、参数物理别名、额外字节和输出尾部；九块 arena 缓冲区中未提供的字节保持任意初值。完整扩表证书现为六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 语义对应仍未完成。 证明流程与源码见 [NATIVE_ALLOCATIONS](NATIVE_ALLOCATIONS.md#moerouting-的扩表完整证书)。
+
+[16位提升移位](INTEGER16.md#提升后移位的两种计数边界)已补充静态16/32位计数边界并接入同一evalScalar，逐位规范覆盖任意物理字与u32计数；规范化输入的原名义结果对应保持。原10个Kernel、MoE、六个扩表证书和异步证明的当前重验状态见validation.json。此项扩充保守机器选择，不认证全部编译器/机器行为；后续继续其他必要指令、访问分解、描述符与原生接口义务。

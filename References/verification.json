@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
-  "scope": "Current2227-module full-project axiom Audit;8 new LoadBuffering test modules checked in affected exact-source closures. Actual fullsource two-thread dependent-load/store candidate fromzero inputs has SAME22 Consistent/Complete,all11 EnabledMemoryLaws,originalnoMixed,untaintedprogramreads,bothreads1andactualpo+rfcycle. This tests paper omissionofNTA,NOT ISAallowed/hardwareoutcome. Original10Kernel/MoE/Pre/PTX/Post/runtime/frontend/22/async unchanged. Successful exacttransitive artifacts reused.11source/navigation/reporter/current7CUTLASS gates. Actual1985cold baseline retained,NOTcurrentcold. Fullpaper/ISA/model incomplete.",
+  "checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
+  "scope": "Current2228-module whole-project axiom Audit and complete source-exact dependency revalidation after public16-bit promotedshift extension. Static nominal16/fullphysical32 count choice,actualevalScalar,arbitraryphysicalword/u32count/bit/direction/signed spec,canonicalinput nominal-low result forboth choices,actualrun65534/32767/0 andexit/zeroquery checked. Alloriginal10KernelforallPost/SAME22jointnonvacuity/PreSAT,actualMoE andsixexpandednativecertificates revalidated;originalPTX/Pre/Post/22/allasyncprotocols preserved. Successful exacttransitive artifacts only,includingfresh affected phases;not old-runtime reuse. Current24Python/Lean source fixtures,applicationPythonchecks,18reporters and11sourcegates replayed.1985-moduleactualcold baseline retained;NOTcurrentfulltreecold. Fullmachine/compilerchoiceexhaustiveness,fullpaperISA/semanticfaithfulness stillunproved.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 2227,
-    "project_theorems_axiom_audited": 40642,
+    "project_modules": 2228,
+    "project_theorems_axiom_audited": 40628,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,6 +18,7 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
+      "Tests/Execution/Integer16Masking.lean",
       "Tests.lean",
       "Audit.lean"
     ],
@@ -37,8 +38,8 @@
   },
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
-    "python_executable_suites_replayed": false,
-    "scope": "Current source AST/serializer/pins and7 CUTLASS PR exporters freshly checked.24 executable Python/Lean source fixtures remain actual cold3222 baseline evidence;not rerun in this proof-only phase. Current reporter tests rerun.",
+    "python_executable_suites_replayed": true,
+    "scope": "Current24 Python/Lean source-export/decode fixtures replayed usingonlysuccessful fullAudit source-exact artifacts;applicationPythonchecks,AST/serializer/pins,7CUTLASSexporters and18reporters freshly checked. Not a currentcold public-entry run.",
     "checker_and_report_regressions": 17,
     "baseline_full_executable_suites_passed": true,
     "checker_diagnostics": 18
@@ -57,6 +58,7 @@
     "hopper-tensormap-arguments-check.json",
     "hopperparam-direct-parameter-check.json",
     "integer16-arithmetic-check.json",
+    "integer16-shift-check.json",
     "load-buffering-check.json",
     "matrix-protocol-check.json",
     "mbarrier-sync-check.json",
@@ -107,7 +109,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "3fefc1ea2f19e7a0200ebc01aa2c2cb20b4d0fbb117d9bd862975c63a0bde477",
-    "Audit.lean": "dd5e75bdcd30155d17306680b7a8864540309af798bc4a6669cc067572fbda93",
+    "Audit.lean": "4b2b9fbac410ee04f908a9b912974c9319b39a6f044f3128b68424c7fbd25047",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "1d133a85d8e1f480385d2e694cc5bcce1a53d09c26aa555af5dcbf9f45b90758",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1720,7 +1722,7 @@
     "Tests/Execution/TmaData.lean": "b49102cbb0bf39ebd74eac4e5486dc3209f2bddbdc79c440e1a0863e00ece844",
     "Tests/Execution/SequentialInitialization.lean": "9d2a400e25ba315b7c38fdaf9d46ed4b5de32c4e671a2a9910437be0b5d3c86d",
     "Tests/Execution/CpAsyncData.lean": "fef22b49dbeb6cd86075999415d6054114c018ebf209a24ca154b6655f0485b3",
-    "Tests/Execution/Integer16Masking.lean": "14df5655c51b212a01722281c852d92d48e402985693f7cbac006e927467d675",
+    "Tests/Execution/Integer16Masking.lean": "293ab37c19b3e47a1c9e7e47570e849fd2514a10dbdeb5cbfc96a0564d205045",
     "Tests/Execution/CpAsyncSynchronizedCorrectness.lean": "906ce4dfed835bc8ebcdf8c913e3365736b2addf1187a9a8784230a2c53ac0c2",
     "Tests/Execution/TmaZeroFill.lean": "bfb281c94fdcb0e92364b2d2f062909601ba0a04a0e4c045d62d3764022f8593",
     "Tests/Execution/CpAsyncWait.lean": "28fa558a63fc3e29aece024f80690c9080b83fb2e004ea463726cf4b824c717f",
@@ -1731,7 +1733,7 @@
     "Tests/Execution/VectorMemory.lean": "dd3a6fe2fe1003a4574b77849d5d0a65fcdee813b3b9c3a65c3104bf65f0e365",
     "Tests/Execution/RealPredicate.lean": "27d3379c5f65565e56d3f13d45e91613e5e3ef18fc6030d9a28552a768aa4c55",
     "Tests/Execution/BulkData.lean": "90259e240c600595a8f8f811e1c239aa8f7d45a5f6b0b7fe7d55b84f49a00928",
-    "Tests/Execution/Integer16Operations.lean": "224b020d7c16d35a1c13c65c5ecbe2783b762f433e4fb053c3ab0493c0f57b19",
+    "Tests/Execution/Integer16Operations.lean": "5112b5a226399fbe1d0d696d1fdf3f8e80f85db0258ee052d1043d9006bc7cca",
     "Tests/Execution/BulkReadReuse.lean": "fd25175e7772093bc25fb4788a34fdb6530c6c94474094071ce41c09c293f469",
     "Tests/Execution/RealConversion.lean": "d654c3220ccca324d27052549947cabd345b0d4c88c33781eb92a1e465b4a338",
     "Tests/Execution/TypedBitTransfer/Proof.lean": "7da776e8512ae1a32f06b0d725ff9d4de822b764c11d8bd2d002579ff3fdd04b",
@@ -1911,7 +1913,7 @@
     "Tests/MemoryModel/Completion.lean": "2396e52dfab86f726386a39a422e41fc26ab93462631d03fe2addf2248176e0b",
     "Tests/MemoryModel/DirectionalProxy.lean": "056ab40e8b6754c62735f06ac9a23d91b7b872c10d913fff38669c1661a740db",
     "Tests/Integration/ModelSmoke.lean": "b0239d29fa8446713ee8420d439c6e214af7712f7b96110ffd00ea913d733b30",
-    "Common/Proof.lean": "c50d5f0fbb27daa35e88a59a40906b4db73c22f60ec6ae33ef7fbf1b0c8207f3",
+    "Common/Proof.lean": "7c3d9d3b63691fb7b8ea3392152c85e74dd1d6fc7f2217e59c03e2875b46254e",
     "Common/PTX.lean": "732cc5035e38c0c460531e8953d780bf9648238239a98487935710e9929a88a4",
     "Common/Functions.lean": "d76c6ed62fcb319c69414fe7d0521db0a3066f4246f5688cec198a6db29f802c",
     "Common/Proof/Composition/SequentialMemoryGraphRules.lean": "70fc3b5158974cea54af49d0e14d13d3b46efff1b498353d069995889761db29",
@@ -1937,7 +1939,7 @@
     "Common/Proof/Composition/SequentialPersistentPayloadRules.lean": "c795117126479930a7d9e51706616a48d229499205decaf4647003443ce46cb4",
     "Common/Proof/Composition/SequentialMemoryAdmissionRules.lean": "21eab1ea7796b5fbe93f90cf716b69d4327727afb8061a99bf6fb4f7fcbfe2e8",
     "Common/Proof/Composition/TensorMapSourceProtocolRules.lean": "cbbaf24b3a447eaea1d511968faf9103ec17ac20a42308ab617c5a777fdd7b3b",
-    "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean": "577cb65e4e20eeedbd649e37cf7f6debb4aaf54e10922b9f3ac33897ce7359f0",
+    "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean": "6b4876647661373c60a1906039ac9056b45f27aa2fdf43523b37243a4f3dcdce",
     "Common/Proof/Correspondence/UnifiedProxyCausalityContextRules.lean": "1671fd89d05fbd79696ffb4570c113553cb1fa90d4e0801848040fe6b9d12388",
     "Common/Proof/Correspondence/WgmmaProtocolSpecification.lean": "c3567b69af3fbbdbe2374315b3bbad80151e9343378366bf2ecb0cde5e819d53",
     "Common/Proof/Correspondence/ObservationFacetSpecification.lean": "8bd2658d811ead095dce7b31a79bb172d8be2198bcf689a15867510c4c7f4726",
@@ -2012,6 +2014,7 @@
     "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean": "054449379de17ff9c4df6dfd5b745b65e1239d158e4e7cf54e18ec7e14f4f220",
     "Common/Proof/Correspondence/MBarrierSyncContextRules.lean": "aa7b46d50891d644fe10be1f5e049ef25ad4c8141983ba7325240fdd04bd740b",
     "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
+    "Common/Proof/Correspondence/Integer16ShiftSpecification.lean": "a916f6b3775900000313c55fdd8d505b961b97c89e4036d9d909289d8c6c069b",
     "Common/Proof/Correspondence/WgmmaRegisterCorrespondence.lean": "72a061a764dadefb3e332e56325b4276a938c924cb84c49b0e85dd91b5881215",
     "Common/Proof/Values/SwizzleRangeRules.lean": "52690afd6bc42831455472b74bbed3fbe0071043ecc910bae7cf7c3acb412504",
     "Common/Proof/Values/RankedKeyOrderRules.lean": "a415d30e6616ed746955047e9b4189c00102de3dc3f1111b10663ec060ea9fbf",
@@ -2262,7 +2265,7 @@
     "Common/PTX/Semantics/WgmmaMachine.lean": "2ce7b9234917b9a4d141a4e74f8b41e87743319bc8b6fb12b12f67aa2e57895a",
     "Common/PTX/Semantics/LdMatrixMachine.lean": "5a4567cfd491df327a9da253d62c332a3d9833dc7681a3f3fdecf9202ae716a9",
     "Common/PTX/Semantics/BulkCopy.lean": "9dd592c699216cb0a6c697fdca7c18d7f797bbe031347062844bedb38aadc9e4",
-    "Common/PTX/Semantics/Arithmetic.lean": "b8b4af69050c5840ba725c8ffd2a87bea1f24c8d86c75764d1f8ea48455d2c79",
+    "Common/PTX/Semantics/Arithmetic.lean": "49919b8dca402be2a196b5975081770cb672794d96931d9b59ad4c943788d82f",
     "Common/PTX/Semantics/Atomic.lean": "bba6602a2acddf06d035c962add51c3789633a74166fb4bec45c2020b5dfd360",
     "Common/PTX/Semantics/IntegerConversion.lean": "9b291103f98e4550d5206b25a3168cc98e225c062507ec22ca375c91d539c1e5",
     "Common/PTX/Semantics/Tma2D.lean": "deb893148c52264e4f35836afb3f68f87147f66bc8274f686849b6c700e51a1d",
@@ -2297,7 +2300,7 @@
     "Common/PTX/Base/Layouts/TensorMap.lean": "b3d27fd85cfb1f0163066b8970c2bb09126fc5249f3c02ca9c56bf465b54987f",
     "Common/PTX/Base/Layouts/WgmmaFragments.lean": "c64822bbb50776d9c17c4dce0047ed8db33d3d14cfc6a2574c99419765a28b6b",
     "Common/PTX/Base/Layouts/Swizzle.lean": "684f7d07485eb58d816ba719dbf4f6cf0abdef5706fd9c0d2df7c2794532b0f6",
-    "Common/PTX/Execution/Machine.lean": "a8c09b872a1e51131c8508a8ff985065c8211e5176661e04ecebeb8011cae503",
+    "Common/PTX/Execution/Machine.lean": "05b016a28199ad5c9847677108e5e3a73ae645407caf51f6df174624510ecbc6",
     "Common/PTX/Execution/RegisterAccess.lean": "9ce83491ae85811e5ae112631c46a67acc20a54d94cb36ed129b9d8e4f482f21",
     "Common/PTX/Execution/Launch.lean": "ad22c79274d3f675b2be8f5e3672ba077130eb8e1e8396a737c0f400cce896f7",
     "Common/PTX/Execution/Unified.lean": "a3c6f172b4c4692e1c57180f91a3c6f1a4cbabdf7000fe68aba8da945d686b6b",
@@ -2364,7 +2367,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "e5a512c3730221a5bd5378e7a785841840049029e59c9481fdfbeb71d15ce055",
+    "References/cold-workflow-evidence.json": "c137d996303d56d426b46c231c33d0088009c09cddcadedecc81c3f3776e8562",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2372,7 +2375,7 @@
     "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TypedBitTransfer/kernel.ptx": "71eb850445b8b885eda1b374912c6213d5de2ffdf224850ae53190c7f01ab0dd",
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
-    "Tests/manifest.json": "b55b5bd37be400f4974c0006e229e7f93f0f66e9e5829e93a2d7f0824d991a92",
+    "Tests/manifest.json": "b411855cb0ab7cde74bf358ae3b53e112a8095485c0fbfbec26e3b7d0bc5bbf0",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
     "scripts/generate_module_index.py": "772c17f8a1d2a202afc6ea719c7c6e77a98eb2a1df5ee3e8502b2b7bcd4ae2cf",
@@ -2381,7 +2384,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T11:29:00.036456+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2784,7 +2787,7 @@
     "current_added_proof_leaves_cold_replayed": false,
     "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "c7e2fd32f94e7a03a7d1bdb158aa2d05a1826a239b8277c072cbb9b66fb8bb85",
+  "check_log_sha256": "d282e0f0d35efc72e0dda7af24dd1ac6153836035ee4b6e7c535ef8d72621ee4",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2972,15 +2975,18 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_development_scope": "Fullpaper/ISA/requiredforms/accessdecomposition/nativeopaque/lifetimes/driverrelocation andremaining4expandedKernelcertificates. Ordinarymemory semanticregression closesactualomittedNTA boundary only;fullmodelstillincomplete. Nextnecessaryinstruction/protocol/semanticcorrespondence workwithoutdeepeningasync.",
+  "current_development_scope": "Fullpaper/ISA/requiredforms/protocols/accessdecomposition/nativeopaque/driverrelocation/lifetimes andremaining4expandedKernelcertificates. Integer16shiftstaticcountcoverageextendedandallcurrentcertificatesrevalidated;allmachine/compilerchoicesnotcertified. Do not shrinkfullgoal or deepenisolatedasyncwork.",
   "source_fixture_check": {
-    "baseline_public_entry_Lean_Python_fixtures": 24,
-    "current_Lean_Python_fixture_suite_replayed": false,
+    "current_actual_Python_Lean_fixtures": 24,
+    "current_Lean_Python_fixture_suite_replayed": true,
     "current_kernel_and_registered_test_AST_audit_replayed": true,
     "current_cutlass_PR_exporters": 7,
     "current_reporter_test_suite_replayed": true,
-    "original_runtime_or_kernel_source_inputs_changed": false,
-    "new_LoadBuffering_PTX_fixture_checked": true,
+    "reporter_tests": 18,
+    "runtime_semantics_changed": true,
+    "frontend_changed": false,
+    "original_kernel_source_inputs_changed": false,
+    "fixture_project_artifacts": "SuccessfulfullAudit source-exact dependency cache;no duplicateLakebuild;not publicentrycoldrun",
     "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
@@ -3821,5 +3827,45 @@
     "NTA_implemented": false,
     "source_record": "References/load-buffering-check.json",
     "checked_at_utc": "2026-12-12T10:37:39.502526+00:00"
+  },
+  "integer16_shift_semantics": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
+      "Tests/Execution/Integer16Operations.lean"
+    ],
+    "scope": "Static nominal16/fullphysical32 count boundary in actual promoted16 scalar execution. Per-bit arbitraryphysicalword/u32count/left-right/signed correspondence;normalizedinputs preserve nominal16lowresultforboth choices;actualrun largecount distinguishes65534/32767/0,exitswithoutOracle. No originalKernelPTX/Pre/Post/22/async changes. Currentfullapplication source-exact revalidation passed.",
+    "conclusions": {
+      "bit_semantics": "PTX.Model.Integer16Correspondence.promoted_shift_bit",
+      "normalized_result": "PTX.Model.Integer16Correspondence.canonical_promoted_shift",
+      "actual_execution": "PTX.Model.MachineState.evalScalar_canonical16_shift",
+      "full_physical_run": "PTX.Model.Tests.Integer16Operations.physical_count_preserves_full_shift"
+    },
+    "machine_choice_exhaustiveness_certified": false,
+    "hardware_result_verified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/integer16-shift-check.json",
+    "checked_at_utc": "2026-12-12T11:29:00.036456+00:00"
+  },
+  "current_model_extension": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean",
+      "Tests/Execution/Integer16Operations.lean"
+    ],
+    "scope": "Static nominal16/fullphysical32 count boundary in actual promoted16 scalar execution. Per-bit arbitraryphysicalword/u32count/left-right/signed correspondence;normalizedinputs preserve nominal16lowresultforboth choices;actualrun largecount distinguishes65534/32767/0,exitswithoutOracle. No originalKernelPTX/Pre/Post/22/async changes. Currentfullapplication source-exact revalidation passed.",
+    "conclusions": {
+      "bit_semantics": "PTX.Model.Integer16Correspondence.promoted_shift_bit",
+      "normalized_result": "PTX.Model.Integer16Correspondence.canonical_promoted_shift",
+      "actual_execution": "PTX.Model.MachineState.evalScalar_canonical16_shift",
+      "full_physical_run": "PTX.Model.Tests.Integer16Operations.physical_count_preserves_full_shift"
+    },
+    "machine_choice_exhaustiveness_certified": false,
+    "hardware_result_verified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/integer16-shift-check.json",
+    "checked_at_utc": "2026-12-12T11:29:00.036456+00:00"
   }
 }

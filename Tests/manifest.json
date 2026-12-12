@@ -847,6 +847,12 @@
       "source": "Tests/Execution/LoadBuffering/MemoryProof.lean",
       "theorem": "program_reads_untainted",
       "scope": "Both actual ordinary GPU-scoped program reads are untainted;cyclic candidate is not admitted through taint or disabled mixed-size guards."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/Integer16Operations.lean",
+      "theorem": "physical_count_preserves_full_shift",
+      "scope": "Actualcommonrun withstaticphysical32count choice,retained65535squarethenrightshift17 gives32767;nominal16countgives65534,canonicalinputgives0. Arbitrarygeometry/thread/memory/Oracle. Modelchoiceboundary,notGPUorcompiler evidence."
     }
   ],
   "complete_litmus_coverage_certified": false,
