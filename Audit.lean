@@ -1,3 +1,4 @@
+import Common.Proof.Correspondence.Integer16BinaryExecutionRules
 import Common.Proof.Correspondence.OrdinaryAnchorContextRules
 import Tests.Execution.TensorMapHistory.FunctionalCorrectnessProof
 import Tests.Execution.TensorMapHistory.ArbitraryMemoryRegimeProof

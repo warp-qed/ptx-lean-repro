@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
+  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3822,7 +3822,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3148,
+    "current_Audit_stage": 3158,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -4246,5 +4246,37 @@
     ],
     "source_record": "References/ordinary-anchor-check.json",
     "checked_at_utc": "2026-12-12T01:08:36.579379+00:00"
+  },
+  "integer16_arithmetic_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16BinaryCorrespondence.lean",
+      "Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean"
+    ],
+    "scope": "All10 represented binary plus neg/abs/not canonical16 arithmetic correspondence and actual evalScalar/register connection. All nominal16 input words; explicit static promoted/input-normalization profile scope; arbitrary producer backing and output mask. Division/rem preserve unspecified zero,all possible actual typed Oracle answers,both original signed rounding choices and nominal overflow wrapping. chooseInteger allowed-set and query count derived from actual success. No runtime/Pre/22/async/test-program changes. Unmasked policy/full machine/compiler inclusion remain open.",
+    "conclusions": {
+      "binary_outcome": "PTX.Model.Integer16Correspondence.canonical_binary_outcome",
+      "arbitrary_actual_answer": "PTX.Model.Integer16Correspondence.canonical_binary_allows",
+      "unary": "PTX.Model.Integer16Correspondence.canonical_unary",
+      "actual_query": "PTX.Model.MachineState.chooseInteger_allows_and_query",
+      "actual_binary_register": "PTX.Model.MachineState.evalScalar_canonical16_binary",
+      "actual_unary_register": "PTX.Model.MachineState.evalScalar_canonical16_unary"
+    },
+    "all_represented_binary_operators": true,
+    "all_represented_unary_operators": true,
+    "zero_divisor_or_signed_overflow_excluded": false,
+    "both_existing_signed_rounding_modes": true,
+    "unmasked_extra_precision_certified": false,
+    "original_kernel_Pre_changed": false,
+    "runtime_or_22_or_async_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/integer16-arithmetic-check.json",
+    "checked_at_utc": "2026-12-12T01:23:03.549744+00:00"
   }
 }

@@ -89,8 +89,35 @@ compare32(E(a), E(b))                              = compare16(a, b)
 所有运行结果均量化任意几何、线程、内存和 Oracle。它们说明当前静态 profile 模型中的精度边界，不是硬件测量、编译器等价证明或新的完整候选证书。新证明没有更改 profile、运行语义、指令准入、公共约束或原应用规约。
 
 
+
+
+## 普通二元、一元运算与除零的对应
+
+| 文件 | 内容与依赖作用 |
+| --- | --- |
+| [Integer16BinaryCorrespondence](../Common/Proof/Correspondence/Integer16BinaryCorrespondence.lean) | 任意16位输入下的全部10种二元运算及 neg/abs/not 的提升计算与低16位关系；含 signed 两种既有舍入、除零 unspecified 和 signed 溢出回绕。 |
+| [Integer16BinaryExecutionRules](../Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean) | 把上述关系连接到实际 evalScalar 和目的寄存器；另从真实 chooseInteger 成功结果推出允许值集合及实际 Oracle 查询次数。 |
+| [integer16-arithmetic-check.json](../References/integer16-arithmetic-check.json) | 这两个模块的完整传递源码绑定和检查范围。 |
+
+令 E 为 signed 符号扩展或 unsigned/raw 零扩展。`canonical_binary_outcome` 对 add/sub/mulLow、and/or/xor、min/max、div/rem 证明：
+
+```text
+lowOutcome(integerBinary(profile, op, signed, E(a), E(b)))
+  = integerBinary(profile, op, signed, a, b)
+```
+
+这里 lowOutcome 将指定的32位结果投影为低16位，将 unspecified 保持为 unspecified。因此除零没有非零前提或指定答案：`canonical_binary_allows` 对任意允许的32位答案，推出其低16位仍属于名义运算的允许结果集合。signed quotient/remainder 同时保留 profile 的 towardZero 与 towardNegativeInfinity；证明以整数 tdiv/tmod 或 fdiv/fmod 及位宽模约束核对，没有排除最小负数除以负一的回绕情况。
+
+`canonical_unary` 对 neg/abs 采用 signed 扩展，对 not 采用 unsigned 扩展，证明实际低字与名义运算相同；abs 明确保留符号位并处理取负后的低位，而不是假定结果能在有符号16位正数范围内表示。
+
+`evalScalar_canonical16_binary` 从真实成功的 promoted 分支提取实际 chooseInteger 答案，继而推出目的寄存器属于名义允许结果；`evalScalar_canonical16_unary` 连接真实一元分支。所需输入掩码仍是明确的静态 profile 比较范围，输出规范化选择、生产者物理 backing、线程、几何和 Oracle 保持任意。没有修改 Kernel Pre、解释器、准入、22项约束或异步语义。
+
+固定 [PTX9.4 div/rem 条款](https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html#integer-arithmetic-instructions-div)规定除零为未指定的机器结果。真实 `chooseInteger_allows_and_query` 证明：指定结果不消费 Oracle，未指定结果成功时恰消费一个实际同宽查询；错误类型不会被该成功定理当作合法数值。此处允许任意结果是保守模型的范围，不要求不同动态除零操作选择同一个答案。
+
+这些结果补齐当前规范化输入范围的普通二元/一元算术对应，不认证所有未掩码的额外精度策略、实际编译器选择或完整16位机器行为包含关系。原独立 run 回归继续保留，本项没有新增测试程序或构造新的应用候选。
+
 ## 证据边界
 
 [独立辅助参考](../References/Integer16/README.md)保存实际探针、工具/源码哈希和两种优化配置的 SASS，使用现有 CUDA 13.2.78 的 ptxas/cuobjdump，针对 sm80 编译四个小程序，检查默认优化和 -O0 的 SASS。它们均编译成功；观察到编译器插入掩码或作其他优化，没有在这些样本中获得未掩码额外精度的硬件反例。未执行 GPU 程序。工具版本与规范基准 CUDA 13.4.2 不同，不能据此认证规范覆盖或固定 profile 与实际编译器的等价。
 
-当前实现给出了可检查的静态精度策略及其传播路径，算术输入掩码/符号扩展和结果规范化已按操作数独立接入；不把这些预设视为穷尽所有机器选择。规范化输入下的乘法模式、声明宽度移位和六种比较已逐项证明名义结果对应，并接入实际解释器；未规范化输入及其他机器相关选择仍需独立核对。所有逐指令机器选择、加载高位、编译器掩码边界及其行为包含关系尚未证明；完整 16 位 ISA 对应和完整论文模型仍为未完成。Kernel 证书通过也只证明其原规约在当前模型下成立。
+当前实现给出了可检查的静态精度策略及其传播路径，算术输入掩码/符号扩展和结果规范化已按操作数独立接入；不把这些预设视为穷尽所有机器选择。规范化输入下的普通二元/一元、乘法模式、声明宽度移位和六种比较已逐项证明名义结果对应，并接入实际解释器；未规范化输入及其他机器相关选择仍需独立核对。所有逐指令机器选择、加载高位、编译器掩码边界及其行为包含关系尚未证明；完整 16 位 ISA 对应和完整论文模型仍为未完成。Kernel 证书通过也只证明其原规约在当前模型下成立。

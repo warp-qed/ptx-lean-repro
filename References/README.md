@@ -68,3 +68,6 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 
 
 [ordinary-anchor-check.json](ordinary-anchor-check.json)绑定普通内存/fence四种同步锚点的独立强限定符、双方作用域、proxy和完整区间比较，以及同一22项single/stream见证中的普通通信/base与SC顺序；不认证其他控制事件或完整ISA。
+
+
+[integer16-arithmetic-check.json](integer16-arithmetic-check.json)绑定普通16位二元/一元提升计算的任意输入对应及实际寄存器写回，保留除零任意答案、signed两种舍入和原profile比较范围；不认证未规范化额外精度或完整机器包含关系。

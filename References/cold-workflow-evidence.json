@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1950,
+  "current_project_modules": 1952,
   "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Three generic ordinary memory/fence anchor specification/correspondence/context proof leaves plusAudit import;all prior certificates retained.",
-  "executable_source_changes": "Three generic proof leaves andAudit import only;all prior Lean exceptAudit unchanged froma9e89f3. Runtime still differs from1676module cold baseline.",
+  "Audit_change": "Two generic binary/unary16 outcome and actual execution proof leaves plusAudit import;all prior certificates retained.",
+  "executable_source_changes": "Two generic proof leaves andAudit import only;all prior Lean exceptAudit unchanged fromc80010b. Runtime still differs from1676module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 38577,
-  "current_Audit_log_sha256": "626ada86f3fdbfa734745f7f51209b218893b3e61aa6f59ad04bdc12b1b86a3f",
+  "current_theorem_declarations_axiom_audited": 38629,
+  "current_Audit_log_sha256": "4bec0ead389cdde022affa30317080a5aed7cf21d6fab2a188cfbfe37a2d0d57",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1950-module full project axiom Audit with exact-source positive reuse. Independent literal ISA8.7 memory/ordinary-fence moral strength: explicit qualifiers and mutual actual participant scopes,same proxy,complete virtual interval only for both-memory,ALL4 anchor pairings. Original ownership used. Real ordinary release/acquire patterns derive anchor category; SAME original22 witness in single/actual shared stream connects independent anchor condition,typed RF/RMW communication,ordinary SW and actual base,full strict SC order. Three generic correspondence leaves plusAudit import only;all prior Lean exceptAudit byteexacttoa9e89f3 including10Kernel/MoE/native/CUTLASS/runtime/frontend/22/async. No new Pre/Oracle/protocol/testprogram. 24actual source fixtures17diagnostics reused only on exact198module closure/full actual inputs. Other control classification,access decomposition,necessary protocol/ISA coverage/fullmodel certification remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
-  "current_comparison_base_commit": "a9e89f3adba1b9859fdcbab0ed45ad9e0b7444fb",
+  "scope": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
+  "current_comparison_base_commit": "c80010bcb89db24b9d19a7bd76a1db3e2b7c2a54",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,12 +73,12 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "dfb5cb9b956674f296b68aa72a0a7c65b1c36adbb123a420dfa580b422232f04",
+  "current_source_manifest_sha256": "caef467f3ac9ffabf31b8de4f1c8a5be9819ffeb3c03e1c01d2c3ccc996c608e",
   "current_source_fixtures": {
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3148,
+    "current_Audit_stage": 3158,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -544,5 +544,37 @@
     ],
     "source_record": "References/ordinary-anchor-check.json",
     "checked_at_utc": "2026-12-12T01:08:36.579379+00:00"
+  },
+  "integer16_arithmetic_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16BinaryCorrespondence.lean",
+      "Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean"
+    ],
+    "scope": "All10 represented binary plus neg/abs/not canonical16 arithmetic correspondence and actual evalScalar/register connection. All nominal16 input words; explicit static promoted/input-normalization profile scope; arbitrary producer backing and output mask. Division/rem preserve unspecified zero,all possible actual typed Oracle answers,both original signed rounding choices and nominal overflow wrapping. chooseInteger allowed-set and query count derived from actual success. No runtime/Pre/22/async/test-program changes. Unmasked policy/full machine/compiler inclusion remain open.",
+    "conclusions": {
+      "binary_outcome": "PTX.Model.Integer16Correspondence.canonical_binary_outcome",
+      "arbitrary_actual_answer": "PTX.Model.Integer16Correspondence.canonical_binary_allows",
+      "unary": "PTX.Model.Integer16Correspondence.canonical_unary",
+      "actual_query": "PTX.Model.MachineState.chooseInteger_allows_and_query",
+      "actual_binary_register": "PTX.Model.MachineState.evalScalar_canonical16_binary",
+      "actual_unary_register": "PTX.Model.MachineState.evalScalar_canonical16_unary"
+    },
+    "all_represented_binary_operators": true,
+    "all_represented_unary_operators": true,
+    "zero_divisor_or_signed_overflow_excluded": false,
+    "both_existing_signed_rounding_modes": true,
+    "unmasked_extra_precision_certified": false,
+    "original_kernel_Pre_changed": false,
+    "runtime_or_22_or_async_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/integer16-arithmetic-check.json",
+    "checked_at_utc": "2026-12-12T01:23:03.549744+00:00"
   }
 }

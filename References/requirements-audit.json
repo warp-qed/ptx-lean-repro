@@ -76,7 +76,9 @@
         "References/tensor-history-memory-regime-check.json",
         "References/tensor-history-functional-check.json",
         "Docs/ORDINARY_ANCHORS.md",
-        "References/ordinary-anchor-check.json"
+        "References/ordinary-anchor-check.json",
+        "Docs/INTEGER16.md",
+        "References/integer16-arithmetic-check.json"
       ]
     },
     {
@@ -158,7 +160,7 @@
     "native ABI/descriptor and target correspondence",
     "proof automation measurement is future work"
   ],
-  "checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
+  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
   "repository_closeout_verified": true,
   "sections": [
     {
@@ -291,5 +293,5 @@
       ]
     }
   ],
-  "current_verification_scope": "Current1950-module full project axiom Audit with exact-source positive reuse. Independent literal ISA8.7 memory/ordinary-fence moral strength: explicit qualifiers and mutual actual participant scopes,same proxy,complete virtual interval only for both-memory,ALL4 anchor pairings. Original ownership used. Real ordinary release/acquire patterns derive anchor category; SAME original22 witness in single/actual shared stream connects independent anchor condition,typed RF/RMW communication,ordinary SW and actual base,full strict SC order. Three generic correspondence leaves plusAudit import only;all prior Lean exceptAudit byteexacttoa9e89f3 including10Kernel/MoE/native/CUTLASS/runtime/frontend/22/async. No new Pre/Oracle/protocol/testprogram. 24actual source fixtures17diagnostics reused only on exact198module closure/full actual inputs. Other control classification,access decomposition,necessary protocol/ISA coverage/fullmodel certification remain incomplete. NOTwholecurrentpublicentrycoldreplay."
+  "current_verification_scope": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay."
 }

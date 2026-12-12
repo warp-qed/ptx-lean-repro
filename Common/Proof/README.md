@@ -85,6 +85,8 @@
 | [FenceSCSpecification.lean](Correspondence/FenceSCSpecification.lean) | 基础性质的规范表达与对应推导 | `FenceSCSpecification`、`fenceSCOrder_meets_specification`、`withSC` |
 | [FullCTABarrierCorrespondence.lean](Correspondence/FullCTABarrierCorrespondence.lean) | 省略计数范围的双向 barrier 规则对应，并连接同一 single/stream 候选见证 | `arrival_view`、`return_view`、`arrived_iff` |
 | [FullCTABarrierSpecification.lean](Correspondence/FullCTABarrierSpecification.lean) | 论文 full-CTA 的直接实际事件、代际、退出豁免、SW 与完整核心规则表达 | `Arrival`、`Return`、`Arrived` |
+| [Integer16BinaryCorrespondence.lean](Correspondence/Integer16BinaryCorrespondence.lean) | 16 位整数：基础性质的规范表达与对应推导 | `ofInt32_low16`、`sdiv_integer`、`srem_integer` |
+| [Integer16BinaryExecutionRules.lean](Correspondence/Integer16BinaryExecutionRules.lean) | 16 位整数：实际执行的规范表达与对应推导 | `binary_bind_success`、`chooseInteger_allows_and_query`、`evalScalar_canonical16_binary` |
 | [Integer16ExecutionCorrespondence.lean](Correspondence/Integer16ExecutionCorrespondence.lean) | 16 位整数：实际执行的规范表达与对应推导 | `evalScalar_canonical16_product`、`evalScalar_canonical16_shift`、`evalScalar_canonical16_compare` |
 | [Integer16OperationCorrespondence.lean](Correspondence/Integer16OperationCorrespondence.lean) | 16 位整数：基础性质的规范表达与对应推导 | `extend`、`extend_low`、`ofInt64_low32` |
 | [LdMatrixProtocolCorrespondence.lean](Correspondence/LdMatrixProtocolCorrespondence.lean) | 实际warp控制/供应者及六项匹配条件双向比较，推导真实2B弱读取并连接同一single/stream见证 | `SyncEvent`、`RowAddress`、`Group` |

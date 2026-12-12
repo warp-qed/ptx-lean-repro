@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
-  "scope": "Current1950-module full project axiom Audit with exact-source positive reuse. Independent literal ISA8.7 memory/ordinary-fence moral strength: explicit qualifiers and mutual actual participant scopes,same proxy,complete virtual interval only for both-memory,ALL4 anchor pairings. Original ownership used. Real ordinary release/acquire patterns derive anchor category; SAME original22 witness in single/actual shared stream connects independent anchor condition,typed RF/RMW communication,ordinary SW and actual base,full strict SC order. Three generic correspondence leaves plusAudit import only;all prior Lean exceptAudit byteexacttoa9e89f3 including10Kernel/MoE/native/CUTLASS/runtime/frontend/22/async. No new Pre/Oracle/protocol/testprogram. 24actual source fixtures17diagnostics reused only on exact198module closure/full actual inputs. Other control classification,access decomposition,necessary protocol/ISA coverage/fullmodel certification remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
+  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
+  "scope": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1950,
-    "project_theorems_axiom_audited": 38577,
+    "project_modules": 1952,
+    "project_theorems_axiom_audited": 38629,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,9 +18,10 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
+      "Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1949,
+    "verified_exact_source_modules_reused": 1950,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -52,6 +53,7 @@
     "full-cta-barrier-check.json",
     "hopper-tensormap-arguments-check.json",
     "hopperparam-direct-parameter-check.json",
+    "integer16-arithmetic-check.json",
     "matrix-protocol-check.json",
     "megakernel-native-allocation-certificate-check.json",
     "moe-history-admission-check.json",
@@ -94,7 +96,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "d7921548cf3a5836a596e47d7a5cc518bccd32d43efd662d65c2df8e6dbb8436",
+    "Audit.lean": "23cd6295c85f3386640e3615f66065cb191a6df1a204670031316b537b4e2371",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1694,6 +1696,7 @@
     "Common/Proof/Correspondence/OrdinaryAnchorCorrespondence.lean": "0e90283a683d39b712486c6f22dba515ee2ac8c733148193502d9733649becc9",
     "Common/Proof/Correspondence/CommunicationOperationSpecification.lean": "8266acbe9516e508923fcf80a98f2abae9d52e769f0243fac0a4286429a80acf",
     "Common/Proof/Correspondence/ShuffleRendezvousRules.lean": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
+    "Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean": "ee5f385454e21902ee70719d0e316364c93489a0bc7b29582f6e61e5cb740a33",
     "Common/Proof/Correspondence/AtomicityAxiomSpecification.lean": "fa07227a0263b06f6ae2e2b6d1a16b49d5d30fc8a339f5188bea317a5854166a",
     "Common/Proof/Correspondence/AtomicityAxiomCorrespondence.lean": "9fef9f16bd7a2cda88f4956a6dac05dbde7f2bf3a9e4c4406d33dac0dfdb3b64",
     "Common/Proof/Correspondence/LdMatrixSpecification.lean": "d98ecc9b48110bb5aebb2e6f9da51049ed020f12e4373f100b63312ff467ee0c",
@@ -1722,6 +1725,7 @@
     "Common/Proof/Correspondence/TensorMapConflictShape.lean": "e75c81c6710f676a62316737019f4fa4adf1ec8e0cfc5866850f8bfa02abe01f",
     "Common/Proof/Correspondence/ShuffleSpecification.lean": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd",
     "Common/Proof/Correspondence/AsyncOrderingContextRules.lean": "253d24dc42f5709dfc5cab5078e4f70972231a55ee2b549f7db72204c132a12b",
+    "Common/Proof/Correspondence/Integer16BinaryCorrespondence.lean": "ec5b8fd55159f15953037b307ae3519c9f9067b769aba91c72552f3385ab1a55",
     "Common/Proof/Correspondence/OrdinaryAnchorContextRules.lean": "86b3b38f43452298de26f85c1ca13a6f5471718b75abc60cab3f743d1f19c848",
     "Common/Proof/Correspondence/AsyncGroupOrderingCorrespondence.lean": "0e2a5b39cbdf6a3ad280d927534607d7d00731d071d864279c19dace6863fd46",
     "Common/Proof/Correspondence/ConflictSpecification.lean": "24e4e4ea1ff05f869645d184fe8d52994a501cbe0a91a77f1804f3f5eb97f92c",
@@ -2074,7 +2078,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "cda2d224dbc9a05b3d3f1805637c0c211b647c393853e5db22ae00c3dcc390be",
+    "References/cold-workflow-evidence.json": "0ffa6280f40a6b799c47f0dbff6c8f4b9e4d17e049b3fb21d520a777fe9935a4",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2091,7 +2095,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2516,7 +2520,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "626ada86f3fdbfa734745f7f51209b218893b3e61aa6f59ad04bdc12b1b86a3f",
+  "check_log_sha256": "4bec0ead389cdde022affa30317080a5aed7cf21d6fab2a188cfbfe37a2d0d57",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2709,7 +2713,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3148,
+    "current_Audit_stage": 3158,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3133,5 +3137,37 @@
     ],
     "source_record": "References/ordinary-anchor-check.json",
     "checked_at_utc": "2026-12-12T01:08:36.579379+00:00"
+  },
+  "integer16_arithmetic_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/Integer16BinaryCorrespondence.lean",
+      "Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean"
+    ],
+    "scope": "All10 represented binary plus neg/abs/not canonical16 arithmetic correspondence and actual evalScalar/register connection. All nominal16 input words; explicit static promoted/input-normalization profile scope; arbitrary producer backing and output mask. Division/rem preserve unspecified zero,all possible actual typed Oracle answers,both original signed rounding choices and nominal overflow wrapping. chooseInteger allowed-set and query count derived from actual success. No runtime/Pre/22/async/test-program changes. Unmasked policy/full machine/compiler inclusion remain open.",
+    "conclusions": {
+      "binary_outcome": "PTX.Model.Integer16Correspondence.canonical_binary_outcome",
+      "arbitrary_actual_answer": "PTX.Model.Integer16Correspondence.canonical_binary_allows",
+      "unary": "PTX.Model.Integer16Correspondence.canonical_unary",
+      "actual_query": "PTX.Model.MachineState.chooseInteger_allows_and_query",
+      "actual_binary_register": "PTX.Model.MachineState.evalScalar_canonical16_binary",
+      "actual_unary_register": "PTX.Model.MachineState.evalScalar_canonical16_unary"
+    },
+    "all_represented_binary_operators": true,
+    "all_represented_unary_operators": true,
+    "zero_divisor_or_signed_overflow_excluded": false,
+    "both_existing_signed_rounding_modes": true,
+    "unmasked_extra_precision_certified": false,
+    "original_kernel_Pre_changed": false,
+    "runtime_or_22_or_async_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/integer16-arithmetic-check.json",
+    "checked_at_utc": "2026-12-12T01:23:03.549744+00:00"
   }
 }
