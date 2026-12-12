@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
+  "checked_at_utc": "2026-12-12T03:00:42.030591+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3069,7 +3069,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Remaining independent paper/ISA semantic correspondence,native allocator/relocation and opaque descriptor encoding,remaining necessary forms/protocols;arbitrary-candidate mutable descriptor freshness not yet established",
+  "current_development_scope": "Remaining independent paper/ISA semantic correspondence, required forms/protocols, native opaque descriptor encoding, seven remaining Kernel arbitrary-allocation extensions, relocation/driver and allocation lifetimes. Actual global-address two-launch descriptor history full functional correctness is established under its original inputImage and SAME22 witness.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3825,8 +3825,8 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "new_message_passing_AST_registered_and_source_gate_checked": true,
-    "new_message_passing_full_source_Lean_launch_checked": true
+    "Elementwise_extension_changes_proofs_only": true,
+    "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
     "record": "References/shuffle-protocol-check.json",
@@ -3968,7 +3968,9 @@
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
-    "checked_at_utc": "2026-12-11T21:06:34.512981+00:00"
+    "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
+    "expanded_certificate_Kernel_count": 3,
+    "remaining7Kernel_expanded_certificates_claimed": false
   },
   "SimpleMegakernel_native_allocation_extension_certificates": {
     "checked": true,
@@ -3988,12 +3990,12 @@
     "actual_checked_complete_finite_domain_generated": true,
     "universal_original_Post_certified": true,
     "SAME_candidate_all22_Consistent_and_Complete": true,
-    "expanded_certificate_Kernel_count": 2,
-    "other8Kernel_expanded_certificates_claimed": false,
+    "expanded_certificate_Kernel_count": 3,
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
-    "checked_at_utc": "2026-12-11T21:42:11.884475+00:00"
+    "checked_at_utc": "2026-12-11T21:42:11.884475+00:00",
+    "remaining7Kernel_expanded_certificates_claimed": false
   },
   "async_memory_ordering_correspondence": {
     "checked": true,
@@ -4289,5 +4291,39 @@
     "semantic_faithfulness_certified": false,
     "source_record": "References/message-passing-check.json",
     "checked_at_utc": "2026-12-12T02:14:35.145619+00:00"
-  }
+  },
+  "Elementwise_native_allocation_extension_certificates": {
+    "checked": true,
+    "entry": "Kernels/Elementwise/NativeAllocationCertificate.lean",
+    "scope": "Elementwise arbitrary checked compatible finite allocation extensions; actual complete initialization, original Pre/Post and N=0, arbitrary Oracle/fuel full-state run equality including faults, full actual Observer domain including physical parameter aliases and unwritten Y tails. Derive noMixed and input untaint from actual events; universal original Post and SAME22 Consistent+Complete; independent initialized Pre satisfiability. Not other7 Kernel extensions, arbitrary relocation, driver allocator/lifetimes, full paper or hardware semantic certification.",
+    "original_PTX_Pre_Post_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "original_Pre_independently_derived": true,
+    "zero_length_preserved": true,
+    "arbitrary_Oracle_finite_count_fullstate": true,
+    "bad_Oracle_faults_retained": true,
+    "all_extra_Observer_bytes_supported": true,
+    "parameter_physical_aliases_supported": true,
+    "unwritten_output_tail_uses_initial": true,
+    "actual_checked_complete_finite_domain_generated": true,
+    "noMixed_and_input_untaint_derived": true,
+    "universal_original_Post_certified": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "independent_Pre_satisfiability": true,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/elementwise-native-allocation-certificate-check.json",
+    "checked_at_utc": "2026-12-12T03:00:42.030591+00:00"
+  },
+  "compatible_allocation_extension_kernels": [
+    "TwoThreadAdd",
+    "SimpleMegakernel",
+    "Elementwise"
+  ]
 }

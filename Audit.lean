@@ -1,3 +1,4 @@
+import Kernels.Elementwise.NativeAllocationCertificate
 import Tests.Execution.MessagePassing.Proof
 import Common.Proof.Correspondence.Integer16BinaryExecutionRules
 import Common.Proof.Correspondence.OrdinaryAnchorContextRules

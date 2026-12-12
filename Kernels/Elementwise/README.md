@@ -23,11 +23,17 @@
 | [NativeInputProof.lean](NativeInputProof.lean) | 将实际28字节 host 参数接到原参数映像；alpha/beta 从各自有限 binary32 字节解码。 |
 | [NativeMemoryProof.lean](NativeMemoryProof.lean) | 将任意长度的实际 X 字节经原 layout 写入 I，推导原 Pre，并闭环原正确性、联合非空洞性和原生 Pre 实例。 |
 | [NativeAllocationProof.lean](NativeAllocationProof.lean) | 由本 Kernel 的有限分配视图构造并检查公共内存布局，证明等于原布局；连接实际 host/device 字节，保持原 Pre 下全称正确性、联合非空洞性及独立 Pre 可满足性。 |
+| [NativeAllocationFrameProof.lean](NativeAllocationFrameProof.lean) | 合法兼容扩表保持整个实际输入初始化和原 Pre，包括 N=0。 |
+| [NativeRunFrameStates.lean](NativeRunFrameStates.lean)、[NativeRunFrameProof.lean](NativeRunFrameProof.lean) | 对实际解释器可达状态分类，证明任意 Oracle/步数下原布局与扩表布局的完整 MachineState 相同，包括错误停机。 |
+| [NativeCandidateFrameProof.lean](NativeCandidateFrameProof.lean)、[NativeGraphSourceFrameProof.lean](NativeGraphSourceFrameProof.lean)、[NativeAccessFrameProof.lean](NativeAccessFrameProof.lean)、[NativeCompletionFrameProof.lean](NativeCompletionFrameProof.lean) | 连接实际候选、程序事件、逐字节物理访问及真实退出/API完成关系；保留新增 Observer。 |
+| [NativeMemoryRegimeFrameProof.lean](NativeMemoryRegimeFrameProof.lean)、[NativeInputCorrectnessFrameProof.lean](NativeInputCorrectnessFrameProof.lean)、[NativeCorrectnessFrameProof.lean](NativeCorrectnessFrameProof.lean) | 从扩表实际事件推出原 noMixed 与输入未 taint，再使用同一 Consistent 见证证明原 Post。 |
+| [NativeWitnessInventoryFrameProof.lean](NativeWitnessInventoryFrameProof.lean)、[NativeWitnessGraphFrameProof.lean](NativeWitnessGraphFrameProof.lean)、[NativeWitnessOrderFrameProof.lean](NativeWitnessOrderFrameProof.lean)、[NativeWitnessOutputFrameProof.lean](NativeWitnessOutputFrameProof.lean)、[NativeWitnessPayloadFrameProof.lean](NativeWitnessPayloadFrameProof.lean)、[NativeNonvacuityFrameProof.lean](NativeNonvacuityFrameProof.lean) | 用实际程序构造一个满足原全部22项约束且完成的候选，检查每个程序读取和全部新增 Observer 的读源/读值。 |
+| [NativeAllocationCertificate.lean](NativeAllocationCertificate.lean) | 扩表证书入口：实际有限表检查和完整 Observer 域、原生输入初始化、全称原 Post、同候选联合非空洞性及独立 Pre 实例。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 
-同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
+同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。扩表证明从 `NativeAllocationCertificate.lean` 的最终结论回查，依次阅读初始化、运行对应、实际图上的正确性及存在性四组。
 
 ## 2. Mathematical Specification
 
@@ -104,19 +110,29 @@ NativeInputProof 接收 X/Y 指针、N、alpha/beta 的实际 little-endian host
 
 真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `Elementwise.universal_correctness`。
 
+### 7.7 Compatible Allocation Extensions
+
+`NativeAllocationCertificate.checked_extension_certificates` 接受实际成功的有限分配表和 `NativeMemoryExtends`，由该表生成整个合法 Observer 域，再在扩表图本身证明原 Post。`extra_allocations_certified_native_inputs` 将实际 X 字节初始化连接到该结论；N=0、任意有限输入、任意 alpha/beta 的原实数证明及未提供初始字节均保留。
+
+证明先由原 Pre 排除扩表启用额外程序行为，得到任意 Oracle/有限步数的完整状态对应；再从实际参数/输入/输出事件及 API 完成推出原 noMixed、输入未 taint 和输出读源。新增 global 视图可以兼容地别名到参数物理区，也可以覆盖 Y 尾部；没有假设所有观察字节都在原输出范围内。运行等价没有被误用为整个事件图等价或 Consistent 自动保持。
+
 ## 8. Non-vacuity Proof
 
 `Elementwise.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+
+`NativeFrame.joint_nonvacuity` 对每个原 Pre 和任意合法兼容扩表构造同一个完整候选。全部 Observer 字节分别来自实际输出写入或无写入字节的 W0，包括参数物理别名和未写的 Y 尾部；不将这些值加入全称证明的 Oracle 前提。
 
 ## 9. Satisfiability of Preconditions
 
 `Elementwise.pre_satisfiable` 提供满足原始前提的具体启动，独立排除 `Pre` 不可满足的情况。
 
+扩表入口另有 `NativeAllocation.extended_pre_satisfiable`，直接从实际零值输入、合法额外分配和初始化保持推出原 Pre，不调用最终正确性或联合非空洞性定理。
+
 ## 10. Validation Results
 
 原生入口另有 Elementwise.NativeMemory.native_correctness_and_nonvacuity 与 native_pre_satisfiable，后者给出实际零值输入、合法布局及同候选 Consistent/Complete。一般原生入口的全称证明不局限于此实例。
 
-最终定理及证明依赖由 [当前证书](../../References/elementwise-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/Elementwise/Certificate.lean`；完整证明仍由 Lean 检查。
+最终定理及证明依赖由 [当前证书](../../References/elementwise-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/Elementwise/Certificate.lean`；扩表入口为 [NativeAllocationCertificate.lean](NativeAllocationCertificate.lean)，完整源码闭包见 [扩表验证记录](../../References/elementwise-native-allocation-certificate-check.json)。二者均由项目 Audit 接入；完整证明仍由 Lean 检查。
 
 - `Elementwise.universal_correctness`
 - `Elementwise.joint_nonvacuity`
@@ -125,4 +141,4 @@ NativeInputProof 接收 X/Y 指针、N、alpha/beta 的实际 little-endian host
 
 ## 11. Assumptions and Limitations
 
-这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。
+这是本目录独立重建 PTX 在当前公共模型中的证明。作者源码身份及完整论文验证范围尚未确认。浮点 Kernel 采用精确实数抽象；编译器、硬件和 ISA 未定义行为假设见 [信任边界](../../Docs/TRUSTED_COMPUTING_BASE.md)。扩表证书不认证驱动 allocator、指针重定位或跨启动释放重用。完整语义覆盖的未完成项见 [状态清单](../../Docs/STATUS.md)。

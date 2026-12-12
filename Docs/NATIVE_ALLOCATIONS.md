@@ -56,11 +56,11 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 范围与剩余义务
 
-上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、除TwoThreadAdd/SimpleMegakernel外的Kernel在任意更大分配表下的完整执行frame及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
+上述十个独立 Kernel 的分配视图和 MoE顺序入口使用与原布局相等的有限表。仍未证明 CUDA 驱动真实 allocator/relocation、实际窗口和 allocation 身份来源、除TwoThreadAdd/SimpleMegakernel/Elementwise外的Kernel在任意更大分配表下的完整执行frame及通用重定位传递、跨启动释放与重新分配生命周期。Hopper 的接口仍接收满足原 Pre 的类型化参数/描述符映像；九个实际host/device字节入口与这一类型化入口分别记录，不能据此声称十个原生字节ABI均已认证。运行语义、22项约束、原 PTX/Pre/Post 和异步协议保持；完整论文/ISA/硬件语义认证不由此推出。当前 Lean 检查与 artifact 复用范围以 [validation.json](../validation.json) 为准。
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd和SimpleMegakernel已接通实际扩表的完整执行与最终证书；其余八个Kernel和通用重定位迁移仍未完成。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel和Elementwise已接通实际扩表的完整执行与最终证书；其余七个Kernel和通用重定位迁移仍未完成。
 
 | 文件 | 范围 |
 | --- | --- |
@@ -147,4 +147,14 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 最后，存在性候选保留原实际Oracle/步数，counter的两个RMW分别读0/1并写1/2，原两个job分别写1/2。`NativeWitness*FrameProof` 对每个物理字节构造局部rank/co与真实读源，验证原SingleCopy/RMWAtomicity及全部其他内存法则；没有误用“每字节单写者”的见证。全部新增Observer字节来自实际最终写入或未写W0：即使allocation身份是0/1/2，三个4B单元范围之外的额外偏移也选择初始源。`NativeNonvacuityFrameProof` 验证原全部22项约束和同一候选的Complete。
 
-当前任意合法兼容有限扩表证书共覆盖两个独立Kernel；其他八个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
+当前任意合法兼容有限扩表证书共覆盖三个独立Kernel；其他七个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
+
+## Elementwise 的扩表完整证书
+
+[NativeAllocationCertificate](../Kernels/Elementwise/NativeAllocationCertificate.lean) 连接任意原始合法 N/grid/block、原输入实数和有限兼容分配扩表。原 PTX/Pre/Post、统一解释器、固定参数直接读取及22项约束保持。实际成功构造的有限表生成整个 Observer 域，调用者无需提供一个假定存在的观察域。
+
+证明顺序为实际输入初始化与原 Pre → 任意 Oracle/有限步数的完整状态对应 → 完整实际事件来源、物理访问及 API 完成 → 同一原一致性见证下的 noMixed/输入未 taint/全称原 Post。错误类型、任意合法32位回答、越界线程和 N=0 均保留，没有用成功 load/store 的单向保持代替完整运行证明。
+
+存在性逐一检查实际参数读取、X 读取及全部 Observer：输出范围读取真实仿射结果的写入，其余字节读取未写 W0。额外 global 视图可以与参数物理区别名，也可以覆盖原 Y 分配的未写尾部，不要求额外视图与旧视图完全不重叠。`NativeFrame.correctness_and_nonvacuity` 给出全称原 Post 及同一个 Consistent/Complete 候选；`extra_allocations_certified_native_inputs` 接上真实输入字节，`extended_pre_satisfiable` 独立证明初始化后的原 Pre 有实例。
+
+当前这类扩表证书覆盖 TwoThreadAdd、SimpleMegakernel 和 Elementwise，其余七个 Kernel、通用重定位、驱动来源和释放重用生命周期仍待完成。证据见 [elementwise-native-allocation-certificate-check.json](../References/elementwise-native-allocation-certificate-check.json)。

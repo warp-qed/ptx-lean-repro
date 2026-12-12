@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
-  "checked_scope": "Current1967-module full project axiom Audit with exact-source positive reuse; real two-thread ordinary PTX release/acquire message passing. Universal ANY Oracle/fuel/actual Observer domain, SAME22 Consistent+Complete and flag1 imply data42; global noMixed/untaint/RF/SW/base/byte-cause derived, no strengthened Pre or globally closed cause. Joint same-candidate nonvacuity includes actual publication and all8 Observer bytes. Original10Kernel/MoE/native/CUTLASS/runtime/22/async unchanged. Full-source module and launch decode checked. Current-runtime1952-module cold proof stage plus38629axiom declarations passed and24source fixtures executed; original whole command rc1 only reporter omittedcutlass. Corrected report re-evaluation passed on original log,originalfailedreceipt retained;18diagnosticsfreshpass. NOTcurrentwhole-treecoldreplay or fullpaper/semantic certification.",
+  "checked_at_utc": "2026-12-12T03:00:42.030591+00:00",
+  "checked_scope": "Current1984-module full project axiom Audit with exact-source successful dependency reuse. Elementwise arbitrary checked compatible finite allocation extensions, original Pre/Post and N=0; actual full input initialization, arbitrary Oracle/fuel full MachineState equality including faults, entire checked-table Observer domain including physical parameter aliases and unwritten Y tails. Actual graph derives noMixed and input untaint; universal original Post, SAME candidate all22 Consistent+Complete, independent initialized Pre satisfiability. Original10 Kernel, actual MoE history, runtime, frontend, original proofs/Pre/Post,22 constraints and async unchanged. Three Kernel allocation-extension certificates; other7, relocation/driver/lifetimes remain open. Current-runtime1952-module cold Lean/Audit and24source fixtures passed; original whole command rc1 at reporter only, corrected report re-evaluation and18regressions passed separately. No current-tree cold replay or full paper/ISA/hardware semantic certification.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -328,7 +328,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Remaining independent paper/ISA semantic correspondence,native allocator/relocation and opaque descriptor encoding,remaining necessary forms/protocols;arbitrary-candidate mutable descriptor freshness not yet established",
+  "current_development_scope": "Remaining independent paper/ISA semantic correspondence, required forms/protocols, native opaque descriptor encoding, seven remaining Kernel arbitrary-allocation extensions, relocation/driver and allocation lifetimes. Actual global-address two-launch descriptor history full functional correctness is established under its original inputImage and SAME22 witness.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -413,7 +413,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "3a282a3ee465d002eaffbc54c2e1c40849db5c39794bc55cec335169a453364c",
+    "Audit.lean": "d6da2e67f76332877dbc4aabef15379f7fa5e4abba076e4c6bceef187dc7d73f",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -655,17 +655,34 @@
     "Kernels/MoEExperts/Kernel.lean": "a909d8bbf2e10eb7fde80721a8372a5499c9c8eb151955cb36a14181ed792d23",
     "Kernels/MoEExperts/OutputWriteDataProof.lean": "3e1a6c1aaaa1d8e00110cea893119e94cb0efc02c6a4b451900993b0eeced6cb",
     "Kernels/Elementwise/Certificate.lean": "ad0cc2a3bfab1c86d77540192b275443eb0e72f5b72d2f35d3cc55e837b41265",
+    "Kernels/Elementwise/NativeWitnessInventoryFrameProof.lean": "ba46bd4917ad2fcba595430e9771cdbb9eaad1516250cd399d78f0638e46a5c0",
     "Kernels/Elementwise/ModuleAdmissionProof.lean": "5ed63a6a26f6e4c49ecb9c173f90c1eadf07a50390f7d1f04b2e178dec56a71c",
+    "Kernels/Elementwise/NativeAccessFrameProof.lean": "514e61363f765ebe8c3e9aed6a59a895239ac7799d7a03ff4ee930c2cd1f2b82",
+    "Kernels/Elementwise/NativeWitnessPayloadFrameProof.lean": "348e673c3bfb81d2e3106688741f8d7a7e5bade7b3df1e226fa469183292b1cc",
+    "Kernels/Elementwise/NativeAllocationCertificate.lean": "908f1c097ff0224f01f17ff593bb6e1a5616d882d412916beeacd839a1255cac",
+    "Kernels/Elementwise/NativeWitnessGraphFrameProof.lean": "b9f535604dd29834c82ecf30ed3d510f007be19276d77a10b522ad85f73b1606",
+    "Kernels/Elementwise/NativeInputCorrectnessFrameProof.lean": "5d32b290425a1f5206c219921a6ff3b63136ed47567be3d8223ad53a4197e436",
+    "Kernels/Elementwise/NativeNonvacuityFrameProof.lean": "7f6702648681da3f47f8354eb7aa97725814fa9948722bb56213e9196c2e0180",
     "Kernels/Elementwise/Ptx.lean": "f45d04429243dee9f5fc767c5888e91223f19fd3681825221b45726596d574fb",
     "Kernels/Elementwise/SourceLaunchProof.lean": "76ef108e61492247f683cdae5c26e1f4411a1839dfbbbc226d6530a756d2a462",
+    "Kernels/Elementwise/NativeWitnessOutputFrameProof.lean": "63f7f6ce2b4dd5a7881073f420f5ac80319967e91705f498ad8db7f6df26f1d3",
     "Kernels/Elementwise/Proof.lean": "aa2d2303ef04e51e987700d63bb3c82e8c20a71d70ddebd632c374465cb5c038",
     "Kernels/Elementwise/CorrectnessProof.lean": "777632d34df27afe89ac89a3564da3980d24a65aff5f7aaf1ab9759670a30224",
     "Kernels/Elementwise/LaunchArgumentsProof.lean": "09588fe169e38a33e8a984f929c4c53137a5d2a762e633445d44e3154a444838",
     "Kernels/Elementwise/NativeMemoryProof.lean": "0d9e35679ff455c2a33de49c557e67652719d2270675cfed9007aaf08cf03e8c",
+    "Kernels/Elementwise/NativeRunFrameStates.lean": "008aa6d7294efa42c02c787e5d438bc9f56acce614be1c45f1fea3f6918e3f57",
+    "Kernels/Elementwise/NativeCorrectnessFrameProof.lean": "cd433572b76f34705ced8a3c3fd023794eb00ae7e989bf5080553aaf5babe00c",
     "Kernels/Elementwise/NativeAllocationProof.lean": "041da5a7fdd1d0d4da04d60bb9c3842ab35fa7c848ae65f7bd8272843608f2e3",
     "Kernels/Elementwise/NativeInputProof.lean": "f089bf93ae58f718406d82370fee8412de85c1f741edc9dd088110ed2e0635ae",
+    "Kernels/Elementwise/NativeCandidateFrameProof.lean": "0f9bf2472d2c7c3989bcf89f979fb9ca6493c7c491910416d6095318cc3d3e6d",
+    "Kernels/Elementwise/NativeMemoryRegimeFrameProof.lean": "1e12a4e80e9c0a2a9c39971af9e979b7c337df56149a50e3ad538d899828907c",
+    "Kernels/Elementwise/NativeAllocationFrameProof.lean": "2fd2a59066f6227ef83801d35f70bcb3c33d2f7e7de0a5d55979d0c6f64a3db5",
     "Kernels/Elementwise/DirectParameterProof.lean": "440d55aad7f5e58dc9c1d4f86c5a139177d06e56322e744a4b9f19f60454f863",
+    "Kernels/Elementwise/NativeCompletionFrameProof.lean": "57214a0342724b1faa8a4690cbb9d351c81f2952c7a735e5ff8a84758eaabbe0",
+    "Kernels/Elementwise/NativeRunFrameProof.lean": "2488034f1e8b6bd4ad7e727e9fab7529cc26e2136582b4db0fa117577c64d278",
     "Kernels/Elementwise/NonvacuityProof.lean": "3c86a8fc4283b9c379fc3dcb9682f5d5727e61227924c7567ee169ea85fc63dd",
+    "Kernels/Elementwise/NativeWitnessOrderFrameProof.lean": "22cb4c3789048c32ecdf478e2f762d40e38db207d19e91e1724fa88377de6215",
+    "Kernels/Elementwise/NativeGraphSourceFrameProof.lean": "73b10b7a0ae870c51ed567082f1af0186840934f335d5ab43cdd87927a1199c5",
     "Kernels/Elementwise/SourceProof.lean": "d604f27f39f330d081c368b01a82e785f80c73ed6b4fcdf7975254ad2c710056",
     "Kernels/Elementwise/Kernel.lean": "ebd4034ee4b5338c60e0949655148fa4a50dc89c2b8ae6c11dfcec8e1e7882ec",
     "Kernels/FlashAttention/Certificate.lean": "57cc971335cbae5ac07a4a1043d11a884304306885c9ad56de05219d524caca2",
@@ -2379,7 +2396,7 @@
     "Common/PTX/MemoryModel/Relations/Communication.lean": "962dd2eeb03f165cedfea9bce3410fdd778bcc1c220cb67ce2aba8dfae9af310",
     "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean": "ac74f2d748b00b5b659d73627c7ad4cfe3e64f5aeca170151827811e2dd995cb"
   },
-  "project_theorems_axiom_audited": 38865,
+  "project_theorems_axiom_audited": 39003,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2441,7 +2458,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T03:00:42.030591+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2861,7 +2878,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "085fdcd948ab28409a0cd9892cf678cd90c93a47aabc796fccae2c4338d39224",
+  "check_log_sha256": "a4cb4fb650f6060e016b3c49dcd244e5ff74a64890934c8e55c2222a8400e52e",
   "errors": [],
   "cold_unified_workflow": {
     "status": "passed_actual_complete_public_entry_on_verified_baseline",
@@ -3091,8 +3108,8 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "new_message_passing_AST_registered_and_source_gate_checked": true,
-    "new_message_passing_full_source_Lean_launch_checked": true
+    "Elementwise_extension_changes_proofs_only": true,
+    "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
     "record": "References/shuffle-protocol-check.json",
@@ -3234,7 +3251,9 @@
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
-    "checked_at_utc": "2026-12-11T21:06:34.512981+00:00"
+    "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
+    "expanded_certificate_Kernel_count": 3,
+    "remaining7Kernel_expanded_certificates_claimed": false
   },
   "SimpleMegakernel_native_allocation_extension_certificates": {
     "checked": true,
@@ -3254,12 +3273,12 @@
     "actual_checked_complete_finite_domain_generated": true,
     "universal_original_Post_certified": true,
     "SAME_candidate_all22_Consistent_and_Complete": true,
-    "expanded_certificate_Kernel_count": 2,
-    "other8Kernel_expanded_certificates_claimed": false,
+    "expanded_certificate_Kernel_count": 3,
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
-    "checked_at_utc": "2026-12-11T21:42:11.884475+00:00"
+    "checked_at_utc": "2026-12-11T21:42:11.884475+00:00",
+    "remaining7Kernel_expanded_certificates_claimed": false
   },
   "async_memory_ordering_correspondence": {
     "checked": true,
@@ -3555,5 +3574,39 @@
     "semantic_faithfulness_certified": false,
     "source_record": "References/message-passing-check.json",
     "checked_at_utc": "2026-12-12T02:14:35.145619+00:00"
-  }
+  },
+  "Elementwise_native_allocation_extension_certificates": {
+    "checked": true,
+    "entry": "Kernels/Elementwise/NativeAllocationCertificate.lean",
+    "scope": "Elementwise arbitrary checked compatible finite allocation extensions; actual complete initialization, original Pre/Post and N=0, arbitrary Oracle/fuel full-state run equality including faults, full actual Observer domain including physical parameter aliases and unwritten Y tails. Derive noMixed and input untaint from actual events; universal original Post and SAME22 Consistent+Complete; independent initialized Pre satisfiability. Not other7 Kernel extensions, arbitrary relocation, driver allocator/lifetimes, full paper or hardware semantic certification.",
+    "original_PTX_Pre_Post_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "original_Pre_independently_derived": true,
+    "zero_length_preserved": true,
+    "arbitrary_Oracle_finite_count_fullstate": true,
+    "bad_Oracle_faults_retained": true,
+    "all_extra_Observer_bytes_supported": true,
+    "parameter_physical_aliases_supported": true,
+    "unwritten_output_tail_uses_initial": true,
+    "actual_checked_complete_finite_domain_generated": true,
+    "noMixed_and_input_untaint_derived": true,
+    "universal_original_Post_certified": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "independent_Pre_satisfiability": true,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/elementwise-native-allocation-certificate-check.json",
+    "checked_at_utc": "2026-12-12T03:00:42.030591+00:00"
+  },
+  "compatible_allocation_extension_kernels": [
+    "TwoThreadAdd",
+    "SimpleMegakernel",
+    "Elementwise"
+  ]
 }

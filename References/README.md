@@ -71,3 +71,5 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 
 
 [integer16-arithmetic-check.json](integer16-arithmetic-check.json)绑定普通16位二元/一元提升计算的任意输入对应及实际寄存器写回，保留除零任意答案、signed两种舍入和原profile比较范围；不认证未规范化额外精度或完整机器包含关系。
+
+[elementwise-native-allocation-certificate-check.json](elementwise-native-allocation-certificate-check.json) 绑定 Elementwise 任意合法兼容扩表的实际初始化、任意 Oracle/步数运行对应、全称原 Post、同候选全部22项 Consistent/Complete 和独立 Pre 实例。完整 Observer 域由实际有限分配表生成；证书不认证通用重定位或驱动分配来源。
