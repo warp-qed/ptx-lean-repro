@@ -135,6 +135,8 @@ PROOF_ROLES = {'TensorMapSourceProtocolRules':'从任意成功TMA调用证明参
 
 PROOF_ROLES.update({'LdMatrixExecutionRules':'把实际完整run发出的同一个ldmatrix数据记录接入统一图，不改Oracle/匹配见证', 'ScalarMatrixEventRules':'证明任意成功标量指令不能新增ldmatrix控制事件，保持已有事件来源'})
 
+PROOF_ROLES.update({'RankedKeyOrderRules': '有限事件索引的分层 key 顺序与长度变化保持；只做编号算术，不新增 PTX 次序', 'FilteredPrefixLookupRules': '追加投影不可见的事件后，保留全部原事件 ID 的投影查找，包括前缀之外的 ID', 'MatrixProtocolLookupRules': '实际矩阵记录与 po 相等时迁移全部 MMA/ldmatrix 协议字段，保留结果与源约束', 'BarrierProtocolLookupRules': '保留实际到达/返回/退出与 po 时迁移完整 CTA barrier、退出豁免和命名参与计数', 'NonObserverProjectionRules': '仅用于证明的非 Observer 事件投影及查找反射；完整观察图仍用于一致性验证', 'AsyncProtocolLookupRules': '把实际异步 issue 记录查找转成同一事件投影，用于保持原异步身份约束'})
+
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
  if stem=='TensorMapReplace':return '整个128B弱描述符的global-address字段更新、空间/写保护检查及真实读写事件'

@@ -151,9 +151,11 @@
 | [AsyncOriginGraphRules.lean](Execution/Collectives/AsyncOriginGraphRules.lean) | 异步操作：事件来源的通用推导 | `state_source_async_origin_owner`、`ExecutionGraph.uniqueAsyncOrigins_of_projection_nodup`、`observed_unique_async_origins` |
 | [AsyncOriginSlotRules.lean](Execution/Collectives/AsyncOriginSlotRules.lean) | 异步操作：事件来源、槽位的通用推导 | `Event.asyncOrigin`、`asyncOrigins`、`asyncOrigins_append` |
 | [AsyncProgramPointRules.lean](Execution/Collectives/AsyncProgramPointRules.lean) | 异步操作：基础性质的通用推导 | `program_point_of_event`、`async_issue_program_point`、`async_wait_program_point` |
+| [AsyncProtocolLookupRules.lean](Execution/Collectives/AsyncProtocolLookupRules.lean) | 把实际异步 issue 记录查找转成同一事件投影，用于保持原异步身份约束 | `asyncIssueEventRecord`、`async_issue_lookup_as_bind` |
 | [AsyncWeakMemoryRules.lean](Execution/Collectives/AsyncWeakMemoryRules.lean) | 异步操作：字节内存的通用推导 | `Observation.first_strong`、`async_weak_not_strong`、`async_weak_no_observation` |
 | [BarrierDataRules.lean](Execution/Collectives/BarrierDataRules.lean) | barrier：数据值的通用推导 | `full_cta_barrier_success`、`full_cta_barrier_event_pair`、`sync_barrier_success` |
 | [BarrierGenerationRules.lean](Execution/Collectives/BarrierGenerationRules.lean) | barrier：轮次/代次的通用推导 | `barrier_generation_lists_equal` |
+| [BarrierProtocolLookupRules.lean](Execution/Collectives/BarrierProtocolLookupRules.lean) | 保留实际到达/返回/退出与 po 时迁移完整 CTA barrier、退出豁免和命名参与计数 | `threadExitPoint`、`thread_exit_point_lookup_iff`、`full_cta_barrier_rules_of_lookup_eq` |
 | [BulkByteTransport.lean](Execution/Collectives/BulkByteTransport.lean) | bulk copy：基础性质的通用推导 | `bulkCopyChunk_data_provenance`、`bulkCopyChunks_event_data_provenance`、`evalBulkCopy_outgoing_effects_in_context` |
 | [BulkCompletionReuseRules.lean](Execution/Collectives/BulkCompletionReuseRules.lean) | bulk copy：基础性质的通用推导 | `bulk_completion_generic_iff`、`bulk_buffer_reuse_after_acquire` |
 | [BulkDataRules.lean](Execution/Collectives/BulkDataRules.lean) | bulk copy：数据值的通用推导 | `except_error_bind`、`except_throw`、`except_bind_success` |
@@ -184,6 +186,7 @@
 | [MBarrierProjectionRules.lean](Execution/Collectives/MBarrierProjectionRules.lean) | mbarrier：投影的通用推导 | `Event.mbarrierOnly`、`mbarrierEvents`、`mbarrierEvents_append` |
 | [MBarrierSingleTransferRules.lean](Execution/Collectives/MBarrierSingleTransferRules.lean) | mbarrier：基础性质的通用推导 | `MBarrierCounts.arrive_positive_primary_frame`、`MBarrierCounts.single_transfer_budget` |
 | [MBarrierTraceStutterRules.lean](Execution/Collectives/MBarrierTraceStutterRules.lean) | mbarrier：基础性质的通用推导 | `MBarrierProtocol.position_index_unique`、`MBarrierProtocol.wait_interval_state` |
+| [MatrixProtocolLookupRules.lean](Execution/Collectives/MatrixProtocolLookupRules.lean) | 实际矩阵记录与 po 相等时迁移全部 MMA/ldmatrix 协议字段，保留结果与源约束 | `mmaEventRecord`、`ldMatrixEventRecord`、`mma_lookup_as_bind` |
 | [MmaDataRules.lean](Execution/Collectives/MmaDataRules.lean) | MMA：数据值的通用推导 | `mmaData_bind_success`、`MmaData`、`MmaData.record` |
 | [MmaExecutionRules.lean](Execution/Collectives/MmaExecutionRules.lean) | MMA：实际执行的通用推导 | `completed_run_mma_event`、`consistent_completed_run_mma_result` |
 | [TmaAsyncIdentityRules.lean](Execution/Collectives/TmaAsyncIdentityRules.lean) | TMA：身份保持的通用推导 | `tmaElementStep_async_identity`、`tma2DElements_async_identity`、`tma2DEvents_async_provenance` |
@@ -306,6 +309,7 @@
 | 文件 | 用途 | 源码声明示例 |
 | --- | --- | --- |
 | [EventIndexRules.lean](Execution/Trace/EventIndexRules.lean) | 事件索引、实际事件的通用推导 | `indexOfEvent`、`eventAt_indexOfEvent` |
+| [FilteredPrefixLookupRules.lean](Execution/Trace/FilteredPrefixLookupRules.lean) | 追加投影不可见的事件后，保留全部原事件 ID 的投影查找，包括前缀之外的 ID | `projected_lookup_append_of_tail_none` |
 | [InstructionClockRules.lean](Execution/Trace/InstructionClockRules.lean) | 指令时钟的通用推导 | `clock_error_bind`、`clock_throw`、`clock_bind_success` |
 | [OpcodeClockRules.lean](Execution/Trace/OpcodeClockRules.lean) | 指令时钟的通用推导 | `opcodeClock_bind_success`、`opcodeClock_error_bind`、`opcodeClock_throw` |
 | [OpcodePCRules.lean](Execution/Trace/OpcodePCRules.lean) | 程序计数器的通用推导 | `opcodePC_bind_success`、`opcodePC_error_bind`、`opcodePC_throw` |
@@ -328,6 +332,7 @@
 
 | 文件 | 用途 | 源码声明示例 |
 | --- | --- | --- |
+| [NonObserverProjectionRules.lean](Observation/NonObserverProjectionRules.lean) | 仅用于证明的非 Observer 事件投影及查找反射；完整观察图仍用于一致性验证 | `nonObserverEvent`、`non_observer_event_lookup_iff` |
 | [ObservationIntervalRules.lean](Observation/ObservationIntervalRules.lean) | 读取区间的通用推导 | `Observation.same_interval`、`Observation.same_proxy`、`Observation.endpoints` |
 | [ObservedPrefixEventRules.lean](Observation/ObservedPrefixEventRules.lean) | 实际事件、执行前缀的通用推导 | `observed_event_of_prefix` |
 
@@ -383,6 +388,7 @@
 | [Integer16FrameRules.lean](Values/Integer16FrameRules.lean) | 16 位整数：未修改部分保持的通用推导 | `input_bind_success`、`writeInputValue_frame`、`writeIntegerResult_frame` |
 | [Integer16MaskingRules.lean](Values/Integer16MaskingRules.lean) | 16 位整数：数值掩码的通用推导 | `integer16ArithmeticWord_masked`、`integer16ArithmeticWord_retained`、`integer16Result_preserves_nominal_low_half` |
 | [IntegerTypedMemorySourceRules.lean](Values/IntegerTypedMemorySourceRules.lean) | 来源身份、字节内存的通用推导 | `unsigned_memory_word` |
+| [RankedKeyOrderRules.lean](Values/RankedKeyOrderRules.lean) | 有限事件索引的分层 key 顺序与长度变化保持；只做编号算术，不新增 PTX 次序 | `ranked_key_lt_iff`、`ranked_key_lt_stride_invariant`、`ranked_key_le_stride_invariant` |
 | [RealConversionRules.lean](Values/RealConversionRules.lean) | 实数：数值转换的通用推导 | `realCvt_bind_success`、`evalRealConversion_provenance`、`evalRealConversion_control_frame` |
 | [SwizzleRangeRules.lean](Values/SwizzleRangeRules.lean) | swizzle 范围的通用推导 | `swizzle32_sector`、`swizzle32_aligned_interval`、`swizzle32_even` |
 

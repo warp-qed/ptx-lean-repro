@@ -126,6 +126,30 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
 
 
 
+## 已构造的扩大候选与剩余内存法则
+
+`NativeWitnessExecutionFrameProof` 复用原构造的实际 Oracle 和步数，独立证明兼容扩表后的完整状态、Complete、FaultFree 及程序事件保持，不假设新候选 Consistent。
+
+`NativeWitnessObservedFrameProof` 保留实际扩大分配表生成的完整 `GlobalObservationDomain`。`NativeWitnessProgramGraphFrameProof` 的前缀图仅是实际写入查找清单；它不是第二套解释器，也不替代最终完整观察图。所有完整图写入都已证明在该实际前缀中。
+
+扩大域可能通过 global 视图观察 shared 物理字节，因此不能照搬原布局见证的“非 C 字节取初始值”。`NativeWitnessFinalByteFrameProof` 从实际写入清单按构造 key 选择源和值；没有写者的字节取初始化来源。该选择只构造一个存在性候选，不改变公共 `observe`，也不作为 Pre。
+
+证明流程如下：
+
+1. `NativeWitnessProgramKeyFrameProof` 和公共 `RankedKeyOrderRules` 证明观察尾部长度改变不改变实际前缀事件的构造排序。
+2. `NativeWitnessObserverSourceFrameProof`、`NativeWitnessObserverRankFrameProof`、`NativeWitnessObserverValueFrameProof` 用真实 copy/store 位置证明全部写入先于实际 Observer 的构造 key，并将选择值接入完整扩大图的真实 RF source/value。包括新 global 视图指向的已写 shared 字节。
+3. `NativeWitnessProgramMemoryFrameProof`、`NativeWitnessProgramRfFrameProof`、`NativeWitnessProgramValueFrameProof` 证明程序访问的完整物理字节和值保持、所有写入同 ID 对应、原程序读的候选写入集合及实际 RF 选择相同，从而恢复全部程序读值。
+4. [NativeWitnessValueAgreementFrameProof](../Kernels/AmpereTiledMatmul/NativeWitnessValueAgreementFrameProof.lean) 合并真实程序读取与所有额外 Observer，证明同一新候选、同一 ranked witness 上的原 `ValueAgreement` 字段。
+5. `NativeWitnessProtocolProjectionFrameProof`、`NativeWitnessMatrixProtocolFrameProof`、`NativeWitnessBarrierProtocolFrameProof`、`NativeWitnessAsyncProtocolFrameProof` 保留全部实际控制记录、MMA/ldmatrix/barrier 匹配、完整退出豁免及异步身份。硬件位置、fault/ownership、程序点唯一性、SC 结构和实际缺席协议的检查与原 RF/co 端点一并接入 [NativeWitnessAssemblyFrameProof](../Kernels/AmpereTiledMatmul/NativeWitnessAssemblyFrameProof.lean)。
+
+令 `e` 为上述完整扩大观察候选，`w = Witness.rankedWitness p e`。当前已经证明 `Complete e`、原 `ValueAgreement`、原 RF/co 端点及其余非内存约束；最终接口仍是以下**带明确剩余证明义务的推论**：
+
+```text
+EnabledMemoryLaws (w.graph e) (w.cause e) → Consistent e
+```
+
+[NativeWitnessRankedAssemblyFrameProof](../Kernels/AmpereTiledMatmul/NativeWitnessRankedAssemblyFrameProof.lean) 没有假设或宣称 `EnabledMemoryLaws` 已整体成立。接下来要完成实际因果关系/key 的相容性、coherence/竞争和其余内存字段的接入；这些必须在同一实际见证上证明，不能加入 Kernel Pre。因此逐 Pre 同候选联合非空洞性与独立扩表 Pre 实例仍未完成，完整扩表证书数量保持四个。
+
 ## 文件与依赖
 
 | 文件或文件组 | 用途 |
@@ -147,6 +171,6 @@ Pre(p, I, A, B) ∧ NativeMemoryExtends (memory p) larger
 
 ## 尚未闭合的证书
 
-扩大 Observer 域下的最终原 Post 已证明，但尚未构造该域中满足全部22项约束的同一完整候选。程序事件相同不等于完整观察图相同；不得从状态迁移或全称 Post 直接断言扩大图的联合非空洞性。
+扩大 Observer 域下的最终原 Post 已证明，已构造该域中的实际完整候选并证明 ValueAgreement 和非内存约束，但尚未证明它满足全部22项约束。程序事件相同不等于完整观察图相同；不得从状态迁移或全称 Post 直接断言扩大图的联合非空洞性。
 
 后续要保留实际扩大分配表生成的完整 Observer 域，从实际已检查的扩大分配表、原输入和完整 Observer 域构造同一满足全部22项约束的实际 Complete 候选，补齐逐 Pre 联合非空洞性及独立扩表 Pre 实例。完整扩表证书目前仍为 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul 四个；Ampere 尚未计入第五个。完整论文模型、ISA 整体包含关系及真实驱动分配来源仍未认证。

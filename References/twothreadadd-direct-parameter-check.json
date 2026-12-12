@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-12-12T08:31:41.490181+00:00",
+  "verified_at_utc": "2026-12-12T09:16:54.957942+00:00",
   "kernel": "TwoThreadAdd",
   "entry": "Kernels/TwoThreadAdd/Proof.lean",
   "conclusions": {
@@ -213,7 +213,7 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "checked_at_utc": "2026-12-12T08:31:41.490181+00:00",
-  "current_source_check": "Current2158-module whole-project axiom Audit;9 new actual output/Observer proof modules checked in exact-source affected closures,unchanged successful transitive artifacts reused. OriginalPre,SAME actual full enlarged Complete candidate/original22 witness and full Observer domain retained. Actual noMixed/memory laws,copy/shared read/ldmatrix/MMA/full accumulation/store products are connected to actual C writer uniqueness,noRace/untaint and original Observer laws. Universal original Post for every compatible enlarged Consistent/Complete candidate is PROVED. SAME22 forallPre joint nonvacuity and independent expanded PreSAT OPEN;expanded final certificates remain4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates freshly checked. Actual1985-module cold rc0 remains baseline,NOTcurrent-tree cold. Full paper/ISA certification incomplete.",
+  "checked_at_utc": "2026-12-12T09:16:54.957942+00:00",
+  "current_source_check": "Current2182-module whole-project axiom Audit;24 new proof-only witness/frame modules checked in exact-source affected closures,successful transitive artifacts reused. OriginalPre,SAME concrete expanded execution/full Observer domain retained;universal expanded original Post remains proved. Positive actual Oracle/steps/Complete,actual-write-derived Observer values including shared physical aliases,program write/physical/rf correspondence and full ValueAgreement proved. Full original MMA/ldmatrix/barrier/exit exemptions,async identities,other nonmemory protocols andrf/co endpoints assembled. Consistent interface conditional on remaining full EnabledMemoryLaws;NOTjointnonvacuity or extraPre. Expanded forallPre SAME22 jointnonvacuity andexpandedPreSAT OPEN;expanded finalcertificates4. No runtime/frontend implementation/originalPTX/Pre/Post/22/async change.11 source/navigation/reporter/current7CUTLASS exporter gates checked.1985module cold rc0 remainsbaseline,NOTcurrent-tree cold. Fullpaper/ISA/semanticfaithfulness incomplete.",
   "checked": true
 }

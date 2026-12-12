@@ -84,3 +84,5 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 [Ampere的兼容扩表执行保持](AMPERE_ALLOCATION_FRAME.md)已连接真实固定参数、实际K循环、原Pre下的copy访问、公共ldmatrix协议及真实供数行：任意实际Complete且满足同一CandidateConstraints见证的扩大候选，其所有运行步、同一Oracle/步数下的最终状态、原完成性和全部程序事件与原环境相同。扩大Observer域的全称Post已证明，逐Pre联合非空洞性仍待接通；完整扩表证书仍为四个，其余六个未计为完成。原PTX/Pre/Post、22项约束和异步语义保持。
 
 Ampere 的完整扩大 Observer 域已有真实完成因果关系及双向无竞争；实际 shared 写入的 CTA/K 迭代/A/B 身份、copy 区间和真实 wait_group 0 也已连接。实际 shared 读来源、稀疏 barrier 匹配、copy/ldmatrix 逐字节顺序及完整图 mixed-size guard 已建立，原内存法则已启用。实际读取、MMA 分组、完整 K 累加与四条真实 store 的矩阵积 payload 已证明；最终 Observer 的 Post 已证明；接下来构造同候选逐Pre联合非空洞性并补齐独立扩表 Pre 实例。
+
+Ampere 扩大域的实际联合见证构造已接入原 Oracle/步数的 Complete、完整 Observer 域及从实际写入选出的观察字节。程序读与额外 Observer 的原 ValueAgreement 已证明；MMA、ldmatrix、完整 barrier/退出豁免、异步身份及原 RF/co 端点已迁移到同一见证。完整 EnabledMemoryLaws 的剩余因果/key 相容、coherence/竞争等字段尚未整体接通，故统一 Consistent/Complete 联合非空洞性仍未成立，完整扩表证书仍为四个。见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。

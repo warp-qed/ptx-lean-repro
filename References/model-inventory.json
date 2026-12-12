@@ -1814,9 +1814,33 @@
         "Kernels.AmpereTiledMatmul.NativeOutputCellByteFrameProof",
         "Kernels.AmpereTiledMatmul.NativeOutputObserverValueFrameProof",
         "Kernels.AmpereTiledMatmul.NativeOutputPrefixFrameProof",
-        "Kernels.AmpereTiledMatmul.NativeOutputUntaintedFrameProof"
+        "Kernels.AmpereTiledMatmul.NativeOutputUntaintedFrameProof",
+        "Common.Proof.Execution.Collectives.AsyncProtocolLookupRules",
+        "Common.Proof.Execution.Collectives.BarrierProtocolLookupRules",
+        "Common.Proof.Execution.Collectives.MatrixProtocolLookupRules",
+        "Common.Proof.Execution.Trace.FilteredPrefixLookupRules",
+        "Common.Proof.Observation.NonObserverProjectionRules",
+        "Common.Proof.Values.RankedKeyOrderRules",
+        "Kernels.AmpereTiledMatmul.NativeWitnessAssemblyFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessAsyncProtocolFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessBarrierProtocolFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessExecutionFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessFinalByteFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessMatrixProtocolFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessObservedFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverRankFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverSourceFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverValueFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramGraphFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramKeyFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramMemoryFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramRfFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramValueFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessProtocolProjectionFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessRankedAssemblyFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessValueAgreementFrameProof"
       ],
-      "source_sha256": "4c50312d2f8f3552d4fd50d18dbe8b48c9a2636f2c277ee7da86f0e5c2346999",
+      "source_sha256": "876383dbb84d178d3453cdcbf49f3ce2de0d794294f9991e01569aa2e15f04ed",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -4227,6 +4251,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Execution.Collectives.AsyncProtocolLookupRules",
+      "path": "Common/Proof/Execution/Collectives/AsyncProtocolLookupRules.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.AsyncGroups"
+      ],
+      "source_sha256": "5b67eb5cc20e650c3252cc4da449266b22b59923b4ad01dfce42e4c59de8a8c9",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Execution.Collectives.AsyncWeakMemoryRules",
       "path": "Common/Proof/Execution/Collectives/AsyncWeakMemoryRules.lean",
       "imports": [
@@ -4254,6 +4288,16 @@
         "Mathlib.Data.List.Perm.Subperm"
       ],
       "source_sha256": "8fb8dce77dbe723848f3260d7e378747e6151fbae08c0329c184a6903d376d88",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.Collectives.BarrierProtocolLookupRules",
+      "path": "Common/Proof/Execution/Collectives/BarrierProtocolLookupRules.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.Barrier"
+      ],
+      "source_sha256": "483853e98a920253695e53b92761a9c7450a9e98268c5228ed53b2dcbe51fde6",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -4586,6 +4630,17 @@
         "Common.PTX.MemoryModel.Protocols.MBarrierProtocol"
       ],
       "source_sha256": "1f6c194b0080a7034df048e309d6a22014fc7192f548c1e7c623529561f7d4d1",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Execution.Collectives.MatrixProtocolLookupRules",
+      "path": "Common/Proof/Execution/Collectives/MatrixProtocolLookupRules.lean",
+      "imports": [
+        "Common.PTX.MemoryModel.Protocols.LdMatrixProtocol",
+        "Common.PTX.MemoryModel.Protocols.MmaProtocol"
+      ],
+      "source_sha256": "a446eccaa6dd7714f40e36cf96a2554d1de7895d5d6a9027f9a0182a59ee290f",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -5695,6 +5750,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Execution.Trace.FilteredPrefixLookupRules",
+      "path": "Common/Proof/Execution/Trace/FilteredPrefixLookupRules.lean",
+      "imports": [
+        "Common.Proof.Values.FiniteRules"
+      ],
+      "source_sha256": "a988c44af199aae092744bfdbc335886936dceae0b6a7a3c9e742a1fc934131c",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Execution.Trace.InstructionClockRules",
       "path": "Common/Proof/Execution/Trace/InstructionClockRules.lean",
       "imports": [
@@ -5883,6 +5948,16 @@
         "Common.Proof.Values.FiniteRules"
       ],
       "source_sha256": "46512cae672e92e969a88a935632804a225dc93d31f88b7dbec15ea8790ce80f",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Observation.NonObserverProjectionRules",
+      "path": "Common/Proof/Observation/NonObserverProjectionRules.lean",
+      "imports": [
+        "Common.PTX.Observation.Observation"
+      ],
+      "source_sha256": "c53b9bafcb30cedc018565769ebde60a49b85558feb722363caa80acb978276b",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -6312,6 +6387,16 @@
         "Common.PTX.Base.Codec"
       ],
       "source_sha256": "f07336eb4dc2324a26ad627dd76b6bb2aefa02045bcfb01750e06c32fe9753a8",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Values.RankedKeyOrderRules",
+      "path": "Common/Proof/Values/RankedKeyOrderRules.lean",
+      "imports": [
+        "Common.Proof.Values.FiniteRules"
+      ],
+      "source_sha256": "a415d30e6616ed746955047e9b4189c00102de3dc3f1111b10663ec060ea9fbf",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -9568,6 +9653,197 @@
         "Kernels.AmpereTiledMatmul.SliceCopyWriteValueProof"
       ],
       "source_sha256": "b19c622c14bdc5bee66ca318a0026e7e3d6a3b7882664970a3c6b3bf2895330d",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessAssemblyFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessAssemblyFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessAsyncProtocolFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessValueAgreementFrameProof"
+      ],
+      "source_sha256": "4b382c28cdc8dc0d3218ff9f70dbcb54fcc9b0b054c842e72197e9270375ec30",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessAsyncProtocolFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessAsyncProtocolFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessBarrierProtocolFrameProof",
+        "Common.Proof.Observation.NonObserverProjectionRules",
+        "Common.Proof.Execution.Collectives.AsyncProtocolLookupRules"
+      ],
+      "source_sha256": "b9eb79f90456199333ea313106b8661dd09825422b1ae4e52ac5dcc8714a7222",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessBarrierProtocolFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessBarrierProtocolFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessMatrixProtocolFrameProof",
+        "Common.Proof.Execution.Collectives.BarrierProtocolLookupRules"
+      ],
+      "source_sha256": "818938a53664863f3716a42d6e9cf22715125c5cdff6fe8bc2def5b01a42f29c",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessExecutionFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessExecutionFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeCorrectnessFrameProof",
+        "Kernels.AmpereTiledMatmul.WitnessJointCertificateProof"
+      ],
+      "source_sha256": "5d09655bc2f20dc9aebcdefec751a6527466caa8f2fba0e1f63bb4c132dc08aa",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessFinalByteFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessFinalByteFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramKeyFrameProof"
+      ],
+      "source_sha256": "61e87fb5451628e68348ece9dab6043527c72b5fa8b49f4df7c4a037b55fed21",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessMatrixProtocolFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessMatrixProtocolFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessProtocolProjectionFrameProof",
+        "Common.Proof.Execution.Collectives.MatrixProtocolLookupRules"
+      ],
+      "source_sha256": "14d3a415dbdf528ce2dd88f5da7d6240016e31121b847a8ce8ea91009a12d0d1",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessObservedFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessObservedFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessExecutionFrameProof",
+        "Kernels.AmpereTiledMatmul.WitnessAbsentProtocolProof"
+      ],
+      "source_sha256": "396fdcf7764223c164f34412f1bd29f0536dbaff51ba90baf1aa51817e3372f6",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessObserverRankFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessObserverRankFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverSourceFrameProof"
+      ],
+      "source_sha256": "8f182ac9a195b1825111ca9d9511c0e2e76d48ca22b9643bcc39144c07afc013",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessObserverSourceFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessObserverSourceFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessFinalByteFrameProof"
+      ],
+      "source_sha256": "2994b86cc3109a1593f1e43178496cf91e7349fc7472ac8e999ada37a0071263",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessObserverValueFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessObserverValueFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverRankFrameProof"
+      ],
+      "source_sha256": "c206a8686e90bd57c3b24647f24809655de12788579a021c7e043dbb95ad8b99",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessProgramGraphFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessProgramGraphFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessObservedFrameProof",
+        "Kernels.AmpereTiledMatmul.WitnessMemoryOrderProof"
+      ],
+      "source_sha256": "4607eb79a662ae57a0562e498406ceafc3495cf3d51a63d71a5828d244aea52f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessProgramKeyFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessProgramKeyFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramGraphFrameProof",
+        "Common.Proof.Values.RankedKeyOrderRules"
+      ],
+      "source_sha256": "8496e74d27899500c3da08bacf634fef5ee86096b0bd6d66937903456c61d1a1",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessProgramMemoryFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessProgramMemoryFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverRankFrameProof"
+      ],
+      "source_sha256": "daeaad6c2c29b62cb759e615d3c07ea02563c7e92ed5baec8fd64cc3fd34baf2",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessProgramRfFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessProgramRfFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramMemoryFrameProof"
+      ],
+      "source_sha256": "41b9d01954bb32e1b716e60c806d35e43a4f43d9639d1ab5453ed8dd8d2c15dd",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessProgramValueFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessProgramValueFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramRfFrameProof"
+      ],
+      "source_sha256": "5c512920f2a3a247648a82b5278c23e9a4c601629ae74c4f8b161dac50541c72",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessProtocolProjectionFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessProtocolProjectionFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverValueFrameProof",
+        "Common.Proof.Execution.Trace.FilteredPrefixLookupRules"
+      ],
+      "source_sha256": "aafc06a25418f1eaee8a5af3fb5144c44fabab2068032f83dcaca7b6c1c3778e",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessRankedAssemblyFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessRankedAssemblyFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessAssemblyFrameProof"
+      ],
+      "source_sha256": "ddc8bde495eff2974c3e85ffbdc44d002b4f6b238d455f6c988f48babfcaac4a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeWitnessValueAgreementFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeWitnessValueAgreementFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeWitnessProgramValueFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeWitnessObserverValueFrameProof"
+      ],
+      "source_sha256": "da4c7e8ea128977363aff7264f1007f1eedf84f58751f440ac2a9e45916627de",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

@@ -58,6 +58,9 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | `NativeMatrixSegmentWitness*` / `NativeIterationWitness*` / `NativeMmaHistory*` / `NativeAccumulation*` / `NativeOutputHistory*` / [NativeOutputProductValueFrameProof](NativeOutputProductValueFrameProof.lean) | 同一候选的实际 MMA 链、完整矩阵积累加、输出寄存器和四条真实 store 的矩阵积 payload。最终扩大域 Observer Post 已证明，联合非空洞性仍待完成。 |
 | `NativeOutputPrefix*` / `NativeActualOutputStoreEvent*` / `NativeGlobalStoreClassification*` / `NativeGlobalStoreProductData*` | 实际输出时钟、store 入图、任意真实全局写入的来源和矩阵积字节。 |
 | `NativeOutputByteUniqueness*` / `NativeOutputUntainted*` / `NativeOutputObserverValue*` / `NativeOutputCellByte*` / [NativeCorrectnessFrameProof](NativeCorrectnessFrameProof.lean) | 从原所有者映射推出 C 写者唯一及未 taint，使用原因果/内存法则证明扩大 Observer 域的原全称 Post。联合非空洞性尚未完成。 |
+| `NativeWitnessExecution*` / `NativeWitnessObserved*` / `NativeWitnessProgramGraph*` / `NativeWitnessProgramKey*` / `NativeWitnessFinalByte*` | 构造实际扩大执行、完整观察域及来自实际写入的观察字节，覆盖 global 到 shared 的物理别名；不改变公共 observe。 |
+| `NativeWitnessObserverSource*` / `NativeWitnessObserverRank*` / `NativeWitnessObserverValue*` / `NativeWitnessProgramMemory*` / `NativeWitnessProgramRf*` / `NativeWitnessProgramValue*` / `NativeWitnessValueAgreement*` | 保持全部实际写入和程序 RF，合并程序读与额外 Observer，证明原 ValueAgreement。 |
+| `NativeWitnessProtocolProjection*` / `NativeWitnessMatrixProtocol*` / `NativeWitnessBarrierProtocol*` / `NativeWitnessAsyncProtocol*` / `NativeWitnessAssembly*` / `NativeWitnessRankedAssembly*` | 迁移全部非内存协议和 RF/co 端点；完整 Consistent 仍需剩余 EnabledMemoryLaws，尚不是联合非空洞性证书。 |
 
 建议阅读顺序：`Kernel.lean` 了解规格 → `kernel.ptx` 看实际程序 → `Proof.lean`/`Certificate.lean` 看结论 → 按第 7–9 节回查专用证明。
 
