@@ -62,6 +62,9 @@ sources.lock.json 也固定只用于语义比较的独立参考实现。TensorLe
 
 [shuffle-protocol-check.json](shuffle-protocol-check.json) 绑定实际事件、成员/代际/退出豁免和全部六项 shuffle 匹配字段的双向比较；使用独立 ISA 源 lane 公式并保留各 lane 控制字独立，连接同一 single/stream 候选见证，不认证架构收敛/静态指令调度。
 
-[cold-workflow-evidence.json](cold-workflow-evidence.json) 记录公开入口实际退出0的1676模块冷检查、17/23项可执行回归和完整公理审计，并核对当前1681模块的5个证明扩展；不将基线通过记作当前树重新冷编译或完整模型认证。
+[cold-workflow-evidence.json](cold-workflow-evidence.json) 记录公开入口实际退出0的1676模块冷检查、17/23项可执行回归和完整公理审计，并记录当前扩展树的实际整合检查与准确来源；不将基线通过记作当前树重新冷编译或完整模型认证。
 
 [tensor-map-update-check.json](tensor-map-update-check.json) 绑定描述符地址更新的实际数据/事件来源、统一执行/源准入及明确的程序适用范围；完整可变描述符历史与原生位编码仍未认证。
+
+
+[ordinary-anchor-check.json](ordinary-anchor-check.json)绑定普通内存/fence四种同步锚点的独立强限定符、双方作用域、proxy和完整区间比较，以及同一22项single/stream见证中的普通通信/base与SC顺序；不认证其他控制事件或完整ISA。

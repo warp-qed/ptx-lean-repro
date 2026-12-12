@@ -142,3 +142,6 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 
 
 [异步基础排序独立对照](ASYNC_ORDERING.md)已从真实issue/data/commit/wait事件比较issue→data、同一cp.async内部read→write和full/read-only组完成条件；有限集合card与原List计数对任意图相等。一个single/stream统一见证处理全部事件对并保留原API/output-cut/WGMMA fence/base闭包；异步对象控制不因该分支得到issue→data边，字节cause不被闭包化。访问分解、其他同步/协议与完整ISA包含关系仍待审核；未修改运行/22项约束或新增局部测试/见证。
+
+
+[普通同步锚点](ORDINARY_ANCHORS.md)已将实际内存/普通fence的道德强判定与独立限定符、双方作用域、proxy及完整区间条件双向比较，覆盖四种端点组合。真实普通模式自行推出锚点范围；同一原22项single/stream见证同时连接逐分量通信、普通同步/base和完整SC顺序。未改变运行语义、Pre或约束；其他控制事件分类、完整访问分解及ISA包含关系仍未认证。

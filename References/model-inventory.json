@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.OrdinaryAnchorContextRules",
         "Tests.Execution.TensorMapHistory.FunctionalCorrectnessProof",
         "Tests.Execution.TensorMapHistory.ArbitraryMemoryRegimeProof",
         "Tests.Execution.TensorMapHistory.ArbitrarySharedRaceRegimeProof",
@@ -1743,7 +1744,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "e88b173ecd80ecb72998fa77e6e37f7fb1458e4362f94259569a9bec4ff5bd25",
+      "source_sha256": "d7921548cf3a5836a596e47d7a5cc518bccd32d43efd662d65c2df8e6dbb8436",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3687,6 +3688,39 @@
         "Common.PTX.MemoryModel.Relations.Ordering"
       ],
       "source_sha256": "2212f38545e7eb52649f5748e2ff3531295fe7f7c92de9ee96542fbc449209ef",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.OrdinaryAnchorContextRules",
+      "path": "Common/Proof/Correspondence/OrdinaryAnchorContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.OrdinaryAnchorCorrespondence",
+        "Common.Proof.Correspondence.OrdinaryAcquireReleaseContextRules",
+        "Common.Proof.Correspondence.FenceSCSpecification"
+      ],
+      "source_sha256": "86b3b38f43452298de26f85c1ca13a6f5471718b75abc60cab3f743d1f19c848",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.OrdinaryAnchorCorrespondence",
+      "path": "Common/Proof/Correspondence/OrdinaryAnchorCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.OrdinaryAnchorSpecification"
+      ],
+      "source_sha256": "0e90283a683d39b712486c6f22dba515ee2ac8c733148193502d9733649becc9",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.OrdinaryAnchorSpecification",
+      "path": "Common/Proof/Correspondence/OrdinaryAnchorSpecification.lean",
+      "imports": [
+        "Common.Proof.Correspondence.MemoryStrengthSpecification",
+        "Common.PTX.MemoryModel.Relations.Ordering"
+      ],
+      "source_sha256": "6f9ad4f5f00a943e9bdee7ef430f54925ebab7211c1186bf8eff40120f8cbc6c",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

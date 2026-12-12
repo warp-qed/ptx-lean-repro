@@ -67,7 +67,7 @@ PTX9.4 对混合大小原子额外保证与论文全局 mixed-size 保护策略�
 
 [顺序启动历史](SEQUENTIAL_HISTORY.md)现统一到 `ExecutionContext.single/stream` 和同一 `Consistent`。单启动定义归约保持；流使用生命周期映射后的原公共图、实际 Observer 导出、源准入及全部22项约束。同一实际 API 边和论文逻辑输出 cut 进入 base；原同步/proxy 公式保留物理字节、proxy 与 tensormap 例外，避免中间 Observer 与后继写入产生表示性的 mixed-size race。按启动协议视图复用原五类检查器，WGMMA 使用共同 cause 和实际寄存器前缀。
 
-[分配与初始化](SEQUENTIAL_INITIALIZATION.md) 的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。固定布局 MoE 已从真实 arena/三阶段布局与直接交接推导七项源准入、统一流 Admitted、终端 Observer，以及同一共同图的原 Pre 下全称正确性和逐 Pre 联合非空洞性；原 Pre 可满足性独立证明。来源按每个 read 选择真实先行唯一 store，否则保留根/私有出生 W0，不把后继最新输入作为新初始化。上述证书已在当前公共模型下整合重验，依赖复用仅限有成功记录且传递源码完全相同的产物；真实 allocator/relocation 原生来源及可变 global tensor-map 协议仍未认证。8/18→80 回归仍只表示初始化映射及交接，不能替代完整证书。
+[分配与初始化](SEQUENTIAL_INITIALIZATION.md) 的 NonCollapsing/Covers、所有者、私有/持久生命周期、按实际虚拟地址的持久身份及实际输入交接已成为源准入义务。固定布局 MoE 已从真实 arena/三阶段布局与直接交接推导七项源准入、统一流 Admitted、终端 Observer，以及同一共同图的原 Pre 下全称正确性和逐 Pre 联合非空洞性；原 Pre 可满足性独立证明。来源按每个 read 选择真实先行唯一 store，否则保留根/私有出生 W0，不把后继最新输入作为新初始化。上述证书已在当前公共模型下整合重验，依赖复用仅限有成功记录且传递源码完全相同的产物；真实 allocator/relocation 原生来源及其他可变 global tensor-map 字段/协议仍未认证；当前global-address实际历史的准入、全部22项和全称功能证书另见 TensorMapHistory。8/18→80 回归仍只表示初始化映射及交接，不能替代完整证书。
 
 [事件地址上下文](EVENT_ADDRESS_CONTEXTS.md)继续保留各事件的真实地址解释；原冲突/统一大小比较不增加 Kernel Pre。完整论文及硬件语义仍未认证，实际通过范围见 validation.json。
 
@@ -91,13 +91,13 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [Tensor-map 类型化 API 参数](TENSOR_MAP_ARGUMENTS.md) 已连接 Hopper 原 Pre 到 A/B 的原语义描述符，并检查无符号字段、Driver 枚举、布局及设备参数别名对齐。运行语义和原 Pre 保持；opaque 原生编码、实际驱动调用及可变 tensor-map 跨启动发布未认证，原生输入证书数量保持九个。实际源码检查范围见 validation.json。
 
-[跨启动 tensor-map 发布对应](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已覆盖不同启动几何/布局、真实 API 边进入方向性发布路径、共同 cause 的必要 acquire 范围和原内存法则下的旧来源排除。此项不开放可变 global 描述符流准入，不改变公共运行语义或现有证书。完整两阶段程序的端到端验证仍待完成，当前检查范围见 validation.json。
+[跨启动 tensor-map 发布对应](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已覆盖不同启动几何/布局、真实 API 边进入方向性发布路径、共同 cause 的必要 acquire 范围和原内存法则下的旧来源排除。此项不开放可变 global 描述符流准入，不改变公共运行语义或现有证书。实际global-address两阶段程序的端到端功能验证已另行完成；其他字段/模式仍待审核，当前检查范围见 validation.json。
 
 [Observer 字节域对应](OBSERVER_DOMAIN.md) 核对任意别名下的全部已分配 global 物理像、唯一代表、实际附加读取事件及载荷、无重复和输出 framing；不要求布局单射。
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已覆盖十个现有独立 Kernel 的原布局及MoE顺序入口，其中九个连接实际host/device字节入口，Hopper连接原类型化描述符/参数映像。检查范围、地址位宽与重叠兼容性均由原条件推出；Ampere保留任意原grid的逐CTA shared视图，FlashAttention保留原Scale及空尺寸保护，Hopper保留参数global别名和原shared区域。原全称正确性、同候选联合非空洞性和独立Pre实例保持。真实驱动allocator/relocation、窗口来源、任意分配表的frame与跨启动生命周期、Hopper原生opaque编码仍未认证。
 
-当前1947模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
+当前1950模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
 
 [访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
@@ -110,7 +110,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
 
-当前1947模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
+当前1950模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
 
 弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意完整候选的两次描述符读取已证明未taint；同一原见证的整体noMixed现已从实际访问推出，因此原inputImage下已无条件恢复旧/新map；实际传输预算16B已推出，TMA数据值、实际寄存器结果和全部已分配global输出均已证明；原 Kernel PTX/Pre/Post 和原22项约束保持。
 
@@ -152,3 +152,6 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 
 [可变描述符历史的完整功能证明](../Tests/Execution/TensorMapHistory/README.md#完整功能正确性与原有见证复用)已闭环：原inputImage的任意两个64位输入、任意原Consistent/Complete实际历史，都推出消费者全部实际线程的R1/R2及最终M全部160个已分配global字节的正确值。证明保留实际Oracle/有限失败轮询/完整Observer域，使用同一原22项见证；TMA输入从同一W0推出，真实数据效果、完成cause、shared读取、整数编码注入性和实际终端Observer逐步连接。既有完整Consistent/Complete候选直接复用于逐输入联合非空洞性，没有新增测试程序、Oracle/Observer候选、Pre或模型约束。该具体历史的完整功能证书不代表通用PTX模型、全部ISA形式、其他描述符字段或原生opaque编码已经完成。
+
+
+[普通同步锚点](ORDINARY_ANCHORS.md)已将实际内存/普通fence的道德强判定与独立限定符、双方作用域、proxy及完整区间条件双向比较，覆盖四种端点组合。真实普通模式自行推出锚点范围；同一原22项single/stream见证同时连接逐分量通信、普通同步/base和完整SC顺序。未改变运行语义、Pre或约束；其他控制事件分类、完整访问分解及ISA包含关系仍未认证。

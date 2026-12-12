@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
+  "checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
   "entry": "Kernels/TwoThreadAdd/NativeMemoryProof.lean",
   "native_launch": "TwoThreadAdd.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "TwoThreadAdd.Unified.NativeMemory.original_pre_from_native_inputs",
@@ -237,5 +237,5 @@
   "event_address_context_integration_revalidated": true,
   "repository_layering_revalidated": true,
   "unified_single_stream_context_revalidated": true,
-  "current_source_check": "Current1947-module full project axiom Audit with exact-source positive artifact reuse. OriginalinputImage first second,ANY originalConsistent/Complete ACTUALtwo-stagehistory,SAME original22-fieldwitness for BOTHregisterandfinalMpost. ArbitraryOracle/fuel/finitefailedpolling/fullactualObserverdomains retained. DerivedactualnewMap/datareadconstructors+originalnoMixed/taint/source/value/coherence deriveTMApayloads,allsharedwrite/readbytes,typed-u64decodedR1=first/R2=secondforALLactualconsumerthreads. ActualObservercoverage/eventsandoriginalTerminalAlignedderivefinalM onALL160allocatedglobalbytes:128BnewMap,16Bunchangedoldtensor,16Boriginalnewtensor. PointwisejointnonvacuityREUSESoriginalfullConsistent/Completecandidate,NOnewOracle/Observer/existencewitnessconstructed,NOexpectedoutputPre. Onegenericunsignedmemorytyping lemma,twelve specializedproofleaves+Auditonly;allpriorLeanexceptAuditbyteexactto8084cf6,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. Fullpaper/ISA/native/hardware/model/semanticcertificationREMAINSINCOMPLETE. NOTwholecurrentpublicentrycoldreplay."
+  "current_source_check": "Current1950-module full project axiom Audit with exact-source positive reuse. Independent literal ISA8.7 memory/ordinary-fence moral strength: explicit qualifiers and mutual actual participant scopes,same proxy,complete virtual interval only for both-memory,ALL4 anchor pairings. Original ownership used. Real ordinary release/acquire patterns derive anchor category; SAME original22 witness in single/actual shared stream connects independent anchor condition,typed RF/RMW communication,ordinary SW and actual base,full strict SC order. Three generic correspondence leaves plusAudit import only;all prior Lean exceptAudit byteexacttoa9e89f3 including10Kernel/MoE/native/CUTLASS/runtime/frontend/22/async. No new Pre/Oracle/protocol/testprogram. 24actual source fixtures17diagnostics reused only on exact198module closure/full actual inputs. Other control classification,access decomposition,necessary protocol/ISA coverage/fullmodel certification remain incomplete. NOTwholecurrentpublicentrycoldreplay."
 }

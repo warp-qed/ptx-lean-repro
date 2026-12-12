@@ -58,3 +58,6 @@
 显式计数 CTA sync 的 [namedCountReady](../Common/PTX/MemoryModel/Protocols/Barrier.lean) 现将同代有效计数一致、全部实际 arrival 归属同一参与集合，以及返回者所在 warp 的启动线程到达/退出义务一起检查；省略计数按 CTA 线程数解释。[BarrierNamedCohort](../Tests/MemoryModel/BarrierNamedCohort.lean) 检查三个固定代际的协议图拒绝条件，[BarrierExitCount](../Tests/MemoryModel/BarrierExitCount.lean) 继续接受退出豁免正例。当前原 Kernel 和 MoE 证书已在该公共协议下重验；这不认证部分末尾 warp 的计数、完整代际复用、aligned 收敛或全部 ISA 行为。论文全 CTA 的原 ready、22项字段、原 Pre/Post 和全部异步语义保持。
 
 同宽符号 raw 访存见 [RawFloatMemory](../Tests/Execution/RawFloatMemory/README.md)。论文 §5.1 将相应位视图往返列为原模型限制；本项目扩展仍使用实数片段，不能标为作者原实现覆盖或 IEEE 位重解释完成，也不以此扩展代替论文必要机制的验收。
+
+
+[普通同步锚点](ORDINARY_ANCHORS.md)已将实际内存/普通fence的道德强判定与独立限定符、双方作用域、proxy及完整区间条件双向比较，覆盖四种端点组合。真实普通模式自行推出锚点范围；同一原22项single/stream见证同时连接逐分量通信、普通同步/base和完整SC顺序。未改变运行语义、Pre或约束；其他控制事件分类、完整访问分解及ISA包含关系仍未认证。

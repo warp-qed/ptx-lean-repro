@@ -101,6 +101,9 @@
 | [OrdinaryAcquireReleaseContextRules.lean](Correspondence/OrdinaryAcquireReleaseContextRules.lean) | 从单启动/真实顺序快照推导内存形状，连接同一22项见证的split-facet通信与原base闭包 | `ExecutionContext.memory_wellFormed`、`ConsistencyWitness.ordinary_sw_into_base`、`ConsistencyWitness.ordinary_sync_correspondence` |
 | [OrdinaryAcquireReleaseCorrespondence.lean](Correspondence/OrdinaryAcquireReleaseCorrespondence.lean) | 逐模式双向核对，推导po下道德强与选中完整区间/proxy条件的对应 | `memory_view`、`memory_kind`、`memory_release` |
 | [OrdinaryAcquireReleaseSpecification.lean](Correspondence/OrdinaryAcquireReleaseSpecification.lean) | 用实际内存/fence字段、完整虚拟区间和proxy表达三类普通release/acquire模式 | `StrongWrite`、`StrongRead`、`ReleaseMemory` |
+| [OrdinaryAnchorContextRules.lean](Correspondence/OrdinaryAnchorContextRules.lean) | 基础性质的规范表达与对应推导 | `anchor_from_memory`、`anchor_from_fence`、`release_pattern_anchor` |
+| [OrdinaryAnchorCorrespondence.lean](Correspondence/OrdinaryAnchorCorrespondence.lean) | 基础性质的规范表达与对应推导 | `scope_iff`、`proxy_eq`、`event_moral_strength_iff` |
+| [OrdinaryAnchorSpecification.lean](Correspondence/OrdinaryAnchorSpecification.lean) | 基础性质的规范表达与对应推导 | `Anchor`、`StrongScope`、`ProxyTag` |
 | [OrdinaryRaceCorrespondence.lean](Correspondence/OrdinaryRaceCorrespondence.lean) | race 条件的规范表达与对应推导 | `proxyPreservedBaseFor_into_base_without_switches`、`wgmmaAwareCause_order_without_switches`、`uniform_conflict_common_address` |
 | [RaceSpecification.lean](Correspondence/RaceSpecification.lean) | race 条件的规范表达与对应推导 | `ByteUnionCause`、`OperationRaceSpecification`、`operation_race_implies_dataRace` |
 | [ReadValueSpecification.lean](Correspondence/ReadValueSpecification.lean) | 读取的规范表达与对应推导 | `PaperReadValueSpecification`、`read_source_value_iff_specification`、`CandidateConstraints.paper_read_value` |

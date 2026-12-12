@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
-  "scope": "Current1947-module full project axiom Audit with exact-source positive artifact reuse. OriginalinputImage first second,ANY originalConsistent/Complete ACTUALtwo-stagehistory,SAME original22-fieldwitness for BOTHregisterandfinalMpost. ArbitraryOracle/fuel/finitefailedpolling/fullactualObserverdomains retained. DerivedactualnewMap/datareadconstructors+originalnoMixed/taint/source/value/coherence deriveTMApayloads,allsharedwrite/readbytes,typed-u64decodedR1=first/R2=secondforALLactualconsumerthreads. ActualObservercoverage/eventsandoriginalTerminalAlignedderivefinalM onALL160allocatedglobalbytes:128BnewMap,16Bunchangedoldtensor,16Boriginalnewtensor. PointwisejointnonvacuityREUSESoriginalfullConsistent/Completecandidate,NOnewOracle/Observer/existencewitnessconstructed,NOexpectedoutputPre. Onegenericunsignedmemorytyping lemma,twelve specializedproofleaves+Auditonly;allpriorLeanexceptAuditbyteexactto8084cf6,including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. Actual24sourcefixtures17diagnostics reusedonlyafterexact198modulebackendclosure/fullinputs;4CUTLASS PTX-ASTexportchecks rerun. Fullpaper/ISA/native/hardware/model/semanticcertificationREMAINSINCOMPLETE. NOTwholecurrentpublicentrycoldreplay.",
+  "checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
+  "scope": "Current1950-module full project axiom Audit with exact-source positive reuse. Independent literal ISA8.7 memory/ordinary-fence moral strength: explicit qualifiers and mutual actual participant scopes,same proxy,complete virtual interval only for both-memory,ALL4 anchor pairings. Original ownership used. Real ordinary release/acquire patterns derive anchor category; SAME original22 witness in single/actual shared stream connects independent anchor condition,typed RF/RMW communication,ordinary SW and actual base,full strict SC order. Three generic correspondence leaves plusAudit import only;all prior Lean exceptAudit byteexacttoa9e89f3 including10Kernel/MoE/native/CUTLASS/runtime/frontend/22/async. No new Pre/Oracle/protocol/testprogram. 24actual source fixtures17diagnostics reused only on exact198module closure/full actual inputs. Other control classification,access decomposition,necessary protocol/ISA coverage/fullmodel certification remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1947,
-    "project_theorems_axiom_audited": 38552,
+    "project_modules": 1950,
+    "project_theorems_axiom_audited": 38577,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,13 +18,9 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "Tests/Execution/TensorMapHistory/ConsumerRegisterCorrectnessProof.lean",
-      "Tests/Execution/TensorMapHistory/AcceptedObserverValueProof.lean",
-      "Tests/Execution/TensorMapHistory/ConsumerObservedCorrectnessProof.lean",
-      "Tests/Execution/TensorMapHistory/FunctionalCorrectnessProof.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1942,
+    "verified_exact_source_modules_reused": 1949,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -74,6 +70,7 @@
     "native-run-frame-check.json",
     "observer-domain-check.json",
     "ordinary-acquire-release-check.json",
+    "ordinary-anchor-check.json",
     "scalarmatmul-direct-parameter-check.json",
     "shuffle-protocol-check.json",
     "simplemegakernel-direct-parameter-check.json",
@@ -97,7 +94,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "e88b173ecd80ecb72998fa77e6e37f7fb1458e4362f94259569a9bec4ff5bd25",
+    "Audit.lean": "d7921548cf3a5836a596e47d7a5cc518bccd32d43efd662d65c2df8e6dbb8436",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1694,6 +1691,7 @@
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
     "Common/Proof/Correspondence/AsyncMemoryOrderingCorrespondence.lean": "519cd32498f579ead22013ef35aca52d82e141a653fa89adf00ebd7b74e66bdb",
     "Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean": "2b13616d3af80b45cf3c22f44b9da5611af174c2be80a5cb52fe0aaad3b38d55",
+    "Common/Proof/Correspondence/OrdinaryAnchorCorrespondence.lean": "0e90283a683d39b712486c6f22dba515ee2ac8c733148193502d9733649becc9",
     "Common/Proof/Correspondence/CommunicationOperationSpecification.lean": "8266acbe9516e508923fcf80a98f2abae9d52e769f0243fac0a4286429a80acf",
     "Common/Proof/Correspondence/ShuffleRendezvousRules.lean": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
     "Common/Proof/Correspondence/AtomicityAxiomSpecification.lean": "fa07227a0263b06f6ae2e2b6d1a16b49d5d30fc8a339f5188bea317a5854166a",
@@ -1720,9 +1718,11 @@
     "Common/Proof/Correspondence/OrdinaryAcquireReleaseContextRules.lean": "457226047761cf31c6ae42d1dbf8ffe923a4c5a30604ae54a6c41fc80ec0b8ea",
     "Common/Proof/Correspondence/ActualRaceCoherenceCorrespondence.lean": "25bf5ba348136acd67a9c362fec39fcaed6b85f2863e665dad351c3469bd5230",
     "Common/Proof/Correspondence/ActualOperationCausalityCorrespondence.lean": "9d8b7327b8fc85de0c5d1c109ecb680194b4ad7b450d73b11719629f88cc2eac",
+    "Common/Proof/Correspondence/OrdinaryAnchorSpecification.lean": "6f9ad4f5f00a943e9bdee7ef430f54925ebab7211c1186bf8eff40120f8cbc6c",
     "Common/Proof/Correspondence/TensorMapConflictShape.lean": "e75c81c6710f676a62316737019f4fa4adf1ec8e0cfc5866850f8bfa02abe01f",
     "Common/Proof/Correspondence/ShuffleSpecification.lean": "9eed8c4bb1824357eaa9a3956d18cd91612b714486e64b430c63416783d77acd",
     "Common/Proof/Correspondence/AsyncOrderingContextRules.lean": "253d24dc42f5709dfc5cab5078e4f70972231a55ee2b549f7db72204c132a12b",
+    "Common/Proof/Correspondence/OrdinaryAnchorContextRules.lean": "86b3b38f43452298de26f85c1ca13a6f5471718b75abc60cab3f743d1f19c848",
     "Common/Proof/Correspondence/AsyncGroupOrderingCorrespondence.lean": "0e2a5b39cbdf6a3ad280d927534607d7d00731d071d864279c19dace6863fd46",
     "Common/Proof/Correspondence/ConflictSpecification.lean": "24e4e4ea1ff05f869645d184fe8d52994a501cbe0a91a77f1804f3f5eb97f92c",
     "Common/Proof/Correspondence/UniformRaceCoherenceCorrespondence.lean": "12bd338626037c0ab2e55669877ca62d9cceccf96db33509dd729919c94d9e2f",
@@ -2074,7 +2074,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "d7b48193c5b6c01ef7f5e52294c909fbbe36d0392cb760ba6874209d66a49458",
+    "References/cold-workflow-evidence.json": "cda2d224dbc9a05b3d3f1805637c0c211b647c393853e5db22ae00c3dcc390be",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2091,7 +2091,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T01:08:36.579379+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2516,7 +2516,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "17a7e404fe76a17623a165d8c045d47616b0f53f1c537e3adc89b49a5a2a97f3",
+  "check_log_sha256": "626ada86f3fdbfa734745f7f51209b218893b3e61aa6f59ad04bdc12b1b86a3f",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2709,7 +2709,7 @@
     "actual_suite_stage": 2954,
     "actual_cases": 24,
     "checker_diagnostics": 17,
-    "current_Audit_stage": 3144,
+    "current_Audit_stage": 3148,
     "complete_fixture_project_import_closure_source_exact": true,
     "fixture_project_modules": 198,
     "roots": [
@@ -3101,5 +3101,37 @@
     "source_record": "References/tensor-history-functional-check.json",
     "checked_at_utc": "2026-12-12T00:53:42.532545+00:00",
     "related_memory_regime_record": "References/tensor-history-memory-regime-check.json"
+  },
+  "ordinary_anchor_semantic_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/OrdinaryAnchorSpecification.lean",
+      "Common/Proof/Correspondence/OrdinaryAnchorCorrespondence.lean",
+      "Common/Proof/Correspondence/OrdinaryAnchorContextRules.lean"
+    ],
+    "scope": "Literal ISA8.7 ordinary memory/fence anchors: independent strong qualifiers/mutual participant scopes/proxy/full virtual overlap; all4 pairings, original ownership. Actual ordinary patterns derive anchor scope; SAME22 single/stream witness connects typed RF/RMW communication, ordinary SW/base and full strict SC order. No runtime/Pre/PTX/constraints/async changes; nonordinary controls,access decomposition,full ISA inclusion remain open.",
+    "conclusions": {
+      "event_strength_iff": "PTX.Model.OrdinaryAnchorSpecification.event_moral_strength_iff",
+      "actual_graph_strength_iff": "PTX.Model.OrdinaryAnchorSpecification.strong_iff",
+      "derived_release_anchor": "PTX.Model.OrdinaryAnchorSpecification.release_pattern_anchor",
+      "derived_acquire_anchor": "PTX.Model.OrdinaryAnchorSpecification.acquire_pattern_anchor",
+      "full_SC_order_iff": "PTX.Model.OrdinaryAnchorSpecification.sc_order_iff",
+      "same_candidate_sync_SC_base": "PTX.Model.CandidateConstraints.ordinary_anchor_correspondence",
+      "unified_Consistent": "PTX.Model.Consistent.ordinary_anchor_correspondence"
+    },
+    "all_four_memory_fence_pairings": true,
+    "same_original_ownership_used": true,
+    "same_single_stream_22_witness": true,
+    "runtime_or_original_kernel_contract_changed": false,
+    "other_control_event_strength_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/ordinary-anchor-check.json",
+    "checked_at_utc": "2026-12-12T01:08:36.579379+00:00"
   }
 }
