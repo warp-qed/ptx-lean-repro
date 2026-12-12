@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2025,
+  "current_project_modules": 2029,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "Three WGMMA actual-register/completion-guard correspondence modules and Audit import; all existing proofs retained byte-exact.",
+  "Audit_change": "Four WGMMA actual-event full-protocol/execution correspondence modules and Audit import; all existing proofs retained byte-exact.",
   "executable_source_changes": "No runtime, frontend, original Kernel proofs, source fixtures or existing async semantics changed from the actual successful1985-module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 39325,
-  "current_Audit_log_sha256": "4863abc577edb6f4025bfb4a4361a88b1ac515bea6e7d474c94263514c52f3f1",
+  "current_theorem_declarations_axiom_audited": 39386,
+  "current_Audit_log_sha256": "513c9212d316003bbe1c8ce29d97a6db4530e75102fe40e04d46d37d556ca09f",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2025-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. WGMMA represented dense half/BF16 m64nNk16 f32: actual unified run/tick ordinary register prefix and dynamic clock/source fetch, explicit protected A/accumulator registers, same-shape accumulator chain excluding A aliases, actual fence,first following commit and full wait-group count including empty groups. Register safety and conditional coordinate-product result compared bidirectionally in the SAME single/stream original22 witness,retaining actual group/noMixed/untaint and original async identity/proxy/collective rules. No runtime,frontend,existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints or async changes. Four arbitrary-allocation-extension certificates preserved. Actual complete published1985-module public entry passed rc0 from empty owned caches with24 source fixtures and18 reporter tests;current three modules separately checked and full Audit passed. Not2025-module full cold replay or complete paper/ISA/hardware semantic certification. Complete collective/shared/proxy protocols,access decomposition,native/lifetime and other necessary gaps remain open.",
-  "current_comparison_base_commit": "a35a751eb480c82a3e6b9074c05d300ccae15479",
+  "scope": "Current2029-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields compared at actual raw events: seven group/source fields,three collective-control fields,and fully guarded coordinate-product result. Explicit128lane membership,actual descriptor/form equality,async issue identity,shared A/B source payload binding,generation uniqueness/order;SAME single/stream original22 witness. Actual complete unified run and successful original evaluator connect raw issue/matching and real next-state destination registers to conditional matrix result. Original noMixed/register/source guards,access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual1985-module public entry passed rc0 from empty owned caches with24 source fixtures/18 reporter tests;current four proof modules separately checked and full Audit passed,not2029-module cold replay. Complete remaining instruction/access-decomposition/native/lifetime and other required mechanisms remain open.",
+  "current_comparison_base_commit": "300d69ce3429dc66be5c382f47c38f0aa9551b14",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,7 +73,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "ac94a0dd17fbd98a13d93576995fa2fe372fa266ce56b60ae91aeb51cfd4d600",
+  "current_source_manifest_sha256": "00acbf6e611aa23677d89038cc43e1a7ae1cce70caf17be7f432cf7f207aa3f4",
   "current_source_fixtures": {
     "actual_cases": 24,
     "fixture_runtime_and_all_actual_input_files_source_exact": true,
@@ -81,7 +81,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "wgmma_register_guard_changes_proofs_only": true,
+    "wgmma_actual_protocol_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -783,5 +783,41 @@
     ],
     "source_record": "References/wgmma-register-check.json",
     "checked_at_utc": "2026-12-12T05:04:12.465200+00:00"
+  },
+  "wgmma_actual_protocol_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/WgmmaProtocolSpecification.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolContextRules.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolExecutionRules.lean"
+    ],
+    "scope": "All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields: actual raw issue/control/read events, explicit128lane membership,descriptor/form qualifiers,generation uniqueness/order,actual async identity,and shared A/B payload/read binding. All seven group/source fields,three controls,and original fully guarded coordinate result compared bidirectionally. SAME single/stream original22 witness and actual complete unified run/evaluator destination-register connection. Original access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion or all dtype/shape certification. No runtime/Pre/Post/22 or async changes.",
+    "conclusions": {
+      "actual_issue": "PTX.Model.PaperWgmma.issue_view",
+      "actual_input_payload": "PTX.Model.PaperWgmma.input_read_iff",
+      "group_and_sources": "PTX.Model.PaperWgmma.group_rules_iff",
+      "collective_controls": "PTX.Model.PaperWgmma.control_rules_iff",
+      "all_current_protocol_fields": "PTX.Model.PaperWgmma.full_rules_iff",
+      "same_candidate": "PTX.Model.CandidateConstraints.paper_wgmma",
+      "unified_Consistent": "PTX.Model.Consistent.paper_wgmma",
+      "actual_run_and_destination_registers": "PTX.Model.MachineState.constraints_completed_run_paper_wgmma"
+    },
+    "all_current_protocol_fields_compared": true,
+    "actual_unified_run_and_destination_registers": true,
+    "same_single_stream_22_witness": true,
+    "shared_B_partition_is_hardware_register_layout": false,
+    "runtime_or_original_kernel_contract_changed": false,
+    "access_decomposition_independently_certified": false,
+    "full_ISA_protocol_or_hardware_inclusion_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/wgmma-protocol-check.json",
+    "checked_at_utc": "2026-12-12T05:17:51.284896+00:00"
   }
 }

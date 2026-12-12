@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.WgmmaProtocolExecutionRules",
         "Common.Proof.Correspondence.WgmmaRegisterContextRules",
         "Common.Proof.Correspondence.WgmmaResultCorrespondence",
         "Common.Proof.Correspondence.MBarrierSyncContextRules",
@@ -1753,7 +1754,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "063fefe934b2380059c2252748537ffa361f0a8afacbf4d487eb09c7e38b8451",
+      "source_sha256": "84ed9f106ab4f301f8516272f24bf6d3a678f060fbdbfe4f449e56e0ed8b3070",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3963,6 +3964,47 @@
         "Common.Proof.Correspondence.WgmmaTmaLayoutCorrespondence"
       ],
       "source_sha256": "9ebc43e53dc1c907462ed96ae01bec0bd21042b0f5e5834e51595bb0cfbd1dfd",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaProtocolContextRules",
+      "path": "Common/Proof/Correspondence/WgmmaProtocolContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaProtocolCorrespondence"
+      ],
+      "source_sha256": "f3bfe8babeb1b56ea1d3cfb678e8a04270eb0471d490a23928fb03e02c84ede4",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaProtocolCorrespondence",
+      "path": "Common/Proof/Correspondence/WgmmaProtocolCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaProtocolSpecification"
+      ],
+      "source_sha256": "3f7e539d11833136352bfcb42f1a51df907c472acb968f9ef5322111fe31fec7",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaProtocolExecutionRules",
+      "path": "Common/Proof/Correspondence/WgmmaProtocolExecutionRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaProtocolContextRules",
+        "Common.Proof.Execution.Collectives.WgmmaRecordExecutionRules"
+      ],
+      "source_sha256": "e30175b8a9a2866ac74c4759546f2e6af8c920d4eef5176938939d54ff9e1c35",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.WgmmaProtocolSpecification",
+      "path": "Common/Proof/Correspondence/WgmmaProtocolSpecification.lean",
+      "imports": [
+        "Common.Proof.Correspondence.WgmmaRegisterContextRules"
+      ],
+      "source_sha256": "c3567b69af3fbbdbe2374315b3bbad80151e9343378366bf2ecb0cde5e819d53",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },

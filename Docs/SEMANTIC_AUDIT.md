@@ -152,3 +152,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [mbarrier 同步条件](MBARRIER_SYNC.md)已独立展开实际 release/acquire 和双方作用域，与原阶段同步及实际完成范围双向比较；原协议条目推导共同物理对象和限定符合法性，同一 single/stream 的原22项见证连接实际 base。生命周期、阶段观察及复制可见性规则保持；完整协议、访问分解和 ISA 包含仍未认证。
 
 [WGMMA寄存器与完成组](WGMMA_REGISTERS.md)已连接实际源码/动态时钟、寄存器保护、fence/wait和空组计数，并与同一原22项见证下的有条件矩阵结果双向比较。完整集体/shared/proxy协议和访问分解仍待审核。
+
+[WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。

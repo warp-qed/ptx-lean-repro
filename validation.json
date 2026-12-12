@@ -167,8 +167,8 @@
   },
   "current_verification_record": "References/verification.json",
   "reporting_interval_minutes": 120,
-  "checked_at_utc": "2026-12-12T05:04:12.465200+00:00",
-  "checked_scope": "Current2025-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. WGMMA represented dense half/BF16 m64nNk16 f32: actual unified run/tick ordinary register prefix and dynamic clock/source fetch, explicit protected A/accumulator registers, same-shape accumulator chain excluding A aliases, actual fence,first following commit and full wait-group count including empty groups. Register safety and conditional coordinate-product result compared bidirectionally in the SAME single/stream original22 witness,retaining actual group/noMixed/untaint and original async identity/proxy/collective rules. No runtime,frontend,existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints or async changes. Four arbitrary-allocation-extension certificates preserved. Actual complete published1985-module public entry passed rc0 from empty owned caches with24 source fixtures and18 reporter tests;current three modules separately checked and full Audit passed. Not2025-module full cold replay or complete paper/ISA/hardware semantic certification. Complete collective/shared/proxy protocols,access decomposition,native/lifetime and other necessary gaps remain open.",
+  "checked_at_utc": "2026-12-12T05:17:51.284896+00:00",
+  "checked_scope": "Current2029-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields compared at actual raw events: seven group/source fields,three collective-control fields,and fully guarded coordinate-product result. Explicit128lane membership,actual descriptor/form equality,async issue identity,shared A/B source payload binding,generation uniqueness/order;SAME single/stream original22 witness. Actual complete unified run and successful original evaluator connect raw issue/matching and real next-state destination registers to conditional matrix result. Original noMixed/register/source guards,access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual1985-module public entry passed rc0 from empty owned caches with24 source fixtures/18 reporter tests;current four proof modules separately checked and full Audit passed,not2029-module cold replay. Complete remaining instruction/access-decomposition/native/lifetime and other required mechanisms remain open.",
   "full_project_axiom_audit_passed": true,
   "full_project_cold_recompile": false,
   "targeted_project_axiom_audit_passed": true,
@@ -413,7 +413,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "063fefe934b2380059c2252748537ffa361f0a8afacbf4d487eb09c7e38b8451",
+    "Audit.lean": "84ed9f106ab4f301f8516272f24bf6d3a678f060fbdbfe4f449e56e0ed8b3070",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -2057,6 +2057,7 @@
     "Common/Proof/Composition/TensorMapSourceProtocolRules.lean": "cbbaf24b3a447eaea1d511968faf9103ec17ac20a42308ab617c5a777fdd7b3b",
     "Common/Proof/Correspondence/Integer16ExecutionCorrespondence.lean": "577cb65e4e20eeedbd649e37cf7f6debb4aaf54e10922b9f3ac33897ce7359f0",
     "Common/Proof/Correspondence/UnifiedProxyCausalityContextRules.lean": "1671fd89d05fbd79696ffb4570c113553cb1fa90d4e0801848040fe6b9d12388",
+    "Common/Proof/Correspondence/WgmmaProtocolSpecification.lean": "c3567b69af3fbbdbe2374315b3bbad80151e9343378366bf2ecb0cde5e819d53",
     "Common/Proof/Correspondence/ObservationFacetSpecification.lean": "8bd2658d811ead095dce7b31a79bb172d8be2198bcf689a15867510c4c7f4726",
     "Common/Proof/Correspondence/OrdinaryRaceCorrespondence.lean": "7c11d79278c3c80f0ef7b8ddeb54deb100a92e84d87a65535099c6f885eac860",
     "Common/Proof/Correspondence/AddressIndexedMemorySpecification.lean": "c12be7eafe92b51400ce51023b0950b53b66b0313dafa2a809dd7203ea411223",
@@ -2073,6 +2074,7 @@
     "Common/Proof/Correspondence/AsyncMemoryOrderingCorrespondence.lean": "519cd32498f579ead22013ef35aca52d82e141a653fa89adf00ebd7b74e66bdb",
     "Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean": "2b13616d3af80b45cf3c22f44b9da5611af174c2be80a5cb52fe0aaad3b38d55",
     "Common/Proof/Correspondence/MBarrierSyncCorrespondence.lean": "8e4393349779e8cf3c546358fe9f6b5b22726042c23a604eefb06c2505fedcd6",
+    "Common/Proof/Correspondence/WgmmaProtocolExecutionRules.lean": "e30175b8a9a2866ac74c4759546f2e6af8c920d4eef5176938939d54ff9e1c35",
     "Common/Proof/Correspondence/OrdinaryAnchorCorrespondence.lean": "0e90283a683d39b712486c6f22dba515ee2ac8c733148193502d9733649becc9",
     "Common/Proof/Correspondence/CommunicationOperationSpecification.lean": "8266acbe9516e508923fcf80a98f2abae9d52e769f0243fac0a4286429a80acf",
     "Common/Proof/Correspondence/ShuffleRendezvousRules.lean": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
@@ -2099,6 +2101,7 @@
     "Common/Proof/Correspondence/OrdinaryAcquireReleaseCorrespondence.lean": "4b0735a1a64cee660fe570e98c31b977f80cf6d688590f71c9cba2a526441ce4",
     "Common/Proof/Correspondence/VectorOrderSpecification.lean": "c0b8ea9b31ac283f91a386a67e98cfeefdec393b1e5812d75fa57ac1e239a838",
     "Common/Proof/Correspondence/CoherenceOrderSpecification.lean": "8c260c0cb55bd2913bce2a1f83e6391e0a823ba0fa46f6ad3303854a7ee7a489",
+    "Common/Proof/Correspondence/WgmmaProtocolContextRules.lean": "f3bfe8babeb1b56ea1d3cfb678e8a04270eb0471d490a23928fb03e02c84ede4",
     "Common/Proof/Correspondence/ObserverDomainSpecification.lean": "b2ae6c915272f6fe292f3d3e2c9a0021bd1d1965c50b2051ad4aeb5cf7f57572",
     "Common/Proof/Correspondence/BulkElementSpecification.lean": "61f6f04a4bfa23b2fd061fba6ebbb6c396afd1be49b8d694dc463d394251d456",
     "Common/Proof/Correspondence/RaceSpecification.lean": "11b829693c28e9e81345d8ca10a4e3156d72536ec1d7f9ff7c251ff03b4cc48a",
@@ -2122,6 +2125,7 @@
     "Common/Proof/Correspondence/BidirectionalProxySpecification.lean": "0cdad9f1969801a884ff58577e5eb702cc4216529065c9633e7e7d2f6408dfb3",
     "Common/Proof/Correspondence/AsyncMemoryOrderingSpecification.lean": "6b293f02d4fcffaed2a2c662f1dc961b1e46717d5a2e21bf5260ee6f4bf0f858",
     "Common/Proof/Correspondence/OperationCausalitySpecification.lean": "55cf518d01791b871f01c4d256e75f46790fc0b4f8ea16d1b18df641d6253176",
+    "Common/Proof/Correspondence/WgmmaProtocolCorrespondence.lean": "3f7e539d11833136352bfcb42f1a51df907c472acb968f9ef5322111fe31fec7",
     "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean": "c1139f11d2855461d3b3f5ec384259094c3c3bbe01c8b95fb828ebbeb02e2717",
     "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean": "054449379de17ff9c4df6dfd5b745b65e1239d158e4e7cf54e18ec7e14f4f220",
     "Common/Proof/Correspondence/MBarrierSyncContextRules.lean": "aa7b46d50891d644fe10be1f5e049ef25ad4c8141983ba7325240fdd04bd740b",
@@ -2437,7 +2441,7 @@
     "Common/PTX/MemoryModel/Relations/Communication.lean": "962dd2eeb03f165cedfea9bce3410fdd778bcc1c220cb67ce2aba8dfae9af310",
     "Common/PTX/MemoryModel/Relations/CopyAwareCausality.lean": "ac74f2d748b00b5b659d73627c7ad4cfe3e64f5aeca170151827811e2dd995cb"
   },
-  "project_theorems_axiom_audited": 39325,
+  "project_theorems_axiom_audited": 39386,
   "repository_organization": {
     "model_directory": "Common/PTX",
     "shared_proof_directory": "Common/Proof",
@@ -2493,13 +2497,13 @@
     "Tests/manifest.json": "0781ac942461d79f7eaaa74e654236e96470d59d3a5dca38abc3a610cf8069fe",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "b0bfcccd52da4170bfb31564aba18d3b84b6daf6af8f5e09344dbd2ca543d191",
+    "scripts/generate_module_index.py": "43ea3b90ed9b65d2ff6fcde36a59373eaa5cd7b12bcd300c9f79e7130a2265cc",
     "scripts/generate_report.py": "02ba0570404b1f4b004508a7355ba98f4042e249961978cad63bb31540402058",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T05:04:12.465200+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T05:17:51.284896+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2919,7 +2923,7 @@
   },
   "cold_project_modules": 1670,
   "cold_project_source_digest": "aa76d2f611fb2a9f7e64bd5debe1d35abdb9d42d9a10d84e58015a9cc8395261",
-  "check_log_sha256": "4863abc577edb6f4025bfb4a4361a88b1ac515bea6e7d474c94263514c52f3f1",
+  "check_log_sha256": "513c9212d316003bbe1c8ce29d97a6db4530e75102fe40e04d46d37d556ca09f",
   "errors": [],
   "cold_unified_workflow": {
     "command": "bash scripts/check_all.sh",
@@ -3127,7 +3131,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "wgmma_register_guard_changes_proofs_only": true,
+    "wgmma_actual_protocol_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -3780,5 +3784,41 @@
     ],
     "source_record": "References/wgmma-register-check.json",
     "checked_at_utc": "2026-12-12T05:04:12.465200+00:00"
+  },
+  "wgmma_actual_protocol_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/WgmmaProtocolSpecification.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolContextRules.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolExecutionRules.lean"
+    ],
+    "scope": "All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields: actual raw issue/control/read events, explicit128lane membership,descriptor/form qualifiers,generation uniqueness/order,actual async identity,and shared A/B payload/read binding. All seven group/source fields,three controls,and original fully guarded coordinate result compared bidirectionally. SAME single/stream original22 witness and actual complete unified run/evaluator destination-register connection. Original access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion or all dtype/shape certification. No runtime/Pre/Post/22 or async changes.",
+    "conclusions": {
+      "actual_issue": "PTX.Model.PaperWgmma.issue_view",
+      "actual_input_payload": "PTX.Model.PaperWgmma.input_read_iff",
+      "group_and_sources": "PTX.Model.PaperWgmma.group_rules_iff",
+      "collective_controls": "PTX.Model.PaperWgmma.control_rules_iff",
+      "all_current_protocol_fields": "PTX.Model.PaperWgmma.full_rules_iff",
+      "same_candidate": "PTX.Model.CandidateConstraints.paper_wgmma",
+      "unified_Consistent": "PTX.Model.Consistent.paper_wgmma",
+      "actual_run_and_destination_registers": "PTX.Model.MachineState.constraints_completed_run_paper_wgmma"
+    },
+    "all_current_protocol_fields_compared": true,
+    "actual_unified_run_and_destination_registers": true,
+    "same_single_stream_22_witness": true,
+    "shared_B_partition_is_hardware_register_layout": false,
+    "runtime_or_original_kernel_contract_changed": false,
+    "access_decomposition_independently_certified": false,
+    "full_ISA_protocol_or_hardware_inclusion_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/wgmma-protocol-check.json",
+    "checked_at_utc": "2026-12-12T05:17:51.284896+00:00"
   }
 }

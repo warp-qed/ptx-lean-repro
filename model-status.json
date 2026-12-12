@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T05:04:12.465200+00:00",
+  "checked_at_utc": "2026-12-12T05:17:51.284896+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3803,7 +3803,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "wgmma_register_guard_changes_proofs_only": true,
+    "wgmma_actual_protocol_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -4456,5 +4456,41 @@
     ],
     "source_record": "References/wgmma-register-check.json",
     "checked_at_utc": "2026-12-12T05:04:12.465200+00:00"
+  },
+  "wgmma_actual_protocol_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/WgmmaProtocolSpecification.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolCorrespondence.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolContextRules.lean",
+      "Common/Proof/Correspondence/WgmmaProtocolExecutionRules.lean"
+    ],
+    "scope": "All CURRENT represented dense half/BF16 f32 m64nNk16 WGMMA protocol fields: actual raw issue/control/read events, explicit128lane membership,descriptor/form qualifiers,generation uniqueness/order,actual async identity,and shared A/B payload/read binding. All seven group/source fields,three controls,and original fully guarded coordinate result compared bidirectionally. SAME single/stream original22 witness and actual complete unified run/evaluator destination-register connection. Original access decomposition,descriptor address function,shared/proxy/byte rules retained;not full ISA/hardware behavior inclusion or all dtype/shape certification. No runtime/Pre/Post/22 or async changes.",
+    "conclusions": {
+      "actual_issue": "PTX.Model.PaperWgmma.issue_view",
+      "actual_input_payload": "PTX.Model.PaperWgmma.input_read_iff",
+      "group_and_sources": "PTX.Model.PaperWgmma.group_rules_iff",
+      "collective_controls": "PTX.Model.PaperWgmma.control_rules_iff",
+      "all_current_protocol_fields": "PTX.Model.PaperWgmma.full_rules_iff",
+      "same_candidate": "PTX.Model.CandidateConstraints.paper_wgmma",
+      "unified_Consistent": "PTX.Model.Consistent.paper_wgmma",
+      "actual_run_and_destination_registers": "PTX.Model.MachineState.constraints_completed_run_paper_wgmma"
+    },
+    "all_current_protocol_fields_compared": true,
+    "actual_unified_run_and_destination_registers": true,
+    "same_single_stream_22_witness": true,
+    "shared_B_partition_is_hardware_register_layout": false,
+    "runtime_or_original_kernel_contract_changed": false,
+    "access_decomposition_independently_certified": false,
+    "full_ISA_protocol_or_hardware_inclusion_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/wgmma-protocol-check.json",
+    "checked_at_utc": "2026-12-12T05:17:51.284896+00:00"
   }
 }
