@@ -78,3 +78,5 @@
 [WGMMA 寄存器前缀与完成组](WGMMA_REGISTERS.md)已比较真实run/tick访问、A/累加器保护、同形状累加链例外、首个提交及包含空组的完成计数，并连接同一原22项single/stream见证的有条件矩阵结果。实际fetch/足迹和动态指令编号已连接；集体匹配、完整shared/proxy协议、访问分解和硬件包含仍待审核。
 
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
+
+[实际源码 Load Buffering](../Tests/Execution/LoadBuffering/README.md) 已建立与论文省略 NTA 相符的完整候选边界：初值x=y=0、两次依赖读取均为1、写入复制实际读值，原22项 Consistent/Complete、全部11项 EnabledMemoryLaws、全局noMixed及程序读取未taint同时成立；同一图有po∪rf环，SC-per-location保持。结论不认证硬件会产生该结果或完整ISA允许性，不增加NTA、不改实际cause或原Kernel规约。完整模型仍未完成，当前源码检查见validation.json。

@@ -829,6 +829,24 @@
       "source": "Tests/Execution/RawFloatMemory/Proof.lean",
       "theorem": "actual_checked_source_outputs",
       "scope": "Completeactualsourceandcommon10-steprun;arbitrarygeometry/thread/profile,fixedregressionenvironmentandOracle.Exits,2queries,F32/F64outputs1.Not aConsistentorKernelPostclaim."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Execution/LoadBuffering/Proof.lean",
+      "theorem": "source_complete_consistent_load_buffering_allowed",
+      "scope": "Actual decoded two-thread dependent-load/store PTX: SAME full Consistent and Complete with both program reads1 from zero inputs. All11 EnabledMemoryLaws directly proved; original noMixed holds. Paper omittedNTA boundary;not ISA/hardware allowed claim."
+    },
+    {
+      "kind": "Boundary",
+      "source": "Tests/Execution/LoadBuffering/ConsistencyProof.lean",
+      "theorem": "po_rf_has_cycle",
+      "scope": "Same actual full candidate has Ry1-po-Wx1-rf-Rx1-po-Wy1-rf-Ry1;SC-per-location remains true. No final-cause transitive closure, no NTA added."
+    },
+    {
+      "kind": "Regression",
+      "source": "Tests/Execution/LoadBuffering/MemoryProof.lean",
+      "theorem": "program_reads_untainted",
+      "scope": "Both actual ordinary GPU-scoped program reads are untainted;cyclic candidate is not admitted through taint or disabled mixed-size guards."
     }
   ],
   "complete_litmus_coverage_certified": false,
@@ -877,6 +895,11 @@
       "ptx": "Tests/Execution/MessagePassing/kernel.ptx",
       "syntax": "Tests/Execution/MessagePassing/Source.lean",
       "namespace": "PTX.Tests.MessagePassingSource"
+    },
+    {
+      "ptx": "Tests/Execution/LoadBuffering/kernel.ptx",
+      "syntax": "Tests/Execution/LoadBuffering/Source.lean",
+      "namespace": "PTX.Tests.LoadBufferingSource"
     }
   ]
 }

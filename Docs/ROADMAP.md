@@ -81,7 +81,7 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
 
-Ampere 的完整扩大 Observer 域已有真实完成因果关系及双向无竞争；实际 shared 写入的 CTA/K 迭代/A/B 身份、copy 区间和真实 wait_group 0 也已连接。实际 shared 读来源、稀疏 barrier 匹配、copy/ldmatrix 逐字节顺序及完整图 mixed-size guard 已建立，原内存法则已启用。实际读取、MMA 分组、完整 K 累加与四条真实 store 的矩阵积 payload 已证明；最终 Observer 的 Post 已证明；接下来构造同候选逐Pre联合非空洞性并补齐独立扩表 Pre 实例。
+Ampere 的完整扩大 Observer 域已有真实完成因果关系及双向无竞争；实际 shared 写入的 CTA/K 迭代/A/B 身份、copy 区间和真实 wait_group 0 也已连接。实际 shared 读来源、稀疏 barrier 匹配、copy/ldmatrix 逐字节顺序及完整图 mixed-size guard 已建立，原内存法则已启用。实际读取、MMA 分组、完整 K 累加与四条真实 store 的矩阵积 payload 已证明；最终 Observer 的 Post、同候选逐Pre联合非空洞性和独立扩表 Pre 实例均已完成，完整证书见下段。
 
 Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting 六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
 

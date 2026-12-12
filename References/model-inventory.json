@@ -30,6 +30,14 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.LoadBuffering.CausalityProof",
+        "Tests.Execution.LoadBuffering.ConsistencyProof",
+        "Tests.Execution.LoadBuffering.GraphProof",
+        "Tests.Execution.LoadBuffering.Kernel",
+        "Tests.Execution.LoadBuffering.MemoryProof",
+        "Tests.Execution.LoadBuffering.OrderingProof",
+        "Tests.Execution.LoadBuffering.Proof",
+        "Tests.Execution.LoadBuffering.Source",
         "Kernels.AmpereTiledMatmul.NativeNoMixedFrameProof",
         "Kernels.AmpereTiledMatmul.NativeSharedCopyUniformityFrameProof",
         "Kernels.AmpereTiledMatmul.NativeSliceCopyCompletionFrameProof",
@@ -1877,7 +1885,7 @@
         "Kernels.MoERouting.NativeWitnessPayloadFrameProof",
         "Kernels.MoERouting.NativeWriteSourceFrameProof"
       ],
-      "source_sha256": "a525720231d2b7d2a37f3ba8aebb273e2d7b850cb107adf3656cee50b7b7bdc6",
+      "source_sha256": "dd5e75bdcd30155d17306680b7a8864540309af798bc4a6669cc067572fbda93",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -22051,6 +22059,14 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.LoadBuffering.CausalityProof",
+        "Tests.Execution.LoadBuffering.ConsistencyProof",
+        "Tests.Execution.LoadBuffering.GraphProof",
+        "Tests.Execution.LoadBuffering.Kernel",
+        "Tests.Execution.LoadBuffering.MemoryProof",
+        "Tests.Execution.LoadBuffering.OrderingProof",
+        "Tests.Execution.LoadBuffering.Proof",
+        "Tests.Execution.LoadBuffering.Source",
         "Tests.Execution.MessagePassing.Proof",
         "Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof",
         "Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof",
@@ -22199,7 +22215,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
+      "source_sha256": "1d133a85d8e1f480385d2e694cc5bcce1a53d09c26aa555af5dcbf9f45b90758",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -22500,6 +22516,94 @@
         "Common.Proof.Execution.Collectives.LdMatrixDataRules"
       ],
       "source_sha256": "9fd194224d656072db88ba1a596854a5a5c6117e4fc0f41518c9a7adedfa8d07",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.CausalityProof",
+      "path": "Tests/Execution/LoadBuffering/CausalityProof.lean",
+      "imports": [
+        "Tests.Execution.LoadBuffering.MemoryProof",
+        "Tests.Execution.LoadBuffering.OrderingProof",
+        "Common.Proof.Relations.CauseEndpointRules"
+      ],
+      "source_sha256": "f4861e92fa8f7947b519d0d72c724307be4679f73a8771788fa012df25b3bc02",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.ConsistencyProof",
+      "path": "Tests/Execution/LoadBuffering/ConsistencyProof.lean",
+      "imports": [
+        "Tests.Execution.LoadBuffering.CausalityProof"
+      ],
+      "source_sha256": "019879c440bda3d16adc8cea30217f5398968eeb6584de6259692e190a2021f9",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.GraphProof",
+      "path": "Tests/Execution/LoadBuffering/GraphProof.lean",
+      "imports": [
+        "Tests.Execution.LoadBuffering.Kernel"
+      ],
+      "source_sha256": "15f330de11b12cf921569816f5834682ebb8e64b89f4cfcff411bc2ac3745dec",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.Kernel",
+      "path": "Tests/Execution/LoadBuffering/Kernel.lean",
+      "imports": [
+        "Common.Proof",
+        "Frontend.Entry",
+        "Tests.Execution.LoadBuffering.Source"
+      ],
+      "source_sha256": "0e41d1b18dca5bba84afac1615b6a34d25b17a167c68480533d2a09e576a32ef",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.MemoryProof",
+      "path": "Tests/Execution/LoadBuffering/MemoryProof.lean",
+      "imports": [
+        "Tests.Execution.LoadBuffering.GraphProof",
+        "Common.Proof.Relations.PlainCausalityRules",
+        "Common.Proof.Execution.Memory.ScalarMemoryGraphRules"
+      ],
+      "source_sha256": "bb997b97675f864d4a76ad232ca197254f4a5e4728b4c387eda283349d898296",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.OrderingProof",
+      "path": "Tests/Execution/LoadBuffering/OrderingProof.lean",
+      "imports": [
+        "Tests.Execution.LoadBuffering.GraphProof",
+        "Common.Proof.Relations.PlainCausalityRules"
+      ],
+      "source_sha256": "9c8bba94b458be4ba47bb412a893d0c5ff785ed2d1a21c64f28d208d0bded261",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.Proof",
+      "path": "Tests/Execution/LoadBuffering/Proof.lean",
+      "imports": [
+        "Frontend.Launch",
+        "Tests.Execution.LoadBuffering.ConsistencyProof"
+      ],
+      "source_sha256": "3d497051ce6511a4d2e1f9b4cb653a946e897a4790a13c2f8143070ee789d956",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.LoadBuffering.Source",
+      "path": "Tests/Execution/LoadBuffering/Source.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "f60dbc500deb6a1c92c010757f2f9a15cca214021908917531f1895926a693f9",
       "layer": "test",
       "runtime_root_reachable": false
     },

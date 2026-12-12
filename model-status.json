@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T10:07:37.916277+00:00",
+  "checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3069,7 +3069,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Fullpaper/ISA/requiredforms/accessdecomposition/nativeopaque/lifetimes andremaining4expandedfinalcertificates. MoERouting expanded fulluniversalPost/SAME22jointnonvacuity/independentnativePreSAT nowclosed. Next independentsemanticcorrespondence audit ofpaper/PTXmemory/proxy/accessdecomposition,thenothernecessaryapplication/nativegaps. Do not replacefullmodelgoalwithonlyallocationextensions. Originalmodel/Pre/Post/22/asyncunchanged.",
+  "current_development_scope": "Fullpaper/ISA/requiredforms/accessdecomposition/nativeopaque/lifetimes/driverrelocation andremaining4expandedKernelcertificates. Ordinarymemory semanticregression closesactualomittedNTA boundary only;fullmodelstillincomplete. Nextnecessaryinstruction/protocol/semanticcorrespondence workwithoutdeepeningasync.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3802,7 +3802,8 @@
     "current_kernel_and_registered_test_AST_audit_replayed": true,
     "current_cutlass_PR_exporters": 7,
     "current_reporter_test_suite_replayed": true,
-    "new_runtime_or_original_kernel_source_inputs": false,
+    "original_runtime_or_kernel_source_inputs_changed": false,
+    "new_LoadBuffering_PTX_fixture_checked": true,
     "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
@@ -4623,5 +4624,25 @@
     },
     "source_record": "References/moerouting-native-allocation-certificate-check.json",
     "checked_at_utc": "2026-12-12T10:07:37.916277+00:00"
+  },
+  "load_buffering_semantic_regression": {
+    "checked": true,
+    "entries": [
+      "Tests/Execution/LoadBuffering/Proof.lean"
+    ],
+    "scope": "Actualsource dependent LoadBuffering candidate, SAME22 Consistent/Complete/noMixed/all11 enabledlaws, programreads untainted, explicit po+rf cycle. Paper omittedNTA boundary only,NOT ISAallowed/hardware claim. Commonruntime/Pre/Post/22/asyncunchanged.",
+    "conclusions": {
+      "source_launch": "PTX.Model.Tests.LoadBufferingExecution.source_complete_consistent_load_buffering_allowed",
+      "same22_candidate": "PTX.Model.Tests.LoadBufferingExecution.complete_consistent_load_buffering_allowed",
+      "all_enabled_memory_laws": "PTX.Model.Tests.LoadBufferingExecution.enabled_memory_laws",
+      "program_reads_untainted": "PTX.Model.Tests.LoadBufferingExecution.program_reads_untainted",
+      "po_rf_cycle": "PTX.Model.Tests.LoadBufferingExecution.po_rf_has_cycle"
+    },
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "hardware_outcome_claimed": false,
+    "NTA_implemented": false,
+    "source_record": "References/load-buffering-check.json",
+    "checked_at_utc": "2026-12-12T10:37:39.502526+00:00"
   }
 }

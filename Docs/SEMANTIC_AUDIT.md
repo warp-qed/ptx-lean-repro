@@ -154,3 +154,5 @@ ldmatrix 的目标条件由 [sourceTargetProgram](../Frontend/Module.lean) 接�
 [WGMMA寄存器与完成组](WGMMA_REGISTERS.md)已连接实际源码/动态时钟、寄存器保护、fence/wait和空组计数，并与同一原22项见证下的有条件矩阵结果双向比较。完整集体/shared/proxy协议和访问分解仍待审核。
 
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
+
+[实际源码 Load Buffering](../Tests/Execution/LoadBuffering/README.md) 已建立与论文省略 NTA 相符的完整候选边界：初值x=y=0、两次依赖读取均为1、写入复制实际读值，原22项 Consistent/Complete、全部11项 EnabledMemoryLaws、全局noMixed及程序读取未taint同时成立；同一图有po∪rf环，SC-per-location保持。结论不认证硬件会产生该结果或完整ISA允许性，不增加NTA、不改实际cause或原Kernel规约。完整模型仍未完成，当前源码检查见validation.json。

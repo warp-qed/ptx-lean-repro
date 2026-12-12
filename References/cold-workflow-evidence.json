@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2219,
+  "current_project_modules": 2227,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "21 new MoERouting proof-only actualrun/source/memory/value/fulljointcertificate/nativePreSAT modules. OriginalPre/fullObserverdomain/full22constraints retained;SAMEcompletecandidate forEVERYPreandactualnativezeroPre checked. ExistingLeanexceptAudit unchanged;no runtime/PTX/Pre/Post/22/asyncchanges.",
-  "executable_source_changes": "This phase adds proof-only modules and documentation/navigation. CUTLASS PR identities from integrated published main retained;current AST/source export gates replayed. The1985-module actual cold run remains a baseline,not a cold recompile of this tree.",
+  "Audit_change": "8new actualsource ordinarymemory conformance proof modules. Originalruntime/frontend/KernelPTX/Pre/Post/22/asyncunchanged;AuditandTestsrootimportsextended. No currentcold claim.",
+  "executable_source_changes": "One new actual LoadBuffering PTX fixture with pinnedparserAST andchecked source-launch proof. Existing sources/semantics unchanged. Current AST/export/reporter gates replayed;old1985-modulecold staysbaseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 40420,
-  "current_Audit_log_sha256": "44e85684fd4afeceb5868219ae62a5ecf2e95c80e5bbd432a56b2a9dec7b7276",
+  "current_theorem_declarations_axiom_audited": 40642,
+  "current_Audit_log_sha256": "c7e2fd32f94e7a03a7d1bdb158aa2d05a1826a239b8277c072cbb9b66fb8bb85",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2219-module whole-project axiom Audit;21 new MoERouting proof-only modules checked in exact-source affected closures;successful exact transitive artifacts reused. OriginalPre and arbitrarycompatible allocationextensions/fullObserverdomain retained. All9arena views/unprovidedbytes andnativebinary32inputinitialization preserved. ArbitraryOracle/everyfinitecount wholeMachineState/fault/inactive/N0 frame,actualphysical/data/Observer provenance,noMixed/readuntaint/actualscores/routestores/fulluniversaloriginalPost proved. SAMEactualcandidate all22Consistent/Complete jointnonvacuity forEVERYoriginalPre plusindependentnativezeroPreSAT andcheckedfinite-tablefullObserverdomain certificates PROVED. Expandedfinalcertificates6;remaining4 open. No runtime/frontendimplementation/originalPTX/Pre/Post/22/asyncchange.11 source/navigation/reporter/current7CUTLASS gates checked.1985modulecoldrc0 baseline,NOTcurrentcold. Fullpaper/ISA/semanticfaithfulness incomplete.",
-  "current_comparison_base_commit": "1071c3eedb737cf93dac98fc1825933e9de52b80",
+  "scope": "Current2227-module full-project axiom Audit;8 new LoadBuffering test modules checked in affected exact-source closures. Actual fullsource two-thread dependent-load/store candidate fromzero inputs has SAME22 Consistent/Complete,all11 EnabledMemoryLaws,originalnoMixed,untaintedprogramreads,bothreads1andactualpo+rfcycle. This tests paper omissionofNTA,NOT ISAallowed/hardwareoutcome. Original10Kernel/MoE/Pre/PTX/Post/runtime/frontend/22/async unchanged. Successful exacttransitive artifacts reused.11source/navigation/reporter/current7CUTLASS gates. Actual1985cold baseline retained,NOTcurrentcold. Fullpaper/ISA/model incomplete.",
+  "current_comparison_base_commit": "c8cb752847d830485e283134b9b7babca72f384e",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,14 +73,15 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "8cd0f12d9c2ee38ed8787052ae50e713bbbc5a193adc3e58fccbf2e726d78247",
+  "current_source_manifest_sha256": "792a6c1a3f22796d71daf29ce7b38195938761cae993fb226c13c20d10be5fae",
   "current_source_fixtures": {
     "baseline_public_entry_Lean_Python_fixtures": 24,
     "current_Lean_Python_fixture_suite_replayed": false,
     "current_kernel_and_registered_test_AST_audit_replayed": true,
     "current_cutlass_PR_exporters": 7,
     "current_reporter_test_suite_replayed": true,
-    "new_runtime_or_original_kernel_source_inputs": false,
+    "original_runtime_or_kernel_source_inputs_changed": false,
+    "new_LoadBuffering_PTX_fixture_checked": true,
     "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
@@ -153,7 +154,8 @@
     "full_model_complete": false
   },
   "current_changed_existing_proof_sources": [
-    "Audit.lean"
+    "Audit.lean",
+    "Tests.lean"
   ],
   "unified_proxy_causality_correspondence": {
     "checked": true,
@@ -948,5 +950,25 @@
     },
     "source_record": "References/moerouting-native-allocation-certificate-check.json",
     "checked_at_utc": "2026-12-12T10:07:37.916277+00:00"
+  },
+  "load_buffering_semantic_regression": {
+    "checked": true,
+    "entries": [
+      "Tests/Execution/LoadBuffering/Proof.lean"
+    ],
+    "scope": "Actualsource dependent LoadBuffering candidate, SAME22 Consistent/Complete/noMixed/all11 enabledlaws, programreads untainted, explicit po+rf cycle. Paper omittedNTA boundary only,NOT ISAallowed/hardware claim. Commonruntime/Pre/Post/22/asyncunchanged.",
+    "conclusions": {
+      "source_launch": "PTX.Model.Tests.LoadBufferingExecution.source_complete_consistent_load_buffering_allowed",
+      "same22_candidate": "PTX.Model.Tests.LoadBufferingExecution.complete_consistent_load_buffering_allowed",
+      "all_enabled_memory_laws": "PTX.Model.Tests.LoadBufferingExecution.enabled_memory_laws",
+      "program_reads_untainted": "PTX.Model.Tests.LoadBufferingExecution.program_reads_untainted",
+      "po_rf_cycle": "PTX.Model.Tests.LoadBufferingExecution.po_rf_has_cycle"
+    },
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "hardware_outcome_claimed": false,
+    "NTA_implemented": false,
+    "source_record": "References/load-buffering-check.json",
+    "checked_at_utc": "2026-12-12T10:37:39.502526+00:00"
   }
 }

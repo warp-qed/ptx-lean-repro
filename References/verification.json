@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T10:07:37.916277+00:00",
-  "scope": "Current2219-module whole-project axiom Audit;21 new MoERouting proof-only modules checked in exact-source affected closures;successful exact transitive artifacts reused. OriginalPre and arbitrarycompatible allocationextensions/fullObserverdomain retained. All9arena views/unprovidedbytes andnativebinary32inputinitialization preserved. ArbitraryOracle/everyfinitecount wholeMachineState/fault/inactive/N0 frame,actualphysical/data/Observer provenance,noMixed/readuntaint/actualscores/routestores/fulluniversaloriginalPost proved. SAMEactualcandidate all22Consistent/Complete jointnonvacuity forEVERYoriginalPre plusindependentnativezeroPreSAT andcheckedfinite-tablefullObserverdomain certificates PROVED. Expandedfinalcertificates6;remaining4 open. No runtime/frontendimplementation/originalPTX/Pre/Post/22/asyncchange.11 source/navigation/reporter/current7CUTLASS gates checked.1985modulecoldrc0 baseline,NOTcurrentcold. Fullpaper/ISA/semanticfaithfulness incomplete.",
+  "checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
+  "scope": "Current2227-module full-project axiom Audit;8 new LoadBuffering test modules checked in affected exact-source closures. Actual fullsource two-thread dependent-load/store candidate fromzero inputs has SAME22 Consistent/Complete,all11 EnabledMemoryLaws,originalnoMixed,untaintedprogramreads,bothreads1andactualpo+rfcycle. This tests paper omissionofNTA,NOT ISAallowed/hardwareoutcome. Original10Kernel/MoE/Pre/PTX/Post/runtime/frontend/22/async unchanged. Successful exacttransitive artifacts reused.11source/navigation/reporter/current7CUTLASS gates. Actual1985cold baseline retained,NOTcurrentcold. Fullpaper/ISA/model incomplete.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 2219,
-    "project_theorems_axiom_audited": 40420,
+    "project_modules": 2227,
+    "project_theorems_axiom_audited": 40642,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,9 +18,10 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
+      "Tests.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 2218,
+    "verified_exact_source_modules_reused": 2225,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -56,6 +57,7 @@
     "hopper-tensormap-arguments-check.json",
     "hopperparam-direct-parameter-check.json",
     "integer16-arithmetic-check.json",
+    "load-buffering-check.json",
     "matrix-protocol-check.json",
     "mbarrier-sync-check.json",
     "megakernel-native-allocation-certificate-check.json",
@@ -105,9 +107,9 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "3fefc1ea2f19e7a0200ebc01aa2c2cb20b4d0fbb117d9bd862975c63a0bde477",
-    "Audit.lean": "a525720231d2b7d2a37f3ba8aebb273e2d7b850cb107adf3656cee50b7b7bdc6",
+    "Audit.lean": "dd5e75bdcd30155d17306680b7a8864540309af798bc4a6669cc067572fbda93",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
-    "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
+    "Tests.lean": "1d133a85d8e1f480385d2e694cc5bcce1a53d09c26aa555af5dcbf9f45b90758",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
     "cutlass/PR2275PipelineTail/Certificate.lean": "f7cb873ddafc3669f1a9280486fc5067c1cbe11f7bcb45c9c8e10383c197e71f",
     "cutlass/PR2275PipelineTail/WitnessBase.lean": "b46e8e285e186b6a5564a4c7f115a1b9b9f7c5a9bf8f5a83d56ac6f6c7d0a72c",
@@ -1747,6 +1749,14 @@
     "Tests/Execution/RawFloatMemory/Source.lean": "8e88e615826c7c1e651620dbe54635f2bcc310f7c20858e905d30cdd7fbf13a2",
     "Tests/Execution/OpaqueWordMove/Proof.lean": "c55b98813d44c965126021bb8d02b02ecda7bf28f313cae976848126f02c9a5a",
     "Tests/Execution/OpaqueWordMove/Source.lean": "38580a0ed43626f629a62eb73ec381f9aabd5f4807801f2542de50a1e06106b1",
+    "Tests/Execution/LoadBuffering/CausalityProof.lean": "f4861e92fa8f7947b519d0d72c724307be4679f73a8771788fa012df25b3bc02",
+    "Tests/Execution/LoadBuffering/Proof.lean": "3d497051ce6511a4d2e1f9b4cb653a946e897a4790a13c2f8143070ee789d956",
+    "Tests/Execution/LoadBuffering/OrderingProof.lean": "9c8bba94b458be4ba47bb412a893d0c5ff785ed2d1a21c64f28d208d0bded261",
+    "Tests/Execution/LoadBuffering/Source.lean": "f60dbc500deb6a1c92c010757f2f9a15cca214021908917531f1895926a693f9",
+    "Tests/Execution/LoadBuffering/MemoryProof.lean": "bb997b97675f864d4a76ad232ca197254f4a5e4728b4c387eda283349d898296",
+    "Tests/Execution/LoadBuffering/ConsistencyProof.lean": "019879c440bda3d16adc8cea30217f5398968eeb6584de6259692e190a2021f9",
+    "Tests/Execution/LoadBuffering/GraphProof.lean": "15f330de11b12cf921569816f5834682ebb8e64b89f4cfcff411bc2ac3745dec",
+    "Tests/Execution/LoadBuffering/Kernel.lean": "0e41d1b18dca5bba84afac1615b6a34d25b17a167c68480533d2a09e576a32ef",
     "Tests/Execution/TensorMapHistory/ArbitraryGlobalRaceRegimeProof.lean": "d4ca8d3715bc3b0d4f0a1d7b81a59a23c4ea4ec08c74a0011d95f8d96c4500e8",
     "Tests/Execution/TensorMapHistory/ConsumerDataProof.lean": "6f9c1d6a88edef945f31c8edf84266b2feced177a74654c29c91e8c01290c6cc",
     "Tests/Execution/TensorMapHistory/BaseOrderProof.lean": "0b9280f26bc5381e1da70735636cc02aa88dbf36fba7ed5a3664b8a9122847c6",
@@ -2354,7 +2364,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "af4e72d6c1e27d1199833202561df27b8814de0fe68f036f6680a8ff838bad18",
+    "References/cold-workflow-evidence.json": "e5a512c3730221a5bd5378e7a785841840049029e59c9481fdfbeb71d15ce055",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2362,7 +2372,7 @@
     "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TypedBitTransfer/kernel.ptx": "71eb850445b8b885eda1b374912c6213d5de2ffdf224850ae53190c7f01ab0dd",
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
-    "Tests/manifest.json": "0781ac942461d79f7eaaa74e654236e96470d59d3a5dca38abc3a610cf8069fe",
+    "Tests/manifest.json": "b55b5bd37be400f4974c0006e229e7f93f0f66e9e5829e93a2d7f0824d991a92",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
     "scripts/generate_module_index.py": "772c17f8a1d2a202afc6ea719c7c6e77a98eb2a1df5ee3e8502b2b7bcd4ae2cf",
@@ -2371,7 +2381,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T10:07:37.916277+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T10:37:39.502526+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2774,7 +2784,7 @@
     "current_added_proof_leaves_cold_replayed": false,
     "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "44e85684fd4afeceb5868219ae62a5ecf2e95c80e5bbd432a56b2a9dec7b7276",
+  "check_log_sha256": "c7e2fd32f94e7a03a7d1bdb158aa2d05a1826a239b8277c072cbb9b66fb8bb85",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2962,14 +2972,15 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_development_scope": "Fullpaper/ISA/requiredforms/accessdecomposition/nativeopaque/lifetimes andremaining4expandedfinalcertificates. MoERouting expanded fulluniversalPost/SAME22jointnonvacuity/independentnativePreSAT nowclosed. Next independentsemanticcorrespondence audit ofpaper/PTXmemory/proxy/accessdecomposition,thenothernecessaryapplication/nativegaps. Do not replacefullmodelgoalwithonlyallocationextensions. Originalmodel/Pre/Post/22/asyncunchanged.",
+  "current_development_scope": "Fullpaper/ISA/requiredforms/accessdecomposition/nativeopaque/lifetimes/driverrelocation andremaining4expandedKernelcertificates. Ordinarymemory semanticregression closesactualomittedNTA boundary only;fullmodelstillincomplete. Nextnecessaryinstruction/protocol/semanticcorrespondence workwithoutdeepeningasync.",
   "source_fixture_check": {
     "baseline_public_entry_Lean_Python_fixtures": 24,
     "current_Lean_Python_fixture_suite_replayed": false,
     "current_kernel_and_registered_test_AST_audit_replayed": true,
     "current_cutlass_PR_exporters": 7,
     "current_reporter_test_suite_replayed": true,
-    "new_runtime_or_original_kernel_source_inputs": false,
+    "original_runtime_or_kernel_source_inputs_changed": false,
+    "new_LoadBuffering_PTX_fixture_checked": true,
     "source_checks_do_not_replace_Lean_proofs": true
   },
   "shuffle_member_communication": {
@@ -3790,5 +3801,25 @@
     },
     "source_record": "References/moerouting-native-allocation-certificate-check.json",
     "checked_at_utc": "2026-12-12T10:07:37.916277+00:00"
+  },
+  "load_buffering_semantic_regression": {
+    "checked": true,
+    "entries": [
+      "Tests/Execution/LoadBuffering/Proof.lean"
+    ],
+    "scope": "Actualsource dependent LoadBuffering candidate, SAME22 Consistent/Complete/noMixed/all11 enabledlaws, programreads untainted, explicit po+rf cycle. Paper omittedNTA boundary only,NOT ISAallowed/hardware claim. Commonruntime/Pre/Post/22/asyncunchanged.",
+    "conclusions": {
+      "source_launch": "PTX.Model.Tests.LoadBufferingExecution.source_complete_consistent_load_buffering_allowed",
+      "same22_candidate": "PTX.Model.Tests.LoadBufferingExecution.complete_consistent_load_buffering_allowed",
+      "all_enabled_memory_laws": "PTX.Model.Tests.LoadBufferingExecution.enabled_memory_laws",
+      "program_reads_untainted": "PTX.Model.Tests.LoadBufferingExecution.program_reads_untainted",
+      "po_rf_cycle": "PTX.Model.Tests.LoadBufferingExecution.po_rf_has_cycle"
+    },
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "hardware_outcome_claimed": false,
+    "NTA_implemented": false,
+    "source_record": "References/load-buffering-check.json",
+    "checked_at_utc": "2026-12-12T10:37:39.502526+00:00"
   }
 }

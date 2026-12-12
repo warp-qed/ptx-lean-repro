@@ -89,7 +89,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [访问粒度](ACCESS_GRANULARITY.md)登记了已验证的关系级边界：相同字节载荷的弱访问合并，仍可能改变全局mixed-size保护与MemoryAxioms接受性。该例不构造完整PTX执行或否定原Kernel证书。规范明确区分weak bulk与relaxed.b128元素原子性；cp.async/weak bulk/TMA/矩阵的完整分解对应仍待逐指令核对，未据此修改运行语义或弱化已有协议。
 
-[Tensor-map 类型化 API 参数](TENSOR_MAP_ARGUMENTS.md) 已连接 Hopper 原 Pre 到 A/B 的原语义描述符，并检查无符号字段、Driver 枚举、布局及设备参数别名对齐。运行语义和原 Pre 保持；opaque 原生编码、实际驱动调用及可变 tensor-map 跨启动发布未认证，原生输入证书数量保持九个。实际源码检查范围见 validation.json。
+[Tensor-map 类型化 API 参数](TENSOR_MAP_ARGUMENTS.md) 已连接 Hopper 原 Pre 到 A/B 的原语义描述符，并检查无符号字段、Driver 枚举、布局及设备参数别名对齐。运行语义和原 Pre 保持；opaque 原生编码与实际驱动调用未认证；可变 global-address tensor-map 的实际两阶段发布已有单独完整证书，其他字段及发布模式仍待审核，原生输入证书数量保持九个。实际源码检查范围见 validation.json。
 
 [跨启动 tensor-map 发布对应](PROXY_FENCE_CORRESPONDENCE.md#不同启动和实际共同历史) 已覆盖不同启动几何/布局、真实 API 边进入方向性发布路径、共同 cause 的必要 acquire 范围和原内存法则下的旧来源排除。此项不开放可变 global 描述符流准入，不改变公共运行语义或现有证书。实际global-address两阶段程序的端到端功能验证已另行完成；其他字段/模式仍待审核，当前检查范围见 validation.json。
 
@@ -178,3 +178,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul、MoERouting 六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
 
 MoERouting 已从任意原 Pre 完成兼容扩表下的全称路由 Post、同一候选全部22项 Consistent/Complete 联合非空洞性及独立原生初始化 Pre 构造。任意 Oracle/有限步数的完整状态、错误类型 fault、inactive 提前退出和 N=0 保持；两次实际 score 读取由原内存法则确定，真实 route store 经完成同步确定最终 Observer。完整域保留新 global 视图、参数物理别名、额外字节和输出尾部；九块 arena 缓冲区中未提供的字节保持任意初值。完整扩表证书现为六个；其余四个、通用重定位、驱动来源、生命周期和完整论文/ISA 语义对应仍未完成。 证明流程与源码见 [NATIVE_ALLOCATIONS](NATIVE_ALLOCATIONS.md#moerouting-的扩表完整证书)。
+
+[实际源码 Load Buffering](../Tests/Execution/LoadBuffering/README.md) 已建立与论文省略 NTA 相符的完整候选边界：初值x=y=0、两次依赖读取均为1、写入复制实际读值，原22项 Consistent/Complete、全部11项 EnabledMemoryLaws、全局noMixed及程序读取未taint同时成立；同一图有po∪rf环，SC-per-location保持。结论不认证硬件会产生该结果或完整ISA允许性，不增加NTA、不改实际cause或原Kernel规约。完整模型仍未完成，当前源码检查见validation.json。

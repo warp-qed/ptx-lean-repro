@@ -1,3 +1,11 @@
+import Tests.Execution.LoadBuffering.CausalityProof
+import Tests.Execution.LoadBuffering.ConsistencyProof
+import Tests.Execution.LoadBuffering.GraphProof
+import Tests.Execution.LoadBuffering.Kernel
+import Tests.Execution.LoadBuffering.MemoryProof
+import Tests.Execution.LoadBuffering.OrderingProof
+import Tests.Execution.LoadBuffering.Proof
+import Tests.Execution.LoadBuffering.Source
 import Tests.Execution.MessagePassing.Proof
 import Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof
 import Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof

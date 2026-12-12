@@ -1,0 +1,18 @@
+.version 9.4
+.target sm_80
+.address_size 64
+
+.visible .entry load_buffering()
+.reqntid 2, 1, 1
+{
+  .reg .b32 %r<4>;
+  .reg .b64 %rd<2>;
+  mov.u32 %r0, %tid.x;
+  mul.wide.u32 %rd0, %r0, 4;
+  xor.b32 %r2, %r0, 1;
+  mul.wide.u32 %rd1, %r2, 4;
+  ld.relaxed.gpu.global.u32 %r3, [%rd1];
+  mov.u32 %r1, %r3;
+  st.relaxed.gpu.global.u32 [%rd0], %r1;
+  ret;
+}
