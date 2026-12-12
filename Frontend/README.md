@@ -61,3 +61,5 @@ NativeExecutionFrameRules还证明已检查footprint的物理字节/值关系在
 [NativeAtomicFrameRules.lean](NativeAtomicFrameRules.lean) 从实际AtomicData来源证明成功scalar RMW在合法扩表后保持原Oracle答案、操作数、读写载荷、参数写保护和完整下一状态，并证明两个真实facet的物理字节关系双向保持。它不添加原子性公理或直接断言任意执行等价；SimpleMegakernel在自身目录从原程序/Pre推导完整执行与最终证书。
 
 [NativeCopyFrameRules](NativeCopyFrameRules.lean) 和 [NativeMatrixFrameRules](NativeMatrixFrameRules.lean) 保持原成功cp.async/ldmatrix的完整下一状态；矩阵规则保留全lane地址检查。[NativeReverseAccessFrameRules](NativeReverseAccessFrameRules.lean) 和 [NativeMatrixReverseFrameRules](NativeMatrixReverseFrameRules.lean) 在已证明所有实际footprint字节原来已分配后恢复原成功求值，不从新增分配直接推出逆向接受。Ampere的实际来源和完整运行连接放在其Kernel目录，范围见[AMPERE_ALLOCATION_FRAME](../Docs/AMPERE_ALLOCATION_FRAME.md)。
+
+[NativeAllocatedAccessFrameRules](NativeAllocatedAccessFrameRules.lean) 对任意 Byte 类型及已在原布局逐字节覆盖的 footprint，证明合法扩表保持整个 atPhysical 字节/值关系；不要求重新构造访存或额外改变执行事件。

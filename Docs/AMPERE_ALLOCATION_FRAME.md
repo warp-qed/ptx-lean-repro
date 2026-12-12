@@ -1,6 +1,6 @@
 # Ampere：兼容分配扩展中的实际执行保持
 
-AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域下的全称 Post 和逐 Pre 联合非空洞性仍待接通。
+AmpereTiledMatmul 的 A/B/C、参数和逐 CTA shared 分配可以附加其他合法兼容视图。当前已证明实际输入初始化保持，并将任意满足原 Pre、公共约束和 Complete 的扩大分配候选，连接到原始分配环境中的同一程序执行。完整扩展 Observer 域中所有实际写入到观察的完成因果关系及观察事件无竞争已证明；最终全称 Post 和逐 Pre 联合非空洞性仍待接通。
 
 ## 为什么不能直接对任意 Oracle 比较运行
 
@@ -43,6 +43,18 @@ Pre(p, I, A, B)
 
 [NativeCandidateFrameProof](../Kernels/AmpereTiledMatmul/NativeCandidateFrameProof.lean) 进一步保留同一 Oracle、同一逐线程步数处的完整状态、Complete 和拼接后的全部程序事件。原始环境的完成性由实际执行及原 Pre 推导，未循环假设原始环境已经正确或完整。
 
+## 保留完整 Observer 域的完成证明
+
+扩表后的全局视图可能具有不同的虚拟代表，甚至观察到原 shared 物理 backing。证明保留实际域中的每个 Observer，不把它们替换成原始域，也不从程序事件相同推出两个完整图相同。
+
+1. [NativeGraphPhysicalFrameProof](../Kernels/AmpereTiledMatmul/NativeGraphPhysicalFrameProof.lean) 从完整运行保持推导所有实际程序访存的原分配覆盖和物理 payload 对应。[NativeOriginalObservedFrameProof](../Kernels/AmpereTiledMatmul/NativeOriginalObservedFrameProof.lean) 仅构造复用同一 Oracle/步数的原布局辅助候选，并证明其 Complete；没有假设或声称该辅助候选已满足 Consistent。
+2. [NativeGlobalWriteLoopFrameProof](../Kernels/AmpereTiledMatmul/NativeGlobalWriteLoopFrameProof.lean)、[NativeOutputSourceFrameProof](../Kernels/AmpereTiledMatmul/NativeOutputSourceFrameProof.lean) 和 [NativeGraphGlobalWriteSourceProof](../Kernels/AmpereTiledMatmul/NativeGraphGlobalWriteSourceProof.lean) 将每个实际全局写入定位到活跃线程的四条输出 store，保留实际未知累加器、事件身份与真实退出事件。
+3. [WriteOriginProof](../Kernels/AmpereTiledMatmul/WriteOriginProof.lean) 对源程序所有有限前缀证明：非全局写入必为本线程真实的 generic-proxy cp.async 效果。它不要求预先知道输出值、Complete 或 Consistent。
+4. [NativeObserverCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean) 在同一扩展图中证明：全局 store 经真实 threadExit 和 kernelEnd 到达观察；异步效果经公共异步完成规则和 kernelEnd 到达观察。保留实际物理字节和 proxy 端点。
+5. 因而，每个实际 Observer 与图内任意其他事件之间的两个方向均无 dataRace。此结论不要求额外的 noMixedSizeRace 假设，也未证明或省略程序事件之间的 mixed-size guard。
+
+以上仍未恢复 MMA 的数学值，也未证明扩展图满足全部22项约束。下一步需要在完整图上证明原全局 mixed-size 保护，启用原内存法则后恢复 copy/ldmatrix/MMA 值及最终输出，并构造同候选的联合非空洞性。
+
 ## 文件与依赖
 
 | 文件或文件组 | 用途 |
@@ -56,6 +68,10 @@ Pre(p, I, A, B)
 | [NativeCopyAccessFrameProof](../Kernels/AmpereTiledMatmul/NativeCopyAccessFrameProof.lean)、[NativeActualCopyReverseFrameProof](../Kernels/AmpereTiledMatmul/NativeActualCopyReverseFrameProof.lean) | 任意实际 copy payload 的原 Pre 分配/对齐检查及整个结果状态保持。 |
 | [LdMatrixExecutionRules](../Common/Proof/Execution/Collectives/LdMatrixExecutionRules.lean)、[ScalarMatrixEventRules](../Common/Proof/Execution/State/ScalarMatrixEventRules.lean) | 所有 Kernel 通用的实际矩阵事件入图桥和标量指令不能新增 ldmatrix 记录的来源引理。 |
 | [NativeCompletedRunFrameProof](../Kernels/AmpereTiledMatmul/NativeCompletedRunFrameProof.lean)、[NativeCandidateFrameProof](../Kernels/AmpereTiledMatmul/NativeCandidateFrameProof.lean) | 实际完整运行、原完成性及程序事件的最终连接。 |
+| [NativeAllocatedAccessFrameRules](../Frontend/NativeAllocatedAccessFrameRules.lean) | 任意已覆盖 footprint 在合法扩表下保持完整物理字节/值关系，适用于任意 Byte 类型。 |
+| [NativeGraphPhysicalFrameProof](../Kernels/AmpereTiledMatmul/NativeGraphPhysicalFrameProof.lean)、[NativeOriginalObservedFrameProof](../Kernels/AmpereTiledMatmul/NativeOriginalObservedFrameProof.lean) | 实际程序访存的原物理覆盖；辅助候选 Complete 及共同已分配全局字节的 observe 值对应。 |
+| `NativeGlobalWriteLoopFrameProof`、`NativeOutputSourceFrameProof`、`NativeGraphGlobalWriteSourceProof` | 实际全局写入、四次 store 和真实退出的来源。 |
+| [WriteOriginProof](../Kernels/AmpereTiledMatmul/WriteOriginProof.lean)、[NativeObserverCompletionFrameProof](../Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean) | 实际写入身份、公共完成因果关系与完整 Observer 域无竞争；不预设最终值。 |
 | [ampere-native-execution-frame-check.json](../References/ampere-native-execution-frame-check.json) | 当前入口、真实传递依赖闭包、检查范围及未完成义务。 |
 
 ## 尚未闭合的证书

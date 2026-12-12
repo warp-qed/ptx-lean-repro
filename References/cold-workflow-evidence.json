@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2063,
+  "current_project_modules": 2071,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "Added Ampere actual completed-run allocation-frame import and34 proof modules;all existing Lean sources other than Audit exact to integrated base. No new runtime or original PTX/Pre/Post.",
+  "Audit_change": "Added Ampere actual-graph source,write-origin and full Observer completion/no-race import and8 proof modules;all existing Lean sources other than Audit exact to integrated base. No new runtime or original PTX/Pre/Post.",
   "executable_source_changes": "This phase adds proof-only modules and documentation/navigation. CUTLASS PR identities from integrated published main retained;current AST/source export gates replayed. The1985-module actual cold run remains a baseline,not a cold recompile of this tree.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 39613,
-  "current_Audit_log_sha256": "4fe87362a7b36b8f84b51e0d294bb41e4d1172dbc1a791d547b4c90b8bbb7ccd",
+  "current_theorem_declarations_axiom_audited": 39687,
+  "current_Audit_log_sha256": "3bae984039fd8b84849130b12f5246f2d7b394cb47f4a22b4252375ce5b6ff90",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2063-module whole-project axiom Audit after integrating current published main. All34 new Ampere allocation-frame proof modules checked in exact-source affected closures; unchanged successful transitive artifacts reused. Actual native inputs/original Pre preserved. SAME actual enlarged Complete candidate and unchanged22 witness imply all-step whole-state equality to original memory, SAME-step original completion and identical program events. Covers original inactive/K=0/loop/output paths, actual LdMatrixProtocol supplier and all half-element bytes,actual cp.async payloads and complete next states. Expanded Observer universal Post and SAME22 joint nonvacuity remain OPEN; allocation-extension final certificates remain4. No existing runtime/frontend implementation/Kernel Pre/Post/22/async changed. Source/navigation/current CUTLASS PR exporters freshly checked; original1985-module public-entry cold rc0 remains baseline evidence,not current2063-module cold replay. Full independent paper/ISA model certification remains incomplete.",
-  "current_comparison_base_commit": "30f486db13f7d47ced7991d0b4b0929e44f623d5",
+  "scope": "Current2071-module whole-project axiom Audit after integrating current published main. All8 new Ampere actual-graph/Observer proof modules checked in exact-source affected closures; unchanged successful transitive artifacts reused. Actual native inputs/original Pre preserved. SAME actual enlarged Complete candidate and unchanged22 witness imply all-step whole-state equality to original memory, SAME-step original completion and identical program events. Covers original inactive/K=0/loop/output paths, actual LdMatrixProtocol supplier and all half-element bytes,actual cp.async payloads and complete next states. All actual writes, including generic asynchronous shared effects under compatible physical aliases, reach the full actual enlarged Observer domain via API completion. All actual Observers have no dataRace in either direction against the full graph. Whole-program mixed-size guard,numeric Observer universal Post and SAME22 joint nonvacuity remain OPEN; allocation-extension final certificates remain4. No existing runtime/frontend implementation/Kernel Pre/Post/22/async changed. Source/navigation/current CUTLASS PR exporters freshly checked; original1985-module public-entry cold rc0 remains baseline evidence,not current2071-module cold replay. Full independent paper/ISA model certification remains incomplete.",
+  "current_comparison_base_commit": "84a33c84b7d7a68db5c84b5abd3924dd8efd79a8",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,7 +73,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "cbafb22724a1bcf5e3e46cc4840baad189830da3fe56008531fa19ea23324e23",
+  "current_source_manifest_sha256": "a8a7b3b939016dc6aa5a6222be49c1ed135c8052e4e41b44ba1017adcd866f3e",
   "current_source_fixtures": {
     "baseline_public_entry_Lean_Python_fixtures": 24,
     "current_Lean_Python_fixture_suite_replayed": false,
@@ -822,16 +822,20 @@
   "ampere_native_execution_frame": {
     "checked": true,
     "entries": [
-      "Kernels/AmpereTiledMatmul/NativeCandidateFrameProof.lean",
+      "Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean",
       "Kernels/AmpereTiledMatmul/NativeAllocationFrameProof.lean"
     ],
-    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified.",
+    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified. All writes in the actual enlarged graph, including generic cp.async shared effects observed through physical aliases, reach the unchanged full Observer domain via actual API completion. Every Observer is race-free in both directions against the full graph. Whole-program mixed-size guard, numeric Post and joint nonvacuity remain OPEN.",
     "conclusions": {
       "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
       "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
       "whole_run": "AmpereTiledMatmul.NativeFrame.completed_consistent_run_eq",
       "same_steps_complete": "AmpereTiledMatmul.NativeFrame.original_complete",
-      "program_events": "AmpereTiledMatmul.NativeFrame.program_events_eq"
+      "program_events": "AmpereTiledMatmul.NativeFrame.program_events_eq",
+      "actual_global_write_source": "AmpereTiledMatmul.NativeFrame.graph_global_write_source",
+      "source_write_origins": "AmpereTiledMatmul.run_write_origins",
+      "all_writes_cause_to_actual_observer": "AmpereTiledMatmul.NativeFrame.write_cause_to_observer",
+      "actual_observer_no_race": "AmpereTiledMatmul.NativeFrame.observer_no_race"
     },
     "same_original_candidate_constraints_witness": true,
     "all_oracle_unconditional_run_equality_claimed": false,
@@ -846,7 +850,11 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "source_record": "References/ampere-native-execution-frame-check.json",
-    "checked_at_utc": "2026-12-12T06:38:25.042948+00:00"
+    "checked_at_utc": "2026-12-12T07:12:07.857125+00:00",
+    "actual_enlarged_observer_completion_proved": true,
+    "actual_enlarged_observer_no_race_proved": true,
+    "enlarged_whole_graph_no_mixed_guard_proved": false,
+    "original_consistency_assumed": false,
+    "source_record": "References/ampere-native-execution-frame-check.json"
   }
 }

@@ -30,7 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
-        "Kernels.AmpereTiledMatmul.NativeCandidateFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeObserverCompletionFrameProof",
         "Common.Proof.Correspondence.WgmmaProtocolExecutionRules",
         "Common.Proof.Correspondence.WgmmaRegisterContextRules",
         "Common.Proof.Correspondence.WgmmaResultCorrespondence",
@@ -1755,7 +1755,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "1f1d9d0db158b7ffd346b1cd81bf3c556d5bc6aed4715a29ef7c54fd5977bad3",
+      "source_sha256": "4b5e5582a00dbfa6c9d335137020e1457a11a2fbbd39fbd6a99387eb9f9fcfe1",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -6632,6 +6632,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Frontend.NativeAllocatedAccessFrameRules",
+      "path": "Frontend/NativeAllocatedAccessFrameRules.lean",
+      "imports": [
+        "Frontend.NativeAllocationFrameRules"
+      ],
+      "source_sha256": "1f7027e70b0cd7ffabaa372e0bbc5204240cd3db3175849363a5a2e80c89422e",
+      "layer": "frontend",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Frontend.NativeAllocationFrameRules",
       "path": "Frontend/NativeAllocationFrameRules.lean",
       "imports": [
@@ -8218,6 +8228,27 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeGlobalWriteLoopFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeGlobalWriteLoopFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOriginalObservedFrameProof",
+        "Kernels.AmpereTiledMatmul.GlobalWriteLoopProof"
+      ],
+      "source_sha256": "7f4a7b414162aa843c13362d7ef11473e33cac4372488f6e6aefc6d70740a7de",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeGraphGlobalWriteSourceProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeGraphGlobalWriteSourceProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeOutputSourceFrameProof"
+      ],
+      "source_sha256": "fa6d6529e28f4743095a5b1caf2962b89b5efd0f0c1d8e4c856dd67eeef62218",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeGraphMatrixRowFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeGraphMatrixRowFrameProof.lean",
       "imports": [
@@ -8225,6 +8256,18 @@
         "Kernels.AmpereTiledMatmul.GraphMatrixRowProof"
       ],
       "source_sha256": "8230debdc13e2ff85a104add85726562e17375d60ca97ac420369c6d2585a866",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeGraphPhysicalFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeGraphPhysicalFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeCandidateFrameProof",
+        "Frontend.NativeAllocatedAccessFrameRules",
+        "Common.Proof.Execution.Memory.GraphMemoryEventInvariantRules"
+      ],
+      "source_sha256": "a76b0e29f3f2bc0c0f8e5fb24ca8e6e19fac77a49eb0f4eb46f20b52dabe2320",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -8392,6 +8435,18 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.AmpereTiledMatmul.NativeObserverCompletionFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGraphGlobalWriteSourceProof",
+        "Kernels.AmpereTiledMatmul.WriteOriginProof",
+        "Common.PTX.Observation.Completion"
+      ],
+      "source_sha256": "ac3056073f0a6124da4277a083bb0b5bb6c48b467f6d4b624d4d11ceb2c7eb33",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.AmpereTiledMatmul.NativeOpcodeFrameProof",
       "path": "Kernels/AmpereTiledMatmul/NativeOpcodeFrameProof.lean",
       "imports": [
@@ -8400,6 +8455,17 @@
         "Kernels.AmpereTiledMatmul.NativeAllocationFrameProof"
       ],
       "source_sha256": "50b23b65df5f4a801d673a5bcefb9228db7f54780b18db537f8de534229fa09b",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeOriginalObservedFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOriginalObservedFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGraphPhysicalFrameProof",
+        "Frontend.NativeObservationDomain"
+      ],
+      "source_sha256": "da82d29df5f50d62c1469ef508d130366b009536629a6f45236968ffaaf307a6",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -8424,6 +8490,18 @@
         "Common.Proof.Execution.State.ScalarMatrixEventRules"
       ],
       "source_sha256": "63697faa76eb6a319c3017aba3b91534fbe22de8d8467e7123807157e5fb230f",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.NativeOutputSourceFrameProof",
+      "path": "Kernels/AmpereTiledMatmul/NativeOutputSourceFrameProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.NativeGlobalWriteLoopFrameProof",
+        "Kernels.AmpereTiledMatmul.NativeOutputEntryRegisterFrameProof",
+        "Kernels.AmpereTiledMatmul.WitnessStoreRetProof"
+      ],
+      "source_sha256": "3ebb0306b8f8ff4ea3980ac5608bf48837c3a179bca4ab6066ec013db743262a",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -10303,6 +10381,17 @@
         "Kernels.AmpereTiledMatmul.SharedWriteByteOrderingProof"
       ],
       "source_sha256": "93a6f41d8db9f3296a886fb5b096e78db4d71da4510d3eef506e4a4b5ef5dc36",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.AmpereTiledMatmul.WriteOriginProof",
+      "path": "Kernels/AmpereTiledMatmul/WriteOriginProof.lean",
+      "imports": [
+        "Kernels.AmpereTiledMatmul.WriteSpacesProof",
+        "Kernels.AmpereTiledMatmul.SharedWriteClassificationProof"
+      ],
+      "source_sha256": "1d55ce0bfb5d62cc8a2c5350f87f311cfb1d4ba2ec844ae17fa7d586f616fb75",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

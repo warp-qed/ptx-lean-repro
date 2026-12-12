@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T06:38:25.042948+00:00",
+  "checked_at_utc": "2026-12-12T07:12:07.857125+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3069,7 +3069,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Complete independent paper/ISA semantic correspondence,required instruction/protocol forms,access decomposition,native opaque descriptors,remaining6 Kernel expanded allocation final certificates. Ampere actual complete SAME-witness all-step run/completion/program events frame is proved; next connect expanded Observer universal Post and SAME22 joint nonvacuity. Relocation/driver metadata and allocation lifetimes remain open.",
+  "current_development_scope": "Complete independent paper/ISA semantic correspondence,required instruction/protocol forms,access decomposition,native opaque descriptors,remaining6 Kernel expanded allocation final certificates. Ampere actual complete SAME-witness all-step run/completion/program events frame is proved; actual full enlarged Observer completion/no-race is now proved; next prove whole-graph mixed-size guard,numeric Post and SAME22 joint nonvacuity. Relocation/driver metadata and allocation lifetimes remain open.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -4495,16 +4495,20 @@
   "ampere_native_execution_frame": {
     "checked": true,
     "entries": [
-      "Kernels/AmpereTiledMatmul/NativeCandidateFrameProof.lean",
+      "Kernels/AmpereTiledMatmul/NativeObserverCompletionFrameProof.lean",
       "Kernels/AmpereTiledMatmul/NativeAllocationFrameProof.lean"
     ],
-    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified.",
+    "scope": "Ampere arbitrary compatible allocation extension: actual native input/original Pre preserved; SAME actual enlarged complete candidate and original22 witness imply all-step entire-state equality to original memory, completion at SAME per-thread steps and identical program events. Includes actual complete source/loop/inactive/output path, real LdMatrixProtocol supplier, all scalar footprint bytes and actual copy/MMA data. No expected Oracle,changed runtime/Pre/Post/22/async or old completion assumption. Expanded Observer Post and joint nonvacuity NOT certified. All writes in the actual enlarged graph, including generic cp.async shared effects observed through physical aliases, reach the unchanged full Observer domain via actual API completion. Every Observer is race-free in both directions against the full graph. Whole-program mixed-size guard, numeric Post and joint nonvacuity remain OPEN.",
     "conclusions": {
       "actual_input_and_original_pre": "AmpereTiledMatmul.NativeAllocation.extra_allocations_preserve_native_inputs",
       "actual_matrix_reverse": "AmpereTiledMatmul.NativeFrame.actual_matrix_opcode_reverse",
       "whole_run": "AmpereTiledMatmul.NativeFrame.completed_consistent_run_eq",
       "same_steps_complete": "AmpereTiledMatmul.NativeFrame.original_complete",
-      "program_events": "AmpereTiledMatmul.NativeFrame.program_events_eq"
+      "program_events": "AmpereTiledMatmul.NativeFrame.program_events_eq",
+      "actual_global_write_source": "AmpereTiledMatmul.NativeFrame.graph_global_write_source",
+      "source_write_origins": "AmpereTiledMatmul.run_write_origins",
+      "all_writes_cause_to_actual_observer": "AmpereTiledMatmul.NativeFrame.write_cause_to_observer",
+      "actual_observer_no_race": "AmpereTiledMatmul.NativeFrame.observer_no_race"
     },
     "same_original_candidate_constraints_witness": true,
     "all_oracle_unconditional_run_equality_claimed": false,
@@ -4519,7 +4523,11 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "source_record": "References/ampere-native-execution-frame-check.json",
-    "checked_at_utc": "2026-12-12T06:38:25.042948+00:00"
+    "checked_at_utc": "2026-12-12T07:12:07.857125+00:00",
+    "actual_enlarged_observer_completion_proved": true,
+    "actual_enlarged_observer_no_race_proved": true,
+    "enlarged_whole_graph_no_mixed_guard_proved": false,
+    "original_consistency_assumed": false,
+    "source_record": "References/ampere-native-execution-frame-check.json"
   }
 }

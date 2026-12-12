@@ -24,6 +24,9 @@ warp 分块矩阵乘：cp.async 搬入共享内存，经 ldmatrix 与 mma.sync �
 | `NativeMatrixRow*` / `NativeSharedFootprint*` / `NativeCompleteRow*` / `NativeGraphMatrixRow*` / `NativeMatrixSupplier*` / `NativeMatrixCoverage*` / `NativeMatrixDataCoverage*` | 全路径实际ldmatrix记录、公共协议选中的真实供数lane及原shared分配的逐字节覆盖。 |
 | `NativeCopyAccess*` / `NativeActualCopyReverse*` / `NativeActualMatrixReverse*` | 实际copy/矩阵答案及完整下一状态迁回原布局；不替换payload或削弱协议。 |
 | `NativeOpcode*` / `NativeForwardRun*` / `NativeIteration*` / `NativeHistory*` / `NativeOutput*` / [NativeCompletedRunFrameProof.lean](NativeCompletedRunFrameProof.lean) / [NativeCandidateFrameProof.lean](NativeCandidateFrameProof.lean) | 连接任意实际完成且满足公共约束的扩大候选与原始运行、相同步数的Complete及全部程序事件。扩大Observer域的Post/联合非空洞性仍待完成；详见[证明范围](../../Docs/AMPERE_ALLOCATION_FRAME.md)。 |
+| [NativeGraphPhysicalFrameProof.lean](NativeGraphPhysicalFrameProof.lean)、[NativeOriginalObservedFrameProof.lean](NativeOriginalObservedFrameProof.lean) | 原物理覆盖、相同实际 Oracle/步数的辅助候选完成性；不假设旧图一致。 |
+| `NativeGlobalWriteLoopFrameProof` / `NativeOutputSourceFrameProof` / [NativeGraphGlobalWriteSourceProof.lean](NativeGraphGlobalWriteSourceProof.lean) | 实际全局写入到四条输出 store 及真实退出事件的来源追踪。 |
+| [WriteOriginProof.lean](WriteOriginProof.lean)、[NativeObserverCompletionFrameProof.lean](NativeObserverCompletionFrameProof.lean) | 非全局写入的真实异步身份；完整扩展 Observer 域的完成因果关系及双向无竞争，不预设输出值。 |
 | [DirectParameterProof.lean](DirectParameterProof.lean) | 证明入口参数直接读取固定启动字节，不向 Oracle 索取参数。 |
 | [export_kernel.py](export_kernel.py) | 本目录 PTX 的导出/一致性检查适配器；不会替换公共解释器。 |
 | [test_frontend.py](test_frontend.py) | 检查本 Kernel 的独立源码结构，不能代替 Lean 证明。 |
