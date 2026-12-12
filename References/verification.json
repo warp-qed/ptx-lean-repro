@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
-  "scope": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
+  "checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
+  "scope": "Current1967-module full project axiom Audit with exact-source positive reuse; real two-thread ordinary PTX release/acquire message passing. Universal ANY Oracle/fuel/actual Observer domain, SAME22 Consistent+Complete and flag1 imply data42; global noMixed/untaint/RF/SW/base/byte-cause derived, no strengthened Pre or globally closed cause. Joint same-candidate nonvacuity includes actual publication and all8 Observer bytes. Original10Kernel/MoE/native/CUTLASS/runtime/22/async unchanged. Full-source module and launch decode checked. Current-runtime1952-module cold proof stage plus38629axiom declarations passed and24source fixtures executed; original whole command rc1 only reporter omittedcutlass. Corrected report re-evaluation passed on original log,originalfailedreceipt retained;18diagnosticsfreshpass. NOTcurrentwhole-treecoldreplay or fullpaper/semantic certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1952,
-    "project_theorems_axiom_audited": 38629,
+    "project_modules": 1967,
+    "project_theorems_axiom_audited": 38865,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -18,10 +18,10 @@
       "Quot.sound"
     ],
     "fresh_compiled_modules": [
-      "Common/Proof/Correspondence/Integer16BinaryExecutionRules.lean",
+      "Tests.lean",
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1950,
+    "verified_exact_source_modules_reused": 1965,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -38,9 +38,10 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "24 actual source-export/decode fixtures and17 checker diagnostics freshly passed at2954 after the current runtime change. Reused here only after complete198-module backend closure and full actual test/exporter/checker/PTX source identity comparison;no executable suite replay in this proof-only phase.",
+    "scope": "24 actual export/decode fixtures freshly passed in current-runtime cold check; backend/frontend and all prior PTX inputs byteexact here. New MessagePassing AST audited by registered source gate and actual full source Lean launch;18checker/report regressions freshly passed.",
     "checker_and_report_regressions": 17,
-    "baseline_full_executable_suites_passed": true
+    "baseline_full_executable_suites_passed": true,
+    "checker_diagnostics": 18
   },
   "source_records": [
     "ampere-direct-parameter-check.json",
@@ -56,6 +57,7 @@
     "integer16-arithmetic-check.json",
     "matrix-protocol-check.json",
     "megakernel-native-allocation-certificate-check.json",
+    "message-passing-check.json",
     "moe-history-admission-check.json",
     "moe-shared-history-check.json",
     "moecombine-direct-parameter-check.json",
@@ -96,9 +98,9 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "23cd6295c85f3386640e3615f66065cb191a6df1a204670031316b537b4e2371",
+    "Audit.lean": "3a282a3ee465d002eaffbc54c2e1c40849db5c39794bc55cec335169a453364c",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
-    "Tests.lean": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
+    "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
     "cutlass/Bug0065Umul128/Certificate.lean": "f258103c006c41438f15d56e8382a2542d291cb7fce5555b9a30438888826ba7",
     "cutlass/Bug0065Umul128/FixedPtx.lean": "e3e853f8af691a37b5ce39d94df67f7d69b57ba867da7ec2a288013f140111a5",
@@ -1616,6 +1618,19 @@
     "Tests/Execution/TensorMapHistory/AcceptedTensorInputValueProof.lean": "6475c04a922249244f0cd6a3455b6fbad7deacfebfccd5b9922877aa24118111",
     "Tests/Execution/TensorMapHistory/ArbitraryControlSerializationProof.lean": "b356581ba210d43ea08e4dbebe5bbf8458786f4f6ab5c5272358c7c8248c1a48",
     "Tests/Execution/TensorMapHistory/ControlInventoryProof.lean": "85c1ea4e3ab63d9c4d9a4b1ea1710400857fa050aac35803c2907299e14deac2",
+    "Tests/Execution/MessagePassing/LookupProof.lean": "e1cfba9b434b76ed40a0faa4a6c73d0b51438d11218d67b3225493e60068a5b4",
+    "Tests/Execution/MessagePassing/StructuralProof.lean": "1964a400daf5b8668de60d117dc46beb0d8a6939b61512ac11fe04d6750beb11",
+    "Tests/Execution/MessagePassing/OutcomeProof.lean": "c007c45536fd7159576930ddaf951423d0768a8fdc51cb051622671d88cb426b",
+    "Tests/Execution/MessagePassing/MemorySteps.lean": "205e939ba6b50a52729ca2fc9ca099ec07656017532c537654325226a58321c3",
+    "Tests/Execution/MessagePassing/Candidate.lean": "4ab7a97795ab9349383cae38879e888571b82524bfea2a22acec8902f70a76d4",
+    "Tests/Execution/MessagePassing/Proof.lean": "c6a3f2bc7d4eb8f2d1a4c1424ca7f21d910bff9b75fc7cd9db6e9b84ba8f5bb8",
+    "Tests/Execution/MessagePassing/CandidateMemoryProof.lean": "1cf6fedf522de0be4bb5bcbe08f11753435ad4e7fe7bb54f8e941e3951c9bb55",
+    "Tests/Execution/MessagePassing/CandidateOrderingProof.lean": "379ede1cf358dc55c98b708e5fc6e106df8faa487c2084c399df26d83fcfc9f2",
+    "Tests/Execution/MessagePassing/GraphSourceProof.lean": "6e9748e2d064b13fbce0132c4d21f1366a5b470b67409ba84ce4ab2023a9981f",
+    "Tests/Execution/MessagePassing/OrderingProof.lean": "abf73b437ddc1fd210d316e2fe3789411c59f567b9261bb5a6960c1eebaf58fe",
+    "Tests/Execution/MessagePassing/TraceProof.lean": "d423a9f93f332ef681c9e7c7de106014c8f8b327d0500c28d0ab93f9f32d105b",
+    "Tests/Execution/MessagePassing/Source.lean": "f2da78807299a2c0d41a73296a5d2c896bb48a937d4866c7bf974f0f66d6e76b",
+    "Tests/Execution/MessagePassing/Kernel.lean": "8d871da2e90c88b39a18ef8f8c6da7d1732515e73b8a11de78d61445180846ab",
     "Tests/MemoryModel/TensorMapCompletion.lean": "6b1d9a6478283aa7ccf5ee8f1d03df3de20517a2baa7c2e625735c85fb171161",
     "Tests/MemoryModel/StoreBuffering.lean": "a4890a19b4d19e0890230f7314c92def5d6b15fef4cdb420d6f67db86a0900ba",
     "Tests/MemoryModel/OrderedMemoryPatterns.lean": "e52558b3e1844abbd47082c99f183c946e2b188db8259945c5e6635071361d62",
@@ -1751,6 +1766,7 @@
     "Common/Proof/Values/CodecSizeRules.lean": "95bd37dd4511d70a3f06f139da077cdfd2ffc674b8900cb92a4948d101952052",
     "Common/Proof/Observation/ObservedPrefixEventRules.lean": "e485ccfc8073b65ad2e98bebf7726a505e5346435547b9a597e742cad6c24530",
     "Common/Proof/Observation/ObservationIntervalRules.lean": "a8c3d144a22c22fc3495d1750ac2f414710405c6f2eec4b921ccfc0b69ee7257",
+    "Common/Proof/Witness/ForwardSingleWriterCandidateRules.lean": "5f033ab901b2852730d2b0ebbd24c87da16641da00527fe71c5004a92184992d",
     "Common/Proof/Witness/AsyncGroupRankRules.lean": "291673bef3e1e9dca3b3a8416733d5aca03c80ff44d0b80b95f8c0792da9f106",
     "Common/Proof/Witness/BarrierSourceOrdinalRules.lean": "36640c2bcb88279135ee9c773f19c04bf2b30c196ab57e6170ac415713aa67b4",
     "Common/Proof/Witness/IndependentWriterWitnessRules.lean": "b3686d339475c5c8682144a927eb0170a75273be2ebd62a05394eaba873de752",
@@ -1925,6 +1941,7 @@
     "Common/Proof/Relations/UniformCauseTransferRules.lean": "131831a025901220bb0ce254e37d914726df1465db6cc657e05df008a13abab9",
     "Common/Proof/Relations/ReadIntervalRules.lean": "96bb7605e7aa37abc4735e4226fd0b23e2dd77624dd138375c43eede55dbc70e",
     "Common/Proof/Relations/CausalityOrderingEvidence.lean": "0847813fc52b95a70e76ed165c4bf61ba7563de2ba8a18e9e2947c31a2d222f4",
+    "Common/Proof/Relations/PlainAcquireReleaseRules.lean": "4e283a5b55faff436ebffa5ef636d791ab876a085133c945cdbf6b6a8db270b3",
     "Common/Proof/Relations/AtomicOrderingRules.lean": "bbac7c8d186e111b35ee4fb673790211062ea52346e6d9d364f770d565484db2",
     "Common/Proof/Relations/ReadWriteRaceRules.lean": "2e918c9c282b8a84b837475e27a538f492a92e06ba81d01d7c1ccd66872b4620",
     "Common/Proof/Relations/CollectiveProxyEventRules.lean": "e5f6146f32c1804c3bec521c36b733c3426b370f236060a25ebb09d55453f1bd",
@@ -2078,7 +2095,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "0ffa6280f40a6b799c47f0dbff6c8f4b9e4d17e049b3fb21d520a777fe9935a4",
+    "References/cold-workflow-evidence.json": "2c0f312d018d6205e65e2eaae3fcf39aafa5e094d326c7ec2986a2490711bffe",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2086,16 +2103,16 @@
     "Tests/Execution/TensorMapHistory/producer.ptx": "0f88ed95f37045bd02ea537859dd5d9b5e20f3bebd45e6db32b2704f04f0c361",
     "Tests/Execution/TypedBitTransfer/kernel.ptx": "71eb850445b8b885eda1b374912c6213d5de2ffdf224850ae53190c7f01ab0dd",
     "Tests/Execution/TypedSelection/kernel.ptx": "0f85050606aa59ecaa5df9b59f484226454ccec650e1838232e60a5a62820ba8",
-    "Tests/manifest.json": "e57aec9ff91a0568a93ed2fd66310db7862cf78b7a594898693170c47eaca578",
+    "Tests/manifest.json": "0781ac942461d79f7eaaa74e654236e96470d59d3a5dca38abc3a610cf8069fe",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "1484f00e44e083045da7a96eee270da5e5a8e4e129a774d92bb35ba4d732b9b0",
-    "scripts/generate_report.py": "59af151a1be0716b16c0d4b518135f8491140f4ed53bae72edda23c1e13def9f",
+    "scripts/generate_module_index.py": "d7b2c3884b26e829e6a49ef6c4f97c8a39d4a85bea8d2bfdd119cdd7a03c8595",
+    "scripts/generate_report.py": "02ba0570404b1f4b004508a7355ba98f4042e249961978cad63bb31540402058",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
-    "scripts/tests/test_generate_report.py": "96af478cad9eb48be47be359d69262d72bcd99c465d7c08469fc2f272eef5f7d"
+    "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2520,7 +2537,7 @@
     "aggregate_memory_GiB": 200,
     "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
   },
-  "check_log_sha256": "4bec0ead389cdde022affa30317080a5aed7cf21d6fab2a188cfbfe37a2d0d57",
+  "check_log_sha256": "085fdcd948ab28409a0cd9892cf678cd90c93a47aabc796fccae2c4338d39224",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2710,26 +2727,14 @@
   },
   "current_development_scope": "Remaining independent paper/ISA semantic correspondence,native allocator/relocation and opaque descriptor encoding,remaining necessary forms/protocols;arbitrary-candidate mutable descriptor freshness not yet established",
   "source_fixture_check": {
-    "actual_suite_stage": 2954,
     "actual_cases": 24,
-    "checker_diagnostics": 17,
-    "current_Audit_stage": 3158,
-    "complete_fixture_project_import_closure_source_exact": true,
-    "fixture_project_modules": 198,
-    "roots": [
-      "Common.PTX.Syntax.Admission",
-      "Common.Proof",
-      "Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules",
-      "Common.Proof.Execution.Memory.LoadSourceRules",
-      "Frontend.Entry",
-      "Frontend.Module",
-      "Tests.Execution.TmaZeroFill",
-      "Tests.Frontend.OrdinaryDirectionalFence"
-    ],
-    "not_replayed_in_current_Audit_stage": true,
-    "freshly_replayed_after_Audit2954": true,
-    "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
-    "no_old_backend_reuse_after_runtime_change": true
+    "fixture_runtime_and_all_actual_input_files_source_exact": true,
+    "complete_fixture_backend_and_frontend_source_exact": true,
+    "fresh_fixture_run_from_current_runtime_full_check": true,
+    "existing_fixture_suite_replayed_in_proof_only_phase": false,
+    "checker_report_diagnostics_fresh_passed": 18,
+    "new_message_passing_AST_registered_and_source_gate_checked": true,
+    "new_message_passing_full_source_Lean_launch_checked": true
   },
   "shuffle_member_communication": {
     "record": "References/shuffle-protocol-check.json",
@@ -3169,5 +3174,28 @@
     ],
     "source_record": "References/integer16-arithmetic-check.json",
     "checked_at_utc": "2026-12-12T01:23:03.549744+00:00"
+  },
+  "message_passing": {
+    "checked": true,
+    "entries": [
+      "Tests/Execution/MessagePassing/Proof.lean"
+    ],
+    "scope": "Actual ordinary release/acquire PTX source launch; arbitrary Oracle/fuel/Observer unified consistency and completion imply flag1 -> data42. Same22 complete nonvacuity includes positive flag1/data42 and all8 output bytes. No runtime, original Pre, async, globalSC or cause-transitive-closure changes.",
+    "conclusions": {
+      "universal": "PTX.Model.Tests.MessagePassing.universal_message_passing",
+      "joint_nonvacuity": "PTX.Model.Tests.MessagePassing.joint_nonvacuity",
+      "full_source": "PTX.Model.Tests.MessagePassing.source_message_passing"
+    },
+    "original_kernel_Pre_changed": false,
+    "runtime_or_22_or_async_changed": false,
+    "same_candidate_same22": true,
+    "arbitrary_Oracle_universal": true,
+    "global_noMixed_derived": true,
+    "read_untaint_derived": true,
+    "native_hardware_execution_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/message-passing-check.json",
+    "checked_at_utc": "2026-12-12T02:14:35.145619+00:00"
   }
 }

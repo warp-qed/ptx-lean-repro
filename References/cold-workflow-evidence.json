@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "c0e6720f5b9070124ef6088cbfaae459e9677c900263939f0029ff4c3d8ee24d",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 1952,
-  "existing_lean_sources_unchanged_except_Audit_imports": true,
-  "Audit_change": "Two generic binary/unary16 outcome and actual execution proof leaves plusAudit import;all prior certificates retained.",
-  "executable_source_changes": "Two generic proof leaves andAudit import only;all prior Lean exceptAudit unchanged fromc80010b. Runtime still differs from1676module cold baseline.",
+  "current_project_modules": 1967,
+  "existing_lean_sources_unchanged_except_Audit_imports": false,
+  "Audit_change": "MessagePassing ordinary semantic regression,2generic proof leaves andTests/Audit imports;all existing certificates retained.",
+  "executable_source_changes": "New ordinary message-passing test andgeneric proof builder only;runtime and alloriginalKernel proofsources unchanged from346b038. Report enumeration now includescutlass. Currentruntime1952coldLeanproof stagepassed;originalfullcommandreportingfailure retained.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 38629,
-  "current_Audit_log_sha256": "4bec0ead389cdde022affa30317080a5aed7cf21d6fab2a188cfbfe37a2d0d57",
+  "current_theorem_declarations_axiom_audited": 38865,
+  "current_Audit_log_sha256": "085fdcd948ab28409a0cd9892cf678cd90c93a47aabc796fccae2c4338d39224",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
-  "current_comparison_base_commit": "c80010bcb89db24b9d19a7bd76a1db3e2b7c2a54",
+  "scope": "Current1967-module full project axiom Audit with exact-source positive reuse; real two-thread ordinary PTX release/acquire message passing. Universal ANY Oracle/fuel/actual Observer domain, SAME22 Consistent+Complete and flag1 imply data42; global noMixed/untaint/RF/SW/base/byte-cause derived, no strengthened Pre or globally closed cause. Joint same-candidate nonvacuity includes actual publication and all8 Observer bytes. Original10Kernel/MoE/native/CUTLASS/runtime/22/async unchanged. Full-source module and launch decode checked. Current-runtime1952-module cold proof stage plus38629axiom declarations passed and24source fixtures executed; original whole command rc1 only reporter omittedcutlass. Corrected report re-evaluation passed on original log,originalfailedreceipt retained;18diagnosticsfreshpass. NOTcurrentwhole-treecoldreplay or fullpaper/semantic certification.",
+  "current_comparison_base_commit": "346b0383d1d7950906694bf340512ce07d8460e9",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,28 +73,16 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "caef467f3ac9ffabf31b8de4f1c8a5be9819ffeb3c03e1c01d2c3ccc996c608e",
+  "current_source_manifest_sha256": "052901e74e2ab2928c5cae4b7b89a5769e0359db6abdd27e0f642488b44811ec",
   "current_source_fixtures": {
-    "actual_suite_stage": 2954,
     "actual_cases": 24,
-    "checker_diagnostics": 17,
-    "current_Audit_stage": 3158,
-    "complete_fixture_project_import_closure_source_exact": true,
-    "fixture_project_modules": 198,
-    "roots": [
-      "Common.PTX.Syntax.Admission",
-      "Common.Proof",
-      "Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules",
-      "Common.Proof.Execution.Memory.LoadSourceRules",
-      "Frontend.Entry",
-      "Frontend.Module",
-      "Tests.Execution.TmaZeroFill",
-      "Tests.Frontend.OrdinaryDirectionalFence"
-    ],
-    "not_replayed_in_current_Audit_stage": true,
-    "freshly_replayed_after_Audit2954": true,
-    "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
-    "no_old_backend_reuse_after_runtime_change": true
+    "fixture_runtime_and_all_actual_input_files_source_exact": true,
+    "complete_fixture_backend_and_frontend_source_exact": true,
+    "fresh_fixture_run_from_current_runtime_full_check": true,
+    "existing_fixture_suite_replayed_in_proof_only_phase": false,
+    "checker_report_diagnostics_fresh_passed": 18,
+    "new_message_passing_AST_registered_and_source_gate_checked": true,
+    "new_message_passing_full_source_Lean_launch_checked": true
   },
   "shuffle_member_communication": {
     "record": "References/shuffle-protocol-check.json",
@@ -165,7 +153,10 @@
     "full_async_and_mbarrier_pattern_correspondence_certified": false,
     "full_model_complete": false
   },
-  "current_changed_existing_proof_sources": [],
+  "current_changed_existing_proof_sources": [
+    "Audit.lean",
+    "Tests.lean"
+  ],
   "unified_proxy_causality_correspondence": {
     "checked": true,
     "source_record": "References/unified-proxy-causality-check.json",
@@ -576,5 +567,41 @@
     ],
     "source_record": "References/integer16-arithmetic-check.json",
     "checked_at_utc": "2026-12-12T01:23:03.549744+00:00"
+  },
+  "message_passing": {
+    "checked": true,
+    "entries": [
+      "Tests/Execution/MessagePassing/Proof.lean"
+    ],
+    "scope": "Actual ordinary release/acquire PTX source launch; arbitrary Oracle/fuel/Observer unified consistency and completion imply flag1 -> data42. Same22 complete nonvacuity includes positive flag1/data42 and all8 output bytes. No runtime, original Pre, async, globalSC or cause-transitive-closure changes.",
+    "conclusions": {
+      "universal": "PTX.Model.Tests.MessagePassing.universal_message_passing",
+      "joint_nonvacuity": "PTX.Model.Tests.MessagePassing.joint_nonvacuity",
+      "full_source": "PTX.Model.Tests.MessagePassing.source_message_passing"
+    },
+    "original_kernel_Pre_changed": false,
+    "runtime_or_22_or_async_changed": false,
+    "same_candidate_same22": true,
+    "arbitrary_Oracle_universal": true,
+    "global_noMixed_derived": true,
+    "read_untaint_derived": true,
+    "native_hardware_execution_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/message-passing-check.json",
+    "checked_at_utc": "2026-12-12T02:14:35.145619+00:00"
+  },
+  "latest_current_runtime_cold_attempt": {
+    "command": "bash scripts/check_all.sh",
+    "exit_code": 1,
+    "project_modules_cold_checked": 1952,
+    "project_theorems_audited": 38629,
+    "source_fixtures_executed": 24,
+    "started_at_utc": "2026-12-12T01:24:55.477176+00:00",
+    "finished_at_utc": "2026-12-12T02:08:56.433246+00:00",
+    "original_failure": "Finalreport omittedcutlass namespace/root in source manifest",
+    "corrected_report_only_passed": true,
+    "corrected_reporter_regressions": 18,
+    "original_full_command_relabelled_as_success": false
   }
 }

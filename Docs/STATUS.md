@@ -97,7 +97,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 [有限分配视图](NATIVE_ALLOCATIONS.md) 已覆盖十个现有独立 Kernel 的原布局及MoE顺序入口，其中九个连接实际host/device字节入口，Hopper连接原类型化描述符/参数映像。检查范围、地址位宽与重叠兼容性均由原条件推出；Ampere保留任意原grid的逐CTA shared视图，FlashAttention保留原Scale及空尺寸保护，Hopper保留参数global别名和原shared区域。原全称正确性、同候选联合非空洞性和独立Pre实例保持。真实驱动allocator/relocation、窗口来源、任意分配表的frame与跨启动生命周期、Hopper原生opaque编码仍未认证。
 
-当前1952模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
+当前1967模块完整公理审计和24项实际parser/export/Lean解码回归通过。产物仅复用成功记录且完整传递源码一致的结果。统一公开入口的整轮冷检查成功属于固定1676模块基线；当前新增运行语义树尚未整轮冷重放。完整模型和硬件语义认证仍未完成，具体范围见 validation.json。
 
 [访问粒度对应](ACCESS_GRANULARITY.md#relaxedb128-的实际事件对应) 已将任意成功 relaxed.b128 chunk 的实际事件分类为自然对齐16字节元素，保留真实scope与async proxy，并连接原公共强读写判断。单拷贝原子性仍要求原noMixedSizeRace和道德强冲突对；未将整个bulk视为原子，未认证weak复制的分解或全部ISA包含关系。运行语义、原Pre/PTX、22项约束及已有异步协议保持。新证明及完整公理Audit已通过；其他产物仅按成功且传递源码一致的记录复用。完整冷验证与当前扩展的范围见下文。
 
@@ -110,7 +110,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1676模块基线上从空项目缓存完整通过，实际退出码0：结构与源码检查、Lake构建、17项检查器/报告器回归、23项前端可执行回归、全部项目模块冷检查和完整公理审计均成功。没有复用项目owned artifact，仅复用固定外部库。
 
-当前1952模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
+当前1967模块树包含已接入的128B弱描述符地址更新及相应证明/严格源准入。它改变公共解释器和前端，不能沿用“既有运行源码与冷基线相同”的结论。当前整合检查与24项实际源回归通过，当前树未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。范围见 [cold-workflow-evidence.json](../References/cold-workflow-evidence.json)。
 
 弱描述符更新在公共执行中使用有明确内部 phase 顺序的两个完整128B弱读写事件。实际共同历史的发布、完成协议、全部22项约束及同一 Consistent/Complete 联合见证已迁移；原因果法则在原 noMixed 适用保护下逐字节排除旧对象读取选择后续写入。压缩准备形状的[字节图边界](../Tests/Execution/TensorMapHistory/ReplacementSelfSourceProof.lean)仅说明表示义务，不是实际双事件执行或完整 Consistent 反例。任意完整候选的两次描述符读取已证明未taint；同一原见证的整体noMixed现已从实际访问推出，因此原inputImage下已无条件恢复旧/新map；实际传输预算16B已推出，TMA数据值、实际寄存器结果和全部已分配global输出均已证明；原 Kernel PTX/Pre/Post 和原22项约束保持。
 
@@ -158,3 +158,7 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 
 
 [16位普通算术对应](INTEGER16.md#普通二元一元运算与除零的对应)已覆盖当前全部10种二元运算和neg/abs/not，在输入规范化的静态profile范围内连接实际evalScalar及目的寄存器。除零保持任意同宽Oracle答案，signed除法/余数保留两种既有舍入与溢出回绕，输出掩码及生产者backing任意。未改运行语义、原Pre或22项约束；未规范化策略及完整机器包含关系仍待审核。
+
+[普通消息传递回归](../Tests/Execution/MessagePassing/README.md)已从实际 PTX 的完整源码启动证明 `Consistent ∧ Complete ∧ flag=1 → data=42`，并给出同一22项约束下包含实际发布的联合非空洞性。任意 Oracle、有限步数及实际 Observer 域被量化，noMixed 与 untaint 由公共规则推导；应用 Kernel 数量仍为10，完整论文对应仍未认证。
+
+当前模型的1952模块冷检查和38629项公理审计全部通过；整条公开入口的该次运行因最终报告漏计 `cutlass` 源码而返回1。已修正统计并对原始完整日志单独重算报告、通过18项检查器/报告回归；原运行仍记为失败，未改写为整条命令成功。当前增加的消息传递证明以受影响模块及完整公理审计验收，不声称当前整树重新冷编译。

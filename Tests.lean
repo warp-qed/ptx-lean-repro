@@ -1,3 +1,4 @@
+import Tests.Execution.MessagePassing.Proof
 import Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof
 import Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof
 import Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof

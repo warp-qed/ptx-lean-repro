@@ -86,3 +86,15 @@ class FullReportTests(TestCase):
         self.assertEqual(reporter.build_report(1, self.log)["status"], "failed_full_project_checks")
         self.write_log(exit_text="sorryAx\n")
         self.assertEqual(reporter.build_report(0, self.log)["status"], "failed_full_project_checks")
+
+    def test_cutlass_namespace_and_root_are_in_the_actual_checker_manifest(self):
+        (self.root / "cutlass").mkdir()
+        (self.root / "cutlass/Example.lean").write_text("def cutlassExample : Nat := 3\n")
+        (self.root / "cutlass.lean").write_text("import cutlass.Example\n")
+        self.write_log()
+        result = reporter.build_report(0, self.log)
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["cold_project_modules"], 3)
+        self.assertIn("cutlass/Example.lean", result["source_sha256"])
+        self.assertIn("cutlass.lean", result["source_sha256"])
+        self.assertTrue(result["full_project_cold_recompile"])

@@ -28,12 +28,12 @@ def build_report(exit_code, log):
     if "sorryAx" in text:
         errors.append("disallowed proof dependency in check log")
     files = []
-    for directory in ("Common", "Frontend", "Kernels", "Tests", "scripts"):
+    for directory in ("Common", "Frontend", "Kernels", "cutlass", "Tests", "scripts"):
         for path in (ROOT / directory).rglob("*"):
             if path.is_file() and path.suffix in (".lean", ".py", ".sh", ".ptx"):
                 if "__pycache__" not in path.parts:
                     files.append(path)
-    files += [ROOT / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "Tests.lean", "Audit.lean")]
+    files += [ROOT / name for name in ("Common.lean", "Frontend.lean", "Kernels.lean", "cutlass.lean", "Tests.lean", "Audit.lean")]
     sources = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted(files) if p.is_file()}
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()

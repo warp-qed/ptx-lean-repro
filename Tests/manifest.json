@@ -3,6 +3,18 @@
   "scope": "Representative classification of existing checked tests; not an exhaustive coverage certificate",
   "entries": [
     {
+      "kind": "Forbidden",
+      "source": "Tests/Execution/MessagePassing/OutcomeProof.lean",
+      "theorem": "universal_message_passing",
+      "scope": "Actual decoded two-thread PTX ordinary GPU release/acquire publication: ANY Oracle, finite fuel and actual Observer domain satisfying SAME unified Consistent+Complete implies flag=1 -> data=42. Actual global noMixed and read untaint derived, not Pre. No global sequential consistency or cause transitive closure."
+    },
+    {
+      "kind": "Allowed",
+      "source": "Tests/Execution/MessagePassing/Proof.lean",
+      "theorem": "joint_nonvacuity",
+      "scope": "ONE actual source candidate satisfies SAME22 constraints plus Complete with flag=1/data=42 and all8 allocated Observer bytes. Concrete Oracle only witnesses existence; universal theorem remains arbitrary Oracle."
+    },
+    {
       "kind": "Allowed",
       "source": "Tests/Execution/TensorMapHistory/ConsistencyProof.lean",
       "theorem": "actual_joint_nonvacuity",
@@ -860,6 +872,11 @@
       "ptx": "Tests/Execution/TensorMapHistory/consumer.ptx",
       "syntax": "Tests/Execution/TensorMapHistory/ConsumerSource.lean",
       "namespace": "PTX.Model.Tests.TensorMapHistory.ConsumerSource"
+    },
+    {
+      "ptx": "Tests/Execution/MessagePassing/kernel.ptx",
+      "syntax": "Tests/Execution/MessagePassing/Source.lean",
+      "namespace": "PTX.Tests.MessagePassingSource"
     }
   ]
 }

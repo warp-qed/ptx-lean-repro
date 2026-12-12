@@ -47,7 +47,10 @@ CATEGORY_GUIDES = {
   'Observation':'实际前缀与 Observer 读取区间性质；用于从输出写入推导最终内存。',
   'Witness':'构造合法关系、次序及协议匹配时所需的通用编号/排名引理。'}
 }
-CORE_ROLES = {}
+CORE_ROLES = {
+ "PlainAcquireReleaseRules":"普通内存事件保留真实 release/acquire 通信时，将完整 base/cause 投影到普通关系，并推导具体见证的前向性",
+ "ForwardSingleWriterCandidateRules":"以实际唯一写入、逐读载荷和前向关系组装原22项完整一致性候选，允许真实 release/acquire",
+}
 for _line in """
 TensorMapReplaceFacetRules:完整128B弱读写事件的来源、内部程序序及原法则下的后续写源排除
 Address:地址空间、分配身份、字节位置与地址映射

@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
+  "checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3819,26 +3819,14 @@
   },
   "whole_project_revalidation_pending_reason": null,
   "source_fixture_check": {
-    "actual_suite_stage": 2954,
     "actual_cases": 24,
-    "checker_diagnostics": 17,
-    "current_Audit_stage": 3158,
-    "complete_fixture_project_import_closure_source_exact": true,
-    "fixture_project_modules": 198,
-    "roots": [
-      "Common.PTX.Syntax.Admission",
-      "Common.Proof",
-      "Common.Proof.Execution.Collectives.CpAsyncOrdinaryDataRules",
-      "Common.Proof.Execution.Memory.LoadSourceRules",
-      "Frontend.Entry",
-      "Frontend.Module",
-      "Tests.Execution.TmaZeroFill",
-      "Tests.Frontend.OrdinaryDirectionalFence"
-    ],
-    "not_replayed_in_current_Audit_stage": true,
-    "freshly_replayed_after_Audit2954": true,
-    "same_runtime_and_full_test_exporter_checker_PTX_inputs_exact": true,
-    "no_old_backend_reuse_after_runtime_change": true
+    "fixture_runtime_and_all_actual_input_files_source_exact": true,
+    "complete_fixture_backend_and_frontend_source_exact": true,
+    "fresh_fixture_run_from_current_runtime_full_check": true,
+    "existing_fixture_suite_replayed_in_proof_only_phase": false,
+    "checker_report_diagnostics_fresh_passed": 18,
+    "new_message_passing_AST_registered_and_source_gate_checked": true,
+    "new_message_passing_full_source_Lean_launch_checked": true
   },
   "shuffle_member_communication": {
     "record": "References/shuffle-protocol-check.json",
@@ -4278,5 +4266,28 @@
     ],
     "source_record": "References/integer16-arithmetic-check.json",
     "checked_at_utc": "2026-12-12T01:23:03.549744+00:00"
+  },
+  "message_passing": {
+    "checked": true,
+    "entries": [
+      "Tests/Execution/MessagePassing/Proof.lean"
+    ],
+    "scope": "Actual ordinary release/acquire PTX source launch; arbitrary Oracle/fuel/Observer unified consistency and completion imply flag1 -> data42. Same22 complete nonvacuity includes positive flag1/data42 and all8 output bytes. No runtime, original Pre, async, globalSC or cause-transitive-closure changes.",
+    "conclusions": {
+      "universal": "PTX.Model.Tests.MessagePassing.universal_message_passing",
+      "joint_nonvacuity": "PTX.Model.Tests.MessagePassing.joint_nonvacuity",
+      "full_source": "PTX.Model.Tests.MessagePassing.source_message_passing"
+    },
+    "original_kernel_Pre_changed": false,
+    "runtime_or_22_or_async_changed": false,
+    "same_candidate_same22": true,
+    "arbitrary_Oracle_universal": true,
+    "global_noMixed_derived": true,
+    "read_untaint_derived": true,
+    "native_hardware_execution_certified": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "source_record": "References/message-passing-check.json",
+    "checked_at_utc": "2026-12-12T02:14:35.145619+00:00"
   }
 }

@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Tests.Execution.MessagePassing.Proof",
         "Common.Proof.Correspondence.Integer16BinaryExecutionRules",
         "Common.Proof.Correspondence.OrdinaryAnchorContextRules",
         "Tests.Execution.TensorMapHistory.FunctionalCorrectnessProof",
@@ -1745,7 +1746,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "23cd6295c85f3386640e3615f66065cb191a6df1a204670031316b537b4e2371",
+      "source_sha256": "3a282a3ee465d002eaffbc54c2e1c40849db5c39794bc55cec335169a453364c",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -5803,6 +5804,16 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Common.Proof.Relations.PlainAcquireReleaseRules",
+      "path": "Common/Proof/Relations/PlainAcquireReleaseRules.lean",
+      "imports": [
+        "Common.Proof.Relations.PlainCausalityRules"
+      ],
+      "source_sha256": "4e283a5b55faff436ebffa5ef636d791ab876a085133c945cdbf6b6a8db270b3",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Common.Proof.Relations.PlainCausalityRules",
       "path": "Common/Proof/Relations/PlainCausalityRules.lean",
       "imports": [
@@ -6101,6 +6112,18 @@
         "Common.Proof.Execution.Trace.ProgramIdentityGraphRules"
       ],
       "source_sha256": "36640c2bcb88279135ee9c773f19c04bf2b30c196ab57e6170ac415713aa67b4",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Witness.ForwardSingleWriterCandidateRules",
+      "path": "Common/Proof/Witness/ForwardSingleWriterCandidateRules.lean",
+      "imports": [
+        "Common.Proof.Witness.ForwardSingleWriterSourceRules",
+        "Common.Proof.Witness.IndependentWriterWitnessRules",
+        "Common.Proof.Relations.PlainAcquireReleaseRules"
+      ],
+      "source_sha256": "5f033ab901b2852730d2b0ebbd24c87da16641da00527fe71c5004a92184992d",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
@@ -19170,6 +19193,7 @@
       "module": "Tests",
       "path": "Tests.lean",
       "imports": [
+        "Tests.Execution.MessagePassing.Proof",
         "Tests.Execution.TensorMapHistory.ProducerCandidateSourceProof",
         "Tests.Execution.TensorMapHistory.ConsumerUnknownMapDataSourceProof",
         "Tests.Execution.TensorMapHistory.ConsumerUnknownMapSourceProof",
@@ -19317,7 +19341,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "da147db50665cddf6f4195c5aaf4380acef39e753fe5dd04103f36a7661517cb",
+      "source_sha256": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
       "layer": "test",
       "runtime_root_reachable": false
     },
@@ -19618,6 +19642,145 @@
         "Common.Proof.Execution.Collectives.LdMatrixDataRules"
       ],
       "source_sha256": "9fd194224d656072db88ba1a596854a5a5c6117e4fc0f41518c9a7adedfa8d07",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.Candidate",
+      "path": "Tests/Execution/MessagePassing/Candidate.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.OutcomeProof",
+        "Common.Proof.Witness.ForwardSingleWriterCandidateRules"
+      ],
+      "source_sha256": "4ab7a97795ab9349383cae38879e888571b82524bfea2a22acec8902f70a76d4",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.CandidateMemoryProof",
+      "path": "Tests/Execution/MessagePassing/CandidateMemoryProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.CandidateOrderingProof"
+      ],
+      "source_sha256": "1cf6fedf522de0be4bb5bcbe08f11753435ad4e7fe7bb54f8e941e3951c9bb55",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.CandidateOrderingProof",
+      "path": "Tests/Execution/MessagePassing/CandidateOrderingProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.Candidate"
+      ],
+      "source_sha256": "379ede1cf358dc55c98b708e5fc6e106df8faa487c2084c399df26d83fcfc9f2",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.GraphSourceProof",
+      "path": "Tests/Execution/MessagePassing/GraphSourceProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.TraceProof",
+        "Common.Proof.Execution.Memory.ScalarMemoryGraphRules"
+      ],
+      "source_sha256": "6e9748e2d064b13fbce0132c4d21f1366a5b470b67409ba84ce4ab2023a9981f",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.Kernel",
+      "path": "Tests/Execution/MessagePassing/Kernel.lean",
+      "imports": [
+        "Common.Proof",
+        "Frontend.Entry",
+        "Tests.Execution.MessagePassing.Source"
+      ],
+      "source_sha256": "8d871da2e90c88b39a18ef8f8c6da7d1732515e73b8a11de78d61445180846ab",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.LookupProof",
+      "path": "Tests/Execution/MessagePassing/LookupProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.GraphSourceProof"
+      ],
+      "source_sha256": "e1cfba9b434b76ed40a0faa4a6c73d0b51438d11218d67b3225493e60068a5b4",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.MemorySteps",
+      "path": "Tests/Execution/MessagePassing/MemorySteps.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.Kernel",
+        "Common.Proof.Values.IntegerTypedMemorySourceRules",
+        "Common.Proof.Execution.Memory.LoadSourceRules"
+      ],
+      "source_sha256": "205e939ba6b50a52729ca2fc9ca099ec07656017532c537654325226a58321c3",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.OrderingProof",
+      "path": "Tests/Execution/MessagePassing/OrderingProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.StructuralProof",
+        "Common.Proof.Correspondence.OrdinaryAcquireReleaseContextRules"
+      ],
+      "source_sha256": "abf73b437ddc1fd210d316e2fe3789411c59f567b9261bb5a6960c1eebaf58fe",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.OutcomeProof",
+      "path": "Tests/Execution/MessagePassing/OutcomeProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.OrderingProof"
+      ],
+      "source_sha256": "c007c45536fd7159576930ddaf951423d0768a8fdc51cb051622671d88cb426b",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.Proof",
+      "path": "Tests/Execution/MessagePassing/Proof.lean",
+      "imports": [
+        "Frontend.Launch",
+        "Tests.Execution.MessagePassing.CandidateMemoryProof"
+      ],
+      "source_sha256": "c6a3f2bc7d4eb8f2d1a4c1424ca7f21d910bff9b75fc7cd9db6e9b84ba8f5bb8",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.Source",
+      "path": "Tests/Execution/MessagePassing/Source.lean",
+      "imports": [
+        "Frontend.vendor.tx_verify.Syntax"
+      ],
+      "source_sha256": "f2da78807299a2c0d41a73296a5d2c896bb48a937d4866c7bf974f0f66d6e76b",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.StructuralProof",
+      "path": "Tests/Execution/MessagePassing/StructuralProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.LookupProof"
+      ],
+      "source_sha256": "1964a400daf5b8668de60d117dc46beb0d8a6939b61512ac11fe04d6750beb11",
+      "layer": "test",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Tests.Execution.MessagePassing.TraceProof",
+      "path": "Tests/Execution/MessagePassing/TraceProof.lean",
+      "imports": [
+        "Tests.Execution.MessagePassing.MemorySteps",
+        "Common.Proof.Execution.Trace.RunRules"
+      ],
+      "source_sha256": "d423a9f93f332ef681c9e7c7de106014c8f8b327d0500c28d0ab93f9f32d105b",
       "layer": "test",
       "runtime_root_reachable": false
     },

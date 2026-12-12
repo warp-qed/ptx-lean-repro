@@ -17,7 +17,7 @@
     "Kernels/FlashAttention/NativeAllocationProof.lean",
     "Kernels/HopperMatmulParam/NativeAllocationProof.lean"
   ],
-  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
+  "checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
   "scope": "Checked finite views and exact actual layout lookup for all10 existing independent Kernels plus actualMoE sequential entry. Nine actualhost/devicebyte entries,oneHopper originaltypeddescriptor/source entry;not10nativebyteABIs. Original universalPost,perPre SAMEcandidateConsistent+Complete and independentPreSAT retained. DynamicScalar/Ampere preserve K=0/emptyexceptions;Ampere arbitrary originalgrid,one768*warps sharedview perCTA and32bit shared-address checks. Flash preserves actualScale andconditional nonempty-key/emptybuffer guards. Hopper globalparameter alias+explicitparamview sameallocation3,fullwindowpadding and4624Bshared;sourceentry consumes originaltypedinitialschema,notopaquehostbyteencoding. Existingruntime,PTX,Pre/Post,22 andasync unchanged. Driver allocator/relocation/windowprovenance,lifetimes,arbitrarylargertableframing andHopper opaque descriptor encoding remainuncertified.",
   "conclusions": {
     "layout_correspondence": "PTX.Model.Source.nativeAllocationLayout_resolves_iff",
@@ -1513,7 +1513,7 @@
     "Kernels/TwoThreadAdd/SourceProof.lean": "40c15e1918cf64a0311a5f6914ec06244dff89fc039845ef3cb11be3ed89045d",
     "Tests/Frontend/NativeAllocations.lean": "531b9408d449c2947dc7a6467765d4d0ed34076b3dd76672001c1b815ef89b23"
   },
-  "current_source_check": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay.",
+  "current_source_check": "Current1967-module full project axiom Audit with exact-source positive reuse; real two-thread ordinary PTX release/acquire message passing. Universal ANY Oracle/fuel/actual Observer domain, SAME22 Consistent+Complete and flag1 imply data42; global noMixed/untaint/RF/SW/base/byte-cause derived, no strengthened Pre or globally closed cause. Joint same-candidate nonvacuity includes actual publication and all8 Observer bytes. Original10Kernel/MoE/native/CUTLASS/runtime/22/async unchanged. Full-source module and launch decode checked. Current-runtime1952-module cold proof stage plus38629axiom declarations passed and24source fixtures executed; original whole command rc1 only reporter omittedcutlass. Corrected report re-evaluation passed on original log,originalfailedreceipt retained;18diagnosticsfreshpass. NOTcurrentwhole-treecoldreplay or fullpaper/semantic certification.",
   "allocation_bridge_composition_count": 1,
   "ScalarMatmul_empty_buffer_exceptions_preserved": true,
   "ScalarMatmul_zero_K_preserved": true,

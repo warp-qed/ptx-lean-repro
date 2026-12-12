@@ -334,6 +334,7 @@
 | [CopyWaitCausalityRules.lean](Relations/CopyWaitCausalityRules.lean) | 因果关系、等待的通用推导 | `wgmmaAwareProxyPreserved_iff_copy_waits_only`、`wgmmaAwareCause_iff_copy_waits_only` |
 | [DataProxyEventRules.lean](Relations/DataProxyEventRules.lean) | proxy：数据值、实际事件的通用推导 | `bind_success`、`error_bind`、`throw_fault` |
 | [GraphProxyEventRules.lean](Relations/GraphProxyEventRules.lean) | proxy：实际事件、proxy 条件的通用推导 | `events_proxy_fence_validity`、`graph_proxy_fence_metadata` |
+| [PlainAcquireReleaseRules.lean](Relations/PlainAcquireReleaseRules.lean) | 普通事件的通用推导 | `PlainEvents.copy_acquire_release_iff`、`PlainEvents.copy_order_iff_ordinary`、`PlainEvents.integrated_base_eq_ordinary` |
 | [PlainCausalityRules.lean](Relations/PlainCausalityRules.lean) | 因果关系、普通事件的通用推导 | `PlainEvents.copy_order_is_completion`、`PlainEvents.base_into`、`PlainEvents.proxy_base_into` |
 | [PlainSynchronizationOrderRules.lean](Relations/PlainSynchronizationOrderRules.lean) | 在实际普通事件范围对完整 base/synchronization/proxy/cause 公式证明递增，不删除未证缺席的完成分支 | `PlainEvents.proxy_sync_forward`、`PlainEvents.cause_sync_forward` |
 | [ProxyBasePathRules.lean](Relations/ProxyBasePathRules.lean) | proxy：关系路径、proxy 条件的通用推导 | `genericProxyLeg_base`、`bidirectionalProxyPreservedBase_base`、`proxyPreservedBaseFor_base_of_not_generic` |
@@ -377,6 +378,7 @@
 | --- | --- | --- |
 | [AsyncGroupRankRules.lean](Witness/AsyncGroupRankRules.lean) | 异步操作：见证次序、提交组的通用推导 | `commits_before_strict`、`first_commit_before_wait`、`required_group_zero_of_commit` |
 | [BarrierSourceOrdinalRules.lean](Witness/BarrierSourceOrdinalRules.lean) | barrier：来源身份、来源序号的通用推导 | `FullCTASourceInventory`、`ordinal`、`ordinal_at` |
+| [ForwardSingleWriterCandidateRules.lean](Witness/ForwardSingleWriterCandidateRules.lean) | 写入的通用推导 | `baseGraph`、`Evidence`、`witness` |
 | [ForwardSingleWriterSourceRules.lean](Witness/ForwardSingleWriterSourceRules.lean) | 按实际读取身份选择已先行的唯一写源或 W0，保留全部访问/映像，并由实际载荷与顺序证据证明原内存字段；不是最终 Consistent 证书 | `selectedSource`、`rf`、`co` |
 | [IndependentWriterObservationRules.lean](Witness/IndependentWriterObservationRules.lean) | 从实际候选的逐读证据推出真实 Observer 的初值或实际 store 来源 | `observed_payload`、`allocated_observed_payload` |
 | [IndependentWriterWitnessRules.lean](Witness/IndependentWriterWitnessRules.lean) | 写入、独立写入者的通用推导 | `baseGraph`、`Evidence`、`selectedSource` |

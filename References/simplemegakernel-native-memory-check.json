@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked": true,
-  "checked_at_utc": "2026-12-12T01:23:03.549744+00:00",
+  "checked_at_utc": "2026-12-12T02:14:35.145619+00:00",
   "entry": "Kernels/SimpleMegakernel/NativeMemoryProof.lean",
   "native_launch": "SimpleMegakernel.Unified.NativeMemory.native_source_launch",
   "original_Pre_derived": "SimpleMegakernel.Unified.NativeMemory.original_pre_from_native_inputs",
@@ -235,5 +235,5 @@
     "lake-manifest.json": "404cdddc2a10cac82bda6f2d336e623d92047232fefd59af08fc4279bc647303",
     "References/sources.lock.json": "254fb9f3ee9bb6780f0429de44588c520648333ecc17a7a5e51fe184117be02e"
   },
-  "current_source_check": "Current1952-module full project axiom Audit with source-exact positive artifact reuse. All10 represented binary16 and neg/abs/not nominal arithmetic versus promoted32 under explicit static input normalization policy. Arbitrary16 operands,producer backing,output mask,geometry/thread/Oracle. Preserve BOTHsigneddivisionroundingpolicies and overflowwrapping; division/remzeroUNSPECIFIEDbothsides,actualtypedOracle answer unrestricted. ActualevalScalarregisters connected,chooseInteger allowed-set/query-count recovered. Two generic proof leaves+Audit import;all prior Lean exceptAudit byteexacttoc80010b including10Kernel/MoE/native/CUTLASS/22/runtime/frontend/async. NO newPre/protocol/testprogram. 24sourcefixtures17diagnostics reused only exact198backendclosure/full actualinputs. Allunmaskedpolicy/fullmachine/compiler/ISAmodel coverage remain incomplete. NOTwholecurrentpublicentrycoldreplay."
+  "current_source_check": "Current1967-module full project axiom Audit with exact-source positive reuse; real two-thread ordinary PTX release/acquire message passing. Universal ANY Oracle/fuel/actual Observer domain, SAME22 Consistent+Complete and flag1 imply data42; global noMixed/untaint/RF/SW/base/byte-cause derived, no strengthened Pre or globally closed cause. Joint same-candidate nonvacuity includes actual publication and all8 Observer bytes. Original10Kernel/MoE/native/CUTLASS/runtime/22/async unchanged. Full-source module and launch decode checked. Current-runtime1952-module cold proof stage plus38629axiom declarations passed and24source fixtures executed; original whole command rc1 only reporter omittedcutlass. Corrected report re-evaluation passed on original log,originalfailedreceipt retained;18diagnosticsfreshpass. NOTcurrentwhole-treecoldreplay or fullpaper/semantic certification."
 }
