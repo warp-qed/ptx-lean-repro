@@ -137,6 +137,8 @@ PROOF_ROLES.update({'LdMatrixExecutionRules':'把实际完整run发出的同一�
 
 PROOF_ROLES.update({'RankedKeyOrderRules': '有限事件索引的分层 key 顺序与长度变化保持；只做编号算术，不新增 PTX 次序', 'FilteredPrefixLookupRules': '追加投影不可见的事件后，保留全部原事件 ID 的投影查找，包括前缀之外的 ID', 'MatrixProtocolLookupRules': '实际矩阵记录与 po 相等时迁移全部 MMA/ldmatrix 协议字段，保留结果与源约束', 'BarrierProtocolLookupRules': '保留实际到达/返回/退出与 po 时迁移完整 CTA barrier、退出豁免和命名参与计数', 'NonObserverProjectionRules': '仅用于证明的非 Observer 事件投影及查找反射；完整观察图仍用于一致性验证', 'AsyncProtocolLookupRules': '把实际异步 issue 记录查找转成同一事件投影，用于保持原异步身份约束'})
 
+PROOF_ROLES.update({'AsyncWaitLookupRules': '异步等待记录的同一事件投影；用于保持实际等待协议，不改变运行模型', 'FilteredRangePrefixRules': '后缀不能满足谓词时有限历史计数保持；用于真实提交组计数'})
+
 def module_role(entry,category,directory):
  stem=Path(entry['path']).stem
  if stem=='TensorMapReplace':return '整个128B弱描述符的global-address字段更新、空间/写保护检查及真实读写事件'

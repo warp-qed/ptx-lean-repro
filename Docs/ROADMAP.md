@@ -32,7 +32,7 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。真实更新/读取程序已在同一共同图证明全部22项组件约束及 Complete，见 [TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md)。实际源/资源准入、输入交接和统一 Consistent/Complete 联合非空洞性已连接；接纳采用已证明的任意TMA调用源能力。原inputImage下任意Consistent/Complete候选的新鲜度及完整功能输出已证明；后续回到其他必要机制和描述符字段审核，该结论仍限定于已列实际global-address历史。
 
-[有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。TwoThreadAdd、SimpleMegakernel、Elementwise和ScalarMatmul已在原Pre下完成任意合法兼容扩表的实际初始化、全称Post和同候选联合非空洞性；下一步推进其他Kernel的任意扩表及通用重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
+[有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul和AmpereTiledMatmul已在原Pre下完成任意合法兼容扩表的实际初始化、全称Post和同候选联合非空洞性；下一步推进其他Kernel的任意扩表及通用重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
 
 公开入口 `bash scripts/check_all.sh` 已在冻结的1985模块基线（提交 `51b0ea70`）从空项目缓存完整通过，实际退出码0：全部1985模块、39015项项目定理公理审计、24项前端源码回归及18项检查器/报告回归均通过。当前新增证明按受影响闭包与整项目公理审计验收，未将该基线冷运行冒记为新增证明的冷重放。运行语义、前端、原10 Kernel/Pre/Post、实际 MoE、共同22项约束及既有异步语义保持；完整模型和语义认证仍未完成。见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
@@ -81,8 +81,6 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 [WGMMA实际事件与整组协议](WGMMA_PROTOCOL.md)已比较全部七项group/source、三项control及有条件结果规则，保留同一single/stream的原22项见证；真实完整run已连接实际issue/匹配和下一状态目的寄存器。原访问分解、地址函数、shared/proxy及底层字节规则仍沿用，完整ISA/硬件包含与其余必要机制仍未认证。
 
-[Ampere的兼容扩表执行保持](AMPERE_ALLOCATION_FRAME.md)已连接真实固定参数、实际K循环、原Pre下的copy访问、公共ldmatrix协议及真实供数行：任意实际Complete且满足同一CandidateConstraints见证的扩大候选，其所有运行步、同一Oracle/步数下的最终状态、原完成性和全部程序事件与原环境相同。扩大Observer域的全称Post已证明，逐Pre联合非空洞性仍待接通；完整扩表证书仍为四个，其余六个未计为完成。原PTX/Pre/Post、22项约束和异步语义保持。
-
 Ampere 的完整扩大 Observer 域已有真实完成因果关系及双向无竞争；实际 shared 写入的 CTA/K 迭代/A/B 身份、copy 区间和真实 wait_group 0 也已连接。实际 shared 读来源、稀疏 barrier 匹配、copy/ldmatrix 逐字节顺序及完整图 mixed-size guard 已建立，原内存法则已启用。实际读取、MMA 分组、完整 K 累加与四条真实 store 的矩阵积 payload 已证明；最终 Observer 的 Post 已证明；接下来构造同候选逐Pre联合非空洞性并补齐独立扩表 Pre 实例。
 
-Ampere 扩大域的实际联合见证构造已接入原 Oracle/步数的 Complete、完整 Observer 域及从实际写入选出的观察字节。程序读与额外 Observer 的原 ValueAgreement 已证明；MMA、ldmatrix、完整 barrier/退出豁免、异步身份及原 RF/co 端点已迁移到同一见证。完整 EnabledMemoryLaws 的剩余因果/key 相容、coherence/竞争等字段尚未整体接通，故统一 Consistent/Complete 联合非空洞性仍未成立，完整扩表证书仍为四个。见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。
+Ampere 的任意合法兼容扩表已完成原 Pre 下全称原矩阵积 Post、逐 Pre 同候选全部22项 Consistent/Complete 联合非空洞性及独立实际初始化 Pre 构造。完整 Observer 域从实际检查通过的有限分配表生成，保留额外 global 视图和指向已写 shared backing 的物理别名。联合候选复用实际 Oracle/步数，观察字节从实际写入选源；原11项 EnabledMemoryLaws 和全部非内存协议在同一见证上证明，没有增加 Pre、投影旧 Consistent 或削弱异步语义。完整扩表证书现覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise、ScalarMatmul、AmpereTiledMatmul 五个；其余五个、通用重定位、驱动来源、生命周期和完整论文/ISA 对应仍待完成。 证明文件与边界见 [AMPERE_ALLOCATION_FRAME](AMPERE_ALLOCATION_FRAME.md)。

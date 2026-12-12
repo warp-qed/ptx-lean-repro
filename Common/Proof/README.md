@@ -152,6 +152,7 @@
 | [AsyncOriginSlotRules.lean](Execution/Collectives/AsyncOriginSlotRules.lean) | 异步操作：事件来源、槽位的通用推导 | `Event.asyncOrigin`、`asyncOrigins`、`asyncOrigins_append` |
 | [AsyncProgramPointRules.lean](Execution/Collectives/AsyncProgramPointRules.lean) | 异步操作：基础性质的通用推导 | `program_point_of_event`、`async_issue_program_point`、`async_wait_program_point` |
 | [AsyncProtocolLookupRules.lean](Execution/Collectives/AsyncProtocolLookupRules.lean) | 把实际异步 issue 记录查找转成同一事件投影，用于保持原异步身份约束 | `asyncIssueEventRecord`、`async_issue_lookup_as_bind` |
+| [AsyncWaitLookupRules.lean](Execution/Collectives/AsyncWaitLookupRules.lean) | 异步等待记录的同一事件投影；用于保持实际等待协议，不改变运行模型 | `asyncWaitEventRecord`、`async_wait_lookup_as_bind` |
 | [AsyncWeakMemoryRules.lean](Execution/Collectives/AsyncWeakMemoryRules.lean) | 异步操作：字节内存的通用推导 | `Observation.first_strong`、`async_weak_not_strong`、`async_weak_no_observation` |
 | [BarrierDataRules.lean](Execution/Collectives/BarrierDataRules.lean) | barrier：数据值的通用推导 | `full_cta_barrier_success`、`full_cta_barrier_event_pair`、`sync_barrier_success` |
 | [BarrierGenerationRules.lean](Execution/Collectives/BarrierGenerationRules.lean) | barrier：轮次/代次的通用推导 | `barrier_generation_lists_equal` |
@@ -310,6 +311,7 @@
 | --- | --- | --- |
 | [EventIndexRules.lean](Execution/Trace/EventIndexRules.lean) | 事件索引、实际事件的通用推导 | `indexOfEvent`、`eventAt_indexOfEvent` |
 | [FilteredPrefixLookupRules.lean](Execution/Trace/FilteredPrefixLookupRules.lean) | 追加投影不可见的事件后，保留全部原事件 ID 的投影查找，包括前缀之外的 ID | `projected_lookup_append_of_tail_none` |
+| [FilteredRangePrefixRules.lean](Execution/Trace/FilteredRangePrefixRules.lean) | 后缀不能满足谓词时有限历史计数保持；用于真实提交组计数 | `filter_range_eq_prefix` |
 | [InstructionClockRules.lean](Execution/Trace/InstructionClockRules.lean) | 指令时钟的通用推导 | `clock_error_bind`、`clock_throw`、`clock_bind_success` |
 | [OpcodeClockRules.lean](Execution/Trace/OpcodeClockRules.lean) | 指令时钟的通用推导 | `opcodeClock_bind_success`、`opcodeClock_error_bind`、`opcodeClock_throw` |
 | [OpcodePCRules.lean](Execution/Trace/OpcodePCRules.lean) | 程序计数器的通用推导 | `opcodePC_bind_success`、`opcodePC_error_bind`、`opcodePC_throw` |

@@ -1807,6 +1807,22 @@ import Kernels.AmpereTiledMatmul.NativeWitnessProgramValueFrameProof
 import Kernels.AmpereTiledMatmul.NativeWitnessProtocolProjectionFrameProof
 import Kernels.AmpereTiledMatmul.NativeWitnessRankedAssemblyFrameProof
 import Kernels.AmpereTiledMatmul.NativeWitnessValueAgreementFrameProof
+import Common.Proof.Execution.Collectives.AsyncWaitLookupRules
+import Common.Proof.Execution.Trace.FilteredRangePrefixRules
+import Kernels.AmpereTiledMatmul.NativeAllocationCertificate
+import Kernels.AmpereTiledMatmul.NativeAllocationPreSATProof
+import Kernels.AmpereTiledMatmul.NativeWitnessBarrierRankFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessBaseRankFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessCausalityLawsFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessCopyCompletionFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessCopyDataRankFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessCopyHistoryFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessCopyWaitRankFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessJointCertificateFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessProgramRankFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessProxyRankFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessWriteAccessFrameProof
+import Kernels.AmpereTiledMatmul.NativeWitnessWriteRaceFrameProof
 /- This suffix runs after the original file has also been checked on its own.
 Audit every theorem declared in project modules and the current proof source,
 including generated theorem declarations, using Lean's own dependency collector. -/
