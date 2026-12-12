@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
-  "scope": "Current2017-module full project axiom Audit with exact-source successful dependency reuse. Fixed ISA MN-major canonical atoms compared to actual TMA/WGMMA addressing for arbitrary LBO/SBO and arbitrary MN/K outer coordinates; full-swizzle-row8-row TMA copy supplies selected actual write retained in complete transfer events,including in-bounds/OOB. Full sameCTA actual WGMMA transpose read footprint matches. Existing phase condition and original K-major/Hopper bridges retained; no descriptor rewrite,extra Kernel Pre,RF/values/visibility assumptions or new async test/Observer/existence work. Runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints,all async and four allocation-extension certificates unchanged. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests. Current proof leaf separately checked and whole-project Audit passed;not current2017 full cold replay or full paper/ISA/hardware semantic certification. Partial-width/other producer layouts,rawdescriptor legality/nonzero independent hardware semantics,complete access decomposition and other required model/native gaps remain incomplete.",
+  "checked_at_utc": "2026-12-12T04:47:18.467977+00:00",
+  "scope": "Current2020-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. Independent actual mbarrier release/acquire and mutual scope guards, original phase synchronization and completion scope equivalence. Same physical object and valid qualifiers derived from existing protocol entries; SAME single/stream original22 witness enters actual base. Existing object lifecycle, epoch and primary/report observation retained, not independently fully certified. Scope alone does not publish copy data; no new issue-to-complete ordinary edge, async test,Observer or witness. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual full published1985-module public entry from empty owned caches passed rc0 with24 source fixtures and18 reporter tests. Three new correspondence modules separately checked and current full Audit passed;not current2020-module full cold replay or complete paper/ISA/hardware semantic certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 2017,
-    "project_theorems_axiom_audited": 39241,
+    "project_modules": 2020,
+    "project_theorems_axiom_audited": 39257,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 2016,
+    "verified_exact_source_modules_reused": 2019,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -37,7 +37,7 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current MN-major tile correspondence proof leaf and whole-project Audit separately verified.",
+    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current three mbarrier synchronization correspondence modules and whole-project Audit separately verified.",
     "checker_and_report_regressions": 17,
     "baseline_full_executable_suites_passed": true,
     "checker_diagnostics": 18
@@ -56,6 +56,7 @@
     "hopperparam-direct-parameter-check.json",
     "integer16-arithmetic-check.json",
     "matrix-protocol-check.json",
+    "mbarrier-sync-check.json",
     "megakernel-native-allocation-certificate-check.json",
     "message-passing-check.json",
     "moe-history-admission-check.json",
@@ -99,7 +100,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "96328477da200d1d8f5a0140a325aac1bd957129331fb8ec79f9f8a8ee3db54b",
+    "Audit.lean": "a246b29ed37f7fdae25f19a98b2c63c9ec4f826ec229e8231ab195672d827d4a",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1758,6 +1759,7 @@
     "Common/Proof/Correspondence/BulkMemoryCorrespondence.lean": "196192f5c90ec66cb139a75eb8f3563334de015e45e6168f7406ed0d52e0a67a",
     "Common/Proof/Correspondence/AsyncMemoryOrderingCorrespondence.lean": "519cd32498f579ead22013ef35aca52d82e141a653fa89adf00ebd7b74e66bdb",
     "Common/Proof/Correspondence/AliasMemoryStrengthSpecification.lean": "2b13616d3af80b45cf3c22f44b9da5611af174c2be80a5cb52fe0aaad3b38d55",
+    "Common/Proof/Correspondence/MBarrierSyncCorrespondence.lean": "8e4393349779e8cf3c546358fe9f6b5b22726042c23a604eefb06c2505fedcd6",
     "Common/Proof/Correspondence/OrdinaryAnchorCorrespondence.lean": "0e90283a683d39b712486c6f22dba515ee2ac8c733148193502d9733649becc9",
     "Common/Proof/Correspondence/CommunicationOperationSpecification.lean": "8266acbe9516e508923fcf80a98f2abae9d52e769f0243fac0a4286429a80acf",
     "Common/Proof/Correspondence/ShuffleRendezvousRules.lean": "98472086f5e063797fca2bac957aee7bb89a712ace170164c7b750e61b643c85",
@@ -1770,6 +1772,7 @@
     "Common/Proof/Correspondence/FullCTABarrierSpecification.lean": "72e9a6890b6d29df8148185b02258188b0ab29a4ce107f107c7859de5e06def0",
     "Common/Proof/Correspondence/OperationAddressMemorySpecification.lean": "46c826e2234fa3905e4fe47419fd9971410072dbbad2af93280a9a4747dabea5",
     "Common/Proof/Correspondence/TensormapFenceGuardSpecification.lean": "0c74f1ab2a26657c3655c1085e7610dde8cbd377a553a3ae94f90a886ea037a5",
+    "Common/Proof/Correspondence/MBarrierSyncSpecification.lean": "c187ab298b2b57e90fff51e7a5132f83e03721252884b045bceb3f59762ced1e",
     "Common/Proof/Correspondence/AddressIndexedMemoryCorrespondence.lean": "9e2f03609ee15794c60a7da7260573e0e13d7631fdd0497a6423a7989433b12a",
     "Common/Proof/Correspondence/AsyncFenceGuardSpecification.lean": "74a6f6d9ec101bf0fd614e693c8bfd48618f32ce27cae95aa5a0a531b486ecf6",
     "Common/Proof/Correspondence/ReadValueSpecification.lean": "af158488c4cac3bf6fc12035baf3de27e773971405342f842052d4c94e222547",
@@ -1804,6 +1807,7 @@
     "Common/Proof/Correspondence/OperationCausalitySpecification.lean": "55cf518d01791b871f01c4d256e75f46790fc0b4f8ea16d1b18df641d6253176",
     "Common/Proof/Correspondence/WgmmaTmaLayoutCorrespondence.lean": "c1139f11d2855461d3b3f5ec384259094c3c3bbe01c8b95fb828ebbeb02e2717",
     "Common/Proof/Correspondence/OperationProxyAddressSpecification.lean": "054449379de17ff9c4df6dfd5b745b65e1239d158e4e7cf54e18ec7e14f4f220",
+    "Common/Proof/Correspondence/MBarrierSyncContextRules.lean": "aa7b46d50891d644fe10be1f5e049ef25ad4c8141983ba7325240fdd04bd740b",
     "Common/Proof/Correspondence/WgmmaCanonicalSpecification.lean": "7ac6faba71582928d9a5336d198d3099e73ebaeda18c9764cde62b54a375e923",
     "Common/Proof/Values/SwizzleRangeRules.lean": "52690afd6bc42831455472b74bbed3fbe0071043ecc910bae7cf7c3acb412504",
     "Common/Proof/Values/RealConversionRules.lean": "1fc27e5718f95c29be81294f6935f851b9a405714b65d92e9943727da4f819a4",
@@ -2146,7 +2150,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "e5ca804c40c3d3f180e1de4fbe4dde80fd9dd8f060d6234f23324156b69bd006",
+    "References/cold-workflow-evidence.json": "7313109900964f9992c94f5d7b4bbb53342cd618f9de83d6f90dacbb0637e620",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2157,13 +2161,13 @@
     "Tests/manifest.json": "0781ac942461d79f7eaaa74e654236e96470d59d3a5dca38abc3a610cf8069fe",
     "scripts/check_proofs.py": "1dca01d3be2beb3d2222233b5d1fb5982dee588b88526a0218ff033e4bd15d44",
     "scripts/check_repository.py": "86039b28d63fae9da6311811d0dd9daf4657e33427dcc6355b839e192a6fde80",
-    "scripts/generate_module_index.py": "657747da74124c7e2a02b9f14f1a9e5eb1138a8abc1c4dfaa4380a2950da9f9f",
+    "scripts/generate_module_index.py": "28593ed5ce43cdf70020a7c4564a6f2ffd5c47ee03b5219bc627f3b9811443d1",
     "scripts/generate_report.py": "02ba0570404b1f4b004508a7355ba98f4042e249961978cad63bb31540402058",
     "scripts/inventory_instruction_uses.py": "64834bde616fd1c6db3549d0036523f46c67387cee24b644c33b0a4093f0e748",
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T04:47:18.467977+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2566,7 +2570,7 @@
     "current_added_proof_leaves_cold_replayed": false,
     "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "5114bac91080a6655855df929a2aa7151b0f690f73ec409909ec4e47a66aab08",
+  "check_log_sha256": "faf5ee371d1b1f8d2708024ddd1e97d18bab12a9ad76ed3a5c31481d638c6c46",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2762,7 +2766,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "WGMMA_MN_tile_correspondence_changes_proofs_only": true,
+    "mbarrier_sync_correspondence_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -3317,5 +3321,37 @@
     "zero_inner_dimension_preserved": true,
     "source_record": "References/scalarmatmul-native-allocation-certificate-check.json",
     "checked_at_utc": "2026-12-12T04:13:20.565306+00:00"
+  },
+  "mbarrier_sync_guard_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/MBarrierSyncSpecification.lean",
+      "Common/Proof/Correspondence/MBarrierSyncCorrespondence.lean",
+      "Common/Proof/Correspondence/MBarrierSyncContextRules.lean"
+    ],
+    "scope": "Independent actual mbarrier release/acquire and mutual scope guards, same physical object derived from existing protocol entries, phase synchronization equivalence and completion scope equivalence in the SAME single/stream original22 witness and actual base. Existing object lifecycle, epoch/primary observation and async visibility retained, not independently fully certified. No runtime/Pre/PTX/22 or async changes.",
+    "conclusions": {
+      "release_iff": "PTX.Model.MBarrierSyncSpecification.release_iff",
+      "acquire_iff": "PTX.Model.MBarrierSyncSpecification.acquire_iff",
+      "mutual_scope_iff": "PTX.Model.MBarrierSyncSpecification.scoped_pair_iff",
+      "phase_sync_iff": "PTX.Model.MBarrierSyncSpecification.phase_synchronization_iff",
+      "actual_physical_object": "PTX.Model.MBarrierSyncSpecification.synchronized_object_and_qualifiers",
+      "completion_scope_iff": "PTX.Model.MBarrierSyncSpecification.completion_scope_iff",
+      "same_candidate_base": "PTX.Model.CandidateConstraints.mbarrier_sync_correspondence",
+      "unified_Consistent": "PTX.Model.Consistent.mbarrier_sync_correspondence"
+    },
+    "same_single_stream_22_witness": true,
+    "full_lifecycle_independently_certified": false,
+    "copy_visibility_derived_from_scope_alone": false,
+    "runtime_or_original_kernel_contract_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/mbarrier-sync-check.json",
+    "checked_at_utc": "2026-12-12T04:47:18.467977+00:00"
   }
 }

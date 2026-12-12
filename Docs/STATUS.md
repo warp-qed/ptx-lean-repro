@@ -166,3 +166,5 @@ AmpereTiledMatmul 的实际36字节host参数与A行主序/B列主序有限binar
 [Elementwise完整扩表证书](NATIVE_ALLOCATIONS.md#elementwise-的扩表完整证书) 已保留原 Pre/Post、N=0、任意合法兼容额外视图和完整实际 Observer 域。任意 Oracle/有限步数的完整运行对应、真实图上的 noMixed/输入未 taint、全称 Post、同候选全部22项 Consistent/Complete，以及独立实际初始化 Pre 实例已接入。扩表证书现覆盖四个 Kernel；原10 Kernel 与实际 MoE 组合证书仍使用同一公共模型。其余六个的扩表迁移和完整语义对应仍未完成。
 
 [MN-major生产者布局](WGMMA_CANONICAL_LAYOUT.md#mn-major物理生产者坐标交换) 已核对满swizzle行宽、MN在行内的实际TMA坐标交换、字节地址与WGMMA转置读取足迹，保留任意k/leading、真实in-bounds/OOB写入及独立Oracle；没有新增Pre、运行语义或异步程序。任意LBO/SBO及MN/K双外层的八行原子块现另由 [完整实际TMA块对应](WGMMA_CANONICAL_LAYOUT.md#mn-major任意-leadingstride-的双外层分块) 连接；部分行宽、其他生产者布局和独立硬件对应仍待审核。
+
+[mbarrier 同步条件](MBARRIER_SYNC.md)已独立展开实际 release/acquire 和双方作用域，与原阶段同步及实际完成范围双向比较；原协议条目推导共同物理对象和限定符合法性，同一 single/stream 的原22项见证连接实际 base。生命周期、阶段观察及复制可见性规则保持；完整协议、访问分解和 ISA 包含仍未认证。

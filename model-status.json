@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T04:29:58.439017+00:00",
+  "checked_at_utc": "2026-12-12T04:47:18.467977+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3803,7 +3803,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "WGMMA_MN_tile_correspondence_changes_proofs_only": true,
+    "mbarrier_sync_correspondence_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -4358,5 +4358,37 @@
     "zero_inner_dimension_preserved": true,
     "source_record": "References/scalarmatmul-native-allocation-certificate-check.json",
     "checked_at_utc": "2026-12-12T04:13:20.565306+00:00"
+  },
+  "mbarrier_sync_guard_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/MBarrierSyncSpecification.lean",
+      "Common/Proof/Correspondence/MBarrierSyncCorrespondence.lean",
+      "Common/Proof/Correspondence/MBarrierSyncContextRules.lean"
+    ],
+    "scope": "Independent actual mbarrier release/acquire and mutual scope guards, same physical object derived from existing protocol entries, phase synchronization equivalence and completion scope equivalence in the SAME single/stream original22 witness and actual base. Existing object lifecycle, epoch/primary observation and async visibility retained, not independently fully certified. No runtime/Pre/PTX/22 or async changes.",
+    "conclusions": {
+      "release_iff": "PTX.Model.MBarrierSyncSpecification.release_iff",
+      "acquire_iff": "PTX.Model.MBarrierSyncSpecification.acquire_iff",
+      "mutual_scope_iff": "PTX.Model.MBarrierSyncSpecification.scoped_pair_iff",
+      "phase_sync_iff": "PTX.Model.MBarrierSyncSpecification.phase_synchronization_iff",
+      "actual_physical_object": "PTX.Model.MBarrierSyncSpecification.synchronized_object_and_qualifiers",
+      "completion_scope_iff": "PTX.Model.MBarrierSyncSpecification.completion_scope_iff",
+      "same_candidate_base": "PTX.Model.CandidateConstraints.mbarrier_sync_correspondence",
+      "unified_Consistent": "PTX.Model.Consistent.mbarrier_sync_correspondence"
+    },
+    "same_single_stream_22_witness": true,
+    "full_lifecycle_independently_certified": false,
+    "copy_visibility_derived_from_scope_alone": false,
+    "runtime_or_original_kernel_contract_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/mbarrier-sync-check.json",
+    "checked_at_utc": "2026-12-12T04:47:18.467977+00:00"
   }
 }

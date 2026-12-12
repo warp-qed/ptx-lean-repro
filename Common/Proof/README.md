@@ -91,6 +91,9 @@
 | [Integer16OperationCorrespondence.lean](Correspondence/Integer16OperationCorrespondence.lean) | 16 位整数：基础性质的规范表达与对应推导 | `extend`、`extend_low`、`ofInt64_low32` |
 | [LdMatrixProtocolCorrespondence.lean](Correspondence/LdMatrixProtocolCorrespondence.lean) | 实际warp控制/供应者及六项匹配条件双向比较，推导真实2B弱读取并连接同一single/stream见证 | `SyncEvent`、`RowAddress`、`Group` |
 | [LdMatrixSpecification.lean](Correspondence/LdMatrixSpecification.lean) | ldmatrix：基础性质的规范表达与对应推导 | `consumerLane`、`consumerHalf`、`cell_selected` |
+| [MBarrierSyncContextRules.lean](Correspondence/MBarrierSyncContextRules.lean) | 把mbarrier同步对应接入同一single/stream的22项见证与实际base，不新增数据可见性假设 | `ConsistencyWitness.mbarrier_sw_into_base`、`CandidateConstraints.mbarrier_sync_correspondence`、`Consistent.mbarrier_sync_correspondence` |
+| [MBarrierSyncCorrespondence.lean](Correspondence/MBarrierSyncCorrespondence.lean) | 双向比较实际mbarrier同步/完成范围，从原协议推导共同物理对象和限定符合法性 | `release_iff`、`acquire_iff`、`control_view` |
+| [MBarrierSyncSpecification.lean](Correspondence/MBarrierSyncSpecification.lean) | 直接展开mbarrier更新/成功等待的release/acquire及双方作用域，保留原对象、epoch和阶段观察 | `Release`、`Acquire`、`ScopeCompatible` |
 | [MemoryStrengthSpecification.lean](Correspondence/MemoryStrengthSpecification.lean) | 强度/作用域、字节内存的规范表达与对应推导 | `ISAHasStrongMemoryQualifier`、`ISADeclaredMemoryScope`、`ISAStrongMemoryScope` |
 | [MmaFragmentSpecification.lean](Correspondence/MmaFragmentSpecification.lean) | MMA：基础性质的规范表达与对应推导 | `aPosition`、`bPosition`、`cPosition` |
 | [MmaProtocolCorrespondence.lean](Correspondence/MmaProtocolCorrespondence.lean) | 实际warp与五项匹配条件双向比较，从任意实际输入构造矩阵，非空洞地比较原结果与ISA坐标乘加 | `SyncEvent`、`Group`、`Result` |

@@ -33,4 +33,4 @@
 
 ## 保留的边界
 
-此项核对普通同步模式与 SC fence 所需的内存/普通 fence 锚点。其他控制事件的强度分类、异步和 mbarrier 模式、逐指令访问分解以及完整 ISA 行为包含关系仍需分别审核。已支持的原模型、22项约束、异步协议、10个 Kernel 与 MoE 的 PTX/Pre/Post 均保持；完整模型认证仍未完成。当前 Lean、公理及来源绑定检查状态见 [validation.json](../validation.json)。
+此项核对普通同步模式与 SC fence 所需的内存/普通 fence 锚点。[mbarrier 同步条件](MBARRIER_SYNC.md)另已核对 release/acquire、双方作用域及进入同一候选 base 的路径；其生命周期/阶段观察的完整独立对应、其他控制事件、逐指令访问分解及完整 ISA 行为包含关系仍需分别审核。已支持的原模型、22项约束、异步协议、10个 Kernel 与 MoE 的 PTX/Pre/Post 均保持；完整模型认证仍未完成。当前 Lean、公理及来源绑定检查状态见 [validation.json](../validation.json)。

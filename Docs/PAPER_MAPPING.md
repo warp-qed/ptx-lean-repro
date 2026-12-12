@@ -70,3 +70,5 @@
 [GPU MODE第125讲](https://github.com/gpu-mode/lectures/tree/09a09b68a691f979e1add2d5b0c6955b245bef42/lecture_125) 的67页图像型幻灯片已逐页渲染核对，固定来源与页码见 [author-presentation-basis.json](../References/author-presentation-basis.json)。其中线程Oracle、候选筛选、完成后观察、协议和局限说明可辅助阅读本项目；该资料未提供 Lean 实现或81种指令的逐项清单，不能据此提高作者源码同一性或完整模型认证等级。论文v1和固定ISA仍为正式依据。
 
 [MN-major的双外层原子块](WGMMA_CANONICAL_LAYOUT.md#mn-major任意-leadingstride-的双外层分块) 已将固定ISA的任意LBO/SBO canonical表接到实际完整八行TMA复制，覆盖MN/K两个外层方向、块内范围、真实写入事件保留和成功WGMMA转置读取的完整footprint。保留原相位条件、独立Oracle及in-bounds/OOB分支；未固定stride=8W或限制MN只在首面板内。其他生产者布局、原始descriptor合法性和独立硬件语义仍未认证；原运行语义、Pre/Post及22项保持。
+
+[mbarrier 同步条件](MBARRIER_SYNC.md)已独立展开实际 release/acquire 和双方作用域，与原阶段同步及实际完成范围双向比较；原协议条目推导共同物理对象和限定符合法性，同一 single/stream 的原22项见证连接实际 base。生命周期、阶段观察及复制可见性规则保持；完整协议、访问分解和 ISA 包含仍未认证。

@@ -19,18 +19,18 @@
   "frozen_input_manifest_sha256": "05488fa8cb2b98d669603392a235d1be4440ad19cdd395cf10c8b0ce8b441d71",
   "final_report_status": "passed_full_project_checks",
   "current_source_comparison_commit": null,
-  "current_project_modules": 2017,
+  "current_project_modules": 2020,
   "existing_lean_sources_unchanged_except_Audit_imports": false,
-  "Audit_change": "MN-major arbitrary-LBO/SBO dual-outer-coordinate producer correspondence proof leaf and Audit import; all existing proofs retained byte-exact.",
+  "Audit_change": "Three mbarrier synchronization guard correspondence modules and Audit import; all existing proofs retained byte-exact.",
   "executable_source_changes": "No runtime, frontend, original Kernel proofs, source fixtures or existing async semantics changed from the actual successful1985-module cold baseline.",
   "current_full_project_Audit_passed": true,
-  "current_theorem_declarations_axiom_audited": 39241,
-  "current_Audit_log_sha256": "5114bac91080a6655855df929a2aa7151b0f690f73ec409909ec4e47a66aab08",
+  "current_theorem_declarations_axiom_audited": 39257,
+  "current_Audit_log_sha256": "faf5ee371d1b1f8d2708024ddd1e97d18bab12a9ad76ed3a5c31481d638c6c46",
   "current_full_tree_cold_replayed": false,
   "full_model_complete": false,
   "semantic_faithfulness_certified": false,
-  "scope": "Current2017-module full project axiom Audit with exact-source successful dependency reuse. Fixed ISA MN-major canonical atoms compared to actual TMA/WGMMA addressing for arbitrary LBO/SBO and arbitrary MN/K outer coordinates; full-swizzle-row8-row TMA copy supplies selected actual write retained in complete transfer events,including in-bounds/OOB. Full sameCTA actual WGMMA transpose read footprint matches. Existing phase condition and original K-major/Hopper bridges retained; no descriptor rewrite,extra Kernel Pre,RF/values/visibility assumptions or new async test/Observer/existence work. Runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints,all async and four allocation-extension certificates unchanged. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests. Current proof leaf separately checked and whole-project Audit passed;not current2017 full cold replay or full paper/ISA/hardware semantic certification. Partial-width/other producer layouts,rawdescriptor legality/nonzero independent hardware semantics,complete access decomposition and other required model/native gaps remain incomplete.",
-  "current_comparison_base_commit": "52d402362dd039ad0f8af8b371702c1284f47687",
+  "scope": "Current2020-module whole-project axiom Audit with successful exact-transitive-source dependency reuse. Independent actual mbarrier release/acquire and mutual scope guards, original phase synchronization and completion scope equivalence. Same physical object and valid qualifiers derived from existing protocol entries; SAME single/stream original22 witness enters actual base. Existing object lifecycle, epoch and primary/report observation retained, not independently fully certified. Scope alone does not publish copy data; no new issue-to-complete ordinary edge, async test,Observer or witness. Runtime,frontend,all existing proofs,original10 Kernel/MoE PTX/Pre/Post,22 constraints,async and four allocation-extension certificates unchanged. Actual full published1985-module public entry from empty owned caches passed rc0 with24 source fixtures and18 reporter tests. Three new correspondence modules separately checked and current full Audit passed;not current2020-module full cold replay or complete paper/ISA/hardware semantic certification.",
+  "current_comparison_base_commit": "30b8fbf676816f6d3ab219864b12e9f480844e0e",
   "current_model_extension": {
     "record": "References/tensor-map-history-check.json",
     "actual_programs": [
@@ -73,7 +73,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_source_manifest_sha256": "675083f9aa54ca2614e68bf145922fe351f64f3225890bd5734f2f2f18eabbe7",
+  "current_source_manifest_sha256": "1c1e75a2b2182f4e8889dc6a5d54ff392cab03bbe62d59475ad30cc297dee045",
   "current_source_fixtures": {
     "actual_cases": 24,
     "fixture_runtime_and_all_actual_input_files_source_exact": true,
@@ -81,7 +81,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "WGMMA_MN_tile_correspondence_changes_proofs_only": true,
+    "mbarrier_sync_correspondence_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -685,5 +685,37 @@
     "zero_inner_dimension_preserved": true,
     "source_record": "References/scalarmatmul-native-allocation-certificate-check.json",
     "checked_at_utc": "2026-12-12T04:13:20.565306+00:00"
+  },
+  "mbarrier_sync_guard_correspondence": {
+    "checked": true,
+    "entries": [
+      "Common/Proof/Correspondence/MBarrierSyncSpecification.lean",
+      "Common/Proof/Correspondence/MBarrierSyncCorrespondence.lean",
+      "Common/Proof/Correspondence/MBarrierSyncContextRules.lean"
+    ],
+    "scope": "Independent actual mbarrier release/acquire and mutual scope guards, same physical object derived from existing protocol entries, phase synchronization equivalence and completion scope equivalence in the SAME single/stream original22 witness and actual base. Existing object lifecycle, epoch/primary observation and async visibility retained, not independently fully certified. No runtime/Pre/PTX/22 or async changes.",
+    "conclusions": {
+      "release_iff": "PTX.Model.MBarrierSyncSpecification.release_iff",
+      "acquire_iff": "PTX.Model.MBarrierSyncSpecification.acquire_iff",
+      "mutual_scope_iff": "PTX.Model.MBarrierSyncSpecification.scoped_pair_iff",
+      "phase_sync_iff": "PTX.Model.MBarrierSyncSpecification.phase_synchronization_iff",
+      "actual_physical_object": "PTX.Model.MBarrierSyncSpecification.synchronized_object_and_qualifiers",
+      "completion_scope_iff": "PTX.Model.MBarrierSyncSpecification.completion_scope_iff",
+      "same_candidate_base": "PTX.Model.CandidateConstraints.mbarrier_sync_correspondence",
+      "unified_Consistent": "PTX.Model.Consistent.mbarrier_sync_correspondence"
+    },
+    "same_single_stream_22_witness": true,
+    "full_lifecycle_independently_certified": false,
+    "copy_visibility_derived_from_scope_alone": false,
+    "runtime_or_original_kernel_contract_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_record": "References/mbarrier-sync-check.json",
+    "checked_at_utc": "2026-12-12T04:47:18.467977+00:00"
   }
 }

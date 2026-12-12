@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Common.Proof.Correspondence.MBarrierSyncContextRules",
         "Common.Proof.Correspondence.WgmmaMnTileLayoutCorrespondence",
         "Kernels.ScalarMatmul.NativeAllocationCertificate",
         "Common.Proof.Correspondence.WgmmaMnTmaLayoutCorrespondence",
@@ -1750,7 +1751,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "96328477da200d1d8f5a0140a325aac1bd957129331fb8ec79f9f8a8ee3db54b",
+      "source_sha256": "a246b29ed37f7fdae25f19a98b2c63c9ec4f826ec229e8231ab195672d827d4a",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -3586,6 +3587,38 @@
         "Common.Proof.Execution.Collectives.LdMatrixDataRules"
       ],
       "source_sha256": "d98ecc9b48110bb5aebb2e6f9da51049ed020f12e4373f100b63312ff467ee0c",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.MBarrierSyncContextRules",
+      "path": "Common/Proof/Correspondence/MBarrierSyncContextRules.lean",
+      "imports": [
+        "Common.Proof.Correspondence.MBarrierSyncCorrespondence",
+        "Common.PTX.MemoryModel.Consistency"
+      ],
+      "source_sha256": "aa7b46d50891d644fe10be1f5e049ef25ad4c8141983ba7325240fdd04bd740b",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.MBarrierSyncCorrespondence",
+      "path": "Common/Proof/Correspondence/MBarrierSyncCorrespondence.lean",
+      "imports": [
+        "Common.Proof.Correspondence.MBarrierSyncSpecification"
+      ],
+      "source_sha256": "8e4393349779e8cf3c546358fe9f6b5b22726042c23a604eefb06c2505fedcd6",
+      "layer": "shared_proof",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Common.Proof.Correspondence.MBarrierSyncSpecification",
+      "path": "Common/Proof/Correspondence/MBarrierSyncSpecification.lean",
+      "imports": [
+        "Common.Proof.Correspondence.MemoryStrengthSpecification",
+        "Common.PTX.MemoryModel.Protocols.BulkCompletion"
+      ],
+      "source_sha256": "c187ab298b2b57e90fff51e7a5132f83e03721252884b045bceb3f59762ced1e",
       "layer": "shared_proof",
       "runtime_root_reachable": false
     },
