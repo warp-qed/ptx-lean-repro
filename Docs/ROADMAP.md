@@ -32,9 +32,9 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 共同历史的可变 tensor-map 后续工作可复用 [SequentialTensorMapPublicationRules](../Common/Proof/Composition/SequentialTensorMapPublicationRules.lean)：不同启动环境的真实 fence 记录、实际 API 发布链和共同 cause 必要范围已接通。真实更新/读取程序已在同一共同图证明全部22项组件约束及 Complete，见 [TensorMapHistory](../Tests/Execution/TensorMapHistory/README.md)。实际源/资源准入、输入交接和统一 Consistent/Complete 联合非空洞性已连接；接纳采用已证明的任意TMA调用源能力。原inputImage下任意Consistent/Complete候选的新鲜度及完整功能输出已证明；后续回到其他必要机制和描述符字段审核，该结论仍限定于已列实际global-address历史。
 
-[有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。TwoThreadAdd、SimpleMegakernel和Elementwise已在原Pre下完成任意合法兼容扩表的实际初始化、全称Post和同候选联合非空洞性；下一步推进其他Kernel的任意扩表及通用重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
+[有限分配视图](NATIVE_ALLOCATIONS.md) 已对十个现有独立 Kernel 及MoE顺序入口检查并构造原布局：九个实际host/device字节入口、Hopper原类型化参数映像分别连接原证书。逐CTA shared、动态空尺寸例外和参数别名保持。TwoThreadAdd、SimpleMegakernel、Elementwise和ScalarMatmul已在原Pre下完成任意合法兼容扩表的实际初始化、全称Post和同候选联合非空洞性；下一步推进其他Kernel的任意扩表及通用重定位传递、真实驱动元数据及跨启动生命周期；Hopper原生opaque描述符编码仍未完成。此项不等于完整原生接口或完整模型认证。
 
-统一公开入口保留已成功的完整冻结基线记录。最近1952模块冷检查全部 Lean、公理审计和24项实际源回归通过，但整条命令因最终报告遗漏 CUTLASS 返回1；报告修正与18项回归另行验证，未重标原运行成功。当前1985模块已通过完整公理审计，新增 Elementwise 扩表证明不修改运行语义；当前整树尚未整轮冷重放。原Kernel/Pre/Post、22项约束和既有异步求值器保持。完整模型认证标志保持false。详见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
+公开入口 `bash scripts/check_all.sh` 已在冻结的1985模块基线（提交 `51b0ea70`）从空项目缓存完整通过，实际退出码0：全部1985模块、39015项项目定理公理审计、24项前端源码回归及18项检查器/报告回归均通过。当前 ScalarMatmul 扩表新增证明按受影响闭包与整项目公理审计验收，未将该基线冷运行冒记为新增证明的冷重放。运行语义、前端、原10 Kernel/Pre/Post、实际 MoE、共同22项约束及既有异步语义保持；完整模型和语义认证仍未完成。见 [实际冷检查证据](../References/cold-workflow-evidence.json)。
 
 [global-address 设备更新](TENSOR_MAP_UPDATES.md) 已接入公共执行和严格Hopper源准入，保留整个128B弱读写分量；旧宽度投影显式限定为无更新程序。真实更新/发布/消费历史已连接同候选22项组件约束与 Complete；实际源/资源/输入交接接纳和通用源能力已连接为同一 Consistent/Complete。原inputImage下任意Consistent/Complete候选的描述符未taint、整体noMixed和无条件新鲜度已证明；该实际历史的端到端功能输出已证明，不限定期望Oracle或改变内存保护。
 
@@ -71,4 +71,4 @@ Hopper 的类型化 CUDA tiled2D 参数已在原 Pre 下连接原 aMap/bMap，�
 
 [普通消息传递回归](../Tests/Execution/MessagePassing/README.md)已从实际 PTX 的完整源码启动证明 `Consistent ∧ Complete ∧ flag=1 → data=42`，并给出同一22项约束下包含实际发布的联合非空洞性。任意 Oracle、有限步数及实际 Observer 域被量化，noMixed 与 untaint 由公共规则推导；应用 Kernel 数量仍为10，完整论文对应仍未认证。
 
-当前模型的1952模块冷检查和38629项公理审计全部通过；整条公开入口的该次运行因最终报告漏计 `cutlass` 源码而返回1。已修正统计并对原始完整日志单独重算报告、通过18项检查器/报告回归；原运行仍记为失败，未改写为整条命令成功。当前增加的消息传递证明以受影响模块及完整公理审计验收，不声称当前整树重新冷编译。
+公开入口 `bash scripts/check_all.sh` 已在冻结的1985模块基线（提交 `51b0ea70`）从空项目缓存完整通过，实际退出码0：全部1985模块、39015项项目定理公理审计、24项前端源码回归及18项检查器/报告回归均通过。当前 ScalarMatmul 扩表新增证明按受影响闭包与整项目公理审计验收，未将该基线冷运行冒记为新增证明的冷重放。运行语义、前端、原10 Kernel/Pre/Post、实际 MoE、共同22项约束及既有异步语义保持；完整模型和语义认证仍未完成。见 [实际冷检查证据](../References/cold-workflow-evidence.json)。

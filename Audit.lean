@@ -1,3 +1,4 @@
+import Kernels.ScalarMatmul.NativeAllocationCertificate
 import Common.Proof.Correspondence.WgmmaMnTmaLayoutCorrespondence
 import Kernels.Elementwise.NativeAllocationCertificate
 import Tests.Execution.MessagePassing.Proof

@@ -60,7 +60,7 @@ Hopper的global参数别名与显式kernelParam视图均映射到原allocation3�
 
 ## 合法扩表与输入保持
 
-当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel和Elementwise已接通实际扩表的完整执行与最终证书；其余七个Kernel和通用重定位迁移仍未完成。
+当前补齐了任意合法扩表的查表、输入初始化和成功标量访存基础；TwoThreadAdd、SimpleMegakernel、Elementwise和ScalarMatmul已接通实际扩表的完整执行与最终证书；其余七个Kernel和通用重定位迁移仍未完成。
 
 | 文件 | 范围 |
 | --- | --- |
@@ -147,7 +147,7 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 最后，存在性候选保留原实际Oracle/步数，counter的两个RMW分别读0/1并写1/2，原两个job分别写1/2。`NativeWitness*FrameProof` 对每个物理字节构造局部rank/co与真实读源，验证原SingleCopy/RMWAtomicity及全部其他内存法则；没有误用“每字节单写者”的见证。全部新增Observer字节来自实际最终写入或未写W0：即使allocation身份是0/1/2，三个4B单元范围之外的额外偏移也选择初始源。`NativeNonvacuityFrameProof` 验证原全部22项约束和同一候选的Complete。
 
-当前任意合法兼容有限扩表证书共覆盖三个独立Kernel；其他七个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
+当前任意合法兼容有限扩表证书共覆盖四个独立Kernel；其他六个Kernel、任意重定位、驱动allocator/窗口来源及跨启动释放重用仍待完成。证据见 [megakernel-native-allocation-certificate-check.json](../References/megakernel-native-allocation-certificate-check.json)。
 
 ## Elementwise 的扩表完整证书
 
@@ -157,4 +157,12 @@ initializeNativeGlobalInputs(before, base, buffers) = ok I
 
 存在性逐一检查实际参数读取、X 读取及全部 Observer：输出范围读取真实仿射结果的写入，其余字节读取未写 W0。额外 global 视图可以与参数物理区别名，也可以覆盖原 Y 分配的未写尾部，不要求额外视图与旧视图完全不重叠。`NativeFrame.correctness_and_nonvacuity` 给出全称原 Post 及同一个 Consistent/Complete 候选；`extra_allocations_certified_native_inputs` 接上真实输入字节，`extended_pre_satisfiable` 独立证明初始化后的原 Pre 有实例。
 
-当前这类扩表证书覆盖 TwoThreadAdd、SimpleMegakernel 和 Elementwise，其余七个 Kernel、通用重定位、驱动来源和释放重用生命周期仍待完成。证据见 [elementwise-native-allocation-certificate-check.json](../References/elementwise-native-allocation-certificate-check.json)。
+当前这类扩表证书覆盖 TwoThreadAdd、SimpleMegakernel、Elementwise 和 ScalarMatmul，其余六个 Kernel、通用重定位、驱动来源和释放重用生命周期仍待完成。证据见 [elementwise-native-allocation-certificate-check.json](../References/elementwise-native-allocation-certificate-check.json)。
+
+## ScalarMatmul 的扩表完整证书
+
+[NativeAllocationCertificate](../Kernels/ScalarMatmul/NativeAllocationCertificate.lean) 在任意原 Pre 下，将任意合法兼容有限分配表接到同一个实际解释器和完整 Observer 域。实际36字节 host 参数及 A/B 行主序 binary32 输入保持整个初始化 I；原 M/N/K、空数组、K=0、原对齐/不重叠例外均保留。
+
+证明先对任意 Oracle、任意有限步数推导原表与扩表的完整 MachineState 相等，包括错误回答导致的 fault、越界线程退出及每次循环读取；随后在实际扩表图上分类参数/输入/输出/全部 Observer，推导 noMixed 和输入未 taint。使用该候选自己的共同22项见证确定 A/B 的值、完整 K 维累加、唯一 C 写入和最终 Observer，得到 `NativeFrame.universal_correctness`。
+
+`NativeFrame.joint_nonvacuity` 复用原实际 Oracle 与步数，并验证扩表图中每个真实读取的载荷，含参数物理别名、额外分配及输出尾部。`extended_zero_pre_instance` 独立完成实际初始化和原 Pre 构造；最终证书从成功检查的有限表生成全部观察域，不要求调用者假定存在。当前扩表证书覆盖四个独立 Kernel；其余六个、通用 relocation、驱动元数据与生命周期仍待完成。见 [源码证据](../References/scalarmatmul-native-allocation-certificate-check.json)。

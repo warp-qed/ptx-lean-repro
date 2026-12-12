@@ -29,6 +29,17 @@
 
 同组辅助文件以实际 import 为依赖，不要求按文件名字母顺序阅读。
 
+扩充分配表的证明仍全部放在本目录。建议先读 `NativeAllocationCertificate.lean` 的结论，再沿下列组回溯；它们复用上面的原证明和同一个公共解释器。
+
+| 文件组 | 作用 |
+| --- | --- |
+| `NativeAllocationFrameProof`、`NativeAllocationCertificate` | 检查兼容额外分配；连接实际初始化、原 Pre、全称 Post、同候选非空洞性和独立 Pre 实例。 |
+| `NativeRunFrameStates`、`NativeRunFrameInvariant`、`NativeEntryFrameProof`、`NativeEntryProgressProof` | 分类实际入口前缀，固定参数直接读取，建立任意 Oracle 回答下的循环不变式。 |
+| `NativeLoopFrameStates`、`NativeLoopRegisterFrameProof`、`NativeLoopAccessFrameProof`、`NativeLoopMemoryFrameProof`、`NativeLoopScalarProgressProof`、`NativeLoopProgressProof`、`NativeRunFrameProof` | 从真实循环读取、FMA、指针更新和输出存储证明：任意有限步数在原表和扩表上产生完全相同的 MachineState，包括 fault。 |
+| `NativeCandidateFrameProof`、`NativeGraphSourceFrameProof`、`NativeAccessFrameProof`、`NativeCompletionFrameProof`、`NativeMemoryRegimeFrameProof` | 保持程序事件与 Complete；分类实际扩表图的全部访存，推导参数未写、API 完成 cause 和 noMixed。 |
+| `NativeDataAccessFrameProof`、`NativeInputFrameProof`、`NativeHistoryFrameProof`、`NativeOutputInventoryFrameProof`、`NativeOutputCorrectnessFrameProof`、`NativeCorrectnessFrameProof` | 在实际扩表候选自己的 Consistent 见证中确定输入、累加、唯一输出写入和 Observer 结果，得到原 Post。 |
+| `NativeWitnessInventoryFrameProof`、`NativeWitnessGraphFrameProof`、`NativeWitnessOrderFrameProof`、`NativeWitnessReadFrameProof`、`NativeWitnessOutputFrameProof`、`NativeWitnessPayloadFrameProof`、`NativeNonvacuityFrameProof` | 复用原实际 Oracle/步数，保留额外参数别名、输出尾部和其他分配的全部 Observer 字节，组装同一候选的完整22项约束。 |
+
 ## 2. Mathematical Specification
 
 C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 数学规格与实际 `Pre`/`Post` 以 [Kernel.lean](Kernel.lean) 为准。
@@ -101,11 +112,11 @@ C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 `Post` 约
 
 ### 7.6 Observer Reasoning
 
-真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `ScalarMatmul.universal_correctness`。
+真实输出写入通过完成同步进入 Observer 的因果关系，公共内存约束排除较早来源并确定输出字节。最终结论为 `ScalarMatmul.universal_correctness`。扩表入口的 `NativeFrame.universal_correctness` 保留所有实际额外 Observer，在同一原始 Pre 下重新应用公共读源/因果法则；没有假定旧观察图 Consistent。
 
 ## 8. Non-vacuity Proof
 
-`ScalarMatmul.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。
+`ScalarMatmul.joint_nonvacuity` 对每个原始 `Pre` 构造同一个实际执行及关系/匹配见证，同时证明完整公共 `Consistent` 与 `Complete`。这不是所有执行必然终止的结论。`NativeFrame.joint_nonvacuity` 对任意合法兼容有限扩表保留同样的逐 Pre 结论。
 
 ## 9. Satisfiability of Preconditions
 
@@ -114,6 +125,8 @@ C 等于完整矩阵乘积；K=0 时写出零，越界线程退出。 `Post` 约
 ## 10. Validation Results
 
 原来的 Proof、CorrectnessProof、NonvacuityProof 三个检查入口完整保留；另加 Certificate 汇集原生结论。native_correctness_and_nonvacuity 对任意原合法布局和实际有限输入给出同一源启动、原 Pre、全称 Post 和同候选 Consistent/Complete。native_pre_satisfiable 与 native_zero_inner_pre_satisfiable 独立构造实际源码启动及原 Pre，分别覆盖正常维度和 K=0；它们不依赖正确性或非空洞性定理。
+
+`NativeAllocation.extended_zero_pre_instance` 还独立构造任意原合法布局（含 K=0 和空数组）的实际零字节输入及原 Pre，不调用正确性或非空洞性定理。扩表闭环及源码依赖见 [扩表证书](../../References/scalarmatmul-native-allocation-certificate-check.json)。
 
 最终定理及证明依赖由 [当前证书](../../References/scalarmatmul-direct-parameter-check.json) 和 [统一验证结果](../../validation.json) 记录。正式检查入口包括 `Kernels/ScalarMatmul/Proof.lean、Kernels/ScalarMatmul/CorrectnessProof.lean、Kernels/ScalarMatmul/NonvacuityProof.lean`；完整证明仍由 Lean 检查。
 

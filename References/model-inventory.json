@@ -30,6 +30,7 @@
       "module": "Audit",
       "path": "Audit.lean",
       "imports": [
+        "Kernels.ScalarMatmul.NativeAllocationCertificate",
         "Common.Proof.Correspondence.WgmmaMnTmaLayoutCorrespondence",
         "Kernels.Elementwise.NativeAllocationCertificate",
         "Tests.Execution.MessagePassing.Proof",
@@ -1748,7 +1749,7 @@
         "Tests.Execution.TensorMapHistory.SourceProof",
         "Tests.Execution.TensorMapHistory.TensorMapInputSourceProof"
       ],
-      "source_sha256": "0c35b0b9490ed6dac767caa915e40a43ddf09ebd81fa4fd37a40ed9e9d56f68e",
+      "source_sha256": "3ed8f8848eed6184805559ba9f33dabaa74f15fbffa5c3a6da57e383e5a89574",
       "layer": "audit",
       "runtime_root_reachable": false
     },
@@ -18791,6 +18792,39 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.ScalarMatmul.NativeAccessFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeAccessFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeGraphSourceFrameProof"
+      ],
+      "source_sha256": "9d7f6468ef846aba0081e2fb24e2613ef443979d8fb0b1b490ca7846786fabb4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeAllocationCertificate",
+      "path": "Kernels/ScalarMatmul/NativeAllocationCertificate.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeAllocationFrameProof",
+        "Kernels.ScalarMatmul.NativeNonvacuityFrameProof",
+        "Frontend.NativeObservationDomain"
+      ],
+      "source_sha256": "e6e47ce35b1757b4a032df3135b37628d95cadd8eecf2700bec40656fe7d729a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeAllocationFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeAllocationFrameProof.lean",
+      "imports": [
+        "Frontend.NativeInputFrameRules",
+        "Kernels.ScalarMatmul.NativeAllocationProof"
+      ],
+      "source_sha256": "8d3d79345807904937abb4a4568d0c60232dc24bec5586ba7ced9d62ec0467a1",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.ScalarMatmul.NativeAllocationProof",
       "path": "Kernels/ScalarMatmul/NativeAllocationProof.lean",
       "imports": [
@@ -18802,6 +18836,96 @@
       "runtime_root_reachable": false
     },
     {
+      "module": "Kernels.ScalarMatmul.NativeCandidateFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeCandidateFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeRunFrameProof"
+      ],
+      "source_sha256": "241ca06f4a7001ce12a8c56612e1b26b14384cbf6ea4394b74b7e42374c18d0d",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeCompletionFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeCompletionFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeAccessFrameProof"
+      ],
+      "source_sha256": "07e07b37a4726935f4e88febff8c88250392b520c9c65d8f056dcf8bd9ad6b4b",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeCorrectnessFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeCorrectnessFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeOutputCorrectnessFrameProof"
+      ],
+      "source_sha256": "bf371a322882030959f4b33bbedf84c88dbafb3d1db2761a8f6da6f3beacdce8",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeDataAccessFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeDataAccessFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeMemoryRegimeFrameProof"
+      ],
+      "source_sha256": "219e3f5c32ce11aca7c5789172204190c9b90428dee9e89ccfb1c344e9fd4232",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeEntryFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeEntryFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeRunFrameInvariant"
+      ],
+      "source_sha256": "0a22f87e92f4b3f027aed8e6c01c2c293945086460c6b0e21c3f423185415a95",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeEntryProgressProof",
+      "path": "Kernels/ScalarMatmul/NativeEntryProgressProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeEntryFrameProof"
+      ],
+      "source_sha256": "155d5edd36d93e33084cba5c125d09f110f635bce726c5ded60e38dd4ce58b88",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeGraphSourceFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeGraphSourceFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeCandidateFrameProof"
+      ],
+      "source_sha256": "635e4e102a7a3d0b458e46fe7c0f5d77f47e099ea93c6eaeb8e1bd6bb5f87c94",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeHistoryFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeHistoryFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeInputFrameProof"
+      ],
+      "source_sha256": "a87e0ee04acfd83b2605aea6fe458b188667164f571d55395e53017a37e95693",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeInputFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeInputFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeDataAccessFrameProof"
+      ],
+      "source_sha256": "0f794b5a93e84992b222706574a6a40172b3ce3cf900130ec126c391be3c3339",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
       "module": "Kernels.ScalarMatmul.NativeInputProof",
       "path": "Kernels/ScalarMatmul/NativeInputProof.lean",
       "imports": [
@@ -18809,6 +18933,66 @@
         "Kernels.ScalarMatmul.SourceLaunchProof"
       ],
       "source_sha256": "909d0fe40a82232926a65fe5e0e48aa64f85eba6ab6cfa27a64853202d52157a",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeLoopAccessFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeLoopAccessFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeLoopRegisterFrameProof"
+      ],
+      "source_sha256": "c1289b55c23e71b840437441671e7dfa6734aa49cbd9ddd11e6829d92fb1d9a4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeLoopFrameStates",
+      "path": "Kernels/ScalarMatmul/NativeLoopFrameStates.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeEntryProgressProof"
+      ],
+      "source_sha256": "379802e2e7b3b40197f20466a6f9ae893b8450121194a9e94e6444c75c753f91",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeLoopMemoryFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeLoopMemoryFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeLoopAccessFrameProof"
+      ],
+      "source_sha256": "459fea5a98eb42369cf295475009fc17f573a41ea85e3bb6047c4dccc528befd",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeLoopProgressProof",
+      "path": "Kernels/ScalarMatmul/NativeLoopProgressProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeLoopScalarProgressProof"
+      ],
+      "source_sha256": "aa863d95024c81a403ee8dc0cd6d0adf6e35b8addb3cbc277e2482b354cdd697",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeLoopRegisterFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeLoopRegisterFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeLoopFrameStates"
+      ],
+      "source_sha256": "424ea7df620d7cfde4a333637b3b30f9f59fc23203aa1d2f45cbae25f10dec8e",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeLoopScalarProgressProof",
+      "path": "Kernels/ScalarMatmul/NativeLoopScalarProgressProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeLoopMemoryFrameProof"
+      ],
+      "source_sha256": "c745f9ca1d21d11a1bb4266c3eea6c8ec31c3c3b579e3dc4c77f15caa5a2bd81",
       "layer": "kernel",
       "runtime_root_reachable": false
     },
@@ -18834,6 +19018,138 @@
         "Kernels.ScalarMatmul.NonvacuityProof"
       ],
       "source_sha256": "486b5485685624dc4fd525c6cbea51f71aeb3d1c0238f3d87d67d882cd22b3aa",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeMemoryRegimeFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeMemoryRegimeFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeCompletionFrameProof"
+      ],
+      "source_sha256": "47c647ce3e0178d209b71433dafe03c2e878d73ee3dea75ea8b92735652835ae",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeNonvacuityFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeNonvacuityFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeWitnessPayloadFrameProof",
+        "Common.Proof.Witness.IndependentWriterWitnessRules"
+      ],
+      "source_sha256": "43bf0e5790408fba0afec7105eb850a2576061b2a0b40ad3c4db4dbcd181b355",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeOutputCorrectnessFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeOutputCorrectnessFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeOutputInventoryFrameProof"
+      ],
+      "source_sha256": "a05a0aedbadcf4a9e29f665f0cf45535760e1131cdafabe6d433bf71ee1515e9",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeOutputInventoryFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeOutputInventoryFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeHistoryFrameProof"
+      ],
+      "source_sha256": "3efeb7eb3afcf6e02333be717735b99a4eecbc32a340c5e02a828be6d6272895",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeRunFrameInvariant",
+      "path": "Kernels/ScalarMatmul/NativeRunFrameInvariant.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeRunFrameStates"
+      ],
+      "source_sha256": "38a45a12cab4ff29d86b2fff723d6513fa4cd065fb8554a5476ea82e63a7fb61",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeRunFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeRunFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeLoopProgressProof"
+      ],
+      "source_sha256": "023224c90bcafc5373d268244f8297da3cf182b5699a086a7334b6f5a8716dcb",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeRunFrameStates",
+      "path": "Kernels/ScalarMatmul/NativeRunFrameStates.lean",
+      "imports": [
+        "Frontend.NativeExecutionFrameRules",
+        "Kernels.ScalarMatmul.NonvacuityProof"
+      ],
+      "source_sha256": "482abc7b79b99059b8bb813d5bcb6cbd88dba1eed54f39c318e38f38b24f8176",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeWitnessGraphFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeWitnessGraphFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeWitnessInventoryFrameProof"
+      ],
+      "source_sha256": "028d806e3dc4c2eeca3f1af373abfa102e11c589d3edefbf0218854d85b804c4",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeWitnessInventoryFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeWitnessInventoryFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeCorrectnessFrameProof"
+      ],
+      "source_sha256": "3d7d3f79651cae52145cd5898a1bc6ef46558a571fcd19f7008bccd8bbbab866",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeWitnessOrderFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeWitnessOrderFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeWitnessGraphFrameProof"
+      ],
+      "source_sha256": "e6ff307755f39f866bccc7b9c1d0e0803b338e471b94b04c84450827eabbcff2",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeWitnessOutputFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeWitnessOutputFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeWitnessReadFrameProof"
+      ],
+      "source_sha256": "c7eecd333ec345d156cce5a5bed8c0ca2386fc6c2074b7f1c2bd736e04d579e9",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeWitnessPayloadFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeWitnessPayloadFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeWitnessOutputFrameProof"
+      ],
+      "source_sha256": "9beffeb7e4a59796f4bcf14a01d5eeca9221a70071b9f023b868f31531f2d223",
+      "layer": "kernel",
+      "runtime_root_reachable": false
+    },
+    {
+      "module": "Kernels.ScalarMatmul.NativeWitnessReadFrameProof",
+      "path": "Kernels/ScalarMatmul/NativeWitnessReadFrameProof.lean",
+      "imports": [
+        "Kernels.ScalarMatmul.NativeWitnessOrderFrameProof"
+      ],
+      "source_sha256": "f6c75d906c2f4a8002e2c3c2b584723fe9faece1936a9454fd91e586c28c4c40",
       "layer": "kernel",
       "runtime_root_reachable": false
     },

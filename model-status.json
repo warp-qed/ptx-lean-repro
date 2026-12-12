@@ -2883,7 +2883,7 @@
   "current_verification": "References/verification.json",
   "development_phase": "current_audit_and_successful_full_cold_baseline",
   "phase_plan": "Docs/ROADMAP.md",
-  "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+  "checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
   "repository_closeout_verified": true,
   "native_input_application_certificates": {
     "TwoThreadAdd": {
@@ -3069,7 +3069,7 @@
     ],
     "common_witness_validation_scope": "Current public project source roots and complete entry dependency unions checked"
   },
-  "current_development_scope": "Remaining independent paper/ISA semantic correspondence, required forms/protocols, native opaque descriptor encoding, seven remaining Kernel arbitrary-allocation extensions, relocation/driver and allocation lifetimes. Actual global-address two-launch descriptor history full functional correctness is established under its original inputImage and SAME22 witness.",
+  "current_development_scope": "Remaining independent paper/ISA semantic correspondence, required forms/protocols, native opaque descriptor encoding, six remaining Kernel arbitrary-allocation extensions, relocation/driver and allocation lifetimes. Actual global-address two-launch descriptor history full functional correctness is established under its original inputImage and SAME22 witness.",
   "actual_moe_shared_history_universal_correctness": {
     "entry": "Kernels/MoEPipeline/HistoryCorrectnessCertificate.lean",
     "universal_theorem": "MoEPipeline.actual_history_universal_correctness",
@@ -3594,37 +3594,15 @@
     "runtime_or_constraints_changed": false
   },
   "cold_unified_workflow": {
-    "status": "passed_actual_complete_public_entry_on_verified_baseline",
-    "checked": true,
-    "checked_at_utc": "2026-12-11T10:13:37.894454+00:00",
     "command": "bash scripts/check_all.sh",
-    "full_entry_exit_code": 0,
-    "project_modules": 1676,
-    "project_artifact_reuse": false,
-    "checker_regressions": 17,
-    "frontend_export_decode_fixtures": 23,
-    "full_entry_replayed_after_reporter_fix": true,
-    "checked_source_commit": "c3ba3595a694a8d8210e67746419c465bcb46cc2",
-    "current_full_tree_replayed": false,
-    "current_project_modules": 1681,
-    "additional_current_proof_modules": [
-      "Common/Proof/Correspondence/BulkElementSpecification.lean",
-      "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
-      "Common/Proof/Correspondence/FullCTABarrierSpecification.lean",
-      "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
-      "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean"
-    ],
-    "existing_interpreter_Kernel_frontend_checker_sources_unchanged": true,
-    "navigation_generator_change_is_descriptions_only": true,
-    "evidence": "References/cold-workflow-evidence.json",
-    "LEAN_NUM_THREADS": 8,
-    "lean_process_threads": 2,
-    "max_parallel_lean_processes": 10,
-    "per_module_timeout_seconds": 1800,
-    "per_process_vm_GiB": 32,
-    "aggregate_CPU": 20,
-    "aggregate_memory_GiB": 200,
-    "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
+    "baseline_commit": "51b0ea7048632786f2bda1c865bc47433481bffa",
+    "baseline_project_modules": 1985,
+    "baseline_project_theorems": 39015,
+    "baseline_actual_exit_code": 0,
+    "baseline_source_fixtures": 24,
+    "baseline_reporter_regressions": 18,
+    "current_added_proof_leaves_cold_replayed": false,
+    "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
   "full_project_cold_recompile": false,
   "observer_domain_correspondence": {
@@ -3825,7 +3803,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "MN_major_correspondence_changes_proofs_only": true,
+    "ScalarMatmul_extension_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -3986,8 +3964,8 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
-    "expanded_certificate_Kernel_count": 3,
-    "remaining7Kernel_expanded_certificates_claimed": false
+    "expanded_certificate_Kernel_count": 4,
+    "remaining6Kernel_expanded_certificates_claimed": false
   },
   "SimpleMegakernel_native_allocation_extension_certificates": {
     "checked": true,
@@ -4007,12 +3985,12 @@
     "actual_checked_complete_finite_domain_generated": true,
     "universal_original_Post_certified": true,
     "SAME_candidate_all22_Consistent_and_Complete": true,
-    "expanded_certificate_Kernel_count": 3,
+    "expanded_certificate_Kernel_count": 4,
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:42:11.884475+00:00",
-    "remaining7Kernel_expanded_certificates_claimed": false
+    "remaining6Kernel_expanded_certificates_claimed": false
   },
   "async_memory_ordering_correspondence": {
     "checked": true,
@@ -4341,6 +4319,37 @@
   "compatible_allocation_extension_kernels": [
     "TwoThreadAdd",
     "SimpleMegakernel",
-    "Elementwise"
-  ]
+    "Elementwise",
+    "ScalarMatmul"
+  ],
+  "ScalarMatmul_native_allocation_extension_certificates": {
+    "checked": true,
+    "entry": "Kernels/ScalarMatmul/NativeAllocationCertificate.lean",
+    "scope": "ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post; runtime M/N/K, empty buffers and K=0 retained. Actual full initialization; arbitrary Oracle/fuel whole MachineState equality including faults. Actual entire Observer domain, parameter aliases, untouched allocations and output tails; noMixed/input untaint derived; universal original Post and SAME22 Consistent+Complete; independent initialized Pre instance. Other6 Kernel extensions, relocation/driver/lifetimes and full paper/ISA semantic certification remain incomplete.",
+    "original_PTX_Pre_Post_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "original_Pre_independently_derived": true,
+    "zero_length_preserved": true,
+    "arbitrary_Oracle_finite_count_fullstate": true,
+    "bad_Oracle_faults_retained": true,
+    "all_extra_Observer_bytes_supported": true,
+    "parameter_physical_aliases_supported": true,
+    "unwritten_output_tail_uses_initial": true,
+    "actual_checked_complete_finite_domain_generated": true,
+    "noMixed_and_input_untaint_derived": true,
+    "universal_original_Post_certified": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "independent_Pre_satisfiability": true,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_inner_dimension_preserved": true,
+    "source_record": "References/scalarmatmul-native-allocation-certificate-check.json",
+    "checked_at_utc": "2026-12-12T04:13:20.565306+00:00"
+  }
 }

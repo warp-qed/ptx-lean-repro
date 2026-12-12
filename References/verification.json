@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "passed_current_source_verification",
-  "checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
-  "scope": "Current1985-module full project axiom Audit with exact-source successful dependency reuse. MN-major full-swizzle-row producer layout compared to fixed ISA canonical offsets and actual TMA/WGMMA transpose=true accesses: explicit MN row bound, arbitrary k/leading/start/base, existing phase criterion, actual inbounds/OOB transfer and complete same-CTA virtual footprint. No values/RF/visibility/extra Pre assumed; runtime,original10 Kernel/MoE/three allocation-extension certificates,22 constraints and all existing async semantics unchanged. New author lecture source pinned as supplementary conceptual reference only,not author code identity or81-form inventory. Current-runtime1952 cold Lean/Audit and24source fixtures passed; original wholecommand rc1 at reporter only, corrected report and18regressions separately passed. No current-tree cold replay or full paper/ISA/hardware certification.",
+  "checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
+  "scope": "Current2016-module full project axiom Audit with exact-source successful dependency reuse. ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post, runtime M/N/K, empty buffers and K=0; actual native initialization and entire checked-table Observer domain. Any Oracle/fuel full MachineState and program-event equality including bad-answer faults. Actual expanded graph derives noMixed/input untaint and original matrix product; universal original Post, SAME22 Consistent+Complete joint witness and independent initialized Pre instance. Four Kernel allocation-extension certificates; other6, relocation/driver/lifetimes and full semantic correspondence remain open. No runtime,frontend,original10 Kernel/MoE proofs/Pre/Post,22 constraints or async changes. Actual complete published1985-module public entry from empty project caches passed rc0,39015 theorem audit,24 source fixtures,18 reporter tests; current31 proof leaves separately checked and current whole-project Audit passed. Not current2016-module full cold replay or full paper/ISA/hardware certification.",
   "lean": {
     "status": "passed",
     "target_roots": [
       "Audit.lean"
     ],
-    "project_modules": 1985,
-    "project_theorems_axiom_audited": 39015,
+    "project_modules": 2016,
+    "project_theorems_axiom_audited": 39228,
     "full_project_axiom_audit_replayed": true,
     "full_project_cold_recompile": false,
     "allowed_axioms": [
@@ -20,7 +20,7 @@
     "fresh_compiled_modules": [
       "Audit.lean"
     ],
-    "verified_exact_source_modules_reused": 1984,
+    "verified_exact_source_modules_reused": 2015,
     "resource_limits": {
       "cpu_limit": 20,
       "workers_per_stage": 10,
@@ -37,7 +37,7 @@
   "frontend": {
     "status": "complete_public_source_and_executable_suites_passed",
     "python_executable_suites_replayed": false,
-    "scope": "24 actual export/decode fixtures passed in the current-runtime cold check; backend/frontend and all PTX inputs source-exact here. This phase adds proof leaves only; existing source launch proofs retained and checked.18 checker/report regressions passed for unchanged scripts.",
+    "scope": "24 actual export/decode fixtures and18 reporter diagnostics passed in the complete published1985-module cold entry. Runtime,frontend and all PTX inputs source-exact here. Current31 additional proof leaves and whole-project Audit separately verified.",
     "checker_and_report_regressions": 17,
     "baseline_full_executable_suites_passed": true,
     "checker_diagnostics": 18
@@ -76,6 +76,7 @@
     "ordinary-acquire-release-check.json",
     "ordinary-anchor-check.json",
     "scalarmatmul-direct-parameter-check.json",
+    "scalarmatmul-native-allocation-certificate-check.json",
     "shuffle-protocol-check.json",
     "simplemegakernel-direct-parameter-check.json",
     "simplemegakernel-native-memory-check.json",
@@ -98,7 +99,7 @@
   "source_sha256": {
     "Kernels.lean": "f24fcd67e0746524e16f8fcd6268aab8124f694c74859e6440978307e8255ca7",
     "cutlass.lean": "f7c3648e0f928ed9c45d9a967e5cfee1044f7a61867f2648d02d0b792d706af3",
-    "Audit.lean": "0c35b0b9490ed6dac767caa915e40a43ddf09ebd81fa4fd37a40ed9e9d56f68e",
+    "Audit.lean": "3ed8f8848eed6184805559ba9f33dabaa74f15fbffa5c3a6da57e383e5a89574",
     "Common.lean": "ea4134877b1623e60a16a6fdfaf1eaa477e69fff17fd9c4bed1bf4cb89c45e4a",
     "Tests.lean": "29517c9cadf53a990995064b5d51a64d9bdf1a9345fb6f1935c1e21afd5218d8",
     "Frontend.lean": "395cc45a4999891aa701020e6c22cc08b98952274028343e7b6dce64440599cf",
@@ -1395,17 +1396,48 @@
     "Kernels/MoECombine/ActiveRunProof.lean": "5fc5331b8a518f9962e8105456f19ed1fbb734a4f53249f98948f82041de08ea",
     "Kernels/MoECombine/Kernel.lean": "8eaa50a4c2ac6ee85e5bc93165882ff5584b3103d06e8a0efd7ee7e52d768388",
     "Kernels/ScalarMatmul/Certificate.lean": "94135f96ef3a052f6b559ef20391e76b12f01e62aa210cf8f7326986471d8bc5",
+    "Kernels/ScalarMatmul/NativeWitnessInventoryFrameProof.lean": "3d7d3f79651cae52145cd5898a1bc6ef46558a571fcd19f7008bccd8bbbab866",
     "Kernels/ScalarMatmul/ModuleAdmissionProof.lean": "812b1a0067a793ed4f537e583e6e9e6564c829c7807ec9bb478a2c604a308204",
+    "Kernels/ScalarMatmul/NativeAccessFrameProof.lean": "9d7f6468ef846aba0081e2fb24e2613ef443979d8fb0b1b490ca7846786fabb4",
+    "Kernels/ScalarMatmul/NativeWitnessPayloadFrameProof.lean": "9beffeb7e4a59796f4bcf14a01d5eeca9221a70071b9f023b868f31531f2d223",
+    "Kernels/ScalarMatmul/NativeWitnessReadFrameProof.lean": "f6c75d906c2f4a8002e2c3c2b584723fe9faece1936a9454fd91e586c28c4c40",
+    "Kernels/ScalarMatmul/NativeAllocationCertificate.lean": "e6e47ce35b1757b4a032df3135b37628d95cadd8eecf2700bec40656fe7d729a",
+    "Kernels/ScalarMatmul/NativeHistoryFrameProof.lean": "a87e0ee04acfd83b2605aea6fe458b188667164f571d55395e53017a37e95693",
+    "Kernels/ScalarMatmul/NativeLoopProgressProof.lean": "aa863d95024c81a403ee8dc0cd6d0adf6e35b8addb3cbc277e2482b354cdd697",
+    "Kernels/ScalarMatmul/NativeWitnessGraphFrameProof.lean": "028d806e3dc4c2eeca3f1af373abfa102e11c589d3edefbf0218854d85b804c4",
+    "Kernels/ScalarMatmul/NativeNonvacuityFrameProof.lean": "43bf0e5790408fba0afec7105eb850a2576061b2a0b40ad3c4db4dbcd181b355",
+    "Kernels/ScalarMatmul/NativeRunFrameInvariant.lean": "38a45a12cab4ff29d86b2fff723d6513fa4cd065fb8554a5476ea82e63a7fb61",
     "Kernels/ScalarMatmul/Ptx.lean": "79bb80859d7b4d47271fe145e5acdccd4335e98f62e5a93e71b88bda897a2162",
+    "Kernels/ScalarMatmul/NativeLoopAccessFrameProof.lean": "c1289b55c23e71b840437441671e7dfa6734aa49cbd9ddd11e6829d92fb1d9a4",
+    "Kernels/ScalarMatmul/NativeLoopScalarProgressProof.lean": "c745f9ca1d21d11a1bb4266c3eea6c8ec31c3c3b579e3dc4c77f15caa5a2bd81",
     "Kernels/ScalarMatmul/SourceLaunchProof.lean": "dce1c2c2d6f07bbdf9599a1884a58336d4ea0f04560229d16674cdc8ddc7b5c5",
+    "Kernels/ScalarMatmul/NativeWitnessOutputFrameProof.lean": "c7eecd333ec345d156cce5a5bed8c0ca2386fc6c2074b7f1c2bd736e04d579e9",
     "Kernels/ScalarMatmul/Proof.lean": "e65acf715b875b7f833dcc728aed7568054a421cac2db887bdf684863f8f1b65",
     "Kernels/ScalarMatmul/CorrectnessProof.lean": "fba2ace523f08cd7d5a58178c75f9a7a0a56fbe1dd4af3d365a437cca047ac5a",
+    "Kernels/ScalarMatmul/NativeInputFrameProof.lean": "0f794b5a93e84992b222706574a6a40172b3ce3cf900130ec126c391be3c3339",
     "Kernels/ScalarMatmul/NativeMemoryProof.lean": "486b5485685624dc4fd525c6cbea51f71aeb3d1c0238f3d87d67d882cd22b3aa",
+    "Kernels/ScalarMatmul/NativeRunFrameStates.lean": "482abc7b79b99059b8bb813d5bcb6cbd88dba1eed54f39c318e38f38b24f8176",
+    "Kernels/ScalarMatmul/NativeOutputCorrectnessFrameProof.lean": "a05a0aedbadcf4a9e29f665f0cf45535760e1131cdafabe6d433bf71ee1515e9",
+    "Kernels/ScalarMatmul/NativeCorrectnessFrameProof.lean": "bf371a322882030959f4b33bbedf84c88dbafb3d1db2761a8f6da6f3beacdce8",
     "Kernels/ScalarMatmul/NativeAllocationProof.lean": "e17887d3ede33f414477c9f875cd7b719e85982d1fbe924e37ecbb381e82b9c1",
     "Kernels/ScalarMatmul/NativeInputProof.lean": "909d0fe40a82232926a65fe5e0e48aa64f85eba6ab6cfa27a64853202d52157a",
+    "Kernels/ScalarMatmul/NativeCandidateFrameProof.lean": "241ca06f4a7001ce12a8c56612e1b26b14384cbf6ea4394b74b7e42374c18d0d",
+    "Kernels/ScalarMatmul/NativeMemoryRegimeFrameProof.lean": "47c647ce3e0178d209b71433dafe03c2e878d73ee3dea75ea8b92735652835ae",
+    "Kernels/ScalarMatmul/NativeAllocationFrameProof.lean": "8d3d79345807904937abb4a4568d0c60232dc24bec5586ba7ced9d62ec0467a1",
+    "Kernels/ScalarMatmul/NativeEntryProgressProof.lean": "155d5edd36d93e33084cba5c125d09f110f635bce726c5ded60e38dd4ce58b88",
+    "Kernels/ScalarMatmul/NativeDataAccessFrameProof.lean": "219e3f5c32ce11aca7c5789172204190c9b90428dee9e89ccfb1c344e9fd4232",
     "Kernels/ScalarMatmul/DirectParameterProof.lean": "739bfea54bed141bb803e147c39b7bf46fe28f47e6b4efcf8aa51f0c7b75ca94",
+    "Kernels/ScalarMatmul/NativeCompletionFrameProof.lean": "07e07b37a4726935f4e88febff8c88250392b520c9c65d8f056dcf8bd9ad6b4b",
+    "Kernels/ScalarMatmul/NativeLoopMemoryFrameProof.lean": "459fea5a98eb42369cf295475009fc17f573a41ea85e3bb6047c4dccc528befd",
+    "Kernels/ScalarMatmul/NativeEntryFrameProof.lean": "0a22f87e92f4b3f027aed8e6c01c2c293945086460c6b0e21c3f423185415a95",
+    "Kernels/ScalarMatmul/NativeLoopFrameStates.lean": "379802e2e7b3b40197f20466a6f9ae893b8450121194a9e94e6444c75c753f91",
+    "Kernels/ScalarMatmul/NativeOutputInventoryFrameProof.lean": "3efeb7eb3afcf6e02333be717735b99a4eecbc32a340c5e02a828be6d6272895",
     "Kernels/ScalarMatmul/NativeMatrixProof.lean": "3d95a4eb05b6e2dce12fc852432101e41a8646605f39640a3cdc9f9e648183e8",
+    "Kernels/ScalarMatmul/NativeRunFrameProof.lean": "023224c90bcafc5373d268244f8297da3cf182b5699a086a7334b6f5a8716dcb",
     "Kernels/ScalarMatmul/NonvacuityProof.lean": "6eb577f0cd3ba84f9ff81ac2dc45d13b391fa4a19ead52393c59f7d67d626482",
+    "Kernels/ScalarMatmul/NativeWitnessOrderFrameProof.lean": "e6ff307755f39f866bccc7b9c1d0e0803b338e471b94b04c84450827eabbcff2",
+    "Kernels/ScalarMatmul/NativeGraphSourceFrameProof.lean": "635e4e102a7a3d0b458e46fe7c0f5d77f47e099ea93c6eaeb8e1bd6bb5f87c94",
+    "Kernels/ScalarMatmul/NativeLoopRegisterFrameProof.lean": "424ea7df620d7cfde4a333637b3b30f9f59fc23203aa1d2f45cbae25f10dec8e",
     "Kernels/ScalarMatmul/SourceProof.lean": "667bac963df5c0e5f8fb6197e819018a5320a49c2133961d8f0e77832da5c160",
     "Kernels/ScalarMatmul/Kernel.lean": "6a1ae170c384618e21a2075668a497a6565b69403f065a88a6e401bdb8af9289",
     "Kernels/TwoThreadAdd/NativeGenericInputProof.lean": "9c5522eb5c268fb29c805c29a6030450bd5ee9db5a99f77c11808cabee031159",
@@ -2113,7 +2145,7 @@
     "Frontend/audit_sources.py": "feca76c8224e6b8e22e12f850b4e52f2263611e81f397c2cc784298d0b197a1b",
     "Frontend/test_source_export.py": "2c73ccd42d6045129ce38e3b5d7ababb0bde0db77042ba83d678c64cc90f9467",
     "Kernels/SimpleMegakernel/paper_audit.json": "5c293e357d80d2383e3977aa84a983d4dd37a983fd173a10fe83ad33c2abcf27",
-    "References/cold-workflow-evidence.json": "5e41ef778ccfce030365faaf9a603bbfaaa8cd61958694eeef4c0279b6db6993",
+    "References/cold-workflow-evidence.json": "b6dbe27928c48c9162fe02048b4fbc1722ff6762f91b85ade5f54c08510f0121",
     "References/instruction-uses.json": "00db27d7aa97bba6afc35b09a71ab578b85b75d33a5dc37b50832236a5ccbd94",
     "Tests/Execution/OpaqueWordMove/kernel.ptx": "c92be89a1c549802170934682efd0216992623203e09febc8483a7b4918058b3",
     "Tests/Execution/RawFloatMemory/kernel.ptx": "b26227068250d899e625d43601b7ce8bb13aa87f14e461028865a748ae9b4e1e",
@@ -2130,7 +2162,7 @@
     "scripts/tests/test_check_proofs.py": "93611901fc4398eb996ae087b95bc4f1f245d37dcc531834e9a33eccb3384c94",
     "scripts/tests/test_generate_report.py": "cebc13040353175082fb6f3cff27aa495777d5b7fa040c5c35801f5b1dea8c89"
   },
-  "source_validation_assets_checked_at_utc": "2026-12-12T03:17:00.074601+00:00",
+  "source_validation_assets_checked_at_utc": "2026-12-12T04:13:20.565306+00:00",
   "ordinary_vector_ordering": {
     "status": "passed_current_project_source_and_axiom_audit",
     "checked": true,
@@ -2523,39 +2555,17 @@
     "runtime_or_constraints_changed": false
   },
   "cold_unified_workflow": {
-    "status": "passed_actual_complete_public_entry_on_verified_baseline",
-    "checked": true,
-    "checked_at_utc": "2026-12-11T10:13:37.894454+00:00",
     "command": "bash scripts/check_all.sh",
-    "full_entry_exit_code": 0,
-    "project_modules": 1676,
-    "project_artifact_reuse": false,
-    "checker_regressions": 17,
-    "frontend_export_decode_fixtures": 23,
-    "full_entry_replayed_after_reporter_fix": true,
-    "checked_source_commit": "c3ba3595a694a8d8210e67746419c465bcb46cc2",
-    "current_full_tree_replayed": false,
-    "current_project_modules": 1681,
-    "additional_current_proof_modules": [
-      "Common/Proof/Correspondence/BulkElementSpecification.lean",
-      "Common/Proof/Correspondence/FullCTABarrierCorrespondence.lean",
-      "Common/Proof/Correspondence/FullCTABarrierSpecification.lean",
-      "Common/Proof/Correspondence/ShuffleProtocolCorrespondence.lean",
-      "Common/Proof/Correspondence/ShuffleProtocolSpecification.lean"
-    ],
-    "existing_interpreter_Kernel_frontend_checker_sources_unchanged": true,
-    "navigation_generator_change_is_descriptions_only": true,
-    "evidence": "References/cold-workflow-evidence.json",
-    "LEAN_NUM_THREADS": 8,
-    "lean_process_threads": 2,
-    "max_parallel_lean_processes": 10,
-    "per_module_timeout_seconds": 1800,
-    "per_process_vm_GiB": 32,
-    "aggregate_CPU": 20,
-    "aggregate_memory_GiB": 200,
-    "scope": "Actual whole public entry returned0 on frozen1676-module published baseline,including all source/build/frontend/coldproof/report stages. Current1681 tree adds five independently checked proof modules and fullAudit;all existing interpreter,Kernel,frontend and checker source is identical. Navigation descriptions separately checked. This is not a current1681 fullcold replay or completepaper/ISA/hardware certification."
+    "baseline_commit": "51b0ea7048632786f2bda1c865bc47433481bffa",
+    "baseline_project_modules": 1985,
+    "baseline_project_theorems": 39015,
+    "baseline_actual_exit_code": 0,
+    "baseline_source_fixtures": 24,
+    "baseline_reporter_regressions": 18,
+    "current_added_proof_leaves_cold_replayed": false,
+    "baseline_complete_entry_log_sha256": "6b90b131c0316ce772530742ef8d35712c01331dadf13642287ede7b21cbde5a"
   },
-  "check_log_sha256": "badb6e8ee942774e423a829c8e7816101d6fb53bdea0ba305755664b35c48eb2",
+  "check_log_sha256": "15175d3fc25aaf31a11c66ab91e049964ba20428e30ee65cd48676f16b40c6ee",
   "observer_domain_correspondence": {
     "checked": true,
     "checked_at_utc": "2026-12-11T08:35:05.043298+00:00",
@@ -2743,7 +2753,7 @@
     "native_opaque_encoding_certified": false,
     "full_model_complete": false
   },
-  "current_development_scope": "Remaining independent paper/ISA semantic correspondence, required forms/protocols, native opaque descriptor encoding, seven remaining Kernel arbitrary-allocation extensions, relocation/driver and allocation lifetimes. Actual global-address two-launch descriptor history full functional correctness is established under its original inputImage and SAME22 witness.",
+  "current_development_scope": "Remaining independent paper/ISA semantic correspondence, required forms/protocols, native opaque descriptor encoding, six remaining Kernel arbitrary-allocation extensions, relocation/driver and allocation lifetimes. Actual global-address two-launch descriptor history full functional correctness is established under its original inputImage and SAME22 witness.",
   "source_fixture_check": {
     "actual_cases": 24,
     "fixture_runtime_and_all_actual_input_files_source_exact": true,
@@ -2751,7 +2761,7 @@
     "fresh_fixture_run_from_current_runtime_full_check": true,
     "existing_fixture_suite_replayed_in_proof_only_phase": false,
     "checker_report_diagnostics_fresh_passed": 18,
-    "MN_major_correspondence_changes_proofs_only": true,
+    "ScalarMatmul_extension_changes_proofs_only": true,
     "new_runtime_or_source_inputs": false
   },
   "shuffle_member_communication": {
@@ -2912,8 +2922,8 @@
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:06:34.512981+00:00",
-    "expanded_certificate_Kernel_count": 3,
-    "remaining7Kernel_expanded_certificates_claimed": false
+    "expanded_certificate_Kernel_count": 4,
+    "remaining6Kernel_expanded_certificates_claimed": false
   },
   "SimpleMegakernel_native_allocation_extension_certificates": {
     "checked": true,
@@ -2933,12 +2943,12 @@
     "actual_checked_complete_finite_domain_generated": true,
     "universal_original_Post_certified": true,
     "SAME_candidate_all22_Consistent_and_Complete": true,
-    "expanded_certificate_Kernel_count": 3,
+    "expanded_certificate_Kernel_count": 4,
     "runtime_or_existing_semantics_changed": false,
     "full_model_complete": false,
     "semantic_faithfulness_certified": false,
     "checked_at_utc": "2026-12-11T21:42:11.884475+00:00",
-    "remaining7Kernel_expanded_certificates_claimed": false
+    "remaining6Kernel_expanded_certificates_claimed": false
   },
   "async_memory_ordering_correspondence": {
     "checked": true,
@@ -3267,6 +3277,37 @@
   "compatible_allocation_extension_kernels": [
     "TwoThreadAdd",
     "SimpleMegakernel",
-    "Elementwise"
-  ]
+    "Elementwise",
+    "ScalarMatmul"
+  ],
+  "ScalarMatmul_native_allocation_extension_certificates": {
+    "checked": true,
+    "entry": "Kernels/ScalarMatmul/NativeAllocationCertificate.lean",
+    "scope": "ScalarMatmul arbitrary checked compatible finite allocation extensions under original matrix Pre/Post; runtime M/N/K, empty buffers and K=0 retained. Actual full initialization; arbitrary Oracle/fuel whole MachineState equality including faults. Actual entire Observer domain, parameter aliases, untouched allocations and output tails; noMixed/input untaint derived; universal original Post and SAME22 Consistent+Complete; independent initialized Pre instance. Other6 Kernel extensions, relocation/driver/lifetimes and full paper/ISA semantic certification remain incomplete.",
+    "original_PTX_Pre_Post_unchanged": true,
+    "whole_initialized_image_preserved": true,
+    "original_Pre_independently_derived": true,
+    "zero_length_preserved": true,
+    "arbitrary_Oracle_finite_count_fullstate": true,
+    "bad_Oracle_faults_retained": true,
+    "all_extra_Observer_bytes_supported": true,
+    "parameter_physical_aliases_supported": true,
+    "unwritten_output_tail_uses_initial": true,
+    "actual_checked_complete_finite_domain_generated": true,
+    "noMixed_and_input_untaint_derived": true,
+    "universal_original_Post_certified": true,
+    "SAME_candidate_all22_Consistent_and_Complete": true,
+    "independent_Pre_satisfiability": true,
+    "runtime_or_existing_semantics_changed": false,
+    "full_model_complete": false,
+    "semantic_faithfulness_certified": false,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_inner_dimension_preserved": true,
+    "source_record": "References/scalarmatmul-native-allocation-certificate-check.json",
+    "checked_at_utc": "2026-12-12T04:13:20.565306+00:00"
+  }
 }
